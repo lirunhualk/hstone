@@ -83,6 +83,7 @@ import {
   aiTargetBoardSize,
   getAiStrategyProfile,
   shouldAiUpgrade,
+  usesLateGameAiPolicy,
 } from "./ai.ts";
 import {
   AI_RESIDUAL_CONTEXT_VERSION,
@@ -19499,23 +19500,85 @@ function baseMinionScore(
   return score;
 }
 
+/**
+ * Buying or discovering a card applies the owner's permanent army bonuses at
+ * once, so late-game scoring values an unowned offer at its owned stats.
+ */
+function aiAcquisitionView(
+  player: PlayerState,
+  minion: BoardMinionInstance,
+): BoardMinionInstance {
+  if (
+    !usesLateGameAiPolicy(player.id) ||
+    player.board.some((owned) => owned.instanceId === minion.instanceId) ||
+    player.hand.some((card) => card.instanceId === minion.instanceId)
+  ) {
+    return minion;
+  }
+  let attack = 0;
+  let health = 0;
+  if (minionHasTribe(minion, "beast")) {
+    attack += player.beastArmyAttackBonus ?? 0;
+    health += player.beastArmyHealthBonus ?? 0;
+  }
+  if (minionHasTribe(minion, "undead")) {
+    attack += player.undeadArmyAttackBonus;
+    health += player.undeadArmyHealthBonus;
+  }
+  return attack === 0 && health === 0
+    ? minion
+    : { ...minion, attack: minion.attack + attack, health: minion.health + health };
+}
+
 function minionScore(
   player: PlayerState,
   minion: BoardMinionInstance,
   purpose: AiMinionScorePurpose = "card",
 ): number {
-  return baseMinionScore(player, minion, purpose) +
-    (purpose === "card" ? aiCompositionMarginalValue(player, minion) : 0);
+  const scored = aiAcquisitionView(player, minion);
+  return baseMinionScore(player, scored, purpose) +
+    (purpose === "card" ? aiCompositionMarginalValue(player, scored) : 0);
+}
+
+/** Late-game slot value per Tavern tier above the free tiers. */
+const AI_SLOT_TIER_VALUE = 3;
+/** Tier-one and tier-two cards earn no slot value. */
+const AI_SLOT_TIER_FREE_TIERS = 2;
+/** Composition loss that marks an owned minion as an active growth engine. */
+const AI_SLOT_GROWTH_ROLE_THRESHOLD = 1;
+
+/**
+ * Post-combat hero damage adds every surviving minion's tier, and higher-tier
+ * cards carry stronger self-contained effects than the per-card heuristics
+ * capture, so a late warband should trade spent low-tier filler for current
+ * cards. A minion with a measurable growth role counts at the current Tavern
+ * tier: engines are never sold for raw tier alone.
+ */
+function aiSlotTierValue(
+  player: PlayerState,
+  minion: BoardMinionInstance,
+  growthRole = false,
+): number {
+  if (!usesLateGameAiPolicy(player.id) || player.tavernTier < 4) {
+    return 0;
+  }
+  const cardTier = minion.tier + (minion.golden ? 1 : 0);
+  const tier = growthRole ? Math.max(cardTier, player.tavernTier) : cardTier;
+  // Tavern 4 starts the transition at half strength.
+  const ramp = player.tavernTier >= 5 ? 1 : 0.5;
+  return ramp * AI_SLOT_TIER_VALUE * Math.max(0, tier - AI_SLOT_TIER_FREE_TIERS);
 }
 
 /** Compare the actual seven-unit formation, including the lost engine. */
 function aiReplacementPlan(
   player: PlayerState,
-  candidate: BoardMinionInstance,
+  offered: BoardMinionInstance,
+  margin = getAiStrategyProfile(player.id).replacementMargin,
 ): { boardIndex: number; gain: number } | null {
   if (player.board.length !== MAX_BOARD_SIZE) {
     return null;
   }
+  const candidate = aiAcquisitionView(player, offered);
   const compositionBefore = aiCompositionValue(player);
   let best: { boardIndex: number; gain: number } | null = null;
   for (let boardIndex = 0; boardIndex < player.board.length; boardIndex += 1) {
@@ -19527,18 +19590,23 @@ function aiReplacementPlan(
       shop: player.shop.filter((offer) => offer.instanceId !== candidate.instanceId),
     };
     const settled: PlayerState = { ...projected, board: [...projected.board, candidate] };
-    const gain = baseMinionScore(settled, candidate, "card", true) -
+    let gain = baseMinionScore(settled, candidate, "card", true) -
       baseMinionScore(player, source) +
       aiCompositionValue(settled) +
       aiCompositionOnPlayValue(projected, candidate, settled.board) -
       compositionBefore;
+    if (usesLateGameAiPolicy(player.id)) {
+      const growthRole = compositionBefore -
+        aiCompositionValue(player, projected.board) >=
+        AI_SLOT_GROWTH_ROLE_THRESHOLD;
+      gain += aiSlotTierValue(player, candidate) -
+        aiSlotTierValue(player, source, growthRole);
+    }
     if (best === null || gain > best.gain) {
       best = { boardIndex, gain };
     }
   }
-  return best !== null && best.gain >= getAiStrategyProfile(player.id).replacementMargin
-    ? best
-    : null;
+  return best !== null && best.gain >= margin ? best : null;
 }
 
 export function scoreMinionForAi(
@@ -22296,8 +22364,16 @@ function chooseAiHandMinionAction(
       };
     }
     let best: { source: BoardMinionInstance; boardIndex: number; gain: number } | null = null;
+    // A held card is already paid for and selling the board minion refunds
+    // Gold, so the late-game generation swaps it in without a purchase margin.
+    // Equal swaps are kept on purpose: the sale still refunds Gold and fires
+    // sell effects such as the Jugglers' warband buffs. Every swap consumes the
+    // held card, so repeats need a sale that randomly returns an equal card.
+    const margin = usesLateGameAiPolicy(player.id)
+      ? 0
+      : getAiStrategyProfile(player.id).replacementMargin;
     for (const source of minions) {
-      const plan = aiReplacementPlan(player, source);
+      const plan = aiReplacementPlan(player, source, margin);
       if (plan && (best === null || plan.gain > best.gain)) {
         best = { source, ...plan };
       }
@@ -22736,9 +22812,12 @@ function aiShopMinionScore(player: PlayerState, offer: BoardMinionInstance): num
   const ordinaryReplacement = player.board.length === MAX_BOARD_SIZE &&
     tripleProgressForCandidate(player, offer) < 2 &&
     !player.board.some((target) => canMagnetize(offer, target));
-  return ordinaryReplacement
-    ? aiReplacementPlan(player, offer)?.gain ?? Number.NEGATIVE_INFINITY
-    : minionScore(player, offer);
+  if (ordinaryReplacement) {
+    return aiReplacementPlan(player, offer)?.gain ?? Number.NEGATIVE_INFINITY;
+  }
+  // An open slot is filled by the same late-game tier preference.
+  return minionScore(player, offer) +
+    (player.board.length < MAX_BOARD_SIZE ? aiSlotTierValue(player, offer) : 0);
 }
 
 function bestShopIndex(player: PlayerState): number {
@@ -23308,6 +23387,7 @@ function shouldUpgradeAiTavern(
         ? minionScore(player, player.board[weakestIndex])
         : 0,
     bestAffordableSpellScore,
+    standardTopTierCurve: usesLateGameAiPolicy(player.id),
   });
 }
 

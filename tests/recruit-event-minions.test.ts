@@ -1073,7 +1073,9 @@ test("Admiral Rogers can generate every one of the five Bounties", () => {
 test("AI Gold spending triggers Rogers through the shared Recruit engine", () => {
   let state = createGame(0xa550);
   state.activeTribes = ["pirate"];
-  state.round = 10;
+  // Round 11 is a Tavern 6 point on every profile's curve, so the 9 Gold
+  // upgrade remains the spending source regardless of early-leveling rules.
+  state.round = 11;
   const ai = isolateAiLobby(state, "player-5");
   const source = definitionMinion(
     "BG33_823",

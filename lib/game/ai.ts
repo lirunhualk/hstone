@@ -14,7 +14,16 @@ export type AiStrategyId =
   | "deathrattle";
 
 /** Bump whenever shared policy logic changes so benchmark runs stay comparable. */
-export const AI_POLICY_VERSION = "composition-v5-core-transitions";
+export const AI_POLICY_VERSION = "late-game-v6-slot-tier";
+
+/**
+ * Shared recruit-logic generations. Live games always use the newest one; the
+ * previous generation stays reachable only through scoped headless overrides
+ * so mixed-lobby benchmarks can compare both under identical rules.
+ */
+export type AiPolicyGeneration = "composition-v5" | "late-game-v6";
+
+export const AI_LIVE_POLICY_GENERATION: AiPolicyGeneration = "late-game-v6";
 
 /**
  * Stable, deterministic strategy weights extracted from recurring decisions in
@@ -295,6 +304,63 @@ export function withAiStrategyProfileOverrides<T>(
   }
 }
 
+let activeAiPolicyGenerationOverrides:
+  | ReadonlyMap<PlayerId, AiPolicyGeneration>
+  | null = null;
+
+/**
+ * Run one synchronous headless comparison with explicit per-seat policy
+ * generations, restoring the live generation even when the run throws.
+ */
+export function withAiPolicyGenerationOverrides<T>(
+  overrides: ReadonlyMap<PlayerId, AiPolicyGeneration>,
+  run: () => T,
+): T {
+  if (activeAiPolicyGenerationOverrides !== null) {
+    throw new Error("AI policy generation overrides cannot be nested");
+  }
+  const validated = new Map<PlayerId, AiPolicyGeneration>();
+  for (const [playerId, generation] of overrides) {
+    if (!/^player-[0-7]$/.test(playerId)) {
+      throw new Error(`AI policy generation override has unknown seat ${playerId}`);
+    }
+    if (generation !== "composition-v5" && generation !== "late-game-v6") {
+      throw new Error(
+        `${playerId} has unknown AI policy generation ${String(generation)}`,
+      );
+    }
+    validated.set(playerId, generation);
+  }
+
+  activeAiPolicyGenerationOverrides = validated;
+  try {
+    const result = run();
+    if (
+      typeof result === "object" &&
+      result !== null &&
+      "then" in result &&
+      typeof result.then === "function"
+    ) {
+      throw new Error("AI policy generation override callback must be synchronous");
+    }
+    return result;
+  } finally {
+    activeAiPolicyGenerationOverrides = null;
+  }
+}
+
+export function getAiPolicyGeneration(playerId: PlayerId): AiPolicyGeneration {
+  return (
+    activeAiPolicyGenerationOverrides?.get(playerId) ??
+    AI_LIVE_POLICY_GENERATION
+  );
+}
+
+/** True when the seat runs the late-game slot and curve logic. */
+export function usesLateGameAiPolicy(playerId: PlayerId): boolean {
+  return getAiPolicyGeneration(playerId) === "late-game-v6";
+}
+
 /**
  * The player IDs are part of the deterministic lobby schema, so profiles do
  * not need another save field or migration.
@@ -369,7 +435,15 @@ export interface AiUpgradeContext {
   bestShopScore: number;
   weakestBoardScore: number;
   bestAffordableSpellScore?: number;
+  /**
+   * Late-game generation: a profile that levels early keeps that tempo up to
+   * Tavern 4 but follows the standard curve to Tavern 5 and above.
+   */
+  standardTopTierCurve?: boolean;
 }
+
+/** First Tavern tier whose schedule no longer accepts an early offset. */
+export const AI_STANDARD_CURVE_FROM_TIER = 5;
 
 /**
  * Upgrade decisions compare the current shop with the current warband. This is
@@ -388,6 +462,7 @@ export function shouldAiUpgrade({
   bestShopScore,
   weakestBoardScore,
   bestAffordableSpellScore = Number.NEGATIVE_INFINITY,
+  standardTopTierCurve = false,
 }: AiUpgradeContext): boolean {
   if (tavernTier >= maximumTavernTier || gold < upgradeCost) {
     return false;
@@ -417,10 +492,16 @@ export function shouldAiUpgrade({
     weakestBoardScore >= 14 &&
     !shopHasImmediateUpgrade &&
     !spellHasImmediateValue;
+  // Rushing Tavern 5+ without the economy to refill the board loses more Health
+  // than the higher-tier offers recover; slower profiles keep their delay.
+  const roundOffset =
+    standardTopTierCurve && nextTier >= AI_STANDARD_CURVE_FROM_TIER
+      ? Math.max(0, profile.upgradeRoundOffset)
+      : profile.upgradeRoundOffset;
   const scheduledRound = Math.max(
     2,
     AI_BASE_TIER_UP_ROUND[nextTier] +
-      profile.upgradeRoundOffset -
+      roundOffset -
       (safeTierSixAcceleration ? 1 : 0),
   );
   if (round < scheduledRound) {
@@ -452,7 +533,7 @@ export function shouldAiUpgrade({
   }
   if (
     round === scheduledRound &&
-    profile.upgradeRoundOffset >= 0 &&
+    roundOffset >= 0 &&
     remainingGold < 3 &&
     hasImmediateSpend
   ) {

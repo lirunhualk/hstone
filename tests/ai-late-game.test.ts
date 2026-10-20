@@ -1,0 +1,369 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import { getMinionDefinition } from "../lib/game/content.ts";
+import {
+  AI_LIVE_POLICY_GENERATION,
+  getAiPolicyGeneration,
+  getAiStrategyProfile,
+  shouldAiUpgrade,
+  usesLateGameAiPolicy,
+  withAiPolicyGenerationOverrides,
+  type AiPolicyGeneration,
+} from "../lib/game/ai.ts";
+import {
+  createGame,
+  gameTransition,
+  scoreMinionForAi,
+  type BoardMinionInstance,
+  type GameState,
+  type PlayerState,
+} from "../lib/game/engine.ts";
+
+function minion(
+  definitionId: string,
+  instanceId: string,
+  overrides: Partial<BoardMinionInstance> = {},
+): BoardMinionInstance {
+  const definition = getMinionDefinition(definitionId);
+  return {
+    kind: "minion",
+    instanceId,
+    definitionId,
+    cardId: definition.cardId,
+    name: definition.name,
+    tier: definition.tier,
+    tribe: definition.tribe,
+    tribes: [...(definition.tribes ?? [])],
+    associatedTribes: [...(definition.associatedTribes ?? [])],
+    effectSupport: definition.effectSupport ?? "complete",
+    sellValue: definition.sellValue ?? 1,
+    attack: definition.attack,
+    health: definition.health,
+    golden: false,
+    taunt: definition.taunt === true,
+    divineShield: definition.divineShield === true,
+    reborn: definition.reborn === true,
+    stealth: definition.stealth === true,
+    poisonous: definition.poisonous === true,
+    venomous: definition.venomous === true,
+    windfury: definition.windfury === true,
+    cleave: definition.cleave === true,
+    alwaysAttacksLowestAttack: definition.alwaysAttacksLowestAttack === true,
+    description: definition.description,
+    effectCounters: {},
+    bloodGemAttack: 0,
+    bloodGemHealth: 0,
+    suppressedBloodGemAttack: 0,
+    suppressedBloodGemHealth: 0,
+    temporaryAttack: 0,
+    temporaryHealth: 0,
+    temporaryTaunt: false,
+    temporaryDivineShield: false,
+    temporaryVenomous: false,
+    temporaryCrabDeathrattles: 0,
+    temporaryGoldenCrabDeathrattles: 0,
+    crabDeathrattles: 0,
+    goldenCrabDeathrattles: 0,
+    grantsTripleReward: false,
+    poolCopies: 0,
+    attachments: [],
+    ...overrides,
+  };
+}
+
+function playerById(state: GameState, playerId = "player-1"): PlayerState {
+  const player = state.players.find((candidate) => candidate.id === playerId);
+  assert.ok(player);
+  return player;
+}
+
+/** One living Tavern 6 AI (player-1, balanced) against the idle human seat. */
+function lateRecruit(seed: number): { state: GameState; player: PlayerState } {
+  const state = createGame(seed);
+  state.round = 12;
+  state.lobbySystemsEnabled = false;
+  state.systemEventId = null;
+  state.pendingInteraction = null;
+  for (const player of state.players) {
+    player.alive = player.isHuman || player.id === "player-1";
+    player.health = player.alive ? 40 : 0;
+    player.armor = 0;
+    player.gold = 0;
+    player.board = [];
+    player.hand = [];
+    player.shop = [];
+    player.spellShop = null;
+    player.additionalSpellShop = [];
+    player.frozen = false;
+    player.lastOpponentId = undefined;
+  }
+  for (const definitionId of Object.keys(state.pool)) {
+    state.pool[definitionId] = 0;
+  }
+  const player = playerById(state);
+  player.tavernTier = 6;
+  return { state, player };
+}
+
+// Spent Battlecries and distinct tribes keep these fixtures free of pair,
+// synergy and growth credit, so each test isolates one late-game rule.
+const PLAIN_BODY_DEFINITIONS = [
+  "BG24_009",
+  "BG26_135",
+  "BG31_815",
+  "BG35_801",
+  "BG32_330",
+  "BG20_100",
+  "BG27_002",
+] as const;
+
+function plainBodies(
+  count: number,
+  stats: number,
+  excludedDefinitionId?: string,
+): BoardMinionInstance[] {
+  return PLAIN_BODY_DEFINITIONS.filter(
+    (definitionId) => definitionId !== excludedDefinitionId,
+  )
+    .slice(0, count)
+    .map((definitionId, index) =>
+      minion(definitionId, `plain-${index}`, { attack: stats, health: stats }),
+    );
+}
+
+function recruitWith(
+  state: GameState,
+  generation: AiPolicyGeneration,
+): PlayerState {
+  const transition = withAiPolicyGenerationOverrides(
+    new Map([["player-1", generation]]),
+    () => gameTransition(state, { type: "END_TURN" }),
+  );
+  assert.equal(transition.accepted, true);
+  return playerById(transition.state);
+}
+
+test("policy generation overrides are scoped, validated and restored", () => {
+  assert.equal(AI_LIVE_POLICY_GENERATION, "late-game-v6");
+  assert.equal(getAiPolicyGeneration("player-3"), "late-game-v6");
+  assert.equal(usesLateGameAiPolicy("player-3"), true);
+
+  const observed = withAiPolicyGenerationOverrides(
+    new Map([["player-3", "composition-v5"]]),
+    () => {
+      assert.equal(getAiPolicyGeneration("player-4"), "late-game-v6");
+      assert.throws(
+        () => withAiPolicyGenerationOverrides(new Map(), () => undefined),
+        /cannot be nested/,
+      );
+      return getAiPolicyGeneration("player-3");
+    },
+  );
+  assert.equal(observed, "composition-v5");
+  assert.equal(getAiPolicyGeneration("player-3"), "late-game-v6");
+
+  assert.throws(
+    () =>
+      withAiPolicyGenerationOverrides(
+        new Map([["seat-9", "composition-v5"]]),
+        () => undefined,
+      ),
+    /unknown seat/,
+  );
+  assert.throws(
+    () =>
+      withAiPolicyGenerationOverrides(
+        new Map([["player-1", "video-v4" as AiPolicyGeneration]]),
+        () => undefined,
+      ),
+    /unknown AI policy generation/,
+  );
+  assert.throws(
+    () => withAiPolicyGenerationOverrides(new Map(), async () => undefined),
+    /must be synchronous/,
+  );
+  assert.throws(
+    () =>
+      withAiPolicyGenerationOverrides(
+        new Map([["player-1", "composition-v5"]]),
+        () => {
+          throw new Error("candidate failed");
+        },
+      ),
+    /candidate failed/,
+  );
+  assert.equal(getAiPolicyGeneration("player-1"), "late-game-v6");
+});
+
+test("late AI values an undead offer at the army stats it receives on purchase", () => {
+  const setup = (armyBonus: number) => {
+    const { state, player } = lateRecruit(0xac300);
+    player.gold = 3;
+    player.undeadArmyAttackBonus = armyBonus;
+    player.undeadArmyHealthBonus = armyBonus;
+    player.board = plainBodies(7, 14);
+    player.shop = [minion("BG28_309", "offered-undead")];
+    return { state, player };
+  };
+
+  const { state, player } = setup(20);
+  const offer = player.shop[0];
+  const v5Score = withAiPolicyGenerationOverrides(
+    new Map([["player-1", "composition-v5"]]),
+    () => scoreMinionForAi(player, offer),
+  );
+  assert.ok(
+    scoreMinionForAi(player, offer) - v5Score >= 40,
+    "the +20/+20 army bonus is part of the offer's value",
+  );
+  const before = structuredClone(state);
+
+  const late = recruitWith(state, "late-game-v6");
+  const bought = late.board.find((card) => card.instanceId === "offered-undead");
+  assert.ok(bought, "the undead offer replaces a smaller plain body");
+  assert.deepEqual([bought.attack, bought.health], [25, 22]);
+  assert.equal(late.board.length, 7);
+  assert.deepEqual(state, before, "the transition must not mutate its input");
+
+  const legacy = recruitWith(setup(20).state, "composition-v5");
+  assert.equal(
+    legacy.board.some((card) => card.instanceId === "offered-undead"),
+    false,
+    "the previous generation judged the offer by its bare shop stats",
+  );
+  const noArmy = recruitWith(setup(0).state, "late-game-v6");
+  assert.equal(
+    noArmy.board.some((card) => card.instanceId === "offered-undead"),
+    false,
+    "without an army bonus the small offer stays in the Tavern",
+  );
+});
+
+test("late AI swaps in a slightly better held minion without a purchase margin", () => {
+  const setup = () => {
+    const { state, player } = lateRecruit(0xac301);
+    const held = minion("BG26_805", "held-beast", { attack: 16, health: 16 });
+    player.board = plainBodies(7, 15);
+    player.hand = [held];
+    return { state, player, held };
+  };
+  const { player, held } = setup();
+  const weakest = Math.min(
+    ...player.board.map((card) => scoreMinionForAi(player, card)),
+  );
+  const advantage = scoreMinionForAi(player, held) - weakest;
+  assert.ok(
+    advantage > 0 &&
+      advantage < getAiStrategyProfile("player-1").replacementMargin,
+    "fixture keeps the held card inside the old purchase margin",
+  );
+
+  const late = recruitWith(setup().state, "late-game-v6");
+  assert.equal(late.hand.length, 0);
+  assert.ok(late.board.some((card) => card.instanceId === "held-beast"));
+  assert.equal(late.board.length, 7);
+
+  const legacy = recruitWith(setup().state, "composition-v5");
+  assert.deepEqual(legacy.hand.map((card) => card.instanceId), ["held-beast"]);
+});
+
+test("late AI replaces spent tier-one filler with a current-tier card of similar score", () => {
+  const setup = () => {
+    const { state, player } = lateRecruit(0xac302);
+    player.gold = 3;
+    player.board = [
+      minion("BG26_135", "spent-filler", { attack: 9, health: 9 }),
+      ...plainBodies(6, 20, "BG26_135"),
+    ];
+    player.shop = [minion("BG35_123", "tier-five-offer")];
+    return { state, player };
+  };
+  const { player } = setup();
+  assert.ok(
+    scoreMinionForAi(player, player.shop[0]) <
+      scoreMinionForAi(player, player.board[0]),
+    "the offer is not better by raw per-card score",
+  );
+
+  const late = recruitWith(setup().state, "late-game-v6");
+  assert.ok(late.board.some((card) => card.instanceId === "tier-five-offer"));
+  assert.equal(late.board.some((card) => card.instanceId === "spent-filler"), false);
+  assert.equal(late.board.length, 7);
+
+  const legacy = recruitWith(setup().state, "composition-v5");
+  assert.ok(legacy.board.some((card) => card.instanceId === "spent-filler"));
+  assert.equal(
+    legacy.board.some((card) => card.instanceId === "tier-five-offer"),
+    false,
+  );
+});
+
+test("late AI fills an open slot with the current-tier card", () => {
+  const setup = () => {
+    const { state, player } = lateRecruit(0xac303);
+    player.gold = 3;
+    player.board = plainBodies(6, 20);
+    player.shop = [
+      minion("BG21_018", "tier-two-body", { attack: 10, health: 9 }),
+      minion("BG35_123", "tier-five-offer"),
+    ];
+    return { state, player };
+  };
+  const { player } = setup();
+  assert.ok(
+    scoreMinionForAi(player, player.shop[0]) >
+      scoreMinionForAi(player, player.shop[1]),
+    "the tier-two body has the higher raw score",
+  );
+
+  const late = recruitWith(setup().state, "late-game-v6");
+  assert.ok(late.board.some((card) => card.instanceId === "tier-five-offer"));
+  assert.equal(late.board.some((card) => card.instanceId === "tier-two-body"), false);
+
+  const legacy = recruitWith(setup().state, "composition-v5");
+  assert.ok(legacy.board.some((card) => card.instanceId === "tier-two-body"));
+});
+
+test("early-leveling profiles stop rushing Tavern 5 while slower profiles keep their delay", () => {
+  const context = (profileId: string, round: number, tavernTier: 3 | 4) => ({
+    profile: getAiStrategyProfile(profileId),
+    round,
+    tavernTier,
+    health: 30,
+    armor: 0,
+    gold: 10,
+    upgradeCost: 7,
+    boardSize: 7,
+    bestShopScore: 10,
+    weakestBoardScore: 20,
+  });
+  const powerLevel = "player-5";
+  assert.equal(getAiStrategyProfile(powerLevel).upgradeRoundOffset, -1);
+  assert.equal(shouldAiUpgrade(context(powerLevel, 8, 4)), true);
+  assert.equal(
+    shouldAiUpgrade({ ...context(powerLevel, 8, 4), standardTopTierCurve: true }),
+    false,
+  );
+  assert.equal(
+    shouldAiUpgrade({ ...context(powerLevel, 9, 4), standardTopTierCurve: true }),
+    true,
+  );
+  // Tavern 4 keeps the profile's early tempo.
+  assert.equal(
+    shouldAiUpgrade({ ...context(powerLevel, 5, 3), standardTopTierCurve: true }),
+    true,
+  );
+  const deathrattle = "player-7";
+  assert.equal(getAiStrategyProfile(deathrattle).upgradeRoundOffset, 1);
+  for (const standardTopTierCurve of [false, true]) {
+    assert.equal(
+      shouldAiUpgrade({ ...context(deathrattle, 9, 4), standardTopTierCurve }),
+      false,
+    );
+    assert.equal(
+      shouldAiUpgrade({ ...context(deathrattle, 10, 4), standardTopTierCurve }),
+      true,
+    );
+  }
+});

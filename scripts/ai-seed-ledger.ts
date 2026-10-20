@@ -170,6 +170,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       startSeed: 93_200_001,
       endSeed: 93_200_096,
     }),
+    Object.freeze({
+      id: "late-game-v6-development-94000001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 94_000_001,
+      endSeed: 94_600_040,
+      retirementReason: "late-game-v6-diagnostics-and-mixed-lobby-tuning",
+    }),
+    Object.freeze({
+      id: "late-game-v6-validation-95000001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 95_000_001,
+      endSeed: 95_000_200,
+      retirementReason: "completed-late-game-v6-mixed-lobby-validation",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

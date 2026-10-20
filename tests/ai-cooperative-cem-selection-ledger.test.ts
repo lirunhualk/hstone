@@ -111,7 +111,9 @@ test("ledger records training and rejected selection consumed while final remain
     AI_COOPERATIVE_CEM_SELECTION_RESULT.selectionSeeds.retirementReason,
   );
   assert.deepEqual(
-    AI_BENCHMARK_SEED_LEDGER.filter((entry) => entry.startSeed >= 93_010_001),
+    AI_BENCHMARK_SEED_LEDGER.filter(
+      (entry) => entry.startSeed >= 93_010_001 && entry.startSeed < 94_000_001,
+    ),
     [
       {
         id: "cooperative-cem-power-level-training-93010001-consumed-v1",
