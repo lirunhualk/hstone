@@ -848,15 +848,19 @@ export function assertAiCooperativeCemHistoricalSelectionEvidence(
   if (gunzipSync(compressed).toString("utf8") !== canonicalPayload) {
     throw new TypeError("selection evidence gzip does not contain its payload");
   }
+  const recompressed = gzipSync(Buffer.from(canonicalPayload, "utf8"), { level: 9 });
+  // zlib writes the host OS identifier at byte 9. The pinned blob digest
+  // still covers the original header, including that byte.
+  if (compressed.byteLength >= 10) {
+    recompressed[9] = compressed[9];
+  }
   if (
     compressed.byteLength < 10 ||
     compressed[4] !== 0 ||
     compressed[5] !== 0 ||
     compressed[6] !== 0 ||
     compressed[7] !== 0 ||
-    !Buffer.from(compressed).equals(
-      gzipSync(Buffer.from(canonicalPayload, "utf8"), { level: 9 }),
-    )
+    !Buffer.from(compressed).equals(recompressed)
   ) {
     throw new TypeError("selection evidence gzip is not deterministic level-9 mtime-0");
   }
