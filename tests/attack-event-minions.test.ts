@@ -187,6 +187,55 @@ function strikeWindow(
   );
 }
 
+test("cleave damage never consumes Venomous on a neighboring minion", () => {
+  for (const primaryShielded of [false, true]) {
+    const attacker = inertMinion("venomous-cleave", {
+      attack: 2,
+      cleave: true,
+      venomous: true,
+      windfury: true,
+    });
+    const primary = inertMinion("primary", {
+      attack: 1,
+      health: 12,
+      taunt: true,
+      divineShield: primaryShielded,
+    });
+    const neighbor = inertMinion("neighbor", { health: 12 });
+    const { battle } = runCombat(
+      0x372,
+      [attacker, inertMinion("friendly-1"), inertMinion("friendly-2")],
+      [neighbor, primary],
+    );
+    const firstStrike = strikeWindow(battle, attacker.instanceId);
+    const splash = firstStrike.find(
+      ({ type, actorInstanceId, targetInstanceId }) =>
+        type === "damage" &&
+        actorInstanceId === attacker.instanceId &&
+        targetInstanceId === neighbor.instanceId,
+    );
+    assert.equal(splash?.minion?.health, 10);
+    assert.equal(splash?.actorMinion?.venomous, primaryShielded);
+
+    if (primaryShielded) {
+      assert.ok(
+        firstStrike.some(
+          ({ type, targetInstanceId }) =>
+            type === "shieldBroken" && targetInstanceId === primary.instanceId,
+        ),
+      );
+    }
+    const directDamage = battle.events.find(
+      ({ type, actorInstanceId, targetInstanceId }) =>
+        type === "damage" &&
+        actorInstanceId === attacker.instanceId &&
+        targetInstanceId === primary.instanceId,
+    );
+    assert.equal(directDamage?.minion?.health, 0);
+    assert.equal(directDamage?.actorMinion?.venomous, false);
+  }
+});
+
 test("the five attack-event minions map the exact fixed-build normal and Golden rules", () => {
   const rallier = getMinionDefinition("BG29_816");
   assert.deepEqual(

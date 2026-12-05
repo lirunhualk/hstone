@@ -223,6 +223,7 @@ __marimo__/
 # Local web game dependencies and build artifacts
 /node_modules/
 /.next/
+/out/
 /.vinext/
 /dist/
 /.wrangler/

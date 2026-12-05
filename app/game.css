@@ -6805,6 +6805,21 @@ button.battle-log-event[aria-current="step"] {
   line-height: 1.2;
 }
 
+.modal .official-release {
+  margin: 0 auto 16px;
+  font-size: 13px;
+}
+
+.official-release a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+.official-release a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .initial-health-setting {
   width: min(390px, 100%);
   margin: 0 auto 18px;

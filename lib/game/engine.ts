@@ -33521,6 +33521,7 @@ function performAttackStrike(
       attackDamage,
       attackerPoisonous,
       true,
+      false, // Cleave does not apply or consume Venomous.
     );
     if (observation) {
       damageObservations.push(observation);

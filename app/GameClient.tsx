@@ -3393,6 +3393,8 @@ function DiscoverPresentationCard({
   );
 }
 
+const PAGES_BASE_PATH = process.env.NEXT_PUBLIC_PAGES_BASE_PATH;
+
 function CardArtwork({
   unit,
   kind,
@@ -3416,7 +3418,10 @@ function CardArtwork({
         : [portraitLocal, portraitRemote];
   const [sourceIndex, setSourceIndex] = useState(0);
 
-  const source = sources[sourceIndex];
+  const availableSources = PAGES_BASE_PATH === undefined
+    ? sources
+    : sources.filter((source) => source.startsWith("https://"));
+  const source = availableSources[sourceIndex];
   return (
     <span
       className={`${kind === "detail" ? "detail-art" : "card-art"}${
@@ -8824,7 +8829,7 @@ export default function GameClient() {
               .map((tribe) => TRIBE_NAMES[tribe])
               .join("、")}`}
           >
-            第 {game.round} 回合 · 36.0.3 · 本局 {game.activeTribes.length} 种族
+            第 {game.round} 回合 · 本地 36.0.3 · 本局 {game.activeTribes.length} 种族
           </small>
         </div>
         <span className="phase-pill">{phaseLabel(game.phase)}</span>
@@ -11359,7 +11364,7 @@ export default function GameClient() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className="combat-start-emblem"
-                  src="/ui/battle-crossed-weapons.webp"
+                  src={`${PAGES_BASE_PATH ?? ""}/ui/battle-crossed-weapons.webp`}
                   alt=""
                   draggable={false}
                 />
@@ -13533,7 +13538,7 @@ export default function GameClient() {
             </p>
             <div className="modal-features">
               <span>8 人战局</span>
-              <span>36.0.3 · 237 随从 · 65 法术数据</span>
+              <span>本地 36.0.3 · 237 随从 · 65 酒馆法术</span>
               <span>每局开放 5 个种族</span>
               <span>开局 4 选 1 英雄</span>
               <span>第 6 / 9 回合符文选择</span>
@@ -13542,6 +13547,17 @@ export default function GameClient() {
               <span>三连奖励与发现</span>
               <span>磁力吸附</span>
             </div>
+            <p className="official-release">
+              <a
+                href="https://hs.blizzard.cn/news/24315645/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                国服 37.2 · 第 15 赛季「扭曲帝国」
+              </a>
+              {" · "}
+              <time dateTime="2026-12-02">2026 年 12 月 2 日上线</time>
+            </p>
             <InitialHealthControl
               value={initialHealthInput}
               onChange={setInitialHealthInput}
