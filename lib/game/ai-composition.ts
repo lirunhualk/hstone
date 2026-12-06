@@ -1,5 +1,6 @@
 import { getAiStrategyProfile } from "./ai.ts";
 import { getMinionDefinition, TRIBE_NAMES } from "./content.ts";
+import { FROSTLAMP_KINDLING_SPELL_ID } from "./frostlamp-season.ts";
 import { getTrinketDefinition } from "./lobby-systems.ts";
 import type {
   BloodGemBonusKeyword, BoardMinionInstance, MagneticAttachment,
@@ -184,6 +185,37 @@ export function aiCompositionValue(
   const edible = player.shop.filter((offer) => !boardIds.has(offer.instanceId))
     .map((offer) => ({ attack: offer.attack, health: offer.health }));
   let growth = 0;
+  const spellSources = sources.filter(({ definition }) =>
+    definition.id === "frostlamp-night-navigator" ||
+    definition.id === "frostlamp-ember-mechanic");
+  if (spellSources.length > 0) {
+    // Count held spells, at most one current purchase, and a conservative
+    // spending window. Cap the total so engines cannot assume perfect rolls.
+    const heldSpells = player.hand.filter((card) => card.kind === "tavernSpell").length;
+    const canBuySpell = [player.spellShop, ...player.additionalSpellShop].some((spell) =>
+      spell !== null && (player.freeTavernSpellPurchases > 0 ||
+        spell.cost <= player.gold + player.nextTavernSpellDiscount));
+    const projectedSpend = Math.max(player.gold, player.maxGold / 2);
+    let generatedKindling = 0;
+    for (const { source, definition, scale } of spellSources) {
+      const threshold = definition.afterGoldSpent?.threshold;
+      if (threshold) {
+        generatedKindling += Math.floor((projectedSpend +
+          counter(source, "goldSpendProgress")) / threshold) * scale;
+      }
+    }
+    const projectedCasts = Math.min(3, heldSpells + Number(canBuySpell) + generatedKindling);
+    growth += Math.min(generatedKindling, projectedCasts) * 3;
+    for (const { source, definition, scale } of spellSources) {
+      const sourceIndex = board.indexOf(source);
+      for (const effect of definition.afterTavernSpellCast ?? []) {
+        if (effect.kind !== "buff") continue;
+        const targets = effect.target === "allFriendly" ? board.length :
+          Number(sourceIndex > 0) + Number(sourceIndex + 1 < board.length);
+        growth += targets * (effect.attack + effect.health) * scale * projectedCasts;
+      }
+    }
+  }
   const resource = (count: number, value: number) => {
     const gained = Math.min(handSpace, count);
     handSpace -= gained;
@@ -294,19 +326,26 @@ export function aiCompositionValue(
     deathrattleSupportValue(player, board, deathrattleExtra));
 }
 
-/** Immediate missing-keyword access; already-played Battlecries earn no credit. */
+/** Immediate resources from Battlecries that are still available to play. */
 export function aiCompositionOnPlayValue(
   player: PlayerState, minion: BoardMinionInstance,
   board: readonly BoardMinionInstance[] = player.board,
 ): number {
-  if (player.tavernTier < 4 || player.board.some((target) =>
-    target.instanceId === minion.instanceId)) return 0;
+  if (player.board.some((target) => target.instanceId === minion.instanceId) ||
+    (player.tavernTier < 4 && minion.definitionId !== "frostlamp-pass-quartermaster")) return 0;
   let space = 10 - player.hand.filter((card) => card.instanceId !== minion.instanceId).length;
   const keywords = new Set(player.hand.flatMap((card) =>
     card.kind === "bloodGem" && card.bonusKeyword ? [card.bonusKeyword] : []));
   let value = 0;
-  for (const { definition } of components(minion)) {
+  for (const { definition, scale } of components(minion)) {
     for (const effect of definition.battlecry ?? []) {
+      if (space > 0 && effect.kind === "gainTavernSpell" &&
+        effect.definitionId === FROSTLAMP_KINDLING_SPELL_ID) {
+        const gained = Math.min(space, effect.count * (effect.goldenMode === "doubleCount" ? scale : 1));
+        value += gained * 3;
+        space -= gained;
+        continue;
+      }
       if (effect.kind !== "gainBloodGems" || effect.count <= 0 || space <= 0) continue;
       if (effect.bonusKeyword && !keywords.has(effect.bonusKeyword)) {
         value += keywordGemValue(player, board, effect.bonusKeyword);

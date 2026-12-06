@@ -22,6 +22,7 @@ import {
   ACTIVE_TRINKET_DEFINITIONS,
   areOwnedTrinketDefinitionIdsValid,
   areTrinketOfferCandidatesValid,
+  FROSTLAMP_KINDLING_SPELL_ID,
   GREATER_TRINKET_ROUND,
   HERO_POWER_COUNTER_KEYS,
   HELPFUL_REFRESH_LABELS,
@@ -59,6 +60,7 @@ import {
   isSystemTavernSpellDefinitionId,
   isTrinketDefinitionId,
   tavernSpellCanTargetShop,
+  tavernSpellDefinitionsForSeason,
   tavernSpellNeedsTarget,
   tavernSpellPurchaseCurrency,
   spellcraftNeedsTarget,
@@ -94,6 +96,8 @@ import {
   FROSTLAMP_BONUS_ROUNDS,
   FROSTLAMP_MINION_DEFINITIONS,
   FROSTLAMP_SEASON_ID,
+  FROSTLAMP_V1_SEASON_ID,
+  isFrostlampSeason,
 } from "../lib/game/frostlamp-season";
 import { isTierThreeDarkmoonPrizeDefinitionId } from "../lib/game/darkmoon-prizes";
 import {
@@ -224,9 +228,10 @@ const INITIAL_SEED = 0x53544152;
 const BOARD_LIMIT = 7;
 const MOUSE_DRAG_THRESHOLD_PX = 8;
 const TOUCH_DRAG_THRESHOLD_PX = 12;
-const TAVERN_SPELL_DEFINITION_IDS = new Set(
-  TAVERN_SPELL_DEFINITIONS.map((definition) => definition.id),
-);
+const TAVERN_SPELL_DEFINITION_IDS = new Set([
+  FROSTLAMP_KINDLING_SPELL_ID,
+  ...TAVERN_SPELL_DEFINITIONS.map((definition) => definition.id),
+]);
 const VALID_HERO_POWER_COUNTER_KEYS = new Set<string>(
   Object.values(HERO_POWER_COUNTER_KEYS),
 );
@@ -955,20 +960,19 @@ function isPendingCardPlayedEvent(value: unknown): boolean {
 
 function isTavernSpellPool(
   value: unknown,
+  season: GameState["season"],
 ): value is Record<string, number> {
   if (!isRecord(value)) {
     return false;
   }
+  const definitions = tavernSpellDefinitionsForSeason(season);
   const entries = Object.entries(value);
   return (
-    entries.length === TAVERN_SPELL_DEFINITION_IDS.size &&
-    entries.every(
-      ([definitionId, copies]) =>
-        TAVERN_SPELL_DEFINITION_IDS.has(definitionId) &&
-        typeof copies === "number" &&
-        Number.isInteger(copies) &&
-        copies >= 0,
-    ) &&
+    entries.length === definitions.length &&
+    definitions.every(({ id }) => {
+      const copies = value[id];
+      return typeof copies === "number" && Number.isInteger(copies) && copies >= 0;
+    }) &&
     entries.some(([, copies]) => (copies as number) > 0)
   );
 }
@@ -2040,7 +2044,7 @@ function isGameState(value: unknown): value is GameState {
       ? typeof candidate.systemEventId === "string" &&
         isSystemEventDefinitionId(candidate.systemEventId)
       : candidate.systemEventId === null) &&
-    isTavernSpellPool(candidate.spellPool) &&
+    isTavernSpellPool(candidate.spellPool, candidate.season) &&
     isHumanScoutingReports(candidate.humanScoutingReports) &&
     isPersistedActiveTribes(
       candidate.activeTribes,
@@ -3401,15 +3405,18 @@ function DiscoverPresentationCard({
 const PAGES_BASE_PATH = process.env.NEXT_PUBLIC_PAGES_BASE_PATH;
 
 const FROSTLAMP_SEASON_NAME = "霜灯旅季";
-const FROSTLAMP_BONUS_RULE = `第 ${FROSTLAMP_BONUS_ROUNDS.join("、")} 回合开始时，所有存活玩家额外获得 1 枚当回合金币。`;
-const FROSTLAMP_ARTWORK: Readonly<
-  Partial<Record<string, { glyph: string; hue: number }>>
-> = {
-  "frostlamp-snow-courier": { glyph: "信", hue: 198 },
-  "frostlamp-lodge-warden": { glyph: "守", hue: 159 },
-  "frostlamp-hearth-accountant": { glyph: "账", hue: 32 },
-  "frostlamp-lantern-guide": { glyph: "灯", hue: 267 },
-};
+const FROSTLAMP_BONUS_RULE = `第 ${FROSTLAMP_BONUS_ROUNDS.join("、")} 回合开始时，每名存活玩家额外获得 1 枚当回合金币。`;
+const FROSTLAMP_KINDLING_RULE = "这两回合开始时，手牌有空位还会获得 1 张引灯火种。";
+const FROSTLAMP_ARTWORK = new Map<string, { glyph: string; hue: number }>([
+  ["frostlamp-snow-courier", { glyph: "信", hue: 198 }],
+  ["frostlamp-lodge-warden", { glyph: "守", hue: 159 }],
+  ["frostlamp-hearth-accountant", { glyph: "账", hue: 32 }],
+  ["frostlamp-lantern-guide", { glyph: "灯", hue: 267 }],
+  ["frostlamp-pass-quartermaster", { glyph: "补", hue: 154 }],
+  ["frostlamp-ember-mechanic", { glyph: "修", hue: 19 }],
+  ["frostlamp-night-navigator", { glyph: "航", hue: 230 }],
+  [FROSTLAMP_KINDLING_SPELL_ID, { glyph: "火", hue: 43 }],
+]);
 
 function CardArtwork({
   unit,
@@ -3418,25 +3425,10 @@ function CardArtwork({
   unit: { cardId: string; name: string };
   kind: "portrait" | "detail";
 }) {
-  const [sourceIndex, setSourceIndex] = useState(0);
-  const frostlampCard = FROSTLAMP_MINION_DEFINITIONS.find(
-    (definition) =>
-      unit.cardId === definition.cardId || unit.cardId === definition.goldenCardId,
-  );
-  const frostlampArt = frostlampCard && FROSTLAMP_ARTWORK[frostlampCard.cardId];
-  if (frostlampArt) {
-    return (
-      <span
-        className={`${kind === "detail" ? "detail-art" : "card-art"} frostlamp-card-art`}
-        style={{ "--frostlamp-art-hue": frostlampArt.hue } as CSSProperties}
-        aria-hidden="true"
-      >
-        <span>{frostlampArt.glyph}</span>
-      </span>
-    );
-  }
-
   const cardId = encodeURIComponent(unit.cardId);
+  const [artLoad, setArtLoad] = useState<{ cardId: string; sourceIndex: number }>();
+  const sourceIndex = artLoad?.cardId === cardId ? artLoad.sourceIndex : 0;
+  const frostlampArt = FROSTLAMP_ARTWORK.get(unit.cardId);
   const portraitLocal = `/card-art/portraits/${cardId}.webp`;
   const portraitRemote = `https://art.hearthstonejson.com/v1/256x/${cardId}.webp`;
   const renderLocal = `/card-art/renders/zhCN/${cardId}.png`;
@@ -3450,16 +3442,21 @@ function CardArtwork({
       : preferRemote
         ? [portraitRemote, portraitLocal]
         : [portraitLocal, portraitRemote];
-  const availableSources = PAGES_BASE_PATH === undefined
-    ? sources
-    : sources.filter((source) => source.startsWith("https://"));
+  const availableSources = frostlampArt
+    ? [`${PAGES_BASE_PATH ?? ""}/season-art/${cardId}.webp`]
+    : PAGES_BASE_PATH === undefined
+      ? sources
+      : sources.filter((source) => source.startsWith("https://"));
   const source = availableSources[sourceIndex];
   return (
     <span
       className={`${kind === "detail" ? "detail-art" : "card-art"}${
         source ? " has-image" : ""
-      }`}
+      }${frostlampArt ? " frostlamp-card-art" : ""}`}
       data-fallback={unit.name}
+      style={frostlampArt
+        ? { "--frostlamp-art-hue": frostlampArt.hue } as CSSProperties
+        : undefined}
     >
       {source ? (
         // A plain img is required for the preferred source -> fallback chain.
@@ -3469,8 +3466,10 @@ function CardArtwork({
           alt={kind === "detail" ? `${unit.name}卡牌图` : ""}
           draggable={false}
           loading={kind === "detail" ? "eager" : "lazy"}
-          onError={() => setSourceIndex((index) => index + 1)}
+          onError={() => setArtLoad({ cardId, sourceIndex: sourceIndex + 1 })}
         />
+      ) : frostlampArt ? (
+        <span aria-hidden="true">{frostlampArt.glyph}</span>
       ) : (
         <span className="art-fallback">{unit.name}</span>
       )}
@@ -8822,10 +8821,15 @@ export default function GameClient() {
     : recruitEntryPresentation?.maxGold ?? defaultGoldCapacity;
   const goldPipCount = Math.min(12, Math.max(0, displayedGoldCapacity));
   const goldRefillActive = recruitEntryStage === "goldRefill";
-  const isFrostlampSeason = game.season === FROSTLAMP_SEASON_ID;
-  const seasonLabel = isFrostlampSeason ? FROSTLAMP_SEASON_NAME : "经典卡池";
+  const usesFrostlampRules = isFrostlampSeason(game.season);
+  const seasonLabel = game.season === FROSTLAMP_V1_SEASON_ID
+    ? `${FROSTLAMP_SEASON_NAME}初版`
+    : usesFrostlampRules ? FROSTLAMP_SEASON_NAME : "经典卡池";
+  const seasonRule = game.season === FROSTLAMP_SEASON_ID
+    ? FROSTLAMP_BONUS_RULE + FROSTLAMP_KINDLING_RULE
+    : FROSTLAMP_BONUS_RULE;
   const hasFrostlampBonus =
-    isFrostlampSeason &&
+    usesFrostlampRules &&
     game.phase === "recruit" &&
     FROSTLAMP_BONUS_ROUNDS.some((round) => round === game.round);
 
@@ -8961,7 +8965,7 @@ export default function GameClient() {
           data-stat="gold"
           data-testid="human-gold"
         >
-          <small title={isFrostlampSeason ? FROSTLAMP_BONUS_RULE : undefined}>
+          <small title={usesFrostlampRules ? seasonRule : undefined}>
             {hasFrostlampBonus ? "金币 · 赛季 +1" : "金币"}
           </small>
           <strong>
@@ -13591,7 +13595,9 @@ export default function GameClient() {
             </div>
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
-              酒馆新增 {FROSTLAMP_MINION_DEFINITIONS.length} 张中立随从。{FROSTLAMP_BONUS_RULE}
+              酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
+              {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
+              利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>
             <InitialHealthControl
               value={initialHealthInput}

@@ -1,13 +1,13 @@
 import type { GameState, PlayerState } from "./types.ts";
 import {
   FROSTLAMP_BONUS_ROUNDS,
-  FROSTLAMP_SEASON_ID,
+  isFrostlampSeason,
 } from "./frostlamp-season.ts";
 import { getSystemEventDefinition } from "./lobby-systems.ts";
 
 export function baseRecruitGoldForRound(state: GameState): number {
   const bonusGold =
-    state.season === FROSTLAMP_SEASON_ID &&
+    isFrostlampSeason(state.season) &&
     FROSTLAMP_BONUS_ROUNDS.some((round) => round === state.round)
       ? 1
       : 0;

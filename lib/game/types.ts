@@ -1,4 +1,4 @@
-import type { FROSTLAMP_SEASON_ID } from "./frostlamp-season.ts";
+import type { FrostlampSeasonId } from "./frostlamp-season.ts";
 
 export type PlayerId = string;
 
@@ -1599,6 +1599,7 @@ export type TavernSpellEffect =
   | "recruitTrainee"
   | "gainOneGold"
   | "tavernDishBanana"
+  | "frostlampKindling"
   | "themApples"
   | "chefsChoice"
   | "hastyExcavation"
@@ -2435,7 +2436,7 @@ export interface GameState {
   /** Invalidates local saves when the roster or its mechanics change. */
   contentVersion: string;
   /** Absent in classic games and saves made before seasons were introduced. */
-  season?: typeof FROSTLAMP_SEASON_ID;
+  season?: FrostlampSeasonId;
   /** Shared starting Health selected before this eight-player lobby began. */
   initialHealth: number;
   /** New games use official-style lobby systems; migrated runs stay legacy. */

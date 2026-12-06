@@ -1,10 +1,33 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 
 import { createGame, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
-import { FROSTLAMP_MINION_DEFINITIONS, FROSTLAMP_SEASON_ID } from "../lib/game/frostlamp-season.ts";
+import {
+  FROSTLAMP_MINION_DEFINITIONS,
+  FROSTLAMP_KINDLING_SPELL_ID,
+  FROSTLAMP_SEASON_ID,
+  FROSTLAMP_V1_SEASON_ID,
+} from "../lib/game/frostlamp-season.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { GameState } from "../lib/game/types.ts";
+
+const PASS_QUARTERMASTER_ID = "frostlamp-pass-quartermaster";
+const EMBER_MECHANIC_ID = "frostlamp-ember-mechanic";
+const NIGHT_NAVIGATOR_ID = "frostlamp-night-navigator";
+
+test("each original Frostlamp card has bundled WebP artwork", () => {
+  const cardIds = [
+    ...FROSTLAMP_MINION_DEFINITIONS.map((definition) => definition.cardId),
+    FROSTLAMP_KINDLING_SPELL_ID,
+  ];
+  for (const cardId of cardIds) {
+    const path = new URL(`../public/season-art/${cardId}.webp`, import.meta.url);
+    const art = readFileSync(path);
+    assert.equal(art.toString("ascii", 0, 4), "RIFF", cardId);
+    assert.equal(art.toString("ascii", 8, 12), "WEBP", cardId);
+  }
+});
 
 function restoreSave(state: GameState): GameState {
   const restored = normalizePersistedGameState(JSON.parse(JSON.stringify(state)));
@@ -16,16 +39,37 @@ function beforeRecruit(state: GameState, round: number): GameState {
   return { ...state, round: round - 1, phase: "combat" };
 }
 
-function buyAndPlayMinion(state: GameState, definitionId: string, boardIndex?: number): GameState {
+function buyMinion(state: GameState, definitionId: string): GameState {
   const human = state.players[0];
   human.shop = [];
   state.pool = { [definitionId]: 1 };
   const refreshed = gameReducer(state, { type: "REFRESH_SHOP" });
   assert.equal(refreshed.players[0].shop[0]?.definitionId, definitionId);
-  const bought = gameReducer(refreshed, { type: "BUY_MINION", shopIndex: 0 });
-  const card = bought.players[0].hand.find((entry) => entry.definitionId === definitionId);
+  return gameReducer(refreshed, { type: "BUY_MINION", shopIndex: 0 });
+}
+
+function playMinion(state: GameState, definitionId: string, boardIndex?: number): GameState {
+  const card = state.players[0].hand.find((entry) => entry.definitionId === definitionId);
   assert.ok(card);
-  return gameReducer(bought, { type: "PLAY_HAND_CARD", cardInstanceId: card.instanceId, boardIndex });
+  return gameReducer(state, { type: "PLAY_HAND_CARD", cardInstanceId: card.instanceId, boardIndex });
+}
+
+function buyAndPlayMinion(state: GameState, definitionId: string, boardIndex?: number): GameState {
+  return playMinion(buyMinion(state, definitionId), definitionId, boardIndex);
+}
+
+function kindlingInHand(state: GameState) {
+  return state.players[0].hand.filter((card) => card.definitionId === FROSTLAMP_KINDLING_SPELL_ID);
+}
+
+function castKindling(state: GameState, targetInstanceId: string): GameState {
+  const [kindling] = kindlingInHand(state);
+  assert.ok(kindling);
+  return gameReducer(state, {
+    type: "CAST_TAVERN_SPELL",
+    cardInstanceId: kindling.instanceId,
+    targetInstanceId,
+  });
 }
 
 test("new lobbies opt into Frostlamp without altering their normal hero selection", () => {
@@ -49,10 +93,10 @@ test("new lobbies opt into Frostlamp without altering their normal hero selectio
   assert.equal(recruit.pendingInteraction, null);
 });
 
-test("Frostlamp adds four originals to the shared pool at their tavern tiers", () => {
+test("the first Frostlamp pool keeps its four originals at their tavern tiers", () => {
   const legacy = createGame(0x51306);
-  const seasonal = createGame(0x51306, undefined, FROSTLAMP_SEASON_ID);
-  const definitions = FROSTLAMP_MINION_DEFINITIONS;
+  const seasonal = createGame(0x51306, undefined, FROSTLAMP_V1_SEASON_ID);
+  const definitions = FROSTLAMP_MINION_DEFINITIONS.filter(({ id }) => Object.hasOwn(seasonal.pool, id));
   assert.deepEqual(definitions.map((definition) => definition.tier), [2, 3, 4, 5]);
   assert.equal(new Set(definitions.map((definition) => definition.id)).size, 4);
   for (const definition of definitions) {
@@ -78,6 +122,111 @@ test("Frostlamp adds four originals to the shared pool at their tavern tiers", (
   const emptyId = definitions[0].id;
   seasonal.pool[emptyId] = 0;
   assert.deepEqual(restoreSave(seasonal).pool, seasonal.pool);
+});
+
+test("the second Frostlamp pool expands minions and spells and respects available tribes", () => {
+  const [quartermaster, mechanic, navigator] = [
+    PASS_QUARTERMASTER_ID, EMBER_MECHANIC_ID, NIGHT_NAVIGATOR_ID,
+  ].map((id) => FROSTLAMP_MINION_DEFINITIONS.find((definition) => definition.id === id));
+  assert.ok(quartermaster && mechanic && navigator);
+  assert.deepEqual([quartermaster.tier, mechanic.tier, navigator.tier], [3, 4, 6]);
+  assert.deepEqual([quartermaster.tribe, mechanic.tribe, navigator.tribe], ["neutral", "mech", "neutral"]);
+
+  const expanded = createGame(0x5130d, undefined, FROSTLAMP_SEASON_ID);
+  const withoutMechs = createGame(0x51311, undefined, FROSTLAMP_SEASON_ID);
+  assert.ok(expanded.activeTribes.includes("mech"));
+  assert.ok(!withoutMechs.activeTribes.includes("mech"));
+  for (const { id } of [quartermaster, mechanic, navigator]) {
+    assert.ok(expanded.pool[id] > 0);
+    assert.equal(withoutMechs.pool[id] > 0, id !== EMBER_MECHANIC_ID);
+  }
+  assert.ok(expanded.spellPool[FROSTLAMP_KINDLING_SPELL_ID] > 0);
+  assert.ok(withoutMechs.spellPool[FROSTLAMP_KINDLING_SPELL_ID] > 0);
+});
+
+test("Kindling enters the ordinary tavern at tier three and only buffs friendly minions", () => {
+  const state = createGame(0x5130e, undefined, FROSTLAMP_SEASON_ID);
+  state.players[0].tavernTier = 2;
+  state.players[0].gold = 20;
+  const withTarget = buyAndPlayMinion(state, "BG24_715");
+  withTarget.players[0].spellShop = null;
+  withTarget.spellPool = { [FROSTLAMP_KINDLING_SPELL_ID]: 1 };
+
+  const tooEarly = gameReducer(withTarget, { type: "REFRESH_SHOP" });
+  assert.equal(tooEarly.players[0].spellShop, null);
+  assert.equal(tooEarly.spellPool[FROSTLAMP_KINDLING_SPELL_ID], 1);
+
+  tooEarly.players[0].tavernTier = 3;
+  const offered = gameReducer(tooEarly, { type: "REFRESH_SHOP" });
+  const spell = offered.players[0].spellShop;
+  assert.equal(spell?.definitionId, FROSTLAMP_KINDLING_SPELL_ID);
+  assert.equal(offered.spellPool[FROSTLAMP_KINDLING_SPELL_ID], 0);
+  const bought = gameReducer(offered, { type: "BUY_TAVERN_SPELL", spellInstanceId: spell.instanceId });
+  assert.equal(bought.players[0].gold, offered.players[0].gold - 1);
+  assert.deepEqual(kindlingInHand(bought).map((card) => card.instanceId), [spell.instanceId]);
+  assert.equal(bought.spellPool[FROSTLAMP_KINDLING_SPELL_ID], 1);
+
+  assert.equal(castKindling(bought, bought.players[1].shop[0].instanceId), bought);
+  const cast = castKindling(bought, bought.players[0].board[0].instanceId);
+  assert.equal(kindlingInHand(cast).length, 0);
+  assert.equal(cast.players[0].tavernSpellsCast, 1);
+  assert.equal(cast.players[0].gold, bought.players[0].gold);
+  assert.deepEqual([cast.players[0].board[0].attack, cast.players[0].board[0].health], [3, 3]);
+});
+
+test("Quartermaster supplies Kindling and each cast grows the Mechanic and Navigator board", () => {
+  const state = createGame(0x5130f, undefined, FROSTLAMP_SEASON_ID);
+  state.players[0].tavernTier = 6;
+  state.players[0].gold = 30;
+  const withScout = buyAndPlayMinion(state, "BG24_715");
+  const withMechanic = buyAndPlayMinion(withScout, EMBER_MECHANIC_ID);
+  const withQuartermaster = buyAndPlayMinion(withMechanic, PASS_QUARTERMASTER_ID);
+  assert.equal(kindlingInHand(withQuartermaster).length, 1);
+  const party = buyAndPlayMinion(withQuartermaster, NIGHT_NAVIGATOR_ID);
+  const scoutId = party.players[0].board[0].instanceId;
+
+  let recruit = castKindling(party, scoutId);
+  assert.equal(kindlingInHand(recruit).length, 0);
+  assert.deepEqual(
+    recruit.players[0].board.map((minion) => [minion.attack, minion.health]),
+    [[4, 6], [5, 6], [4, 7], [8, 10]],
+  );
+
+  for (let refresh = 1; refresh <= 5; refresh += 1) {
+    recruit = gameReducer(recruit, { type: "REFRESH_SHOP" });
+    assert.equal(kindlingInHand(recruit).length, refresh === 5 ? 1 : 0);
+  }
+  const navigatorId = recruit.players[0].board[3].instanceId;
+  const second = castKindling(recruit, navigatorId);
+  assert.equal(second.players[0].tavernSpellsCast, 2);
+  assert.deepEqual(
+    second.players[0].board.map((minion) => [minion.attack, minion.health]),
+    [[5, 9], [6, 7], [5, 10], [11, 13]],
+  );
+});
+
+test("a Golden Night Navigator earns two Kindlings per five gold and doubles the warband buff", () => {
+  const state = createGame(0x51310, undefined, FROSTLAMP_SEASON_ID);
+  state.players[0].tavernTier = 6;
+  state.players[0].gold = 50;
+  const withScout = buyAndPlayMinion(state, "BG24_715");
+  const first = buyMinion(withScout, NIGHT_NAVIGATOR_ID);
+  const second = buyMinion(first, NIGHT_NAVIGATOR_ID);
+  const third = buyMinion(second, NIGHT_NAVIGATOR_ID);
+  let party = playMinion(third, NIGHT_NAVIGATOR_ID);
+  assert.equal(party.players[0].board[1].golden, true);
+  assert.equal(kindlingInHand(party).length, 0);
+
+  for (let refresh = 1; refresh <= 5; refresh += 1) {
+    party = gameReducer(party, { type: "REFRESH_SHOP" });
+    assert.equal(kindlingInHand(party).length, refresh === 5 ? 2 : 0);
+  }
+  const cast = castKindling(party, party.players[0].board[0].instanceId);
+  assert.equal(kindlingInHand(cast).length, 1);
+  assert.deepEqual(
+    cast.players[0].board.map((minion) => [minion.attack, minion.health]),
+    [[5, 5], [16, 20]],
+  );
 });
 
 test("Snow Courier buffs exactly its adjacent board positions when played", () => {
@@ -175,35 +324,46 @@ test("Lodge Warden gives its surviving ally health for combat only", () => {
   assert.equal(combat.players[0].board[1].health, ally.health);
 });
 
-test("Frostlamp gives each living player one recruit gold in rounds four and seven", () => {
+test("rounds four and seven grant one gold and a Kindling to each eligible player", () => {
   for (const round of [3, 4, 5, 6, 7, 8]) {
     const state = beforeRecruit(createGame(0x51302, undefined, FROSTLAMP_SEASON_ID), round);
     const eliminated = state.players[7];
     eliminated.alive = false;
     eliminated.health = 0;
     eliminated.gold = 2;
+    const fullPlayer = state.players[2];
+    const fillCard = fullPlayer.spellShop;
+    assert.ok(fillCard);
+    fullPlayer.hand = Array.from({ length: 10 }, (_, index) => ({ ...fillCard, instanceId: `full-${index}` }));
     state.players[1].pendingNextTurnGold = 2;
 
     const recruit = gameReducer(state, { type: "CONTINUE" });
-    const seasonGold = round === 4 || round === 7 ? 1 : 0;
+    const seasonBonus = round === 4 || round === 7 ? 1 : 0;
 
     assert.equal(recruit.round, round);
     assert.equal(recruit.phase, "recruit");
     for (const [index, player] of recruit.players.entries()) {
       const expected = player.alive
-        ? round + 2 + seasonGold + (index === 1 ? 2 : 0)
+        ? round + 2 + seasonBonus + (index === 1 ? 2 : 0)
         : eliminated.gold;
       assert.equal(player.gold, expected, `round ${round}, player ${player.id}`);
       assert.equal(player.maxGold, 10);
       assert.equal(player.pendingNextTurnGold, 0);
+      assert.equal(
+        player.hand.filter((card) => card.definitionId === FROSTLAMP_KINDLING_SPELL_ID).length,
+        player.alive && player.id !== fullPlayer.id ? seasonBonus : 0,
+        `round ${round}, player ${player.id}`,
+      );
     }
+    assert.equal(recruit.players[2].hand.length, 10);
+    assert.equal(recruit.spellPool[FROSTLAMP_KINDLING_SPELL_ID], state.spellPool[FROSTLAMP_KINDLING_SPELL_ID]);
     assert.equal(state.phase, "combat");
     assert.equal(state.players[1].pendingNextTurnGold, 2);
     assert.equal(gameReducer(recruit, { type: "CONTINUE" }), recruit);
   }
 });
 
-test("reloading Frostlamp preserves the season and current gold without granting it again", () => {
+test("reloading Frostlamp preserves the season and this round's grants without granting them again", () => {
   const state = createGame(0x51303, undefined, FROSTLAMP_SEASON_ID);
   const roundFour = gameReducer(beforeRecruit(restoreSave(state), 4), {
     type: "CONTINUE",
@@ -214,12 +374,34 @@ test("reloading Frostlamp preserves the season and current gold without granting
   assert.equal(restored.season, FROSTLAMP_SEASON_ID);
   assert.equal(restored.round, 4);
   assert.equal(restored.players[0].gold, 6);
+  assert.equal(kindlingInHand(restored).length, 1);
   assert.equal(gameReducer(restored, { type: "CONTINUE" }), restored);
 
   const roundFive = gameReducer(beforeRecruit(restored, 5), { type: "CONTINUE" });
   assert.equal(roundFive.players[0].gold, 7);
   assert.equal(roundFive.players[0].maxGold, 10);
   assert.equal(roundFive.players[0].pendingNextTurnGold, 0);
+  assert.equal(kindlingInHand(roundFive).length, 1);
+});
+
+test("first-version Frostlamp saves retain their original stocks and gold bonus", () => {
+  const state = createGame(0x5130d, undefined, FROSTLAMP_V1_SEASON_ID);
+  const restored = restoreSave(state);
+  assert.equal(restored.season, FROSTLAMP_V1_SEASON_ID);
+  assert.deepEqual(restored.pool, state.pool);
+  assert.deepEqual(restored.spellPool, state.spellPool);
+  for (const id of [PASS_QUARTERMASTER_ID, EMBER_MECHANIC_ID, NIGHT_NAVIGATOR_ID]) {
+    assert.equal(Object.hasOwn(restored.pool, id), false);
+  }
+  assert.equal(Object.hasOwn(restored.spellPool, FROSTLAMP_KINDLING_SPELL_ID), false);
+
+  for (const round of [4, 7]) {
+    const recruit = gameReducer(beforeRecruit(restored, round), { type: "CONTINUE" });
+    assert.equal(recruit.players[0].gold, round + 3);
+    assert.ok(recruit.players.every((player) =>
+      player.hand.every((card) => card.definitionId !== FROSTLAMP_KINDLING_SPELL_ID),
+    ));
+  }
 });
 
 test("a pre-Frostlamp save retains its lobby state and normal round-four budget", () => {

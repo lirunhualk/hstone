@@ -1,6 +1,11 @@
 import pinnedSnapshot from "./generated/battlegrounds-36.0.3-247416.zhCN.json" with {
   type: "json",
 };
+import {
+  FROSTLAMP_KINDLING_SPELL_ID,
+  FROSTLAMP_SEASON_ID,
+  type FrostlampSeasonId,
+} from "./frostlamp-season.ts";
 import { SYSTEM_TAVERN_SPELL_DEFINITIONS } from "./lobby-systems.ts";
 import type {
   EffectSupport,
@@ -11,6 +16,8 @@ import type {
   TavernTier,
   Tribe,
 } from "./types.ts";
+
+export { FROSTLAMP_KINDLING_SPELL_ID };
 
 interface TavernSpellRule {
   id: string;
@@ -458,6 +465,17 @@ export const RIME_OR_REASON_STAT_GRANTING_CARD_IDS = [
   "EBG_Spell_032",
 ] as const;
 
+const STAT_GRANTING_TAVERN_SPELL_CARD_IDS = new Set<string>([
+  ...RIME_OR_REASON_STAT_GRANTING_CARD_IDS,
+  FROSTLAMP_KINDLING_SPELL_ID,
+]);
+
+export function tavernSpellGrantsStats(
+  spell: Pick<TavernSpellDefinition, "cardId">,
+): boolean {
+  return STAT_GRANTING_TAVERN_SPELL_CARD_IDS.has(spell.cardId);
+}
+
 const SOURCE_TRIBES: Readonly<Record<string, Tribe>> = {
   BEAST: "beast",
   MECHANICAL: "mech",
@@ -560,9 +578,34 @@ export const TAVERN_SPELL_DEFINITIONS: readonly TavernSpellDefinition[] =
     };
   });
 
+const FROSTLAMP_KINDLING: TavernSpellDefinition = {
+  id: FROSTLAMP_KINDLING_SPELL_ID,
+  cardId: FROSTLAMP_KINDLING_SPELL_ID,
+  name: "引灯火种",
+  tier: 3,
+  cost: 1,
+  description: "使一个友方随从获得+2/+2。",
+  effectSupport: "complete",
+  effect: "frostlampKindling",
+  target: "friendly",
+};
+
+const FROSTLAMP_TAVERN_SPELL_DEFINITIONS = Object.freeze([
+  ...TAVERN_SPELL_DEFINITIONS,
+  FROSTLAMP_KINDLING,
+]);
+
+export function tavernSpellDefinitionsForSeason(
+  season?: FrostlampSeasonId,
+): readonly TavernSpellDefinition[] {
+  return season === FROSTLAMP_SEASON_ID
+    ? FROSTLAMP_TAVERN_SPELL_DEFINITIONS
+    : TAVERN_SPELL_DEFINITIONS;
+}
+
 const TAVERN_SPELL_BY_ID = new Map<string, TavernSpellDefinition>(
   [
-    ...TAVERN_SPELL_DEFINITIONS,
+    ...FROSTLAMP_TAVERN_SPELL_DEFINITIONS,
     ...SYSTEM_TAVERN_SPELL_DEFINITIONS,
   ].map((definition) => [definition.id, definition]),
 );

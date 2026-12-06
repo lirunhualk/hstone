@@ -1,9 +1,19 @@
 import type { MinionDefinition } from "./types.ts";
 
-export const FROSTLAMP_SEASON_ID = "frostlamp-v1" as const;
-export const FROSTLAMP_BONUS_ROUNDS = [4, 7] as const;
+export const FROSTLAMP_V1_SEASON_ID = "frostlamp-v1" as const;
+export const FROSTLAMP_SEASON_ID = "frostlamp-v2" as const;
+export type FrostlampSeasonId =
+  | typeof FROSTLAMP_V1_SEASON_ID
+  | typeof FROSTLAMP_SEASON_ID;
 
-export const FROSTLAMP_MINION_DEFINITIONS = Object.freeze<readonly MinionDefinition[]>([
+export const FROSTLAMP_BONUS_ROUNDS = [4, 7] as const;
+export const FROSTLAMP_KINDLING_SPELL_ID = "frostlamp-kindling";
+
+export function isFrostlampSeason(season: unknown): season is FrostlampSeasonId {
+  return season === FROSTLAMP_V1_SEASON_ID || season === FROSTLAMP_SEASON_ID;
+}
+
+export const FROSTLAMP_V1_MINION_DEFINITIONS = Object.freeze<readonly MinionDefinition[]>([
   {
     id: "frostlamp-snow-courier",
     cardId: "frostlamp-snow-courier",
@@ -68,4 +78,65 @@ export const FROSTLAMP_MINION_DEFINITIONS = Object.freeze<readonly MinionDefinit
     effectSupport: "complete",
     collectible: true,
   },
+]);
+
+export const FROSTLAMP_EXPANSION_MINION_DEFINITIONS = Object.freeze<readonly MinionDefinition[]>([
+  {
+    id: "frostlamp-pass-quartermaster",
+    cardId: "frostlamp-pass-quartermaster",
+    name: "风口补给员",
+    tier: 3,
+    tribe: "neutral",
+    attack: 3,
+    health: 4,
+    description: "战吼：获得一张引灯火种。",
+    goldenDescription: "战吼：获得两张引灯火种。",
+    printedMechanics: ["BATTLECRY"],
+    battlecry: [{
+      kind: "gainTavernSpell",
+      definitionId: FROSTLAMP_KINDLING_SPELL_ID,
+      count: 1,
+      goldenMode: "doubleCount",
+    }],
+    effectSupport: "complete",
+    collectible: true,
+  },
+  {
+    id: "frostlamp-ember-mechanic",
+    cardId: "frostlamp-ember-mechanic",
+    name: "余烬修械师",
+    tier: 4,
+    tribe: "mech",
+    attack: 4,
+    health: 5,
+    description: "每当你施放一个酒馆法术，使相邻的友方随从获得+2生命值。",
+    goldenDescription: "每当你施放一个酒馆法术，使相邻的友方随从获得+4生命值。",
+    afterTavernSpellCast: [{ kind: "buff", target: "adjacentFriendly", attack: 0, health: 2 }],
+    effectSupport: "complete",
+    collectible: true,
+  },
+  {
+    id: "frostlamp-night-navigator",
+    cardId: "frostlamp-night-navigator",
+    name: "长夜领航官",
+    tier: 6,
+    tribe: "neutral",
+    attack: 7,
+    health: 9,
+    legendary: true,
+    description: "每当你施放一个酒馆法术，使你的随从获得+1/+1。每花费5枚铸币，获得一张引灯火种。（还剩5枚！）",
+    goldenDescription: "每当你施放一个酒馆法术，使你的随从获得+2/+2。每花费5枚铸币，获得两张引灯火种。（还剩5枚！）",
+    afterTavernSpellCast: [{ kind: "buff", target: "allFriendly", attack: 1, health: 1 }],
+    afterGoldSpent: {
+      threshold: 5,
+      effects: [{ kind: "gainTavernSpell", definitionId: FROSTLAMP_KINDLING_SPELL_ID, count: 1 }],
+    },
+    effectSupport: "complete",
+    collectible: true,
+  },
+]);
+
+export const FROSTLAMP_MINION_DEFINITIONS = Object.freeze([
+  ...FROSTLAMP_V1_MINION_DEFINITIONS,
+  ...FROSTLAMP_EXPANSION_MINION_DEFINITIONS,
 ]);

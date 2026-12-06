@@ -8,6 +8,9 @@ import { BUDDY_MINION_DEFINITIONS } from "./buddies.ts";
 import {
   FROSTLAMP_MINION_DEFINITIONS,
   FROSTLAMP_SEASON_ID,
+  FROSTLAMP_V1_MINION_DEFINITIONS,
+  FROSTLAMP_V1_SEASON_ID,
+  type FrostlampSeasonId,
 } from "./frostlamp-season.ts";
 import { FULLY_SUPPORTED_TIMEWARP_CARD_IDS, TIMEWARP_RULE_OVERRIDES } from "./timewarp.ts";
 import type { MinionDefinition, Tribe } from "./types.ts";
@@ -4654,11 +4657,17 @@ const FROSTLAMP_ROSTER = Object.freeze([
   ...MINION_DEFINITIONS,
   ...FROSTLAMP_MINION_DEFINITIONS,
 ]);
+const FROSTLAMP_V1_ROSTER = Object.freeze([
+  ...MINION_DEFINITIONS,
+  ...FROSTLAMP_V1_MINION_DEFINITIONS,
+]);
 
 export function minionDefinitionsForSeason(
-  season?: typeof FROSTLAMP_SEASON_ID,
+  season?: FrostlampSeasonId,
 ): readonly MinionDefinition[] {
-  return season === FROSTLAMP_SEASON_ID ? FROSTLAMP_ROSTER : MINION_DEFINITIONS;
+  if (season === FROSTLAMP_SEASON_ID) return FROSTLAMP_ROSTER;
+  if (season === FROSTLAMP_V1_SEASON_ID) return FROSTLAMP_V1_ROSTER;
+  return MINION_DEFINITIONS;
 }
 
 export const MINION_BY_ID: Readonly<Record<string, MinionDefinition>> =

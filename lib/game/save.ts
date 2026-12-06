@@ -6,12 +6,16 @@ import {
   getMinionDefinition,
 } from "./content.ts";
 import {
+  FROSTLAMP_EXPANSION_MINION_DEFINITIONS,
   FROSTLAMP_MINION_DEFINITIONS,
   FROSTLAMP_SEASON_ID,
+  FROSTLAMP_V1_MINION_DEFINITIONS,
+  isFrostlampSeason,
 } from "./frostlamp-season.ts";
 import {
   TAVERN_SPELL_DEFINITIONS,
   getTavernSpellDefinition,
+  tavernSpellDefinitionsForSeason,
   tavernSpellIsAvailable,
 } from "./tavern-spells.ts";
 import {
@@ -1323,7 +1327,10 @@ function repairHumanScoutingReports(
   return isRecord(value.humanScoutingReports);
 }
 
-function rebuildSpellPool(value: Record<string, unknown>): boolean {
+function rebuildSpellPool(
+  value: Record<string, unknown>,
+  definitions: readonly TavernSpellDefinition[],
+): boolean {
   if (
     !Array.isArray(value.activeTribes) ||
     !Array.isArray(value.players)
@@ -1337,7 +1344,7 @@ function rebuildSpellPool(value: Record<string, unknown>): boolean {
     return false;
   }
   const spellPool: Record<string, number> = {};
-  for (const definition of TAVERN_SPELL_DEFINITIONS) {
+  for (const definition of definitions) {
     spellPool[definition.id] = tavernSpellIsAvailable(
       definition,
       activeTribes,
@@ -1374,7 +1381,10 @@ function rebuildSpellPool(value: Record<string, unknown>): boolean {
   return true;
 }
 
-function hasValidSpellPool(value: Record<string, unknown>): boolean {
+function hasValidSpellPool(
+  value: Record<string, unknown>,
+  definitions: readonly TavernSpellDefinition[],
+): boolean {
   if (
     !isRecord(value.spellPool) ||
     !Array.isArray(value.activeTribes)
@@ -1387,9 +1397,7 @@ function hasValidSpellPool(value: Record<string, unknown>): boolean {
   if (activeTribes.length !== value.activeTribes.length) {
     return false;
   }
-  const expectedIds = new Set(
-    TAVERN_SPELL_DEFINITIONS.map((definition) => definition.id),
-  );
+  const expectedIds = new Set(definitions.map((definition) => definition.id));
   if (
     Object.keys(value.spellPool).length !== expectedIds.size ||
     Object.keys(value.spellPool).some((id) => !expectedIds.has(id))
@@ -1397,7 +1405,7 @@ function hasValidSpellPool(value: Record<string, unknown>): boolean {
     return false;
   }
   let remainingCopies = 0;
-  for (const definition of TAVERN_SPELL_DEFINITIONS) {
+  for (const definition of definitions) {
     const copies = value.spellPool[definition.id];
     const maximum = tavernSpellIsAvailable(definition, activeTribes)
       ? SPELL_POOL_COPIES_BY_TIER[definition.tier]
@@ -1416,7 +1424,10 @@ function hasValidSpellPool(value: Record<string, unknown>): boolean {
 }
 
 function repairSpellPool(value: Record<string, unknown>): boolean {
-  return hasValidSpellPool(value) || rebuildSpellPool(value);
+  const definitions = tavernSpellDefinitionsForSeason(
+    isFrostlampSeason(value.season) ? value.season : undefined,
+  );
+  return hasValidSpellPool(value, definitions) || rebuildSpellPool(value, definitions);
 }
 
 function refreshMinionSupport(
@@ -2611,8 +2622,13 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
     return !isRecord(pool) ||
       FROSTLAMP_MINION_DEFINITIONS.every(({ id }) => !Object.hasOwn(pool, id));
   }
-  if (value.season !== FROSTLAMP_SEASON_ID || !isRecord(pool)) return false;
-  return FROSTLAMP_MINION_DEFINITIONS.every(({ id }) => {
+  if (!isFrostlampSeason(value.season) || !isRecord(pool)) return false;
+  const expanded = value.season === FROSTLAMP_SEASON_ID;
+  if (!expanded && FROSTLAMP_EXPANSION_MINION_DEFINITIONS.some(({ id }) => Object.hasOwn(pool, id))) {
+    return false;
+  }
+  const definitions = expanded ? FROSTLAMP_MINION_DEFINITIONS : FROSTLAMP_V1_MINION_DEFINITIONS;
+  return definitions.every(({ id }) => {
     const copies = pool[id];
     return typeof copies === "number" && Number.isSafeInteger(copies) && copies >= 0;
   });

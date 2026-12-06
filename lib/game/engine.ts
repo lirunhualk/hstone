@@ -11,12 +11,18 @@ import {
   minionDefinitionsForSeason,
 } from "./content.ts";
 import { getBuddyDefinitionIdForHeroPower } from "./buddies.ts";
-import { refreshTimewarpDescription, TIMEWARP_STAT_GRANTING_TAVERN_SPELL_EFFECTS } from "./timewarp.ts";
 import {
-  RIME_OR_REASON_STAT_GRANTING_CARD_IDS,
+  FROSTLAMP_BONUS_ROUNDS,
+  FROSTLAMP_KINDLING_SPELL_ID,
+  FROSTLAMP_SEASON_ID,
+} from "./frostlamp-season.ts";
+import { refreshTimewarpDescription } from "./timewarp.ts";
+import {
   TAVERN_SPELL_DEFINITIONS,
   getTavernSpellDefinition,
   tavernSpellCanTargetShop,
+  tavernSpellDefinitionsForSeason,
+  tavernSpellGrantsStats,
   tavernSpellIsAvailable,
   tavernSpellNeedsTarget,
   tavernSpellPurchaseCurrency,
@@ -283,9 +289,11 @@ export {
 } from "./spellcraft.ts";
 
 export {
+  FROSTLAMP_KINDLING_SPELL_ID,
   TAVERN_SPELL_DEFINITIONS,
   getTavernSpellDefinition,
   tavernSpellCanTargetShop,
+  tavernSpellDefinitionsForSeason,
   tavernSpellIsAvailable,
   tavernSpellNeedsTarget,
   tavernSpellPurchaseCurrency,
@@ -4487,7 +4495,7 @@ function enableTavernSpecialAvailability(state: GameState): void {
       state.pool[definition.id] = POOL_COPIES_BY_TIER[definition.tier];
     }
   }
-  for (const definition of TAVERN_SPELL_DEFINITIONS) {
+  for (const definition of tavernSpellDefinitionsForSeason(state.season)) {
     if (
       !tavernSpellIsAvailable(definition, previousActiveTribes) &&
       tavernSpellIsAvailable(definition, LOBBY_TRIBES)
@@ -5781,7 +5789,7 @@ function drawTavernSpell(
   excludedDefinitionIds: ReadonlySet<string> = new Set(),
   exactTier?: TavernTier,
 ): TavernSpellInstance | null {
-  const eligible = TAVERN_SPELL_DEFINITIONS.filter(
+  const eligible = tavernSpellDefinitionsForSeason(state.season).filter(
     (definition) =>
       definition.tier <= tavernTier &&
       (exactTier === undefined || definition.tier === exactTier) &&
@@ -5815,7 +5823,7 @@ function reserveTavernSpellDiscoverOptions(
   state: GameState,
   maximumTier: TavernTier,
 ): TavernSpellInstance[] {
-  const eligible = TAVERN_SPELL_DEFINITIONS.filter(
+  const eligible = tavernSpellDefinitionsForSeason(state.season).filter(
     (definition) =>
       definition.tier <= maximumTier &&
       tavernSpellIsAvailable(definition, state.activeTribes),
@@ -5830,14 +5838,14 @@ function randomGeneratedTavernSpellDefinition(
   state: GameState,
   effect: GainRandomTavernSpellEffect,
 ): TavernSpellDefinition | null {
-  const eligible = TAVERN_SPELL_DEFINITIONS.filter(
+  const eligible = tavernSpellDefinitionsForSeason(state.season).filter(
     (definition) =>
       (effect.filter.definitionIds === undefined ||
         effect.filter.definitionIds.includes(definition.id)) &&
       (effect.filter.cost === undefined ||
         definition.cost === effect.filter.cost) &&
       (effect.filter.minimumCost === undefined || definition.cost >= effect.filter.minimumCost) &&
-      (effect.filter.grantsStats !== true || TIMEWARP_STAT_GRANTING_TAVERN_SPELL_EFFECTS.has(definition.effect)) &&
+      (effect.filter.grantsStats !== true || tavernSpellGrantsStats(definition)) &&
       (effect.filter.exactTier === undefined ||
         definition.tier === effect.filter.exactTier) &&
       tavernSpellIsAvailable(definition, state.activeTribes),
@@ -9002,7 +9010,7 @@ function tavernSpellPurchaseCost(
   }
   const statSpellDiscount =
     playerHasTrinketCardId(player, STAT_SPELL_DISCOUNT_CARD_ID) &&
-    STAT_GRANTING_TAVERN_SPELL_CARD_IDS.has(spell.cardId)
+    tavernSpellGrantsStats(spell)
       ? 2
       : 0;
   const reservePricesDiscount = Math.max(
@@ -15777,10 +15785,6 @@ function addCopiedShopMinionToHand(
   return true;
 }
 
-const STAT_GRANTING_TAVERN_SPELL_CARD_IDS = new Set<string>(
-  RIME_OR_REASON_STAT_GRANTING_CARD_IDS,
-);
-
 function addRandomStatTavernSpell(
   state: GameState,
   player: PlayerState,
@@ -15788,9 +15792,9 @@ function addRandomStatTavernSpell(
   if (player.hand.length >= MAX_HAND_SIZE) {
     return false;
   }
-  const eligible = TAVERN_SPELL_DEFINITIONS.filter(
+  const eligible = tavernSpellDefinitionsForSeason(state.season).filter(
     (definition) =>
-      STAT_GRANTING_TAVERN_SPELL_CARD_IDS.has(definition.cardId) &&
+      tavernSpellGrantsStats(definition) &&
       tavernSpellIsAvailable(definition, state.activeTribes),
   );
   if (eligible.length === 0) {
@@ -16967,6 +16971,7 @@ function applyTavernSpellEffect(
       player.gold += 1;
       break;
     case "tavernDishBanana":
+    case "frostlampKindling":
       if (target) {
         buffMinionsFromTavernSpell(player, [target], 2, 2);
       }
@@ -19170,11 +19175,7 @@ function baseMinionScore(
   const handTavernStatSpells = player.hand.filter(
     (card) =>
       card.kind === "tavernSpell" &&
-      RIME_OR_REASON_STAT_GRANTING_CARD_IDS.some(
-        (cardId) =>
-          cardId ===
-          getTavernSpellDefinition(card.definitionId).cardId,
-      ),
+      tavernSpellGrantsStats(getTavernSpellDefinition(card.definitionId)),
   ).length;
   const handSpellcraft = player.hand.filter(
     (card) =>
@@ -22605,6 +22606,7 @@ function baseTavernSpellAiScore(
     case "fortify":
     case "pointyArrow":
     case "tavernDishBanana":
+    case "frostlampKindling":
     case "trickyTrousers":
       return targetCount > 0 ? 6 : 0;
     case "backToBack":
@@ -38080,6 +38082,8 @@ function beginNextRecruit(state: GameState): void {
   for (const player of alivePlayers) {
     resolveTriples(state, player);
   }
+  const grantKindling = state.season === FROSTLAMP_SEASON_ID &&
+    FROSTLAMP_BONUS_ROUNDS.some((round) => round === state.round);
   for (const player of alivePlayers) {
     const carryoverActive =
       state.lobbySystemsEnabled &&
@@ -38096,6 +38100,9 @@ function beginNextRecruit(state: GameState): void {
     }
     player.systemEventCounters.savedGold = carriedGold;
     player.pendingNextTurnGold = 0;
+    if (grantKindling) {
+      addGeneratedTavernSpellToHand(state, player, FROSTLAMP_KINDLING_SPELL_ID);
+    }
     if (playerHasHeroPower(player, "goldAfterSellNextTurn")) {
       setHeroPowerCounter(player, "smartSavingsGold", 0);
     }
@@ -38908,7 +38915,7 @@ export function createGame(
         ? POOL_COPIES_BY_TIER[definition.tier]
         : 0;
   }
-  for (const definition of TAVERN_SPELL_DEFINITIONS) {
+  for (const definition of tavernSpellDefinitionsForSeason(state.season)) {
     spellPool[definition.id] =
       tavernSpellIsAvailable(definition, state.activeTribes)
         ? SPELL_POOL_COPIES_BY_TIER[definition.tier]
