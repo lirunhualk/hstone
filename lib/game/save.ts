@@ -6,6 +6,10 @@ import {
   getMinionDefinition,
 } from "./content.ts";
 import {
+  FROSTLAMP_MINION_DEFINITIONS,
+  FROSTLAMP_SEASON_ID,
+} from "./frostlamp-season.ts";
+import {
   TAVERN_SPELL_DEFINITIONS,
   getTavernSpellDefinition,
   tavernSpellIsAvailable,
@@ -2601,13 +2605,27 @@ function repairTimewarpMetadata(value: Record<string, unknown>): boolean {
   return true;
 }
 
+function hasValidSeasonState(value: Record<string, unknown>): boolean {
+  const pool = value.pool;
+  if (value.season === undefined) {
+    return !isRecord(pool) ||
+      FROSTLAMP_MINION_DEFINITIONS.every(({ id }) => !Object.hasOwn(pool, id));
+  }
+  if (value.season !== FROSTLAMP_SEASON_ID || !isRecord(pool)) return false;
+  return FROSTLAMP_MINION_DEFINITIONS.every(({ id }) => {
+    const copies = pool[id];
+    return typeof copies === "number" && Number.isSafeInteger(copies) && copies >= 0;
+  });
+}
+
 export function normalizePersistedGameState(value: unknown): unknown {
   if (
     isRecord(value) &&
     value.version === 11 &&
     value.contentVersion === CURRENT_ROSTER_VERSION
   ) {
-    return repairInitialHealth(value) &&
+    return hasValidSeasonState(value) &&
+      repairInitialHealth(value) &&
       repairGhostHandSnapshots(value) &&
       repairV42State(value) &&
       repairSpellPool(value) &&
@@ -2626,6 +2644,8 @@ export function normalizePersistedGameState(value: unknown): unknown {
   }
   const migrated = migrateLegacyGameState(value);
   return isRecord(migrated) &&
+    migrated.season === undefined &&
+    hasValidSeasonState(migrated) &&
     repairInitialHealth(migrated) &&
     repairGhostHandSnapshots(migrated) &&
     repairV42State(migrated) &&

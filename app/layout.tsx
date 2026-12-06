@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     template: "%s · 酒馆战棋单机版",
   },
   description:
-    "一名玩家与七名 AI 对战、使用固定的 36.0.3 卡池且没有回合倒计时的本地酒馆战棋。",
+    "本地单人战棋「霜灯旅季」，一名玩家与七名 AI 对战，没有回合倒计时。",
   icons: {
     icon: `${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ""}/ui/battle-crossed-weapons.webp`,
   },

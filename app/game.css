@@ -6263,6 +6263,32 @@ button.hud-hero-power.is-unaffordable .hero-power-cost-badge {
   text-align: center;
 }
 
+.frostlamp-card-art {
+  background:
+    radial-gradient(ellipse at 50% 40%, hsl(var(--frostlamp-art-hue) 77% 53% / 64%), transparent 68%),
+    linear-gradient(155deg, hsl(var(--frostlamp-art-hue) 50% 22%), #0a1521 80%);
+}
+
+.frostlamp-card-art > span {
+  display: grid;
+  width: 1.52em;
+  height: 1.52em;
+  place-items: center;
+  border: 1px solid rgb(239 247 255 / 48%);
+  border-radius: 0.38em;
+  color: #f5fbff;
+  background: rgb(8 18 32 / 28%);
+  font-family: inherit;
+  font-size: clamp(22px, 4vw, 41px);
+  font-weight: 850;
+  line-height: 1;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 58%);
+}
+
+.detail-art.frostlamp-card-art > span {
+  font-size: clamp(45px, 8vw, 78px);
+}
+
 .details-content h2 {
   margin: 10px 0 2px;
   color: var(--text);
@@ -6805,19 +6831,13 @@ button.battle-log-event[aria-current="step"] {
   line-height: 1.2;
 }
 
-.modal .official-release {
+.modal .season-note {
   margin: 0 auto 16px;
   font-size: 13px;
 }
 
-.official-release a {
+.season-note strong {
   color: var(--accent);
-  text-underline-offset: 0.2em;
-}
-
-.official-release a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
 }
 
 .initial-health-setting {

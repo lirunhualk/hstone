@@ -90,6 +90,11 @@ import {
   TRIBE_NAMES,
   getMinionDefinition,
 } from "../lib/game/content";
+import {
+  FROSTLAMP_BONUS_ROUNDS,
+  FROSTLAMP_MINION_DEFINITIONS,
+  FROSTLAMP_SEASON_ID,
+} from "../lib/game/frostlamp-season";
 import { isTierThreeDarkmoonPrizeDefinitionId } from "../lib/game/darkmoon-prizes";
 import {
   combatBuffLabel,
@@ -3395,6 +3400,17 @@ function DiscoverPresentationCard({
 
 const PAGES_BASE_PATH = process.env.NEXT_PUBLIC_PAGES_BASE_PATH;
 
+const FROSTLAMP_SEASON_NAME = "霜灯旅季";
+const FROSTLAMP_BONUS_RULE = `第 ${FROSTLAMP_BONUS_ROUNDS.join("、")} 回合开始时，所有存活玩家额外获得 1 枚当回合金币。`;
+const FROSTLAMP_ARTWORK: Readonly<
+  Partial<Record<string, { glyph: string; hue: number }>>
+> = {
+  "frostlamp-snow-courier": { glyph: "信", hue: 198 },
+  "frostlamp-lodge-warden": { glyph: "守", hue: 159 },
+  "frostlamp-hearth-accountant": { glyph: "账", hue: 32 },
+  "frostlamp-lantern-guide": { glyph: "灯", hue: 267 },
+};
+
 function CardArtwork({
   unit,
   kind,
@@ -3402,6 +3418,24 @@ function CardArtwork({
   unit: { cardId: string; name: string };
   kind: "portrait" | "detail";
 }) {
+  const [sourceIndex, setSourceIndex] = useState(0);
+  const frostlampCard = FROSTLAMP_MINION_DEFINITIONS.find(
+    (definition) =>
+      unit.cardId === definition.cardId || unit.cardId === definition.goldenCardId,
+  );
+  const frostlampArt = frostlampCard && FROSTLAMP_ARTWORK[frostlampCard.cardId];
+  if (frostlampArt) {
+    return (
+      <span
+        className={`${kind === "detail" ? "detail-art" : "card-art"} frostlamp-card-art`}
+        style={{ "--frostlamp-art-hue": frostlampArt.hue } as CSSProperties}
+        aria-hidden="true"
+      >
+        <span>{frostlampArt.glyph}</span>
+      </span>
+    );
+  }
+
   const cardId = encodeURIComponent(unit.cardId);
   const portraitLocal = `/card-art/portraits/${cardId}.webp`;
   const portraitRemote = `https://art.hearthstonejson.com/v1/256x/${cardId}.webp`;
@@ -3416,8 +3450,6 @@ function CardArtwork({
       : preferRemote
         ? [portraitRemote, portraitLocal]
         : [portraitLocal, portraitRemote];
-  const [sourceIndex, setSourceIndex] = useState(0);
-
   const availableSources = PAGES_BASE_PATH === undefined
     ? sources
     : sources.filter((source) => source.startsWith("https://"));
@@ -7106,7 +7138,11 @@ export default function GameClient() {
     }
     clearBattlePlaybackTimer();
     clearCombatIntroTimer();
-    const next = createLobbyGame(seed, configuredInitialHealth);
+    const next = createLobbyGame(
+      seed,
+      configuredInitialHealth,
+      FROSTLAMP_SEASON_ID,
+    );
     safeWriteLocalStorage(SAVE_KEY, JSON.stringify(next));
     gameRef.current = next;
     setGame(next);
@@ -8786,6 +8822,12 @@ export default function GameClient() {
     : recruitEntryPresentation?.maxGold ?? defaultGoldCapacity;
   const goldPipCount = Math.min(12, Math.max(0, displayedGoldCapacity));
   const goldRefillActive = recruitEntryStage === "goldRefill";
+  const isFrostlampSeason = game.season === FROSTLAMP_SEASON_ID;
+  const seasonLabel = isFrostlampSeason ? FROSTLAMP_SEASON_NAME : "经典卡池";
+  const hasFrostlampBonus =
+    isFrostlampSeason &&
+    game.phase === "recruit" &&
+    FROSTLAMP_BONUS_ROUNDS.some((round) => round === game.round);
 
   return (
     <main
@@ -8829,7 +8871,7 @@ export default function GameClient() {
               .map((tribe) => TRIBE_NAMES[tribe])
               .join("、")}`}
           >
-            第 {game.round} 回合 · 本地 36.0.3 · 本局 {game.activeTribes.length} 种族
+            第 {game.round} 回合 · {seasonLabel} · 本局 {game.activeTribes.length} 种族
           </small>
         </div>
         <span className="phase-pill">{phaseLabel(game.phase)}</span>
@@ -8913,13 +8955,15 @@ export default function GameClient() {
                 : " is-earning"
               : ""
           }${goldRefillActive ? " is-refilling" : ""}`}
-          aria-label={`金币 ${displayedGold} / ${displayedGoldCapacity}`}
+          aria-label={`金币 ${displayedGold} / ${displayedGoldCapacity}${hasFrostlampBonus ? "，本回合开局获得 1 枚赛季金币" : ""}`}
           data-displayed-gold={displayedGold}
           data-displayed-max-gold={displayedGoldCapacity}
           data-stat="gold"
           data-testid="human-gold"
         >
-          <small>金币</small>
+          <small title={isFrostlampSeason ? FROSTLAMP_BONUS_RULE : undefined}>
+            {hasFrostlampBonus ? "金币 · 赛季 +1" : "金币"}
+          </small>
           <strong>
             {displayedGold} / {displayedGoldCapacity}
           </strong>
@@ -13521,7 +13565,7 @@ export default function GameClient() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="start-game-title"
-          aria-describedby="start-game-description"
+          aria-describedby="start-game-description start-season-description"
           onKeyDown={trapModalFocus}
         >
           <form
@@ -13537,8 +13581,6 @@ export default function GameClient() {
               你将与 7 名 AI 对战。没有回合倒计时，由你决定何时结束招募并进入战斗。
             </p>
             <div className="modal-features">
-              <span>8 人战局</span>
-              <span>本地 36.0.3 · 237 随从 · 65 酒馆法术</span>
               <span>每局开放 5 个种族</span>
               <span>开局 4 选 1 英雄</span>
               <span>第 6 / 9 回合符文选择</span>
@@ -13547,16 +13589,9 @@ export default function GameClient() {
               <span>三连奖励与发现</span>
               <span>磁力吸附</span>
             </div>
-            <p className="official-release">
-              <a
-                href="https://hs.blizzard.cn/news/24315645/index.html"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                国服 37.2 · 第 15 赛季「扭曲帝国」
-              </a>
-              {" · "}
-              <time dateTime="2026-12-02">2026 年 12 月 2 日上线</time>
+            <p className="season-note" id="start-season-description">
+              <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
+              酒馆新增 {FROSTLAMP_MINION_DEFINITIONS.length} 张中立随从。{FROSTLAMP_BONUS_RULE}
             </p>
             <InitialHealthControl
               value={initialHealthInput}
@@ -13600,7 +13635,7 @@ export default function GameClient() {
           >
             <h2 id="restart-game-title">设置并重新开始？</h2>
             <p id="restart-game-description">
-              当前进度会被新的八人战局覆盖，你可以先调整所有玩家的初始生命值。
+              重新开始将覆盖当前进度。你可以先调整{FROSTLAMP_SEASON_NAME}新战局的初始生命值。
             </p>
             <InitialHealthControl
               value={initialHealthInput}
