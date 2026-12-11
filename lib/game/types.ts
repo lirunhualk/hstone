@@ -1986,6 +1986,7 @@ export interface PlayerState {
   pendingNextTurnGold: number;
   /** Nozdormu's one non-stacking free Refresh for the current Recruit turn. */
   heroRefreshAvailable: boolean;
+  tavernRefreshesThisTurn: number;
   freeRefreshes: number;
   /** Remaining successful manual Refreshes replaced by Wisdomball pages. */
   helpfulRefreshes: number;

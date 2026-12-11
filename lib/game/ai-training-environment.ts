@@ -558,7 +558,7 @@ function recruitCandidates(state: GameState): CandidateAction[] {
   }
 
   const refreshQuote = getTavernRefreshQuote(state, player.id);
-  if (refreshQuote?.affordable) {
+  if (refreshQuote?.affordable && refreshQuote.remainingRefreshes > 0) {
     candidates.push(
       candidate(
         { type: "REFRESH_SHOP" },

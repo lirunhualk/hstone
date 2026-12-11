@@ -1140,6 +1140,7 @@ function repairV42State(value: Record<string, unknown>): boolean {
       "mrrgltonsPlayed",
       "tavernMinionAttackBonusThisTurn",
       "tavernMinionHealthBonusThisTurn",
+      "tavernRefreshesThisTurn",
       "playerSpellsCast",
       "battlecriesTriggered",
       "heroPowerExtraTriggers",

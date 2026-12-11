@@ -347,6 +347,7 @@ const HELPFUL_UTILITY_MINION_IDS = new Set([
 const DEFAULT_SEED = 0x4853544e;
 export const MAX_BOARD_SIZE = 7;
 export const MAX_HAND_SIZE = 10;
+export const MAX_TAVERN_REFRESHES_PER_TURN = 20;
 let activeGameActionTrace: GameActionTrace | undefined;
 
 function currentGameActionTrace(): GameActionTrace | undefined {
@@ -8948,7 +8949,15 @@ export interface TavernRefreshQuote {
   currency: "gold" | "health";
   cost: number;
   affordable: boolean;
+  remainingRefreshes: number;
   remainingHealthRefreshes: number;
+}
+
+function remainingTavernRefreshes(player: PlayerState): number {
+  return Math.max(
+    0,
+    MAX_TAVERN_REFRESHES_PER_TURN - (player.tavernRefreshesThisTurn ?? 0),
+  );
 }
 
 export function getTavernRefreshQuote(
@@ -8959,6 +8968,7 @@ export function getTavernRefreshQuote(
   if (!player) {
     return null;
   }
+  const remainingRefreshes = remainingTavernRefreshes(player);
   const healthSource = nextHealthRefreshSource(player);
   if (healthSource) {
     const cost = hasFreeRefresh(player) ? 0 : healthSource.healthCost;
@@ -8966,6 +8976,7 @@ export function getTavernRefreshQuote(
       currency: "health",
       cost,
       affordable: cost === 0 || player.health + player.armor > cost,
+      remainingRefreshes,
       remainingHealthRefreshes:
         healthSource.maximum - healthSource.used,
     };
@@ -8978,6 +8989,7 @@ export function getTavernRefreshQuote(
     currency: "gold",
     cost,
     affordable: player.gold >= cost,
+    remainingRefreshes,
     remainingHealthRefreshes: 0,
   };
 }
@@ -17948,9 +17960,10 @@ function refreshShop(state: GameState, player: PlayerState): boolean {
     playerHasHeroPower(player, "freeRefreshAtTurnStart");
   const healthSource = nextHealthRefreshSource(player);
   const quote = getTavernRefreshQuote(state, player.id);
-  if (!quote?.affordable) {
+  if (!quote?.affordable || quote.remainingRefreshes === 0) {
     return false;
   }
+  player.tavernRefreshesThisTurn = (player.tavernRefreshesThisTurn ?? 0) + 1;
   if (healthSource) {
     setEffectCounter(
       healthSource.minion,
@@ -24483,16 +24496,18 @@ function runAiRecruit(state: GameState, player: PlayerState): void {
       player.board.length,
       player.health + player.armor,
     );
+    const canRefresh =
+      refreshQuote?.affordable === true &&
+      refreshQuote.remainingRefreshes > 0 &&
+      healthRefreshIsSafe;
     const canBuyAfterRefresh =
       player.hand.length < MAX_HAND_SIZE &&
-      refreshQuote?.affordable === true &&
-      healthRefreshIsSafe &&
+      canRefresh &&
       refreshGoldAfter >= minionPurchaseCost;
     const canSpeculativelyRefresh =
       player.hand.length < MAX_HAND_SIZE &&
       refreshes === 0 &&
-      refreshQuote?.affordable === true &&
-      healthRefreshIsSafe &&
+      canRefresh &&
       ((refreshCost === 0 && hasFreeRefresh(player)) ||
         (refreshQuote.currency === "gold" &&
           refreshCost === REFRESH_COST &&
@@ -24509,8 +24524,7 @@ function runAiRecruit(state: GameState, player: PlayerState): void {
       const refreshIsLegal =
         player.hand.length < MAX_HAND_SIZE &&
         refreshes < refreshLimit &&
-        refreshQuote.affordable &&
-        healthRefreshIsSafe;
+        canRefresh;
       shouldRefresh =
         resolveAiResidualMacroChoice(player.id, {
           contextVersion: AI_RESIDUAL_CONTEXT_VERSION,
@@ -38057,6 +38071,7 @@ function beginNextRecruit(state: GameState): void {
   state.phase = "recruit";
   state.lastBattle = null;
   for (const player of state.players) {
+    player.tavernRefreshesThisTurn = 0;
     for (const minion of player.board) {
       clearTemporarySpellcraftBuffs(minion);
     }
@@ -38832,6 +38847,7 @@ export function createGame(
     maxGold: 10,
     pendingNextTurnGold: 0,
     heroRefreshAvailable: false,
+    tavernRefreshesThisTurn: 0,
     freeRefreshes: 0,
     helpfulRefreshes: 0,
     lastHelpfulRefreshKind: null,
@@ -39020,7 +39036,9 @@ export function headlessRecruitActionIsSafe(
     }
     case "REFRESH_SHOP": {
       const quote = getTavernRefreshQuote(state, playerId);
-      return quote !== null && quote.affordable &&
+      return quote !== null &&
+        quote.affordable &&
+        quote.remainingRefreshes > 0 &&
         (quote.currency !== "health" || quote.cost === 0 ||
           aiRecruitDamageWillBeRewound(player) ||
           player.health + player.armor - quote.cost >=
@@ -39552,6 +39570,12 @@ function activateHeroPowerMutating(
   const effect = definition.effect;
   const baseCost = heroPowerActivationCost(player, effect);
 
+  if (
+    effect === "activeRefreshHigherTier" &&
+    remainingTavernRefreshes(player) === 0
+  ) {
+    return false;
+  }
   if (player.gold < baseCost) {
     return false;
   }

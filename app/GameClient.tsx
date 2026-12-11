@@ -6431,6 +6431,21 @@ export default function GameClient() {
     getMinionPurchaseCost(game, human.id);
   const refreshQuote = getTavernRefreshQuote(game, human.id);
   const refreshCost = refreshQuote?.cost ?? 1;
+  const remainingTavernRefreshes = refreshQuote?.remainingRefreshes;
+  const tavernRefreshLimitReached = remainingTavernRefreshes === 0;
+  const showTavernRefreshCount =
+    game.phase === "recruit" && remainingTavernRefreshes !== undefined;
+  const shopStatus = human.frozen
+    ? "已冻结"
+    : human.spellOnlyRefreshActive
+      ? `法术专场 · ${tavernSpellShopOffers.length} 张`
+      : human.helpfulRefreshes > 0
+        ? `有用刷新剩余 ${human.helpfulRefreshes} 次${
+            human.lastHelpfulRefreshKind
+              ? ` · ${HELPFUL_REFRESH_LABELS[human.lastHelpfulRefreshKind]}`
+              : ""
+          }`
+        : "";
   const tavernSpellPurchaseQuote = getTavernSpellPurchaseQuote(
     game,
     human.id,
@@ -9330,21 +9345,13 @@ export default function GameClient() {
                 </small>
               </span>
               <span>
-                {human.frozen
-                  ? "已冻结"
-                  : human.spellOnlyRefreshActive
-                    ? `法术专场 · ${tavernSpellShopOffers.length} 张`
-                    : human.helpfulRefreshes > 0
-                      ? `有用刷新剩余 ${human.helpfulRefreshes} 次${
-                          human.lastHelpfulRefreshKind
-                            ? ` · ${
-                                HELPFUL_REFRESH_LABELS[
-                                  human.lastHelpfulRefreshKind
-                                ]
-                              }`
-                            : ""
-                        }`
-                    : "招募中"}
+                {showTavernRefreshCount && (
+                  <span id="shop-refresh-remaining" role="status">
+                    刷新剩余 {remainingTavernRefreshes} 次
+                  </span>
+                )}
+                {showTavernRefreshCount && shopStatus && " · "}
+                {shopStatus || (!showTavernRefreshCount && "招募中")}
               </span>
             </div>
             <div className="shop-layout">
@@ -9379,9 +9386,13 @@ export default function GameClient() {
                   type="button"
                   className="tavern-control"
                   data-testid="refresh-shop"
+                  aria-describedby={
+                    showTavernRefreshCount ? "shop-refresh-remaining" : undefined
+                  }
                   disabled={
                     game.phase !== "recruit" ||
                     interactionLocked ||
+                    tavernRefreshLimitReached ||
                     refreshQuote?.affordable !== true
                   }
                   onClick={() => send({ type: "REFRESH_SHOP" })}
@@ -9389,7 +9400,9 @@ export default function GameClient() {
                   <span className="tavern-control-icon" aria-hidden="true">↻</span>
                   <span className="tavern-control-label">
                     <strong>刷新</strong>
-                    {human.freeRefreshes > 0 ? (
+                    {tavernRefreshLimitReached ? (
+                      <span>本回合已达上限</span>
+                    ) : human.freeRefreshes > 0 ? (
                       <span>免费剩余 {human.freeRefreshes}</span>
                     ) : human.heroRefreshAvailable ? (
                       <span>英雄首次免费</span>
@@ -9399,19 +9412,18 @@ export default function GameClient() {
                       <span>有用 {human.helpfulRefreshes}</span>
                     ) : null}
                   </span>
-                  {refreshCost > 0 && (
+                  {!tavernRefreshLimitReached && (
                     <span
                       className={`tavern-control-cost${
-                        refreshCost === 0 ? " is-free" : ""
-                      }${
-                        refreshQuote?.currency === "health" ? " is-health" : ""
+                        refreshCost === 0
+                          ? " is-free"
+                          : refreshQuote?.currency === "health"
+                            ? " is-health"
+                            : ""
                       }`}
                     >
-                      {refreshCost}
+                      {refreshCost === 0 ? "免费" : refreshCost}
                     </span>
-                  )}
-                  {refreshCost === 0 && (
-                    <span className="tavern-control-cost is-free">免费</span>
                   )}
                 </button>
                 <button

@@ -425,6 +425,7 @@ export type AiTrainingPlayerStateCoverage = AssertNever<
     | keyof AiTrainingRecruitObservation
     | "id"
     | "lastOpponentId"
+    | "tavernRefreshesThisTurn" // Enforced by the legal-action mask.
   >
 >;
 

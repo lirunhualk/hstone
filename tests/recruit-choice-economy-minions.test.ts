@@ -5,12 +5,14 @@ import {
   createGame,
   gameReducer,
   getTavernRefreshQuote,
+  MAX_TAVERN_REFRESHES_PER_TURN,
   type BoardMinionInstance,
   type GameState,
   type PlayerState,
   type Tribe,
 } from "../lib/game/engine.ts";
 import { getMinionDefinition } from "../lib/game/content.ts";
+import { normalizePersistedGameState } from "../lib/game/save.ts";
 
 const ALL_LOBBY_TRIBES: Tribe[] = [
   "beast",
@@ -503,6 +505,7 @@ test("all ordinary and Golden Soul Rewinders grow while one Malchezaar damage ev
     currency: "health",
     cost: 1,
     affordable: true,
+    remainingRefreshes: MAX_TAVERN_REFRESHES_PER_TURN,
     remainingHealthRefreshes: 2,
   });
   state = gameReducer(state, { type: "REFRESH_SHOP" });
@@ -542,6 +545,7 @@ test("Malchezaar consumes a free refresh before Health while still spending one 
     currency: "health",
     cost: 0,
     affordable: true,
+    remainingRefreshes: MAX_TAVERN_REFRESHES_PER_TURN,
     remainingHealthRefreshes: 2,
   });
   state = gameReducer(state, { type: "REFRESH_SHOP" });
@@ -558,6 +562,7 @@ test("Malchezaar consumes a free refresh before Health while still spending one 
     currency: "health",
     cost: 1,
     affordable: true,
+    remainingRefreshes: MAX_TAVERN_REFRESHES_PER_TURN - 1,
     remainingHealthRefreshes: 1,
   });
 });
@@ -596,6 +601,7 @@ test("ordinary and Golden Malchezaars stack to six Health refreshes, cannot be l
     currency: "gold",
     cost: 1,
     affordable: false,
+    remainingRefreshes: MAX_TAVERN_REFRESHES_PER_TURN - 6,
     remainingHealthRefreshes: 0,
   });
   const shopBeforeFailedRefresh = player.shop.map(
@@ -632,6 +638,7 @@ test("ordinary and Golden Malchezaars stack to six Health refreshes, cannot be l
     currency: "health",
     cost: 1,
     affordable: false,
+    remainingRefreshes: MAX_TAVERN_REFRESHES_PER_TURN,
     remainingHealthRefreshes: 2,
   });
   lethalState = gameReducer(lethalState, { type: "REFRESH_SHOP" });
@@ -645,6 +652,92 @@ test("ordinary and Golden Malchezaars stack to six Health refreshes, cannot be l
     humanPlayer(lethalState).shop.map((minion) => minion.instanceId),
     lethalShop,
   );
+});
+
+test("paid, free and Health refreshes share a 20-use budget that resets next recruit turn", () => {
+  let state = createGame(0xc424);
+  const playerId = state.humanPlayerId;
+  humanPlayer(state).gold = 0;
+  assert.equal(getTavernRefreshQuote(state, playerId)?.remainingRefreshes, 20);
+  assert.equal(gameReducer(state, { type: "REFRESH_SHOP" }), state);
+
+  humanPlayer(state).gold = 100;
+  for (let used = 1; used <= 18; used += 1) {
+    state = gameReducer(state, { type: "REFRESH_SHOP" });
+    assert.equal(getTavernRefreshQuote(state, playerId)?.remainingRefreshes, 20 - used);
+  }
+  assert.equal(humanPlayer(state).gold, 82);
+  const opponent = state.players.find((player) => !player.isHuman);
+  assert.ok(opponent);
+  assert.equal(getTavernRefreshQuote(state, opponent.id)?.remainingRefreshes, 20);
+
+  const player = humanPlayer(state);
+  player.board = [definitionMinion("BG26_524", "limited-malchezaar")];
+  player.health = 20;
+  player.freeRefreshes = 1;
+  state = gameReducer(state, { type: "REFRESH_SHOP" });
+  assert.equal(getTavernRefreshQuote(state, playerId)?.remainingRefreshes, 1);
+  assert.equal(humanPlayer(state).freeRefreshes, 0);
+  assert.equal(humanPlayer(state).health, 20);
+
+  state = gameReducer(state, { type: "REFRESH_SHOP" });
+  assert.equal(getTavernRefreshQuote(state, playerId)?.remainingRefreshes, 0);
+  assert.equal(humanPlayer(state).health, 19);
+  assert.equal(humanPlayer(state).gold, 82);
+
+  const cappedPlayer = humanPlayer(state);
+  cappedPlayer.frozen = true;
+  cappedPlayer.freeRefreshes = 1;
+  assert.equal(getTavernRefreshQuote(state, playerId)?.affordable, true);
+  assert.equal(gameReducer(state, { type: "REFRESH_SHOP" }), state);
+  assert.equal(cappedPlayer.freeRefreshes, 1);
+  assert.equal(cappedPlayer.frozen, true);
+
+  keepOnlyOneEmptyOpponent(state);
+  state = continueRecruitRound(state);
+  assert.equal(getTavernRefreshQuote(state, playerId)?.remainingRefreshes, 20);
+  state = gameReducer(state, { type: "REFRESH_SHOP" });
+  assert.equal(getTavernRefreshQuote(state, playerId)?.remainingRefreshes, 19);
+});
+
+test("reloading a save retains the refresh cap and older saves start with the full budget", () => {
+  const state = createGame(0xc425);
+  const player = humanPlayer(state);
+  player.gold = 100;
+  player.tavernRefreshesThisTurn = MAX_TAVERN_REFRESHES_PER_TURN;
+
+  const restored = normalizePersistedGameState(
+    JSON.parse(JSON.stringify(state)),
+  ) as GameState | null;
+  assert.ok(restored);
+  assert.equal(getTavernRefreshQuote(restored, player.id)?.remainingRefreshes, 0);
+  assert.equal(gameReducer(restored, { type: "REFRESH_SHOP" }), restored);
+
+  for (const savedPlayer of state.players) {
+    Reflect.deleteProperty(savedPlayer, "tavernRefreshesThisTurn");
+  }
+  const legacy = normalizePersistedGameState(
+    JSON.parse(JSON.stringify(state)),
+  ) as GameState | null;
+  assert.ok(legacy);
+  assert.equal(getTavernRefreshQuote(legacy, player.id)?.remainingRefreshes, 20);
+});
+
+test("the Time Tavern hero power consumes the same refresh budget", () => {
+  const state = createGame(0xc426);
+  const player = humanPlayer(state);
+  player.heroId = "hero-tb-28";
+  player.heroPowerId = "hero-power-tb_baconshop_hp_028";
+  player.gold = 10;
+  player.tavernRefreshesThisTurn = MAX_TAVERN_REFRESHES_PER_TURN - 1;
+
+  const refreshed = gameReducer(state, { type: "ACTIVATE_HERO_POWER" });
+  assert.notEqual(refreshed, state);
+  assert.equal(getTavernRefreshQuote(refreshed, player.id)?.remainingRefreshes, 0);
+  assert.equal(gameReducer(refreshed, { type: "REFRESH_SHOP" }), refreshed);
+
+  const capped = gameReducer(state, { type: "REFRESH_SHOP" });
+  assert.equal(gameReducer(capped, { type: "ACTIVATE_HERO_POWER" }), capped);
 });
 
 test("Adaptable Beetle uses an ordinary or Golden two-stage choice and targets only another Beast", () => {
