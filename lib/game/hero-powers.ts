@@ -614,7 +614,7 @@ export const HERO_POWER_DEFINITIONS = [
     name: "法力时刻",
     description: "刷新酒馆，使其中变为酒馆法术牌。",
     effect: "refreshToTavernSpells",
-    activation: "passive"
+    activation: "active"
   },
   {
     id: "hero-power-bg34_hero_002p",

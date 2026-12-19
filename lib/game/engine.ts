@@ -8388,19 +8388,10 @@ function fillShop(
   const normalMinionTargetSize = tavernMinionCapacity(player);
   const totalTargetSize = tavernCardCapacity(player);
   const currentSpellCount = tavernSpellShopOffers(player).length;
-  // NEW: refreshToTavernSpells - Chromie: all shop slots become tavern spells
-  const chromieActive = playerHasHeroPower(
-    player,
-    "refreshToTavernSpells",
-  );
-  const minionTargetSize = chromieActive
-    ? 0
-    : player.spellOnlyRefreshActive
-      ? Math.max(0, totalTargetSize - currentSpellCount)
-      : Math.min(
-          normalMinionTargetSize,
-          Math.max(0, totalTargetSize - currentSpellCount),
-        );
+  const availableSlots = Math.max(0, totalTargetSize - currentSpellCount);
+  const minionTargetSize = player.spellOnlyRefreshActive
+    ? availableSlots
+    : Math.min(normalMinionTargetSize, availableSlots);
   let tavernRefreshed = false;
   while (player.shop.length < minionTargetSize) {
     const minion = exactTier === undefined
@@ -8423,19 +8414,7 @@ function fillShop(
     player.shop.push(minion);
     tavernRefreshed = true;
   }
-  // NEW: refreshToTavernSpells - Chromie: fill all slots with tavern spells
-  if (chromieActive) {
-    while (tavernSpellShopOffers(player).length < totalTargetSize) {
-      const spell = drawTavernSpell(state, player.tavernTier);
-      if (!spell) break;
-      if (!player.spellShop) {
-        player.spellShop = spell;
-      } else {
-        player.additionalSpellShop.push(spell);
-      }
-      tavernRefreshed = true;
-    }
-  } else if (
+  if (
     !player.spellOnlyRefreshActive &&
     player.spellShop === null &&
     player.shop.length + tavernSpellShopOffers(player).length <
@@ -8958,6 +8937,17 @@ function remainingTavernRefreshes(player: PlayerState): number {
     0,
     MAX_TAVERN_REFRESHES_PER_TURN - (player.tavernRefreshesThisTurn ?? 0),
   );
+}
+
+function spendTavernRefresh(player: PlayerState): boolean {
+  if (
+    player.systemEventCounters.gargonnisActive ||
+    remainingTavernRefreshes(player) === 0
+  ) {
+    return false;
+  }
+  player.tavernRefreshesThisTurn = (player.tavernRefreshesThisTurn ?? 0) + 1;
+  return true;
 }
 
 export function getTavernRefreshQuote(
@@ -16399,11 +16389,14 @@ function beginHeroPowerChoice(
 function refreshWithTavernSpells(
   state: GameState,
   player: PlayerState,
+  source: "spell" | "heroPower" = "spell",
 ): boolean {
   releaseShop(state, player);
   player.frozen = false;
   player.spellOnlyRefreshActive = true;
-  const excluded = new Set(["tavern-spell-saloons-finest"]);
+  const excluded = source === "spell"
+    ? new Set(["tavern-spell-saloons-finest"])
+    : undefined;
   const offers: TavernSpellInstance[] = [];
   while (offers.length < tavernCardCapacity(player)) {
     const offer = drawTavernSpell(
@@ -17949,9 +17942,6 @@ function playHandCard(
 }
 
 function refreshShop(state: GameState, player: PlayerState): boolean {
-  if (player.systemEventCounters.gargonnisActive) {
-    return false;
-  }
   const warbandCopyRefresh = pendingWarbandCopyRefreshTrinket(player);
   const guidingCandleRefresh = availableGuidingCandleRefresh(player);
   const wishboneHeroRefresh = availableWishboneHeroRefresh(player);
@@ -17960,10 +17950,9 @@ function refreshShop(state: GameState, player: PlayerState): boolean {
     playerHasHeroPower(player, "freeRefreshAtTurnStart");
   const healthSource = nextHealthRefreshSource(player);
   const quote = getTavernRefreshQuote(state, player.id);
-  if (!quote?.affordable || quote.remainingRefreshes === 0) {
+  if (!quote?.affordable || !spendTavernRefresh(player)) {
     return false;
   }
-  player.tavernRefreshesThisTurn = (player.tavernRefreshesThisTurn ?? 0) + 1;
   if (healthSource) {
     setEffectCounter(
       healthSource.minion,
@@ -23642,10 +23631,11 @@ function tryActivateAiHeroPower(
   const definition = getHeroPowerDefinition(player.heroPowerId);
   const targetMode = heroPowerNeedsTarget(definition.effect);
 
-  // Spend Blackthorn's spare Gold only after normal purchases and upgrades.
-  // The generic opening activation can otherwise leave an empty warband
-  // unable to spend its Blood Gems or afford its first minion.
-  if (definition.effect === "getBloodGemsPerTurn") {
+  // Let Blackthorn buy a minion to buff and Chromie buy before replacing the shop.
+  if (
+    definition.effect === "getBloodGemsPerTurn" ||
+    definition.effect === "refreshToTavernSpells"
+  ) {
     return null;
   }
 
@@ -24470,6 +24460,17 @@ function runAiRecruit(state: GameState, player: PlayerState): void {
       actions += 1;
       // Play the generated Gems through the shared hand planner before
       // deciding whether to use the second charge or refresh the Tavern.
+      continue;
+    }
+
+    if (
+      playerHasHeroPower(player, "refreshToTavernSpells") &&
+      player.gold > 0 &&
+      player.hand.length < MAX_HAND_SIZE &&
+      heroPowerHasAvailableUse(state, player.id) &&
+      activateHeroPower(state, player)
+    ) {
+      actions += 1;
       continue;
     }
 
@@ -39455,6 +39456,7 @@ export function heroPowerActiveCost(effect: HeroPowerDefinition["effect"]): numb
     case "activeShrinkMinionToHand": return 2;
     case "activeReplaceHigherTier": return 1;
     case "activeDoubleHealthTavernMinion": return 2;
+    case "refreshToTavernSpells": return 0;
     case "activeRefreshHigherTier": return 1;
     case "activeStealTavernCardDamage": return 2;
     case "activeGiveDivineShield": return 1;
@@ -39719,6 +39721,16 @@ function activateHeroPowerMutating(
       minion.sellValue = 1;
       addCardToHand(state, player, minion);
       fillShop(state, player);
+      break;
+    }
+    case "refreshToTavernSpells": {
+      if (
+        !spendTavernRefresh(player) ||
+        !refreshWithTavernSpells(state, player, "heroPower")
+      ) {
+        return false;
+      }
+      player.lastHelpfulRefreshKind = null;
       break;
     }
     case "activeRefreshHigherTier": {

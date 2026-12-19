@@ -4,6 +4,7 @@ import test from "node:test";
 import {
   HERO_POWER_DEFINITIONS,
   UNSUPPORTED_HERO_POWER_EFFECTS,
+  getHeroDefinition,
   getHeroPowerDefinition,
   heroPowerCanBeManuallyActivated,
   heroPowerIsPlayable,
@@ -11,6 +12,7 @@ import {
   identityEligibleHeroPowers,
 } from "../lib/game/hero-powers.ts";
 import {
+  MAX_TAVERN_REFRESHES_PER_TURN,
   advanceHeadlessGame,
   createHeadlessGame,
   createGame,
@@ -230,7 +232,7 @@ test("hero offers and Identity exclude explicitly unsupported powers", () => {
       (hero) =>
         getHeroPowerDefinition(hero.heroPowerId).activation === "active",
     ).length,
-    6,
+    7,
   );
 
   const identityIneligibleEffects = new Set([
@@ -287,6 +289,106 @@ test("Gallywix power is passive", () => {
   assert.ok(power);
   assert.equal(power.activation, "passive");
   assert.equal(heroPowerCanBeManuallyActivated(power.id), false);
+});
+
+function assignChromie(player: PlayerState) {
+  const hero = getHeroDefinition("hero-bg34-001");
+  player.heroId = hero.id;
+  player.heroPowerId = hero.heroPowerId;
+}
+
+test("Chromie only refreshes into spells when Mana Per Minute is activated", () => {
+  let state = createGame(0x3401);
+  assignChromie(humanPlayer(state));
+  state = gameReducer(state, { type: "REFRESH_SHOP" });
+  const before = humanPlayer(state);
+  assert.equal(before.shop.length, 3);
+  assert.ok(before.spellShop);
+  assert.equal(before.additionalSpellShop.length, 0);
+  assert.equal(before.gold, 2);
+
+  before.gold = 0;
+  before.freeRefreshes = 1;
+  before.frozen = true;
+  const releasedPool = { ...state.pool };
+  for (const minion of before.shop) {
+    releasedPool[minion.definitionId] += minion.poolCopies;
+  }
+  assert.deepEqual(getHeroPowerActivationQuote(state, before.id), {
+    cost: 0, affordable: true, usable: true, targetKind: null,
+  });
+  state = gameReducer(state, { type: "ACTIVATE_HERO_POWER" });
+  const activated = humanPlayer(state);
+  assert.equal(activated.gold, 0);
+  assert.equal(activated.freeRefreshes, 1);
+  assert.equal(activated.frozen, false);
+  assert.equal(activated.spellOnlyRefreshActive, true);
+  assert.equal(activated.shop.length, 0);
+  assert.deepEqual(state.pool, releasedPool);
+  assert.ok(activated.spellShop);
+  assert.equal(activated.additionalSpellShop.length, 3);
+  assert.equal(activated.tavernRefreshesThisTurn, 2);
+  assert.equal(getHeroPowerActivationQuote(state, activated.id)?.usable, false);
+  assert.equal(gameReducer(state, { type: "ACTIVATE_HERO_POWER" }), state);
+
+  state = gameReducer(state, { type: "REFRESH_SHOP" });
+  const refreshed = humanPlayer(state);
+  assert.equal(refreshed.shop.length, 3);
+  assert.ok(refreshed.spellShop);
+  assert.equal(refreshed.additionalSpellShop.length, 0);
+  assert.equal(refreshed.spellOnlyRefreshActive, false);
+  assert.equal(getHeroPowerActivationQuote(state, refreshed.id)?.usable, false);
+
+  state = gameReducer(state, { type: "END_TURN" });
+  state = gameReducer(state, { type: "CONTINUE" });
+  assert.equal(humanPlayer(state).shop.length, 3);
+  assert.equal(getHeroPowerActivationQuote(state, refreshed.id)?.usable, true);
+});
+
+test("Chromie cannot spend a use when refreshes or eligible spells run out", () => {
+  const state = createGame(0x3402);
+  const player = humanPlayer(state);
+  assignChromie(player);
+  player.tavernRefreshesThisTurn = MAX_TAVERN_REFRESHES_PER_TURN;
+  assert.equal(getHeroPowerActivationQuote(state, player.id)?.usable, false);
+  assert.equal(gameReducer(state, { type: "ACTIVATE_HERO_POWER" }), state);
+
+  player.tavernRefreshesThisTurn = 0;
+  player.spellShop = null;
+  state.spellPool = {};
+  assert.equal(getHeroPowerActivationQuote(state, player.id)?.usable, false);
+  assert.equal(gameReducer(state, { type: "ACTIVATE_HERO_POWER" }), state);
+});
+
+test("Chromie's spell refresh can offer Saloon's Finest from the shared pool", () => {
+  const state = createGame(0x3404);
+  const player = humanPlayer(state);
+  assignChromie(player);
+  player.tavernTier = 6;
+  player.spellShop = null;
+  const spellId = "tavern-spell-saloons-finest";
+  state.spellPool = { [spellId]: 1 };
+
+  const refreshed = gameReducer(state, { type: "ACTIVATE_HERO_POWER" });
+  assert.equal(humanPlayer(refreshed).spellShop?.definitionId, spellId);
+  assert.equal(refreshed.spellPool[spellId], 0);
+  assert.equal(humanPlayer(refreshed).additionalSpellShop.length, 0);
+});
+
+test("Chromie AI buys its opening minion before refreshing for spells", () => {
+  for (const gold of [3, 4]) {
+    const state = createHeadlessGame(0x3403);
+    const player = state.players[0];
+    assignChromie(player);
+    player.gold = gold;
+    player.spellShop = null;
+    const recruit = minionFromDefinition(player.shop[0], "BG29_611", "chromie-opening");
+    player.shop = [recruit];
+
+    const advanced = advanceHeadlessGame(state).players[0];
+    assert.ok(advanced.board.some((minion) => minion.instanceId === recruit.instanceId));
+    assert.equal(advanced.heroPowerActiveThisTurn, gold > 3);
+  }
 });
 
 test("Blackthorn power is active with twice-per-turn", () => {
