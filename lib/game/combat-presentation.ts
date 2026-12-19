@@ -1,6 +1,34 @@
 import type { BattleEvent, BattleSummary, PlayerId } from "./types";
 
 export const COMBAT_START_INTRO_DURATION_MS = 2_800;
+export const COMBAT_PLAYBACK_SPEED = 4;
+
+const BASE_EVENT_DELAY_MS: Record<BattleEvent["type"], number> = {
+  battleStart: 850,
+  startOfCombat: 720,
+  attack: 800,
+  avenge: 720,
+  trigger: 720,
+  tavernSpellCast: 720,
+  damage: 720,
+  buff: 620,
+  handBuff: 620,
+  keywordRemoved: 620,
+  shieldBroken: 620,
+  death: 680,
+  summon: 650,
+  cardGain: 720,
+  goldReward: 650,
+  heroDamage: 850,
+  battleEnd: 650,
+};
+
+export function combatPlaybackEventDelay(
+  event: BattleEvent | undefined,
+): number {
+  const baseDelay = event && BASE_EVENT_DELAY_MS[event.type];
+  return Math.max(180, Math.round((baseDelay ?? 650) / COMBAT_PLAYBACK_SPEED));
+}
 
 export function combatPlaybackKey(
   battle: Pick<
@@ -48,8 +76,7 @@ export type CombatPlaybackAction =
   | { type: "step"; direction: "backward" | "forward" }
   | { type: "seek"; revealedCount: number }
   | { type: "replay" }
-  | { type: "skip" }
-  | { type: "reschedule" };
+  | { type: "skip" };
 
 export interface CombatIntroOpponent {
   opponentName: string;
@@ -236,15 +263,6 @@ export function transitionCombatPlayback(
       furthestRevealedCount: eventCount,
       resultUnlocked: true,
       status: "complete",
-      revision: nextRevision,
-    };
-  }
-  if (action.type === "reschedule") {
-    if (state.status === "complete") return state;
-    return {
-      ...state,
-      revealedCount,
-      furthestRevealedCount,
       revision: nextRevision,
     };
   }

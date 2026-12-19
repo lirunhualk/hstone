@@ -101,9 +101,11 @@ import {
 } from "../lib/game/frostlamp-season";
 import { isTierThreeDarkmoonPrizeDefinitionId } from "../lib/game/darkmoon-prizes";
 import {
+  COMBAT_PLAYBACK_SPEED,
   combatBuffLabel,
   combatDamageCapLabel,
   combatIntroOpponent,
+  combatPlaybackEventDelay,
   combatPlaybackRevealCountForEvent,
   combatPlaybackSessionSnapshot,
   combatTriggerLabel,
@@ -411,8 +413,6 @@ type CardInspectionHandlers = {
   onFocus: FocusEventHandler<HTMLButtonElement>;
   onBlur: FocusEventHandler<HTMLButtonElement>;
 };
-
-type BattleSpeed = 1 | 2 | 4;
 
 type CombatPresentationStage = "intro" | "playback" | "result";
 
@@ -2416,44 +2416,6 @@ function combatRewardSummaryText(
   return parts.join(" · ");
 }
 
-function battleEventDelay(
-  event: BattleEvent | undefined,
-  speed: BattleSpeed,
-): number {
-  const baseDelay =
-    event?.type === "battleStart"
-      ? 850
-      : event?.type === "attack"
-        ? 800
-        : event?.type === "damage"
-          ? 720
-          : event?.type === "startOfCombat"
-            ? 720
-            : event?.type === "avenge"
-              ? 720
-              : event?.type === "trigger" ||
-                  event?.type === "tavernSpellCast"
-                ? 720
-              : event?.type === "buff"
-                ? 620
-                : event?.type === "handBuff"
-                  ? 620
-                  : event?.type === "keywordRemoved"
-                    ? 620
-                    : event?.type === "shieldBroken"
-                      ? 620
-                      : event?.type === "death"
-                        ? 680
-                        : event?.type === "summon"
-                          ? 650
-                          : event?.type === "cardGain"
-                            ? 720
-                            : event?.type === "heroDamage"
-                              ? 850
-                              : 650;
-  return Math.max(180, Math.round(baseDelay / speed));
-}
-
 function phaseLabel(phase: GameState["phase"]): string {
   if (phase === "recruit") return "招募";
   if (phase === "combat") return "战斗";
@@ -4447,7 +4409,6 @@ export default function GameClient() {
     useState<DiscoverChoicePresentationView | null>(null);
   const [hiddenDiscoverInteractionId, setHiddenDiscoverInteractionId] =
     useState<string | null>(null);
-  const [battleSpeed, setBattleSpeed] = useState<BattleSpeed>(1);
   const [combatRewardNotice, setCombatRewardNotice] =
     useState<CombatRewardSummary | null>(null);
   const [newCombatRewardIds, setNewCombatRewardIds] = useState<string[]>(
@@ -6010,10 +5971,7 @@ export default function GameClient() {
     revealedBattleEventCount > 0
       ? playbackEvents[revealedBattleEventCount - 1]
       : undefined;
-  const currentBattleEventDelay = battleEventDelay(
-    currentBattleEvent,
-    battleSpeed,
-  );
+  const currentBattleEventDelay = combatPlaybackEventDelay(currentBattleEvent);
   const revealedPlaybackEvents =
     battle && game.phase === "combat"
       ? playbackEvents.slice(0, revealedBattleEventCount)
@@ -6199,21 +6157,20 @@ export default function GameClient() {
           revision: battlePlaybackRevision,
           phase,
         });
-      }, delayAtNormalSpeed / battleSpeed);
+      }, delayAtNormalSpeed / COMBAT_PLAYBACK_SPEED);
     const timers = [
       schedulePhase("charge", 40),
       schedulePhase("collide", 400),
       schedulePhase("rebound", 560),
       window.setTimeout(() => {
         setCombatChargeState(null);
-      }, 740 / battleSpeed),
+      }, 740 / COMBAT_PLAYBACK_SPEED),
     ];
     return () => {
       timers.forEach((timer) => window.clearTimeout(timer));
     };
   }, [
     battlePlaybackRevision,
-    battleSpeed,
     currentAttackEventIndex,
     effectiveBattlePlayback?.status,
   ]);
@@ -7054,15 +7011,6 @@ export default function GameClient() {
       controlBattlePlayback({ type: "seek", revealedCount });
     },
     [controlBattlePlayback],
-  );
-
-  const changeBattleSpeed = useCallback(
-    (speed: BattleSpeed) => {
-      if (speed === battleSpeed) return;
-      controlBattlePlayback({ type: "reschedule" });
-      setBattleSpeed(speed);
-    },
-    [battleSpeed, controlBattlePlayback],
   );
 
   const continueAfterCombat = useCallback(() => {
@@ -8859,10 +8807,10 @@ export default function GameClient() {
       }`}
       style={
         {
-          "--combat-attack-duration": `${320 / battleSpeed}ms`,
-          "--combat-charge-duration": `${360 / battleSpeed}ms`,
-          "--combat-collision-duration": `${160 / battleSpeed}ms`,
-          "--combat-rebound-duration": `${180 / battleSpeed}ms`,
+          "--combat-attack-duration": `${320 / COMBAT_PLAYBACK_SPEED}ms`,
+          "--combat-charge-duration": `${360 / COMBAT_PLAYBACK_SPEED}ms`,
+          "--combat-collision-duration": `${160 / COMBAT_PLAYBACK_SPEED}ms`,
+          "--combat-rebound-duration": `${180 / COMBAT_PLAYBACK_SPEED}ms`,
         } as CSSProperties
       }
       data-phase={game.phase}
@@ -9814,7 +9762,7 @@ export default function GameClient() {
                         className="combat-playback-progress"
                       >
                         战斗事件 {revealedBattleEventCount} /{" "}
-                        {playbackEventCount}
+                        {playbackEventCount} · {COMBAT_PLAYBACK_SPEED}×
                         {battlePlaybackPaused && (
                           <span className="combat-playback-state">
                             已暂停
@@ -9926,39 +9874,6 @@ export default function GameClient() {
                         onClick={stepBattlePlaybackForward}
                       >
                         ›
-                      </button>
-                      <button
-                        type="button"
-                        className={`combat-speed-button${
-                          battleSpeed === 1 ? " is-active" : ""
-                        }`}
-                        aria-pressed={battleSpeed === 1}
-                        data-testid="battle-speed-1"
-                        onClick={() => changeBattleSpeed(1)}
-                      >
-                        1×
-                      </button>
-                      <button
-                        type="button"
-                        className={`combat-speed-button${
-                          battleSpeed === 2 ? " is-active" : ""
-                        }`}
-                        aria-pressed={battleSpeed === 2}
-                        data-testid="battle-speed-2"
-                        onClick={() => changeBattleSpeed(2)}
-                      >
-                        2×
-                      </button>
-                      <button
-                        type="button"
-                        className={`combat-speed-button${
-                          battleSpeed === 4 ? " is-active" : ""
-                        }`}
-                        aria-pressed={battleSpeed === 4}
-                        data-testid="battle-speed-4"
-                        onClick={() => changeBattleSpeed(4)}
-                      >
-                        4×
                       </button>
                       <button
                         type="button"

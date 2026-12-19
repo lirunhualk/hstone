@@ -10498,8 +10498,7 @@ button.battle-log-event[aria-current="step"] {
   gap: 5px;
 }
 
-.combat-control-button,
-.combat-speed-button {
+.combat-control-button {
   display: inline-flex;
   min-width: 44px;
   min-height: 44px;
@@ -10520,11 +10519,7 @@ button.battle-log-event[aria-current="step"] {
 
 .combat-control-button:hover,
 .combat-control-button:focus-visible,
-.combat-control-button[aria-pressed="true"],
-.combat-speed-button:hover,
-.combat-speed-button:focus-visible,
-.combat-speed-button.is-active,
-.combat-speed-button[aria-pressed="true"] {
+.combat-control-button[aria-pressed="true"] {
   border-color: var(--accent);
   outline: none;
   color: #eafffc;
@@ -12150,7 +12145,6 @@ button.battle-log-event[aria-current="step"] {
   }
 
   .combat-control-button,
-  .combat-speed-button,
   .combat-skip-button {
     min-height: 40px;
   }
@@ -12629,7 +12623,6 @@ button.battle-log-event[aria-current="step"] {
   }
 
   .combat-control-button,
-  .combat-speed-button,
   .combat-skip-button {
     min-height: 48px;
   }

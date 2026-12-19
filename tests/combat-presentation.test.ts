@@ -6,6 +6,7 @@ import {
   combatBuffLabel,
   combatDamageCapLabel,
   combatIntroOpponent,
+  combatPlaybackEventDelay,
   combatPlaybackKey,
   combatPlaybackRevealCountForEvent,
   combatPlaybackSessionSnapshot,
@@ -470,6 +471,13 @@ test("combat playback state machine pauses, steps, seeks, replays, and completes
   });
 });
 
+test("combat playback uses fixed 4× timing with a minimum event delay of 180 ms", () => {
+  assert.equal(combatPlaybackEventDelay(event("attack", 1)), 200);
+  assert.equal(combatPlaybackEventDelay(event("damage", 2)), 180);
+  assert.equal(combatPlaybackEventDelay(event("death", 3)), 180);
+  assert.equal(combatPlaybackEventDelay(event("heroDamage", 4)), 213);
+});
+
 test("automatic playback holds the final event before revealing the result", () => {
   const timeline = createCombatPlaybackTimeline(
     battle({
@@ -561,7 +569,6 @@ test("empty and stale combat playback transitions are safe no-ops", () => {
     { type: "seek", revealedCount: 2 },
     { type: "replay" },
     { type: "skip" },
-    { type: "reschedule" },
   ] as const) {
     assert.equal(
       transitionCombatPlayback(empty, action, emptyTimeline),
