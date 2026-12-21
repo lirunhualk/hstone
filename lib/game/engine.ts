@@ -411,6 +411,7 @@ const SPELLCRAFT_PERMANENT_CASTS_COUNTER =
   "spellcraftPermanentCastsThisTurn";
 const SPELLCRAFT_COPY_USED_COUNTER =
   "spellcraftCopyUsedThisTurn";
+const TAVERN_SPELL_COPY_USED_COUNTER = "tavernSpellCopyUsedThisTurn";
 const PATIENT_SCOUT_TIER_COUNTER = "patientScoutDiscoverTier";
 const HEALTH_REFRESH_USED_COUNTER = "healthRefreshesUsedThisTurn";
 const MAGNETIC_SATELLITE_ATTACK_BONUS_COUNTER =
@@ -4772,6 +4773,12 @@ function applySystemEventAtTurnStart(state: GameState): void {
   }
 }
 
+function copiesPlayerTavernSpell(definition: MinionDefinition): boolean {
+  return definition.afterTavernSpellCast?.some(
+    (effect) => effect.kind === "copyPlayerCastOncePerTurn",
+  ) ?? false;
+}
+
 function initialEffectCounters(
   definitionId: string,
 ): Record<string, number> {
@@ -4812,7 +4819,11 @@ function initialEffectCounters(
   if (definitionId === MAGICFIN_MYCOLOGIST_DEFINITION_ID) {
     return { [TAVERN_SPELL_PURCHASES_OBSERVED_COUNTER]: 0 };
   }
-  if (getMinionDefinition(definitionId).afterMinionPurchased) {
+  const definition = getMinionDefinition(definitionId);
+  if (copiesPlayerTavernSpell(definition)) {
+    return { [TAVERN_SPELL_COPY_USED_COUNTER]: 0 };
+  }
+  if (definition.afterMinionPurchased) {
     return { [STONE_AGE_SLAB_PURCHASE_USED_COUNTER]: 0 };
   }
   return {};
@@ -4959,6 +4970,12 @@ function refreshDynamicMinionDescription(
     } catch {
       minion.description = printedDescription;
     }
+    return;
+  }
+  if (copiesPlayerTavernSpell(definition)) {
+    minion.description = effectCounter(minion, TAVERN_SPELL_COPY_USED_COUNTER, 0)
+      ? `${printedDescription}（本回合已触发。）`
+      : printedDescription;
     return;
   }
   const tavernSpellPurchaseTrigger =
@@ -12050,6 +12067,14 @@ function resolveTriples(
           ),
         );
       }
+      if (
+        copiesPlayerTavernSpell(definition) &&
+        consumed.some((minion) =>
+          effectCounter(minion, TAVERN_SPELL_COPY_USED_COUNTER, 0) > 0,
+        )
+      ) {
+        setEffectCounter(golden, TAVERN_SPELL_COPY_USED_COUNTER, 1);
+      }
       if (definition.afterTavernSpellPurchased) {
         setEffectCounter(
           golden,
@@ -15869,6 +15894,7 @@ function improveStartOfCombatBuff(
 function applyAfterTavernSpellCastTriggers(
   state: GameState,
   player: PlayerState,
+  playerCastDefinitionId: string | null,
 ): void {
   for (const source of [...player.board]) {
     for (const component of minionEffectSources(source)) {
@@ -15877,6 +15903,20 @@ function applyAfterTavernSpellCastTriggers(
           .afterTavernSpellCast ?? [];
       const scale = component.golden ? 2 : 1;
       for (const effect of effects) {
+        if (effect.kind === "copyPlayerCastOncePerTurn") {
+          if (
+            !playerCastDefinitionId ||
+            effectCounter(source, TAVERN_SPELL_COPY_USED_COUNTER, 0) > 0
+          ) {
+            continue;
+          }
+          setEffectCounter(source, TAVERN_SPELL_COPY_USED_COUNTER, 1);
+          refreshDynamicMinionDescription(source, player);
+          for (let copy = 0; copy < scale; copy += 1) {
+            addGeneratedTavernSpellToHand(state, player, playerCastDefinitionId);
+          }
+          continue;
+        }
         if (effect.kind === "improveStartOfCombatBuff") {
           improveStartOfCombatBuff(source, effect, scale);
           continue;
@@ -15946,7 +15986,11 @@ function recordRecruitTavernSpellCast(
   reconcileOwnedWhereverMinions(player);
   applyAfterTavernSpellCastTrinkets(player, fromHand);
   triggerRecruitAfterSpellCast(state, player, castByPlayer);
-  applyAfterTavernSpellCastTriggers(state, player);
+  applyAfterTavernSpellCastTriggers(
+    state,
+    player,
+    castByPlayer ? definitionId : null,
+  );
 }
 
 function finishTavernSpellCast(
@@ -38605,6 +38649,9 @@ function beginNextRecruit(state: GameState): void {
           SPELLCRAFT_PERMANENT_CASTS_COUNTER,
           0,
         );
+      }
+      if (copiesPlayerTavernSpell(definition)) {
+        setEffectCounter(minion, TAVERN_SPELL_COPY_USED_COUNTER, 0);
       }
       if (definition.copySpellcraftOnSelf) {
         setEffectCounter(

@@ -120,7 +120,7 @@ node scripts/check-trinket-functional-audit.mjs --test
 | 76 | 小 | 废料铁匠肖像<br>`BG35_MagicItem_430` | 获取一张刺鬃废料铁匠。在一个友方嘲讽随从死亡后，对你的废料铁匠使用一张永久的鲜血宝石。 | 已核对 | 获取刺鬃废料铁匠；嘲讽死亡给仍存活废料铁匠永久宝石，战斗与持续board写回，幽灵不写回。 | [专项](../tests/trinket-combat-effects-batch4.test.ts) |
 | 77 | 小 | 珠宝盒<br>`BG35_MagicItem_434` | 获取一张能使野猪人获得嘲讽，圣盾或复生的鲜血宝石。在每个回合开始时，重复此效果。 | 已核对 | Immediate and each start one gem with rolled Taunt/Divine Shield/Reborn for Quilboar. Key… | [专项](../tests/trinket-simple-effects.test.ts) |
 | 78 | 小 | 副厨师长标签<br>`BG35_MagicItem_801` | 每个回合你可以额外使用一次英雄技能。在你使用英雄技能后，获得（1）枚铸币。 | 缺陷 → 已核对 | 本轮缺陷已修复，真实行为回归通过；具体原症状和边界见 JSON。 | [专项](../tests/trinket-audit-group3.test.ts) |
-| 79 | 小 | 麦克斯韦标签<br>`BG35_MagicItem_803` | 获取一张你的英雄技能对应的伙伴。 | 间接内容未完整 | 获取伙伴身份正确；15种伙伴的各自卡面能力仍标记部分支持。 | [专项](../tests/trinket-maxwell-sticker.test.ts) |
+| 79 | 小 | 麦克斯韦标签<br>`BG35_MagicItem_803` | 获取一张你的英雄技能对应的伙伴。 | 间接内容未完整 | 遗物学会侍从每回合可复制玩家施放的酒馆法术一次，获得1张新复制。其余14种伙伴仍为部分支持。 | [获取](../tests/trinket-maxwell-sticker.test.ts) · [施法](../tests/tavern-spell-trigger-minions.test.ts) |
 | 80 | 小 | 满当当的钱包<br>`BG35_MagicItem_814` | 当你升至等级6时，获得12枚铸币。 | 已核对 | Exact +12 on the successful transition to Tier 6; does not trigger merely by acquiring wh… | [专项](../tests/trinket-simple-effects.test.ts) |
 | 81 | 小 | 魔术师的高帽<br>`BG35_MagicItem_815` | 获取等级1，2和3的随从牌各两张。 | 已核对 | 获取时各生成2张准确1/2/3级、兼容本局种族的普通随从；不会擅自升到当前酒馆等级，遵循手牌容量。 | [专项](../tests/trinket-simple-effects.test.ts) |
 | 82 | 小 | 未知宝珠<br>`BG35_MagicItem_816` | 随机获取一项小型 饰品。 | 间接内容未完整 | 随机小饰品入口正确；可选到赠送牌能力未完整的饰品。 | [专项](../tests/trinket-recruit-trigger-effects-batch5.test.ts) |
@@ -229,7 +229,7 @@ node scripts/check-trinket-functional-audit.mjs --test
 | 185 | 大 | 奔波尔霸标签<br>`BG35_MagicItem_753` | 在每个回合结束时，使你最左边的两个随从获得+1/+1。（在本局对战中你每触发一个战吼都会提升！） | 已核对 | Leftmost two minions gain 1 plus lifetime triggered Battlecries, including history before… | [专项](../tests/trinket-yogg-tags-pauldrons.test.ts) |
 | 186 | 大 | 戏剧鱼人标签<br>`BG35_MagicItem_754` | 战斗开始时：使你的鱼人获得你手牌中攻击力最高的随从牌的攻击力。 | 已核对 | 开战仅从手牌随从读最高攻击并加到所有友方鱼人；法术不参与且手牌不消耗，战斗临时与永久保留共用账本。 | [专项](../tests/trinket-combat-effects-batch4.test.ts) |
 | 187 | 大 | 切米尔拼贴画<br>`BG35_MagicItem_755` | 塑造法术：刷新酒馆，使其中变为战吼随从牌。这些牌的消耗为（1）。 | 已核对 | 刷新全部为真实战吼随从、消耗1，使用实际战吼标签（含interactive）；共享池/满手/后续普通刷新重置报价处理。 | [专项](../tests/trinket-spellcraft-effects.test.ts) |
-| 188 | 大 | 麦克斯韦标签<br>`BG35_MagicItem_803t` | 获取一张你的英雄技能对应的金色伙伴。 | 间接内容未完整 | 真实金色伙伴身份正确；15种伙伴的专属能力仍部分支持。 | [专项](../tests/trinket-maxwell-sticker.test.ts) |
+| 188 | 大 | 麦克斯韦标签<br>`BG35_MagicItem_803t` | 获取一张你的英雄技能对应的金色伙伴。 | 间接内容未完整 | 金色遗物学会侍从每回合触发一次，获得2张新复制。其余14种伙伴仍为部分支持。 | [获取](../tests/trinket-maxwell-sticker.test.ts) · [施法](../tests/tavern-spell-trigger-minions.test.ts) |
 | 189 | 大 | 腐蚀秘典<br>`BG35_MagicItem_812` | 获取一张三连奖品。每当你即将获取三连奖励时，改为获取三连奖品。 | 已核对 | 立即获取真实三连奖品，之后正常三连奖励替换为奖品；满手、金色随从互动战吼之前发奖、奖品发现不计作酒馆法术有专项。 | [专项](../tests/trinket-darkmoon-prizes.test.ts) |
 | 190 | 大 | 未知宝珠<br>`BG35_MagicItem_816t` | 随机获取一项大型饰品和4枚铸币。 | 间接内容未完整 | 随机大饰品和金币入口正确；仍可取得间接内容部分支持的饰品。 | [专项](../tests/trinket-recruit-trigger-effects-batch5.test.ts) |
 | 191 | 大 | 安全徽章<br>`BG35_MagicItem_820` | 施放寒冰屏障。获得5枚铸币。 | 已核对 | Five Gold plus one Ice Block-like lethal-combat prevention; nonlethal hit preserves charg… | [专项](../tests/trinket-safe-badge.test.ts) |

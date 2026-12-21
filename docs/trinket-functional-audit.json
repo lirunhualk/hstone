@@ -1652,12 +1652,14 @@
       "implementation": [
         "applyOfficialTrinketOnAcquire",
         "getBuddyDefinitionIdForHeroPower",
-        "FIXED_BUILD_BUDDY_RECORDS"
+        "FIXED_BUILD_BUDDY_RECORDS",
+        "applyAfterTavernSpellCastTriggers"
       ],
       "tests": [
-        "tests/trinket-maxwell-sticker.test.ts"
+        "tests/trinket-maxwell-sticker.test.ts",
+        "tests/tavern-spell-trigger-minions.test.ts"
       ],
-      "notes": "英雄技能→伙伴身份获取及更换技能映射正确；15伙伴均effectSupport partial且没有各自卡面特效，例如克罗米有用刷新、常青绿植回合结束随机牌、游荡树人嘲讽受攻击全队buff均缺失。"
+      "notes": "按当前英雄技能获取伙伴。遗物学会侍从每回合在场时首次响应玩家成功施放的酒馆法术，获得1张新复制。其余14种伙伴仍为部分支持。"
     },
     {
       "index": 80,
@@ -3912,12 +3914,14 @@
       "implementation": [
         "getBuddyDefinitionIdForHeroPower",
         "BUDDY_MINION_DEFINITIONS",
-        "applyOfficialTrinketOnAcquire"
+        "applyOfficialTrinketOnAcquire",
+        "applyAfterTavernSpellCastTriggers"
       ],
       "tests": [
-        "tests/trinket-maxwell-sticker.test.ts"
+        "tests/trinket-maxwell-sticker.test.ts",
+        "tests/tavern-spell-trigger-minions.test.ts"
       ],
-      "notes": "Correct golden Buddy from current Hero Power and fixed-build links, saved/generated identity and missing-link eligibility tested. All 15 Buddy definitions explicitly partial; bespoke Buddy abilities are absent, so granting the card is not full functionality."
+      "notes": "按当前英雄技能获取金色伙伴。金色遗物学会侍从每回合触发一次，获得2张新复制。其余14种伙伴仍为部分支持。"
     },
     {
       "index": 189,

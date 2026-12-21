@@ -71,7 +71,7 @@ function onlyMinionInHand(state: GameState): BoardMinionInstance {
   return minions[0] as BoardMinionInstance;
 }
 
-test("the fixed build maps all 15 legal local Hero Powers to unique partial Buddy definitions", () => {
+test("the fixed build maps 15 Hero Powers to unique Buddies with accurate effect support", () => {
   assert.equal(HERO_DEFINITIONS.length, 120);
   assert.equal(BUDDY_MINION_DEFINITIONS.length, 15);
   assert.equal(
@@ -95,7 +95,11 @@ test("the fixed build maps all 15 legal local Hero Powers to unique partial Budd
     if (buddyDefinitionId === null) continue;
     const definition = getMinionDefinition(buddyDefinitionId);
     assert.equal(definition.collectible, false, hero.id);
-    assert.equal(definition.effectSupport, "partial", hero.id);
+    assert.equal(
+      definition.effectSupport,
+      hero.heroPowerId === "hero-power-reliquary-research" ? "complete" : "partial",
+      hero.id,
+    );
     assert.ok(definition.goldenCardId, hero.id);
   }
 });

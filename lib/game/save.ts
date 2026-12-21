@@ -979,6 +979,9 @@ function repairMinionEffectCounters(value: unknown): void {
     repairInteger("tavernSpellAuraHealthBonusThisTurn", 0, 0);
   } else if (value.definitionId === "BG31_920") {
     repairInteger("evolvingSpellcraftRewardTier", 1, 1, 6);
+  } else if (value.definitionId === "BG28_HERO_800_Buddy") {
+    repairInteger("tavernSpellCopyUsedThisTurn", 0, 0, 1);
+    value.effectSupport = getMinionDefinition(value.definitionId).effectSupport;
   } else if (value.definitionId === "BG33_891") {
     repairInteger(
       "tavernSpellPurchasesObservedThisTurn",

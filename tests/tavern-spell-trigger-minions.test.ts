@@ -1356,6 +1356,130 @@ test("Forsaken Weaver buffs current hand minions and future acquired Undead", ()
   );
 });
 
+test("Reliquary Attendants independently copy the first player-cast Tavern Spell each turn", () => {
+  let state = createGame(0x800);
+  const player = humanPlayer(state);
+  const normal = definitionMinion("BG28_HERO_800_Buddy", "attendant");
+  const golden = goldenMinion("BG28_HERO_800_Buddy", "golden-attendant");
+  const original = tavernSpell("tavern-spell-fortify", "fortify");
+  player.board = [normal, definitionMinion("BG35_883", "double-caster")];
+  player.hand = [
+    golden,
+    { ...original, cost: 0 },
+    tavernSpell("tavern-spell-tavern-coin", "coin"),
+  ];
+  const pool = cloneSpellPool(state);
+  state = gameReducer(state, {
+    type: "CAST_TAVERN_SPELL",
+    cardInstanceId: original.instanceId,
+    targetInstanceId: normal.instanceId,
+  });
+  assert.equal(humanPlayer(state).tavernSpellsCastThisTurn, 2);
+  const [coin, copy] = tavernSpellsInHand(humanPlayer(state));
+  assert.ok(copy);
+  assert.notEqual(copy.instanceId, original.instanceId);
+  assert.deepEqual(copy, { ...original, instanceId: copy.instanceId });
+
+  state = playHandMinion(state, golden.instanceId);
+  state = gameReducer(state, {
+    type: "CAST_TAVERN_SPELL",
+    cardInstanceId: coin.instanceId,
+  });
+  const copies = tavernSpellsInHand(humanPlayer(state));
+  assert.deepEqual(copies.map((card) => card.definitionId), [
+    original.definitionId, coin.definitionId, coin.definitionId,
+  ]);
+  assert.equal(new Set(copies.map((card) => card.instanceId)).size, 3);
+  assert.deepEqual(state.spellPool, pool);
+
+  const restored = normalizePersistedGameState(
+    JSON.parse(JSON.stringify(state)),
+  ) as GameState | null;
+  assert.ok(restored);
+  state = gameReducer(restored, {
+    type: "CAST_TAVERN_SPELL",
+    cardInstanceId: copies[1].instanceId,
+  });
+  assert.equal(humanPlayer(state).hand.length, 2);
+  keepOnlyOneOpponent(state);
+  state = continueAfterCombat(gameReducer(state, { type: "END_TURN" }));
+  assert.equal(humanPlayer(state).board[0].description, normal.description);
+  state = gameReducer(state, {
+    type: "CAST_TAVERN_SPELL",
+    cardInstanceId: copies[2].instanceId,
+  });
+  assert.deepEqual(
+    tavernSpellsInHand(humanPlayer(state)).map((card) => card.definitionId),
+    [original.definitionId, coin.definitionId, coin.definitionId, coin.definitionId],
+  );
+});
+
+test("Reliquary Attendant ignores automatic and non-Tavern casts and waits for Discover", () => {
+  let state = createGame(0x801);
+  const player = humanPlayer(state);
+  player.board = [definitionMinion("BG28_HERO_800_Buddy", "attendant")];
+  const discover = tavernSpell("tavern-spell-new-sprout", "sprout");
+  player.hand = [
+    definitionMinion("BG33_890t", "apprentice", {
+      taughtTavernSpellDefinitionId: "tavern-spell-tavern-coin",
+    }),
+    bloodGem("gem"),
+    discover,
+  ];
+  state = playHandMinion(state, "apprentice");
+  assert.equal(humanPlayer(state).tavernSpellsCastThisTurn, 1);
+  state = gameReducer(state, {
+    type: "CAST_BLOOD_GEM",
+    cardInstanceId: "gem",
+    targetInstanceId: "attendant",
+  });
+  state = gameReducer(state, {
+    type: "CAST_TAVERN_SPELL",
+    cardInstanceId: discover.instanceId,
+  });
+  const pending = state.pendingInteraction;
+  assert.ok(pending?.kind === "discover");
+  assert.equal(humanPlayer(state).hand.length, 0);
+  state = gameReducer(state, {
+    type: "RESOLVE_INTERACTION",
+    interactionId: pending.interactionId,
+    optionInstanceId: pending.options[0].instanceId,
+  });
+  assert.deepEqual(
+    tavernSpellsInHand(humanPlayer(state)).map((card) => card.definitionId),
+    [discover.definitionId],
+  );
+});
+
+test("a full hand still spends the Golden Reliquary Attendant's only trigger", () => {
+  let state = createGame(0x802);
+  const player = humanPlayer(state);
+  player.board = [goldenMinion("BG28_HERO_800_Buddy", "attendant")];
+  player.hand = [
+    ...Array.from({ length: 8 }, (_, i) => bloodGem(`gem-${i}`)),
+    tavernSpell("tavern-spell-new-sprout", "sprout"),
+    tavernSpell("tavern-spell-tavern-coin", "coin"),
+  ];
+  state = gameReducer(state, {
+    type: "CAST_TAVERN_SPELL",
+    cardInstanceId: "sprout",
+  });
+  const pending = state.pendingInteraction;
+  assert.ok(pending?.kind === "discover");
+  state = gameReducer(state, {
+    type: "RESOLVE_INTERACTION",
+    interactionId: pending.interactionId,
+    optionInstanceId: pending.options[0].instanceId,
+  });
+  assert.equal(humanPlayer(state).hand.length, 10);
+  assert.match(humanPlayer(state).board[0].description, /本回合已触发/u);
+  state = gameReducer(state, {
+    type: "CAST_TAVERN_SPELL",
+    cardInstanceId: "coin",
+  });
+  assert.equal(humanPlayer(state).hand.length, 9);
+});
+
 test("after-cast triggers wait for a successful Tavern Spell and the final chained Discover", () => {
   let state = createGame(0xe200);
   state.activeTribes = ["beast"];

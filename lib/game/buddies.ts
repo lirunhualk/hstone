@@ -12,9 +12,8 @@ interface FixedBuildBuddyRecord {
 /**
  * Buddy links come from each Hero card's `battlegroundsBuddyDbfId`; CardIDs,
  * stats, types, keywords, and premium links come from the referenced cards in
- * the pinned zhCN HearthstoneJSON build 247416. Their bespoke rules are not
- * represented by the local minion DSL yet, so every definition is explicitly
- * partial instead of pretending that card text is active.
+ * the pinned zhCN HearthstoneJSON build 247416. Buddies without implemented
+ * rules are explicitly marked partial.
  *
  * Bartendotron (`hero-power-experienced-bartender`) has no Buddy link in that
  * build and is intentionally absent.
@@ -289,8 +288,9 @@ const FIXED_BUILD_BUDDY_RECORDS = [
       tribe: "elemental",
       tribes: ["elemental"],
       associatedTribes: [],
-      effectSupport: "partial",
+      effectSupport: "complete",
       printedMechanics: ["TRIGGER_VISUAL"],
+      afterTavernSpellCast: [{ kind: "copyPlayerCastOncePerTurn" }],
       attack: 6,
       health: 4,
       description:
