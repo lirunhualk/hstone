@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, S15_V75_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
 import {
@@ -557,7 +557,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION | typeof S15_V63_ROSTER_VERSION | typeof S15_V64_ROSTER_VERSION | typeof S15_V65_ROSTER_VERSION | typeof S15_V66_ROSTER_VERSION | typeof S15_V67_ROSTER_VERSION | typeof S15_V68_ROSTER_VERSION | typeof S15_V69_ROSTER_VERSION | typeof S15_V70_ROSTER_VERSION | typeof S15_V71_ROSTER_VERSION | typeof S15_V72_ROSTER_VERSION | typeof S15_V73_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION | typeof S15_V63_ROSTER_VERSION | typeof S15_V64_ROSTER_VERSION | typeof S15_V65_ROSTER_VERSION | typeof S15_V66_ROSTER_VERSION | typeof S15_V67_ROSTER_VERSION | typeof S15_V68_ROSTER_VERSION | typeof S15_V69_ROSTER_VERSION | typeof S15_V70_ROSTER_VERSION | typeof S15_V71_ROSTER_VERSION | typeof S15_V72_ROSTER_VERSION | typeof S15_V73_ROSTER_VERSION | typeof S15_V74_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -584,7 +584,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V74_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V75_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -2059,5 +2059,63 @@ test("v74 exact normal and golden returning minions through actual shop, triple 
       const after=state.players[0].board.find(c=>c.definitionId===id)!;
       assert.deepEqual([after.attack,after.health,after.golden,after.poolCopies],[attack*scale,health*scale,copies===3,copies]);
     }
+  }
+});
+
+test("v75 adds only the two ordinary resource minions and preserves prior saved pool eligibility",()=>{
+  const added=["s15-BG27_000","s15-BG32_820"];
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(0x751,undefined,season,S15_V74_ROSTER_VERSION);
+    const current=createGame(0x751,undefined,season,S15_V75_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(current.pool,id)),[]);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(old.pool,id)).sort(),added.sort());
+    assert.deepEqual(Object.keys(old.spellPool),Object.keys(current.spellPool));
+    assert.deepEqual(restoreSave(old).pool,old.pool);
+    assert.deepEqual(restoreSave(current).pool,current.pool);
+    for(const id of added){const future=structuredClone(old);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);}
+    assert.ok(!Object.hasOwn(current.pool,"s15-BG26_800t"));
+  }
+});
+test("v75 ordinary and golden resource recruits: shop tier, real triple, battlecry and saved spell use",()=>{
+  for(const [id,tier,attack,health,spellId,count] of [
+    ["s15-BG27_000",3,2,2,"tavern-spell-fortify",2],
+    ["s15-BG32_820",5,5,5,"tavern-spell-shiny-ring",1],
+  ] as const){
+    for(const copies of [1,3]){
+      let state=eligibleRotationState(id,S15_V75_ROSTER_VERSION);
+      state=refreshOnly(state,id,copies,tier-1);assert.equal(state.players[0].shop.length,0);
+      state=refreshOnly(state,id,copies,tier);assert.equal(state.players[0].shop.length,copies);
+      for(let i=0;i<copies;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+      const card=state.players[0].hand.find(c=>c.definitionId===id)!;assert.ok(card.kind==="minion");
+      const scale=copies===3?2:1;
+      assert.deepEqual([card.attack,card.health,card.golden,card.poolCopies],[attack*scale,health*scale,copies===3,copies]);
+      state=restoreSave(playMinion(state,id));
+      const human=state.players[0],after=human.board.find(c=>c.definitionId===id)!;
+      assert.deepEqual([after.attack,after.health,after.golden],[attack*scale,health*scale,copies===3]);
+      const spells=human.hand.filter(c=>c.definitionId===spellId);
+      assert.equal(spells.length,count*scale);
+      assert.ok(spells.every(c=>c.kind==="tavernSpell"));
+      state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:spells[0].instanceId,...(id==="s15-BG27_000"?{targetInstanceId:after.instanceId}:{})});
+      const grown=state.players[0].board.find(c=>c.instanceId===after.instanceId)!;
+      assert.ok(grown.health>after.health);
+      if(id==="s15-BG27_000")assert.equal(grown.taunt,true);
+    }
+  }
+});
+
+test("v75 Firescale Hoarder's actual normal and golden Deathrattle supplies persistent Shiny Rings",()=>{
+  for(const copies of [1,3]){
+    let state=buyCopies(eligibleRotationState("s15-BG32_820",S15_V75_ROSTER_VERSION),"s15-BG32_820",copies);
+    state=playMinion(state,"s15-BG32_820");
+    const human=state.players[0],enemy=state.players[1];
+    human.hand=[];human.heroPowerId=null;human.trinketIds=[];human.health=40;
+    const available=enemy.shop.find(card=>card.attack>0)!;assert.ok(available);
+    enemy.board=[{...structuredClone(available),attack:200,health:200,taunt:true,divineShield:false,reborn:false}];
+    enemy.shop=[];enemy.hand=[];enemy.gold=0;enemy.heroPowerId=null;enemy.trinketIds=[];enemy.health=40;
+    for(const p of state.players.slice(2)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+    state=gameReducer(state,{type:"END_TURN"});
+    const rings=state.players[0].hand.filter(card=>card.definitionId==="tavern-spell-shiny-ring");
+    assert.equal(rings.length,copies===3?2:1);
+    assert.equal(restoreSave(state).players[0].hand.filter(c=>c.definitionId==="tavern-spell-shiny-ring").length,rings.length);
   }
 });
