@@ -335,7 +335,7 @@ export interface RallySummonFromHandEffect {
   goldenMode?: "doubleCount";
 }
 
-export type RallyRemovedKeyword = "reborn" | "taunt" | "stealth";
+export type RallyRemovedKeyword = "reborn" | "taunt" | "stealth" | "resilient";
 
 export interface RallyRemoveTargetKeywordsEffect {
   kind: "removeTargetKeywords";
@@ -1224,6 +1224,8 @@ export interface MinionDefinition {
   divineShield?: boolean;
   reborn?: boolean;
   stealth?: boolean;
+  /** Official S15: incoming direct attack damage is halved, rounded up. */
+  resilient?: boolean;
   poisonous?: boolean;
   venomous?: boolean;
   windfury?: boolean;
@@ -1368,6 +1370,7 @@ export interface MinionInstance {
   reborn: boolean;
   /** Reserved for the Bonus Keyword set even before stealth-granting cards land. */
   stealth?: boolean;
+  resilient?: boolean;
   poisonous: boolean;
   venomous: boolean;
   windfury: boolean;

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { FROSTLAMP_SEASON_ID } from "../lib/game/frostlamp-season.ts";
+import { normalizePersistedGameState } from "../lib/game/save.ts";
 import { getMinionDefinition } from "../lib/game/content.ts";
 import {
   createGame,
@@ -51,6 +53,7 @@ function definitionMinion(
     divineShield: definition.divineShield === true,
     reborn: definition.reborn === true,
     stealth: definition.stealth === true,
+    ...(definition.resilient ? { resilient: true } : {}),
     poisonous: definition.poisonous === true,
     venomous: definition.venomous === true,
     windfury: definition.windfury === true,
@@ -2247,4 +2250,130 @@ test("AI values Maelstrom only when a combat Tavern Spell source is present", ()
   ];
   const scoreWithCaster = scoreMinionForAi(player, aura);
   assert.ok(scoreWithCaster > scoreWithoutCaster);
+});
+
+
+test("S15 Hardy Felhound is staged with verified identities and excluded from legacy and Frostlamp", () => {
+  const dog = getMinionDefinition("s15-BG37_005");
+  assert.deepEqual([dog.cardId, dog.goldenCardId, dog.tier, dog.attack, dog.health, dog.resilient],
+    ["BG37_005", "BG37_005_G", 2, 2, 4, true]);
+  assert.equal(dog.collectible, false);
+  const tech = getMinionDefinition("s15-BG25_016");
+  const old = getMinionDefinition("BG25_016");
+  assert.notEqual(tech.id, old.id);
+  assert.deepEqual(old.rally, [{ kind: "removeTargetKeywords", keywords: ["reborn", "taunt"] }]);
+  for (const season of [undefined, FROSTLAMP_SEASON_ID]) {
+    const game = createGame(98_131_001, undefined, season);
+    assert.ok(!Object.hasOwn(game.pool, dog.id));
+    assert.ok(!Object.hasOwn(game.pool, tech.id));
+    assert.ok(normalizePersistedGameState(structuredClone(game)));
+    const stagedBoard = structuredClone(game);
+    humanPlayer(stagedBoard).board = [definitionMinion(dog.id, "staged-save")];
+    assert.equal(normalizePersistedGameState(stagedBoard), null);
+    const editedLegacy = structuredClone(game);
+    humanPlayer(editedLegacy).board = [definitionMinion("BG20_100", "bad-keyword", { resilient: true })];
+    assert.equal(normalizePersistedGameState(editedLegacy), null);
+    game.pool[dog.id] = 1;
+    assert.equal(normalizePersistedGameState(structuredClone(game)), null);
+  }
+});
+
+function s15Fixture(seed: number, humanBoard: BoardMinionInstance[], enemyBoard: BoardMinionInstance[]): BattleEvent[] {
+  const state = createGame(seed);
+  humanPlayer(state).board = humanBoard;
+  keepOnlyOneOpponent(state, enemyBoard);
+  const snapshot = JSON.stringify(state);
+  const combat = gameReducer(state, { type: "END_TURN" });
+  assert.equal(JSON.stringify(state), snapshot);
+  assert.ok(combat.lastBattle);
+  return combat.lastBattle.events;
+}
+
+const idleBody = (id: string) => definitionMinion("BG20_100", id, { attack: 0, health: 2 });
+
+test("S15 Resilient halves odd direct damage but does not halve the attacker's retaliation", () => {
+  const attacker = definitionMinion("BG20_100", "attacker", { attack: 5, health: 20 });
+  const defender = definitionMinion("s15-BG37_005", "defender");
+  const events = s15Fixture(98_131_002, [attacker, idleBody("filler")], [defender]);
+  const first = events.find((e) => e.type === "damage" && e.actorInstanceId === "attacker" && e.targetInstanceId === "defender");
+  assert.ok(first);
+  assert.equal(first.amount, 3);
+  assert.equal(first.minion?.health, 1);
+
+  const attackingDog = definitionMinion("s15-BG37_005", "attacking-dog");
+  const wall = definitionMinion("BG20_100", "wall", { attack: 5, health: 30 });
+  const opposite = s15Fixture(98_131_003, [attackingDog, idleBody("other-filler")], [wall]);
+  const retaliation = opposite.find((e) => e.type === "damage" && e.actorInstanceId === "wall" && e.targetInstanceId === "attacking-dog");
+  assert.ok(retaliation);
+  assert.equal(retaliation.amount, 5);
+  assert.equal(retaliation.minion?.health, 0);
+});
+
+test("S15 Resilient does not prevent Venomous or consume a Divine Shield differently", () => {
+  const attacker = definitionMinion("BG20_100", "venom", { attack: 1, health: 20, venomous: true });
+  const dog = definitionMinion("s15-BG37_005", "shielded", { divineShield: true });
+  const events = s15Fixture(98_131_004, [attacker, idleBody("temp")], [dog]);
+  const shield = events.find((e) => e.type === "shieldBroken" && e.targetInstanceId === "shielded");
+  assert.ok(shield);
+  assert.equal(shield.minion?.health, 4);
+  assert.ok(shield.minion?.resilient);
+  const hit = events.find((e) => e.type === "damage" && e.actorInstanceId === "venom" && e.targetInstanceId === "shielded");
+  assert.ok(hit);
+  assert.equal(hit.amount, 1);
+  assert.equal(hit.minion?.health, 0);
+});
+
+test("S15 Straight Shot removes only the official three keywords before the attack", () => {
+  const shooter = definitionMinion("s15-BG25_016", "shooter");
+  const dog = definitionMinion("s15-BG37_005", "dog-tech", { taunt: true, reborn: true, divineShield: true, venomous: true, windfury: true, health: 50 });
+  const events = s15Fixture(98_131_005, [shooter, idleBody("side")], [dog]);
+  const removal = events.find((e) => e.type === "keywordRemoved" && e.actorInstanceId === "shooter");
+  assert.ok(removal);
+  assert.deepEqual(removal.removedKeywords, ["taunt", "reborn", "resilient"]);
+  assert.equal(removal.minion?.resilient, false);
+  assert.equal(removal.minion?.taunt, false);
+  assert.equal(removal.minion?.reborn, false);
+  assert.equal(removal.minion?.divineShield, true);
+  assert.equal(removal.minion?.venomous, true);
+  assert.equal(removal.minion?.windfury, true);
+});
+
+test("S15 golden Resilient is a Boolean, not a stacked damage divisor", () => {
+  const attacker = definitionMinion("BG20_100", "nine", { attack: 9, health: 20 });
+  const dog = definitionMinion("s15-BG37_005", "golden-dog", { golden: true, attack: 4, health: 8 });
+  const events = s15Fixture(98_131_006, [attacker, idleBody("filler")], [dog]);
+  const damage = events.find((e) => e.type === "damage" && e.actorInstanceId === "nine" && e.targetInstanceId === "golden-dog");
+  assert.ok(damage);
+  assert.equal(damage.amount, 5);
+  assert.equal(damage.minion?.health, 3);
+});
+
+test("S15 staged interpretation distinguishes adjacent Cleave and Deathrattle damage from being attacked", () => {
+  const cleaver = definitionMinion("BG20_100", "cleaver", { attack: 5, health: 20, cleave: true });
+  const taunt = definitionMinion("BG20_100", "main-target", { taunt: true, attack: 1, health: 20 });
+  const dog = definitionMinion("s15-BG37_005", "adjacent-dog", { health: 20 });
+  const events = s15Fixture(98_131_007, [cleaver, idleBody("filler-a"), idleBody("filler-b")], [taunt, dog]);
+  const adjacent = events.find((e) => e.type === "damage" && e.actorInstanceId === "cleaver" && e.targetInstanceId === "adjacent-dog");
+  assert.ok(adjacent);
+  assert.equal(adjacent.amount, 5);
+
+  const bomb = definitionMinion("kaboom-bot", "bomb", { attack: 1, health: 1 });
+  const wall = definitionMinion("s15-BG37_005", "bomb-target", { attack: 5, health: 30 });
+  const bombEvents = s15Fixture(98_131_008, [bomb, idleBody("filler-c")], [wall]);
+  const explosion = bombEvents.find((e) => e.type === "damage" && e.actorInstanceId === "bomb" &&
+    e.targetInstanceId === "bomb-target" && e.amount === 4);
+  assert.ok(explosion);
+});
+
+test("S15 AI delays a plain Resilient defender in the attack queue", () => {
+  const state = createGame(98_131_009);
+  const human = humanPlayer(state);
+  human.board = [definitionMinion("BG20_100", "human", { attack: 1, health: 100 })];
+  const resilient = definitionMinion("s15-BG37_005", "defender", { attack: 20, health: 20 });
+  const normal = definitionMinion("BG20_100", "ordinary", { attack: 1, health: 15 });
+  const enemy = keepOnlyOneOpponent(state, [resilient, normal]);
+  const combat = gameReducer(state, { type: "END_TURN" });
+  assert.ok(combat.lastBattle);
+  const order = combat.lastBattle.initialBoards[enemy.id].map((minion) => minion.instanceId);
+  assert.ok(order.indexOf("ordinary") < order.indexOf("defender"));
 });

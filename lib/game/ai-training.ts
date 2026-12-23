@@ -442,6 +442,7 @@ export type AiTrainingMinionStateCoverage = AssertNever<
     | "deathlyStrikerCreatorIds"
     | "suppressedBloodGemAttack"
     | "suppressedBloodGemHealth"
+    | "resilient" // Staged-only S15 keyword; require a new observation schema before activation.
   >
 >;
 

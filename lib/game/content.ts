@@ -4,6 +4,7 @@ import liveRosterSnapshot from "./generated/battlegrounds-36.0.3-247416.zhCN.jso
 import trinketFeatureSnapshot from "./generated/battlegrounds-trinkets-36.0.3-247416.zhCN.json" with {
   type: "json",
 };
+import { S15_STAGED_MINION_DEFINITIONS } from "./s15-staged-content.ts";
 import { BUDDY_MINION_DEFINITIONS } from "./buddies.ts";
 import {
   FROSTLAMP_MINION_DEFINITIONS,
@@ -4673,7 +4674,7 @@ export function minionDefinitionsForSeason(
 export const MINION_BY_ID: Readonly<Record<string, MinionDefinition>> =
   Object.freeze(
     Object.fromEntries(
-      FROSTLAMP_ROSTER.map((definition) => [definition.id, definition]),
+      [...FROSTLAMP_ROSTER, ...S15_STAGED_MINION_DEFINITIONS].map((definition) => [definition.id, definition]),
     ),
   );
 

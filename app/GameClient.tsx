@@ -2438,6 +2438,7 @@ function unitKeyword(unit: MinionInstance): string {
       isMagneticMinion(unit) ? "磁力" : "",
       unit.taunt ? "嘲讽" : "",
       unit.stealth ? "潜行" : "",
+      unit.resilient ? "坚韧" : "",
       unit.divineShield ? "圣盾" : "",
       unit.reborn ? "复生" : "",
       unit.poisonous ? "剧毒" : "",

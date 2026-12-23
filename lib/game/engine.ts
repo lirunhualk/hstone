@@ -4859,6 +4859,7 @@ function createMinionInstance(
     divineShield: definition.divineShield === true,
     reborn: definition.reborn === true,
     stealth: definition.stealth === true,
+    ...(definition.resilient === true ? { resilient: true } : {}),
     poisonous: definition.poisonous === true,
     venomous: definition.venomous === true,
     windfury: definition.windfury === true,
@@ -18523,6 +18524,10 @@ function baseMinionScore(
   if (minion.reborn) {
     score += 4;
   }
+  if (minion.resilient) {
+    // Only the defending half of an exchange benefits from this keyword.
+    score += Math.max(1, minion.health * 0.35);
+  }
   if (minion.cleave) {
     score += Math.max(3, minion.attack * 0.6);
   }
@@ -22983,6 +22988,9 @@ function arrangeAiBoard(
       if (hasDeathrattle(minion)) {
         return profile.id === "deathrattle" ? 0 : 1;
       }
+      if (minion.resilient) {
+        return 4.5;
+      }
       if (isSupport(minion)) {
         return 4;
       }
@@ -23008,6 +23016,7 @@ function arrangeAiBoard(
           minion.attack <= 0 ||
           minion.taunt ||
           minion.cleave ||
+          minion.resilient ||
           isSupport(minion)
         ) {
           return bestIndex;
@@ -32861,7 +32870,7 @@ function removedKeywordLabel(
         ? "复生"
         : keyword === "taunt"
           ? "嘲讽"
-          : "潜行",
+          : keyword === "resilient" ? "坚韧" : "潜行",
     )
     .join("和");
 }
@@ -32884,6 +32893,9 @@ function resolveRallyKeywordRemoval(
       removedKeywords.push(keyword);
     } else if (keyword === "stealth" && target.stealth) {
       target.stealth = false;
+      removedKeywords.push(keyword);
+    } else if (keyword === "resilient" && target.resilient) {
+      target.resilient = false;
       removedKeywords.push(keyword);
     }
   }
@@ -33545,6 +33557,9 @@ function performAttackStrike(
 
   const targetHealthBefore = target.health;
   const attackDamage = attacker.attack;
+  // Resilient applies to the chosen defender, not the attacking minion
+  // taking reciprocal damage or secondary damage from Cleave/other effects.
+  const defenderDamage = target.resilient ? Math.ceil(attackDamage / 2) : attackDamage;
   const retaliationDamage = target.attack;
   const attackerPoisonous = attacker.poisonous;
   const targetPoisonous = target.poisonous;
@@ -33555,7 +33570,7 @@ function performAttackStrike(
     attacker,
     enemyId,
     target,
-    attackDamage,
+    defenderDamage,
     attackerPoisonous,
     true,
   );
@@ -33600,7 +33615,7 @@ function performAttackStrike(
     target,
     targetIndex,
     targetHealthBefore,
-    attackDamage,
+    defenderDamage,
   );
   resolveCombatDeaths(context);
   return true;

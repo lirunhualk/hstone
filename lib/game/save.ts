@@ -1,3 +1,4 @@
+import { isStagedS15DefinitionId } from "./s15-staged-content.ts";
 import {
   CURRENT_ROSTER_VERSION,
   TIER_SEVEN_MINION_DEFINITIONS,
@@ -2622,6 +2623,13 @@ function repairTimewarpMetadata(value: Record<string, unknown>): boolean {
 
 function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const pool = value.pool;
+  // Staged official cards are not a playable season yet. Old rulesets may
+  // neither restore them nor acquire their keyword through edited pool saves.
+  if (isRecord(pool) && Object.keys(pool).some(isStagedS15DefinitionId)) return false;
+  if (Array.isArray(value.players) && value.players.some((player) => isRecord(player) &&
+    ["board", "hand", "shop", "ghostHand"].some((field) =>
+      Array.isArray(player[field]) && player[field].some((card: unknown) =>
+        isRecord(card) && (isStagedS15DefinitionId(card.definitionId) || card.resilient === true))))) return false;
   if (value.season === undefined) {
     return !isRecord(pool) ||
       FROSTLAMP_MINION_DEFINITIONS.every(({ id }) => !Object.hasOwn(pool, id));
