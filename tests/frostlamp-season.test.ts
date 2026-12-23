@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, S15_V75_ROSTER_VERSION, S15_V76_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, S15_V75_ROSTER_VERSION, S15_V76_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
 import {
@@ -557,7 +557,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION | typeof S15_V63_ROSTER_VERSION | typeof S15_V64_ROSTER_VERSION | typeof S15_V65_ROSTER_VERSION | typeof S15_V66_ROSTER_VERSION | typeof S15_V67_ROSTER_VERSION | typeof S15_V68_ROSTER_VERSION | typeof S15_V69_ROSTER_VERSION | typeof S15_V70_ROSTER_VERSION | typeof S15_V71_ROSTER_VERSION | typeof S15_V72_ROSTER_VERSION | typeof S15_V73_ROSTER_VERSION | typeof S15_V74_ROSTER_VERSION | typeof S15_V75_ROSTER_VERSION | typeof S15_V76_ROSTER_VERSION | typeof S15_V77_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION | typeof S15_V63_ROSTER_VERSION | typeof S15_V64_ROSTER_VERSION | typeof S15_V65_ROSTER_VERSION | typeof S15_V66_ROSTER_VERSION | typeof S15_V67_ROSTER_VERSION | typeof S15_V68_ROSTER_VERSION | typeof S15_V69_ROSTER_VERSION | typeof S15_V70_ROSTER_VERSION | typeof S15_V71_ROSTER_VERSION | typeof S15_V72_ROSTER_VERSION | typeof S15_V73_ROSTER_VERSION | typeof S15_V74_ROSTER_VERSION | typeof S15_V75_ROSTER_VERSION | typeof S15_V76_ROSTER_VERSION | typeof S15_V77_ROSTER_VERSION | typeof S15_V78_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -584,7 +584,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V78_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V79_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -1437,7 +1437,7 @@ test("v62 rotates only two more spells and preserves v61, minion pools and spell
 });
 
 test("v62 Natural Blessing costs two and gives only matching tribe +2/+2, v61 still four and +3/+3",()=>{
-  for(const [version,id,cost,amount] of [[S15_V61_ROSTER_VERSION,OLD_BLESSING,4,3],[S15_V62_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V77_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V78_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2]] as const){
+  for(const [version,id,cost,amount] of [[S15_V61_ROSTER_VERSION,OLD_BLESSING,4,3],[S15_V62_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V77_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V78_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V79_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2]] as const){
     let state=eligibleRotationState("s15-BG33_809",version);
     for(const minion of ["s15-BG33_809","s15-BG34_175","BG24_715"]){
       state=buyCopies(state,minion);state=playMinion(state,minion);
@@ -1463,7 +1463,7 @@ test("v62 Natural Blessing costs two and gives only matching tribe +2/+2, v61 st
 });
 
 test("v62 Perfect Vision costs a single Gold at six stars and really sets stats, including downward for human choice",()=>{
-  for(const [version,id,cost] of [[S15_V61_ROSTER_VERSION,OLD_VISION,2],[S15_V62_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V77_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V78_ROSTER_VERSION,S15_PERFECT_VISION_ID,1]] as const){
+  for(const [version,id,cost] of [[S15_V61_ROSTER_VERSION,OLD_VISION,2],[S15_V62_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V77_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V78_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V79_ROSTER_VERSION,S15_PERFECT_VISION_ID,1]] as const){
     let state=eligibleRotationState("s15-BG33_809",version);
     state=buyCopies(state,"s15-BG33_809");state=playMinion(state,"s15-BG33_809");
     state=spellOnly(state,id,5);assert.equal(state.players[0].spellShop,null);
@@ -2307,5 +2307,61 @@ test("v78 Wizened Captain actual tavern spell casts buff only Pirates including 
       const triggers=n===3?3:2;
       assert.deepEqual([after.attack,after.health],[c.a+(c.pirate?3*triggers:0),c.h+(c.pirate?2*triggers:0)]);
     }
+  }
+});
+
+test("v79 adds two eligible five-star recruits, preserves v78 shops and old save compatibility",()=>{
+  const added=["s15-BG31_148","s15-BG37_883"];
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(2,undefined,season,S15_V78_ROSTER_VERSION),current=createGame(2,undefined,season,S15_V79_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(current.pool,id)),[]);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(old.pool,id)).sort(),added.sort());
+    assert.deepEqual(current.spellPool,old.spellPool);assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(current).pool,current.pool);
+    for(const id of added){const future=structuredClone(old);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);}
+    assert.ok(!Object.hasOwn(current.pool,"s15-BG26_800t"));
+  }
+  for(const id of added)for(const n of [1,3]){
+    let state=createGame(2,undefined,FROSTLAMP_SEASON_ID,S15_V79_ROSTER_VERSION);assert.ok(state.pool[id]>0);
+    state=refreshOnly(state,id,n,4);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,n);state=playMinion(state,id);
+    const card=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
+    const d=getMinionDefinition(id);assert.deepEqual([card.attack,card.health,card.golden,card.tier],[d.attack*(n===3?2:1),d.health*(n===3?2:1),n===3,5]);
+  }
+});
+test("v79 Hackerfin real recruit Battlecry counts distinct S15 keywords once across bodies, adds a base pulse",()=>{
+  for(const n of [1,3])for(const zero of [false,true]){
+    let state=createGame(2,undefined,FROSTLAMP_SEASON_ID,S15_V79_ROSTER_VERSION);
+    state=buyCopies(state,"s15-BG37_883");state=playMinion(state,"s15-BG37_883");
+    state=buyCopies(state,"s15-BG32_332");state=playMinion(state,"s15-BG32_332");
+    const targets=state.players[0].board;
+    for(const t of targets){for(const k of V77_KEYWORDS)t[k]=false;t.stealth=true;}
+    if(!zero){targets[0].taunt=true;targets[0].windfury=true;targets[1].taunt=true;}
+    state=buyCopies(state,"s15-BG31_148",n);
+    const card=state.players[0].hand.find(c=>c.definitionId==="s15-BG31_148")!;assert.ok(card.kind==="minion");
+    if(!zero)card.venomous=true;
+    const before=state.players[0].board.map(t=>({id:t.instanceId,a:t.attack,h:t.health}));
+    state=restoreSave(playMinion(state,"s15-BG31_148"));
+    for(const t of before){const after=state.players[0].board.find(c=>c.instanceId===t.id)!;
+      const pulses=zero?1:4,scale=n===3?2:1;assert.deepEqual([after.attack,after.health],[t.a+pulses*3*scale,t.h+pulses*2*scale]);}
+    const self=state.players[0].board.find(t=>t.definitionId==="s15-BG31_148")!;assert.deepEqual([self.attack,self.health],[n===3?10:5,n===3?6:3]);
+  }
+});
+test("v79 Wave Watcher real end turn gives only Elementals stats including self, with golden repeat and duplicate keywords",()=>{
+  for(const n of [1,3])for(const zero of [false,true]){
+    let state=createGame(2,undefined,FROSTLAMP_SEASON_ID,S15_V79_ROSTER_VERSION);
+    state=buyCopies(state,"s15-BG37_883",n);state=playMinion(state,"s15-BG37_883");
+    state=buyCopies(state,"s15-BG32_332");state=playMinion(state,"s15-BG32_332");
+    const [watcher,other]=state.players[0].board;
+    for(const t of [watcher,other])for(const k of V77_KEYWORDS)t[k]=false;
+    if(!zero){watcher.taunt=true;other.taunt=true;other.windfury=true;}
+    // The Watcher's source is leftmost and triggers before the Apprentice's gain.
+    isolateV57Fight(state);
+    const before=[watcher.attack,watcher.health];
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    const after=state.players[0].board.find(c=>c.instanceId===watcher.instanceId)!;
+    const pulses=(zero?1:3)* (n===3?2:1);
+    assert.deepEqual([after.attack,after.health],[before[0]+4*pulses,before[1]+3*pulses]);
+    const otherAfter=state.players[0].board.find(c=>c.instanceId===other.instanceId)!;
+    assert.deepEqual([otherAfter.attack,otherAfter.health],[other.attack+2,other.health+2],"non-Elemental only gets its own end-turn growth");
   }
 });

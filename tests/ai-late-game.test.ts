@@ -952,3 +952,14 @@ test("freeze observer follows real frozen physical shop offers to next recruit, 
   assert.ok(row);assert.equal(row.preservedAtStart,1);assert.equal(row.purchased,1);assert.equal(row.boughtMinionTarget,true);
   session.close();
 });
+
+test("v79 live AI legally buys both new keyword-scaling allies, not merely registering them",()=>{
+  for(const id of ["s15-BG31_148","s15-BG37_883"]){
+    const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+    player.board=plainBodies(3,1);
+    player.shop=[minion(id,"v79-offer")];
+    const next=recruitWith(state,"late-game-v6");
+    assert.ok(next.board.some(c=>c.instanceId==="v79-offer"&&c.definitionId===id));
+  }
+});

@@ -298,6 +298,15 @@ export interface GetRandomMinionEffect {
   goldenMode?: "doubleCount";
 }
 
+export interface BuffPerDistinctBonusKeywordEffect {
+  kind: "buffPerDistinctBonusKeyword";
+  target: "otherFriendly" | "friendlyTribe";
+  tribe?: Tribe;
+  attack: number;
+  health: number;
+  goldenMode?: "repeat";
+}
+
 export interface GainRandomBonusKeywordsEffect {
   kind: "gainRandomBonusKeywords";
   count: number;
@@ -588,6 +597,7 @@ export type MinionEffect =
   | BuffOtherFriendlyTribeByFamilyPlayedEffect
   | GetRandomMinionEffect
   | GrantKeywordEffect
+  | BuffPerDistinctBonusKeywordEffect
   | GainRandomBonusKeywordsEffect
   | DamageAllMinionsEffect
   | GainBloodGemsEffect
@@ -922,6 +932,7 @@ export interface GiveStatsToLeftmostHandMinionEffect {
 }
 
 export type EndOfTurnEffect =
+  | BuffPerDistinctBonusKeywordEffect
   | GainRandomBonusKeywordsEffect
   | MenagerieEndOfTurnEffect
   | BuffEndOfTurnEffect

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
 
-import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
 import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { BattleSummary, BoardMinionInstance, GameState, MinionInstance, PlayerState, TavernSpellInstance } from "../lib/game/types.ts";
@@ -239,7 +239,7 @@ test("ghost Timewarp active Deathrattles and damage observers cannot write any p
   assert.deepEqual(next.players[3].board, ghostBoard);
   assert.deepEqual(next.pool, pool);
 });
-for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION] as const) {
+for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION] as const) {
 for (const golden of [false, true]) {
   test(`${version} Goldrinn carries its Beast bonus through hand, purchase, generation and reload (${golden ? "golden" : "normal"})`, () => {
     let state = setup(0x34e0,version);
@@ -374,4 +374,19 @@ test("v78 golden Captain responds twice to a real combat Tavern spell only for f
   const buffs=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="captain"&&e.attackDelta===3&&e.healthDelta===2);
   assert.equal(buffs.length,2);assert.ok(buffs.every(e=>e.targetInstanceId==="captain"&&e.retained===false));
   assert.deepEqual([owned(next,"captain").attack,owned(next,"captain").health],[captain.attack,captain.health]);
+});
+
+test("v79 Hackerfin's actual combat Battlecry repeats on distinct living keyword kinds, not dead or neutral-zone cards",()=>{
+  const state=setup(0x7911,S15_V79_ROSTER_VERSION);
+  const hacker=minion("s15-BG31_148","hacker",{golden:true,attack:1,health:100000,venomous:true});
+  const rylak=minion("BG26_801","rylak",{attack:1,health:1,taunt:true});
+  const ally=minion("harvest-golem","ally",{attack:1,health:100000,windfury:true,venomous:true});
+  human(state).board=[rylak,hacker,ally];
+  state.players[1].board=[wall("enemy",{attack:1000,health:100000})];
+  const next=gameReducer(state,{type:"END_TURN"});
+  const buffs=battle(next).events.filter(e=>e.type==="buff"&&e.actorInstanceId==="hacker"&&e.targetInstanceId==="ally");
+  // Venomous and Windfury are two distinct keywords; Rylak is already dead.
+  assert.equal(buffs.length,3);
+  assert.ok(buffs.every(e=>e.attackDelta===6&&e.healthDelta===4&&e.retained===false));
+  assert.deepEqual([owned(next,"ally").attack,owned(next,"ally").health],[ally.attack,ally.health]);
 });
