@@ -1,0 +1,844 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v70",
+    "poolHash": "d1ac5e92d5f7f0000dbe2a03f09d2540c721b3b6dc2cb9ba5c1d1d88718ee0fc",
+    "initialHealth": 40
+  },
+  "startSeed": 99120001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "steps": 898,
+  "total": {
+    "acquired": 1041,
+    "played": 246,
+    "tripled": 65,
+    "magnetized": 28,
+    "sold": 53,
+    "delayed": 57,
+    "heldReserved": 9,
+    "heldImmediateAction": 0,
+    "heldBoardFull": 701,
+    "heldFullHand": 20,
+    "outcome": {
+      "board": 189,
+      "hand": 704,
+      "triple": 65,
+      "magnetic": 28,
+      "sold": 53,
+      "removed": 2
+    }
+  },
+  "byOrigin": {
+    "discover": {
+      "acquired": 453,
+      "played": 145,
+      "tripled": 13,
+      "magnetized": 8,
+      "sold": 24,
+      "delayed": 57,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 285,
+      "heldFullHand": 7,
+      "outcome": {
+        "board": 120,
+        "hand": 287,
+        "triple": 13,
+        "magnetic": 8,
+        "sold": 24,
+        "removed": 1
+      }
+    },
+    "effect-draw": {
+      "acquired": 526,
+      "played": 96,
+      "tripled": 37,
+      "magnetized": 20,
+      "sold": 26,
+      "delayed": 0,
+      "heldReserved": 8,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 373,
+      "heldFullHand": 10,
+      "outcome": {
+        "board": 68,
+        "hand": 374,
+        "triple": 37,
+        "magnetic": 20,
+        "sold": 26,
+        "removed": 1
+      }
+    },
+    "generated-copy": {
+      "acquired": 62,
+      "played": 5,
+      "tripled": 15,
+      "magnetized": 0,
+      "sold": 3,
+      "delayed": 0,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 43,
+      "heldFullHand": 3,
+      "outcome": {
+        "board": 1,
+        "hand": 43,
+        "triple": 15,
+        "magnetic": 0,
+        "sold": 3,
+        "removed": 0
+      }
+    }
+  },
+  "byProfile": {
+    "tempo": {
+      "acquired": 152,
+      "played": 30,
+      "tripled": 9,
+      "magnetized": 6,
+      "sold": 3,
+      "delayed": 11,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 107,
+      "heldFullHand": 6,
+      "outcome": {
+        "board": 27,
+        "hand": 107,
+        "triple": 9,
+        "magnetic": 6,
+        "sold": 3,
+        "removed": 0
+      }
+    },
+    "deathrattle": {
+      "acquired": 124,
+      "played": 37,
+      "tripled": 5,
+      "magnetized": 2,
+      "sold": 5,
+      "delayed": 8,
+      "heldReserved": 2,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 80,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 32,
+        "hand": 80,
+        "triple": 5,
+        "magnetic": 2,
+        "sold": 5,
+        "removed": 0
+      }
+    },
+    "balanced": {
+      "acquired": 257,
+      "played": 65,
+      "tripled": 14,
+      "magnetized": 8,
+      "sold": 15,
+      "delayed": 13,
+      "heldReserved": 3,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 170,
+      "heldFullHand": 6,
+      "outcome": {
+        "board": 48,
+        "hand": 170,
+        "triple": 14,
+        "magnetic": 8,
+        "sold": 15,
+        "removed": 2
+      }
+    },
+    "economy": {
+      "acquired": 115,
+      "played": 26,
+      "tripled": 7,
+      "magnetized": 2,
+      "sold": 4,
+      "delayed": 4,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 80,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 22,
+        "hand": 80,
+        "triple": 7,
+        "magnetic": 2,
+        "sold": 4,
+        "removed": 0
+      }
+    },
+    "magnetic": {
+      "acquired": 136,
+      "played": 37,
+      "tripled": 10,
+      "magnetized": 3,
+      "sold": 7,
+      "delayed": 6,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 85,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 30,
+        "hand": 86,
+        "triple": 10,
+        "magnetic": 3,
+        "sold": 7,
+        "removed": 0
+      }
+    },
+    "triple": {
+      "acquired": 144,
+      "played": 41,
+      "tripled": 10,
+      "magnetized": 5,
+      "sold": 17,
+      "delayed": 5,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 88,
+      "heldFullHand": 3,
+      "outcome": {
+        "board": 22,
+        "hand": 90,
+        "triple": 10,
+        "magnetic": 5,
+        "sold": 17,
+        "removed": 0
+      }
+    },
+    "powerLevel": {
+      "acquired": 113,
+      "played": 10,
+      "tripled": 10,
+      "magnetized": 2,
+      "sold": 2,
+      "delayed": 10,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 91,
+      "heldFullHand": 5,
+      "outcome": {
+        "board": 8,
+        "hand": 91,
+        "triple": 10,
+        "magnetic": 2,
+        "sold": 2,
+        "removed": 0
+      }
+    }
+  },
+  "byOriginProfile": {
+    "discover/tempo": {
+      "acquired": 65,
+      "played": 23,
+      "tripled": 0,
+      "magnetized": 4,
+      "sold": 2,
+      "delayed": 11,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 38,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 21,
+        "hand": 38,
+        "triple": 0,
+        "magnetic": 4,
+        "sold": 2,
+        "removed": 0
+      }
+    },
+    "effect-draw/deathrattle": {
+      "acquired": 63,
+      "played": 17,
+      "tripled": 3,
+      "magnetized": 1,
+      "sold": 3,
+      "delayed": 0,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 42,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 14,
+        "hand": 42,
+        "triple": 3,
+        "magnetic": 1,
+        "sold": 3,
+        "removed": 0
+      }
+    },
+    "discover/balanced": {
+      "acquired": 105,
+      "played": 37,
+      "tripled": 3,
+      "magnetized": 1,
+      "sold": 7,
+      "delayed": 13,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 64,
+      "heldFullHand": 4,
+      "outcome": {
+        "board": 29,
+        "hand": 64,
+        "triple": 3,
+        "magnetic": 1,
+        "sold": 7,
+        "removed": 1
+      }
+    },
+    "effect-draw/economy": {
+      "acquired": 55,
+      "played": 9,
+      "tripled": 6,
+      "magnetized": 1,
+      "sold": 3,
+      "delayed": 0,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 39,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 6,
+        "hand": 39,
+        "triple": 6,
+        "magnetic": 1,
+        "sold": 3,
+        "removed": 0
+      }
+    },
+    "discover/deathrattle": {
+      "acquired": 57,
+      "played": 20,
+      "tripled": 2,
+      "magnetized": 1,
+      "sold": 2,
+      "delayed": 8,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 34,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 18,
+        "hand": 34,
+        "triple": 2,
+        "magnetic": 1,
+        "sold": 2,
+        "removed": 0
+      }
+    },
+    "discover/economy": {
+      "acquired": 56,
+      "played": 17,
+      "tripled": 1,
+      "magnetized": 1,
+      "sold": 1,
+      "delayed": 4,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 37,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 16,
+        "hand": 37,
+        "triple": 1,
+        "magnetic": 1,
+        "sold": 1,
+        "removed": 0
+      }
+    },
+    "effect-draw/magnetic": {
+      "acquired": 75,
+      "played": 20,
+      "tripled": 7,
+      "magnetized": 2,
+      "sold": 3,
+      "delayed": 0,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 45,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 17,
+        "hand": 46,
+        "triple": 7,
+        "magnetic": 2,
+        "sold": 3,
+        "removed": 0
+      }
+    },
+    "generated-copy/magnetic": {
+      "acquired": 8,
+      "played": 0,
+      "tripled": 2,
+      "magnetized": 0,
+      "sold": 0,
+      "delayed": 0,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 6,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 0,
+        "hand": 6,
+        "triple": 2,
+        "magnetic": 0,
+        "sold": 0,
+        "removed": 0
+      }
+    },
+    "discover/magnetic": {
+      "acquired": 53,
+      "played": 17,
+      "tripled": 1,
+      "magnetized": 1,
+      "sold": 4,
+      "delayed": 6,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 34,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 13,
+        "hand": 34,
+        "triple": 1,
+        "magnetic": 1,
+        "sold": 4,
+        "removed": 0
+      }
+    },
+    "effect-draw/tempo": {
+      "acquired": 67,
+      "played": 7,
+      "tripled": 3,
+      "magnetized": 2,
+      "sold": 1,
+      "delayed": 0,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 55,
+      "heldFullHand": 4,
+      "outcome": {
+        "board": 6,
+        "hand": 55,
+        "triple": 3,
+        "magnetic": 2,
+        "sold": 1,
+        "removed": 0
+      }
+    },
+    "effect-draw/balanced": {
+      "acquired": 141,
+      "played": 26,
+      "tripled": 10,
+      "magnetized": 7,
+      "sold": 6,
+      "delayed": 0,
+      "heldReserved": 3,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 98,
+      "heldFullHand": 2,
+      "outcome": {
+        "board": 19,
+        "hand": 98,
+        "triple": 10,
+        "magnetic": 7,
+        "sold": 6,
+        "removed": 1
+      }
+    },
+    "effect-draw/triple": {
+      "acquired": 67,
+      "played": 13,
+      "tripled": 4,
+      "magnetized": 5,
+      "sold": 9,
+      "delayed": 0,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 46,
+      "heldFullHand": 2,
+      "outcome": {
+        "board": 3,
+        "hand": 46,
+        "triple": 4,
+        "magnetic": 5,
+        "sold": 9,
+        "removed": 0
+      }
+    },
+    "generated-copy/triple": {
+      "acquired": 11,
+      "played": 3,
+      "tripled": 3,
+      "magnetized": 0,
+      "sold": 1,
+      "delayed": 0,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 6,
+      "heldFullHand": 1,
+      "outcome": {
+        "board": 1,
+        "hand": 6,
+        "triple": 3,
+        "magnetic": 0,
+        "sold": 1,
+        "removed": 0
+      }
+    },
+    "discover/triple": {
+      "acquired": 66,
+      "played": 25,
+      "tripled": 3,
+      "magnetized": 0,
+      "sold": 7,
+      "delayed": 5,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 36,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 18,
+        "hand": 38,
+        "triple": 3,
+        "magnetic": 0,
+        "sold": 7,
+        "removed": 0
+      }
+    },
+    "effect-draw/powerLevel": {
+      "acquired": 58,
+      "played": 4,
+      "tripled": 4,
+      "magnetized": 2,
+      "sold": 1,
+      "delayed": 0,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 48,
+      "heldFullHand": 2,
+      "outcome": {
+        "board": 3,
+        "hand": 48,
+        "triple": 4,
+        "magnetic": 2,
+        "sold": 1,
+        "removed": 0
+      }
+    },
+    "generated-copy/deathrattle": {
+      "acquired": 4,
+      "played": 0,
+      "tripled": 0,
+      "magnetized": 0,
+      "sold": 0,
+      "delayed": 0,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 4,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 0,
+        "hand": 4,
+        "triple": 0,
+        "magnetic": 0,
+        "sold": 0,
+        "removed": 0
+      }
+    },
+    "generated-copy/tempo": {
+      "acquired": 20,
+      "played": 0,
+      "tripled": 6,
+      "magnetized": 0,
+      "sold": 0,
+      "delayed": 0,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 14,
+      "heldFullHand": 2,
+      "outcome": {
+        "board": 0,
+        "hand": 14,
+        "triple": 6,
+        "magnetic": 0,
+        "sold": 0,
+        "removed": 0
+      }
+    },
+    "discover/powerLevel": {
+      "acquired": 51,
+      "played": 6,
+      "tripled": 3,
+      "magnetized": 0,
+      "sold": 1,
+      "delayed": 10,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 42,
+      "heldFullHand": 3,
+      "outcome": {
+        "board": 5,
+        "hand": 42,
+        "triple": 3,
+        "magnetic": 0,
+        "sold": 1,
+        "removed": 0
+      }
+    },
+    "generated-copy/balanced": {
+      "acquired": 11,
+      "played": 2,
+      "tripled": 1,
+      "magnetized": 0,
+      "sold": 2,
+      "delayed": 0,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 8,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 0,
+        "hand": 8,
+        "triple": 1,
+        "magnetic": 0,
+        "sold": 2,
+        "removed": 0
+      }
+    },
+    "generated-copy/powerLevel": {
+      "acquired": 4,
+      "played": 0,
+      "tripled": 3,
+      "magnetized": 0,
+      "sold": 0,
+      "delayed": 0,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 1,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 0,
+        "hand": 1,
+        "triple": 3,
+        "magnetic": 0,
+        "sold": 0,
+        "removed": 0
+      }
+    },
+    "generated-copy/economy": {
+      "acquired": 4,
+      "played": 0,
+      "tripled": 0,
+      "magnetized": 0,
+      "sold": 0,
+      "delayed": 0,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 4,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 0,
+        "hand": 4,
+        "triple": 0,
+        "magnetic": 0,
+        "sold": 0,
+        "removed": 0
+      }
+    }
+  },
+  "byHandPressure": {
+    "discover/hand-0-3": {
+      "acquired": 330,
+      "played": 120,
+      "tripled": 7,
+      "magnetized": 7,
+      "sold": 19,
+      "delayed": 43,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 194,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 100,
+        "hand": 196,
+        "triple": 7,
+        "magnetic": 7,
+        "sold": 19,
+        "removed": 1
+      }
+    },
+    "effect-draw/hand-0-3": {
+      "acquired": 366,
+      "played": 82,
+      "tripled": 28,
+      "magnetized": 13,
+      "sold": 21,
+      "delayed": 0,
+      "heldReserved": 5,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 243,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 60,
+        "hand": 244,
+        "triple": 28,
+        "magnetic": 13,
+        "sold": 21,
+        "removed": 0
+      }
+    },
+    "generated-copy/hand-0-3": {
+      "acquired": 39,
+      "played": 4,
+      "tripled": 12,
+      "magnetized": 0,
+      "sold": 2,
+      "delayed": 0,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 24,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 1,
+        "hand": 24,
+        "triple": 12,
+        "magnetic": 0,
+        "sold": 2,
+        "removed": 0
+      }
+    },
+    "generated-copy/hand-4-6": {
+      "acquired": 15,
+      "played": 1,
+      "tripled": 3,
+      "magnetized": 0,
+      "sold": 1,
+      "delayed": 0,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 11,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 0,
+        "hand": 11,
+        "triple": 3,
+        "magnetic": 0,
+        "sold": 1,
+        "removed": 0
+      }
+    },
+    "discover/hand-4-6": {
+      "acquired": 81,
+      "played": 20,
+      "tripled": 2,
+      "magnetized": 1,
+      "sold": 4,
+      "delayed": 9,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 58,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 16,
+        "hand": 58,
+        "triple": 2,
+        "magnetic": 1,
+        "sold": 4,
+        "removed": 0
+      }
+    },
+    "effect-draw/hand-4-6": {
+      "acquired": 102,
+      "played": 9,
+      "tripled": 5,
+      "magnetized": 4,
+      "sold": 2,
+      "delayed": 0,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 84,
+      "heldFullHand": 0,
+      "outcome": {
+        "board": 6,
+        "hand": 84,
+        "triple": 5,
+        "magnetic": 4,
+        "sold": 2,
+        "removed": 1
+      }
+    },
+    "effect-draw/hand-7+": {
+      "acquired": 58,
+      "played": 5,
+      "tripled": 4,
+      "magnetized": 3,
+      "sold": 3,
+      "delayed": 0,
+      "heldReserved": 2,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 46,
+      "heldFullHand": 10,
+      "outcome": {
+        "board": 2,
+        "hand": 46,
+        "triple": 4,
+        "magnetic": 3,
+        "sold": 3,
+        "removed": 0
+      }
+    },
+    "discover/hand-7+": {
+      "acquired": 42,
+      "played": 5,
+      "tripled": 4,
+      "magnetized": 0,
+      "sold": 1,
+      "delayed": 5,
+      "heldReserved": 0,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 33,
+      "heldFullHand": 7,
+      "outcome": {
+        "board": 4,
+        "hand": 33,
+        "triple": 4,
+        "magnetic": 0,
+        "sold": 1,
+        "removed": 0
+      }
+    },
+    "generated-copy/hand-7+": {
+      "acquired": 8,
+      "played": 0,
+      "tripled": 0,
+      "magnetized": 0,
+      "sold": 0,
+      "delayed": 0,
+      "heldReserved": 1,
+      "heldImmediateAction": 0,
+      "heldBoardFull": 8,
+      "heldFullHand": 3,
+      "outcome": {
+        "board": 0,
+        "hand": 8,
+        "triple": 0,
+        "magnetic": 0,
+        "sold": 0,
+        "removed": 0
+      }
+    }
+  },
+  "scope": "actual selected discover minions added to hand, effect draws and explicit generated copies during same AI recruit round>=6 tier>=3; not all generated effects/trinket start-of-recruit or combat grants, no prevented full-hand acquisitions; exact physical instance outcome at pre-end-of-turn, triple/attachment terminal tracked, other removed unknown; subsequent-round realization, combat value, alternative offers and causal strength not inferred; heldImmediateAction is baseline eligible current single-card action after reservation/safety, not oracle optimality",
+  "engineSha256": "105ed8e5e97b0acecc327d0111ace08130944f13dc598856f67d9f9ae6eaed63"
+}

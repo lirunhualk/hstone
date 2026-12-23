@@ -27,6 +27,8 @@ import {
   advanceHeadlessGameWithUpgradePressureDiagnostics,
   advanceHeadlessGameWithRefreshConversionDiagnostics,
   advanceHeadlessGameWithResourceSpellDiagnostics,
+  advanceHeadlessGameWithMinionResourceDiagnostics,
+  type AiMinionResourceDiagnostic,
   type AiResourceSpellDiagnostic,
   type AiRefreshConversionDiagnostic,
   gameTransition,
@@ -640,4 +642,75 @@ test("resource-spell diagnostics record only actual purchased and cast physical 
     }
     assert.ok(rows.every(row=>row.subsequentGoldSpent>=0&&row.subsequentFreeRefreshesUsed>=0));
   }
+});
+
+test("minion resource diagnostics track true hand acquisitions, play and blocked board without changing game",()=>{
+  for(const [spellId,origin] of [["tavern-spell-new-sprout","discover"],["tavern-spell-recruit-a-trainee","effect-draw"]] as const){
+    for(const full of [false,true]){
+      const {state,player}=lateRecruit(0xac900,LIVE_ROSTER_VERSION);
+      for(const seat of state.players)seat.isHuman=false;
+      player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+      player.board=plainBodies(full?7:5,100).filter(card=>card.definitionId!=="BG35_801");
+      if(full)player.board.push(minion("BG29_611","extra-body",{attack:100,health:100}));
+      assert.equal(player.board.length,full?7:4);
+      state.pool["BG35_801"]=1;
+      const definition=getTavernSpellDefinition(spellId);
+      player.hand=[{kind:"tavernSpell",instanceId:"resource-minion-spell",definitionId:definition.id,
+        cardId:definition.cardId,name:definition.name,description:definition.description,
+        tier:definition.tier,cost:definition.cost,target:definition.target,spellFamily:"tavern"}];
+      const rows:AiMinionResourceDiagnostic[]=[];
+      const observed=advanceHeadlessGameWithMinionResourceDiagnostics(state,row=>rows.push(row));
+      assert.deepEqual(observed,advanceHeadlessGame(state));
+      const row=rows.find(r=>r.origin===origin&&r.definitionId==="BG35_801");
+      assert.ok(row);
+      if(full){assert.equal(row.outcome,"hand");assert.equal(row.heldImmediateAction,null);}
+      else{assert.equal(row.played,true);assert.equal(row.outcome,"board");}
+      assert.equal(row.boardBefore,full?7:4);assert.equal(row.delayed,false);
+    }
+  }
+});
+
+test("minion resource diagnostics record a discovered physical card consumed by a real triple",()=>{
+  const {state,player}=lateRecruit(0xac901,LIVE_ROSTER_VERSION);
+  for(const seat of state.players)seat.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+  player.board=[minion("BG35_801","copy-one"),minion("BG35_801","copy-two")];
+  state.pool["BG35_801"]=1;
+  const definition=getTavernSpellDefinition("tavern-spell-new-sprout");
+  player.hand=[{kind:"tavernSpell",instanceId:"resource-triple-spell",definitionId:definition.id,
+    cardId:definition.cardId,name:definition.name,description:definition.description,
+    tier:definition.tier,cost:definition.cost,target:definition.target,spellFamily:"tavern"}];
+  const rows:AiMinionResourceDiagnostic[]=[];
+  const observed=advanceHeadlessGameWithMinionResourceDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.origin==="discover"&&r.definitionId==="BG35_801");
+  assert.ok(row?.tripled);assert.equal(row.outcome,"triple");
+});
+
+test("paid minion-resource quote is matched once to the physical spell cast, not to an already-held spell",()=>{
+  const {state,player}=lateRecruit(0xac902,LIVE_ROSTER_VERSION);
+  for(const seat of state.players)seat.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=2;
+  player.board=plainBodies(7,100).filter(card=>card.definitionId!=="BG35_801");
+  player.board.push(minion("BG29_611","extra-body-paid",{attack:100,health:100}));
+  state.pool["BG35_801"]=1;
+  for(const id of Object.keys(state.spellPool))state.spellPool[id]=0;
+  const definition=getTavernSpellDefinition("tavern-spell-recruit-a-trainee");
+  const spell={kind:"tavernSpell" as const,instanceId:"paid-minion-spell",definitionId:definition.id,
+      cardId:definition.cardId,name:definition.name,description:definition.description,
+      tier:definition.tier,cost:definition.cost,target:definition.target,spellFamily:"tavern" as const};
+  player.spellShop=spell;
+  const rows:AiMinionResourceDiagnostic[]=[];
+  const observed=advanceHeadlessGameWithMinionResourceDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.origin==="effect-draw"&&r.definitionId==="BG35_801");
+  assert.ok(row?.paidSpell);assert.equal(row.paidSpell.instanceId,spell.instanceId);
+  assert.equal(row.paidSpell.cost,definition.cost);assert.equal(row.paidSpell.boardBefore,7);
+  assert.equal(row.outcome,"hand");
+  const held=structuredClone(state);
+  held.players[1].spellShop=null;held.players[1].hand=[spell];
+  const heldRows:AiMinionResourceDiagnostic[]=[];
+  const heldObserved=advanceHeadlessGameWithMinionResourceDiagnostics(held,row=>heldRows.push(row));
+  assert.deepEqual(heldObserved,advanceHeadlessGame(held));
+  assert.ok(heldRows.some(r=>r.origin==="effect-draw"&&r.paidSpell===null));
 });

@@ -5803,7 +5803,56 @@ function observeRecruitCardAddedToHand(
   }
 }
 
+type AiMinionResourceOrigin = "discover" | "effect-draw" | "generated-copy";
+type AiMinionResourceLifecycle = "board" | "hand" | "triple" | "magnetic" | "sold" | "removed";
+export interface AiMinionResourceDiagnostic {
+  readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round:number;
+  readonly tier:number;
+  readonly origin:AiMinionResourceOrigin;
+  readonly definitionId:string;
+  readonly cardTier:number;
+  readonly handBefore:number;
+  readonly boardBefore:number;
+  readonly delayed:boolean;
+  readonly played:boolean;
+  readonly tripled:boolean;
+  readonly magnetized:boolean;
+  readonly sold:boolean;
+  readonly outcome:AiMinionResourceLifecycle;
+  readonly endHandSize:number;
+  readonly endBoardSize:number;
+  readonly heldImmediateAction:"play"|"replace"|"magnetize"|null;
+  readonly heldReserved:boolean;
+  readonly paidSpell:AiMinionResourcePaidSpell|null;
+}
+type AiMinionResourceRecord = {
+  -readonly [K in keyof Omit<AiMinionResourceDiagnostic,"outcome"|"endHandSize"|"endBoardSize"|"heldImmediateAction"|"heldReserved">]: AiMinionResourceDiagnostic[K]
+};
+interface AiMinionResourcePaidSpell{
+  readonly instanceId:string;
+  readonly definitionId:string;
+  readonly effect:TavernSpellEffect;
+  readonly currency:"gold"|"health";
+  readonly cost:number;
+  readonly handBefore:number;
+  readonly boardBefore:number;
+}
+type AiMinionResourceTracking = {
+  player:PlayerState;
+  acquired:Map<string,AiMinionResourceRecord>;
+  paidSpells:Map<string,AiMinionResourcePaidSpell>;
+  activePaidSpell:AiMinionResourcePaidSpell|null;
+};
+const aiMinionResourceTrackers = new WeakMap<GameState,AiMinionResourceTracking>();
+function trackedAiMinionResource(state:GameState,player:PlayerState,instanceId:string):AiMinionResourceRecord|undefined{
+  const tracker=aiMinionResourceTrackers.get(state);
+  return tracker?.player===player?tracker.acquired.get(instanceId):undefined;
+}
+
 interface AddCardToHandOptions {
+  /** Opt-in explicit acquisition path; ordinary shop purchases are not tagged. */
+  aiResourceOrigin?: AiMinionResourceOrigin;
   combatContext?: CombatContext;
   combatOwnerId?: PlayerId;
   combatEvent?: Omit<BattleEvent, "index">;
@@ -5823,6 +5872,18 @@ function addCardToHand(
       delete card.effectCounters[DARKMOON_EXTRA_TAVERN_SLOT_BUFF_COUNTER];
     }
     applyOwnedTrinketMinionOverrides(player, card);
+  }
+  if(options.aiResourceOrigin&&card.kind==="minion"){
+    const tracker=aiMinionResourceTrackers.get(state);
+    if(tracker?.player===player&&!tracker.acquired.has(card.instanceId)){
+      tracker.acquired.set(card.instanceId,{
+        profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
+        origin:options.aiResourceOrigin,definitionId:card.definitionId,cardTier:card.tier,
+        handBefore:player.hand.length,boardBefore:player.board.length,
+        delayed:(card.playableFromRound??0)>state.round,
+        played:false,tripled:false,magnetized:false,sold:false,paidSpell:tracker.activePaidSpell,
+      });
+    }
   }
   player.hand.push(card);
   if (card.kind === "minion") {
@@ -11931,6 +11992,10 @@ function resolveTriples(
     }
     for (const definitionId of [combination.definitionId]) {
       const consumed = combination.consumed;
+      for(const minion of consumed){
+        const tracked=trackedAiMinionResource(state,player,minion.instanceId);
+        if(tracked)tracked.tripled=true;
+      }
       const consumedIds = new Set(consumed.map((minion) => minion.instanceId));
       player.board = player.board.filter(
         (minion) => !consumedIds.has(minion.instanceId),
@@ -12895,6 +12960,11 @@ function buyTavernSpell(
     cast:false,primaryGoldGranted:0,primaryRefreshesGranted:0,netGoldAtCast:0,netRefreshesAtCast:0,
     spentAtCast:0,usedAtCast:0,
   }:undefined;
+  const minionTracker=aiMinionResourceTrackers.get(state);
+  const paidMinionResource=minionTracker?.player===player?Object.freeze({
+    instanceId:spell.instanceId,definitionId:spell.definitionId,effect:getTavernSpellDefinition(spell.definitionId).effect,
+    currency:quote.currency,cost:quote.cost,handBefore:player.hand.length,boardBefore:player.board.length,
+  }):undefined;
   const currency = quote.currency;
   const usesFreeTavernSpellPurchase =
     player.freeTavernSpellPurchases > 0 &&
@@ -12965,6 +13035,7 @@ function buyTavernSpell(
       player.systemEventCounters.sinDoreiCopyRound = state.round;
     }
   }
+  if(paidMinionResource)minionTracker?.paidSpells.set(spell.instanceId,paidMinionResource);
   if(observed)tracker?.purchases.set(spell.instanceId,observed);
   return true;
 }
@@ -13049,6 +13120,8 @@ function sellMinionTransaction(
     return null;
   }
   const [minion] = player.board.splice(boardIndex, 1);
+  const tracked=trackedAiMinionResource(state,player,minion.instanceId);
+  if(tracked)tracked.sold=true;
   const sellValue = getMinionSellValue(state, player.id, minion);
   returnMinionToPool(state, minion);
   if (
@@ -13831,6 +13904,8 @@ function playMinion(
       ? player.board.length
       : Math.max(0, Math.min(boardIndex, player.board.length));
   player.board.splice(insertAt, 0, minion);
+  const tracked=trackedAiMinionResource(state,player,minion.instanceId);
+  if(tracked)tracked.played=true;
   beginCardPlayed(player, {
     sourceInstanceId: minion.instanceId,
     cardKind: "minion",
@@ -14261,6 +14336,8 @@ function magnetizeMinion(
 
   applyCopperCoilBeforeMagnetize(player, source);
   fuseMinionIntoHost(state, player, source, target);
+  const tracked=trackedAiMinionResource(state,player,source.instanceId);
+  if(tracked)tracked.magnetized=true;
 
   applyAfterMagnetizedEffects(state, player, true);
   finishCardPlayed(state, player);
@@ -15894,6 +15971,7 @@ function addDrawnMinionToHand(
   refreshDynamicMinionDescription(minion, player);
   addCardToHand(state, player, minion, {
     ...options,
+    aiResourceOrigin:"effect-draw",
     ...(options.combatEvent
       ? {
           combatEvent: {
@@ -15929,7 +16007,7 @@ function addGeneratedMinionCopyToHand(
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
     );
-  addCardToHand(state, player, minion);
+  addCardToHand(state, player, minion,{aiResourceOrigin:"generated-copy"});
   resolveTriples(state, player);
 }
 
@@ -18055,14 +18133,15 @@ function castTavernSpell(
     ? { attack: 0, health: 0 }
     : recruitTavernSpellBuffBonus(player);
   for (let cast = 0; cast < castCount; cast += 1) {
-    const finished = applyTavernSpellEffect(
-      state,
-      player,
-      card,
-      definition,
-      target,
-      bonusAtCast,
-    );
+    const minionTracker=aiMinionResourceTrackers.get(state);
+    const previousPaid=minionTracker?.activePaidSpell??null;
+    if(minionTracker?.player===player)minionTracker.activePaidSpell=minionTracker.paidSpells.get(card.instanceId)??null;
+    let finished:boolean;
+    try{
+      finished=applyTavernSpellEffect(state,player,card,definition,target,bonusAtCast);
+    }finally{
+      if(minionTracker?.player===player)minionTracker.activePaidSpell=previousPaid;
+    }
     if (!finished) {
       if (
         !isSystemSpell &&
@@ -20254,7 +20333,7 @@ function beginDiscoverInteraction(
           player.deathrattlesTriggered ?? 0,
           player.magnetizationsThisGame ?? 0,
         );
-        addCardToHand(state, player, selected);
+        addCardToHand(state, player, selected,{aiResourceOrigin:"discover"});
         resolveTriples(state, player);
       }
     } else if (destination.kind === "magnetize") {
@@ -39834,6 +39913,46 @@ export function advanceHeadlessGameWithResourceSpellDiagnostics(
           }));
         }
       }finally{aiResourceSpellTrackers.delete(current);}
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Headless-only same-recruit lifecycle of actual minions acquired through the
+ * explicit discover/effect-draw/generated-copy paths (not all hand grants).
+ * Actual actions and physical instance end location, not causation/strength. */
+export function advanceHeadlessGameWithMinionResourceDiagnostics(
+  state:GameState,observe:(diagnostic:AiMinionResourceDiagnostic)=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      const tracked:AiMinionResourceTracking={player,acquired:new Map(),paidSpells:new Map(),activePaidSpell:null};
+      aiMinionResourceTrackers.set(current,tracked);
+      try{
+        runAiRecruit(current,player);
+        const reserved=aiReservedCombatHandMinionIds(current,player);
+        const playable=aiHandMinionsAfterAncientSoulReservation(player,player.hand.filter(
+          (card):card is BoardMinionInstance=>card.kind==="minion"&&
+          (card.playableFromRound??0)<=current.round&&
+          (card.destroyAfterPlayThroughRound??-1)<current.round&&
+          !reserved.has(card.instanceId)&&getMinionDefinition(card.definitionId).inHandStartOfCombat===undefined&&
+          canAiSafelyPlayMinion(current,player,card),
+        ));
+        for(const [instanceId,row] of tracked.acquired){
+          const held=player.hand.find((card):card is BoardMinionInstance=>card.kind==="minion"&&card.instanceId===instanceId);
+          const board=player.board.some(card=>card.instanceId===instanceId);
+          const eligible=playable.find(card=>card.instanceId===instanceId);
+          const outcome:AiMinionResourceLifecycle=row.tripled?"triple":row.magnetized?"magnetic":row.sold?"sold":board?"board":held?"hand":"removed";
+          observe(Object.freeze({...row,outcome,endHandSize:player.hand.length,endBoardSize:player.board.length,
+            heldImmediateAction:eligible?(chooseAiHandMinionAction(player,[eligible])?.kind??null):null,
+            heldReserved:held!==undefined&&(reserved.has(instanceId)||getMinionDefinition(held.definitionId).inHandStartOfCombat!==undefined),
+          }));
+        }
+      }finally{aiMinionResourceTrackers.delete(current);}
       finishPlayerRecruit(current,player);
     });
   }else if(next.phase==="combat")beginNextRecruit(next);
