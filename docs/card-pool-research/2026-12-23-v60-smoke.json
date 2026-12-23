@@ -1,0 +1,775 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v60",
+    "poolHash": "f6c7aa4e4055352c31c593a9e5499253d80ea626531a3da834405cb75017968f",
+    "initialHealth": 40
+  },
+  "startSeed": 98560001,
+  "seeds": 12,
+  "seedRanges": [
+    {
+      "startSeed": 98560001,
+      "seeds": 6
+    },
+    {
+      "startSeed": 98570001,
+      "seeds": 6
+    }
+  ],
+  "completed": 12,
+  "truncated": 0,
+  "steps": 428,
+  "perProfile": {
+    "balanced": {
+      "s15-BG37_005": {
+        "shop": 12,
+        "board": 35,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 7,
+        "board": 29,
+        "hand": 0
+      },
+      "s15-BG31_815": {
+        "shop": 33,
+        "board": 106,
+        "hand": 0
+      },
+      "s15-BG29_300": {
+        "shop": 44,
+        "board": 47,
+        "hand": 2
+      },
+      "s15-BG28_595": {
+        "shop": 0,
+        "board": 11,
+        "hand": 0
+      },
+      "s15-BG_BOT_911": {
+        "shop": 34,
+        "board": 233,
+        "hand": 10
+      },
+      "s15-BG_DEEP_015": {
+        "shop": 18,
+        "board": 37,
+        "hand": 3
+      },
+      "s15-BG34_175": {
+        "shop": 4,
+        "board": 5,
+        "hand": 0
+      },
+      "s15-BG32_821": {
+        "shop": 6,
+        "board": 15,
+        "hand": 1
+      },
+      "s15-BG_CFM_315": {
+        "shop": 43,
+        "board": 4,
+        "hand": 0
+      },
+      "s15-BG37_325": {
+        "shop": 32,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG37_238": {
+        "shop": 15,
+        "board": 37,
+        "hand": 0
+      },
+      "s15-BG37_326": {
+        "shop": 20,
+        "board": 48,
+        "hand": 0
+      },
+      "s15-BG28_590": {
+        "shop": 50,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BGS_121": {
+        "shop": 2,
+        "board": 8,
+        "hand": 0
+      },
+      "s15-BG26_963": {
+        "shop": 18,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG20_101": {
+        "shop": 12,
+        "board": 20,
+        "hand": 0
+      },
+      "s15-BG32_873": {
+        "shop": 3,
+        "board": 38,
+        "hand": 0
+      },
+      "s15-BG32_891": {
+        "shop": 9,
+        "board": 18,
+        "hand": 0
+      },
+      "s15-BG26_524": {
+        "shop": 7,
+        "board": 4,
+        "hand": 0
+      },
+      "s15-BGS_078": {
+        "shop": 8,
+        "board": 0,
+        "hand": 0
+      }
+    },
+    "magnetic": {
+      "s15-BG37_005": {
+        "shop": 2,
+        "board": 27,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 12,
+        "board": 9,
+        "hand": 6
+      },
+      "s15-BG31_815": {
+        "shop": 17,
+        "board": 14,
+        "hand": 10
+      },
+      "s15-BG29_300": {
+        "shop": 10,
+        "board": 0,
+        "hand": 12
+      },
+      "s15-BG28_595": {
+        "shop": 2,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG_BOT_911": {
+        "shop": 12,
+        "board": 109,
+        "hand": 6
+      },
+      "s15-BG_DEEP_015": {
+        "shop": 22,
+        "board": 31,
+        "hand": 8
+      },
+      "s15-BG34_175": {
+        "shop": 9,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG32_821": {
+        "shop": 3,
+        "board": 7,
+        "hand": 0
+      },
+      "s15-BG_CFM_315": {
+        "shop": 32,
+        "board": 10,
+        "hand": 8
+      },
+      "s15-BG37_325": {
+        "shop": 18,
+        "board": 4,
+        "hand": 0
+      },
+      "s15-BG37_238": {
+        "shop": 16,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG37_326": {
+        "shop": 7,
+        "board": 21,
+        "hand": 0
+      },
+      "s15-BG28_590": {
+        "shop": 13,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BGS_121": {
+        "shop": 3,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG26_963": {
+        "shop": 15,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG20_101": {
+        "shop": 9,
+        "board": 4,
+        "hand": 0
+      },
+      "s15-BG32_873": {
+        "shop": 0,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG32_891": {
+        "shop": 4,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG26_524": {
+        "shop": 5,
+        "board": 6,
+        "hand": 0
+      },
+      "s15-BGS_078": {
+        "shop": 4,
+        "board": 8,
+        "hand": 0
+      }
+    },
+    "tempo": {
+      "s15-BG37_005": {
+        "shop": 11,
+        "board": 50,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 4,
+        "board": 38,
+        "hand": 0
+      },
+      "s15-BG31_815": {
+        "shop": 14,
+        "board": 8,
+        "hand": 6
+      },
+      "s15-BG29_300": {
+        "shop": 11,
+        "board": 14,
+        "hand": 8
+      },
+      "s15-BG28_595": {
+        "shop": 0,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG_BOT_911": {
+        "shop": 11,
+        "board": 49,
+        "hand": 0
+      },
+      "s15-BG_DEEP_015": {
+        "shop": 10,
+        "board": 0,
+        "hand": 4
+      },
+      "s15-BG34_175": {
+        "shop": 2,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG32_821": {
+        "shop": 0,
+        "board": 2,
+        "hand": 0
+      },
+      "s15-BG_CFM_315": {
+        "shop": 27,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG37_325": {
+        "shop": 15,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG37_238": {
+        "shop": 8,
+        "board": 10,
+        "hand": 20
+      },
+      "s15-BG37_326": {
+        "shop": 2,
+        "board": 4,
+        "hand": 0
+      },
+      "s15-BG28_590": {
+        "shop": 22,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BGS_121": {
+        "shop": 5,
+        "board": 21,
+        "hand": 0
+      },
+      "s15-BG26_963": {
+        "shop": 12,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG20_101": {
+        "shop": 4,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG32_873": {
+        "shop": 4,
+        "board": 29,
+        "hand": 0
+      },
+      "s15-BG32_891": {
+        "shop": 0,
+        "board": 0,
+        "hand": 8
+      },
+      "s15-BG26_524": {
+        "shop": 11,
+        "board": 29,
+        "hand": 0
+      },
+      "s15-BGS_078": {
+        "shop": 4,
+        "board": 2,
+        "hand": 0
+      }
+    },
+    "triple": {
+      "s15-BG37_005": {
+        "shop": 5,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 6,
+        "board": 32,
+        "hand": 0
+      },
+      "s15-BG31_815": {
+        "shop": 19,
+        "board": 102,
+        "hand": 0
+      },
+      "s15-BG29_300": {
+        "shop": 19,
+        "board": 4,
+        "hand": 20
+      },
+      "s15-BG28_595": {
+        "shop": 2,
+        "board": 4,
+        "hand": 0
+      },
+      "s15-BG_BOT_911": {
+        "shop": 10,
+        "board": 54,
+        "hand": 0
+      },
+      "s15-BG_DEEP_015": {
+        "shop": 16,
+        "board": 8,
+        "hand": 2
+      },
+      "s15-BG34_175": {
+        "shop": 2,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG32_821": {
+        "shop": 0,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG_CFM_315": {
+        "shop": 27,
+        "board": 55,
+        "hand": 0
+      },
+      "s15-BG37_325": {
+        "shop": 5,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG37_238": {
+        "shop": 16,
+        "board": 72,
+        "hand": 0
+      },
+      "s15-BG37_326": {
+        "shop": 15,
+        "board": 12,
+        "hand": 0
+      },
+      "s15-BG28_590": {
+        "shop": 22,
+        "board": 29,
+        "hand": 0
+      },
+      "s15-BGS_121": {
+        "shop": 13,
+        "board": 2,
+        "hand": 0
+      },
+      "s15-BG26_963": {
+        "shop": 18,
+        "board": 33,
+        "hand": 0
+      },
+      "s15-BG20_101": {
+        "shop": 9,
+        "board": 0,
+        "hand": 18
+      },
+      "s15-BG32_873": {
+        "shop": 2,
+        "board": 23,
+        "hand": 0
+      },
+      "s15-BG32_891": {
+        "shop": 5,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG26_524": {
+        "shop": 3,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BGS_078": {
+        "shop": 11,
+        "board": 0,
+        "hand": 6
+      }
+    },
+    "powerLevel": {
+      "s15-BG37_005": {
+        "shop": 5,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 3,
+        "board": 19,
+        "hand": 0
+      },
+      "s15-BG31_815": {
+        "shop": 17,
+        "board": 12,
+        "hand": 0
+      },
+      "s15-BG29_300": {
+        "shop": 7,
+        "board": 45,
+        "hand": 6
+      },
+      "s15-BG28_595": {
+        "shop": 0,
+        "board": 0,
+        "hand": 16
+      },
+      "s15-BG_BOT_911": {
+        "shop": 19,
+        "board": 35,
+        "hand": 2
+      },
+      "s15-BG_DEEP_015": {
+        "shop": 14,
+        "board": 33,
+        "hand": 0
+      },
+      "s15-BG34_175": {
+        "shop": 3,
+        "board": 0,
+        "hand": 10
+      },
+      "s15-BG32_821": {
+        "shop": 1,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG_CFM_315": {
+        "shop": 20,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG37_325": {
+        "shop": 20,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG37_238": {
+        "shop": 17,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG37_326": {
+        "shop": 13,
+        "board": 10,
+        "hand": 0
+      },
+      "s15-BG28_590": {
+        "shop": 26,
+        "board": 0,
+        "hand": 4
+      },
+      "s15-BGS_121": {
+        "shop": 1,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG26_963": {
+        "shop": 20,
+        "board": 27,
+        "hand": 0
+      },
+      "s15-BG20_101": {
+        "shop": 6,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG32_873": {
+        "shop": 0,
+        "board": 0,
+        "hand": 6
+      },
+      "s15-BG32_891": {
+        "shop": 1,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG26_524": {
+        "shop": 5,
+        "board": 6,
+        "hand": 0
+      },
+      "s15-BGS_078": {
+        "shop": 5,
+        "board": 6,
+        "hand": 0
+      }
+    },
+    "economy": {
+      "s15-BG37_005": {
+        "shop": 12,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 5,
+        "board": 19,
+        "hand": 17
+      },
+      "s15-BG31_815": {
+        "shop": 19,
+        "board": 70,
+        "hand": 6
+      },
+      "s15-BG29_300": {
+        "shop": 6,
+        "board": 4,
+        "hand": 0
+      },
+      "s15-BG28_595": {
+        "shop": 0,
+        "board": 19,
+        "hand": 0
+      },
+      "s15-BG_BOT_911": {
+        "shop": 13,
+        "board": 98,
+        "hand": 6
+      },
+      "s15-BG_DEEP_015": {
+        "shop": 6,
+        "board": 0,
+        "hand": 4
+      },
+      "s15-BG34_175": {
+        "shop": 4,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG32_821": {
+        "shop": 2,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG_CFM_315": {
+        "shop": 42,
+        "board": 12,
+        "hand": 0
+      },
+      "s15-BG37_325": {
+        "shop": 23,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG37_238": {
+        "shop": 3,
+        "board": 4,
+        "hand": 16
+      },
+      "s15-BG37_326": {
+        "shop": 8,
+        "board": 6,
+        "hand": 4
+      },
+      "s15-BG28_590": {
+        "shop": 34,
+        "board": 35,
+        "hand": 0
+      },
+      "s15-BGS_121": {
+        "shop": 2,
+        "board": 1,
+        "hand": 14
+      },
+      "s15-BG26_963": {
+        "shop": 19,
+        "board": 35,
+        "hand": 0
+      },
+      "s15-BG20_101": {
+        "shop": 8,
+        "board": 2,
+        "hand": 0
+      },
+      "s15-BG32_873": {
+        "shop": 4,
+        "board": 2,
+        "hand": 2
+      },
+      "s15-BG32_891": {
+        "shop": 2,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG26_524": {
+        "shop": 2,
+        "board": 8,
+        "hand": 0
+      },
+      "s15-BGS_078": {
+        "shop": 3,
+        "board": 6,
+        "hand": 0
+      }
+    },
+    "deathrattle": {
+      "s15-BG37_005": {
+        "shop": 6,
+        "board": 17,
+        "hand": 2
+      },
+      "s15-BG25_016": {
+        "shop": 3,
+        "board": 15,
+        "hand": 0
+      },
+      "s15-BG31_815": {
+        "shop": 24,
+        "board": 4,
+        "hand": 0
+      },
+      "s15-BG29_300": {
+        "shop": 4,
+        "board": 10,
+        "hand": 16
+      },
+      "s15-BG28_595": {
+        "shop": 0,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG_BOT_911": {
+        "shop": 17,
+        "board": 86,
+        "hand": 4
+      },
+      "s15-BG_DEEP_015": {
+        "shop": 8,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG34_175": {
+        "shop": 0,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG32_821": {
+        "shop": 0,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG_CFM_315": {
+        "shop": 24,
+        "board": 14,
+        "hand": 0
+      },
+      "s15-BG37_325": {
+        "shop": 18,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG37_238": {
+        "shop": 12,
+        "board": 6,
+        "hand": 0
+      },
+      "s15-BG37_326": {
+        "shop": 2,
+        "board": 31,
+        "hand": 0
+      },
+      "s15-BG28_590": {
+        "shop": 26,
+        "board": 39,
+        "hand": 0
+      },
+      "s15-BGS_121": {
+        "shop": 0,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG26_963": {
+        "shop": 23,
+        "board": 64,
+        "hand": 0
+      },
+      "s15-BG20_101": {
+        "shop": 12,
+        "board": 10,
+        "hand": 0
+      },
+      "s15-BG32_873": {
+        "shop": 0,
+        "board": 29,
+        "hand": 0
+      },
+      "s15-BG32_891": {
+        "shop": 3,
+        "board": 17,
+        "hand": 0
+      },
+      "s15-BG26_524": {
+        "shop": 3,
+        "board": 4,
+        "hand": 0
+      },
+      "s15-BGS_078": {
+        "shop": 1,
+        "board": 19,
+        "hand": 0
+      }
+    }
+  }
+}

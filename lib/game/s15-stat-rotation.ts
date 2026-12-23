@@ -32,3 +32,11 @@ export const S15_STAT_ROTATION_V59: readonly StatRotation[] = Object.freeze([
   { sourceId: "BG32_891", tier: 4, attack: 4, health: 3, goldenCardId: "BG32_891_G",
     goldenDescription: "嘲讽。亡语：获取2张富足之杖。" },
 ]);
+
+/** v60: text unchanged; version-aware runtime lookups preserve related effects. */
+export const S15_STAT_ROTATION_V60: readonly StatRotation[] = Object.freeze([
+  { sourceId: "BG26_524", tier: 3, attack: 4, health: 3, goldenCardId: "BG26_524_G",
+    goldenDescription: "每回合中，有四次刷新会消耗生命值，而非铸币。（还剩4次！）" },
+  { sourceId: "BGS_078", tier: 4, attack: 4, health: 3, goldenCardId: "TB_BaconUps_135",
+    goldenDescription: "进击：触发你最左边的亡语（本随从的除外），触发两次。" },
+]);

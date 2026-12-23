@@ -3424,9 +3424,14 @@ function applyOfficialTrinketOnAcquire(
     case "BG30_MagicItem_555":
       addGeneratedMinionCopyToHand(state, player, "BG26_175");
       break;
-    case MONSTROUS_MACAW_PORTRAIT_CARD_ID:
-      addGeneratedMinionCopyToHand(state, player, "BGS_078");
+    case MONSTROUS_MACAW_PORTRAIT_CARD_ID: {
+      // A portrait must generate the print belonging to this match, not a
+      // retired historical print that would invalidate a versioned save.
+      const macaw = minionDefinitionsForSeason(state.season, state.contentVersion)
+        .find(definition => definition.cardId === "BGS_078");
+      if (macaw) addGeneratedMinionCopyToHand(state, player, macaw.id);
       break;
+    }
     case "BG30_MagicItem_700":
       beginDiscoverInteraction(
         state,
@@ -4854,7 +4859,7 @@ function initialEffectCounters(
   if (definitionId === PATIENT_SCOUT_DEFINITION_ID) {
     return { [PATIENT_SCOUT_TIER_COUNTER]: 1 };
   }
-  if (definitionId === MALCHEZAAR_DEFINITION_ID) {
+  if (definitionId === MALCHEZAAR_DEFINITION_ID || definitionId === "s15-BG26_524") {
     return { [HEALTH_REFRESH_USED_COUNTER]: 0 };
   }
   if (definitionId === UPBEAT_FRONTDRAKE_DEFINITION_ID) {
@@ -30800,7 +30805,7 @@ function resolveRallyTriggerLeftmostDeathrattle(
       minionHasTriggerableDeathrattle(minion),
   );
   const triggersBattlecry =
-    component.definitionId === "BGS_078" &&
+    (component.definitionId === "BGS_078" || component.definitionId === "s15-BGS_078") &&
     (() => {
       const owner = findPlayer(context.state, ownerId);
       return (

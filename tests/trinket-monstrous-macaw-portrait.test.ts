@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { getMinionDefinition } from "../lib/game/content.ts";
+import { getMinionDefinition, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION } from "../lib/game/content.ts";
+import { normalizePersistedGameState } from "../lib/game/save.ts";
 import {
   ACTIVE_TRINKET_DEFINITIONS,
   createGame,
@@ -164,4 +165,54 @@ test("portrait Macaws Rally both the leftmost Deathrattle and Battlecry", () => 
         event.minion?.definitionId === "tabbycat-token",
     ),
   );
+});
+
+test("Macaw Portrait grants the actual match's print, not the retired or future print",()=>{
+  for(const [version,id,attack,health] of [
+    [S15_V59_ROSTER_VERSION,"BGS_078",5,4],
+    [S15_V60_ROSTER_VERSION,"s15-BGS_078",4,3],
+  ] as const){
+    let state=createGame(0x8031,undefined,undefined,version);
+    const player=humanPlayer(state);player.hand=[];player.gold=100;
+    const trinket=ACTIVE_TRINKET_DEFINITIONS.find(candidate=>candidate.cardId==="BG32_MagicItem_803");
+    assert.ok(trinket);
+    state.pendingInteraction={kind:"trinketChoice",interactionId:"choose-versioned-macaw",playerId:player.id,sourceInstanceId:"macaw-offer",trinketTier:trinket.tier,optionIds:[trinket.id]};
+    state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:"choose-versioned-macaw",optionInstanceId:trinket.id});
+    const macaw=humanPlayer(state).hand[0];assert.ok(macaw?.kind==="minion");
+    assert.deepEqual([macaw.definitionId,macaw.cardId,macaw.attack,macaw.health,macaw.poolCopies],[id,"BGS_078",attack,health,0]);
+    const loaded=normalizePersistedGameState(JSON.parse(JSON.stringify(state)));assert.ok(loaded);
+    assert.equal((loaded as GameState).players[0].hand[0]?.definitionId,id);
+  }
+});
+
+test("v60 ordinary and golden Macaws repeat actual deathrattle and portrait battlecry on their attack",()=>{
+  for(const golden of [false,true]){
+    for(const withPortrait of [false,true]){
+      let state=createGame(0x8032,undefined,undefined,S15_V60_ROSTER_VERSION);
+      state.lobbySystemsEnabled=false;state.pendingInteraction=null;
+      const human=humanPlayer(state),enemy=state.players.find(p=>p.id!==human.id)!;
+      enemy.isHuman=true;
+      for(const player of state.players){
+        player.heroPowerId=null;player.trinketIds=[];
+        if(player.id===enemy.id||player.id===human.id){player.alive=true;continue;}
+        player.alive=false;player.health=0;
+      }
+      human.board=[
+        definitionMinion("s15-BGS_078","versioned-macaw",{golden,cardId:golden?"TB_BaconUps_135":"BGS_078",attack:golden?8:4,health:golden?6:3}),
+        definitionMinion("spawn-of-nzoth","macaw-deathrattle"),
+        definitionMinion("alleycat","macaw-battlecry"),
+      ];
+      human.hand=[];
+      if(withPortrait){
+        const trinket=ACTIVE_TRINKET_DEFINITIONS.find(candidate=>candidate.cardId==="BG32_MagicItem_803");assert.ok(trinket);
+        human.trinketIds=[trinket.id];human.trinketCounters={[trinket.id]:0};
+      }
+      enemy.board=[definitionMinion("dragonspawn-lieutenant","macaw-enemy",{attack:200,health:200,taunt:true})];enemy.hand=[];
+      state=gameReducer(state,{type:"END_TURN"});
+      const events=state.lastBattle?.events??[];
+      const triggers=events.filter(event=>event.type==="trigger"&&event.actorInstanceId==="versioned-macaw");
+      assert.equal(triggers.filter(event=>event.targetInstanceId==="macaw-deathrattle").length,golden?2:1);
+      assert.equal(triggers.filter(event=>event.targetInstanceId==="macaw-battlecry").length,withPortrait?(golden?2:1):0);
+    }
+  }
 });
