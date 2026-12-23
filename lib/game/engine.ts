@@ -24290,7 +24290,29 @@ function tryAiCapitalSale(
   return { actions: 2, completed: true };
 }
 
-function runAiRecruit(state: GameState, player: PlayerState): void {
+/** Aggregated own-seat evidence only; this observer is used by the offline harness. */
+export interface AiRecruitStopDiagnostic {
+  readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round: number;
+  readonly tier: number;
+  readonly gold: number;
+  readonly handSize: number;
+  readonly heldMinions: number;
+  readonly heldSpells: number;
+  readonly boardSize: number;
+  readonly boardStats: number;
+  readonly frozen: boolean;
+  readonly actions: number;
+  readonly refreshes: number;
+  readonly stopReason: "action-limit" | "protected-offer" | "hand-full" | "refresh-limit" | "refresh-unavailable" | "budget";
+  readonly refreshCost: number | null;
+  readonly refreshCurrency: "gold" | "health" | null;
+  readonly freeRefreshAvailable: boolean;
+  readonly lowGoldSpellWindow: boolean;
+}
+
+function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void): void {
+
   const profile = getAiStrategyProfile(player.id);
   let actions = 0;
   let upgradedThisTurn = false;
@@ -24333,6 +24355,11 @@ function runAiRecruit(state: GameState, player: PlayerState): void {
 
   let refreshes = 0;
   let capitalSaleCommitted = false;
+  let stopReason: AiRecruitStopDiagnostic["stopReason"] = "action-limit";
+  let stoppedRefreshCost: number | null = null;
+  let stoppedRefreshCurrency: AiRecruitStopDiagnostic["refreshCurrency"] = null;
+  let stoppedFreeRefreshAvailable = false;
+  let stoppedLowGoldSpellWindow = false;
   while (actions < 50) {
     playAiHand(state, player);
     actions += sellAiMaturePatientScouts(state, player);
@@ -24640,20 +24667,26 @@ function runAiRecruit(state: GameState, player: PlayerState): void {
           targetBoardSize: aiTargetBoardSize(state.round),
         }) === "refreshOnce";
     }
-    if (
+    const protectedOffer =
       galakrondChainTargetInstanceId !== null &&
-      player.shop.some(
-        (minion) =>
-          minion.instanceId === galakrondChainTargetInstanceId,
-      )
-    ) {
-      shouldRefresh = false;
-    }
+      player.shop.some((minion) => minion.instanceId === galakrondChainTargetInstanceId);
+    if (protectedOffer) shouldRefresh = false;
     if (shouldRefresh) {
       refreshShop(state, player);
       refreshes += 1;
       actions += 1;
       continue;
+    }
+    if (observeStop) {
+      stopReason = protectedOffer ? "protected-offer" :
+        player.hand.length >= MAX_HAND_SIZE ? "hand-full" :
+        refreshes >= refreshLimit ? "refresh-limit" :
+        !canRefresh ? "refresh-unavailable" : "budget";
+      stoppedRefreshCost = refreshQuote?.cost ?? null;
+      stoppedRefreshCurrency = refreshQuote?.currency ?? null;
+      stoppedFreeRefreshAvailable = canRefresh && refreshCost === 0 && player.hand.length < MAX_HAND_SIZE && refreshes < refreshLimit && !protectedOffer;
+      stoppedLowGoldSpellWindow = canRefresh && refreshQuote.currency === "gold" && refreshCost === 1 && player.gold === 2 &&
+        minionPurchaseCost > refreshGoldAfter && player.hand.length < MAX_HAND_SIZE && refreshes < refreshLimit && !protectedOffer;
     }
     break;
   }
@@ -24765,6 +24798,17 @@ function runAiRecruit(state: GameState, player: PlayerState): void {
   player.frozen = shouldFreeze;
   reconcileConditionalMinions(player);
   arrangeAiBoard(player);
+  if (observeStop) observeStop(Object.freeze({
+    profile: profile.id, round: state.round, tier: player.tavernTier,
+    gold: player.gold, handSize: player.hand.length,
+    heldMinions: player.hand.filter(card => card.kind === "minion").length,
+    heldSpells: player.hand.filter(card => card.kind !== "minion").length,
+    boardSize: player.board.length,
+    boardStats: player.board.reduce((sum, minion) => sum + minion.attack + minion.health, 0),
+    frozen: player.frozen, actions, refreshes, stopReason,
+    refreshCost: stoppedRefreshCost, refreshCurrency: stoppedRefreshCurrency,
+    freeRefreshAvailable: stoppedFreeRefreshAvailable, lowGoldSpellWindow: stoppedLowGoldSpellWindow,
+  }));
 }
 
 type DeferredBattleEventFactory = () => Array<Omit<BattleEvent, "index">>;
@@ -39072,6 +39116,25 @@ export function advanceHeadlessGame(state: GameState): GameState {
   assertHeadlessInvariant(state, "input");
   const next = cloneState(state);
   advanceMutableHeadlessGame(next);
+  assertHeadlessInvariant(next, "output");
+  return next;
+}
+
+/** Observe a real completed recruit, without revealing hidden information to a policy. */
+export function advanceHeadlessGameWithRecruitStopDiagnostics(
+  state: GameState,
+  observe: (diagnostic: AiRecruitStopDiagnostic) => void,
+): GameState {
+  assertHeadlessInvariant(state, "input");
+  const next = cloneState(state);
+  if (next.phase === "recruit") {
+    endTurn(next, (current, player) => {
+      runAiRecruit(current, player, observe);
+      finishPlayerRecruit(current, player);
+    });
+  } else if (next.phase === "combat") {
+    beginNextRecruit(next);
+  }
   assertHeadlessInvariant(next, "output");
   return next;
 }

@@ -1,0 +1,160 @@
+{
+  "method": "mixed-lobby-mirrored-generations-v3",
+  "policyVersion": "late-game-v6-slot-tier",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v54",
+    "poolHash": "9645e1fc8320e409c5310da3ed529dccf27e6ee33df9d8b7635a9757d51336de",
+    "initialHealth": 40
+  },
+  "source": {
+    "revision": "6384e5ef787c5c8368185d48bf7171b28009516f",
+    "evaluatorSha256": "6b4ca303d9d72b5a563e12ae597ddf52c2b0dce2b0d545631a06c91783b55ed6"
+  },
+  "exposure": {
+    "balanced": {
+      "comparedRecruitTurns": 1166,
+      "divergentRecruitTurns": 107
+    },
+    "magnetic": {
+      "comparedRecruitTurns": 541,
+      "divergentRecruitTurns": 49
+    },
+    "tempo": {
+      "comparedRecruitTurns": 587,
+      "divergentRecruitTurns": 52
+    },
+    "triple": {
+      "comparedRecruitTurns": 595,
+      "divergentRecruitTurns": 57
+    },
+    "powerLevel": {
+      "comparedRecruitTurns": 528,
+      "divergentRecruitTurns": 36
+    },
+    "economy": {
+      "comparedRecruitTurns": 556,
+      "divergentRecruitTurns": 39
+    },
+    "deathrattle": {
+      "comparedRecruitTurns": 558,
+      "divergentRecruitTurns": 51
+    }
+  },
+  "candidate": "spell-refresh-v7",
+  "baseline": "late-game-v6",
+  "startSeed": 98170001,
+  "seeds": 48,
+  "games": 96,
+  "truncatedGames": 0,
+  "placementDelta": {
+    "samples": 48,
+    "mean": -0.2630208333333333,
+    "confidence95": [
+      -0.4636255949439099,
+      -0.062416071722756705
+    ]
+  },
+  "topFourRateDelta": {
+    "samples": 48,
+    "mean": 0.057291666666666664,
+    "confidence95": [
+      0.008379529868301032,
+      0.1062038034650323
+    ]
+  },
+  "winRateDelta": {
+    "samples": 48,
+    "mean": -0.010416666666666666,
+    "confidence95": [
+      -0.05871295810958678,
+      0.03787962477625345
+    ]
+  },
+  "byProfile": {
+    "balanced": {
+      "samples": 48,
+      "mean": -0.19791666666666666,
+      "confidence95": [
+        -0.654398642409945,
+        0.2585653090766117
+      ]
+    },
+    "magnetic": {
+      "samples": 48,
+      "mean": -0.041666666666666664,
+      "confidence95": [
+        -0.7018063019420119,
+        0.6184729686086786
+      ]
+    },
+    "tempo": {
+      "samples": 48,
+      "mean": -0.5416666666666666,
+      "confidence95": [
+        -1.204380791927575,
+        0.12104745859424171
+      ]
+    },
+    "triple": {
+      "samples": 48,
+      "mean": -0.4375,
+      "confidence95": [
+        -0.9459406787019162,
+        0.07094067870191623
+      ]
+    },
+    "powerLevel": {
+      "samples": 48,
+      "mean": 0.1875,
+      "confidence95": [
+        -0.46144749074534586,
+        0.8364474907453459
+      ]
+    },
+    "economy": {
+      "samples": 48,
+      "mean": -0.3333333333333333,
+      "confidence95": [
+        -0.8296636016271242,
+        0.16299693496045747
+      ]
+    },
+    "deathrattle": {
+      "samples": 48,
+      "mean": -0.5416666666666666,
+      "confidence95": [
+        -1.1480253582710345,
+        0.06469202493770121
+      ]
+    }
+  },
+  "lateGame": {
+    "candidate": {
+      "lateTurns": 2237,
+      "unchangedBoardRate": 0.4774251229324989,
+      "lowTierMinionsPerTierFiveBoard": 2.4880294659300186,
+      "heldHandMinionsPerTurn": 2.6481895395619133,
+      "leftoverGoldPerTurn": 1.6826106392489941,
+      "boardStatsPerTurn": 997.8354939651318
+    },
+    "baseline": {
+      "lateTurns": 2098,
+      "unchangedBoardRate": 0.4747378455672069,
+      "lowTierMinionsPerTierFiveBoard": 2.5012382367508668,
+      "heldHandMinionsPerTurn": 2.775500476644423,
+      "leftoverGoldPerTurn": 1.896091515729266,
+      "boardStatsPerTurn": 955.7769304099143
+    }
+  },
+  "promotionGate": {
+    "passed": false,
+    "reasons": [
+      "require at least 100 independent seeds, two complete games each",
+      "win rate must be nonnegative with lower 95% bound >= -0.03",
+      "magnetic placement exceeds profile noninferiority limits",
+      "powerLevel placement exceeds profile noninferiority limits"
+    ]
+  }
+}

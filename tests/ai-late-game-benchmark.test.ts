@@ -14,7 +14,7 @@ import {
 } from "../scripts/benchmark-ai-late-game.ts";
 
 import { LIVE_ROSTER_VERSION } from "../lib/game/content.ts";
-import { advanceHeadlessGame, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
+import { advanceHeadlessGame, advanceHeadlessGameWithRecruitStopDiagnostics, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
 import { withAiPolicyGenerationOverrides } from "../lib/game/ai.ts";
 import { FROSTLAMP_SEASON_ID, FROSTLAMP_KINDLING_SPELL_ID } from "../lib/game/frostlamp-season.ts";
 import { assessAiLateGamePromotion } from "../scripts/ai-late-game-promotion.ts";
@@ -218,4 +218,25 @@ test("comparison lane preserves exact production state; identical policy never d
     current = measured;
   }
   assert.ok(compared > 0);
+});
+
+test("recruit stop observations are frozen and real headless transitions remain identical", () => {
+  const state = createAiLateGameBenchmarkGame("frostlamp", 77771);
+  const input = JSON.stringify(state);
+  let count = 0;
+  const measured = advanceHeadlessGameWithRecruitStopDiagnostics(state, observation => {
+    count++;
+    assert.equal(Object.isFrozen(observation), true);
+    assert.equal(observation.round, state.round);
+    assert.ok(observation.gold >= 0);
+    assert.ok(observation.handSize <= 10 && observation.boardSize <= 7);
+    assert.equal(observation.handSize, observation.heldMinions + observation.heldSpells);
+    assert.ok(observation.actions <= 50);
+    assert.ok(!("seed" in observation) && !("shop" in observation));
+  });
+  assert.equal(count, 8);
+  assert.equal(JSON.stringify(state), input);
+  assert.deepEqual(measured, advanceHeadlessGame(state));
+  const combat = advanceHeadlessGameWithRecruitStopDiagnostics(measured, () => assert.fail("combat must not observe recruit"));
+  assert.deepEqual(combat, advanceHeadlessGame(measured));
 });
