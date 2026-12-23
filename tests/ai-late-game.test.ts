@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { getMinionDefinition } from "../lib/game/content.ts";
+import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
   getAiPolicyGeneration,
@@ -13,6 +13,8 @@ import {
 } from "../lib/game/ai.ts";
 import {
   createGame,
+  advanceHeadlessGame,
+  advanceHeadlessGameWithRecruitStopDiagnostics,
   gameTransition,
   scoreMinionForAi,
   type BoardMinionInstance,
@@ -79,8 +81,8 @@ function playerById(state: GameState, playerId = "player-1"): PlayerState {
 }
 
 /** One living Tavern 6 AI (player-1, balanced) against the idle human seat. */
-function lateRecruit(seed: number): { state: GameState; player: PlayerState } {
-  const state = createGame(seed);
+function lateRecruit(seed: number, rosterVersion: typeof CURRENT_ROSTER_VERSION | typeof LIVE_ROSTER_VERSION = CURRENT_ROSTER_VERSION): { state: GameState; player: PlayerState } {
+  const state = createGame(seed,undefined,undefined,rosterVersion);
   state.round = 12;
   state.lobbySystemsEnabled = false;
   state.systemEventId = null;
@@ -365,5 +367,28 @@ test("early-leveling profiles stop rushing Tavern 5 while slower profiles keep t
       shouldAiUpgrade({ ...context(deathrattle, 10, 4), standardTopTierCurve }),
       true,
     );
+  }
+});
+
+test("actual recruit stop diagnostic identifies free and rewound refresh but leaves the phase unchanged",()=>{
+  for(const expected of ["free","rewind"] as const){
+    const {state,player}=lateRecruit(0x6603,LIVE_ROSTER_VERSION);
+    for(const seat of state.players)seat.isHuman=false;
+    const ids=["BG24_009","BG24_715","s15-BG31_815","BG35_801","BG32_330","BG20_100","BG27_002"];
+    const bodies=ids.map((id,i)=>minion(id,"costless-body-"+i,{attack:100,health:100}));
+    player.board=expected==="free"?bodies:[...bodies.slice(0,5),minion("s15-BG26_524","dancer"),minion("s15-BG32_873","rewinder")];
+    player.gold=1;player.health=20;player.freeRefreshes=expected==="free"?2:0;
+    player.heroPowerId=null;player.trinketIds=[];
+    for(const id of Object.keys(state.spellPool))state.spellPool[id]=0;
+    const input=JSON.stringify(state);let seen=false;
+    const measured=advanceHeadlessGameWithRecruitStopDiagnostics(state,obs=>{
+      if(obs.profile!==getAiStrategyProfile(player.id).id||obs.boardSize!==7)return;
+      assert.equal(obs.costlessSpellWindow,expected);
+      assert.equal(obs.gold,1);assert.equal(obs.frozen,false);
+      seen=true;
+    });
+    assert.ok(seen,expected);
+    assert.deepEqual(measured,advanceHeadlessGame(state));
+    assert.equal(JSON.stringify(state),input);
   }
 });

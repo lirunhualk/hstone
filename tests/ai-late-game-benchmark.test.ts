@@ -241,6 +241,7 @@ test("recruit stop observations are frozen and real headless transitions remain 
     assert.ok(observation.handSize <= 10 && observation.boardSize <= 7);
     assert.equal(observation.handSize, observation.heldMinions + observation.heldSpells);
     assert.ok(observation.actions <= 50);
+    assert.ok(observation.costlessSpellWindow===null||observation.costlessSpellWindow==="free"||observation.costlessSpellWindow==="rewind");
     assert.ok(!("seed" in observation) && !("shop" in observation));
   });
   assert.equal(count, 8);

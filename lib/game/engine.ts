@@ -24388,6 +24388,8 @@ export interface AiRecruitStopDiagnostic {
   readonly refreshCurrency: "gold" | "health" | null;
   readonly freeRefreshAvailable: boolean;
   readonly lowGoldSpellWindow: boolean;
+  /** True only on a real stop with affordable no-net-cost refresh, spell gold remaining. */
+  readonly costlessSpellWindow: "free" | "rewind" | null;
 }
 
 function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void): void {
@@ -24438,6 +24440,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   let stoppedRefreshCost: number | null = null;
   let stoppedRefreshCurrency: AiRecruitStopDiagnostic["refreshCurrency"] = null;
   let stoppedFreeRefreshAvailable = false;
+  let stoppedCostlessSpellWindow: AiRecruitStopDiagnostic["costlessSpellWindow"] = null;
   let stoppedLowGoldSpellWindow = false;
   while (actions < 50) {
     playAiHand(state, player);
@@ -24766,6 +24769,14 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       stoppedFreeRefreshAvailable = canRefresh && refreshCost === 0 && player.hand.length < MAX_HAND_SIZE && refreshes < refreshLimit && !protectedOffer;
       stoppedLowGoldSpellWindow = canRefresh && refreshQuote.currency === "gold" && refreshCost === 1 && player.gold === 2 &&
         minionPurchaseCost > refreshGoldAfter && player.hand.length < MAX_HAND_SIZE && refreshes < refreshLimit && !protectedOffer;
+      const safeCostlessRefresh = refreshCost === 0 ? "free"
+        : refreshQuote?.currency === "health" && rewindsRecruitDamage ? "rewind" : null;
+      if (canRefresh && safeCostlessRefresh && player.gold >= 1 &&
+        player.gold < minionPurchaseCost && player.board.length === MAX_BOARD_SIZE &&
+        player.hand.length < MAX_HAND_SIZE && refreshes < refreshLimit && !protectedOffer) {
+        stoppedCostlessSpellWindow = safeCostlessRefresh;
+      }
+
     }
     break;
   }
@@ -24887,6 +24898,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     frozen: player.frozen, actions, refreshes, stopReason,
     refreshCost: stoppedRefreshCost, refreshCurrency: stoppedRefreshCurrency,
     freeRefreshAvailable: stoppedFreeRefreshAvailable, lowGoldSpellWindow: stoppedLowGoldSpellWindow,
+    costlessSpellWindow: stoppedCostlessSpellWindow,
   }));
 }
 

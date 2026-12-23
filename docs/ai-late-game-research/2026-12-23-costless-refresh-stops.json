@@ -1,0 +1,40 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v60",
+    "poolHash": "f6c7aa4e4055352c31c593a9e5499253d80ea626531a3da834405cb75017968f",
+    "initialHealth": 40
+  },
+  "startSeed": 98550001,
+  "seeds": 24,
+  "complete": 24,
+  "truncated": 0,
+  "stops": 1362,
+  "buckets": {
+    "free": {
+      "all": 48,
+      "unfrozen": 25,
+      "oneGold": 30,
+      "twoGold": 18,
+      "profiles": {
+        "triple": 7,
+        "balanced": 6,
+        "powerLevel": 5,
+        "economy": 8,
+        "magnetic": 8,
+        "deathrattle": 4,
+        "tempo": 10
+      }
+    },
+    "rewind": {
+      "all": 0,
+      "unfrozen": 0,
+      "oneGold": 0,
+      "twoGold": 0,
+      "profiles": {}
+    }
+  },
+  "scope": "actual stops round>=8,tier>=4; full board and open hand, gold remains to buy a spell, legal refresh with zero net cost; not causal data",
+  "engineSha256": "1d54a5bb09c8b9a3ad7a49e2db383e1b3fde321b498d13b1c47b52ed5aeb2e16"
+}
