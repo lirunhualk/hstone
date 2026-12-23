@@ -13476,7 +13476,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v58：加入电音合成师和路霸野猪人，贪睡的援护巨龙、野猪预言者退池；保留 v57 卡池更新与霜灯旅季规则。
+              S15 渐进卡池 v59：灰烬腐蚀者和影舞者降至四星，并更新身材；保留 v58 卡池更新与霜灯旅季规则。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>

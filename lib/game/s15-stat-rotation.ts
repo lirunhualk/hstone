@@ -24,3 +24,11 @@ export const S15_STAT_ROTATION_V54: readonly StatRotation[] = Object.freeze([
   { sourceId: "BG32_821", tier: 6, attack: 8, health: 7, goldenCardId: "BG32_821_G",
     goldenDescription: "在你的回合结束时，你的酒馆法术在本局对战中使随从额外获得+2/+2。" },
 ]);
+
+/** v59: two Demon prints with identical normal/golden effect text and IDs. */
+export const S15_STAT_ROTATION_V59: readonly StatRotation[] = Object.freeze([
+  { sourceId: "BG32_873", tier: 4, attack: 8, health: 8, goldenCardId: "BG32_873_G",
+    goldenDescription: "在你的英雄受到伤害后，回溯该伤害并使酒馆中的随从在本回合中获得+2/+2。" },
+  { sourceId: "BG32_891", tier: 4, attack: 4, health: 3, goldenCardId: "BG32_891_G",
+    goldenDescription: "嘲讽。亡语：获取2张富足之杖。" },
+]);

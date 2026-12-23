@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote } from "../lib/game/engine.ts";
 import {
@@ -543,7 +543,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -570,7 +570,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V58_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V59_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -1134,4 +1134,88 @@ test("v57 retains both newly retired v58 prints, including a frozen shop",()=>{
   assert.equal(loaded.players[0].board[0].definitionId,V58_RETIRED[0]);
   assert.equal(loaded.players[0].shop[0].definitionId,V58_RETIRED[1]);
   assert.equal(loaded.players[0].frozen,true);
+});
+
+const V59_BATCH = [
+  ["BG32_873", 8, 8, "BG32_873_G"],
+  ["BG32_891", 4, 3, "BG32_891_G"],
+] as const;
+
+test("v59 only replaces two Demon prints and preserves v58 saves", () => {
+  for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
+    const previous = createGame(0x591, undefined, season, S15_V58_ROSTER_VERSION);
+    const current = createGame(0x591, undefined, season, S15_V59_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(previous.pool).filter(id => !Object.hasOwn(current.pool,id)).sort(), V59_BATCH.map(([id])=>id).sort());
+    assert.deepEqual(Object.keys(current.pool).filter(id => !Object.hasOwn(previous.pool,id)).sort(), V59_BATCH.map(([id])=>`s15-${id}`).sort());
+    assert.deepEqual(restoreSave(previous).pool, previous.pool);
+    assert.deepEqual(restoreSave(current).pool, current.pool);
+    for (const [id] of V59_BATCH) {
+      const oldInvalid=structuredClone(previous);oldInvalid.pool[`s15-${id}`]=1;
+      const newInvalid=structuredClone(current);newInvalid.pool[id]=1;
+      assert.equal(normalizePersistedGameState(oldInvalid),null);
+      assert.equal(normalizePersistedGameState(newInvalid),null);
+      const oldDefinition=getMinionDefinition(id), next=getMinionDefinition(`s15-${id}`);
+      assert.equal(oldDefinition.tier,5);
+      assert.deepEqual({...next,id,tier:oldDefinition.tier,attack:oldDefinition.attack,health:oldDefinition.health},oldDefinition);
+      assert.equal(minionDefinitionsForSeason(season,S15_V59_ROSTER_VERSION).filter(card=>card.cardId===id).length,1);
+    }
+  }
+  let prior=buyCopies(eligibleRotationState("BG32_873",S15_V58_ROSTER_VERSION),"BG32_873");
+  prior=playMinion(prior,"BG32_873");
+  prior=refreshOnly(prior,"BG32_891",2,5);prior=gameReducer(prior,{type:"TOGGLE_FREEZE"});
+  const loaded=restoreSave(prior);
+  assert.deepEqual([loaded.players[0].board[0].tier,loaded.players[0].board[0].attack,loaded.players[0].board[0].health],[5,6,6]);
+  assert.deepEqual([loaded.players[0].shop[0].tier,loaded.players[0].shop[0].attack,loaded.players[0].shop[0].health],[5,5,3]);
+  assert.equal(loaded.players[0].frozen,true);
+});
+
+test("v59 four-star normal and golden prints recruit and triple normally", () => {
+  for (const [id,attack,health,goldenId] of V59_BATCH) {
+    for (const n of [1,3]) {
+      const key=`s15-${id}`;
+      let state=eligibleRotationState(key);
+      state=refreshOnly(state,key,n,3);
+      assert.equal(state.players[0].shop.length,0);
+      state=refreshOnly(state,key,n,4);
+      assert.equal(state.players[0].shop.length,n);
+      for(let i=0;i<n;i++) state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+      const card=state.players[0].hand[0];assert.ok(card.kind==="minion");
+      const multiplier=n===3?2:1;
+      assert.deepEqual([card.definitionId,card.cardId,card.tier,card.attack,card.health,card.poolCopies],
+        [key,n===3?goldenId:id,4,attack*multiplier,health*multiplier,n]);
+      assert.equal(restoreSave(state).players[0].hand[0].definitionId,key);
+    }
+  }
+});
+
+test("v59 Shadowdancer deathrattle produces a real normal or golden Staff of Enrichment",()=>{
+  for(const n of [1,3]){
+    let state=buyCopies(eligibleRotationState("s15-BG32_891"),"s15-BG32_891",n);
+    state=playMinion(state,"s15-BG32_891");
+    isolateV57Fight(state);
+    state=gameReducer(state,{type:"END_TURN"});
+    const staffs=state.players[0].hand.filter(card=>card.definitionId==="tavern-spell-staff-of-enrichment");
+    assert.equal(staffs.length,n===3?2:1);
+    assert.equal(restoreSave(state).players[0].hand.filter(card=>card.definitionId==="tavern-spell-staff-of-enrichment").length,staffs.length);
+  }
+});
+
+test("v59 Ashen Corruptor actually rewinds hero damage and buffs the Tavern this turn",()=>{
+  for(const n of [1,3]){
+    let state=buyCopies(eligibleRotationState("s15-BG32_873"),"s15-BG32_873",n);
+    state=playMinion(state,"s15-BG32_873");
+    state=buyCopies(state,"BG26_525");
+    state=refreshOnly(state,"BG26_174",2,4);
+    const player=state.players[0];player.heroPowerId=null;player.trinketIds=[];player.health=20;player.armor=0;
+    const prior=[player.shop[0].attack,player.shop[0].health];
+    state.pool.BG26_174=3;
+    state=playMinion(state,"BG26_525");
+    const pending=state.pendingInteraction;assert.ok(pending?.kind==="discover");
+    const option=pending.options.find(card=>card.definitionId==="BG26_174");assert.ok(option);
+    state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:option.instanceId});
+    assert.equal(state.players[0].health,20);
+    const delta=n===3?2:1;
+    assert.deepEqual([state.players[0].shop[0].attack,state.players[0].shop[0].health],[prior[0]+delta,prior[1]+delta]);
+    assert.equal(state.players[0].tavernMinionAttackBonusThisTurn,delta);
+  }
 });
