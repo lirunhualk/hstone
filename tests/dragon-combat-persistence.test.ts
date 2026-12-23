@@ -1,3 +1,4 @@
+import { S15_V68_ROSTER_VERSION, S15_EVOKER_ID } from "../lib/game/s15-rotation-v68.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -1281,4 +1282,117 @@ test("AI values allFriendlyPoet based on all eligible Dragons", () => {
   player2.board = [poet2, dragon3];
   const score2 = scoreMinionForAi(player2, poet2);
   assert.ok(score > score2, "more Dragons should give higher score");
+});
+
+test("v68 Fire-forged Evoker improves by its full base vector for each Recruit Tavern Spell", () => {
+  for (const [caseIndex, golden] of [false, true].entries()) {
+    let state = createGame(0x8230 + caseIndex,undefined,undefined,S15_V68_ROSTER_VERSION);
+    let human = humanPlayer(state);
+    const evoker = golden
+      ? goldenMinion(S15_EVOKER_ID, `spell-evoker-${caseIndex}`)
+      : definitionMinion(S15_EVOKER_ID, `spell-evoker-${caseIndex}`);
+    const target = definitionMinion(
+      "BG34_636t",
+      `spell-evoker-target-${caseIndex}`,
+    );
+    human.board = [evoker, target];
+    human.hand = [
+      tavernSpell(
+        "tavern-spell-tavern-coin",
+        `spell-evoker-coin-${caseIndex}`,
+      ),
+    ];
+    state = gameReducer(state, {
+      type: "CAST_TAVERN_SPELL",
+      cardInstanceId: `spell-evoker-coin-${caseIndex}`,
+    });
+    human = humanPlayer(state);
+    const persistentEvoker = human.board.find(
+      (minion) => minion.instanceId === evoker.instanceId,
+    );
+    assert.ok(persistentEvoker);
+    const scale = golden ? 2 : 1;
+    assert.deepEqual(persistentEvoker.effectCounters, {
+      startOfCombatAttackBonus: 2 * scale,
+      startOfCombatHealthBonus: 2 * scale,
+    });
+    assert.match(
+      persistentEvoker.description,
+      new RegExp(`\\+${4 * scale}/\\+${4 * scale}`),
+    );
+
+    keepOnlyOneOpponent(state, [
+      enemyWall(`spell-evoker-wall-${caseIndex}`),
+    ]);
+    const combat = gameReducer(state, { type: "END_TURN" });
+    const buff = combat.lastBattle?.events.find(
+      (event) =>
+        event.type === "buff" &&
+        event.actorInstanceId === evoker.instanceId &&
+        event.targetInstanceId === target.instanceId,
+    );
+    assert.ok(buff);
+    assert.deepEqual(
+      [buff.attackDelta, buff.healthDelta],
+      [4 * scale, 4 * scale],
+    );
+    assert.deepEqual(
+      [
+        permanentMinion(combat, target.instanceId).attack,
+        permanentMinion(combat, target.instanceId).health,
+      ],
+      [target.attack, target.health],
+    );
+  }
+});
+
+test("v68 combat-cast Tavern Spells improve Fire-forged Evoker permanently and Poet retains their buffs", () => {
+  const state = createGame(0x8240,undefined,undefined,S15_V68_ROSTER_VERSION);
+  const human = humanPlayer(state);
+  const guard = definitionMinion(
+    "BG34_926",
+    "combat-spell-queen-guard",
+    { attack: 10, health: 10 },
+  );
+  const evoker = definitionMinion(
+    S15_EVOKER_ID,
+    "combat-spell-evoker",
+  );
+  const target = definitionMinion(
+    "BG34_636t",
+    "combat-spell-poet-target",
+  );
+  const poet = definitionMinion(
+    "BG29_813",
+    "combat-spell-poet",
+  );
+  human.board = [guard, evoker, target, poet];
+  keepOnlyOneOpponent(state, [
+    enemyWall("combat-spell-wall", { attack: 0, health: 1 }),
+  ]);
+  human.board = [guard, evoker, target, poet];
+
+  const combat = gameReducer(state, { type: "END_TURN" });
+  const permanentEvoker = permanentMinion(combat, evoker.instanceId);
+  assert.deepEqual(permanentEvoker.effectCounters, {
+    startOfCombatAttackBonus: 2,
+    startOfCombatHealthBonus: 2,
+  });
+  assert.match(permanentEvoker.description, /\+4\/\+4/);
+  const permanentTarget = permanentMinion(combat, target.instanceId);
+  assert.deepEqual(
+    [permanentTarget.attack, permanentTarget.health],
+    [target.attack + 4, target.health + 4],
+  );
+  assert.ok(
+    combat.lastBattle?.events.some(
+      (event) =>
+        event.type === "buff" &&
+        event.targetInstanceId === evoker.instanceId &&
+        event.attackDelta === 0 &&
+        event.healthDelta === 0 &&
+        event.permanentEffectImprovement === true &&
+        event.message.includes("永久提升至+4/+4"),
+    ),
+  );
 });

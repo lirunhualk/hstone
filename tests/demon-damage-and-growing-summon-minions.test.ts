@@ -1,3 +1,4 @@
+import { S15_V68_ROSTER_VERSION, S15_LEVIATHAN_ID } from "../lib/game/s15-rotation-v68.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -161,8 +162,9 @@ function runCombat(
   humanBoard: BoardMinionInstance[],
   enemyBoard: BoardMinionInstance[],
   configure?: (state: GameState, human: PlayerState) => void,
+  rosterVersion?:Parameters<typeof createGame>[3],
 ): { state: GameState; battle: BattleSummary } {
-  const state = createGame(seed);
+  const state = createGame(seed,undefined,undefined,rosterVersion);
   const human = humanPlayer(state);
   const enemy = state.players.find((player) => player.id !== human.id);
   assert.ok(enemy);
@@ -1286,4 +1288,143 @@ test("v37 saves preserve Deepsea growth while refreshing v38 Golden metadata and
     ),
     migratedState,
   );
+});
+
+test("v68 Leviathan Recruit summons use +3,+4 then +6,+8 and refresh the next dynamic value", () => {
+  for (const golden of [false, true]) {
+    let state = createGame(0x382000 + Number(golden),undefined,undefined,S15_V68_ROSTER_VERSION);
+    let human = humanPlayer(state);
+    const deepsea = golden
+      ? goldenMinion(S15_LEVIATHAN_ID, `recruit-deepsea-${golden}`)
+      : definitionMinion(S15_LEVIATHAN_ID, `recruit-deepsea-${golden}`);
+    const alleycat = definitionMinion(
+      "alleycat",
+      `recruit-alleycat-${golden}`,
+    );
+    human.board = [deepsea];
+    human.hand = [alleycat];
+
+    state = gameReducer(state, { type: "PLAY_MINION", handIndex: 0 });
+    human = humanPlayer(state);
+    const played = human.board.find(
+      (minion) => minion.instanceId === alleycat.instanceId,
+    );
+    const token = human.board.find(
+      (minion) => minion.definitionId === "tabbycat-token",
+    );
+    assert.ok(played);
+    assert.ok(token);
+    const first = golden ? 6 : 3;
+    const second = golden ? 8 : 4;
+    assert.deepEqual(
+      [played.attack, token.attack],
+      [alleycat.attack + first, 1 + second],
+    );
+    const persistedSource = human.board.find(
+      (minion) => minion.instanceId === deepsea.instanceId,
+    );
+    assert.ok(persistedSource);
+    assert.deepEqual(persistedSource.effectCounters, {
+      summonAttackGrowth: golden ? 4 : 2,
+    });
+    assert.match(
+      persistedSource.description,
+      new RegExp(`\\+${golden ? 10 : 5}攻击力`),
+    );
+  }
+});
+
+test("v68 failed full-board Battlecry summon does not grow Leviathan a second time", () => {
+  let state = createGame(0x382010,undefined,undefined,S15_V68_ROSTER_VERSION);
+  let human = humanPlayer(state);
+  const deepsea = definitionMinion(S15_LEVIATHAN_ID, "full-board-deepsea");
+  const alleycat = definitionMinion("alleycat", "full-board-alleycat");
+  human.board = [
+    deepsea,
+    ...Array.from({ length: 5 }, (_, index) =>
+      goldenMinion(
+        "annihilan-battlemaster",
+        `full-board-filler-${index}`,
+        { attack: 0, health: 100 },
+      ),
+    ),
+  ];
+  human.hand = [alleycat];
+
+  state = gameReducer(state, { type: "PLAY_MINION", handIndex: 0 });
+  human = humanPlayer(state);
+  assert.equal(human.board.length, 7);
+  assert.equal(
+    human.board.some(
+      (minion) => minion.definitionId === "tabbycat-token",
+    ),
+    false,
+  );
+  const source = human.board.find(
+    (minion) => minion.instanceId === deepsea.instanceId,
+  );
+  assert.ok(source);
+  assert.deepEqual(source.effectCounters, { summonAttackGrowth: 1 });
+  assert.match(source.description, /\+4攻击力/u);
+});
+
+
+test("v68 combat Beast summons animate their raw snapshot, receive Deepsea growth, and improve the original source", () => {
+  for (const golden of [false, true]) {
+    const summoner = definitionMinion(
+      "BG31_803",
+      `combat-deepsea-summoner-${golden}`,
+    );
+    const deepsea = golden
+      ? goldenMinion(S15_LEVIATHAN_ID, `combat-deepsea-${golden}`, {
+          attack: 0,
+          health: 100,
+        })
+      : definitionMinion(S15_LEVIATHAN_ID, `combat-deepsea-${golden}`, {
+          attack: 0,
+          health: 100,
+        });
+    const { state, battle } = runCombat(
+      0x382030 + Number(golden),
+      [summoner, deepsea],
+      [wall(`combat-deepsea-wall-${golden}`, 100, 100)],undefined,S15_V68_ROSTER_VERSION,
+    );
+    const summon = battle.events.find(
+      (event) =>
+        event.type === "summon" &&
+        event.minion?.definitionId === "live-beetle-token",
+    );
+    assert.ok(summon?.targetInstanceId);
+    assert.equal(summon.minion?.attack, 2);
+    const buff = battle.events.find(
+      (event) =>
+        event.type === "buff" &&
+        event.actorInstanceId === deepsea.instanceId &&
+        event.targetInstanceId === summon.targetInstanceId,
+    );
+    assert.ok(buff);
+    assert.ok(summon.index < buff.index);
+    assert.deepEqual(
+      [buff.attackDelta, buff.healthDelta, buff.minion?.attack],
+      [golden ? 6 : 3, 0, golden ? 8 : 5],
+    );
+    const trigger = battle.events.find(
+      (event) =>
+        event.type === "trigger" &&
+        event.actorInstanceId === deepsea.instanceId &&
+        event.index > buff.index,
+    );
+    assert.ok(trigger);
+    assert.equal(trigger.amount, golden ? 8 : 4);
+    assert.equal(trigger.permanentEffectImprovement, true);
+
+    const persisted = permanentMinion(state, deepsea.instanceId);
+    assert.deepEqual(persisted.effectCounters, {
+      summonAttackGrowth: golden ? 2 : 1,
+    });
+    assert.match(
+      persisted.description,
+      new RegExp(`\\+${golden ? 8 : 4}攻击力`),
+    );
+  }
 });

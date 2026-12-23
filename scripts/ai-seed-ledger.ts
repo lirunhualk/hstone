@@ -681,6 +681,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 98_970_048,
       retirementReason: "completed-development-rejected",
     }),
+    Object.freeze({
+      id: "frostlamp-v68-rotation-smoke-98990001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_990_001,
+      endSeed: 98_990_006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v68-rotation-smoke-99000001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 99_000_001,
+      endSeed: 99_000_006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

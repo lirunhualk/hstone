@@ -13478,7 +13478,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v67：虚空幼犬训练师和疫病行尸已更新，保留 v66 卡池更新与霜灯旅季规则。
+              S15 渐进卡池 v68：深潜巨兽和火铸唤魔师已更新，保留 v67 卡池更新与霜灯旅季规则。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>
