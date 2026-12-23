@@ -9238,7 +9238,7 @@ export default function GameClient() {
               <span>
                 鲍勃的酒馆
                 <small>
-                  随从 3 金币 · 法术按卡面费用 · 本局{" "}
+                  随从按实际报价 · 法术按卡面费用 · 本局{" "}
                   {game.activeTribes
                     .map((tribe) => TRIBE_NAMES[tribe])
                     .join(" / ")}
@@ -11386,7 +11386,7 @@ export default function GameClient() {
       <span className="sr-only" id="buy-drop-description">
         购买随从需要 {minionPurchaseCost}
         {selectedOfferCurrency === "health" ? "点生命" : "枚金币"}
-        ；饰品可能把随从或酒馆法术的费用改为生命值。生命购买必须保留至少1点生命，且购买时手牌必须未满；也可点击卡牌后使用详情面板中的购买按钮。
+        ；部分随从具有特殊金币费用，饰品可能把随从或酒馆法术的费用改为生命值。生命购买必须保留至少1点生命，且购买时手牌必须未满；也可点击卡牌后使用详情面板中的购买按钮。
       </span>
       <span
         className="sr-only"
@@ -13476,7 +13476,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v55：加入雄斑虎、年轻的穆克拉，嗡鸣害虫、森林游虫退池；保留 v54 的九张新版随从与霜灯旅季规则。
+              S15 渐进卡池 v56：加入廉价船员（2 金币）和飞猴，南海卖艺者、狡猾的迅猛龙退池；保留 v55 卡池更新与霜灯旅季规则。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>

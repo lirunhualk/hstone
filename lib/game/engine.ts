@@ -8746,11 +8746,15 @@ function baseMinionPurchaseCost(
   ) {
     return 2;
   }
-  return playerHasHeroPower(player, "twoGoldMinionRefresh") ||
+  const normalCost = playerHasHeroPower(player, "twoGoldMinionRefresh") ||
     playerHasHeroPower(player, "freezeEndTurnSmallerTavern") ||
     player.systemEventCounters.gargonnisActive
     ? 2
     : BUY_COST;
+  // A card-specific printed price belongs to its versioned definition.
+  // The ordinary quote still governs free buys and alternative currencies.
+  const printedCost = offered ? getMinionDefinition(offered.definitionId).printedPurchaseCost : undefined;
+  return Math.min(normalCost,printedCost ?? normalCost);
 }
 
 export interface MinionPurchaseQuote {

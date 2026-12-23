@@ -5,11 +5,12 @@
 import { createAiLateGameBenchmarkGame, aiLateGamePoolIdentity } from "./benchmark-ai-late-game.ts";
 import { advanceHeadlessGame } from "../lib/game/engine.ts";
 import { getAiStrategyProfile } from "../lib/game/ai.ts";
-import { S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, rosterRotationEligibility } from "../lib/game/content.ts";
+import { S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, rosterRotationEligibility } from "../lib/game/content.ts";
 
 const v54 = process.argv.includes("--v54");
 const v55 = process.argv.includes("--v55");
-const version = v55 ? S15_V55_ROSTER_VERSION : v54 ? S15_V54_ROSTER_VERSION : S15_V53_ROSTER_VERSION;
+const v56 = process.argv.includes("--v56");
+const version = v56 ? S15_V56_ROSTER_VERSION : v55 ? S15_V55_ROSTER_VERSION : v54 ? S15_V54_ROSTER_VERSION : S15_V53_ROSTER_VERSION;
 const rules = aiLateGamePoolIdentity("frostlamp", version);
 const eligibility = rosterRotationEligibility(version);
 const ids = eligibility.required;
@@ -20,7 +21,7 @@ const perProfile: Record<string, Counts> = {};
 let completed = 0;
 let truncated = 0;
 let steps = 0;
-const startSeed = v55 ? 98_330_001 : v54 ? 98_310_001 : 98_300_001;
+const startSeed = v56 ? 98_350_001 : v55 ? 98_330_001 : v54 ? 98_310_001 : 98_300_001;
 const seeds = 12;
 for (let seed = startSeed; seed < startSeed + seeds; seed += 1) {
   let state = createAiLateGameBenchmarkGame("frostlamp", seed, version);

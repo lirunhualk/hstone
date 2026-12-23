@@ -1,11 +1,12 @@
+import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
-import { createGame, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
+import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote } from "../lib/game/engine.ts";
 import {
   FROSTLAMP_MINION_DEFINITIONS,
   FROSTLAMP_KINDLING_SPELL_ID,
@@ -542,7 +543,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -569,7 +570,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V55_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V56_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -807,4 +808,107 @@ test("v54 retired Beast may still appear on board and frozen shop", () => {
   assert.equal(restored.players[0].board[0].definitionId,V55_RETIRED[0]);
   assert.equal(restored.players[0].shop[0].definitionId,V55_RETIRED[1]);
   assert.equal(restored.players[0].frozen,true);
+});
+
+const V56_CREW="s15-BG37_238";
+const V56_MONKEY="s15-BG37_326";
+const V56_RETIRED=["BG26_135","BG25_806"];
+
+function eligibleV56State(tribes: ("beast"|"pirate")[],version: typeof S15_V56_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION=S15_V56_ROSTER_VERSION): GameState {
+  for(let i=1;i<200;i++){
+    const state=createGame(0x560000+i*0x9e3779,undefined,FROSTLAMP_SEASON_ID,version);
+    if(tribes.every(tribe=>state.activeTribes.includes(tribe)))return state;
+  }
+  throw new Error("eligible v56 fixture not found");
+}
+
+test("v56 adds the two exact prints and retires only their specified old pool entries",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const previous=createGame(0x561,undefined,season,S15_V55_ROSTER_VERSION);
+    const current=createGame(0x561,undefined,season,S15_V56_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(previous.pool).filter(id=>!Object.hasOwn(current.pool,id)).sort(),[...V56_RETIRED].sort());
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(previous.pool,id)).sort(),[V56_CREW,V56_MONKEY].sort());
+    assert.deepEqual(restoreSave(previous).pool,previous.pool);
+    assert.deepEqual(restoreSave(current).pool,current.pool);
+    assert.ok(!Object.hasOwn(current.pool,"s15-BG_CFM_315t"));
+    for(const id of V56_RETIRED) {
+      const bad=structuredClone(current);bad.pool[id]=1;
+      assert.equal(normalizePersistedGameState(bad),null);
+    }
+  }
+});
+
+test("v56 Cheap Crew purchases cost exactly two gold; old prints and generic quote do not change",()=>{
+  let state=refreshOnly(eligibleV56State(["pirate"]),V56_CREW,3,1);
+  let human=state.players[0];human.gold=1;
+  assert.equal(getMinionPurchaseCost(state,human.id),3);
+  assert.deepEqual(getMinionPurchaseQuote(state,human.id,0),{currency:"gold",cost:2,affordable:false});
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  assert.equal(state.players[0].hand.length,0);
+  human=state.players[0];human.gold=6;
+  for(let i=0;i<3;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  human=state.players[0];
+  assert.equal(human.gold,0);
+  const golden=human.hand[0];assert.ok(golden.kind==="minion");
+  assert.deepEqual([golden.cardId,golden.attack,golden.health,golden.taunt,golden.golden],["BG37_238_G",4,4,true,true]);
+  // Golden offers from existing card mechanics keep exactly the same printed price.
+  human.shop=[{...structuredClone(golden),instanceId:"golden-cheap-offer"}];human.hand=[];human.gold=2;
+  assert.deepEqual(getMinionPurchaseQuote(state,human.id,0),{currency:"gold",cost:2,affordable:true});
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  assert.equal(state.players[0].gold,0);
+  const previous=refreshOnly(eligibleV56State(["pirate"],S15_V55_ROSTER_VERSION),V56_RETIRED[0],3,1);
+  assert.equal(getMinionPurchaseCost(previous,previous.players[0].id,0),3);
+});
+
+test("v56 cheap crew preserves free, one-gold and health-priced purchase rules",()=>{
+  let state=refreshOnly(eligibleV56State(["pirate"]),V56_CREW,3,1);
+  state.lobbySystemsEnabled=true;state.systemEventId="system-event-titan-grip";
+  let human=state.players[0];human.heroPowerId=null;human.gold=0;
+  assert.deepEqual(getMinionPurchaseQuote(state,human.id,0),{currency:"gold",cost:0,affordable:true});
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});human=state.players[0];
+  assert.deepEqual(getMinionPurchaseQuote(state,human.id,0),{currency:"gold",cost:2,affordable:false});
+  state=refreshOnly(eligibleV56State(["pirate"]),V56_CREW,1,1);
+  state.lobbySystemsEnabled=true;state.systemEventId="system-event-refund-trick";human=state.players[0];human.gold=1;
+  assert.deepEqual(getMinionPurchaseQuote(state,human.id,0),{currency:"gold",cost:1,affordable:true});
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  assert.equal(state.players[0].gold,0);
+  state=refreshOnly(eligibleV56State(["pirate"]),V56_CREW,3,1);human=state.players[0];
+  const eye=TRINKET_DEFINITIONS.find(def=>def.cardId==="BG30_MagicItem_701")!;
+  human.trinketIds=[eye.id];human.trinketCounters[eye.id]=3;human.health=2;human.armor=0;human.gold=0;
+  assert.deepEqual(getMinionPurchaseQuote(state,human.id,0),{currency:"health",cost:2,affordable:false});
+  human.health=3;assert.equal(getMinionPurchaseQuote(state,human.id,0)?.affordable,true);
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});human=state.players[0];
+  assert.equal(human.health,1);assert.equal(human.gold,0);
+  assert.deepEqual(getMinionPurchaseQuote(state,human.id,0),{currency:"gold",cost:2,affordable:false});
+});
+
+test("v56 Flying Monkey actually dies in combat and grants normal or golden bananas",()=>{
+  for(const n of [1,3]){
+    let state=buyCopies(eligibleV56State(["beast"]),V56_MONKEY,n);
+    const monkey=state.players[0].hand[0];assert.ok(monkey.kind==="minion");
+    assert.deepEqual([monkey.cardId,monkey.attack,monkey.health,monkey.tier],
+      n===3?["BG37_326_G",8,8,3]:["BG37_326",4,4,3]);
+    state=playMinion(state,V56_MONKEY);
+    const human=state.players[0],enemy=state.players[1];
+    human.hand=[];human.heroPowerId=null;human.trinketIds=[];human.health=40;
+    const available=enemy.shop.find(card=>card.attack>0)!;assert.ok(available);
+    enemy.board=[{...structuredClone(available),attack:200,health:200,taunt:true,divineShield:false,reborn:false}];
+    enemy.shop=[];enemy.hand=[];enemy.gold=0;enemy.heroPowerId=null;enemy.trinketIds=[];enemy.health=40;
+    for(const p of state.players.slice(2)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+    state=gameReducer(state,{type:"END_TURN"});
+    const bananas=state.players[0].hand.filter(card=>card.definitionId==="tavern-spell-tavern-dish-banana");
+    assert.equal(bananas.length,n===3?4:2);
+    assert.equal(restoreSave(state).players[0].hand.filter(card=>card.definitionId==="tavern-spell-tavern-dish-banana").length,bananas.length);
+  }
+});
+
+test("v55 retired cards still survive a board and frozen shop restore",()=>{
+  let state=buyCopies(eligibleV56State(["pirate","beast"],S15_V55_ROSTER_VERSION),V56_RETIRED[0]);
+  state=playMinion(state,V56_RETIRED[0]);
+  state=refreshOnly(state,V56_RETIRED[1],2,3);state=gameReducer(state,{type:"TOGGLE_FREEZE"});
+  const loaded=restoreSave(state);
+  assert.equal(loaded.contentVersion,S15_V55_ROSTER_VERSION);
+  assert.equal(loaded.players[0].board[0].definitionId,V56_RETIRED[0]);
+  assert.equal(loaded.players[0].shop[0].definitionId,V56_RETIRED[1]);
+  assert.equal(loaded.players[0].frozen,true);
 });

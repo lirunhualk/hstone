@@ -1218,6 +1218,8 @@ export interface MinionDefinition {
   attack: number;
   health: number;
   description: string;
+  /** Optional card-specific gold price; stronger existing discounts still apply. */
+  printedPurchaseCost?: number;
   /** Printed Golden text when its values or completion state differ. */
   goldenDescription?: string;
   taunt?: boolean;
