@@ -13,8 +13,8 @@ import {
   type AiLateGameBenchmarkReport,
 } from "../scripts/benchmark-ai-late-game.ts";
 
-import { LIVE_ROSTER_VERSION } from "../lib/game/content.ts";
-import { advanceHeadlessGame, advanceHeadlessGameWithRecruitStopDiagnostics, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
+import { LIVE_ROSTER_VERSION, getMinionDefinition } from "../lib/game/content.ts";
+import { advanceHeadlessGame, advanceHeadlessGameWithHandPressureDiagnostics, advanceHeadlessGameWithRecruitStopDiagnostics, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
 import { withAiPolicyGenerationOverrides } from "../lib/game/ai.ts";
 import { FROSTLAMP_SEASON_ID, FROSTLAMP_KINDLING_SPELL_ID } from "../lib/game/frostlamp-season.ts";
 import { assessAiLateGamePromotion } from "../scripts/ai-late-game-promotion.ts";
@@ -239,4 +239,31 @@ test("recruit stop observations are frozen and real headless transitions remain 
   assert.deepEqual(measured, advanceHeadlessGame(state));
   const combat = advanceHeadlessGameWithRecruitStopDiagnostics(measured, () => assert.fail("combat must not observe recruit"));
   assert.deepEqual(combat, advanceHeadlessGame(measured));
+});
+
+test("full-hand diagnostic describes own visible blocked cards without changing authentic recruitment", () => {
+  const state=createAiLateGameBenchmarkGame("frostlamp",0x77a31);
+  state.round=8;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const player=state.players[0];player.gold=9;player.tavernTier=4;player.heroPowerId=null;player.trinketIds=[];
+  const template=player.shop[0];assert.ok(template);
+  const definition=getMinionDefinition("BG26_805");
+  const body=(id:string,stats:number)=>({...structuredClone(template),instanceId:id,
+    definitionId:definition.id,cardId:definition.goldenCardId??definition.cardId,name:definition.name,
+    tier:definition.tier,tribe:definition.tribe,tribes:[...(definition.tribes??["beast"])],golden:true,
+    attack:stats,health:stats,attachments:[],grantsTripleReward:false,taunt:false,reborn:false,divineShield:false});
+  player.board=Array.from({length:7},(_,i)=>body("fixture-board-"+i,200));
+  player.hand=Array.from({length:10},(_,i)=>body("fixture-hand-"+i,1));
+  player.shop=[];player.spellShop=null;player.additionalSpellShop=[];
+  const before=JSON.stringify(state);
+  let sawFull=false;
+  const measured=advanceHeadlessGameWithHandPressureDiagnostics(state, obs=>{
+    if(obs.profile=== "balanced" && obs.handSize===10 && obs.candidates.length===10){
+      sawFull=true;assert.equal(Object.isFrozen(obs),true);
+      assert.ok(obs.candidates.every(card=>Object.isFrozen(card)&&!Object.hasOwn(card,"instanceId")));
+      assert.ok(obs.candidates.some(card=>card.reason==="weak"));
+    }
+  });
+  assert.ok(sawFull);
+  assert.deepEqual(measured,advanceHeadlessGame(state));
+  assert.equal(JSON.stringify(state),before);
 });

@@ -1,0 +1,159 @@
+{
+  "method": "mixed-lobby-mirrored-generations-v3",
+  "policyVersion": "late-game-v6-slot-tier",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v55",
+    "poolHash": "83a67d184ff5b8fbd4660e6ccda35f77ef89f6201e2ed0c7dc2caf29b83d8e39",
+    "initialHealth": 40
+  },
+  "source": {
+    "revision": "1015a14421d8eafb6cb448b855537319ec28bb3f",
+    "evaluatorSha256": "7f13563234b0dd25e1215b00282703067070f0667edf8d84731e136e3f42246c"
+  },
+  "exposure": {
+    "balanced": {
+      "comparedRecruitTurns": 1120,
+      "divergentRecruitTurns": 12
+    },
+    "magnetic": {
+      "comparedRecruitTurns": 554,
+      "divergentRecruitTurns": 10
+    },
+    "tempo": {
+      "comparedRecruitTurns": 551,
+      "divergentRecruitTurns": 11
+    },
+    "triple": {
+      "comparedRecruitTurns": 555,
+      "divergentRecruitTurns": 14
+    },
+    "powerLevel": {
+      "comparedRecruitTurns": 508,
+      "divergentRecruitTurns": 11
+    },
+    "economy": {
+      "comparedRecruitTurns": 556,
+      "divergentRecruitTurns": 3
+    },
+    "deathrattle": {
+      "comparedRecruitTurns": 555,
+      "divergentRecruitTurns": 10
+    }
+  },
+  "candidate": "baller-cycle-v7",
+  "baseline": "late-game-v6",
+  "startSeed": 98190001,
+  "seeds": 48,
+  "games": 96,
+  "truncatedGames": 0,
+  "placementDelta": {
+    "samples": 48,
+    "mean": -0.028645833333333332,
+    "confidence95": [
+      -0.17163811164734585,
+      0.11434644498067918
+    ]
+  },
+  "topFourRateDelta": {
+    "samples": 48,
+    "mean": 0.005208333333333333,
+    "confidence95": [
+      -0.025704908314231813,
+      0.03612157498089848
+    ]
+  },
+  "winRateDelta": {
+    "samples": 48,
+    "mean": 0.005208333333333333,
+    "confidence95": [
+      -0.025704908314231806,
+      0.03612157498089847
+    ]
+  },
+  "byProfile": {
+    "balanced": {
+      "samples": 48,
+      "mean": 0.11458333333333333,
+      "confidence95": [
+        -0.1368305688416574,
+        0.365997235508324
+      ]
+    },
+    "magnetic": {
+      "samples": 48,
+      "mean": -0.10416666666666667,
+      "confidence95": [
+        -0.46504274720993866,
+        0.2567094138766053
+      ]
+    },
+    "tempo": {
+      "samples": 48,
+      "mean": -0.10416666666666667,
+      "confidence95": [
+        -0.3667107921935954,
+        0.15837745886026205
+      ]
+    },
+    "triple": {
+      "samples": 48,
+      "mean": -0.16666666666666666,
+      "confidence95": [
+        -0.6455355071963672,
+        0.31220217386303384
+      ]
+    },
+    "powerLevel": {
+      "samples": 48,
+      "mean": 0.08333333333333333,
+      "confidence95": [
+        -0.18303396316348874,
+        0.3497006298301554
+      ]
+    },
+    "economy": {
+      "samples": 48,
+      "mean": -0.125,
+      "confidence95": [
+        -0.5104510575034091,
+        0.2604510575034092
+      ]
+    },
+    "deathrattle": {
+      "samples": 48,
+      "mean": -0.041666666666666664,
+      "confidence95": [
+        -0.33899748353099785,
+        0.2556641501976645
+      ]
+    }
+  },
+  "lateGame": {
+    "candidate": {
+      "lateTurns": 2102,
+      "unchangedBoardRate": 0.5147478591817317,
+      "lowTierMinionsPerTierFiveBoard": 2.49246475449684,
+      "heldHandMinionsPerTurn": 2.883444338725024,
+      "leftoverGoldPerTurn": 1.813035204567079,
+      "boardStatsPerTurn": 987.7854424357755
+    },
+    "baseline": {
+      "lateTurns": 2088,
+      "unchangedBoardRate": 0.5210727969348659,
+      "lowTierMinionsPerTierFiveBoard": 2.5170034499753573,
+      "heldHandMinionsPerTurn": 3.0478927203065136,
+      "leftoverGoldPerTurn": 1.9664750957854407,
+      "boardStatsPerTurn": 975.7480842911878
+    }
+  },
+  "promotionGate": {
+    "passed": false,
+    "reasons": [
+      "require at least 100 independent seeds, two complete games each",
+      "placement must improve by at least 0.05 and upper 95% bound must be negative",
+      "balanced placement exceeds profile noninferiority limits"
+    ]
+  }
+}

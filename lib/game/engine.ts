@@ -39139,6 +39139,77 @@ export function advanceHeadlessGameWithRecruitStopDiagnostics(
   return next;
 }
 
+/** Player-visible, offline-only explanation of a nearly full hand at an actual stop. */
+export interface AiHandPressureDiagnostic {
+  readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round: number;
+  readonly tier: number;
+  readonly gold: number;
+  readonly handSize: number;
+  readonly boardSize: number;
+  readonly candidates: readonly {
+    readonly definitionId: string;
+    readonly reason: "delayed" | "combat" | "ancient-soul" | "health" | "replaceable" | "weak";
+    readonly ownsPair: boolean;
+    readonly battlecry: boolean;
+    readonly deterministicBuff: boolean;
+  }[];
+  readonly shopImprovement: boolean;
+  readonly shopAffordableGoldImprovement: boolean;
+}
+
+function observeAiHandPressure(state: GameState, player: PlayerState): AiHandPressureDiagnostic {
+  const reserved = aiReservedCombatHandMinionIds(state, player);
+  const candidates = player.hand.flatMap(card => {
+    if (card.kind !== "minion") return [];
+    const def = getMinionDefinition(card.definitionId);
+    let reason: AiHandPressureDiagnostic["candidates"][number]["reason"] = "weak";
+    if ((card.playableFromRound ?? 0) > state.round || (card.destroyAfterPlayThroughRound ?? -1) >= state.round) reason = "delayed";
+    else if (reserved.has(card.instanceId) || def.inHandStartOfCombat !== undefined) reason = "combat";
+    else if (card.definitionId === ANCIENT_SOUL_DEFINITION_ID && !card.golden && player.board.length > 0) reason = "ancient-soul";
+    else if (!canAiSafelyPlayMinion(state, player, card)) reason = "health";
+    else if (player.board.length < MAX_BOARD_SIZE || player.board.some(target => canMagnetize(card,target)) || aiReplacementPlan(player,card,0)) reason = "replaceable";
+    return [Object.freeze({
+      definitionId: card.definitionId, reason,
+      ownsPair: !card.golden && player.hand.concat(player.board).some(other =>
+        other.kind === "minion" && other.instanceId !== card.instanceId && !other.golden && other.definitionId === card.definitionId),
+      battlecry: (def.battlecry?.length ?? 0) > 0,
+      deterministicBuff: (def.battlecry ?? []).some(effect =>
+        effect.kind === "buff" && ["self","allFriendly","otherFriendly","friendlyTribe","otherFriendlyTribe"].includes(effect.target)),
+    })];
+  });
+  let shopImprovement = false, shopAffordableGoldImprovement = false;
+  for (let i=0; i<player.shop.length; i++) {
+    if (!aiReplacementPlan(player,player.shop[i])) continue;
+    shopImprovement = true;
+    const quote = getMinionPurchaseQuote(state,player.id,i);
+    if (quote?.currency === "gold" && quote.cost <= player.gold) shopAffordableGoldImprovement = true;
+  }
+  return Object.freeze({profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
+    gold:player.gold,handSize:player.hand.length,boardSize:player.board.length,
+    candidates:Object.freeze(candidates),shopImprovement,shopAffordableGoldImprovement});
+}
+
+/** Observe actual headless recruitment; the policy receives no observation or override. */
+export function advanceHeadlessGameWithHandPressureDiagnostics(
+  state: GameState,
+  observe: (diagnostic: AiHandPressureDiagnostic) => void,
+): GameState {
+  assertHeadlessInvariant(state,"input");
+  const next = cloneState(state);
+  if (next.phase === "recruit") {
+    endTurn(next,(current,player) => {
+      runAiRecruit(current,player);
+      if (current.round >= 6 && player.tavernTier >= 3 && player.hand.length >= 8) {
+        observe(observeAiHandPressure(current,player));
+      }
+      finishPlayerRecruit(current,player);
+    });
+  } else if (next.phase === "combat") beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
 /**
  * Benchmark-only counterfactual comparison of each candidate seat's authentic
  * recruit turn against the baseline on an identical pre-turn state. The
