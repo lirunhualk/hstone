@@ -24,6 +24,7 @@ import {
   advanceHeadlessGameWithAssemblerDiagnostics,
   advanceHeadlessGameWithOpenSlotGrowthDiagnostics,
   advanceHeadlessGameWithGrowthReplacementDiagnostics,
+  advanceHeadlessGameWithUpgradePressureDiagnostics,
   gameTransition,
   scoreMinionForAi,
   type BoardMinionInstance,
@@ -533,6 +534,29 @@ test("actual owned full-board replacement observer measures a recurring engine s
     assert.equal(obs.sourceHasRecurringEngine,true);
     assert.equal(obs.sourceTier,3);
     assert.ok(obs.gain>=0&&Number.isFinite(obs.growthLoss));seen++;
+  });
+  assert.equal(seen,1);
+  assert.deepEqual(measured,advanceHeadlessGame(state));
+  assert.equal(JSON.stringify(state),before);
+});
+
+test("actual upgrade observer uses own previous completed battle damage and leaves game unchanged",()=>{
+  const {state,player}=lateRecruit(0x6504,LIVE_ROSTER_VERSION);
+  for(const seat of state.players)seat.isHuman=false;
+  player.tavernTier=4;player.gold=18;player.health=30;player.armor=0;
+  player.board=plainBodies(7,40);player.heroPowerId=null;player.trinketIds=[];
+  const opponent=state.players[0];
+  state.lastRoundBattles=[{
+    round:state.round-1,playerAId:opponent.id,playerBId:player.id,
+    playerAName:opponent.name,playerBName:player.name,isGhost:false,winnerId:opponent.id,
+    damageToPlayerA:0,damageToPlayerB:9,playerAHealthBefore:40,playerBHealthBefore:39,
+    playerAHealthAfter:40,playerBHealthAfter:30,playerAArmorBefore:0,playerBArmorBefore:0,
+    playerAArmorAfter:0,playerBArmorAfter:0,initialBoards:{},finalBoards:{},events:[],
+  }];
+  const before=JSON.stringify(state);let seen=0;
+  const measured=advanceHeadlessGameWithUpgradePressureDiagnostics(state,obs=>{
+    if(obs.profile!==getAiStrategyProfile(player.id).id)return;
+    assert.ok(Object.isFrozen(obs));assert.equal(obs.previousDamage,9);assert.equal(obs.oldTier,4);seen++;
   });
   assert.equal(seen,1);
   assert.deepEqual(measured,advanceHeadlessGame(state));

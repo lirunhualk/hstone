@@ -1,0 +1,81 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v65",
+    "poolHash": "5ac1b893e57a6f04dc0263ee6bacee1609006db07bcf2930396ed738363d4190",
+    "initialHealth": 40
+  },
+  "startSeed": 98860001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "total": {
+    "upgrades": 493,
+    "lostPrevious": 189,
+    "heavyLoss": 124,
+    "heavyLossLowHealth": 68,
+    "blockedMinion": 68,
+    "candidateWindow": 9
+  },
+  "byProfile": {
+    "powerLevel": {
+      "upgrades": 49,
+      "lostPrevious": 16,
+      "heavyLoss": 10,
+      "heavyLossLowHealth": 7,
+      "blockedMinion": 12,
+      "candidateWindow": 1
+    },
+    "balanced": {
+      "upgrades": 135,
+      "lostPrevious": 46,
+      "heavyLoss": 28,
+      "heavyLossLowHealth": 14,
+      "blockedMinion": 19,
+      "candidateWindow": 2
+    },
+    "magnetic": {
+      "upgrades": 59,
+      "lostPrevious": 31,
+      "heavyLoss": 23,
+      "heavyLossLowHealth": 11,
+      "blockedMinion": 8,
+      "candidateWindow": 1
+    },
+    "tempo": {
+      "upgrades": 62,
+      "lostPrevious": 24,
+      "heavyLoss": 19,
+      "heavyLossLowHealth": 11,
+      "blockedMinion": 1,
+      "candidateWindow": 1
+    },
+    "economy": {
+      "upgrades": 69,
+      "lostPrevious": 28,
+      "heavyLoss": 14,
+      "heavyLossLowHealth": 9,
+      "blockedMinion": 10,
+      "candidateWindow": 3
+    },
+    "triple": {
+      "upgrades": 62,
+      "lostPrevious": 24,
+      "heavyLoss": 18,
+      "heavyLossLowHealth": 11,
+      "blockedMinion": 13,
+      "candidateWindow": 1
+    },
+    "deathrattle": {
+      "upgrades": 57,
+      "lostPrevious": 20,
+      "heavyLoss": 12,
+      "heavyLossLowHealth": 5,
+      "blockedMinion": 5,
+      "candidateWindow": 0
+    }
+  },
+  "scope": "actual successful Tavern upgrades round>=6 oldTier>=3, own previous completed battle loss only; candidate window previous damage>=8 health+armor<=24 and visible eligible minion purchase that would cost more than remaining gold after upgrade",
+  "engineSha256": "d46c5d1ddd880e4216e0c12bf3e7d0119318d0dbe22273107335cc9370645abc"
+}

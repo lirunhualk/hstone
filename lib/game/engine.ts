@@ -24616,7 +24616,54 @@ export interface AiRecruitStopDiagnostic {
   readonly costlessSpellWindow: "free" | "rewind" | null;
 }
 
-function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver): void {
+/** Own previous completed battle damage and current payable choices; no
+ * opponent board, hidden shop roll, or future combat outcome is exposed. */
+export interface AiUpgradePressureDiagnostic{
+  readonly profile:ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round:number;
+  readonly oldTier:number;
+  readonly healthWithArmor:number;
+  readonly previousDamage:number;
+  readonly cost:number;
+  readonly remainingGold:number;
+  readonly immediateVisibleMinionBlocked:boolean;
+}
+type AiUpgradePressureObserver=(observation:AiUpgradePressureDiagnostic)=>void;
+
+function previousOwnBattleDamage(state:GameState,player:PlayerState):number{
+  const previous=state.lastRoundBattles.find(battle=>battle.round===state.round-1&&
+    (battle.playerAId===player.id||(!battle.isGhost&&battle.playerBId===player.id)));
+  if(!previous||previous.winnerId===null||previous.winnerId===player.id)return 0;
+  return previous.playerAId===player.id?previous.damageToPlayerA:previous.damageToPlayerB;
+}
+
+function visibleMinionBlockedByUpgrade(state:GameState,player:PlayerState,cost:number):boolean{
+  const remainingGold=player.gold-cost;
+  if(player.hand.length>=MAX_HAND_SIZE)return false;
+  return player.shop.some((offer,index)=>{
+    const quote=getMinionPurchaseQuote(state,player.id,index);
+    if(!quote||quote.currency!=="gold"||!quote.affordable||quote.cost<=remainingGold||
+       !canAiPurchaseMinion(state,player,index)||projectedAiMinionPlayDamage(state,player,offer).rawDamage>0)return false;
+    if(player.board.length<MAX_BOARD_SIZE)return true;
+    return aiReplacementPlan(player,offer)!==null ||
+      (player.board.some(target=>canMagnetize(offer,target))&&minionScore(player,offer,"magneticAttachment")>=8);
+  });
+}
+
+function executeAiUpgradeWithPressureObserver(state:GameState,player:PlayerState,observe?:AiUpgradePressureObserver):boolean{
+  let observation:AiUpgradePressureDiagnostic|undefined;
+  if(observe){
+    const cost=getUpgradeCost(state,player.id);
+    observation=Object.freeze({profile:getAiStrategyProfile(player.id).id,round:state.round,oldTier:player.tavernTier,
+      healthWithArmor:player.health+player.armor,previousDamage:previousOwnBattleDamage(state,player),
+      cost,remainingGold:player.gold-cost,immediateVisibleMinionBlocked:visibleMinionBlockedByUpgrade(state,player,cost)});
+  }
+  const upgraded=upgradeTavern(state,player);
+  if(upgraded&&observation)observe?.(observation);
+  return upgraded;
+}
+
+function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
   let actions = 0;
@@ -24648,7 +24695,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       actions,
       0,
     ) &&
-    upgradeTavern(state, player)
+    executeAiUpgradeWithPressureObserver(state,player,observeUpgrade)
   ) {
     upgradedThisTurn = true;
     actions += 1;
@@ -24682,7 +24729,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
         actions,
         refreshes,
       ) &&
-      upgradeTavern(state, player)
+      executeAiUpgradeWithPressureObserver(state,player,observeUpgrade)
     ) {
       upgradedThisTurn = true;
       actions += 1;
@@ -39532,6 +39579,22 @@ export function advanceHeadlessGameWithGrowthReplacementDiagnostics(
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       runAiRecruit(current,player,undefined,undefined,undefined,undefined,undefined,observe);
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Actual successful tavern upgrades only, never forecasts. */
+export function advanceHeadlessGameWithUpgradePressureDiagnostics(
+  state:GameState,observe:AiUpgradePressureObserver,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player,undefined,undefined,undefined,undefined,undefined,undefined,observe);
       finishPlayerRecruit(current,player);
     });
   }else if(next.phase==="combat")beginNextRecruit(next);
