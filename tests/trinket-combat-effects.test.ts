@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { getMinionDefinition } from "../lib/game/content.ts";
+import { getMinionDefinition, S15_V63_ROSTER_VERSION } from "../lib/game/content.ts";
+import { S15_AUTOMATON_ID } from "../lib/game/s15-rotation-v63.ts";
 import {
   createGame,
   gameReducer,
@@ -565,6 +566,51 @@ test("Automaton Portrait waits on a full board and summons into the first openin
     (event) =>
       event.type === "summon" &&
       event.minion?.definitionId === "BG_TTN_401",
+  );
+  assert.ok(trigger);
+  assert.ok(summon);
+  assert.ok(
+    (summon.index ?? 0) >
+      battle.events.find(
+        (event) =>
+          event.type === "death" &&
+          event.actorInstanceId === "automaton-opening",
+      )!.index,
+  );
+});
+
+test("v63 Automaton Portrait waits on a full board and summons only the current print", () => {
+  const state = createGame(411,undefined,undefined,S15_V63_ROSTER_VERSION);
+  const [human, enemy] = preparePlayers(state);
+  const trinketId = equipTrinket(human, "BG30_MagicItem_303");
+  human.board = [
+    minion("murloc-tidehunter", "automaton-opening", {
+      tribe: "neutral",
+      tribes: [],
+      attack: 0,
+      health: 1,
+      taunt: true,
+    }),
+    ...Array.from({ length: 6 }, (_, index) =>
+      minion("murloc-tidehunter", `automaton-filler-${index}`, {
+        tribe: "neutral",
+        tribes: [],
+        attack: 0,
+        health: 100,
+        taunt: false,
+      }),
+    ),
+  ];
+  enemy.board = [passiveWall("automaton-killer", { attack: 100 })];
+
+  const { battle } = fight(state);
+  const trigger = battle.events.find(
+    (event) => event.type === "trigger" && event.actorInstanceId === trinketId,
+  );
+  const summon = battle.events.find(
+    (event) =>
+      event.type === "summon" &&
+      event.minion?.definitionId === S15_AUTOMATON_ID,
   );
   assert.ok(trigger);
   assert.ok(summon);

@@ -19,6 +19,7 @@ import {
 } from "./frostlamp-season.ts";
 import { S15_SANCTIFY_ID } from "./s15-rotation-v61.ts";
 import { S15_NATURAL_BLESSING_ID, S15_PERFECT_VISION_ID } from "./s15-rotation-v62.ts";
+import { S15_V63_ROSTER_VERSION, S15_AUTOMATON_ID } from "./s15-rotation-v63.ts";
 import { refreshTimewarpDescription } from "./timewarp.ts";
 import {
   TAVERN_SPELL_DEFINITIONS,
@@ -6999,15 +7000,16 @@ function desiredWhereverBonuses(
   deathrattlesTriggered: number,
   magnetizationsThisGame: number,
 ): { attack: number; health: number } {
-  if (minion.definitionId === ASTRAL_AUTOMATON_DEFINITION_ID) {
+  if (minion.definitionId === ASTRAL_AUTOMATON_DEFINITION_ID || minion.definitionId === S15_AUTOMATON_ID) {
     const otherSummons = Math.max(
       0,
       astralAutomatonsSummoned -
         (minion.astralAutomatonSummoned === true ? 1 : 0),
     );
+    const perSummonAttack=minion.definitionId===S15_AUTOMATON_ID?4:3;
     return minion.golden
-      ? { attack: otherSummons * 6, health: otherSummons * 4 }
-      : { attack: otherSummons * 3, health: otherSummons * 2 };
+      ? { attack: otherSummons * perSummonAttack * 2, health: otherSummons * 4 }
+      : { attack: otherSummons * perSummonAttack, health: otherSummons * 2 };
   }
   if (minion.definitionId === ETERNAL_KNIGHT_DEFINITION_ID) {
     return minion.golden
@@ -8262,7 +8264,7 @@ function observeRecruitAutomatonSummon(
 ): void {
   if (
     summoned.kind !== "minion" ||
-    summoned.definitionId !== ASTRAL_AUTOMATON_DEFINITION_ID
+    (summoned.definitionId !== ASTRAL_AUTOMATON_DEFINITION_ID && summoned.definitionId !== S15_AUTOMATON_ID)
   ) {
     return;
   }
@@ -27486,7 +27488,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    ASTRAL_AUTOMATON_DEFINITION_ID,
+    context.state.contentVersion===S15_V63_ROSTER_VERSION?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {
@@ -28025,7 +28027,7 @@ function observeCombatAutomatonSummon(
   ownerId: PlayerId,
   summoned: BoardMinionInstance,
 ): void {
-  if (summoned.definitionId !== ASTRAL_AUTOMATON_DEFINITION_ID) {
+  if (summoned.definitionId !== ASTRAL_AUTOMATON_DEFINITION_ID && summoned.definitionId !== S15_AUTOMATON_ID) {
     return;
   }
   summoned.astralAutomatonSummoned = true;

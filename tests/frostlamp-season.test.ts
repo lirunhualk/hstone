@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
 import {
@@ -16,6 +16,7 @@ import {
 import { getTavernSpellDefinition, tavernSpellDefinitionsForSeason } from "../lib/game/tavern-spells.ts";
 import { S15_SANCTIFY_ID, S15_EYES_OF_EARTH_MOTHER_ID } from "../lib/game/s15-rotation-v61.ts";
 import { S15_PERFECT_VISION_ID, S15_NATURAL_BLESSING_ID } from "../lib/game/s15-rotation-v62.ts";
+import { S15_AUTOMATON_ID, S15_AUTO_ASSEMBLER_ID } from "../lib/game/s15-rotation-v63.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { GameState } from "../lib/game/types.ts";
 
@@ -546,7 +547,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -573,7 +574,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V62_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V63_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -654,7 +655,7 @@ test("v54 golden Sand Dune and the two Dragon engines still execute their printe
 });
 
 test("v54 new Magnetic prints attach with their real keywords and trigger the updated Lancer", () => {
-  let state = buyCopies(eligibleRotationState("s15-BG34_175"), "s15-BG34_175");
+  let state = buyCopies(eligibleRotationState("s15-BG34_175",S15_V62_ROSTER_VERSION), "s15-BG34_175");
   state = playMinion(state, "s15-BG34_175");
   state = buyCopies(state, "BG32_172");
   state = playMinion(state, "BG32_172");
@@ -1468,5 +1469,81 @@ test("v62 Perfect Vision costs a single Gold at six stars and really sets stats,
     const target=state.players[0].board[0];target.attack=50;target.health=4;
     state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,targetInstanceId:target.instanceId});
     assert.deepEqual([state.players[0].board[0].attack,state.players[0].board[0].health],[20,20]);
+  }
+});
+
+test("v63 rotates exactly the coupled Mechs, preserves v62 spells and rejects cross-version prints",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(0x631,undefined,season,S15_V62_ROSTER_VERSION);
+    const current=createGame(0x631,undefined,season,S15_V63_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(current.pool,id)).sort(),["BG32_172","BG_TTN_401"]);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(old.pool,id)).sort(),[S15_AUTO_ASSEMBLER_ID,S15_AUTOMATON_ID].sort());
+    assert.deepEqual(old.spellPool,current.spellPool);
+    for(const id of [S15_AUTO_ASSEMBLER_ID,S15_AUTOMATON_ID]){const future=structuredClone(old);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);}
+    for(const id of ["BG32_172","BG_TTN_401"]){const retired=structuredClone(current);retired.pool[id]=1;assert.equal(normalizePersistedGameState(retired),null);}
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(current).pool,current.pool);
+  }
+});
+
+test("v63 normal Automaton increases each other's actual recruit growth +4/+2, v62 retains +3/+2",()=>{
+  for(const [version,id,attack] of [[S15_V62_ROSTER_VERSION,"BG_TTN_401",3],[S15_V63_ROSTER_VERSION,S15_AUTOMATON_ID,4]] as const){
+    let state=eligibleRotationState(id,version);
+    state=refreshOnly(state,id,1,1);assert.equal(state.players[0].shop.length,0);
+    for(let i=0;i<2;i++){
+      state=buyCopies(state,id);
+      state=playMinion(state,id);
+    }
+    assert.equal(state.players[0].astralAutomatonsSummoned,2);
+    for(const card of state.players[0].board){
+      assert.deepEqual([card.attack,card.health,card.astralAutomatonSummoned],[3+attack,6,true]);
+    }
+    const loaded=restoreSave(state);
+    assert.deepEqual(loaded.players[0].board.map(c=>[c.attack,c.health]),state.players[0].board.map(c=>[c.attack,c.health]));
+  }
+});
+
+test("v63 Auto Assembler at three stars attaches and produces the right normal/Golden Automaton, permanent growth persists",()=>{
+  for(const [version,assembler,automaton,tier,delta] of [
+    [S15_V62_ROSTER_VERSION,"BG32_172","BG_TTN_401",4,3],
+    [S15_V63_ROSTER_VERSION,S15_AUTO_ASSEMBLER_ID,S15_AUTOMATON_ID,3,4],
+  ] as const){
+    for(const n of [1,3]){
+      let state=eligibleRotationState(assembler,version);
+      state=buyCopies(state,automaton);state=playMinion(state,automaton);
+      state=refreshOnly(state,assembler,n,tier-1);assert.equal(state.players[0].shop.length,0);
+      state=refreshOnly(state,assembler,n,tier);assert.equal(state.players[0].shop.length,n);
+      for(let i=0;i<n;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+      const source=state.players[0].hand.find(c=>c.definitionId===assembler)!;assert.ok(source.kind==="minion");
+      assert.deepEqual([source.attack,source.health,source.golden],[n===3?4:2,n===3?4:2,n===3]);
+      const hostId=state.players[0].board[0].instanceId;
+      state=gameReducer(state,{type:"MAGNETIZE_MINION",cardInstanceId:source.instanceId,targetInstanceId:hostId});
+      let host=state.players[0].board[0];assert.equal(host.attachments[0]?.definitionId,assembler);
+      const original=[host.attack,host.health];
+      assert.equal(restoreSave(state).players[0].board[0].attachments[0]?.definitionId,assembler);
+      isolateV57Fight(state);state=gameReducer(state,{type:"END_TURN"});
+      const summoned=state.lastBattle?.events.find(event=>event.type==="summon"&&event.minion?.definitionId===automaton);
+      assert.ok(summoned?.minion);
+      assert.equal(summoned.minion.golden,n===3);
+      assert.equal(summoned.minion.poolCopies,0);
+      assert.equal(state.players[0].astralAutomatonsSummoned,2);
+      host=state.players[0].board.find(c=>c.instanceId===hostId)!;
+      assert.deepEqual([host.attack,host.health],[original[0]+delta,original[1]+2]);
+      const restored=restoreSave(state);assert.equal(restored.players[0].astralAutomatonsSummoned,2);
+    }
+  }
+});
+
+test("v63 actual Golden Automaton grows by +8/+4 per other summon, and v62 by +6/+4",()=>{
+  for(const [version,id,delta] of [[S15_V62_ROSTER_VERSION,"BG_TTN_401",6],[S15_V63_ROSTER_VERSION,S15_AUTOMATON_ID,8]] as const){
+    let state=buyCopies(eligibleRotationState(id,version),id,3);
+    const golden=state.players[0].hand.find(c=>c.definitionId===id);
+    assert.ok(golden?.kind==="minion"&&golden.golden);
+    assert.deepEqual([golden.attack,golden.health],[6,8]);
+    state=playMinion(state,id);
+    state=buyCopies(state,id);
+    state=playMinion(state,id);
+    assert.equal(state.players[0].astralAutomatonsSummoned,2);
+    const upgraded=state.players[0].board.find(c=>c.golden)!;
+    assert.deepEqual([upgraded.attack,upgraded.health],[6+delta,12]);
   }
 });
