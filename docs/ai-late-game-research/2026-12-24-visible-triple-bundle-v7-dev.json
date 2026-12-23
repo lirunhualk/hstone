@@ -1,0 +1,175 @@
+{
+  "method": "mixed-lobby-mirrored-generations-v3",
+  "policyVersion": "late-game-v6-slot-tier",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v72",
+    "poolHash": "a4c395776e144a034200c62a25c49bc7f68fa03c39cdba92ba3dac8e2d3624c8",
+    "initialHealth": 40
+  },
+  "source": {
+    "revision": "unknown",
+    "evaluatorSha256": "3d696bf121340976a14631a1e483049123bd4e3731eaff746e632baa020cd07e"
+  },
+  "exposure": {
+    "balanced": {
+      "comparedRecruitTurns": 1083,
+      "divergentRecruitTurns": 1,
+      "comparedTrinketOffers": 192,
+      "divergentTrinketOffers": 0
+    },
+    "magnetic": {
+      "comparedRecruitTurns": 544,
+      "divergentRecruitTurns": 0,
+      "comparedTrinketOffers": 96,
+      "divergentTrinketOffers": 0
+    },
+    "tempo": {
+      "comparedRecruitTurns": 548,
+      "divergentRecruitTurns": 0,
+      "comparedTrinketOffers": 94,
+      "divergentTrinketOffers": 0
+    },
+    "triple": {
+      "comparedRecruitTurns": 569,
+      "divergentRecruitTurns": 2,
+      "comparedTrinketOffers": 95,
+      "divergentTrinketOffers": 0
+    },
+    "powerLevel": {
+      "comparedRecruitTurns": 540,
+      "divergentRecruitTurns": 2,
+      "comparedTrinketOffers": 95,
+      "divergentTrinketOffers": 0
+    },
+    "economy": {
+      "comparedRecruitTurns": 561,
+      "divergentRecruitTurns": 1,
+      "comparedTrinketOffers": 96,
+      "divergentTrinketOffers": 0
+    },
+    "deathrattle": {
+      "comparedRecruitTurns": 543,
+      "divergentRecruitTurns": 1,
+      "comparedTrinketOffers": 94,
+      "divergentTrinketOffers": 0
+    }
+  },
+  "candidate": "visible-triple-bundle-v7",
+  "baseline": "late-game-v6",
+  "startSeed": 99230001,
+  "seeds": 48,
+  "games": 96,
+  "truncatedGames": 0,
+  "placementDelta": {
+    "samples": 48,
+    "mean": -0.0078125,
+    "confidence95": [
+      -0.023125,
+      0.0075
+    ]
+  },
+  "topFourRateDelta": {
+    "samples": 48,
+    "mean": 0.0026041666666666665,
+    "confidence95": [
+      -0.0025,
+      0.007708333333333333
+    ]
+  },
+  "winRateDelta": {
+    "samples": 48,
+    "mean": 0,
+    "confidence95": [
+      0,
+      0
+    ]
+  },
+  "byProfile": {
+    "balanced": {
+      "samples": 48,
+      "mean": 0.041666666666666664,
+      "confidence95": [
+        -0.015462753823823151,
+        0.09879608715715649
+      ]
+    },
+    "magnetic": {
+      "samples": 48,
+      "mean": 0,
+      "confidence95": [
+        -0.05835815074919054,
+        0.05835815074919054
+      ]
+    },
+    "tempo": {
+      "samples": 48,
+      "mean": -0.041666666666666664,
+      "confidence95": [
+        -0.09879608715715649,
+        0.015462753823823165
+      ]
+    },
+    "triple": {
+      "samples": 48,
+      "mean": -0.10416666666666667,
+      "confidence95": [
+        -0.23774926832467097,
+        0.02941593499133764
+      ]
+    },
+    "powerLevel": {
+      "samples": 48,
+      "mean": 0,
+      "confidence95": [
+        -0.05835815074919054,
+        0.05835815074919054
+      ]
+    },
+    "economy": {
+      "samples": 48,
+      "mean": 0.020833333333333332,
+      "confidence95": [
+        -0.07124657016814523,
+        0.11291323683481189
+      ]
+    },
+    "deathrattle": {
+      "samples": 48,
+      "mean": -0.020833333333333332,
+      "confidence95": [
+        -0.061666666666666675,
+        0.020000000000000014
+      ]
+    }
+  },
+  "lateGame": {
+    "candidate": {
+      "lateTurns": 2090,
+      "unchangedBoardRate": 0.46507177033492825,
+      "lowTierMinionsPerTierFiveBoard": 2.5108267716535435,
+      "heldHandMinionsPerTurn": 2.9464114832535886,
+      "leftoverGoldPerTurn": 1.807177033492823,
+      "boardStatsPerTurn": 1081.643062200957
+    },
+    "baseline": {
+      "lateTurns": 2079,
+      "unchangedBoardRate": 0.4665704665704666,
+      "lowTierMinionsPerTierFiveBoard": 2.5220188025729837,
+      "heldHandMinionsPerTurn": 2.9288119288119288,
+      "leftoverGoldPerTurn": 1.8205868205868205,
+      "boardStatsPerTurn": 1058.4718614718615
+    }
+  },
+  "promotionGate": {
+    "passed": false,
+    "reasons": [
+      "require source revision and evaluator digest",
+      "require at least 100 independent seeds, two complete games each",
+      "placement must improve by at least 0.05 and upper 95% bound must be negative",
+      "magnetic has no demonstrated candidate transition divergence",
+      "tempo has no demonstrated candidate transition divergence"
+    ]
+  }
+}

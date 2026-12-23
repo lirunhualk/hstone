@@ -30,6 +30,8 @@ import {
   advanceHeadlessGameWithResourceSpellDiagnostics,
   advanceHeadlessGameWithMinionResourceDiagnostics,
   createAiMinionJourneySession,
+  advanceHeadlessGameWithVisibleTripleBundleDiagnostics,
+  type AiVisibleTripleBundleDiagnostic,
   type AiMinionJourneyDiagnostic,
   type AiMinionResourceDiagnostic,
   type AiResourceSpellDiagnostic,
@@ -778,4 +780,18 @@ test("cross-round journey marks actual combat hand summon, not merely a reserved
     journey.close(measured.round);
     if(full)assert.ok(rows.some(r=>r.definitionId==="BG32_330"&&r.outcome==="censored"));
   }
+});
+
+test("visible two-buy triple diagnostic observes real baseline purchases and preserves the full game",()=>{
+  const {state,player}=lateRecruit(0x7201,LIVE_ROSTER_VERSION);
+  for(const seat of state.players)seat.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=6;
+  player.board=[...plainBodies(6,40,"BG27_002"),minion("BG27_002","owned-bundle",{attack:40,health:40})];
+  player.shop=[minion("BG27_002","bundle-a"),minion("BG27_002","bundle-b")];
+  for(const id of Object.keys(state.spellPool))state.spellPool[id]=0;
+  const rows:AiVisibleTripleBundleDiagnostic[]=[];
+  const next=advanceHeadlessGameWithVisibleTripleBundleDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(next,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.definitionId==="BG27_002");
+  assert.ok(row);assert.equal(row.cost,6);assert.equal(row.bought,0);
 });

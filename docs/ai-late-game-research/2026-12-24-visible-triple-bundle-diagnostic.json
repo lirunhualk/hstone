@@ -1,0 +1,146 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v72",
+    "poolHash": "a4c395776e144a034200c62a25c49bc7f68fa03c39cdba92ba3dac8e2d3624c8",
+    "initialHealth": 40
+  },
+  "startSeed": 99220001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "steps": 880,
+  "total": {
+    "plans": 8,
+    "bought": [
+      4,
+      0,
+      4
+    ],
+    "quotedGold": 48
+  },
+  "byProfile": {
+    "triple": {
+      "plans": 1,
+      "bought": [
+        0,
+        0,
+        1
+      ],
+      "quotedGold": 6
+    },
+    "magnetic": {
+      "plans": 1,
+      "bought": [
+        1,
+        0,
+        0
+      ],
+      "quotedGold": 6
+    },
+    "tempo": {
+      "plans": 3,
+      "bought": [
+        0,
+        0,
+        3
+      ],
+      "quotedGold": 18
+    },
+    "deathrattle": {
+      "plans": 2,
+      "bought": [
+        2,
+        0,
+        0
+      ],
+      "quotedGold": 12
+    },
+    "powerLevel": {
+      "plans": 1,
+      "bought": [
+        1,
+        0,
+        0
+      ],
+      "quotedGold": 6
+    }
+  },
+  "byDefinition": {
+    "BG28_309": {
+      "plans": 1,
+      "bought": [
+        0,
+        0,
+        1
+      ],
+      "quotedGold": 6
+    },
+    "BG34_140": {
+      "plans": 1,
+      "bought": [
+        1,
+        0,
+        0
+      ],
+      "quotedGold": 6
+    },
+    "BG31_330": {
+      "plans": 1,
+      "bought": [
+        0,
+        0,
+        1
+      ],
+      "quotedGold": 6
+    },
+    "BG25_039": {
+      "plans": 1,
+      "bought": [
+        0,
+        0,
+        1
+      ],
+      "quotedGold": 6
+    },
+    "s15-BG26_524": {
+      "plans": 1,
+      "bought": [
+        0,
+        0,
+        1
+      ],
+      "quotedGold": 6
+    },
+    "BG27_004": {
+      "plans": 1,
+      "bought": [
+        1,
+        0,
+        0
+      ],
+      "quotedGold": 6
+    },
+    "BG32_170": {
+      "plans": 1,
+      "bought": [
+        1,
+        0,
+        0
+      ],
+      "quotedGold": 6
+    },
+    "BG35_334": {
+      "plans": 1,
+      "bought": [
+        1,
+        0,
+        0
+      ],
+      "quotedGold": 6
+    }
+  },
+  "scope": "one highest-scoring currently quoted two-buy triple bundle per decision; deduplicated physical pair per recruit; actual baseline buyMinion successes by original offer ID during that recruit, not inferred triple completion, independent opportunity count, or causal strength",
+  "engineSha256": "4674cbeae4aeacc9e672d5fa9c602f77d31e7f7dd24b46006c05e8cc9675170f"
+}

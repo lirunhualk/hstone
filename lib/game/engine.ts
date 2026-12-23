@@ -24867,9 +24867,55 @@ function describeRefreshConversion(
     everCertifiedAffordable:pulse.everCertifiedAffordable||certifiedImmediate,firstBudgetBlockBy:pulse.firstBudgetBlockBy});
 }
 
-function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver,observeConversion?:AiRefreshConversionObserver): void {
+type AiVisibleTripleBundle={definitionId:string;firstId:string;secondId:string;cost:number;score:number};
+/** A two-purchase plan uses only current visible offers, owned copies and actual
+ * quotes. No clone, future roll, hidden state or hypothetical effects. */
+function findAiVisibleTripleBundle(state:GameState,player:PlayerState,excludedId:string|null):AiVisibleTripleBundle|null{
+  if(state.round<6||player.tavernTier<3||player.board.length!==MAX_BOARD_SIZE||
+    player.health+player.armor<15||player.hand.length>MAX_HAND_SIZE-2||
+    player.systemEventCounters.gargonnisActive||shouldDeferTripleResolution(state,player)||
+    playerHasTrinketCardId(player,GOLDEN_WARBAND_PURCHASE_CARD_ID)||
+    (state.lobbySystemsEnabled&&state.systemEventId&&getSystemEventDefinition(state.systemEventId).effect==="buyOneGetOne"))return null;
+  const owned=ownedTripleMinions(player);
+  const buyable=player.shop.flatMap((offer,index)=>{
+    if(offer.instanceId===excludedId||!canAiPurchaseMinion(state,player,index))return [];
+    const quote=getMinionPurchaseQuote(state,player.id,index);
+    if(!quote||quote.currency!=="gold"||quote.cost<=0)return [];
+    return [{offer,cost:quote.cost}];
+  });
+  // Preserve any already affordable one-purchase triple (also health/free quotes).
+  if(player.shop.some((offer,index)=>offer.instanceId!==excludedId&&
+    canAiPurchaseMinion(state,player,index)&&tripleProgressForCandidate(player,offer)>=2))return null;
+  let best:AiVisibleTripleBundle|null=null;
+  for(let i=0;i<buyable.length;i++){
+    const a=buyable[i],def=getMinionDefinition(a.offer.definitionId);
+    if(a.offer.golden||def.tripleWildcardFor||def.collectible===false||
+      tripleCopiesRequiredForDefinition(player,def.id)!==3||
+      !player.board.some(card=>card.definitionId===def.id&&!card.golden)||
+      owned.filter(card=>card.definitionId===def.id&&!card.golden).length!==1||
+      tripleProgressForCandidate(player,a.offer)!==1||
+      projectedAiMinionPlayDamage(state,player,a.offer).rawDamage>0)continue;
+    for(let j=i+1;j<buyable.length;j++){
+      const b=buyable[j];
+      if(b.offer.golden||b.offer.definitionId!==def.id||a.cost+b.cost>player.gold||
+        projectedAiMinionPlayDamage(state,player,b.offer).rawDamage>0)continue;
+      const score=(minionScore(player,a.offer)+minionScore(player,b.offer))/(a.cost+b.cost);
+      if(!best||score>best.score)best={definitionId:def.id,firstId:a.offer.instanceId,secondId:b.offer.instanceId,cost:a.cost+b.cost,score};
+    }
+  }
+  return best;
+}
+export interface AiVisibleTripleBundleDiagnostic{
+  readonly profile:ReturnType<typeof getAiStrategyProfile>["id"];readonly round:number;readonly tier:number;
+  readonly definitionId:string;readonly cost:number;readonly gold:number;readonly handSize:number;
+  readonly bought:0|1|2;
+}
+type AiVisibleTripleBundleObserver=(row:AiVisibleTripleBundleDiagnostic)=>void;
+function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver,observeConversion?:AiRefreshConversionObserver,observeBundle?:AiVisibleTripleBundleObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
+  const observedBundles=observeBundle?new Map<string,{plan:AiVisibleTripleBundle;gold:number;handSize:number;tier:number}>():undefined;
+  const actuallyBought=observeBundle?new Set<string>():undefined;
   const tracked=observeConversion?new Map<string,RefreshPulseTotal>():undefined;
   // Record only a successful competing action with an unchanged gold
   // quote that crosses the affordability boundary on that same offer.
@@ -24897,6 +24943,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     const row=pulse&&id?describeRefreshConversion(state,player,id,pulse,"bought"):undefined;
     const before=beforeBudgetAction();
     const bought=buyMinion(state,player,index);
+    if(bought&&id)actuallyBought?.add(id);
     if(bought&&row&&id){tracked?.delete(id);observeConversion?.(row);}
     if(bought)settleBudgetAction(before,"other-minion");
     return bought;
@@ -24993,6 +25040,13 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       upgradedThisTurn = true;
       actions += 1;
       continue;
+    }
+    if(observedBundles&&actions<=48){
+      const plan=findAiVisibleTripleBundle(state,player,galakrondChainTargetInstanceId);
+      if(plan){
+        const key=[plan.firstId,plan.secondId].sort().join("/");
+        if(!observedBundles.has(key))observedBundles.set(key,{plan,gold:player.gold,handSize:player.hand.length,tier:player.tavernTier});
+      }
     }
     const shopIndex = bestPurchasableShopIndex(
       state,
@@ -25439,6 +25493,10 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   for(const row of snapshotUnbought(player.frozen?"frozen-end":"unfrozen-end"))observeConversion?.(row);
   reconcileConditionalMinions(player);
   arrangeAiBoard(player);
+  if(observedBundles&&actuallyBought)for(const {plan,gold,handSize,tier} of observedBundles.values()){
+    const bought=Number(actuallyBought.has(plan.firstId))+Number(actuallyBought.has(plan.secondId)) as 0|1|2;
+    observeBundle?.(Object.freeze({profile:profile.id,round:state.round,tier,definitionId:plan.definitionId,cost:plan.cost,gold,handSize,bought}));
+  }
   if (observeStop) observeStop(Object.freeze({
     profile: profile.id, round: state.round, tier: player.tavernTier,
     gold: player.gold, handSize: player.hand.length,
@@ -39903,6 +39961,19 @@ export function advanceHeadlessGameWithRefreshConversionDiagnostics(
   return next;
 }
 
+/** Actual baseline recruit observations, no altered decision or trial actions. */
+export function advanceHeadlessGameWithVisibleTripleBundleDiagnostics(state:GameState,observe:AiVisibleTripleBundleObserver):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,observe);
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
 /** Same legal recruit path; only paid/free purchases actually completed on this state
  * are observed. Subsequent gold/refresh use is temporal, not causal attribution. */
 export function advanceHeadlessGameWithResourceSpellDiagnostics(
