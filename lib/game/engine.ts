@@ -19,7 +19,7 @@ import {
 } from "./frostlamp-season.ts";
 import { S15_SANCTIFY_ID } from "./s15-rotation-v61.ts";
 import { S15_NATURAL_BLESSING_ID, S15_PERFECT_VISION_ID } from "./s15-rotation-v62.ts";
-import { S15_V63_ROSTER_VERSION, S15_AUTOMATON_ID } from "./s15-rotation-v63.ts";
+import { S15_V63_ROSTER_VERSION, S15_AUTOMATON_ID, S15_AUTO_ASSEMBLER_ID } from "./s15-rotation-v63.ts";
 import { refreshTimewarpDescription } from "./timewarp.ts";
 import {
   TAVERN_SPELL_DEFINITIONS,
@@ -22657,7 +22657,66 @@ function recordAiMinionDecisionDivergence(
   }
 }
 
-function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver): void {
+/** Read-only observation of real Auto Assembler attachments. A visible
+ * alternative is not a claim about the outcome of the next combat. */
+export interface AiAssemblerAttachmentDiagnostic{
+  readonly profile:ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round:number;
+  readonly tier:number;
+  readonly automatonCount:number;
+  readonly legalTargets:number;
+  readonly chosenAutomaton:boolean;
+  readonly chosenTaunt:boolean;
+  readonly chosenShield:boolean;
+  readonly chosenHealth:number;
+  readonly alternativeSafeTaunt:boolean;
+  readonly alternativeHealth:number|null;
+}
+type AiAssemblerAttachmentObserver=(observation:AiAssemblerAttachmentDiagnostic)=>void;
+
+function assemblerTriggerHostAlternatives(player:PlayerState,source:BoardMinionInstance):BoardMinionInstance[]{
+  return player.board.filter(target=>canMagnetize(source,target)&&
+    target.definitionId!==S15_AUTOMATON_ID && target.taunt&&!target.divineShield &&
+    !minionDeathrattleSources(target).some(component=>
+      (getMinionDefinition(component.definitionId).deathrattle??[]).some(effect=>effect.kind==="summon"),
+    )).sort((a,b)=>a.health-b.health||a.instanceId.localeCompare(b.instanceId));
+}
+
+/** Counts visible missed ordering opportunities for already-paid and safe
+ * recruit growth engines when at least two slots are naturally available. */
+export interface AiOpenSlotGrowthOrderDiagnostic{
+  readonly profile:ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round:number;
+  readonly tier:number;
+  readonly openSlots:number;
+  readonly safeHeld:number;
+  readonly missedBattlecryMultiplier:boolean;
+  readonly missedRecruitWatcher:boolean;
+}
+type AiOpenSlotGrowthObserver=(observation:AiOpenSlotGrowthOrderDiagnostic)=>void;
+
+function openSlotGrowthEngineOptions(player:PlayerState,source:BoardMinionInstance,minions:readonly BoardMinionInstance[]){
+  const sourceDef=getMinionDefinition(source.definitionId);
+  const selectedBattlecry=(sourceDef.battlecry?.length??0)>0||sourceDef.interactiveBattlecry!==undefined;
+  const currentBattlecryCount=battlecryTriggerCount(player);
+  const brannOptions:BoardMinionInstance[]=[],watcherOptions:BoardMinionInstance[]=[];
+  for(const minion of minions){
+    if(minion.instanceId===source.instanceId)continue;
+    const definition=getMinionDefinition(minion.definitionId);
+    if(selectedBattlecry&&1+(definition.extraBattlecries??0)*(minion.golden?2:1)>currentBattlecryCount)brannOptions.push(minion);
+    const played=definition.afterFriendlyPlayed;
+    const summoned=definition.afterFriendlySummoned;
+    if((played&&minionHasTribe(source,played.tribe)&&!(played.heroDamage??0)&&
+        ((played.attack??0)+(played.health??0)+(played.gainBloodGems??0)>0))||
+       (summoned&&!summoned.combatOnly&&!summoned.grantShield&&minionHasTribe(source,summoned.tribe)&&
+        ((summoned.attack??0)+(summoned.health??0)+(summoned.permanentAttackGrowth??0)>0))){
+      watcherOptions.push(minion);
+    }
+  }
+  return {brannOptions,watcherOptions};
+}
+
+function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver): void {
   while (
     player.hand.length > 0 ||
     player.pendingSpellcraft.length > 0 ||
@@ -22745,6 +22804,19 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
       break;
     }
     if (action.kind === "magnetize") {
+      let observation:AiAssemblerAttachmentDiagnostic|undefined;
+      if(observeAssembler&&action.source.definitionId===S15_AUTO_ASSEMBLER_ID){
+        const {source,target}=action;
+        const alternatives=assemblerTriggerHostAlternatives(player,source);
+        const alternative=alternatives.find(host=>host.instanceId!==target.instanceId);
+        observation=Object.freeze({
+          profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
+          automatonCount:player.board.filter(card=>card.definitionId===S15_AUTOMATON_ID).length,
+          legalTargets:player.board.filter(host=>canMagnetize(source,host)).length,
+          chosenAutomaton:target.definitionId===S15_AUTOMATON_ID,chosenTaunt:target.taunt,chosenShield:target.divineShield,
+          chosenHealth:target.health,alternativeSafeTaunt:alternative!==undefined,alternativeHealth:alternative?.health??null,
+        });
+      }
       if (!magnetizeMinion(
         state,
         player,
@@ -22753,9 +22825,18 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
       )) {
         break;
       }
+      if(observation)observeAssembler?.(observation);
       continue;
     }
-    playHandCard(state, player, action.source.instanceId);
+    let growthObservation:AiOpenSlotGrowthOrderDiagnostic|undefined;
+    if(observeGrowth&&action.kind==="play"&&player.board.length<=MAX_BOARD_SIZE-2&&minions.length>=2){
+      const options=openSlotGrowthEngineOptions(player,action.source,minions);
+      growthObservation=Object.freeze({profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
+        openSlots:MAX_BOARD_SIZE-player.board.length,safeHeld:minions.length,
+        missedBattlecryMultiplier:options.brannOptions.length>0,missedRecruitWatcher:options.watcherOptions.length>0});
+    }
+    const played=playHandCard(state, player, action.source.instanceId);
+    if(played&&growthObservation)observeGrowth?.(growthObservation);
   }
 }
 
@@ -24481,12 +24562,12 @@ export interface AiRecruitStopDiagnostic {
   readonly costlessSpellWindow: "free" | "rewind" | null;
 }
 
-function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver): void {
+function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
   let actions = 0;
   let upgradedThisTurn = false;
-  playAiHand(state, player, observeSpellcraft, observeBlessing);
+  playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth);
   actions += sellAiMaturePatientScouts(state, player);
   actions += sellAiLossBonusMinions(state, player);
 
@@ -24532,7 +24613,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   let stoppedCostlessSpellWindow: AiRecruitStopDiagnostic["costlessSpellWindow"] = null;
   let stoppedLowGoldSpellWindow = false;
   while (actions < 50) {
-    playAiHand(state, player, observeSpellcraft, observeBlessing);
+    playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth);
     actions += sellAiMaturePatientScouts(state, player);
     actions += sellAiLossBonusMinions(state, player);
     if (actions >= 50) {
@@ -24683,7 +24764,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           buyMinion(state, player, magneticShopIndex)
         ) {
           actions += 1;
-          playAiHand(state, player, observeSpellcraft, observeBlessing);
+          playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth);
           continue;
         }
         const certifiedOffer = player.shop[shopIndex];
@@ -24695,7 +24776,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           // Sell triggers can fill the hand or otherwise mutate recruit state;
           // playAiHand can now replace safely without a partial sell-and-buy.
           actions += 1;
-          playAiHand(state, player, observeSpellcraft, observeBlessing);
+          playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth);
           continue;
         }
       }
@@ -24870,7 +24951,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     break;
   }
 
-  playAiHand(state, player, observeSpellcraft, observeBlessing);
+  playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth);
   sellAiMaturePatientScouts(state, player);
   sellAiLossBonusMinions(state, player);
   const bestRemainingIndex = bestShopIndex(player);
@@ -39349,6 +39430,38 @@ export function advanceHeadlessGameWithBlessingTargetDiagnostics(
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       runAiRecruit(current,player,undefined,undefined,observe);
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Actual Auto Assembler magnetic use, no dry-run actions. */
+export function advanceHeadlessGameWithAssemblerDiagnostics(
+  state:GameState,observe:AiAssemblerAttachmentObserver,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player,undefined,undefined,undefined,observe);
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Actual safe play ordering in recruit, not planner simulation. */
+export function advanceHeadlessGameWithOpenSlotGrowthDiagnostics(
+  state:GameState,observe:AiOpenSlotGrowthObserver,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player,undefined,undefined,undefined,undefined,observe);
       finishPlayerRecruit(current,player);
     });
   }else if(next.phase==="combat")beginNextRecruit(next);

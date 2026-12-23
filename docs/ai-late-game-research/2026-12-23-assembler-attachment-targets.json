@@ -1,0 +1,118 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v63",
+    "poolHash": "55b8dfb9d73558cf9bbd9fc3fb8dc8fd63c1d7b3045ae72eb6abc610cd7ab493",
+    "initialHealth": 40
+  },
+  "initializationRanges": [
+    {
+      "startSeed": 98730001,
+      "seeds": 12
+    },
+    {
+      "startSeed": 98740001,
+      "seeds": 12
+    },
+    {
+      "startSeed": 98750001,
+      "seeds": 12
+    }
+  ],
+  "selectedSeeds": [
+    98730002,
+    98730005,
+    98730006,
+    98730007,
+    98730008,
+    98730009,
+    98730010,
+    98730012,
+    98740001,
+    98740002,
+    98740004,
+    98740007,
+    98740008,
+    98740009,
+    98740010,
+    98740012,
+    98750002,
+    98750003,
+    98750007,
+    98750008,
+    98750009,
+    98750011,
+    98750012
+  ],
+  "completed": 23,
+  "truncated": 0,
+  "total": {
+    "attachments": 173,
+    "automatonOnBoard": 35,
+    "ontoAutomaton": 16,
+    "ontoShield": 135,
+    "withAlternative": 29,
+    "candidateWindow": 1
+  },
+  "byProfile": {
+    "magnetic": {
+      "attachments": 28,
+      "automatonOnBoard": 11,
+      "ontoAutomaton": 5,
+      "ontoShield": 21,
+      "withAlternative": 4,
+      "candidateWindow": 1
+    },
+    "economy": {
+      "attachments": 14,
+      "automatonOnBoard": 0,
+      "ontoAutomaton": 0,
+      "ontoShield": 8,
+      "withAlternative": 4,
+      "candidateWindow": 0
+    },
+    "tempo": {
+      "attachments": 28,
+      "automatonOnBoard": 5,
+      "ontoAutomaton": 5,
+      "ontoShield": 25,
+      "withAlternative": 6,
+      "candidateWindow": 0
+    },
+    "powerLevel": {
+      "attachments": 25,
+      "automatonOnBoard": 5,
+      "ontoAutomaton": 3,
+      "ontoShield": 15,
+      "withAlternative": 7,
+      "candidateWindow": 0
+    },
+    "balanced": {
+      "attachments": 49,
+      "automatonOnBoard": 11,
+      "ontoAutomaton": 2,
+      "ontoShield": 44,
+      "withAlternative": 3,
+      "candidateWindow": 0
+    },
+    "deathrattle": {
+      "attachments": 14,
+      "automatonOnBoard": 3,
+      "ontoAutomaton": 1,
+      "ontoShield": 9,
+      "withAlternative": 2,
+      "candidateWindow": 0
+    },
+    "triple": {
+      "attachments": 15,
+      "automatonOnBoard": 0,
+      "ontoAutomaton": 0,
+      "ontoShield": 13,
+      "withAlternative": 3,
+      "candidateWindow": 0
+    }
+  },
+  "scope": "actual new Auto Assembler attachments round>=6 tier>=3, selected lobbies by initial Mech presence only; visible taunt alternatives not inferred combat outcomes",
+  "engineSha256": "279863d02d1e4e5897ba4f4dc45c792e5eaff68f0b70f0b9942370f66c6fbe4d"
+}

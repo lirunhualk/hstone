@@ -3,6 +3,7 @@ import test from "node:test";
 
 import { getSpellcraftDefinition } from "../lib/game/spellcraft.ts";
 import { getTavernSpellDefinition } from "../lib/game/tavern-spells.ts";
+import { S15_AUTO_ASSEMBLER_ID, S15_AUTOMATON_ID } from "../lib/game/s15-rotation-v63.ts";
 import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
 import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
@@ -20,6 +21,8 @@ import {
   advanceHeadlessGameWithRecruitStopDiagnostics,
   advanceHeadlessGameWithSpellcraftTargetDiagnostics,
   advanceHeadlessGameWithBlessingTargetDiagnostics,
+  advanceHeadlessGameWithAssemblerDiagnostics,
+  advanceHeadlessGameWithOpenSlotGrowthDiagnostics,
   gameTransition,
   scoreMinionForAi,
   type BoardMinionInstance,
@@ -471,6 +474,48 @@ test("actual Natural Blessing observer records missed friendly group and leaves 
     count++;
   });
   assert.equal(count,1);
+  assert.deepEqual(measured,advanceHeadlessGame(state));
+  assert.equal(JSON.stringify(state),before);
+});
+
+function assemblerAttachmentFixture():GameState{
+  const {state,player}=lateRecruit(0x6304,LIVE_ROSTER_VERSION);
+  for(const seat of state.players)seat.isHuman=false;
+  player.board=[
+    minion(S15_AUTOMATON_ID,"assembler-automaton",{attack:100,health:100}),
+    minion("s15-BG_BOT_911","assembler-taunt",{taunt:true,divineShield:false,attack:4,health:6}),
+    ...plainBodies(5,20),
+  ];
+  player.hand=[minion(S15_AUTO_ASSEMBLER_ID,"assembler-source")];
+  player.gold=0;player.heroPowerId=null;player.trinketIds=[];
+  return state;
+}
+
+test("actual Auto Assembler observer sees alternative trigger host and keeps normal game identical",()=>{
+  const state=assemblerAttachmentFixture(),before=JSON.stringify(state);let count=0;
+  const measured=advanceHeadlessGameWithAssemblerDiagnostics(state,obs=>{
+    assert.ok(Object.isFrozen(obs));
+    assert.deepEqual([obs.automatonCount,obs.chosenAutomaton,obs.alternativeSafeTaunt,obs.alternativeHealth],[1,true,true,6]);
+    count++;
+  });
+  assert.equal(count,1);
+  assert.deepEqual(measured,advanceHeadlessGame(state));
+  assert.equal(JSON.stringify(state),before);
+});
+
+test("actual open-slot growth observer records a held Brann before an observed Battlecry and is noninvasive",()=>{
+  const {state,player}=lateRecruit(0x6305,LIVE_ROSTER_VERSION);
+  for(const seat of state.players)seat.isHuman=false;
+  player.board=plainBodies(4,20);
+  player.hand=[minion("BG20_100","growth-battlecry",{attack:100,health:100}),minion("BG_LOE_077","growth-brann")];
+  player.gold=0;player.heroPowerId=null;player.trinketIds=[];
+  let seen=0;
+  const before=JSON.stringify(state);
+  const measured=advanceHeadlessGameWithOpenSlotGrowthDiagnostics(state,obs=>{
+    assert.ok(Object.isFrozen(obs));
+    if(obs.missedBattlecryMultiplier){assert.equal(obs.safeHeld,2);seen++;}
+  });
+  assert.equal(seen,1);
   assert.deepEqual(measured,advanceHeadlessGame(state));
   assert.equal(JSON.stringify(state),before);
 });

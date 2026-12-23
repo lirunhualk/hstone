@@ -1,0 +1,65 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v63",
+    "poolHash": "55b8dfb9d73558cf9bbd9fc3fb8dc8fd63c1d7b3045ae72eb6abc610cd7ab493",
+    "initialHealth": 40
+  },
+  "startSeed": 98780001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "total": {
+    "plays": 73,
+    "missedBattlecryMultiplier": 0,
+    "missedRecruitWatcher": 0,
+    "both": 0
+  },
+  "byProfile": {
+    "tempo": {
+      "plays": 4,
+      "missedBattlecryMultiplier": 0,
+      "missedRecruitWatcher": 0,
+      "both": 0
+    },
+    "triple": {
+      "plays": 14,
+      "missedBattlecryMultiplier": 0,
+      "missedRecruitWatcher": 0,
+      "both": 0
+    },
+    "balanced": {
+      "plays": 19,
+      "missedBattlecryMultiplier": 0,
+      "missedRecruitWatcher": 0,
+      "both": 0
+    },
+    "deathrattle": {
+      "plays": 12,
+      "missedBattlecryMultiplier": 0,
+      "missedRecruitWatcher": 0,
+      "both": 0
+    },
+    "magnetic": {
+      "plays": 10,
+      "missedBattlecryMultiplier": 0,
+      "missedRecruitWatcher": 0,
+      "both": 0
+    },
+    "economy": {
+      "plays": 6,
+      "missedBattlecryMultiplier": 0,
+      "missedRecruitWatcher": 0,
+      "both": 0
+    },
+    "powerLevel": {
+      "plays": 8,
+      "missedBattlecryMultiplier": 0,
+      "missedRecruitWatcher": 0,
+      "both": 0
+    }
+  },
+  "scope": "actual successful minion plays round>=6 tier>=3, >=2 natural open slots and >=2 presently safe playable minions, currently held potential trigger engine; not causal data",
+  "engineSha256": "f1e31401333ab58a9939402137c0a338f8daca466e149a14d94fb23c90b67d0c"
+}
