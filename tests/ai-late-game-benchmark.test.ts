@@ -14,7 +14,7 @@ import {
 } from "../scripts/benchmark-ai-late-game.ts";
 
 import { LIVE_ROSTER_VERSION, getMinionDefinition } from "../lib/game/content.ts";
-import { advanceHeadlessGame, advanceHeadlessGameWithHandPressureDiagnostics, advanceHeadlessGameWithRecruitStopDiagnostics, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
+import { advanceHeadlessGame, advanceHeadlessGameWithHandPressureDiagnostics, advanceHeadlessGameWithHeroPowerStopDiagnostics, advanceHeadlessGameWithRecruitStopDiagnostics, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
 import { withAiPolicyGenerationOverrides } from "../lib/game/ai.ts";
 import { FROSTLAMP_SEASON_ID, FROSTLAMP_KINDLING_SPELL_ID } from "../lib/game/frostlamp-season.ts";
 import { assessAiLateGamePromotion } from "../scripts/ai-late-game-promotion.ts";
@@ -266,4 +266,37 @@ test("full-hand diagnostic describes own visible blocked cards without changing 
   assert.ok(sawFull);
   assert.deepEqual(measured,advanceHeadlessGame(state));
   assert.equal(JSON.stringify(state),before);
+});
+
+test("unused hero power stop observation uses actual recruit and leaves game unchanged", () => {
+  const state=createAiLateGameBenchmarkGame("frostlamp",0x77a32);
+  state.round=8;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const seat=state.players[0];
+  seat.tavernTier=4;seat.gold=0;seat.heroPowerId="hero-power-bg34_hero_001p";
+  seat.heroPowerActiveThisTurn=false;seat.trinketIds=[];
+  // No gold: Chromie remains legally usable but the existing AI does not refresh.
+  const before=JSON.stringify(state);let seen=false;
+  const measured=advanceHeadlessGameWithHeroPowerStopDiagnostics(state,obs=>{
+    assert.ok(Object.isFrozen(obs));assert.ok(!Object.hasOwn(obs,"instanceId"));
+    if(obs.profile==="balanced"&&obs.effect==="refreshToTavernSpells"){
+      seen=true;assert.equal(obs.cost,0);assert.equal(obs.gold,0);
+    }
+  });
+  assert.ok(seen);
+  assert.deepEqual(measured,advanceHeadlessGame(state));
+  assert.equal(JSON.stringify(state),before);
+});
+
+test("comparison harness equals ordinary mixed-policy transitions across combat entry",()=>{
+  let state=createAiLateGameBenchmarkGame("frostlamp",0x77a33);
+  const modes=new Map(state.players.map(p=>[p.id,p.id==="player-1"?"composition-v5" as const:"late-game-v6" as const]));
+  const seats=new Set(["player-1"]);
+  let compared=0;
+  while(state.phase!=="gameOver"&&state.round<=9){
+    const expected=withAiPolicyGenerationOverrides(modes,()=>advanceHeadlessGame(state));
+    const measured=advanceHeadlessGameWithPolicyComparison(state,modes,seats,"late-game-v6",()=>compared++);
+    assert.deepEqual(measured,expected);
+    state=measured;
+  }
+  assert.ok(compared>0);
 });

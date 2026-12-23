@@ -38094,6 +38094,7 @@ function endTurn(
     runAiRecruit(current, player);
     finishPlayerRecruit(current, player);
   },
+  finishCombat: (current: GameState) => void = finishRecruitCombat,
 ): void {
   const human = humanPlayer(state);
   if (human.isHuman && human.alive) {
@@ -38106,7 +38107,7 @@ function endTurn(
   for (const player of aiPlayers) {
     recruitPlayer(state, player);
   }
-  finishRecruitCombat(state);
+  finishCombat(state);
 }
 
 function finishRecruitCombat(
@@ -39143,6 +39144,50 @@ export function advanceHeadlessGameWithRecruitStopDiagnostics(
   return next;
 }
 
+/** Actual unused manual hero-power quote after recruit, before end-of-turn effects. */
+export interface AiHeroPowerStopDiagnostic {
+  readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly effect: HeroPowerDefinition["effect"];
+  readonly round: number;
+  readonly tier: number;
+  readonly gold: number;
+  readonly handSize: number;
+  readonly boardSize: number;
+  readonly cost: number;
+  readonly usable: boolean;
+  readonly targetKind: HeroPowerTargetKind | null;
+}
+
+/** Diagnostics only: quote legality is not exposed as new policy information. */
+export function advanceHeadlessGameWithHeroPowerStopDiagnostics(
+  state: GameState,
+  observe: (diagnostic: AiHeroPowerStopDiagnostic) => void,
+): GameState {
+  assertHeadlessInvariant(state, "input");
+  const next=cloneState(state);
+  if (next.phase==="recruit") {
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player);
+      if (current.round>=6 && player.tavernTier>=3 && player.heroPowerId &&
+        heroPowerCanBeManuallyActivated(player.heroPowerId) && heroPowerHasAvailableUse(current,player.id)) {
+        const effect=getHeroPowerDefinition(player.heroPowerId).effect;
+        const cost=heroPowerActivationCost(player,effect);
+        if (cost<=player.gold) {
+          const quote=getHeroPowerActivationQuote(current,player.id);
+          if (quote) observe(Object.freeze({profile:getAiStrategyProfile(player.id).id,effect,
+            round:current.round,tier:player.tavernTier,gold:player.gold,handSize:player.hand.length,
+            boardSize:player.board.length,cost:quote.cost,usable:quote.usable,targetKind:quote.targetKind}));
+        }
+      }
+      finishPlayerRecruit(current,player);
+    });
+  } else if (next.phase==="combat") {
+    beginNextRecruit(next);
+  }
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
 /** Player-visible, offline-only explanation of a nearly full hand at an actual stop. */
 export interface AiHandPressureDiagnostic {
   readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
@@ -39252,6 +39297,11 @@ export function advanceHeadlessGameWithPolicyComparison(
       if (reference) {
         onCompared(player.id, JSON.stringify(reference) !== JSON.stringify(current));
       }
+    }, current => {
+      // Combat entry arranges the board again with each seat's last legal
+      // opponent observation. Keep the same policy overrides here; otherwise
+      // a positioning-only candidate is silently restored to the live order.
+      withAiPolicyGenerationOverrides(modes, () => finishRecruitCombat(current));
     });
   } else if (next.phase === "combat") {
     withAiPolicyGenerationOverrides(modes, () => beginNextRecruit(next));

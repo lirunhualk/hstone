@@ -331,6 +331,34 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 98_350_012,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v56-hero-power-stop-98360001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_360_001,
+      endSeed: 98_360_024,
+      retirementReason: "diagnostic-only-not-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-rally-tempo-v7-98230001-invalid-evaluator-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_230_001,
+      endSeed: 98_230_048,
+      retirementReason: "completed-invalid-combat-override-not-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-rally-tempo-v7-98250001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_250_001,
+      endSeed: 98_250_048,
+      retirementReason: "completed-development-screen",
+    }),
+    Object.freeze({
+      id: "late-game-rally-tempo-v7-98260001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_260_001,
+      endSeed: 98_260_200,
+      retirementReason: "completed-independent-validation",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

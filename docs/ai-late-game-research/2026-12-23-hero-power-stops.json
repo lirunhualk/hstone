@@ -1,0 +1,68 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v56",
+    "poolHash": "876908290dbed136fc174342f7b6acf7658bdd96b356a6d1f41d3bef1949cdfb",
+    "initialHealth": 40
+  },
+  "startSeed": 98360001,
+  "seeds": 24,
+  "complete": 24,
+  "truncated": 0,
+  "scope": "round>=6,tier>=3,actual end,unused affordable manual hero power; counts not independent",
+  "engineSha256": "f7f21e4ec2fde70792c222237c0a47c2a0dc88f05387eaf6ce233b1c94148ae4",
+  "stats": {
+    "activeDiscoverDragonTier4": {
+      "affordable": 4,
+      "usable": 2,
+      "free": 0,
+      "gold": 5,
+      "profiles": {
+        "economy": 1,
+        "magnetic": 1
+      }
+    },
+    "activeGiveDivineShield": {
+      "affordable": 7,
+      "usable": 7,
+      "free": 0,
+      "gold": 55,
+      "profiles": {
+        "powerLevel": 1,
+        "balanced": 5,
+        "tempo": 1
+      }
+    },
+    "refreshToTavernSpells": {
+      "affordable": 24,
+      "usable": 24,
+      "free": 24,
+      "gold": 1,
+      "profiles": {
+        "triple": 9,
+        "economy": 4,
+        "magnetic": 2,
+        "powerLevel": 6,
+        "balanced": 3
+      }
+    },
+    "getBloodGemsPerTurn": {
+      "affordable": 4,
+      "usable": 0,
+      "free": 0,
+      "gold": 0,
+      "profiles": {}
+    },
+    "activeDiscoverMagneticMech": {
+      "affordable": 4,
+      "usable": 2,
+      "free": 0,
+      "gold": 4,
+      "profiles": {
+        "balanced": 1,
+        "magnetic": 1
+      }
+    }
+  }
+}
