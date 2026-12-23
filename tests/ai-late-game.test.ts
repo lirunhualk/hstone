@@ -22,6 +22,7 @@ import {
   advanceHeadlessGame,
   advanceHeadlessGameWithRecruitStopDiagnostics,
   advanceHeadlessGameWithHandSaleSettlementDiagnostics,
+  createAiFreezeSettlementSession,
   advanceHeadlessGameWithSpellcraftTargetDiagnostics,
   advanceHeadlessGameWithBlessingTargetDiagnostics,
   advanceHeadlessGameWithAssemblerDiagnostics,
@@ -926,4 +927,28 @@ test("v78 live AI legally purchases and plays both new six-star recruits when th
     assert.ok(after.board.some(c=>c.instanceId==="v78-offer"&&c.definitionId===id));
     assert.ok(!after.shop.some(c=>c.instanceId==="v78-offer"));
   }
+});
+
+test("freeze observer follows real frozen physical shop offers to next recruit, without changing decisions",()=>{
+  // Controlled freeze: a high-quality current shop offer unaffordable at turn end.
+  const {state,player}=lateRecruit(1,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+  player.board=plainBodies(7,3);
+  player.shop=[minion("s15-BG22_402","carry",{attack:45,health:45})];
+  for(const p of state.players)p.isHuman=false;
+  // Keep both seats alive through both rounds for the next recruit.
+  state.players[0].health=100000;player.health=100000;
+  state.players[0].heroPowerId=null;state.players[0].board=plainBodies(3,1);
+  state.players[0].board.forEach((c,i)=>c.instanceId="human-"+i);
+  for(const id of Object.keys(state.spellPool))state.spellPool[id]=0;
+  const rows:import("../lib/game/engine.ts").AiFreezeSettlementDiagnostic[]=[];
+  const session=createAiFreezeSettlementSession(row=>rows.push(row));
+  let next=session.advance(state);assert.deepEqual(next,advanceHeadlessGame(state));
+  assert.equal(playerById(next).frozen,true);
+  const recruit=session.advance(next);assert.deepEqual(recruit,advanceHeadlessGame(next));
+  assert.ok(playerById(recruit).shop.some(c=>c.instanceId==="carry"));
+  next=session.advance(recruit);assert.deepEqual(next,advanceHeadlessGame(recruit));
+  const row=rows.find(r=>r.round===12&&r.reason==="minion"&&r.profile==="balanced");
+  assert.ok(row);assert.equal(row.preservedAtStart,1);assert.equal(row.purchased,1);assert.equal(row.boughtMinionTarget,true);
+  session.close();
 });

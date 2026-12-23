@@ -8168,6 +8168,8 @@ function observeCardPurchase(
   player: PlayerState,
   purchase: RecruitCardPurchase,
 ): void {
+  const freezeTracker=aiFreezeSettlementTrackers.get(state);
+  if(freezeTracker?.player===player)freezeTracker.purchases.add(purchase.instanceId);
   const purchasedMinion =
     purchase.kind === "minion"
       ? player.hand.find(
@@ -18275,6 +18277,12 @@ function refreshShop(state: GameState, player: PlayerState,observePulse?:Refresh
   if (!quote?.affordable || !spendTavernRefresh(player)) {
     return false;
   }
+  const freezeTracker=aiFreezeSettlementTrackers.get(state);
+  const trackedFirstRefresh=freezeTracker?.player===player&&freezeTracker.firstRefresh===null?freezeTracker:null;
+  if(trackedFirstRefresh){
+    trackedFirstRefresh.firstRefresh={currency:quote.currency,cost:quote.cost,beforePurchase:trackedFirstRefresh.purchases.size===0,
+      preservedBefore:[...player.shop,...tavernSpellShopOffers(player)].map(card=>card.instanceId),preservedAfter:[]};
+  }
   if (healthSource) {
     setEffectCounter(
       healthSource.minion,
@@ -18311,6 +18319,7 @@ function refreshShop(state: GameState, player: PlayerState,observePulse?:Refresh
     applyQueuedDemonFodderToRefresh(state, player);
     applyAfterTavernRefreshEffects(state, player,observePulse);
     applyAfterManualRefreshTrinkets(state, player);
+    if(trackedFirstRefresh?.firstRefresh)trackedFirstRefresh.firstRefresh.preservedAfter=[...player.shop,...tavernSpellShopOffers(player)].map(card=>card.instanceId);
     return true;
   }
   if (warbandCopyRefresh) {
@@ -18328,6 +18337,7 @@ function refreshShop(state: GameState, player: PlayerState,observePulse?:Refresh
     applyQueuedDemonFodderToRefresh(state, player);
     applyAfterTavernRefreshEffects(state, player,observePulse);
     applyAfterManualRefreshTrinkets(state, player);
+    if(trackedFirstRefresh?.firstRefresh)trackedFirstRefresh.firstRefresh.preservedAfter=[...player.shop,...tavernSpellShopOffers(player)].map(card=>card.instanceId);
     return true;
   }
   if (player.helpfulRefreshes > 0) {
@@ -18338,6 +18348,7 @@ function refreshShop(state: GameState, player: PlayerState,observePulse?:Refresh
     applyQueuedDemonFodderToRefresh(state, player);
     applyAfterTavernRefreshEffects(state, player,observePulse);
     applyAfterManualRefreshTrinkets(state, player);
+    if(trackedFirstRefresh?.firstRefresh)trackedFirstRefresh.firstRefresh.preservedAfter=[...player.shop,...tavernSpellShopOffers(player)].map(card=>card.instanceId);
     return true;
   }
   player.lastHelpfulRefreshKind = null;
@@ -18459,6 +18470,7 @@ function refreshShop(state: GameState, player: PlayerState,observePulse?:Refresh
       player.systemEventCounters.treasureSeeksRefreshes = seeks;
     }
   }
+  if(trackedFirstRefresh?.firstRefresh)trackedFirstRefresh.firstRefresh.preservedAfter=[...player.shop,...tavernSpellShopOffers(player)].map(card=>card.instanceId);
   return true;
 }
 
@@ -25648,6 +25660,19 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     shouldFreeze = true;
   }
   player.frozen = shouldFreeze;
+  const freezeTracker=aiFreezeSettlementTrackers.get(state);
+  if(freezeTracker?.player===player&&shouldFreeze&&state.round>=6&&player.tavernTier>=3){
+    freezeTracker.decision={
+      profile:profile.id,round:state.round,tier:player.tavernTier,healthAndArmor:player.health+player.armor,
+      reason:preservesGalakrondChain?"chain":freezeMinion&&freezeSpell?"both":freezeMinion?"minion":freezeSpell?"spell":"override",
+      minionTarget:freezeMinion?bestRemaining?.instanceId??null:null,
+      spellTarget:freezeSpell?bestRemainingSpell?.instanceId??null:null,
+      spellScore:freezeSpell&&bestRemainingSpell?tavernSpellAiScore(player,bestRemainingSpell):null,
+      gold:player.gold,handSize:player.hand.length,boardSize:player.board.length,minionCount:player.shop.length,
+      offers:[...player.shop,...tavernSpellShopOffers(player)].map(card=>card.instanceId),
+    };
+  }
+
   for(const row of snapshotUnbought(player.frozen?"frozen-end":"unfrozen-end"))observeConversion?.(row);
   reconcileConditionalMinions(player);
   arrangeAiBoard(player);
@@ -40452,6 +40477,79 @@ export function advanceHeadlessGameWithHandSaleSettlementDiagnostics(state:GameS
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
+}
+
+type AiFreezeReason="minion"|"spell"|"both"|"chain"|"override";
+interface AiFreezeDecision {
+  profile:ReturnType<typeof getAiStrategyProfile>["id"];
+  round:number;tier:number;healthAndArmor:number;gold:number;handSize:number;boardSize:number;minionCount:number;
+  reason:AiFreezeReason;minionTarget:string|null;spellTarget:string|null;spellScore:number|null;offers:string[];
+}
+interface AiFreezeSettlementTracker {
+  player:PlayerState;purchases:Set<string>;decision:AiFreezeDecision|null;
+  firstRefresh:{currency:"gold"|"health";cost:number;beforePurchase:boolean;preservedBefore:string[];preservedAfter:string[]}|null;
+}
+const aiFreezeSettlementTrackers=new WeakMap<GameState,AiFreezeSettlementTracker>();
+export interface AiFreezeSettlementDiagnostic {
+  readonly profile:AiFreezeDecision["profile"];
+  readonly round:number;readonly tier:number;readonly healthAndArmor:number;readonly gold:number;
+  readonly handSize:number;readonly boardSize:number;readonly minionCount:number;readonly reason:AiFreezeReason;
+  readonly spellScore:number|null;readonly offerCount:number;readonly outcome:"nextRecruit"|"lostBeforeNextRecruit"|"gameOver"|"censored";
+  readonly preservedAtStart:number;readonly purchased:number;readonly boughtMinionTarget:boolean;readonly boughtSpellTarget:boolean;
+  readonly minionTargetPreserved:boolean;readonly spellTargetPreserved:boolean;readonly stillPresent:number;
+  readonly refreshedBeforePurchase:boolean;readonly refreshRemovedCandidate:boolean;
+  readonly firstRefreshCost:number|null;readonly firstRefreshCurrency:"gold"|"health"|null;
+}
+/** One session per actual independent game. Record carried physical frozen
+ * shop offers and successful next-recruit purchases, never inferred from
+ * disappearing cards. No future state, opponent information, or RNG enters policy. */
+export function createAiFreezeSettlementSession(observe:(row:AiFreezeSettlementDiagnostic)=>void){
+  const pending=new Map<PlayerId,AiFreezeDecision>();
+  let closed=false;
+  const emit=(decision:AiFreezeDecision,outcome:AiFreezeSettlementDiagnostic["outcome"],start=new Set<string>(),after=new Set<string>(),tracker?:AiFreezeSettlementTracker)=>{
+    const {offers,minionTarget,spellTarget,...snapshot}=decision;
+    const purchased=tracker?.purchases??new Set<string>();const refresh=tracker?.firstRefresh;
+    observe(Object.freeze({...snapshot,offerCount:offers.length,outcome,
+      preservedAtStart:offers.filter(id=>start.has(id)).length,
+      purchased:offers.filter(id=>purchased.has(id)).length,
+      boughtMinionTarget:minionTarget!==null&&purchased.has(minionTarget),boughtSpellTarget:spellTarget!==null&&purchased.has(spellTarget),
+      minionTargetPreserved:minionTarget!==null&&start.has(minionTarget),spellTargetPreserved:spellTarget!==null&&start.has(spellTarget),
+      stillPresent:offers.filter(id=>after.has(id)).length,
+      refreshedBeforePurchase:refresh?.beforePurchase??false,
+      refreshRemovedCandidate:!!refresh&&refresh.preservedBefore.some(id=>(id===minionTarget||id===spellTarget)&&!refresh.preservedAfter.includes(id)),
+      firstRefreshCost:refresh?.cost??null,firstRefreshCurrency:refresh?.currency??null,
+    }));
+  };
+  const shopIds=(player:PlayerState)=>new Set([...player.shop,...tavernSpellShopOffers(player)].map(card=>card.instanceId));
+  return {
+    advance(state:GameState):GameState {
+      if(closed)throw new Error("Freeze session already closed");
+      assertHeadlessInvariant(state,"input");const next=cloneState(state);
+      if(next.phase==="recruit"){
+        endTurn(next,(current,player)=>{
+          const prior=pending.get(player.id);
+          const start=prior?shopIds(player):new Set<string>();
+          const tracker:AiFreezeSettlementTracker={player,purchases:new Set(),decision:null,firstRefresh:null};
+          aiFreezeSettlementTrackers.set(current,tracker);
+          try{
+            runAiRecruit(current,player);
+            if(prior){emit(prior,"nextRecruit",start,shopIds(player),tracker);pending.delete(player.id);}
+            finishPlayerRecruit(current,player);
+            if(tracker.decision&&player.frozen)pending.set(player.id,tracker.decision);
+          }finally{aiFreezeSettlementTrackers.delete(current);}
+        });
+      }else if(next.phase==="combat")beginNextRecruit(next);
+      for(const [id,decision] of pending)if(!findPlayer(next,id)?.alive||next.phase==="gameOver"){
+        emit(decision,findPlayer(next,id)?.alive?"gameOver":"lostBeforeNextRecruit");pending.delete(id);
+      }
+      assertHeadlessInvariant(next,"output");return next;
+    },
+    close():void{
+      if(closed)return;closed=true;
+      for(const decision of pending.values())emit(decision,"censored");
+      pending.clear();
+    },
+  };
 }
 
 /** Observe actual headless recruitment; the policy receives no observation or override. */
