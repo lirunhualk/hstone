@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { S15_V70_ROSTER_VERSION, S15_REFINER_ID } from "../lib/game/s15-rotation-v70.ts";
 
 import { FROSTLAMP_SEASON_ID } from "../lib/game/frostlamp-season.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
@@ -2376,4 +2377,89 @@ test("S15 AI delays a plain Resilient defender in the attack queue", () => {
   assert.ok(combat.lastBattle);
   const order = combat.lastBattle.initialBoards[enemy.id].map((minion) => minion.instanceId);
   assert.ok(order.indexOf("ordinary") < order.indexOf("defender"));
+});
+
+test("v70 Sanguine Refiner permanently improves Gems +1/+1 with normal, Golden and Windfury Rally counts", () => {
+  const cases = [
+    {
+      golden: false,
+      windfury: false,
+      enemyAttack: 200,
+      expectedAttack: 2,
+      expectedHealth: 2,
+    },
+    {
+      golden: true,
+      windfury: false,
+      enemyAttack: 200,
+      expectedAttack: 3,
+      expectedHealth: 3,
+    },
+    {
+      golden: false,
+      windfury: true,
+      enemyAttack: 60,
+      expectedAttack: 3,
+      expectedHealth: 3,
+    },
+  ] as const;
+
+  for (const [caseIndex, scenario] of cases.entries()) {
+    const state = createGame(5250 + caseIndex,undefined,undefined,S15_V70_ROSTER_VERSION);
+    const human = humanPlayer(state);
+    const refiner = definitionMinion(
+      S15_REFINER_ID,
+      `blood-refiner-${caseIndex}`,
+      {
+        golden: scenario.golden,
+        windfury: scenario.windfury,
+        attack: 1,
+        health: 100,
+      },
+    );
+    const recipient = definitionMinion(
+      "BG29_611",
+      `blood-refiner-recipient-${caseIndex}`,
+      { attack: 1, health: 1 },
+    );
+    human.board = [refiner, recipient];
+    keepOnlyOneOpponent(state, [
+      definitionMinion("BG29_611", `blood-refiner-enemy-${caseIndex}`, {
+        attack: scenario.enemyAttack,
+        health: 5000,
+        taunt: true,
+        reborn: false,
+      }),
+    ]);
+    const gem = bloodGem(`blood-refiner-gem-${caseIndex}`);
+    human.hand = [gem];
+
+    const combat = gameReducer(state, { type: "END_TURN" });
+    assert.equal(
+      humanPlayer(combat).bloodGemAttack,
+      scenario.expectedAttack,
+    );
+    assert.equal(
+      humanPlayer(combat).bloodGemHealth,
+      scenario.expectedHealth,
+    );
+
+    const recruit = gameReducer(combat, { type: "CONTINUE" });
+    const cast = gameReducer(recruit, {
+      type: "CAST_BLOOD_GEM",
+      cardInstanceId: gem.instanceId,
+      targetInstanceId: recipient.instanceId,
+    });
+    const buffed = humanPlayer(cast).board.find(
+      (minion) => minion.instanceId === recipient.instanceId,
+    );
+    assert.equal(
+      buffed?.attack,
+      recipient.attack + scenario.expectedAttack,
+    );
+    assert.equal(
+      buffed?.health,
+      recipient.health + scenario.expectedHealth,
+    );
+  }
 });

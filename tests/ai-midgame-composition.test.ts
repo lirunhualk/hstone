@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { S15_SHAMAN_ID } from "../lib/game/s15-rotation-v70.ts";
 
 import { getMinionDefinition } from "../lib/game/content.ts";
 import { aiCompositionValue } from "../lib/game/ai-composition.ts";
@@ -393,4 +394,14 @@ test("an owned Battlecry with a real adjacent retrigger is still an active engin
   player.shop = [minion("dragonspawn-lieutenant", "generic-body", { attack: 15, health: 15 })];
   const ai = playerById(recruited(state));
   assert.ok(ai.board.some((card) => card.instanceId === mama.instanceId));
+});
+
+test("v70 Earthsong's AI growth value excludes the physical source",()=>{
+  const {player}=lateRecruit();
+  player.bloodGemAttack=3;player.bloodGemHealth=4;
+  const old=minion("BG35_431","old-earthsong",{attack:4,health:8});
+  const current=minion(S15_SHAMAN_ID,"new-earthsong");
+  const ally=minion("BG35_801","body",{attack:10,health:10});
+  assert.ok(aiCompositionValue(player,[old,ally])>aiCompositionValue(player,[current,ally]));
+  assert.ok(aiCompositionValue(player,[current,ally])>aiCompositionValue(player,[current]));
 });

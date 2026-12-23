@@ -77,8 +77,9 @@ function keywordGemValue(
     !target[field]).map((target) => components(target).reduce((total, component) => {
       const engine = component.definition.endOfTurn;
       return total + (engine?.kind === "applyBloodGemToAllPerBonusKeyword" ?
-        engine.count * (engine.goldenMode === "doubleCount" ? component.scale : 1) : 0);
-    }, 0))) * board.length * (player.bloodGemAttack + player.bloodGemHealth) *
+        engine.count * (engine.goldenMode === "doubleCount" ? component.scale : 1) *
+        (board.length - (engine.excludeSelf ? 1 : 0)) : 0);
+    }, 0))) * (player.bloodGemAttack + player.bloodGemHealth) *
     endTurnRepetitions(player, board) * 0.65;
 }
 
@@ -227,7 +228,7 @@ export function aiCompositionValue(
     const sourceIndex = board.indexOf(source);
     switch (effect.kind) {
       case "applyBloodGemToAllPerBonusKeyword":
-        growth += board.length * gemStats * effect.count *
+        growth += (board.length - (effect.excludeSelf ? 1 : 0)) * gemStats * effect.count *
           (effect.goldenMode === "doubleCount" ? scale : 1) *
           (1 + keywordCount(source)) * repetitions;
         break;

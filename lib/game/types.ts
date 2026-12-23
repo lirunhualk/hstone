@@ -894,6 +894,8 @@ export interface LeftmostTribeRepeatPerCardPlayedEffect {
 export interface ApplyBloodGemToAllPerBonusKeywordEffect {
   kind: "applyBloodGemToAllPerBonusKeyword";
   count: number;
+  /** Newer print excludes the effect owner, not other Shaman copies. */
+  excludeSelf?: boolean;
   goldenMode?: "doubleCount";
 }
 

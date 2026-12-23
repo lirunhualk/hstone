@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { S15_V70_ROSTER_VERSION, S15_SHAMAN_ID } from "../lib/game/s15-rotation-v70.ts";
 
 import {
   createGame,
@@ -2071,4 +2072,116 @@ test("AI plays Lab Assistant through the shared engine and retains its Fodder qu
     true,
   );
   assert.deepEqual(nextAi.demonFodderRefreshQueue, [1, 1, 1]);
+});
+
+test("v70 Earthsong Shaman buffs only OTHER minions, scaling Golden, keywords, current Gem values and Drakkari", () => {
+  const scenarios = [
+    {
+      golden: false,
+      dakkari: false,
+      extraKeywords: false,
+      gemAttack: 1,
+      gemHealth: 1,
+      expectedApplications: 2,
+    },
+    {
+      golden: true,
+      dakkari: false,
+      extraKeywords: false,
+      gemAttack: 1,
+      gemHealth: 1,
+      expectedApplications: 4,
+    },
+    {
+      golden: false,
+      dakkari: false,
+      extraKeywords: true,
+      gemAttack: 3,
+      gemHealth: 5,
+      expectedApplications: 4,
+    },
+    {
+      golden: false,
+      dakkari: true,
+      extraKeywords: false,
+      gemAttack: 1,
+      gemHealth: 1,
+      expectedApplications: 4,
+    },
+  ] as const;
+
+  for (const [index, scenario] of scenarios.entries()) {
+    let state = createGame(0xf480 + index,undefined,undefined,S15_V70_ROSTER_VERSION);
+    const player = humanPlayer(state);
+    const source = scenario.golden
+      ? goldenMinion(
+          S15_SHAMAN_ID,
+          `earthsong-shaman-${index}`,
+          {
+            taunt: scenario.extraKeywords,
+            divineShield: scenario.extraKeywords,
+          },
+        )
+      : definitionMinion(
+          S15_SHAMAN_ID,
+          `earthsong-shaman-${index}`,
+          {
+            taunt: scenario.extraKeywords,
+            divineShield: scenario.extraKeywords,
+          },
+        );
+    const ally = definitionMinion(
+      "BG35_801",
+      `earthsong-ally-${index}`,
+      {
+        attack: 10,
+        health: 10,
+      },
+    );
+    player.board = [
+      source,
+      ally,
+      ...(scenario.dakkari
+        ? [
+            definitionMinion(
+              "BG26_ICC_901",
+              `earthsong-dakkari-${index}`,
+            ),
+          ]
+        : []),
+    ];
+    player.bloodGemAttack = scenario.gemAttack;
+    player.bloodGemHealth = scenario.gemHealth;
+    const sourceBefore = {
+      attack: source.attack,
+      health: source.health,
+    };
+    prepareDuel(state);
+
+    state = gameReducer(state, { type: "END_TURN" });
+    const nextPlayer = humanPlayer(state);
+    assertStats(
+      boardMinion(nextPlayer, source.instanceId),
+      sourceBefore.attack,
+      sourceBefore.health,
+    );
+    assertStats(
+      boardMinion(nextPlayer, ally.instanceId),
+      10 + scenario.expectedApplications * scenario.gemAttack,
+      10 + scenario.expectedApplications * scenario.gemHealth,
+    );
+  }
+});
+
+test("v70 Earthsong excludes its physical source but can buff a second Shaman",()=>{
+  let state=createGame(0xf701,undefined,undefined,S15_V70_ROSTER_VERSION);
+  const p=humanPlayer(state);
+  const first=definitionMinion(S15_SHAMAN_ID,"first-shaman");
+  const second=definitionMinion(S15_SHAMAN_ID,"second-shaman");
+  p.board=[first,second];p.bloodGemAttack=3;p.bloodGemHealth=5;
+  const a=[first.attack,first.health],b=[second.attack,second.health];
+  prepareDuel(state);state=gameReducer(state,{type:"END_TURN"});
+  const next=humanPlayer(state);
+  assertStats(boardMinion(next,first.instanceId),a[0]+6,a[1]+10);
+  assertStats(boardMinion(next,second.instanceId),b[0]+6,b[1]+10);
 });
