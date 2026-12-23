@@ -1,0 +1,81 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v64",
+    "poolHash": "caa792535cfe12f133fe85547cb0990fd6bec818576e474b5af698d33fbd0615",
+    "initialHealth": 40
+  },
+  "startSeed": 98810001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "total": {
+    "sales": 1340,
+    "recurringSources": 78,
+    "growthLoss8": 20,
+    "safeGrowthLoss8": 17,
+    "alternativeNonEngine": 1,
+    "candidateWindow": 1
+  },
+  "byProfile": {
+    "balanced": {
+      "sales": 367,
+      "recurringSources": 15,
+      "growthLoss8": 4,
+      "safeGrowthLoss8": 4,
+      "alternativeNonEngine": 1,
+      "candidateWindow": 1
+    },
+    "powerLevel": {
+      "sales": 145,
+      "recurringSources": 11,
+      "growthLoss8": 0,
+      "safeGrowthLoss8": 0,
+      "alternativeNonEngine": 0,
+      "candidateWindow": 0
+    },
+    "tempo": {
+      "sales": 182,
+      "recurringSources": 12,
+      "growthLoss8": 4,
+      "safeGrowthLoss8": 4,
+      "alternativeNonEngine": 0,
+      "candidateWindow": 0
+    },
+    "magnetic": {
+      "sales": 158,
+      "recurringSources": 12,
+      "growthLoss8": 3,
+      "safeGrowthLoss8": 3,
+      "alternativeNonEngine": 0,
+      "candidateWindow": 0
+    },
+    "deathrattle": {
+      "sales": 161,
+      "recurringSources": 10,
+      "growthLoss8": 3,
+      "safeGrowthLoss8": 2,
+      "alternativeNonEngine": 0,
+      "candidateWindow": 0
+    },
+    "economy": {
+      "sales": 168,
+      "recurringSources": 8,
+      "growthLoss8": 1,
+      "safeGrowthLoss8": 1,
+      "alternativeNonEngine": 0,
+      "candidateWindow": 0
+    },
+    "triple": {
+      "sales": 159,
+      "recurringSources": 10,
+      "growthLoss8": 5,
+      "safeGrowthLoss8": 3,
+      "alternativeNonEngine": 0,
+      "candidateWindow": 0
+    }
+  },
+  "scope": "actual successful held-card full-board replacement sale round>=8 tier>=4; recurring source with visible composition score loss>=8, health+armor>=16 and nonnegative alternate nongrowth swap gain within4; score not realized outcome",
+  "engineSha256": "57ed0fe7fc55ee749b08522ae7579e06a153241f68d1923e2d06486db8abcc20"
+}

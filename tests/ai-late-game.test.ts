@@ -23,6 +23,7 @@ import {
   advanceHeadlessGameWithBlessingTargetDiagnostics,
   advanceHeadlessGameWithAssemblerDiagnostics,
   advanceHeadlessGameWithOpenSlotGrowthDiagnostics,
+  advanceHeadlessGameWithGrowthReplacementDiagnostics,
   gameTransition,
   scoreMinionForAi,
   type BoardMinionInstance,
@@ -514,6 +515,24 @@ test("actual open-slot growth observer records a held Brann before an observed B
   const measured=advanceHeadlessGameWithOpenSlotGrowthDiagnostics(state,obs=>{
     assert.ok(Object.isFrozen(obs));
     if(obs.missedBattlecryMultiplier){assert.equal(obs.safeHeld,2);seen++;}
+  });
+  assert.equal(seen,1);
+  assert.deepEqual(measured,advanceHeadlessGame(state));
+  assert.equal(JSON.stringify(state),before);
+});
+
+test("actual owned full-board replacement observer measures a recurring engine sale without changing play",()=>{
+  const {state,player}=lateRecruit(0x6405,LIVE_ROSTER_VERSION);
+  for(const seat of state.players)seat.isHuman=false;
+  player.board=[minion("s15-BG25_032","sold-peggy"),...plainBodies(6,100)];
+  player.hand=[minion("BG26_805","replacement-body",{attack:80,health:80})];
+  player.gold=0;player.heroPowerId=null;player.trinketIds=[];
+  const before=JSON.stringify(state);let seen=0;
+  const measured=advanceHeadlessGameWithGrowthReplacementDiagnostics(state,obs=>{
+    assert.ok(Object.isFrozen(obs));
+    assert.equal(obs.sourceHasRecurringEngine,true);
+    assert.equal(obs.sourceTier,3);
+    assert.ok(obs.gain>=0&&Number.isFinite(obs.growthLoss));seen++;
   });
   assert.equal(seen,1);
   assert.deepEqual(measured,advanceHeadlessGame(state));

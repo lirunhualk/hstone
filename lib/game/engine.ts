@@ -19712,18 +19712,17 @@ function aiSlotTierValue(
   return ramp * AI_SLOT_TIER_VALUE * Math.max(0, tier - AI_SLOT_TIER_FREE_TIERS);
 }
 
-/** Compare the actual seven-unit formation, including the lost engine. */
-function aiReplacementPlan(
+/** All compared full-board exchanges, using the same formation score as live. */
+function aiReplacementOptions(
   player: PlayerState,
   offered: BoardMinionInstance,
-  margin = getAiStrategyProfile(player.id).replacementMargin,
-): { boardIndex: number; gain: number } | null {
+): { boardIndex:number;gain:number;growthLoss:number }[] {
   if (player.board.length !== MAX_BOARD_SIZE) {
-    return null;
+    return [];
   }
   const candidate = aiAcquisitionView(player, offered);
   const compositionBefore = aiCompositionValue(player);
-  let best: { boardIndex: number; gain: number } | null = null;
+  const options:{boardIndex:number;gain:number;growthLoss:number}[]=[];
   for (let boardIndex = 0; boardIndex < player.board.length; boardIndex += 1) {
     const source = player.board[boardIndex];
     const projected: PlayerState = {
@@ -19738,18 +19737,28 @@ function aiReplacementPlan(
       aiCompositionValue(settled) +
       aiCompositionOnPlayValue(projected, candidate, settled.board) -
       compositionBefore;
+    const growthLoss=compositionBefore-aiCompositionValue(player,projected.board);
     if (usesLateGameAiPolicy(player.id)) {
-      const growthRole = compositionBefore -
-        aiCompositionValue(player, projected.board) >=
-        AI_SLOT_GROWTH_ROLE_THRESHOLD;
+      const growthRole=growthLoss>=AI_SLOT_GROWTH_ROLE_THRESHOLD;
       gain += aiSlotTierValue(player, candidate) -
         aiSlotTierValue(player, source, growthRole);
     }
-    if (best === null || gain > best.gain) {
-      best = { boardIndex, gain };
-    }
+    options.push({boardIndex,gain,growthLoss});
   }
-  return best !== null && best.gain >= margin ? best : null;
+  return options;
+}
+
+/** Compare the actual seven-unit formation, including the lost engine. */
+function aiReplacementPlan(
+  player:PlayerState,
+  offered:BoardMinionInstance,
+  margin=getAiStrategyProfile(player.id).replacementMargin,
+):{boardIndex:number;gain:number}|null{
+  let best:{boardIndex:number;gain:number}|null=null;
+  for(const option of aiReplacementOptions(player,offered)){
+    if(best===null||option.gain>best.gain)best={boardIndex:option.boardIndex,gain:option.gain};
+  }
+  return best!==null&&best.gain>=margin?best:null;
 }
 
 export function scoreMinionForAi(
@@ -22717,7 +22726,37 @@ function openSlotGrowthEngineOptions(player:PlayerState,source:BoardMinionInstan
   return {brannOptions,watcherOptions};
 }
 
-function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver): void {
+/** Records actual successful owned-card replacement sales and visible
+ * comparison scores; the growth loss is a heuristic, not realized stats. */
+export interface AiGrowthReplacementDiagnostic{
+  readonly profile:ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round:number;
+  readonly tier:number;
+  readonly healthWithArmor:number;
+  readonly sourceHasRecurringEngine:boolean;
+  readonly sourceTier:number;
+  readonly gain:number;
+  readonly growthLoss:number;
+  readonly alternativeGain:number|null;
+  readonly alternativeGrowthLoss:number|null;
+}
+type AiGrowthReplacementObserver=(observation:AiGrowthReplacementDiagnostic)=>void;
+
+function recurringRecruitGrowthSource(source:BoardMinionInstance):boolean{
+  return minionEffectSources(source).some(component=>{
+    const d=getMinionDefinition(component.definitionId);
+    return Boolean(d.endOfTurn||d.afterCardPlayed||d.afterCardAddedToHand||d.afterTavernSpellCast?.length||
+      d.afterFriendlyPlayed||d.afterFriendlySummoned&&!d.afterFriendlySummoned.combatOnly||
+      d.extraBattlecries||d.extraEndOfTurnTriggers);
+  });
+}
+function growthReplacementAlternative(player:PlayerState,options:readonly {boardIndex:number;gain:number;growthLoss:number}[],chosen:{boardIndex:number;gain:number;growthLoss:number}){
+  return options.filter(option=>option.boardIndex!==chosen.boardIndex&&option.gain>=0&&option.growthLoss<=2&&
+      !recurringRecruitGrowthSource(player.board[option.boardIndex]))
+    .sort((a,b)=>b.gain-a.gain||a.boardIndex-b.boardIndex)[0];
+}
+
+function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver): void {
   while (
     player.hand.length > 0 ||
     player.pendingSpellcraft.length > 0 ||
@@ -22790,7 +22829,20 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
       break;
     }
     if (action.kind === "replace") {
+      let replacementObservation:AiGrowthReplacementDiagnostic|undefined;
+      if(observeReplacement){
+        const options=aiReplacementOptions(player,action.source);
+        const chosen=options.find(option=>option.boardIndex===action.boardIndex);
+        if(chosen){
+          const source=player.board[action.boardIndex];
+          const alternative=growthReplacementAlternative(player,options,chosen);
+          replacementObservation=Object.freeze({profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
+            healthWithArmor:player.health+player.armor,sourceHasRecurringEngine:recurringRecruitGrowthSource(source),sourceTier:source.tier,
+            gain:chosen.gain,growthLoss:chosen.growthLoss,alternativeGain:alternative?.gain??null,alternativeGrowthLoss:alternative?.growthLoss??null});
+        }
+      }
       if (sellMinion(state, player, action.boardIndex)) {
+        if(replacementObservation)observeReplacement?.(replacementObservation);
         continue;
       }
       if (playBestAiTavernSpell(state, player, observeBlessing)) {
@@ -24563,12 +24615,12 @@ export interface AiRecruitStopDiagnostic {
   readonly costlessSpellWindow: "free" | "rewind" | null;
 }
 
-function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver): void {
+function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
   let actions = 0;
   let upgradedThisTurn = false;
-  playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth);
+  playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
   actions += sellAiMaturePatientScouts(state, player);
   actions += sellAiLossBonusMinions(state, player);
 
@@ -24614,7 +24666,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   let stoppedCostlessSpellWindow: AiRecruitStopDiagnostic["costlessSpellWindow"] = null;
   let stoppedLowGoldSpellWindow = false;
   while (actions < 50) {
-    playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth);
+    playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
     actions += sellAiMaturePatientScouts(state, player);
     actions += sellAiLossBonusMinions(state, player);
     if (actions >= 50) {
@@ -24765,7 +24817,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           buyMinion(state, player, magneticShopIndex)
         ) {
           actions += 1;
-          playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth);
+          playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
           continue;
         }
         const certifiedOffer = player.shop[shopIndex];
@@ -24777,7 +24829,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           // Sell triggers can fill the hand or otherwise mutate recruit state;
           // playAiHand can now replace safely without a partial sell-and-buy.
           actions += 1;
-          playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth);
+          playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
           continue;
         }
       }
@@ -24952,7 +25004,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     break;
   }
 
-  playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth);
+  playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
   sellAiMaturePatientScouts(state, player);
   sellAiLossBonusMinions(state, player);
   const bestRemainingIndex = bestShopIndex(player);
@@ -39463,6 +39515,22 @@ export function advanceHeadlessGameWithOpenSlotGrowthDiagnostics(
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       runAiRecruit(current,player,undefined,undefined,undefined,undefined,observe);
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Actual owned replacement sales, never an unsuccessful or trial sale. */
+export function advanceHeadlessGameWithGrowthReplacementDiagnostics(
+  state:GameState,observe:AiGrowthReplacementObserver,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player,undefined,undefined,undefined,undefined,undefined,observe);
       finishPlayerRecruit(current,player);
     });
   }else if(next.phase==="combat")beginNextRecruit(next);
