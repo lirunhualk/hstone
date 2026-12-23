@@ -13476,7 +13476,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v54：保留坚韧与新版辛多雷直射手；更新沙丘土著、巨饿冬鳍鱼人、生火专家、吵吵模组、义肢假手、废铁枪骑士和邪火咒龙（保留霜灯旅季规则）。
+              S15 渐进卡池 v55：加入雄斑虎、年轻的穆克拉，嗡鸣害虫、森林游虫退池；保留 v54 的九张新版随从与霜灯旅季规则。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>

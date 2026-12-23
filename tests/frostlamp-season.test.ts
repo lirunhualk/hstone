@@ -1,8 +1,9 @@
+import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
 import {
@@ -541,7 +542,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -568,12 +569,12 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V54_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V55_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
     const v53 = createGame(0x541, undefined, season, S15_V53_ROSTER_VERSION);
-    const v54 = createGame(0x541, undefined, season, LIVE_ROSTER_VERSION);
+    const v54 = createGame(0x541, undefined, season, S15_V54_ROSTER_VERSION);
     assert.deepEqual(Object.keys(v53.pool).filter((id) => !Object.hasOwn(v54.pool, id)).sort(), [...replaced].sort());
     assert.deepEqual(Object.keys(v54.pool).filter((id) => !Object.hasOwn(v53.pool, id)).sort(), [...activated].sort());
     assert.deepEqual(restoreSave(v53).pool, v53.pool);
@@ -599,7 +600,7 @@ test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters st
       return rest;
     };
     assert.deepEqual(effectOnly(next), effectOnly(old));
-    assert.equal(minionDefinitionsForSeason(FROSTLAMP_SEASON_ID, LIVE_ROSTER_VERSION).filter((card) => card.cardId === old.cardId).length, 1);
+    assert.equal(minionDefinitionsForSeason(FROSTLAMP_SEASON_ID, S15_V54_ROSTER_VERSION).filter((card) => card.cardId === old.cardId).length, 1);
     assert.equal(minionDefinitionsForSeason(FROSTLAMP_SEASON_ID, S15_V53_ROSTER_VERSION).find((card) => card.cardId === old.cardId)?.id, id);
   }
 });
@@ -706,4 +707,104 @@ test("v54 Winterfin retains its damage-triggered hand growth", () => {
   assert.deepEqual([retained.attack-target.attack,retained.health-target.health], [2,1]);
   assert.equal(settled.lastBattle?.events.filter((event) => event.type === "handBuff" &&
     event.actorInstanceId === winterfin.instanceId).length, 1);
+});
+
+test("S15 server bans are separate from client flags and old print identities", () => {
+  const ordinary = minionDefinitionsForSeason(FROSTLAMP_SEASON_ID, LIVE_ROSTER_VERSION);
+  for (const card of ordinary) {
+    assert.equal(isS15MigrationCandidateAvailable(card.cardId, "ordinary"), true);
+    assert.ok(!S15_SERVICE_AVAILABILITY.bans.some(ban => ban.cardId === card.cardId));
+  }
+  assert.equal(isS15MigrationCandidateAvailable("BG37_321", "ordinary"), false);
+  assert.equal(isS15MigrationCandidateAvailable("BG37_321_G", "ordinary"), false);
+  assert.equal(isS15MigrationCandidateAvailable("BG37_Giant_233", "timewarp"), false);
+  assert.equal(isS15MigrationCandidateAvailable("BG37_Giant_233_G", "timewarp"), false);
+  assert.equal(isS15MigrationCandidateAvailable("BG33_820", "ordinary"), true);
+});
+
+const V55_ALLEYCAT = "s15-BG_CFM_315";
+const V55_TABBYCAT = "s15-BG_CFM_315t";
+const V55_MUKLA = "s15-BG37_325";
+const V55_RETIRED = ["BG31_803", "BG31_801"];
+function eligibleBeastRotationState(id: string, version: typeof S15_V55_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION = S15_V55_ROSTER_VERSION): GameState {
+  for(let seed=0x55a00;seed<0x55b00;seed++) {
+    const state = createGame(seed,undefined,FROSTLAMP_SEASON_ID,version);
+    if(state.activeTribes.includes("beast") && state.pool[id]>0) return state;
+  }
+  throw new Error("beast fixture not found");
+}
+
+test("v55 rotates the two verified early Beasts, not the generated token or old save pools", () => {
+  for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
+    const prior = createGame(0x541, undefined, season, S15_V54_ROSTER_VERSION);
+    const current = createGame(0x541, undefined, season, S15_V55_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(prior.pool).filter(id => !Object.hasOwn(current.pool, id)).sort(), [...V55_RETIRED].sort());
+    assert.deepEqual(Object.keys(current.pool).filter(id => !Object.hasOwn(prior.pool, id)).sort(), [V55_ALLEYCAT,V55_MUKLA].sort());
+    assert.deepEqual(restoreSave(prior).pool, prior.pool);
+    assert.deepEqual(restoreSave(current).pool, current.pool);
+    assert.ok(!Object.hasOwn(current.pool, V55_TABBYCAT));
+    for (const id of [...V55_RETIRED,V55_TABBYCAT]) {
+      const invalid = structuredClone(current);
+      invalid.pool[id] = 1;
+      assert.equal(normalizePersistedGameState(invalid), null);
+    }
+    const oldInvalid = structuredClone(prior);
+    oldInvalid.pool[V55_ALLEYCAT] = 1;
+    assert.equal(normalizePersistedGameState(oldInvalid), null);
+  }
+});
+
+test("v55 Alleycat summons the exact normal or golden Tabbycat without adding it to the pool", () => {
+  for (const n of [1,3]) {
+    let state = buyCopies(eligibleBeastRotationState(V55_ALLEYCAT), V55_ALLEYCAT, n);
+    const tiger = state.players[0].hand[0];
+    assert.ok(tiger.kind === "minion");
+    assert.equal(tiger.cardId, n===3 ? "TB_BaconUps_093" : "BG_CFM_315");
+    state = playMinion(state, V55_ALLEYCAT);
+    const tokens = state.players[0].board.filter(card => card.definitionId === V55_TABBYCAT);
+    assert.equal(tokens.length,1);
+    assert.deepEqual([tokens[0].attack,tokens[0].health,tokens[0].golden,tokens[0].cardId,tokens[0].poolCopies],
+      n===3 ? [2,2,true,"TB_BaconUps_093t",0] : [1,1,false,"BG_CFM_315t",0]);
+    assert.ok(!Object.hasOwn(state.pool,V55_TABBYCAT));
+    const reloaded = restoreSave(state);
+    const identity = (board: typeof state.players[0]["board"]) => board.map(card =>
+      [card.instanceId,card.definitionId,card.cardId,card.attack,card.health,card.golden,card.poolCopies]);
+    assert.deepEqual(identity(reloaded.players[0].board), identity(state.players[0].board));
+    // Earlier saves may still use the old token identity, but not a future print.
+    const invalid = eligibleBeastRotationState(V55_RETIRED[0], S15_V54_ROSTER_VERSION);
+    invalid.players[0].board.push(structuredClone(tokens[0]));
+    assert.equal(normalizePersistedGameState(invalid), null);
+  }
+});
+
+test("v55 young Mukla only recruits at two stars and produces exact bananas", () => {
+  let state = refreshOnly(eligibleBeastRotationState(V55_MUKLA), V55_MUKLA, 3, 1);
+  assert.equal(state.players[0].shop.length,0);
+  for (const n of [1,3]) {
+    state = buyCopies(eligibleBeastRotationState(V55_MUKLA), V55_MUKLA, n);
+    const mukla = state.players[0].hand[0];
+    assert.ok(mukla.kind === "minion");
+    assert.deepEqual([mukla.cardId,mukla.attack,mukla.health,mukla.tier],
+      n===3 ? ["BG37_325_G",2,2,2] : ["BG37_325",1,1,2]);
+    state = playMinion(state, V55_MUKLA);
+    const bananas = state.players[0].hand.filter(card => card.definitionId === "tavern-spell-tavern-dish-banana");
+    assert.equal(bananas.length,n===3?4:2);
+    const target = state.players[0].board.find(card => card.definitionId === V55_MUKLA)!;
+    state = gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:bananas[0].instanceId,targetInstanceId:target.instanceId});
+    const buffed = state.players[0].board.find(card => card.definitionId === V55_MUKLA)!;
+    assert.deepEqual([buffed.attack,buffed.health],[target.attack+2,target.health+2]);
+    assert.equal(restoreSave(state).contentVersion,S15_V55_ROSTER_VERSION);
+  }
+});
+
+test("v54 retired Beast may still appear on board and frozen shop", () => {
+  let state = buyCopies(eligibleBeastRotationState(V55_RETIRED[0],S15_V54_ROSTER_VERSION),V55_RETIRED[0]);
+  state = playMinion(state,V55_RETIRED[0]);
+  state = refreshOnly(state,V55_RETIRED[1],2,2);
+  state = gameReducer(state,{type:"TOGGLE_FREEZE"});
+  const restored = restoreSave(state);
+  assert.equal(restored.contentVersion,S15_V54_ROSTER_VERSION);
+  assert.equal(restored.players[0].board[0].definitionId,V55_RETIRED[0]);
+  assert.equal(restored.players[0].shop[0].definitionId,V55_RETIRED[1]);
+  assert.equal(restored.players[0].frozen,true);
 });

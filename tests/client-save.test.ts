@@ -6,9 +6,9 @@ import {
   persistedGalakrondDiscoverMatchesPlayer,
   persistedSecretChoiceMatchesPlayer,
 } from "../lib/game/client-save.ts";
-import { ACTIVE_GAME_SAVE_KEY, LEGACY_GAME_SAVE_KEY, V53_GAME_SAVE_KEY, readGameSave, writeGameSave } from "../lib/game/client-save-storage.ts";
+import { ACTIVE_GAME_SAVE_KEY, LEGACY_GAME_SAVE_KEY, V53_GAME_SAVE_KEY, V54_GAME_SAVE_KEY, readGameSave, writeGameSave } from "../lib/game/client-save-storage.ts";
 import { FROSTLAMP_SEASON_ID } from "../lib/game/frostlamp-season.ts";
-import { LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, LIVE_MINION_DEFINITIONS } from "../lib/game/content.ts";
+import { LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, LIVE_MINION_DEFINITIONS } from "../lib/game/content.ts";
 import {
   createGame,
   gameReducer,
@@ -263,4 +263,21 @@ test("v54 storage restores the v53 key and isolates new games from older-client 
   const resumed = readGameSave(storage, validGame);
   assert.equal(resumed.game?.contentVersion, LIVE_ROSTER_VERSION);
   assert.deepEqual(resumed.game?.pool, live.pool);
+});
+
+test("v55 storage restores the v54 read-only fallback and isolates the current key", () => {
+  const storage = mockStorage();
+  const prior = createGame(0x541, undefined, FROSTLAMP_SEASON_ID, S15_V54_ROSTER_VERSION);
+  const bytes = JSON.stringify(prior);
+  storage.write(V54_GAME_SAVE_KEY,bytes);
+  const loaded = readGameSave(storage,validGame);
+  assert.equal(loaded.game?.contentVersion,S15_V54_ROSTER_VERSION);
+  assert.ok(loaded.game && writeGameSave(storage,loaded.game,loaded.canWrite));
+  assert.equal(storage.read(V54_GAME_SAVE_KEY),bytes);
+  const current = createGame(0x541,undefined,FROSTLAMP_SEASON_ID,LIVE_ROSTER_VERSION);
+  assert.ok(writeGameSave(storage,current,true));
+  const liveRaw=storage.read(ACTIVE_GAME_SAVE_KEY);
+  storage.map.delete(V54_GAME_SAVE_KEY);
+  assert.equal(storage.read(ACTIVE_GAME_SAVE_KEY),liveRaw);
+  assert.deepEqual(readGameSave(storage,validGame).game?.pool,current.pool);
 });

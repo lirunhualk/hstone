@@ -2628,7 +2628,8 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const rotation = isS15RotationRosterVersion(value.contentVersion);
   const eligibility = rosterRotationEligibility(value.contentVersion);
   const excluded = new Set(eligibility.excluded);
-  if (isRecord(pool) && Object.keys(pool).some((id) => excluded.has(id))) return false;
+  const poolExcluded = new Set(eligibility.poolExcluded);
+  if (isRecord(pool) && Object.keys(pool).some((id) => poolExcluded.has(id))) return false;
   if (rotation) {
     if (!isRecord(pool)) return false;
     for (const id of eligibility.required) {
