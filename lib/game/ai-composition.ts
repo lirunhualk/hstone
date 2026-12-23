@@ -56,7 +56,7 @@ function counter(minion: BoardMinionInstance, key: string): number {
 
 function keywordCount(minion: BoardMinionInstance): number {
   return [minion.taunt, minion.divineShield, minion.reborn, minion.stealth,
-    minion.venomous, minion.windfury].filter(Boolean).length;
+    minion.venomous, minion.windfury, minion.resilient].filter(Boolean).length;
 }
 
 function endTurnRepetitions(player: PlayerState, board: readonly BoardMinionInstance[]): number {

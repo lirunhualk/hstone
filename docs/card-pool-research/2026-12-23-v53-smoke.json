@@ -1,0 +1,100 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v53",
+    "poolHash": "06ac7dbc6ae9938a5fa9a19708fc1a6d2ef3e70ac7868e1493518b2bd2c5f700",
+    "initialHealth": 40
+  },
+  "startSeed": 98300001,
+  "seeds": 12,
+  "completed": 12,
+  "truncated": 0,
+  "steps": 440,
+  "perProfile": {
+    "balanced": {
+      "s15-BG37_005": {
+        "shop": 13,
+        "board": 27,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 15,
+        "board": 13,
+        "hand": 0
+      }
+    },
+    "magnetic": {
+      "s15-BG37_005": {
+        "shop": 3,
+        "board": 6,
+        "hand": 13
+      },
+      "s15-BG25_016": {
+        "shop": 10,
+        "board": 0,
+        "hand": 0
+      }
+    },
+    "tempo": {
+      "s15-BG37_005": {
+        "shop": 8,
+        "board": 25,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 3,
+        "board": 13,
+        "hand": 0
+      }
+    },
+    "triple": {
+      "s15-BG37_005": {
+        "shop": 21,
+        "board": 25,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 5,
+        "board": 0,
+        "hand": 0
+      }
+    },
+    "powerLevel": {
+      "s15-BG37_005": {
+        "shop": 9,
+        "board": 8,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 10,
+        "board": 0,
+        "hand": 0
+      }
+    },
+    "economy": {
+      "s15-BG37_005": {
+        "shop": 4,
+        "board": 27,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 10,
+        "board": 31,
+        "hand": 0
+      }
+    },
+    "deathrattle": {
+      "s15-BG37_005": {
+        "shop": 4,
+        "board": 0,
+        "hand": 0
+      },
+      "s15-BG25_016": {
+        "shop": 2,
+        "board": 2,
+        "hand": 0
+      }
+    }
+  }
+}

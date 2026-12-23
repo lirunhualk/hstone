@@ -13,6 +13,7 @@ import {
   type AiLateGameBenchmarkReport,
 } from "../scripts/benchmark-ai-late-game.ts";
 
+import { LIVE_ROSTER_VERSION } from "../lib/game/content.ts";
 import { advanceHeadlessGame, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
 import { withAiPolicyGenerationOverrides } from "../lib/game/ai.ts";
 import { FROSTLAMP_SEASON_ID, FROSTLAMP_KINDLING_SPELL_ID } from "../lib/game/frostlamp-season.ts";
@@ -169,7 +170,7 @@ test("two balanced seats in one seed do not inflate the profile sample count", (
 
 test("production lane matches the browser Frostlamp lobby and preserves the legacy default", () => {
   const seed = 98_101_001;
-  const interactive = createLobbyGame(seed, undefined, FROSTLAMP_SEASON_ID);
+  const interactive = createLobbyGame(seed, undefined, FROSTLAMP_SEASON_ID, LIVE_ROSTER_VERSION);
   const offer = interactive.pendingInteraction;
   assert.ok(offer?.kind === "heroChoice");
   for (const player of interactive.players) player.isHuman = false;

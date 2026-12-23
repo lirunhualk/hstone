@@ -2,6 +2,7 @@
 // 24's built-in type stripping as well as by the app's Vite bundler.
 import {
   CURRENT_ROSTER_VERSION,
+  type PlayableRosterVersion,
   MINION_DEFINITIONS,
   TIMEWARP_COST_TWO_MINION_DEFINITIONS,
   TIER_SEVEN_MINION_DEFINITIONS,
@@ -1966,7 +1967,7 @@ function addRandomGeneratedMinionAtTier(
   if (player.hand.length >= MAX_HAND_SIZE) {
     return false;
   }
-  const candidates = minionDefinitionsForSeason(state.season).filter(
+  const candidates = minionDefinitionsForSeason(state.season, state.contentVersion).filter(
     (definition) =>
       definition.tier === tier &&
       definitionIsAvailable(definition, state.activeTribes),
@@ -2008,7 +2009,7 @@ function addRandomGoldenGeneratedMinionAtTier(
   player: PlayerState,
   tier: TavernTier,
 ): boolean {
-  const candidates = minionDefinitionsForSeason(state.season).filter(
+  const candidates = minionDefinitionsForSeason(state.season, state.contentVersion).filter(
     (candidate) =>
       candidate.tier === tier &&
       definitionIsAvailable(candidate, state.activeTribes),
@@ -2622,6 +2623,7 @@ function hasPutricideTransferableComponentEffect(
     definition.divineShield === true ||
     definition.reborn === true ||
     definition.stealth === true ||
+    definition.resilient === true ||
     definition.poisonous === true ||
     definition.venomous === true ||
     definition.windfury === true ||
@@ -2648,7 +2650,7 @@ function createPutricideComponentOptions(
   player: PlayerState,
   componentSet: PutricideComponentSet,
 ): BoardMinionInstance[] {
-  const allCandidates = minionDefinitionsForSeason(state.season).filter((definition) =>
+  const allCandidates = minionDefinitionsForSeason(state.season, state.contentVersion).filter((definition) =>
     isPutricideComponentDefinition(definition, player),
   );
   const preferred = allCandidates.filter((definition) =>
@@ -2746,6 +2748,7 @@ function createPutricideCustomUndead(
   creation.divineShield = first.divineShield || second.divineShield;
   creation.reborn = first.reborn || second.reborn;
   creation.stealth = first.stealth || second.stealth;
+  if (first.resilient || second.resilient) creation.resilient = true;
   creation.poisonous = first.poisonous || second.poisonous;
   creation.venomous = first.venomous || second.venomous;
   creation.windfury = first.windfury || second.windfury;
@@ -4490,7 +4493,7 @@ function enableTavernSpecialAvailability(state: GameState): void {
   ) {
     return;
   }
-  for (const definition of minionDefinitionsForSeason(state.season)) {
+  for (const definition of minionDefinitionsForSeason(state.season, state.contentVersion)) {
     if (
       definition.tier !== 7 &&
       !definitionIsAvailable(definition, previousActiveTribes) &&
@@ -4563,7 +4566,7 @@ function beginHerosCallForLobby(
   state: GameState,
   human: PlayerState,
 ): boolean {
-  const candidates = minionDefinitionsForSeason(state.season).filter(
+  const candidates = minionDefinitionsForSeason(state.season, state.contentVersion).filter(
     (definition) =>
       definition.tier === 6 &&
       definitionIsAvailable(definition, state.activeTribes),
@@ -6453,7 +6456,7 @@ function drawMatchingFromPool(
     definition: (typeof MINION_DEFINITIONS)[number],
   ) => boolean,
 ): BoardMinionInstance | null {
-  const eligible = minionDefinitionsForSeason(state.season).filter(
+  const eligible = minionDefinitionsForSeason(state.season, state.contentVersion).filter(
     (definition) =>
       definitionIsAvailableFromSharedPool(state, definition) &&
       definition.tier <= tavernTier &&
@@ -6683,7 +6686,7 @@ function reserveDiscoverOptions(
     }
     return options;
   }
-  const candidates = minionDefinitionsForSeason(state.season).filter((definition) => {
+  const candidates = minionDefinitionsForSeason(state.season, state.contentVersion).filter((definition) => {
     if (
       !definitionIsAvailableFromSharedPool(state, definition) ||
       (state.pool[definition.id] ?? 0) <= 0
@@ -9517,7 +9520,7 @@ function generatedMinionDefinitions(
   state: GameState,
   effect: SummonRandomMinionEffect,
 ): (typeof MINION_DEFINITIONS)[number][] {
-  return minionDefinitionsForSeason(state.season).filter(
+  return minionDefinitionsForSeason(state.season, state.contentVersion).filter(
     (definition) =>
       definitionIsAvailable(definition, state.activeTribes) &&
       definitionHasTribe(definition, effect.filter.tribe),
@@ -10465,7 +10468,7 @@ function applyRecruitSummonTriggers(
     ) {
       continue;
     }
-    const candidates = minionDefinitionsForSeason(state.season).filter(
+    const candidates = minionDefinitionsForSeason(state.season, state.contentVersion).filter(
       (candidate) =>
         candidate.tier <= player.tavernTier &&
         definitionIsAvailable(candidate, state.activeTribes) &&
@@ -11213,6 +11216,7 @@ function bonusKeywordCount(minion: BoardMinionInstance): number {
     minion.divineShield,
     minion.reborn,
     minion.stealth === true,
+    minion.resilient === true,
     minion.taunt,
     minion.venomous,
     minion.windfury,
@@ -12320,6 +12324,7 @@ function resolveTriples(
       golden.stealth =
         definition.stealth === true ||
         consumed.some((minion) => minion.stealth === true);
+      if (definition.resilient || consumed.some((minion) => minion.resilient)) golden.resilient = true;
       golden.poisonous =
         definition.poisonous === true ||
         consumed.some((minion) => minion.poisonous);
@@ -14177,6 +14182,7 @@ function applyMagneticSourceToHost(
   if (source.stealth === true) {
     target.stealth = true;
   }
+  if (source.resilient === true) target.resilient = true;
   target.poisonous ||= source.poisonous;
   const hasPermanentVenomous =
     (target.venomous && target.temporaryVenomous !== true) ||
@@ -16473,7 +16479,7 @@ function specialRefreshDefinitions(
   minimumTier: MinionTier,
   matches: (definition: LiveMinionDefinition) => boolean,
 ): LiveMinionDefinition[] {
-  return minionDefinitionsForSeason(state.season).filter(
+  return minionDefinitionsForSeason(state.season, state.contentVersion).filter(
     (definition) =>
       definition.collectible !== false &&
       definitionIsAvailable(definition, state.activeTribes) &&
@@ -23481,7 +23487,7 @@ function shouldUpgradeAiTavernWithResidual(
   const choice = resolveAiResidualMacroChoice(player.id, {
     contextVersion: AI_RESIDUAL_CONTEXT_VERSION,
     kind: "upgrade",
-    contentVersion: CURRENT_ROSTER_VERSION,
+    contentVersion: state.contentVersion,
     policyVersion: AI_POLICY_VERSION,
     profileId: profile.id,
     round: state.round,
@@ -24585,7 +24591,7 @@ function runAiRecruit(state: GameState, player: PlayerState): void {
         resolveAiResidualMacroChoice(player.id, {
           contextVersion: AI_RESIDUAL_CONTEXT_VERSION,
           kind: "refresh",
-          contentVersion: CURRENT_ROSTER_VERSION,
+          contentVersion: state.contentVersion,
           policyVersion: AI_POLICY_VERSION,
           profileId: profile.id,
           round: state.round,
@@ -24727,7 +24733,7 @@ function runAiRecruit(state: GameState, player: PlayerState): void {
       resolveAiResidualMacroChoice(player.id, {
         contextVersion: AI_RESIDUAL_CONTEXT_VERSION,
         kind: "freeze",
-        contentVersion: CURRENT_ROSTER_VERSION,
+        contentVersion: state.contentVersion,
         policyVersion: AI_POLICY_VERSION,
         profileId: profile.id,
         round: state.round,
@@ -24852,6 +24858,7 @@ type CombatBonusKeyword =
   | "divineShield"
   | "reborn"
   | "stealth"
+  | "resilient"
   | "taunt"
   | "venomous"
   | "windfury";
@@ -25250,7 +25257,7 @@ function resolveFriendlyDiedHeroSecrets(
       if (rejectCombatSummonForFullBoard(context, death.ownerId)) {
         continue;
       }
-      const candidates = minionDefinitionsForSeason(context.state.season).filter(
+      const candidates = minionDefinitionsForSeason(context.state.season, context.state.contentVersion).filter(
         (candidate) =>
           definitionIsAvailable(candidate, context.state.activeTribes) &&
           candidate.tier === death.minion.tier,
@@ -31565,6 +31572,7 @@ function applyCombatMagneticSourceToHost(
   if (magnetic.divineShield) keywords.push("divineShield");
   if (magnetic.reborn) keywords.push("reborn");
   if (magnetic.stealth) keywords.push("stealth");
+  if (magnetic.resilient) keywords.push("resilient");
   if (magnetic.taunt) keywords.push("taunt");
   if (magnetic.venomous) keywords.push("venomous");
   if (magnetic.windfury) keywords.push("windfury");
@@ -34053,7 +34061,7 @@ function gainRandomGeneratedMinionFromTrinket(
     return;
   }
 
-  const candidates = minionDefinitionsForSeason(context.state.season).filter(
+  const candidates = minionDefinitionsForSeason(context.state.season, context.state.contentVersion).filter(
     (definition) =>
       definitionIsAvailable(definition, context.state.activeTribes) &&
       matches(definition, owner),
@@ -35711,7 +35719,7 @@ function resolveOneDeathrattle(
             );
           }
         } else if (effect.kind === "summonRandomDeathrattle") {
-          const candidates = minionDefinitionsForSeason(context.state.season).filter(
+          const candidates = minionDefinitionsForSeason(context.state.season, context.state.contentVersion).filter(
             (candidate) =>
               definitionIsAvailable(
                 candidate,
@@ -37122,7 +37130,7 @@ function applyStartOfCombatHeroPowers(
     }
     if (playerHasHeroPower(owner, "combatSummonCurrentTier")) {
       const tier = owner.tavernTier;
-      const candidates = minionDefinitionsForSeason(context.state.season).filter(
+      const candidates = minionDefinitionsForSeason(context.state.season, context.state.contentVersion).filter(
         (definition) =>
           definition.tier === tier &&
           definitionIsAvailable(definition, context.state.activeTribes),
@@ -38865,6 +38873,7 @@ export function createGame(
   seed?: number,
   initialHealth = DEFAULT_INITIAL_HEALTH,
   season?: GameState["season"],
+  rosterVersion: PlayableRosterVersion = CURRENT_ROSTER_VERSION,
 ): GameState {
   const normalizedSeed = normalizeSeed(seed);
   const normalizedInitialHealth = normalizeInitialHealth(initialHealth);
@@ -38965,7 +38974,7 @@ export function createGame(
   const spellPool: Record<string, number> = {};
   const state: GameState = {
     version: 11,
-    contentVersion: CURRENT_ROSTER_VERSION,
+    contentVersion: rosterVersion,
     ...(season === undefined ? {} : { season }),
     initialHealth: normalizedInitialHealth,
     lobbySystemsEnabled: false,
@@ -38994,7 +39003,7 @@ export function createGame(
   state.activeTribes = LOBBY_TRIBES.filter((tribe) =>
     chosenTribes.has(tribe),
   );
-  for (const definition of minionDefinitionsForSeason(state.season)) {
+  for (const definition of minionDefinitionsForSeason(state.season, state.contentVersion)) {
     pool[definition.id] =
       definition.tier !== 7 &&
       definitionIsAvailable(definition, state.activeTribes)
@@ -39460,8 +39469,9 @@ export function createLobbyGame(
   seed?: number,
   initialHealth = DEFAULT_INITIAL_HEALTH,
   season?: GameState["season"],
+  rosterVersion: PlayableRosterVersion = CURRENT_ROSTER_VERSION,
 ): GameState {
-  const state = createGame(seed, initialHealth, season);
+  const state = createGame(seed, initialHealth, season, rosterVersion);
   state.lobbySystemsEnabled = true;
 
   const events = [...PLAYABLE_SYSTEM_EVENT_DEFINITIONS];
@@ -39530,8 +39540,9 @@ export function createHeadlessLobbyGame(
   seed?: number,
   initialHealth = DEFAULT_INITIAL_HEALTH,
   season?: GameState["season"],
+  rosterVersion: PlayableRosterVersion = CURRENT_ROSTER_VERSION,
 ): GameState {
-  const state = createLobbyGame(seed, initialHealth, season);
+  const state = createLobbyGame(seed, initialHealth, season, rosterVersion);
   const offer = state.pendingInteraction;
   if (
     offer?.kind !== "heroChoice" ||

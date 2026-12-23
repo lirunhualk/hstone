@@ -123,6 +123,7 @@ function minionVisiblePower(
   const utility =
     (minion.taunt ? 0.7 : 0) +
     (minion.stealth ? 0.5 : 0) +
+    (minion.resilient ? Math.max(1, minion.health * 0.35) : 0) +
     (minion.golden ? 1.5 : 0) +
     minion.tier * profile.highTierBonus * 0.35 +
     (definition?.battlecry ? profile.battlecryBonus : 0) +

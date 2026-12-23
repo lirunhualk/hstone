@@ -6,7 +6,9 @@ import {
   persistedGalakrondDiscoverMatchesPlayer,
   persistedSecretChoiceMatchesPlayer,
 } from "../lib/game/client-save.ts";
-import { LIVE_MINION_DEFINITIONS } from "../lib/game/content.ts";
+import { ACTIVE_GAME_SAVE_KEY, LEGACY_GAME_SAVE_KEY, readGameSave, writeGameSave } from "../lib/game/client-save-storage.ts";
+import { FROSTLAMP_SEASON_ID } from "../lib/game/frostlamp-season.ts";
+import { LIVE_ROSTER_VERSION, LIVE_MINION_DEFINITIONS } from "../lib/game/content.ts";
 import {
   createGame,
   gameReducer,
@@ -188,4 +190,56 @@ test("Galakrond save validation rejects the wrong source, filter, or target zone
     ),
     false,
   );
+});
+
+
+function mockStorage() {
+  const map = new Map<string, string>();
+  return { map, read: (key: string) => map.get(key) ?? null, write: (key: string, value: string) => { map.set(key, value); return true; } };
+}
+const validGame = (value: unknown): value is GameState =>
+  typeof value === "object" && value !== null && "version" in value && value.version === 11;
+
+test("rotated browser saves restore v52 classic and seasonal bytes without changing rollback key", () => {
+  for (const season of [undefined, FROSTLAMP_SEASON_ID]) {
+    const storage = mockStorage();
+    const old = createGame(0x981405, undefined, season);
+    old.round = 5;
+    const oldRaw = JSON.stringify(old);
+    storage.write(LEGACY_GAME_SAVE_KEY, oldRaw);
+    const restored = readGameSave(storage, validGame);
+    assert.ok(restored.game);
+    assert.equal(restored.game.round, 5);
+    assert.equal(restored.game.season, season);
+    assert.deepEqual(restored.game.pool, old.pool);
+    assert.equal(writeGameSave(storage, restored.game, restored.canWrite), true);
+    assert.equal(storage.read(LEGACY_GAME_SAVE_KEY), oldRaw);
+    const live = createGame(0x981405, undefined, season, LIVE_ROSTER_VERSION);
+    assert.equal(writeGameSave(storage, live, true), true);
+    const newRaw = storage.read(ACTIVE_GAME_SAVE_KEY);
+    // A pre-rotation client can remove or overwrite only its own key.
+    storage.map.delete(LEGACY_GAME_SAVE_KEY);
+    assert.equal(storage.read(ACTIVE_GAME_SAVE_KEY), newRaw);
+    const resumed = readGameSave(storage, validGame);
+    assert.equal(resumed.game?.contentVersion, LIVE_ROSTER_VERSION);
+    assert.deepEqual(resumed.game?.pool, live.pool);
+  }
+});
+
+test("rejected active storage is retained, and an unwritable recovery copy blocks overwrite", () => {
+  const storage = mockStorage();
+  const invalid = '{"future":true}';
+  storage.write(ACTIVE_GAME_SAVE_KEY, invalid);
+  const old = createGame(0x981406);
+  storage.write(LEGACY_GAME_SAVE_KEY, JSON.stringify(old));
+  const failed = readGameSave({ ...storage, write: () => false }, validGame);
+  assert.ok(failed.game);
+  assert.equal(failed.canWrite, false);
+  assert.equal(writeGameSave(storage, old, failed.canWrite), false);
+  assert.equal(storage.read(ACTIVE_GAME_SAVE_KEY), invalid);
+  const recovered = readGameSave(storage, validGame);
+  assert.ok(recovered.game && recovered.canWrite);
+  assert.equal(storage.read(ACTIVE_GAME_SAVE_KEY + ".recovery.0"), invalid);
+  assert.ok(writeGameSave(storage, recovered.game, recovered.canWrite));
+  assert.equal(storage.read(ACTIVE_GAME_SAVE_KEY + ".recovery.0"), invalid);
 });

@@ -2253,11 +2253,11 @@ test("AI values Maelstrom only when a combat Tavern Spell source is present", ()
 });
 
 
-test("S15 Hardy Felhound is staged with verified identities and excluded from legacy and Frostlamp", () => {
+test("S15 Hardy Felhound has verified identities and is excluded from pinned legacy and Frostlamp", () => {
   const dog = getMinionDefinition("s15-BG37_005");
   assert.deepEqual([dog.cardId, dog.goldenCardId, dog.tier, dog.attack, dog.health, dog.resilient],
     ["BG37_005", "BG37_005_G", 2, 2, 4, true]);
-  assert.equal(dog.collectible, false);
+  assert.equal(dog.collectible, true);
   const tech = getMinionDefinition("s15-BG25_016");
   const old = getMinionDefinition("BG25_016");
   assert.notEqual(tech.id, old.id);

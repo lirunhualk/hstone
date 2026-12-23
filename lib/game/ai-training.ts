@@ -1,3 +1,4 @@
+import { LIVE_ROSTER_VERSION } from "./content.ts";
 import {
   getHumanScoutingReport,
   getPublicLastRoundResult,
@@ -24,6 +25,7 @@ import type {
 } from "./types.ts";
 
 export const AI_TRAINING_OBSERVATION_VERSION = 5 as const;
+export const AI_TRAINING_ROTATION_OBSERVATION_VERSION = 6 as const;
 
 export type DeepReadonly<T> = T extends readonly (infer Item)[]
   ? readonly DeepReadonly<Item>[]
@@ -81,6 +83,8 @@ export interface AiTrainingMinionObservation {
   divineShield: boolean;
   reborn: boolean;
   stealth: boolean;
+  /** Present only for versioned Resilient cards; legacy observations stay byte-identical. */
+  resilient?: boolean;
   poisonous: boolean;
   venomous: boolean;
   windfury: boolean;
@@ -409,7 +413,7 @@ export interface AiTrainingScoutingObservation {
 }
 
 export interface AiTrainingObservation {
-  schemaVersion: typeof AI_TRAINING_OBSERVATION_VERSION;
+  schemaVersion: typeof AI_TRAINING_OBSERVATION_VERSION | typeof AI_TRAINING_ROTATION_OBSERVATION_VERSION;
   controlledSeat: number;
   public: AiTrainingPublicObservation;
   own: AiTrainingRecruitObservation;
@@ -442,7 +446,6 @@ export type AiTrainingMinionStateCoverage = AssertNever<
     | "deathlyStrikerCreatorIds"
     | "suppressedBloodGemAttack"
     | "suppressedBloodGemHealth"
-    | "resilient" // Staged-only S15 keyword; require a new observation schema before activation.
   >
 >;
 
@@ -523,6 +526,7 @@ function observeMinion(
     divineShield: minion.divineShield,
     reborn: minion.reborn,
     stealth: minion.stealth ?? false,
+    ...(minion.resilient === undefined ? {} : { resilient: minion.resilient }),
     poisonous: minion.poisonous,
     venomous: minion.venomous,
     windfury: minion.windfury,
@@ -1148,7 +1152,8 @@ export function createAiTrainingObservation(
   }
   const player = state.players[controlledSeat];
   const observation: AiTrainingObservation = {
-    schemaVersion: AI_TRAINING_OBSERVATION_VERSION,
+    schemaVersion: state.contentVersion === LIVE_ROSTER_VERSION
+      ? AI_TRAINING_ROTATION_OBSERVATION_VERSION : AI_TRAINING_OBSERVATION_VERSION,
     controlledSeat,
     public: {
       gameStateVersion: state.version,

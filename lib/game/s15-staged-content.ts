@@ -2,9 +2,8 @@ import type { MinionDefinition } from "./types.ts";
 
 /**
  * Completed individual rules for future official 37.2.2 Season 15.
- * Registered under version-specific identities for isolated regression
- * fixtures only. Nothing here belongs to the live Frostlamp/legacy pools.
- * Do not flip collectible until a separately tested official ruleset exists.
+ * Registered under version-specific identities. The versioned live rotation
+ * explicitly opts them into recruitment; legacy rosters remain pinned.
  */
 export const S15_STAGED_MINION_DEFINITIONS = Object.freeze<readonly MinionDefinition[]>([
   {

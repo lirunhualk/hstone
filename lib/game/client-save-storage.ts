@@ -1,0 +1,61 @@
+import { normalizePersistedGameState } from "./save.ts";
+import type { GameState } from "./types.ts";
+
+/** An old deployed client only knows the original v11 key. Keep it intact
+ * and keep rotated matches in a different namespace, including on rollback. */
+export const ACTIVE_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotation";
+export const LEGACY_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11";
+export const GAME_SAVE_READ_KEYS = [
+  ACTIVE_GAME_SAVE_KEY,
+  LEGACY_GAME_SAVE_KEY,
+  ...[10, 9, 8, 7, 6, 5].map((version) => `hearthstone-battlegrounds-local.save.v${version}`),
+] as const;
+
+interface GameSaveStorage {
+  read(key: string): string | null;
+  write(key: string, value: string): boolean;
+}
+
+/** Never delete a rejected game. Before the new active key is overwritten,
+ * retain its exact original bytes under a distinct recovery key. If storage
+ * is full or blocked, do not allow an overwrite. Older keys are read-only. */
+export function readGameSave(
+  storage: GameSaveStorage,
+  validate: (value: unknown) => value is GameState,
+): { game: GameState | null; canWrite: boolean } {
+  let canWrite = true;
+  for (const key of GAME_SAVE_READ_KEYS) {
+    const raw = storage.read(key);
+    if (raw === null) continue;
+    try {
+      const state = normalizePersistedGameState(JSON.parse(raw));
+      if (validate(state)) return { game: state, canWrite };
+    } catch {
+      // Preserve the original bytes below; a malformed save is not disposable.
+    }
+    if (key === ACTIVE_GAME_SAVE_KEY) {
+      canWrite = false;
+      for (let i = 0; i < 100; i += 1) {
+        const recoveryKey = `${key}.recovery.${i}`;
+        const previous = storage.read(recoveryKey);
+        if (previous === raw) {
+          canWrite = true;
+          break;
+        }
+        if (previous === null) {
+          canWrite = storage.write(recoveryKey, raw);
+          break;
+        }
+      }
+    }
+  }
+  return { game: null, canWrite };
+}
+
+export function writeGameSave(
+  storage: GameSaveStorage,
+  game: GameState,
+  canWrite: boolean,
+): boolean {
+  return canWrite && storage.write(ACTIVE_GAME_SAVE_KEY, JSON.stringify(game));
+}

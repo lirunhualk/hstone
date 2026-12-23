@@ -16,7 +16,14 @@ import {
 import { FULLY_SUPPORTED_TIMEWARP_CARD_IDS, TIMEWARP_RULE_OVERRIDES } from "./timewarp.ts";
 import type { MinionDefinition, Tribe } from "./types.ts";
 
+/** Pinned legacy rules for restored games and reproducible historical tests. */
 export const CURRENT_ROSTER_VERSION = "battlegrounds-36.0.3-247416-v52";
+/** Current player-facing incremental rotation; retains Frostlamp's systems. */
+export const LIVE_ROSTER_VERSION = "battlegrounds-36.0.3-247416-s15-mix-v53";
+export type PlayableRosterVersion = typeof CURRENT_ROSTER_VERSION | typeof LIVE_ROSTER_VERSION;
+export function isPlayableRosterVersion(value: unknown): value is PlayableRosterVersion {
+  return value === CURRENT_ROSTER_VERSION || value === LIVE_ROSTER_VERSION;
+}
 /** Compatibility alias for existing save and engine imports. */
 export const CLASSIC_ROSTER_VERSION = CURRENT_ROSTER_VERSION;
 
@@ -4663,9 +4670,26 @@ const FROSTLAMP_V1_ROSTER = Object.freeze([
   ...FROSTLAMP_V1_MINION_DEFINITIONS,
 ]);
 
+const LIVE_ROTATION = Object.freeze(S15_STAGED_MINION_DEFINITIONS.map((definition) => ({
+  ...definition, collectible: true,
+})));
+
+function rotateS15Batch(roster: readonly MinionDefinition[]): readonly MinionDefinition[] {
+  return Object.freeze([...roster.filter(({ id }) => id !== "BG25_016"), ...LIVE_ROTATION]);
+}
+const LIVE_CLASSIC_ROSTER = rotateS15Batch(MINION_DEFINITIONS);
+const LIVE_FROSTLAMP_ROSTER = rotateS15Batch(FROSTLAMP_ROSTER);
+const LIVE_FROSTLAMP_V1_ROSTER = rotateS15Batch(FROSTLAMP_V1_ROSTER);
+
 export function minionDefinitionsForSeason(
   season?: FrostlampSeasonId,
+  rosterVersion: string = CURRENT_ROSTER_VERSION,
 ): readonly MinionDefinition[] {
+  if (rosterVersion === LIVE_ROSTER_VERSION) {
+    if (season === FROSTLAMP_SEASON_ID) return LIVE_FROSTLAMP_ROSTER;
+    if (season === FROSTLAMP_V1_SEASON_ID) return LIVE_FROSTLAMP_V1_ROSTER;
+    return LIVE_CLASSIC_ROSTER;
+  }
   if (season === FROSTLAMP_SEASON_ID) return FROSTLAMP_ROSTER;
   if (season === FROSTLAMP_V1_SEASON_ID) return FROSTLAMP_V1_ROSTER;
   return MINION_DEFINITIONS;
@@ -4674,7 +4698,7 @@ export function minionDefinitionsForSeason(
 export const MINION_BY_ID: Readonly<Record<string, MinionDefinition>> =
   Object.freeze(
     Object.fromEntries(
-      [...FROSTLAMP_ROSTER, ...S15_STAGED_MINION_DEFINITIONS].map((definition) => [definition.id, definition]),
+      [...FROSTLAMP_ROSTER, ...LIVE_ROTATION].map((definition) => [definition.id, definition]),
     ),
   );
 

@@ -88,7 +88,8 @@ import {
   persistedSecretChoiceMatchesPlayer,
 } from "../lib/game/client-save";
 import {
-  CURRENT_ROSTER_VERSION,
+  LIVE_ROSTER_VERSION,
+  isPlayableRosterVersion,
   TRIBE_NAMES,
   getMinionDefinition,
 } from "../lib/game/content";
@@ -203,7 +204,7 @@ import {
   transitionSpellCastPresentation,
   type SpellCastPresentationState,
 } from "../lib/game/spell-cast-presentation";
-import { normalizePersistedGameState } from "../lib/game/save";
+import { readGameSave, writeGameSave } from "../lib/game/client-save-storage";
 import {
   DEFAULT_INITIAL_HEALTH,
   MAX_INITIAL_HEALTH,
@@ -213,19 +214,10 @@ import {
   parseInitialHealthInput,
 } from "../lib/game/setup";
 
-const SAVE_KEY = "hearthstone-battlegrounds-local.save.v11";
 const COMBAT_PLAYBACK_SESSION_KEY =
   "hearthstone-battlegrounds-local.combat-playback.v2";
 const LEGACY_COMBAT_PLAYBACK_SESSION_KEY =
   "hearthstone-battlegrounds-local.combat-playback.v1";
-const LEGACY_SAVE_KEYS = [
-  "hearthstone-battlegrounds-local.save.v10",
-  "hearthstone-battlegrounds-local.save.v9",
-  "hearthstone-battlegrounds-local.save.v8",
-  "hearthstone-battlegrounds-local.save.v7",
-  "hearthstone-battlegrounds-local.save.v6",
-  "hearthstone-battlegrounds-local.save.v5",
-] as const;
 const INITIAL_SEED = 0x53544152;
 const BOARD_LIMIT = 7;
 const MOUSE_DRAG_THRESHOLD_PX = 8;
@@ -255,13 +247,7 @@ function safeWriteLocalStorage(key: string, value: string): boolean {
   }
 }
 
-function safeRemoveLocalStorage(key: string): void {
-  try {
-    window.localStorage.removeItem(key);
-  } catch {
-    // Storage can be unavailable under private or restricted browser policies.
-  }
-}
+const gameSaveStorage = { read: safeReadLocalStorage, write: safeWriteLocalStorage };
 
 function safeReadSessionStorage(key: string): string | null {
   try {
@@ -1068,6 +1054,7 @@ function hasSchema9MinionState(value: unknown): boolean {
     ) &&
     (value.stealth === undefined ||
       typeof value.stealth === "boolean") &&
+    (value.resilient === undefined || typeof value.resilient === "boolean") &&
     typeof value.poolCopies === "number" &&
     Number.isInteger(value.poolCopies) &&
     value.poolCopies >= 0 &&
@@ -2035,7 +2022,7 @@ function isGameState(value: unknown): value is GameState {
   const candidate = value as Partial<GameState>;
   return (
     candidate.version === 11 &&
-    candidate.contentVersion === CURRENT_ROSTER_VERSION &&
+    isPlayableRosterVersion(candidate.contentVersion) &&
     isValidInitialHealth(candidate.initialHealth) &&
     typeof candidate.seed === "number" &&
     typeof candidate.nextInteractionId === "number" &&
@@ -4374,6 +4361,7 @@ function InitialHealthControl({
 }
 
 export default function GameClient() {
+  const gameSaveWritableRef = useRef(true);
   const [game, setGame] = useState<GameState>(() => createGame(INITIAL_SEED));
   const [loaded, setLoaded] = useState(false);
   const [started, setStarted] = useState(false);
@@ -4609,7 +4597,7 @@ export default function GameClient() {
           setGame(saved);
           setStarted(true);
           setInitialHealthInput(String(saved.initialHealth));
-          safeWriteLocalStorage(SAVE_KEY, JSON.stringify(saved));
+          writeGameSave(gameSaveStorage, saved, gameSaveWritableRef.current);
 
           const playbackTimeline =
             saved.phase === "combat" && saved.lastBattle
@@ -4633,48 +4621,12 @@ export default function GameClient() {
           setCombatEntryPresentation(null);
         };
 
-        const raw = safeReadLocalStorage(SAVE_KEY);
-        let restored = false;
-        if (raw) {
-          try {
-            const saved = normalizePersistedGameState(JSON.parse(raw));
-            if (isGameState(saved)) {
-              restoreGame(saved);
-              restored = true;
-            } else {
-              safeRemoveLocalStorage(SAVE_KEY);
-            }
-          } catch {
-            safeRemoveLocalStorage(SAVE_KEY);
-          }
-        }
-        if (!restored) {
-          for (const legacyKey of LEGACY_SAVE_KEYS) {
-            const legacyRaw = safeReadLocalStorage(legacyKey);
-            if (!legacyRaw) {
-              continue;
-            }
-            if (legacyRaw) {
-              try {
-                const migrated = normalizePersistedGameState(
-                  JSON.parse(legacyRaw) as unknown,
-                );
-                if (isGameState(migrated)) {
-                  restoreGame(migrated);
-                  restored = true;
-                }
-                safeRemoveLocalStorage(legacyKey);
-                if (restored) {
-                  break;
-                }
-              } catch {
-                safeRemoveLocalStorage(legacyKey);
-              }
-            }
-          }
-        }
+        const restored = readGameSave(gameSaveStorage, isGameState);
+        gameSaveWritableRef.current = restored.canWrite;
+        if (restored.game) restoreGame(restored.game);
       } catch {
-        safeRemoveLocalStorage(SAVE_KEY);
+        // Unexpected storage errors must never discard an existing save.
+        gameSaveWritableRef.current = false;
       } finally {
         setLoaded(true);
       }
@@ -4684,7 +4636,7 @@ export default function GameClient() {
 
   useEffect(() => {
     if (!loaded || !started) return;
-    safeWriteLocalStorage(SAVE_KEY, JSON.stringify(game));
+    writeGameSave(gameSaveStorage, game, gameSaveWritableRef.current);
   }, [game, loaded, started]);
 
   useEffect(() => {
@@ -5083,7 +5035,7 @@ export default function GameClient() {
         setRecruitPresentationQueue([]);
       }
       if (started) {
-        safeWriteLocalStorage(SAVE_KEY, JSON.stringify(next));
+        writeGameSave(gameSaveStorage, next, gameSaveWritableRef.current);
       }
       setGame(next);
       setSelection(null);
@@ -6185,7 +6137,7 @@ export default function GameClient() {
               ? "复生"
               : keyword === "taunt"
                 ? "嘲讽"
-                : "潜行",
+                : keyword === "resilient" ? "坚韧" : "潜行",
           )
           .join(" · ")}`
       : undefined;
@@ -7105,8 +7057,9 @@ export default function GameClient() {
       seed,
       configuredInitialHealth,
       FROSTLAMP_SEASON_ID,
+      LIVE_ROSTER_VERSION,
     );
-    safeWriteLocalStorage(SAVE_KEY, JSON.stringify(next));
+    writeGameSave(gameSaveStorage, next, gameSaveWritableRef.current);
     gameRef.current = next;
     setGame(next);
     setStarted(true);
@@ -8826,6 +8779,7 @@ export default function GameClient() {
         recruitEntryPresentation?.retainedOfferInstanceIds.length ?? 0
       }
       data-pending-interaction={humanInteraction?.kind ?? "none"}
+      data-roster-version={game.contentVersion}
       data-testid="game-shell"
     >
       <header
@@ -8839,7 +8793,7 @@ export default function GameClient() {
               .map((tribe) => TRIBE_NAMES[tribe])
               .join("、")}`}
           >
-            第 {game.round} 回合 · {seasonLabel} · 本局 {game.activeTribes.length} 种族
+            第 {game.round} 回合 · {seasonLabel} · {game.contentVersion === LIVE_ROSTER_VERSION ? "S15渐进卡池 v53" : "原卡池 v52"} · 本局 {game.activeTribes.length} 种族
           </small>
         </div>
         <span className="phase-pill">{phaseLabel(game.phase)}</span>
@@ -10885,6 +10839,7 @@ export default function GameClient() {
                       {isMagneticMinion(selectedUnit) && <span>磁力</span>}
                       {selectedUnit.taunt && <span>嘲讽</span>}
                       {selectedUnit.stealth && <span>潜行</span>}
+                      {selectedUnit.resilient && <span>坚韧</span>}
                       {selectedUnit.divineShield && <span>圣盾</span>}
                       {selectedUnit.reborn && <span>复生</span>}
                       {selectedUnit.poisonous && <span>剧毒</span>}
@@ -13524,6 +13479,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
+              S15 渐进卡池 v53：新增强韧地狱犬、更新辛多雷直射手（保留霜灯旅季规则）。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>

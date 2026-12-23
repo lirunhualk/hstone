@@ -1,6 +1,8 @@
 import { isStagedS15DefinitionId } from "./s15-staged-content.ts";
 import {
   CURRENT_ROSTER_VERSION,
+  LIVE_ROSTER_VERSION,
+  isPlayableRosterVersion,
   TIER_SEVEN_MINION_DEFINITIONS,
   TIMEWARP_MINION_DEFINITIONS,
   TRIBE_NAMES,
@@ -2623,13 +2625,22 @@ function repairTimewarpMetadata(value: Record<string, unknown>): boolean {
 
 function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const pool = value.pool;
-  // Staged official cards are not a playable season yet. Old rulesets may
-  // neither restore them nor acquire their keyword through edited pool saves.
-  if (isRecord(pool) && Object.keys(pool).some(isStagedS15DefinitionId)) return false;
-  if (Array.isArray(value.players) && value.players.some((player) => isRecord(player) &&
-    ["board", "hand", "shop", "ghostHand"].some((field) =>
-      Array.isArray(player[field]) && player[field].some((card: unknown) =>
-        isRecord(card) && (isStagedS15DefinitionId(card.definitionId) || card.resilient === true))))) return false;
+  const liveRotation = value.contentVersion === LIVE_ROSTER_VERSION;
+  if (liveRotation) {
+    // The previous print remains registered for old games, not obtainable
+    // from this version. Inactive tribes still own a zero-count pool entry.
+    if (!isRecord(pool) || Object.hasOwn(pool, "BG25_016")) return false;
+    for (const id of ["s15-BG37_005", "s15-BG25_016"]) {
+      const count = pool[id];
+      if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) return false;
+    }
+  } else {
+    if (isRecord(pool) && Object.keys(pool).some(isStagedS15DefinitionId)) return false;
+    if (Array.isArray(value.players) && value.players.some((player) => isRecord(player) &&
+      ["board", "hand", "shop", "ghostHand"].some((field) =>
+        Array.isArray(player[field]) && player[field].some((card: unknown) =>
+          isRecord(card) && (isStagedS15DefinitionId(card.definitionId) || card.resilient === true))))) return false;
+  }
   if (value.season === undefined) {
     return !isRecord(pool) ||
       FROSTLAMP_MINION_DEFINITIONS.every(({ id }) => !Object.hasOwn(pool, id));
@@ -2650,7 +2661,7 @@ export function normalizePersistedGameState(value: unknown): unknown {
   if (
     isRecord(value) &&
     value.version === 11 &&
-    value.contentVersion === CURRENT_ROSTER_VERSION
+    isPlayableRosterVersion(value.contentVersion)
   ) {
     return hasValidSeasonState(value) &&
       repairInitialHealth(value) &&

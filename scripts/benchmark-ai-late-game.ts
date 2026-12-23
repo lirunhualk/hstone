@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { DEFAULT_INITIAL_HEALTH } from "../lib/game/setup.ts";
-import { CURRENT_ROSTER_VERSION, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { tavernSpellDefinitionsForSeason } from "../lib/game/tavern-spells.ts";
 import { FROSTLAMP_SEASON_ID } from "../lib/game/frostlamp-season.ts";
 import { availableParallelism } from "node:os";
@@ -42,18 +42,19 @@ export type AiLateGameMode = "neutral" | "frostlamp";
 export const AI_LATE_GAME_PRODUCTION_MODE: AiLateGameMode = "frostlamp";
 
 export function createAiLateGameBenchmarkGame(mode: AiLateGameMode, seed: number): GameState {
-  if (mode === "frostlamp") return createHeadlessLobbyGame(seed, DEFAULT_INITIAL_HEALTH, FROSTLAMP_SEASON_ID);
+  if (mode === "frostlamp") return createHeadlessLobbyGame(seed, DEFAULT_INITIAL_HEALTH, FROSTLAMP_SEASON_ID, LIVE_ROSTER_VERSION);
   if (mode === "neutral") return createHeadlessGame(seed, DEFAULT_INITIAL_HEALTH);
   throw new Error(`unknown late-game benchmark mode ${String(mode)}`);
 }
 
 export function aiLateGamePoolIdentity(mode: AiLateGameMode) {
   const season = mode === "frostlamp" ? FROSTLAMP_SEASON_ID : undefined;
+  const rosterVersion = mode === "frostlamp" ? LIVE_ROSTER_VERSION : CURRENT_ROSTER_VERSION;
   const poolHash = createHash("sha256").update(JSON.stringify({
-    minions: minionDefinitionsForSeason(season),
+    minions: minionDefinitionsForSeason(season, rosterVersion),
     spells: tavernSpellDefinitionsForSeason(season),
   })).digest("hex");
-  return { mode, season: season ?? null, rosterVersion: CURRENT_ROSTER_VERSION, poolHash, initialHealth: DEFAULT_INITIAL_HEALTH };
+  return { mode, season: season ?? null, rosterVersion, poolHash, initialHealth: DEFAULT_INITIAL_HEALTH };
 }
 
 function sourceIdentity() {

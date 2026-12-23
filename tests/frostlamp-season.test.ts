@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
 import {
   FROSTLAMP_MINION_DEFINITIONS,
@@ -438,4 +440,92 @@ test("save loading rejects unknown seasons and inconsistent Frostlamp pools", ()
   ]) {
     assert.equal(normalizePersistedGameState(invalid), null);
   }
+});
+
+
+const S15_DOG = "s15-BG37_005";
+const S15_TECH = "s15-BG25_016";
+const OLD_TECH = "BG25_016";
+
+test("v53 rotates only two prints in fresh games while v52 remains pinned", () => {
+  for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
+    const old = createGame(0x5130d, undefined, season);
+    const live = createGame(0x5130d, undefined, season, LIVE_ROSTER_VERSION);
+    assert.equal(old.contentVersion, CURRENT_ROSTER_VERSION);
+    assert.equal(live.contentVersion, LIVE_ROSTER_VERSION);
+    assert.deepEqual(live.activeTribes, old.activeTribes);
+    assert.deepEqual(Object.keys(old.pool).filter((id) => !Object.hasOwn(live.pool, id)), [OLD_TECH]);
+    assert.deepEqual(Object.keys(live.pool).filter((id) => !Object.hasOwn(old.pool, id)), [S15_DOG, S15_TECH]);
+    assert.ok(live.pool[S15_TECH] > 0);
+    assert.equal(live.pool[S15_DOG] > 0, live.activeTribes.includes("demon"));
+    assert.equal(minionDefinitionsForSeason(season, LIVE_ROSTER_VERSION).filter((d) => d.cardId === OLD_TECH).length, 1);
+    assert.equal(minionDefinitionsForSeason(season, LIVE_ROSTER_VERSION).find((d) => d.cardId === OLD_TECH)?.id, S15_TECH);
+    assert.deepEqual(getMinionDefinition(OLD_TECH).rally, [{ kind: "removeTargetKeywords", keywords: ["reborn", "taunt"] }]);
+    assert.deepEqual(restoreSave(old).pool, old.pool);
+    assert.deepEqual(restoreSave(live).pool, live.pool);
+    const invalid = structuredClone(live);
+    invalid.pool[OLD_TECH] = 1;
+    assert.equal(normalizePersistedGameState(invalid), null);
+  }
+});
+
+test("v53 shop, triple and Discover yield actual new cards and preserve them on save/reload", () => {
+  let state = createGame(0x5130d, undefined, FROSTLAMP_SEASON_ID, LIVE_ROSTER_VERSION);
+  // Force the deterministic fixture's eligible tribes and legal tavern tier.
+  const human = state.players[0];
+  state.activeTribes = ["demon", "beast", "mech", "dragon", "pirate"];
+  human.tavernTier = 3;
+  human.gold = 20;
+  human.shop = [];
+  for (const id of Object.keys(state.pool)) state.pool[id] = 0;
+  state.pool[S15_DOG] = 3;
+  state.pool[S15_TECH] = 3;
+  state = gameReducer(state, { type: "REFRESH_SHOP" });
+  assert.deepEqual(state.players[0].shop.map((card) => card.definitionId), [S15_DOG, S15_DOG, S15_DOG]);
+  for (let i = 0; i < 3; i += 1) state = gameReducer(state, { type: "BUY_MINION", shopIndex: 0 });
+  const golden = state.players[0].hand[0];
+  assert.ok(golden?.kind === "minion");
+  assert.deepEqual([golden.definitionId, golden.cardId, golden.golden, golden.attack, golden.health, golden.resilient], [S15_DOG, "BG37_005_G", true, 4, 8, true]);
+  state = gameReducer(state, { type: "PLAY_HAND_CARD", cardInstanceId: golden.instanceId });
+  const reward = state.players[0].hand.find((card) => card.kind === "tripleReward");
+  assert.ok(reward);
+  assert.equal(reward.tier, 4);
+  state = gameReducer(state, { type: "PLAY_HAND_CARD", cardInstanceId: reward.instanceId });
+  const offer = state.pendingInteraction;
+  assert.ok(offer?.kind === "discover");
+  assert.deepEqual(offer.options.map((card) => card.definitionId), [S15_TECH]);
+  state = restoreSave(state);
+  state = gameReducer(state, { type: "RESOLVE_INTERACTION", interactionId: offer.interactionId, optionInstanceId: offer.options[0].instanceId });
+  const tech = state.players[0].hand.find((card) => card.definitionId === S15_TECH);
+  assert.ok(tech?.kind === "minion");
+  assert.deepEqual([tech.attack, tech.health, tech.divineShield, tech.windfury], [3, 4, true, true]);
+  state = gameReducer(state, { type: "PLAY_HAND_CARD", cardInstanceId: tech.instanceId });
+  const restored = restoreSave(state);
+  assert.equal(restored.contentVersion, LIVE_ROSTER_VERSION);
+  // The existing normalizer removes empty learnedDeathrattles arrays.
+  const identity = (game: GameState) => game.players[0].board.map(({ instanceId, definitionId, cardId, golden, attack, health, resilient, divineShield, windfury, poolCopies }) =>
+    ({ instanceId, definitionId, cardId, golden, attack, health, resilient, divineShield, windfury, poolCopies }));
+  assert.deepEqual(identity(restored), identity(state));
+  assert.deepEqual(restoreSave(restored), restored);
+  assert.equal(createAiTrainingObservation(restored, 0).own.board[0].resilient, true);
+  assert.equal(createAiTrainingObservation(restored, 0).public.contentVersion, LIVE_ROSTER_VERSION);
+  assert.equal(createAiTrainingObservation(restored, 0).schemaVersion, 6);
+  state = gameReducer(restored, { type: "SELL_MINION", boardIndex: 0 });
+  assert.equal(state.pool[S15_DOG], 3);
+});
+
+test("v53 new recruit offers never contain the superseded print", () => {
+  let state = createGame(0x5130e, undefined, FROSTLAMP_SEASON_ID, LIVE_ROSTER_VERSION);
+  state.players[0].tavernTier = 4;
+  state.players[0].gold = 30;
+  state.players[0].shop = [];
+  for (const id of Object.keys(state.pool)) state.pool[id] = 0;
+  state.pool[S15_TECH] = 3;
+  state = gameReducer(state, { type: "REFRESH_SHOP" });
+  assert.deepEqual(state.players[0].shop.map((card) => card.definitionId), [S15_TECH, S15_TECH, S15_TECH]);
+  for (let i = 0; i < 3; i += 1) state = gameReducer(state, { type: "BUY_MINION", shopIndex: 0 });
+  const golden = state.players[0].hand[0];
+  assert.ok(golden?.kind === "minion");
+  assert.deepEqual([golden.cardId, golden.attack, golden.health, golden.divineShield, golden.windfury], ["BG25_016_G", 6, 8, true, true]);
+  assert.ok(!Object.hasOwn(state.pool, OLD_TECH));
 });
