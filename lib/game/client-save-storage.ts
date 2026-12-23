@@ -3,7 +3,8 @@ import type { GameState } from "./types.ts";
 
 /** Each earlier client knows only its own active key. Older storage namespaces
  * are read-only fallbacks, including on rollback. */
-export const ACTIVE_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotation.v64";
+export const ACTIVE_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotation.v65";
+export const V64_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotation.v64";
 export const V63_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotation.v63";
 export const V62_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotation.v62";
 export const V61_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotation.v61";
@@ -18,6 +19,7 @@ export const V53_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotat
 export const LEGACY_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11";
 export const GAME_SAVE_READ_KEYS = [
   ACTIVE_GAME_SAVE_KEY,
+  V64_GAME_SAVE_KEY,
   V63_GAME_SAVE_KEY,
   V62_GAME_SAVE_KEY,
   V61_GAME_SAVE_KEY,

@@ -10,6 +10,7 @@ import { S15_V61_ROSTER_VERSION, S15_SANCTIFY_ID, S15_EYES_OF_EARTH_MOTHER_ID } 
 import { S15_V62_ROSTER_VERSION, S15_PERFECT_VISION_ID, S15_NATURAL_BLESSING_ID } from "./s15-rotation-v62.ts";
 import { S15_V63_ROSTER_VERSION } from "./s15-rotation-v63.ts";
 import { S15_V64_ROSTER_VERSION } from "./s15-rotation-v64.ts";
+import { S15_V65_ROSTER_VERSION } from "./s15-rotation-v65.ts";
 import { SYSTEM_TAVERN_SPELL_DEFINITIONS } from "./lobby-systems.ts";
 import type {
   EffectSupport,
@@ -638,7 +639,7 @@ export function tavernSpellDefinitionsForSeason(
   season?: FrostlampSeasonId,
   rosterVersion?: string,
 ): readonly TavernSpellDefinition[] {
-  if(rosterVersion===S15_V62_ROSTER_VERSION||rosterVersion===S15_V63_ROSTER_VERSION||rosterVersion===S15_V64_ROSTER_VERSION)return season===FROSTLAMP_SEASON_ID
+  if(rosterVersion===S15_V62_ROSTER_VERSION||rosterVersion===S15_V63_ROSTER_VERSION||rosterVersion===S15_V64_ROSTER_VERSION||rosterVersion===S15_V65_ROSTER_VERSION)return season===FROSTLAMP_SEASON_ID
     ? V62_FROSTLAMP_TAVERN_SPELLS:V62_CLASSIC_TAVERN_SPELLS;
   if(rosterVersion===S15_V61_ROSTER_VERSION)return season===FROSTLAMP_SEASON_ID
     ? V61_FROSTLAMP_TAVERN_SPELLS:V61_CLASSIC_TAVERN_SPELLS;
@@ -648,7 +649,7 @@ export function tavernSpellDefinitionsForSeason(
 }
 
 function spellReplacementIsActive(row:SpellReplacement,rosterVersion:unknown):boolean{
-  return rosterVersion===S15_V62_ROSTER_VERSION || rosterVersion===S15_V63_ROSTER_VERSION || rosterVersion===S15_V64_ROSTER_VERSION ||
+  return rosterVersion===S15_V62_ROSTER_VERSION || rosterVersion===S15_V63_ROSTER_VERSION || rosterVersion===S15_V64_ROSTER_VERSION || rosterVersion===S15_V65_ROSTER_VERSION ||
     (rosterVersion===S15_V61_ROSTER_VERSION && S15_SPELL_REPLACEMENTS_V61.some(old=>old.newId===row.newId));
 }
 /** Static registry includes both prints, but a match may use exactly one. */
