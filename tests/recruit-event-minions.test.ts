@@ -25,6 +25,7 @@ import {
   normalizePersistedGameState,
 } from "../lib/game/save.ts";
 
+import { S15_V69_ROSTER_VERSION, S15_COURIER_ID, S15_ROGERS_ID } from "../lib/game/s15-rotation-v69.ts";
 const COMPLETED_RECRUIT_EVENT_CARD_IDS = [
   "BG26_810",
   "BG31_824",
@@ -2138,4 +2139,53 @@ test("v22 saves migrate Recruit-event defaults without losing threshold progress
     /还剩6枚/,
   );
   assert.deepEqual(JSON.parse(JSON.stringify(triggered)), triggered);
+});
+
+test("v69 Gunpowder Courier triggers every five paid gold with carry and independent golden pulses",()=>{
+  for(const golden of [false,true]){
+    let state=createGame(0xa699,undefined,undefined,S15_V69_ROSTER_VERSION);
+    let p=humanPlayer(state);
+    const source=golden?goldenMinion(S15_COURIER_ID,"v69-courier"):definitionMinion(S15_COURIER_ID,"v69-courier");
+    const pirate=definitionMinion("BG26_135","v69-pirate");
+    const outsider=definitionMinion("BG35_801","v69-outsider");
+    const before=[stats(source),stats(pirate),stats(outsider)];
+    p.board=[source,pirate,outsider];p.hand=[];p.gold=4;
+    for(let n=0;n<4;n++)state=gameReducer(state,{type:"REFRESH_SHOP"});
+    p=humanPlayer(state);
+    assert.match(p.board[0].description,/还剩1枚/);
+    assert.deepEqual(p.board.map(stats),before);
+    p.gold=0;
+    state=gameReducer(state,{type:"REFRESH_SHOP"});
+    assert.deepEqual(humanPlayer(state).board.map(stats),before);
+    state=upgradeForCost(state,5,12); // 4+12 = three triggers, remainder one
+    p=humanPlayer(state);
+    const times=golden?6:3;
+    assertStatDelta(p.board[0],before[0],3*times,times);
+    assertStatDelta(p.board[1],before[1],3*times,times);
+    assertStatDelta(p.board[2],before[2],0,0);
+    assert.match(p.board[0].description,/还剩4枚/);
+  }
+});
+
+test("v69 Sky Admiral Rogers spends ten gold and respects bounty capacity and leftover progress",()=>{
+  for(const golden of [false,true]){
+    let state=createGame(123,undefined,undefined,S15_V69_ROSTER_VERSION);
+    let p=humanPlayer(state);
+    p.board=[golden?goldenMinion(S15_ROGERS_ID,"v69-admiral"):definitionMinion(S15_ROGERS_ID,"v69-admiral")];
+    p.hand=[];p.gold=9;
+    for(let n=0;n<9;n++)state=gameReducer(state,{type:"REFRESH_SHOP"});
+    p=humanPlayer(state);
+    assert.equal(p.hand.length,0);assert.match(p.board[0].description,/还剩1枚/);
+    const spellPool=structuredClone(state.spellPool);
+    state=upgradeForCost(state,5,12); // 9+12 = two triggers, remainder one
+    p=humanPlayer(state);
+    assert.equal(p.hand.length,golden?4:2);
+    assert.ok(p.hand.every(c=>BOUNTY_DEFINITION_IDS.has(c.definitionId)));
+    assert.deepEqual(state.spellPool,spellPool);
+    assert.match(p.board[0].description,/还剩9枚/);
+    p.hand=Array.from({length:10},(_,i)=>definitionMinion("BG35_801",`v69-full-${i}`));p.gold=9;
+    for(let n=0;n<9;n++)state=gameReducer(state,{type:"REFRESH_SHOP"});
+    p=humanPlayer(state);
+    assert.equal(p.hand.length,10);assert.match(p.board[0].description,/还剩10枚/);
+  }
 });
