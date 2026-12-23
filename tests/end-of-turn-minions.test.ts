@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {S15_V71_ROSTER_VERSION,S15_SYLVAR_ID} from "../lib/game/s15-rotation-v71.ts";
 import { S15_V70_ROSTER_VERSION, S15_SHAMAN_ID } from "../lib/game/s15-rotation-v70.ts";
 
 import {
@@ -2184,4 +2185,24 @@ test("v70 Earthsong excludes its physical source but can buff a second Shaman",(
   const next=humanPlayer(state);
   assertStats(boardMinion(next,first.instanceId),a[0]+6,a[1]+10);
   assertStats(boardMinion(next,second.instanceId),b[0]+6,b[1]+10);
+});
+
+test("v71 Surfing Sylvar buffs only adjacent minions with each friendly Golden repetition and Drakkari",()=>{
+  for(const golden of [false,true]){
+    let state=createGame(0xf710,undefined,undefined,S15_V71_ROSTER_VERSION);
+    const player=humanPlayer(state);
+    const source=golden?goldenMinion(S15_SYLVAR_ID,"v71-sylvar"):definitionMinion(S15_SYLVAR_ID,"v71-sylvar");
+    const left=definitionMinion("BG35_801","v71-left",{attack:10,health:10});
+    const right=goldenMinion("BG35_801","v71-right",{attack:10,health:10});
+    const outsider=definitionMinion("BG26_ICC_901","v71-drakkari",{attack:10,health:10});
+    player.board=[left,source,right,outsider];
+    const before=player.board.map(c=>[c.attack,c.health]);
+    prepareDuel(state);
+    state=gameReducer(state,{type:"END_TURN"});
+    const p=humanPlayer(state);
+    const gain=(golden?4:2)*(golden?3:2)*2;
+    for(const [i,card] of [left,source,right,outsider].entries()){
+      assertStats(boardMinion(p,card.instanceId),before[i][0]+(i===0||i===2?gain:0),before[i][1]);
+    }
+  }
 });

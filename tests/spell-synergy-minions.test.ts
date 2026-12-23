@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {S15_V71_ROSTER_VERSION,S15_BOTANIST_ID} from "../lib/game/s15-rotation-v71.ts";
 
 import {
   createGame,
@@ -837,6 +838,74 @@ test("Shattered Matriarch observes every real repeated spell pulse with Golden s
     assert.equal(
       nextBalinda.health,
       balindaBaseHealth + actualSpellPulses * healthPerCast,
+    );
+  }
+});
+
+test("v71 Botanist offers same choice IDs and correct new ordinary and Golden spell buffs", () => {
+  const scenarios = [
+    {
+      seed: 6110,
+      golden: false,
+      optionIds: ["BG32_237t", "BG32_237t2"],
+      chosenOption: "BG32_237t",
+      expectedBonus: [4, 2],
+    },
+    {
+      seed: 6111,
+      golden: true,
+      optionIds: ["BG32_237_Gt", "BG32_237_Gt2"],
+      chosenOption: "BG32_237_Gt2",
+      expectedBonus: [2, 6],
+    },
+  ] as const;
+
+  for (const scenario of scenarios) {
+    let state = createGame(scenario.seed,undefined,undefined,S15_V71_ROSTER_VERSION);
+    let player = humanPlayer(state);
+    const target = definitionMinion(
+      "BG29_611",
+      `botanist-target-${scenario.seed}`,
+    );
+    const botanist = scenario.golden
+      ? goldenMinion(S15_BOTANIST_ID, `golden-botanist-${scenario.seed}`)
+      : definitionMinion(S15_BOTANIST_ID, `ordinary-botanist-${scenario.seed}`);
+    player.board = [target];
+    player.hand = [botanist];
+
+    state = gameReducer(state, { type: "PLAY_MINION", handIndex: 0 });
+    const pending = state.pendingInteraction;
+    assert.ok(pending?.kind === "minionChoice");
+    assert.deepEqual(pending.optionIds, [...scenario.optionIds]);
+    assert.equal(pending.effectMultiplier, scenario.golden ? 2 : 1);
+
+    state = gameReducer(state, {
+      type: "RESOLVE_INTERACTION",
+      interactionId: pending.interactionId,
+      optionInstanceId: scenario.chosenOption,
+    });
+    player = humanPlayer(state);
+    assert.equal(state.pendingInteraction, null);
+    assert.deepEqual(
+      [player.tavernSpellAttackBonus, player.tavernSpellHealthBonus],
+      scenario.golden ? [0, 4] : [2, 0],
+    );
+    player.hand = [
+      tavernSpell(
+        "tavern-spell-tavern-dish-banana",
+        `botanist-banana-${scenario.seed}`,
+      ),
+    ];
+
+    state = gameReducer(state, {
+      type: "CAST_TAVERN_SPELL",
+      cardInstanceId: `botanist-banana-${scenario.seed}`,
+      targetInstanceId: target.instanceId,
+    });
+    const nextTarget = boardMinion(state, target.instanceId);
+    assert.deepEqual(
+      [nextTarget.attack - target.attack, nextTarget.health - target.health],
+      [...scenario.expectedBonus],
     );
   }
 });

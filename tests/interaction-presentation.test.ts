@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { interactionRequiresModalBackdrop } from "../lib/game/interaction-presentation.ts";
+import { interactionRequiresModalBackdrop, botanistChoiceAmounts } from "../lib/game/interaction-presentation.ts";
 import type { PendingInteraction } from "../lib/game/types.ts";
 
 const GAME_CLIENT_SOURCE = readFileSync(
@@ -123,4 +123,15 @@ test("card art sync includes generated spells and every Botanist choice", () => 
   ]) {
     assert.ok(CARD_ART_SYNC_SOURCE.includes(`\"${cardId}\"`), cardId);
   }
+});
+
+test("v71 Botanist choice presentation follows the exact saved old or new print",()=>{
+  assert.deepEqual(botanistChoiceAmounts("BG32_237",1),{attack:1,health:1});
+  assert.deepEqual(botanistChoiceAmounts("BG32_237",2),{attack:2,health:2});
+  assert.deepEqual(botanistChoiceAmounts("s15-BG32_237",1),{attack:2,health:2});
+  assert.deepEqual(botanistChoiceAmounts("s15-BG32_237",2),{attack:4,health:4});
+  assert.equal(botanistChoiceAmounts("BG30_123",1),null);
+  assert.ok(GAME_CLIENT_SOURCE.includes("botanistChoiceAmounts(minionChoiceInteraction.definitionId,minionChoiceInteraction.effectMultiplier)"));
+  assert.ok(GAME_CLIENT_SOURCE.includes("{botanistAmounts?.attack} 攻击力。"));
+  assert.ok(GAME_CLIENT_SOURCE.includes("{botanistAmounts?.health} 生命值。"));
 });

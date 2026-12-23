@@ -5,6 +5,7 @@ import { getSpellcraftDefinition } from "../lib/game/spellcraft.ts";
 import { getTavernSpellDefinition } from "../lib/game/tavern-spells.ts";
 import { S15_AUTO_ASSEMBLER_ID, S15_AUTOMATON_ID } from "../lib/game/s15-rotation-v63.ts";
 import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
+import { S15_BOTANIST_ID } from "../lib/game/s15-rotation-v71.ts";
 import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
@@ -713,4 +714,18 @@ test("paid minion-resource quote is matched once to the physical spell cast, not
   const heldObserved=advanceHeadlessGameWithMinionResourceDiagnostics(held,row=>heldRows.push(row));
   assert.deepEqual(heldObserved,advanceHeadlessGame(held));
   assert.ok(heldRows.some(r=>r.origin==="effect-draw"&&r.paidSpell===null));
+});
+
+test("v71 AI resolves Botanist's actual new Choose One with no human interaction",()=>{
+  for(const golden of [false,true]){
+    const {state,player}=lateRecruit(0xac910,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];
+    const botanist=minion(S15_BOTANIST_ID,"new-botanist-ai",{
+      golden,attack:golden?8:4,health:golden?10:5,
+    });
+    player.hand=[botanist];player.gold=0;
+    const after=recruitWith(state,"late-game-v6");
+    assert.ok(after.board.some(c=>c.instanceId===botanist.instanceId));
+    assert.equal(after.tavernSpellAttackBonus+after.tavernSpellHealthBonus,golden?4:2);
+  }
 });

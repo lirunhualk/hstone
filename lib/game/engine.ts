@@ -24,6 +24,7 @@ import { S15_V64_ROSTER_VERSION } from "./s15-rotation-v64.ts";
 import { S15_V68_ROSTER_VERSION } from "./s15-rotation-v68.ts";
 import { S15_V69_ROSTER_VERSION } from "./s15-rotation-v69.ts";
 import { S15_V70_ROSTER_VERSION } from "./s15-rotation-v70.ts";
+import { S15_V71_ROSTER_VERSION, isBotanistChoiceDefinitionId } from "./s15-rotation-v71.ts";
 import { S15_V67_ROSTER_VERSION } from "./s15-rotation-v67.ts";
 import { S15_V66_ROSTER_VERSION } from "./s15-rotation-v66.ts";
 import { S15_V65_ROSTER_VERSION } from "./s15-rotation-v65.ts";
@@ -377,7 +378,6 @@ const TRIPLE_REWARD_DEFINITION_ID = "triple-reward" as const;
 const BLOOD_GEM_CARD_ID = "BG20_GEM" as const;
 const BLOOD_GEM_DEFINITION_ID = "blood-gem" as const;
 const FEARLESS_FOODIE_DEFINITION_ID = "BG30_123" as const;
-const BUDDING_BOTANIST_DEFINITION_ID = "BG32_237" as const;
 const PATIENT_SCOUT_DEFINITION_ID = "BG24_715" as const;
 const MALCHEZAAR_DEFINITION_ID = "BG26_524" as const;
 const ADAPTABLE_BEETLE_DEFINITION_ID = "BG27_084" as const;
@@ -21556,7 +21556,7 @@ function resolvePendingInteraction(
   if (pending.kind === "minionChoice") {
     if (
       (pending.definitionId !== FEARLESS_FOODIE_DEFINITION_ID &&
-        pending.definitionId !== BUDDING_BOTANIST_DEFINITION_ID &&
+        !isBotanistChoiceDefinitionId(pending.definitionId) &&
         pending.definitionId !== ADAPTABLE_BEETLE_DEFINITION_ID) ||
       !pending.optionIds.includes(
         action.optionInstanceId as MinionChoiceId,
@@ -27941,7 +27941,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION)?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
+    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION)?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {

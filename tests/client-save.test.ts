@@ -6,9 +6,9 @@ import {
   persistedGalakrondDiscoverMatchesPlayer,
   persistedSecretChoiceMatchesPlayer,
 } from "../lib/game/client-save.ts";
-import { ACTIVE_GAME_SAVE_KEY, LEGACY_GAME_SAVE_KEY, V53_GAME_SAVE_KEY, V54_GAME_SAVE_KEY, V55_GAME_SAVE_KEY, V56_GAME_SAVE_KEY, V57_GAME_SAVE_KEY, V58_GAME_SAVE_KEY, V59_GAME_SAVE_KEY, V60_GAME_SAVE_KEY, V61_GAME_SAVE_KEY, V62_GAME_SAVE_KEY, V63_GAME_SAVE_KEY, V64_GAME_SAVE_KEY, V65_GAME_SAVE_KEY, V66_GAME_SAVE_KEY, V67_GAME_SAVE_KEY, V68_GAME_SAVE_KEY, V69_GAME_SAVE_KEY, readGameSave, writeGameSave } from "../lib/game/client-save-storage.ts";
+import { ACTIVE_GAME_SAVE_KEY, LEGACY_GAME_SAVE_KEY, V53_GAME_SAVE_KEY, V54_GAME_SAVE_KEY, V55_GAME_SAVE_KEY, V56_GAME_SAVE_KEY, V57_GAME_SAVE_KEY, V58_GAME_SAVE_KEY, V59_GAME_SAVE_KEY, V60_GAME_SAVE_KEY, V61_GAME_SAVE_KEY, V62_GAME_SAVE_KEY, V63_GAME_SAVE_KEY, V64_GAME_SAVE_KEY, V65_GAME_SAVE_KEY, V66_GAME_SAVE_KEY, V67_GAME_SAVE_KEY, V68_GAME_SAVE_KEY, V69_GAME_SAVE_KEY, V70_GAME_SAVE_KEY, readGameSave, writeGameSave } from "../lib/game/client-save-storage.ts";
 import { FROSTLAMP_SEASON_ID } from "../lib/game/frostlamp-season.ts";
-import { LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, LIVE_MINION_DEFINITIONS } from "../lib/game/content.ts";
+import { LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, LIVE_MINION_DEFINITIONS } from "../lib/game/content.ts";
 import {
   createGame,
   gameReducer,
@@ -493,6 +493,19 @@ test("v70 preserves historical v69 pool bytes and active namespace",()=>{
   assert.equal(storage.read(V69_GAME_SAVE_KEY),raw);
   const current=createGame(0x701,undefined,FROSTLAMP_SEASON_ID,LIVE_ROSTER_VERSION);
   assert.ok(writeGameSave(storage,current,true));storage.map.delete(V69_GAME_SAVE_KEY);
+  const next=readGameSave(storage,validGame).game;
+  assert.deepEqual(next?.pool,current.pool);assert.deepEqual(next?.spellPool,current.spellPool);
+});
+
+test("v71 preserves historical v70 pool bytes and active namespace",()=>{
+  const storage=mockStorage(),previous=createGame(0x711,undefined,FROSTLAMP_SEASON_ID,S15_V70_ROSTER_VERSION);
+  const raw=JSON.stringify(previous);storage.write(V70_GAME_SAVE_KEY,raw);
+  const loaded=readGameSave(storage,validGame);
+  assert.equal(loaded.game?.contentVersion,S15_V70_ROSTER_VERSION);
+  assert.ok(loaded.game && writeGameSave(storage,loaded.game,loaded.canWrite));
+  assert.equal(storage.read(V70_GAME_SAVE_KEY),raw);
+  const current=createGame(0x711,undefined,FROSTLAMP_SEASON_ID,LIVE_ROSTER_VERSION);
+  assert.ok(writeGameSave(storage,current,true));storage.map.delete(V70_GAME_SAVE_KEY);
   const next=readGameSave(storage,validGame).game;
   assert.deepEqual(next?.pool,current.pool);assert.deepEqual(next?.spellPool,current.spellPool);
 });

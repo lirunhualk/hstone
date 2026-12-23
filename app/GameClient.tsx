@@ -138,7 +138,8 @@ import {
   createLiftedCardDragPreview,
   nearestBoardSlotIndex,
 } from "../lib/game/drag-preview";
-import { interactionRequiresModalBackdrop } from "../lib/game/interaction-presentation";
+import { interactionRequiresModalBackdrop, botanistChoiceAmounts } from "../lib/game/interaction-presentation";
+import {isBotanistChoiceDefinitionId} from "../lib/game/s15-rotation-v71";
 import {
   createDiscoverChoicePresentation,
   discoverChoicePresentationDuration,
@@ -1351,7 +1352,7 @@ function isPendingInteraction(
       value.effectMultiplier === 2;
     return value.definitionId === "BG30_123"
       ? foodieNormalOptions || foodieGoldenOptions
-      : value.definitionId === "BG32_237"
+      : isBotanistChoiceDefinitionId(value.definitionId)
         ? botanistNormalOptions || botanistGoldenOptions
         : value.definitionId === "BG27_084" &&
           (beetleNormalOptions || beetleGoldenOptions);
@@ -1657,7 +1658,7 @@ function pendingInteractionMatchesPlayer(
     );
     return (
       (interaction.definitionId === "BG30_123" ||
-        interaction.definitionId === "BG32_237" ||
+        isBotanistChoiceDefinitionId(interaction.definitionId) ||
         interaction.definitionId === "BG27_084") &&
       source?.definitionId === interaction.definitionId &&
       source.golden === (interaction.effectMultiplier === 2)
@@ -5464,8 +5465,10 @@ export default function GameClient() {
     humanInteraction?.kind === "minionChoice"
       ? humanInteraction
       : null;
-  const isBuddingBotanistChoice =
-    minionChoiceInteraction?.definitionId === "BG32_237";
+  const botanistAmounts = minionChoiceInteraction
+    ? botanistChoiceAmounts(minionChoiceInteraction.definitionId,minionChoiceInteraction.effectMultiplier)
+    : null;
+  const isBuddingBotanistChoice = botanistAmounts !== null;
   const isAdaptableBeetleChoice =
     minionChoiceInteraction?.definitionId === "BG27_084";
   const interactionLocked =
@@ -5683,7 +5686,7 @@ export default function GameClient() {
                 )
             : humanInteraction.kind === "minionChoice"
               ? document.querySelector<HTMLElement>(
-                  humanInteraction.definitionId === "BG32_237"
+                  isBotanistChoiceDefinitionId(humanInteraction.definitionId)
                     ? '[data-testid="budding-botanist-attack"]'
                     : humanInteraction.definitionId === "BG27_084"
                       ? '[data-testid="adaptable-beetle-reborn"]'
@@ -12589,12 +12592,11 @@ export default function GameClient() {
                     <strong>纯净百合</strong>
                     <span>
                       本局酒馆法术使随从额外获得 +
-                      {minionChoiceInteraction.effectMultiplier} 攻击力。
+                      {botanistAmounts?.attack} 攻击力。
                     </span>
                     <small>
                       永久攻击加成将变为 +
-                      {human.tavernSpellAttackBonus +
-                        minionChoiceInteraction.effectMultiplier}
+                      {human.tavernSpellAttackBonus + (botanistAmounts?.attack ?? 0)}
                     </small>
                   </>
                 ) : isAdaptableBeetleChoice ? (
@@ -12662,12 +12664,11 @@ export default function GameClient() {
                     <strong>巨硕滴露</strong>
                     <span>
                       本局酒馆法术使随从额外获得 +
-                      {minionChoiceInteraction.effectMultiplier} 生命值。
+                      {botanistAmounts?.health} 生命值。
                     </span>
                     <small>
                       永久生命加成将变为 +
-                      {human.tavernSpellHealthBonus +
-                        minionChoiceInteraction.effectMultiplier}
+                      {human.tavernSpellHealthBonus + (botanistAmounts?.health ?? 0)}
                     </small>
                   </>
                 ) : isAdaptableBeetleChoice ? (
@@ -13478,7 +13479,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v70：大地之歌萨满祭司和鲜血精研者已更新，保留 v69 卡池更新与霜灯旅季规则。
+              S15 渐进卡池 v71：冲浪的希尔梵和新锐植物学家已更新，保留 v70 卡池更新与霜灯旅季规则。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>
