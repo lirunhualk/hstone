@@ -21,6 +21,7 @@ import {
   createGame,
   advanceHeadlessGame,
   advanceHeadlessGameWithRecruitStopDiagnostics,
+  advanceHeadlessGameWithHandSaleSettlementDiagnostics,
   advanceHeadlessGameWithSpellcraftTargetDiagnostics,
   advanceHeadlessGameWithBlessingTargetDiagnostics,
   advanceHeadlessGameWithAssemblerDiagnostics,
@@ -898,4 +899,19 @@ test("v77 actual AI buys keyword recruits and Bubble Gunner gains one actual key
     assert.equal(next.gold,0);
     assert.equal([target.taunt,target.divineShield,target.reborn,target.resilient,target.venomous,target.windfury].filter(Boolean).length,1);
   }
+});
+
+test("held-card sale settlement diagnostic accounts real next play without altering actual state",()=>{
+  const {state,player}=lateRecruit(0x7714,LIVE_ROSTER_VERSION);
+  player.gold=0;player.heroPowerId=null;player.trinketIds=[];
+  player.board=plainBodies(7,20);
+  player.hand=[minion("BG27_002","held-a",{attack:40,health:40}),minion("BG26_135","held-b",{attack:45,health:45})];
+  for(const p of state.players)p.isHuman=false;
+  for(const id of Object.keys(state.spellPool))state.spellPool[id]=0;
+  const rows: import("../lib/game/engine.ts").AiHandSaleSettlementDiagnostic[]=[];
+  const observed=advanceHeadlessGameWithHandSaleSettlementDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  assert.ok(rows.length>0);
+  assert.ok(rows.every(row=>Number.isFinite(row.plannedGain)));
+  assert.ok(rows.some(row=>row.result==="planned"||row.result==="differentOriginal"));
 });

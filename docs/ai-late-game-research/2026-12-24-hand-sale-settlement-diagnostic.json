@@ -1,0 +1,106 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v77",
+    "poolHash": "c6e180544e5e404de094a01259f3c7a2de4e1b30e176534eca821b7a21c4341b",
+    "initialHealth": 40
+  },
+  "startSeed": 99490001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "steps": 882,
+  "total": {
+    "sales": 680,
+    "planned": 661,
+    "differentOriginal": 16,
+    "differentNew": 3,
+    "magnetized": 0,
+    "nextSale": 0,
+    "unfilled": 0,
+    "originalGainDelta": -49.85000000000002,
+    "worseOriginal": 16
+  },
+  "byProfile": {
+    "triple": {
+      "sales": 78,
+      "planned": 78,
+      "differentOriginal": 0,
+      "differentNew": 0,
+      "magnetized": 0,
+      "nextSale": 0,
+      "unfilled": 0,
+      "originalGainDelta": 0,
+      "worseOriginal": 0
+    },
+    "magnetic": {
+      "sales": 104,
+      "planned": 101,
+      "differentOriginal": 3,
+      "differentNew": 0,
+      "magnetized": 0,
+      "nextSale": 0,
+      "unfilled": 0,
+      "originalGainDelta": -4.880000000000003,
+      "worseOriginal": 3
+    },
+    "balanced": {
+      "sales": 193,
+      "planned": 183,
+      "differentOriginal": 8,
+      "differentNew": 2,
+      "magnetized": 0,
+      "nextSale": 0,
+      "unfilled": 0,
+      "originalGainDelta": -25.300000000000015,
+      "worseOriginal": 8
+    },
+    "economy": {
+      "sales": 68,
+      "planned": 68,
+      "differentOriginal": 0,
+      "differentNew": 0,
+      "magnetized": 0,
+      "nextSale": 0,
+      "unfilled": 0,
+      "originalGainDelta": 0,
+      "worseOriginal": 0
+    },
+    "powerLevel": {
+      "sales": 88,
+      "planned": 85,
+      "differentOriginal": 3,
+      "differentNew": 0,
+      "magnetized": 0,
+      "nextSale": 0,
+      "unfilled": 0,
+      "originalGainDelta": -13.150000000000004,
+      "worseOriginal": 3
+    },
+    "tempo": {
+      "sales": 103,
+      "planned": 100,
+      "differentOriginal": 2,
+      "differentNew": 1,
+      "magnetized": 0,
+      "nextSale": 0,
+      "unfilled": 0,
+      "originalGainDelta": -6.520000000000003,
+      "worseOriginal": 2
+    },
+    "deathrattle": {
+      "sales": 46,
+      "planned": 46,
+      "differentOriginal": 0,
+      "differentNew": 0,
+      "magnetized": 0,
+      "nextSale": 0,
+      "unfilled": 0,
+      "originalGainDelta": 0,
+      "worseOriginal": 0
+    }
+  },
+  "scope": "physical successful sale; next actual successful play in same hand-processing invocation; compare static gains on original sold slot for original safe hand candidates; no assumed counterfactual results",
+  "engineSha256": "0781ebf10a01349643b40dd4255c686f681517cd8be45e9f2bb441252402e228"
+}

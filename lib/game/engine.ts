@@ -22953,7 +22953,28 @@ function growthReplacementAlternative(player:PlayerState,options:readonly {board
     .sort((a,b)=>b.gain-a.gain||a.boardIndex-b.boardIndex)[0];
 }
 
+/** Observes actual successful held-card replacement sales and the next
+ * actual action in the same hand-play invocation. Evaluations use only the
+ * original visible board and candidate hand; scores are not outcomes. */
+export interface AiHandSaleSettlementDiagnostic {
+  readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round:number; readonly tier:number;
+  readonly plannedGain:number;
+  readonly result:"planned"|"differentOriginal"|"differentNew"|"magnetized"|"nextSale"|"unfilled";
+  readonly actualOriginalGain:number|null;
+}
+type AiHandSaleSettlementObserver=(row:AiHandSaleSettlementDiagnostic)=>void;
+const aiHandSaleSettlementObservers=new WeakMap<GameState,{playerId:PlayerId;observe:AiHandSaleSettlementObserver}>();
 function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver): void {
+  const diagnostic=aiHandSaleSettlementObservers.get(state);
+  const observer=diagnostic?.playerId===player.id?diagnostic.observe:undefined;
+  let pending:{sourceId:string;plannedGain:number;originalGains:Map<string,number>}|undefined;
+  const report=(result:AiHandSaleSettlementDiagnostic["result"],actualOriginalGain:number|null=null)=>{
+    if(!pending||!observer)return;
+    observer(Object.freeze({profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
+      plannedGain:pending.plannedGain,result,actualOriginalGain}));
+    pending=undefined;
+  };
   while (
     player.hand.length > 0 ||
     player.pendingSpellcraft.length > 0 ||
@@ -23026,6 +23047,17 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
       break;
     }
     if (action.kind === "replace") {
+      report("nextSale");
+      let original:{sourceId:string;plannedGain:number;originalGains:Map<string,number>}|undefined;
+      if(observer&&state.round>=6&&player.tavernTier>=3&&minions.length>=2){
+        const gains=new Map<string,number>();
+        for(const option of minions){
+          const gain=aiReplacementOptions(player,option).find(p=>p.boardIndex===action.boardIndex)?.gain;
+          if(gain!==undefined&&Number.isFinite(gain))gains.set(option.instanceId,gain);
+        }
+        const plannedGain=gains.get(action.source.instanceId);
+        if(plannedGain!==undefined)original={sourceId:action.source.instanceId,plannedGain,originalGains:gains};
+      }
       let replacementObservation:AiGrowthReplacementDiagnostic|undefined;
       if(observeReplacement){
         const options=aiReplacementOptions(player,action.source);
@@ -23039,6 +23071,7 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
         }
       }
       if (sellMinion(state, player, action.boardIndex)) {
+        pending=original;
         if(replacementObservation)observeReplacement?.(replacementObservation);
         continue;
       }
@@ -23076,6 +23109,7 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
         break;
       }
       if(observation)observeAssembler?.(observation);
+      report("magnetized");
       continue;
     }
     let growthObservation:AiOpenSlotGrowthOrderDiagnostic|undefined;
@@ -23086,8 +23120,13 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
         missedBattlecryMultiplier:options.brannOptions.length>0,missedRecruitWatcher:options.watcherOptions.length>0});
     }
     const played=playHandCard(state, player, action.source.instanceId);
+    if(played&&pending){
+      const actualGain=pending.originalGains.get(action.source.instanceId);
+      report(action.source.instanceId===pending.sourceId?"planned":actualGain!==undefined?"differentOriginal":"differentNew",actualGain??null);
+    }
     if(played&&growthObservation)observeGrowth?.(growthObservation);
   }
+  report("unfilled");
 }
 
 function canAiSpendHealth(
@@ -40374,6 +40413,20 @@ function observeAiHandPressure(state: GameState, player: PlayerState): AiHandPre
   return Object.freeze({profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
     gold:player.gold,handSize:player.hand.length,boardSize:player.board.length,
     candidates:Object.freeze(candidates),shopImprovement,shopAffordableGoldImprovement});
+}
+
+export function advanceHeadlessGameWithHandSaleSettlementDiagnostics(state:GameState,observe:AiHandSaleSettlementObserver):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      aiHandSaleSettlementObservers.set(current,{playerId:player.id,observe});
+      try{runAiRecruit(current,player);finishPlayerRecruit(current,player);}
+      finally{aiHandSaleSettlementObservers.delete(current);}
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
 }
 
 /** Observe actual headless recruitment; the policy receives no observation or override. */
