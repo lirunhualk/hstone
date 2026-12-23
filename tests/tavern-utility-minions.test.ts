@@ -1,3 +1,4 @@
+import { S15_V67_ROSTER_VERSION, S15_VOID_PUP_TRAINER_ID } from "../lib/game/s15-rotation-v67.ts";
 import { S15_V66_ROSTER_VERSION, S15_DJINN_ID } from "../lib/game/s15-rotation-v66.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -1164,4 +1165,93 @@ test("v66 Golden Djinn with Brann installs four independent future Refresh pulse
     );
   }, 0);
   assert.equal(totalRefreshGain, 80);
+});
+
+test("v67 Golden Void Pup Trainer with Brann buffs current and future Tier-3-or-lower offers", () => {
+  let state = createGame(0xd3490,undefined,undefined,S15_V67_ROSTER_VERSION);
+  let player = humanPlayer(state);
+  state.activeTribes = [
+    "dragon",
+    "beast",
+    "mech",
+    "murloc",
+    "undead",
+  ];
+  player.tavernTier = 5;
+  player.gold = 1;
+  const brann = definitionMinion("BG_LOE_077", "trainer-brann");
+  const trainer = goldenMinion(S15_VOID_PUP_TRAINER_ID, "golden-trainer");
+  const conditionalLowTier = definitionMinion(
+    "BG35_814",
+    "trainer-conditional-low",
+  );
+  const tierThree = definitionMinion(
+    "BG25_010",
+    "trainer-tier-three",
+  );
+  const tierFour = definitionMinion(
+    "BG25_009",
+    "trainer-tier-four",
+    { tier: 4 },
+  );
+  const before = new Map(
+    [conditionalLowTier, tierThree, tierFour].map((minion) => [
+      minion.instanceId,
+      [minion.attack, minion.health] as const,
+    ]),
+  );
+  player.board = [brann];
+  player.hand = [trainer];
+  player.shop = [conditionalLowTier, tierThree, tierFour];
+  keepOnlyPoolDefinitions(state, ["BG35_814"], 10);
+
+  state = playHandMinion(state, trainer.instanceId);
+  player = humanPlayer(state);
+  assert.deepEqual(player.tavernTierBuffs, [
+    { maximumTier: 3, attack: 20, health: 20 },
+  ]);
+  for (const instanceId of [
+    conditionalLowTier.instanceId,
+    tierThree.instanceId,
+  ]) {
+    const target = player.shop.find(
+      (minion) => minion.instanceId === instanceId,
+    );
+    assert.ok(target);
+    assert.deepEqual(
+      [target.attack, target.health],
+      [
+        (before.get(instanceId)?.[0] ?? 0) + 20,
+        (before.get(instanceId)?.[1] ?? 0) + 20,
+      ],
+    );
+  }
+  const unchangedTierFour = player.shop.find(
+    (minion) => minion.instanceId === tierFour.instanceId,
+  );
+  assert.ok(unchangedTierFour);
+  assert.deepEqual(
+    [unchangedTierFour.attack, unchangedTierFour.health],
+    before.get(tierFour.instanceId),
+  );
+  const shielded = player.shop.find(
+    (minion) =>
+      minion.instanceId === conditionalLowTier.instanceId,
+  );
+  assert.equal(shielded?.divineShield, true);
+
+  state = gameReducer(state, { type: "REFRESH_SHOP" });
+  player = humanPlayer(state);
+  assert.ok(player.shop.length > 0);
+  assert.ok(
+    player.shop.every(
+      (minion) =>
+        minion.definitionId === "BG35_814" &&
+        minion.attack ===
+          getMinionDefinition("BG35_814").attack + 20 &&
+        minion.health ===
+          getMinionDefinition("BG35_814").health + 20 &&
+        minion.divineShield,
+    ),
+  );
 });

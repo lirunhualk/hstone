@@ -6,7 +6,7 @@ import { createAiLateGameBenchmarkGame, aiLateGamePoolIdentity } from "./benchma
 import { advanceHeadlessGame } from "../lib/game/engine.ts";
 import { tavernSpellRotationEligibility } from "../lib/game/tavern-spells.ts";
 import { getAiStrategyProfile } from "../lib/game/ai.ts";
-import { S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, rosterRotationEligibility } from "../lib/game/content.ts";
+import { S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, rosterRotationEligibility } from "../lib/game/content.ts";
 
 const v54 = process.argv.includes("--v54");
 const v55 = process.argv.includes("--v55");
@@ -21,7 +21,8 @@ const v63 = process.argv.includes("--v63");
 const v64 = process.argv.includes("--v64");
 const v65 = process.argv.includes("--v65");
 const v66 = process.argv.includes("--v66");
-const version = v66 ? S15_V66_ROSTER_VERSION : v65 ? S15_V65_ROSTER_VERSION : v64 ? S15_V64_ROSTER_VERSION : v63 ? S15_V63_ROSTER_VERSION : v62 ? S15_V62_ROSTER_VERSION : v61 ? S15_V61_ROSTER_VERSION : v60 ? S15_V60_ROSTER_VERSION : v59 ? S15_V59_ROSTER_VERSION : v58 ? S15_V58_ROSTER_VERSION : v57 ? S15_V57_ROSTER_VERSION : v56 ? S15_V56_ROSTER_VERSION : v55 ? S15_V55_ROSTER_VERSION : v54 ? S15_V54_ROSTER_VERSION : S15_V53_ROSTER_VERSION;
+const v67 = process.argv.includes("--v67");
+const version = v67 ? S15_V67_ROSTER_VERSION : v66 ? S15_V66_ROSTER_VERSION : v65 ? S15_V65_ROSTER_VERSION : v64 ? S15_V64_ROSTER_VERSION : v63 ? S15_V63_ROSTER_VERSION : v62 ? S15_V62_ROSTER_VERSION : v61 ? S15_V61_ROSTER_VERSION : v60 ? S15_V60_ROSTER_VERSION : v59 ? S15_V59_ROSTER_VERSION : v58 ? S15_V58_ROSTER_VERSION : v57 ? S15_V57_ROSTER_VERSION : v56 ? S15_V56_ROSTER_VERSION : v55 ? S15_V55_ROSTER_VERSION : v54 ? S15_V54_ROSTER_VERSION : S15_V53_ROSTER_VERSION;
 const rules = aiLateGamePoolIdentity("frostlamp", version);
 const eligibility = rosterRotationEligibility(version);
 const ids = eligibility.required;
@@ -34,10 +35,10 @@ const spellCounts=Object.fromEntries(spellEligibility.required.map(id=>[id,{shop
 let completed = 0;
 let truncated = 0;
 let steps = 0;
-const startSeed = v66 ? 98_890_001 : v65 ? 98_840_001 : v64 ? 98_790_001 : v63 ? 98_710_001 : v62 ? 98_660_001 : v61 ? 98_610_001 : v60 ? 98_560_001 : v59 ? 98_450_001 : v58 ? 98_390_001 : v57 ? 98_370_001 : v56 ? 98_350_001 : v55 ? 98_330_001 : v54 ? 98_310_001 : 98_300_001;
+const startSeed = v67 ? 98_940_001 : v66 ? 98_890_001 : v65 ? 98_840_001 : v64 ? 98_790_001 : v63 ? 98_710_001 : v62 ? 98_660_001 : v61 ? 98_610_001 : v60 ? 98_560_001 : v59 ? 98_450_001 : v58 ? 98_390_001 : v57 ? 98_370_001 : v56 ? 98_350_001 : v55 ? 98_330_001 : v54 ? 98_310_001 : 98_300_001;
 const seeds = 12;
 // v58 uses two initialization-only chosen blocks to cover all ten tribes.
-const seedRanges=v66?[{startSeed:98_890_001,seeds:6},{startSeed:98_900_001,seeds:6}]:v65?[{startSeed:98_840_001,seeds:6},{startSeed:98_850_001,seeds:6}]:v64?[{startSeed:98_790_001,seeds:6},{startSeed:98_800_001,seeds:6}]:v63?[{startSeed:98_710_001,seeds:6},{startSeed:98_720_001,seeds:6}]:v62?[{startSeed:98_660_001,seeds:12}]:v61?[{startSeed:98_610_001,seeds:6},{startSeed:98_620_001,seeds:6}]:v60?[{startSeed:98_560_001,seeds:6},{startSeed:98_570_001,seeds:6}]:v59?[{startSeed:98_450_001,seeds:6},{startSeed:98_470_001,seeds:6}]:v58?[{startSeed:98_390_001,seeds:6},{startSeed:98_410_001,seeds:6}]:[{startSeed,seeds}];
+const seedRanges=v67?[{startSeed:98_940_001,seeds:6},{startSeed:98_950_001,seeds:6}]:v66?[{startSeed:98_890_001,seeds:6},{startSeed:98_900_001,seeds:6}]:v65?[{startSeed:98_840_001,seeds:6},{startSeed:98_850_001,seeds:6}]:v64?[{startSeed:98_790_001,seeds:6},{startSeed:98_800_001,seeds:6}]:v63?[{startSeed:98_710_001,seeds:6},{startSeed:98_720_001,seeds:6}]:v62?[{startSeed:98_660_001,seeds:12}]:v61?[{startSeed:98_610_001,seeds:6},{startSeed:98_620_001,seeds:6}]:v60?[{startSeed:98_560_001,seeds:6},{startSeed:98_570_001,seeds:6}]:v59?[{startSeed:98_450_001,seeds:6},{startSeed:98_470_001,seeds:6}]:v58?[{startSeed:98_390_001,seeds:6},{startSeed:98_410_001,seeds:6}]:[{startSeed,seeds}];
 const selectedSeeds=seedRanges.flatMap(range=>Array.from({length:range.seeds},(_,i)=>range.startSeed+i));
 for (const seed of selectedSeeds) {
   let state = createAiLateGameBenchmarkGame("frostlamp", seed, version);
@@ -72,5 +73,5 @@ for (const seed of selectedSeeds) {
   else truncated += 1;
   steps += rounds;
 }
-console.log(JSON.stringify({ rules, startSeed, seeds, ...((v58||v59||v60||v61||v62||v63||v64||v65||v66)?{seedRanges}:{}), completed, truncated, steps, perProfile,...((v61||v62||v63||v64||v65||v66)?{spellCounts}:{}) }, null, 2));
+console.log(JSON.stringify({ rules, startSeed, seeds, ...((v58||v59||v60||v61||v62||v63||v64||v65||v66||v67)?{seedRanges}:{}), completed, truncated, steps, perProfile,...((v61||v62||v63||v64||v65||v66||v67)?{spellCounts}:{}) }, null, 2));
 if (truncated) process.exitCode = 1;

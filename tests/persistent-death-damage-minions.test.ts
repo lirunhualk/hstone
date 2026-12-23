@@ -1,3 +1,4 @@
+import { S15_V67_ROSTER_VERSION, S15_PLAGUERUNNER_ID } from "../lib/game/s15-rotation-v67.ts";
 import { S15_V66_ROSTER_VERSION, S15_WAVELING_ID } from "../lib/game/s15-rotation-v66.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -720,5 +721,177 @@ test("v66 Waveling installs independent normal, Golden, and Titus refresh pulses
       attack: scenario.pulses * 6,
       health: scenario.pulses * 6,
     });
+  }
+});
+
+test("v67 Plaguerunner grows normal and Golden Undead across combat zones with Titus repetitions", () => {
+  const scenarios = [
+    { golden: false, titus: false, expected: 3 },
+    { golden: true, titus: false, expected: 6 },
+    { golden: false, titus: true, expected: 6 },
+    { golden: true, titus: true, expected: 12 },
+  ] as const;
+
+  for (const scenario of scenarios) {
+    let state = createGame(
+      0x346900 + Number(scenario.golden) * 10 + Number(scenario.titus),undefined,undefined,S15_V67_ROSTER_VERSION,
+    );
+    const source = scenario.golden
+      ? goldenMinion(S15_PLAGUERUNNER_ID, `cadaver-${scenario.expected}`, {
+          health: 1,
+          taunt: true,
+        })
+      : definitionMinion(S15_PLAGUERUNNER_ID, `cadaver-${scenario.expected}`, {
+          health: 1,
+          taunt: true,
+        });
+    const boardUndead = definitionMinion(
+      "BG25_001",
+      `cadaver-board-undead-${scenario.expected}`,
+      { attack: 2, health: 20 },
+    );
+    const allType = definitionMinion(
+      "BG29_611",
+      `cadaver-all-${scenario.expected}`,
+      {
+        tribe: "all",
+        tribes: ["all"],
+        attack: 3,
+        health: 20,
+      },
+    );
+    const nonUndead = definitionMinion(
+      "BG29_611",
+      `cadaver-control-${scenario.expected}`,
+      { attack: 4, health: 20 },
+    );
+    const board = [source, boardUndead, allType, nonUndead];
+    if (scenario.titus) {
+      board.push(
+        definitionMinion("BG25_354", `cadaver-titus-${scenario.expected}`, {
+          attack: 0,
+          health: 20,
+        }),
+      );
+    }
+    isolateCombat(state, board, [
+      enemyWall(`cadaver-wall-${scenario.expected}`),
+    ]);
+    let human = humanPlayer(state);
+    const handUndead = definitionMinion(
+      "BG25_001",
+      `cadaver-hand-${scenario.expected}`,
+      { attack: 5, health: 5 },
+    );
+    human.hand = [handUndead];
+
+    state = gameReducer(state, { type: "END_TURN" });
+    human = humanPlayer(state);
+    assert.equal(human.undeadArmyAttackBonus, scenario.expected);
+    assert.equal(human.undeadArmyHealthBonus, 0);
+    assert.equal(
+      human.board.find((minion) => minion.instanceId === source.instanceId)
+        ?.attack,
+      source.attack + scenario.expected,
+    );
+    assert.equal(
+      human.board.find(
+        (minion) => minion.instanceId === boardUndead.instanceId,
+      )?.attack,
+      boardUndead.attack + scenario.expected,
+    );
+    assert.equal(
+      human.board.find((minion) => minion.instanceId === allType.instanceId)
+        ?.attack,
+      allType.attack + scenario.expected,
+    );
+    assert.equal(
+      human.board.find((minion) => minion.instanceId === nonUndead.instanceId)
+        ?.attack,
+      nonUndead.attack,
+    );
+    const persistedHandUndead = human.hand.find(
+      (card): card is BoardMinionInstance =>
+        card.kind === "minion" &&
+        card.instanceId === handUndead.instanceId,
+    );
+    assert.equal(
+      persistedHandUndead?.attack,
+      handUndead.attack + scenario.expected,
+    );
+
+    if (!scenario.golden && !scenario.titus) {
+      state = gameReducer(state, { type: "CONTINUE" });
+      human = humanPlayer(state);
+      const futureUndead = definitionMinion(
+        "BG25_013",
+        "cadaver-future-undead",
+      );
+      human.shop = [futureUndead];
+      human.gold = 10;
+      state = gameReducer(state, { type: "BUY_MINION", shopIndex: 0 });
+      const bought = humanPlayer(state).hand.find(
+        (card): card is BoardMinionInstance =>
+          card.kind === "minion" &&
+          card.instanceId === futureUndead.instanceId,
+      );
+      assert.equal(
+        bought?.attack,
+        getMinionDefinition("BG25_013").attack + scenario.expected,
+      );
+    }
+  }
+});
+
+test("v67 Stir the Graveyard expiry uses Plaguerunner's out-of-combat multiplier", () => {
+  const scenarios = [
+    { golden: false, titus: false, expected: 6 },
+    { golden: true, titus: false, expected: 12 },
+    { golden: false, titus: true, expected: 12 },
+  ] as const;
+
+  for (const scenario of scenarios) {
+    let state = createGame(
+      0x346940 + Number(scenario.golden) * 10 + Number(scenario.titus),undefined,undefined,S15_V67_ROSTER_VERSION,
+    );
+    let human = humanPlayer(state);
+    const target = definitionMinion(
+      "BG25_001",
+      `expiry-target-${scenario.expected}`,
+      { attack: 3, health: 10 },
+    );
+    human.board = [target];
+    if (scenario.titus) {
+      human.board.push(
+        definitionMinion("BG25_354", "expiry-titus", {
+          attack: 0,
+          health: 20,
+        }),
+      );
+    }
+    const source = scenario.golden
+      ? goldenMinion(S15_PLAGUERUNNER_ID, `expiry-source-${scenario.expected}`, {
+          destroyAfterPlayThroughRound: state.round,
+        })
+      : definitionMinion(S15_PLAGUERUNNER_ID, `expiry-source-${scenario.expected}`, {
+          destroyAfterPlayThroughRound: state.round,
+        });
+    human.hand = [source];
+
+    state = gameReducer(state, {
+      type: "PLAY_HAND_CARD",
+      cardInstanceId: source.instanceId,
+    });
+    human = humanPlayer(state);
+    assert.equal(
+      human.board.some((minion) => minion.instanceId === source.instanceId),
+      false,
+    );
+    assert.equal(human.undeadArmyAttackBonus, scenario.expected);
+    assert.equal(
+      human.board.find((minion) => minion.instanceId === target.instanceId)
+        ?.attack,
+      target.attack + scenario.expected,
+    );
   }
 });

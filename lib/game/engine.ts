@@ -21,6 +21,7 @@ import { S15_SANCTIFY_ID } from "./s15-rotation-v61.ts";
 import { S15_NATURAL_BLESSING_ID, S15_PERFECT_VISION_ID } from "./s15-rotation-v62.ts";
 import { S15_V63_ROSTER_VERSION, S15_AUTOMATON_ID, S15_AUTO_ASSEMBLER_ID } from "./s15-rotation-v63.ts";
 import { S15_V64_ROSTER_VERSION } from "./s15-rotation-v64.ts";
+import { S15_V67_ROSTER_VERSION } from "./s15-rotation-v67.ts";
 import { S15_V66_ROSTER_VERSION } from "./s15-rotation-v66.ts";
 import { S15_V65_ROSTER_VERSION } from "./s15-rotation-v65.ts";
 import { refreshTimewarpDescription } from "./timewarp.ts";
@@ -27671,7 +27672,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION)?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
+    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION)?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {
