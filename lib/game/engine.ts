@@ -28,6 +28,7 @@ import { S15_V73_ROSTER_VERSION } from "./s15-rotation-v73.ts";
 import { S15_V74_ROSTER_VERSION } from "./s15-rotation-v74.ts";
 import { S15_V75_ROSTER_VERSION } from "./s15-rotation-v75.ts";
 import { S15_V76_ROSTER_VERSION } from "./s15-rotation-v76.ts";
+import { S15_V78_ROSTER_VERSION } from "./s15-rotation-v78.ts";
 import { S15_V77_ROSTER_VERSION } from "./s15-rotation-v77.ts";
 import { S15_V72_ROSTER_VERSION, S15_REWINDER_ID } from "./s15-rotation-v72.ts";
 import { S15_V71_ROSTER_VERSION, isBotanistChoiceDefinitionId } from "./s15-rotation-v71.ts";
@@ -3296,7 +3297,7 @@ function applyOfficialTrinketOnAcquire(
       addGeneratedMinionCopyToHand(
         state,
         player,
-        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION)))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
+        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION)))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
       );
       addGeneratedMinionCopyToHand(state, player, "BGS_004");
       break;
@@ -10860,7 +10861,7 @@ function resolveTimewarpRecruitDeathrattle(state: GameState, player: PlayerState
     player.beastArmyAttackBonus = (player.beastArmyAttackBonus ?? 0) + amount;
     player.beastArmyHealthBonus = (player.beastArmyHealthBonus ?? 0) + amount;
     // New-version army bonus is applied on acquisition, not to unowned shop cards.
-    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION))))
+    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION))))
       ? [...player.board,...player.hand.filter((card):card is BoardMinionInstance=>card.kind==="minion")]
       : ownedMinionCards(player);
     buffMinions(targets.filter((m) => minionHasTribe(m, "beast")), amount, amount, player.board, player);
@@ -12050,9 +12051,9 @@ function resolveTriples(
         definitionHasTribe(definition, "undead")
           ? player.undeadArmyHealthBonus
           : 0;
-      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION)))) && definitionHasTribe(definition,"beast")
+      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION)))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyAttackBonus??0:0;
-      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION)))) && definitionHasTribe(definition,"beast")
+      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION)))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyHealthBonus??0:0;
       const beetleAttack =
         definitionId === BEETLE_TOKEN_DEFINITION_ID
@@ -16562,16 +16563,17 @@ function adjacentRecruitMinions(
 function selectDistinctMinionsByTribe<T extends MinionInstance>(
   state: GameState,
   board: readonly T[],
+  randomize = true,
 ): T[] {
   const tribes = [...LOBBY_TRIBES];
-  shuffleInPlace(state, tribes);
+  if (randomize) shuffleInPlace(state, tribes);
   const assignedTribeByInstance = new Map<string, Tribe>();
 
   const assign = (tribe: Tribe, visited: Set<string>): boolean => {
     const candidates = board.filter((minion) =>
       minionHasTribe(minion, tribe),
     );
-    shuffleInPlace(state, candidates);
+    if (randomize) shuffleInPlace(state, candidates);
     for (const candidate of candidates) {
       if (visited.has(candidate.instanceId)) {
         continue;
@@ -28169,7 +28171,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION)))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
+    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION)))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {
@@ -29002,7 +29004,7 @@ function resolveTimewarpDeathrattle(context: CombatContext, death: DeadMinion, c
       observeDirectCombatStatGain(context, ownerId, target, amount, amount);
       pushBattleEvent(context.events, { type: "buff", actorPlayerId: ownerId, actorInstanceId: source.instanceId,
         targetPlayerId: ownerId, targetInstanceId: target.instanceId, attackDelta: amount, healthDelta: amount,
-        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION)))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
+        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION)))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
     }
     const owner = persistentCombatOwner(context, ownerId);
     if (owner) {
@@ -29235,6 +29237,29 @@ function applyStartOfCombatEffects(
               }。`,
             );
             candidates.splice(targetIndex, 1);
+          }
+          continue;
+        }
+
+        if (effect.kind === "gainStatsAndBonusKeywordPerRepresentedTribe") {
+          if (!board.some(minion => minion.instanceId === source.instanceId && minion.health > 0)) continue;
+          // Count physical minions matched to distinct types, so dual-type and
+          // All-type cards contribute at most one per body, as for menagerie.
+          const count = selectDistinctMinionsByTribe(context.state, board.filter(minion => minion.health > 0), false).length;
+          for (let repeat = 0; repeat < count * scale; repeat += 1) {
+            const missing = S15_RANDOM_BONUS_KEYWORDS.filter(keyword => !source[keyword]);
+            const keyword = missing.length ? missing[randomIndex(context.state, missing.length)] : undefined;
+            const gain = applyCombatEnchantingGain(context, ownerId, source, {
+              attack: effect.attack, health: effect.health, keywords: keyword ? [keyword] : [],
+            });
+            pushBattleEvent(context.events, {
+              type: "buff", actorPlayerId: ownerId, actorInstanceId: source.instanceId,
+              targetPlayerId: ownerId, targetInstanceId: source.instanceId,
+              attackDelta: effect.attack, healthDelta: effect.health + gain.attackGainHealth,
+              minion: cloneMinion(source), retained: gain.retentionMultiplier > 0,
+              ...(gain.retentionMultiplier > 0 ? { retentionMultiplier: gain.retentionMultiplier } : {}),
+              message: `${source.name}获得+${effect.attack}/+${effect.health}${keyword ? "和一个随机额外关键词" : ""}。`,
+            });
           }
           continue;
         }

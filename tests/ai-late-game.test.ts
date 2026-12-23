@@ -915,3 +915,15 @@ test("held-card sale settlement diagnostic accounts real next play without alter
   assert.ok(rows.every(row=>Number.isFinite(row.plannedGain)));
   assert.ok(rows.some(row=>row.result==="planned"||row.result==="differentOriginal"));
 });
+
+test("v78 live AI legally purchases and plays both new six-star recruits when there is room",()=>{
+  for(const id of ["s15-BG22_402","s15-BG33_826"]){
+    const {state,player}=lateRecruit(1,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+    player.board=[];
+    player.shop=[minion(id,"v78-offer")];
+    const after=recruitWith(state,"late-game-v6");
+    assert.ok(after.board.some(c=>c.instanceId==="v78-offer"&&c.definitionId===id));
+    assert.ok(!after.shop.some(c=>c.instanceId==="v78-offer"));
+  }
+});

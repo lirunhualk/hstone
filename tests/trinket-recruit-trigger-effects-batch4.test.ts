@@ -1,3 +1,4 @@
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION } from "../lib/game/content.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION} from "../lib/game/s15-rotation-v73.ts";
@@ -563,8 +564,9 @@ test("v72 Rewinder Portrait grants the new print and doubles its printed health 
   assert.equal(after?.health,rewinder.health+2);
   assert.equal(humanPlayer(next).health,player.health);
 });
-test("v73 Rewinder Portrait grants the new print and doubles its printed health gain into matching attack",()=>{
-  let state=createGame(0xd401,undefined,undefined,S15_V73_ROSTER_VERSION);
+for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION] as const) {
+test(`${version} Rewinder Portrait grants the new print and doubles its printed health gain into matching attack`,()=>{
+  let state=createGame(0xd401,undefined,undefined,version);
   humanPlayer(state).hand=[];
   state=acquireTrinketByCardId(state,"BG30_MagicItem_868");
   const player=humanPlayer(state);
@@ -581,3 +583,4 @@ test("v73 Rewinder Portrait grants the new print and doubles its printed health 
   assert.equal(after?.health,rewinder.health+2);
   assert.equal(humanPlayer(next).health,player.health);
 });
+}

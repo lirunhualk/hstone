@@ -1044,7 +1044,8 @@ export type StartOfCombatEffect =
   | StartOfCombatGainAllHandMinionStatsEffect
   | StartOfCombatSummonHighestAttackHandTribeEffect
   | StartOfCombatGrowingTribeBuffEffect
-  | StartOfCombatStitchedSalvagerEffect;
+  | StartOfCombatStitchedSalvagerEffect
+  | { kind: "gainStatsAndBonusKeywordPerRepresentedTribe"; attack: number; health: number };
 
 export interface CombatEnchantmentRetentionEffect {
   target: "self" | "adjacentFriendlyTribe" | "allFriendlyTribe";

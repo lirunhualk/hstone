@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
 
-import { getMinionDefinition } from "../lib/game/content.ts";
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
 import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { BattleSummary, BoardMinionInstance, GameState, MinionInstance, PlayerState, TavernSpellInstance } from "../lib/game/types.ts";
@@ -33,7 +33,7 @@ function wall(instanceId: string, overrides: Partial<BoardMinionInstance> = {}):
   return minion("annihilan-battlemaster", instanceId, { attack: 0, health: 1_000_000, ...overrides });
 }
 
-function setup(seed = 0x34e0,version?:typeof S15_V73_ROSTER_VERSION): GameState {
+function setup(seed = 0x34e0,version?:PlayableRosterVersion): GameState {
   const state = createGame(seed,undefined,undefined,version);
   state.lobbySystemsEnabled = false;
   state.pendingInteraction = null;
@@ -239,9 +239,10 @@ test("ghost Timewarp active Deathrattles and damage observers cannot write any p
   assert.deepEqual(next.players[3].board, ghostBoard);
   assert.deepEqual(next.pool, pool);
 });
+for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION] as const) {
 for (const golden of [false, true]) {
-  test(`v73 Goldrinn carries its Beast bonus through hand, purchase, generation and reload (${golden ? "golden" : "normal"})`, () => {
-    let state = setup(0x34e0,S15_V73_ROSTER_VERSION);
+  test(`${version} Goldrinn carries its Beast bonus through hand, purchase, generation and reload (${golden ? "golden" : "normal"})`, () => {
+    let state = setup(0x34e0,version);
     const amount = golden ? 12 : 6;
     const beast = minion("tabbycat-token", "owned-beast", { attack: 0, health: 1_000_000 });
     const unowned = minion("cave-hydra", "shop-beast");
@@ -266,8 +267,8 @@ for (const golden of [false, true]) {
 }
 
 
-test("v73 Goldrinn grants one army bonus to future combat summons and one to a real triple after reload",()=>{
-  let state=setup(0x34e0,S15_V73_ROSTER_VERSION);
+test(`${version} Goldrinn grants one army bonus to future combat summons and one to a real triple after reload`,()=>{
+  let state=setup(0x34e0,version);
   human(state).board=[minion(S15_GOLDRINN_ID,"goldrinn-v73",{attack:1,health:1,taunt:true}),minion("BG32_204","summon-after",{attack:1,health:1}),wall("durable",{attack:10,health:100_000})];
   state.players[1].board=[wall("enemy",{attack:1000,health:50})];
   state=gameReducer(state,{type:"END_TURN"});
@@ -294,8 +295,8 @@ test("v73 Goldrinn grants one army bonus to future combat summons and one to a r
   const restoredCard=restored(state).players[0].hand.find(c=>c.definitionId==="BG32_204");
   assert.ok(restoredCard?.kind==="minion");assert.deepEqual([restoredCard.attack,restoredCard.health,restoredCard.golden,restoredCard.poolCopies],[card.attack,card.health,true,3]);
 });
-test("v73 ghost Goldrinn active Deathrattles and damage observers cannot write any player's ledgers or hand", () => {
-  const state = setup(0x34e0,S15_V73_ROSTER_VERSION);
+test(`${version} ghost Goldrinn active Deathrattles and damage observers cannot write any player's ledgers or hand`, () => {
+  const state = setup(0x34e0,version);
   for (const [index, player] of state.players.entries()) {
     player.alive = index < 3; player.health = index < 3 ? 10_000 : 0;
     player.board = index < 3 ? [wall(`living-${index}`, { attack: 1_000 })] : [];
@@ -324,4 +325,53 @@ test("v73 ghost Goldrinn active Deathrattles and damage observers cannot write a
   assert.deepEqual(next.players.map(ledgers), before);
   assert.deepEqual(next.players[3].board, ghostBoard);
   assert.deepEqual(next.pool, pool);
+});
+}
+
+test("v78 Mantid Queen counts distinct physical types, not duplicated types or neutral, and keywords are combat-only",()=>{
+  for(const golden of [false,true])for(const full of [false,true]){
+    const state=setup(0x7812,S15_V78_ROSTER_VERSION);
+    const queen=minion("s15-BG22_402","queen",{golden});
+    if(full)Object.assign(queen,{divineShield:true,reborn:true,resilient:true,taunt:true,windfury:true});
+    human(state).board=[queen,
+      minion("tabbycat-token","beast-1",{attack:0,health:10000}),
+      minion("tabbycat-token","beast-2",{attack:0,health:10000}),
+      minion("harvest-golem","mech",{attack:0,health:10000}),
+      // One physical dual-type or All-type body cannot represent several at once.
+      minion("BG32_204","dual",{tribe:"beast",tribes:["beast","dragon"],attack:0,health:10000}),
+      minion("annihilan-battlemaster","neutral",{tribe:"neutral",tribes:[],attack:0,health:10000}),
+    ];
+    const before=structuredClone(queen);
+    const next=gameReducer(state,{type:"END_TURN"});
+    const buffs=battle(next).events.filter(e=>e.type==="buff"&&e.actorInstanceId==="queen"&&e.targetInstanceId==="queen");
+    assert.equal(buffs.length,golden?6:3);
+    assert.ok(buffs.every(e=>e.attackDelta===5&&e.healthDelta===5&&e.retained===false));
+    const final=buffs.at(-1)!.minion!;
+    assert.deepEqual([final.attack,final.health],[before.attack+buffs.length*5,before.health+buffs.length*5]);
+    const keywords=["divineShield","reborn","resilient","taunt","venomous","windfury"] as const;
+    assert.equal(keywords.filter(k=>final[k]).length,full?6:golden?6:4);
+    const saved=owned(next,"queen");
+    assert.deepEqual([saved.attack,saved.health,...keywords.map(k=>!!saved[k])],[before.attack,before.health,...keywords.map(k=>!!before[k])]);
+  }
+});
+test("v78 Mantid Queen without any represented type does not gain stats or keywords",()=>{
+  const state=setup(0x7813,S15_V78_ROSTER_VERSION);
+  human(state).board=[minion("s15-BG22_402","queen"),minion("annihilan-battlemaster","neutral",{tribe:"neutral",tribes:[]})];
+  const next=gameReducer(state,{type:"END_TURN"});
+  assert.ok(battle(next).events.some(e=>e.type==="startOfCombat"&&e.actorInstanceId==="queen"));
+  assert.ok(!battle(next).events.some(e=>e.type==="buff"&&e.actorInstanceId==="queen"));
+});
+
+test("v78 golden Captain responds twice to a real combat Tavern spell only for friendly Pirates",()=>{
+  const state=setup(0x7814,S15_V78_ROSTER_VERSION);
+  const captain=minion("s15-BG33_826","captain",{golden:true,attack:1,health:100000});
+  const ringCaster=minion("BG34_921","caster",{attack:1,health:100000});
+  human(state).board=[captain,ringCaster];
+  state.players[1].board=[wall("enemy",{attack:1000,health:1})];
+  const next=gameReducer(state,{type:"END_TURN"});
+  const events=battle(next).events;
+  assert.ok(events.some(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="caster"));
+  const buffs=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="captain"&&e.attackDelta===3&&e.healthDelta===2);
+  assert.equal(buffs.length,2);assert.ok(buffs.every(e=>e.targetInstanceId==="captain"&&e.retained===false));
+  assert.deepEqual([owned(next,"captain").attack,owned(next,"captain").health],[captain.attack,captain.health]);
 });
