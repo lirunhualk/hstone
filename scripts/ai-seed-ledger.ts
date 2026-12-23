@@ -478,6 +478,41 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 98_620_006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v61-spellcraft-targets-98600001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_600_001,
+      endSeed: 98_600_024,
+      retirementReason: "actual-spellcraft-target-diagnostics-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v61-spellcraft-naga-init-98630001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_630_001,
+      endSeed: 98_630_012,
+      retirementReason: "Naga-stratified-initialization-and-diagnostic-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v61-spellcraft-naga-init-98640001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_640_001,
+      endSeed: 98_640_012,
+      retirementReason: "Naga-stratified-initialization-and-diagnostic-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v61-spellcraft-naga-init-98650001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_650_001,
+      endSeed: 98_650_012,
+      retirementReason: "Naga-stratified-initialization-and-diagnostic-not-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-spellcraft-target-v7-98580001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_580_001,
+      endSeed: 98_580_048,
+      retirementReason: "completed-development-rejected",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

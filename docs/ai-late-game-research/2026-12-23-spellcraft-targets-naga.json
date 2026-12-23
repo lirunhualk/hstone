@@ -1,0 +1,172 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v61",
+    "poolHash": "eab518c4a165cd986ae62011eca7272e904a1c0c324685c59cf0887acebef4eb",
+    "initialHealth": 40
+  },
+  "startSeed": 98630001,
+  "seeds": 16,
+  "initializationRanges": [
+    {
+      "startSeed": 98630001,
+      "seeds": 12
+    },
+    {
+      "startSeed": 98640001,
+      "seeds": 12
+    },
+    {
+      "startSeed": 98650001,
+      "seeds": 12
+    }
+  ],
+  "selectedSeeds": [
+    98630002,
+    98630003,
+    98630007,
+    98640001,
+    98640002,
+    98640003,
+    98640005,
+    98640006,
+    98650001,
+    98650003,
+    98650004,
+    98650006,
+    98650007,
+    98650008,
+    98650010,
+    98650012
+  ],
+  "complete": 16,
+  "truncated": 0,
+  "casts": 446,
+  "total": {
+    "casts": 446,
+    "permanentAvailable": 81,
+    "permanentChosen": 11,
+    "copyAvailable": 25,
+    "copyChosen": 0,
+    "bothAvailable": 1
+  },
+  "effects": {
+    "sickRiffs": {
+      "casts": 138,
+      "permanentAvailable": 25,
+      "permanentChosen": 2,
+      "copyAvailable": 18,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    },
+    "deepBlueBlues": {
+      "casts": 54,
+      "permanentAvailable": 12,
+      "permanentChosen": 2,
+      "copyAvailable": 0,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    },
+    "crabRider": {
+      "casts": 92,
+      "permanentAvailable": 15,
+      "permanentChosen": 1,
+      "copyAvailable": 3,
+      "copyChosen": 0,
+      "bothAvailable": 1
+    },
+    "anglersLure": {
+      "casts": 70,
+      "permanentAvailable": 24,
+      "permanentChosen": 3,
+      "copyAvailable": 3,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    },
+    "glowingCrown": {
+      "casts": 33,
+      "permanentAvailable": 5,
+      "permanentChosen": 3,
+      "copyAvailable": 1,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    },
+    "jailerStickerGreater": {
+      "casts": 44,
+      "permanentAvailable": 0,
+      "permanentChosen": 0,
+      "copyAvailable": 0,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    },
+    "jailerStickerLesser": {
+      "casts": 15,
+      "permanentAvailable": 0,
+      "permanentChosen": 0,
+      "copyAvailable": 0,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    }
+  },
+  "profiles": {
+    "tempo": {
+      "casts": 60,
+      "permanentAvailable": 34,
+      "permanentChosen": 0,
+      "copyAvailable": 1,
+      "copyChosen": 0,
+      "bothAvailable": 1
+    },
+    "magnetic": {
+      "casts": 51,
+      "permanentAvailable": 3,
+      "permanentChosen": 2,
+      "copyAvailable": 1,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    },
+    "triple": {
+      "casts": 69,
+      "permanentAvailable": 13,
+      "permanentChosen": 0,
+      "copyAvailable": 0,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    },
+    "economy": {
+      "casts": 59,
+      "permanentAvailable": 5,
+      "permanentChosen": 0,
+      "copyAvailable": 18,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    },
+    "balanced": {
+      "casts": 59,
+      "permanentAvailable": 3,
+      "permanentChosen": 0,
+      "copyAvailable": 1,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    },
+    "deathrattle": {
+      "casts": 53,
+      "permanentAvailable": 1,
+      "permanentChosen": 0,
+      "copyAvailable": 3,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    },
+    "powerLevel": {
+      "casts": 95,
+      "permanentAvailable": 22,
+      "permanentChosen": 9,
+      "copyAvailable": 1,
+      "copyChosen": 0,
+      "bothAvailable": 0
+    }
+  },
+  "scope": "actual friendly ordinary Spellcraft casts during round>=6 tier>=3 with legal ready permanent or copy targets; not causal data",
+  "engineSha256": "a338284b65c2347efc627580bdba428314223d45eaeb0cd3771164174eb36369"
+}

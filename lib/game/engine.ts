@@ -21931,9 +21931,34 @@ function playBestAiBloodGem(
   );
 }
 
+/** Own-seat spellcraft targeting observation after a successful real cast.
+ * Counts ready permanent/copy effects on legal targets, not hidden choices. */
+export interface AiSpellcraftTargetDiagnostic {
+  readonly profile:ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round:number;
+  readonly tier:number;
+  readonly effect:SpellcraftDefinition["effect"];
+  readonly healthWithArmor:number;
+  readonly legalTargets:number;
+  readonly readyPermanent:number;
+  readonly readyCopies:number;
+  readonly chosenPermanent:boolean;
+  readonly chosenCopy:boolean;
+}
+type AiSpellcraftTargetObserver=(observation:AiSpellcraftTargetDiagnostic)=>void;
+
+function aiReadySpellcraftPermanent(target:BoardMinionInstance):boolean{
+  const effect=getMinionDefinition(target.definitionId).spellcraftPermanentOnSelf;
+  return effect!==undefined&&effectCounter(target,SPELLCRAFT_PERMANENT_CASTS_COUNTER,0)<effect.castsPerTurn*(target.golden?2:1);
+}
+function aiReadySpellcraftCopy(target:BoardMinionInstance):boolean{
+  return getMinionDefinition(target.definitionId).copySpellcraftOnSelf!==undefined&&effectCounter(target,SPELLCRAFT_COPY_USED_COUNTER,0)===0;
+}
+
 function playBestAiSpellcraft(
   state: GameState,
   player: PlayerState,
+  observe?: AiSpellcraftTargetObserver,
 ): boolean {
   const spells = player.hand.filter(
     (card): card is SpellcraftSpellInstance =>
@@ -21955,12 +21980,17 @@ function playBestAiSpellcraft(
                 left.instanceId.localeCompare(right.instanceId),
             )[0]
           : bestMinionByScore(player, targets);
-      return castSpellcraft(
-        state,
-        player,
-        spell.instanceId,
-        target.instanceId,
-      );
+      const observation=observe&&spell.spellFamily==="spellcraft"&&definition.target==="friendly"
+        ? Object.freeze({
+          profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
+          effect:definition.effect,healthWithArmor:player.health+player.armor,legalTargets:targets.length,
+          readyPermanent:targets.filter(aiReadySpellcraftPermanent).length,
+          readyCopies:targets.filter(aiReadySpellcraftCopy).length,
+          chosenPermanent:aiReadySpellcraftPermanent(target),chosenCopy:aiReadySpellcraftCopy(target),
+        }) : undefined;
+      const cast=castSpellcraft(state,player,spell.instanceId,target.instanceId);
+      if(cast&&observation)observe?.(observation);
+      return cast;
     }
     return castSpellcraft(state, player, spell.instanceId);
   }
@@ -22586,7 +22616,7 @@ function recordAiMinionDecisionDivergence(
   }
 }
 
-function playAiHand(state: GameState, player: PlayerState): void {
+function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:AiSpellcraftTargetObserver): void {
   while (
     player.hand.length > 0 ||
     player.pendingSpellcraft.length > 0 ||
@@ -22650,7 +22680,7 @@ function playAiHand(state: GameState, player: PlayerState): void {
       if (playBestAiTavernSpell(state, player)) {
         continue;
       }
-      if (playBestAiSpellcraft(state, player)) {
+      if (playBestAiSpellcraft(state, player, observeSpellcraft)) {
         continue;
       }
       if (playBestAiBloodGem(state, player)) {
@@ -22665,7 +22695,7 @@ function playAiHand(state: GameState, player: PlayerState): void {
       if (playBestAiTavernSpell(state, player)) {
         continue;
       }
-      if (playBestAiSpellcraft(state, player)) {
+      if (playBestAiSpellcraft(state, player, observeSpellcraft)) {
         continue;
       }
       if (playBestAiBloodGem(state, player)) {
@@ -24398,12 +24428,12 @@ export interface AiRecruitStopDiagnostic {
   readonly costlessSpellWindow: "free" | "rewind" | null;
 }
 
-function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void): void {
+function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
   let actions = 0;
   let upgradedThisTurn = false;
-  playAiHand(state, player);
+  playAiHand(state, player, observeSpellcraft);
   actions += sellAiMaturePatientScouts(state, player);
   actions += sellAiLossBonusMinions(state, player);
 
@@ -24449,7 +24479,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   let stoppedCostlessSpellWindow: AiRecruitStopDiagnostic["costlessSpellWindow"] = null;
   let stoppedLowGoldSpellWindow = false;
   while (actions < 50) {
-    playAiHand(state, player);
+    playAiHand(state, player, observeSpellcraft);
     actions += sellAiMaturePatientScouts(state, player);
     actions += sellAiLossBonusMinions(state, player);
     if (actions >= 50) {
@@ -24600,7 +24630,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           buyMinion(state, player, magneticShopIndex)
         ) {
           actions += 1;
-          playAiHand(state, player);
+          playAiHand(state, player, observeSpellcraft);
           continue;
         }
         const certifiedOffer = player.shop[shopIndex];
@@ -24612,7 +24642,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           // Sell triggers can fill the hand or otherwise mutate recruit state;
           // playAiHand can now replace safely without a partial sell-and-buy.
           actions += 1;
-          playAiHand(state, player);
+          playAiHand(state, player, observeSpellcraft);
           continue;
         }
       }
@@ -24787,7 +24817,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     break;
   }
 
-  playAiHand(state, player);
+  playAiHand(state, player, observeSpellcraft);
   sellAiMaturePatientScouts(state, player);
   sellAiLossBonusMinions(state, player);
   const bestRemainingIndex = bestShopIndex(player);
@@ -39238,6 +39268,22 @@ export function advanceHeadlessGameWithRecruitStopDiagnostics(
     beginNextRecruit(next);
   }
   assertHeadlessInvariant(next, "output");
+  return next;
+}
+
+/** Actual Spellcraft casts during recruit, not a simulated extra turn. */
+export function advanceHeadlessGameWithSpellcraftTargetDiagnostics(
+  state:GameState,observe:AiSpellcraftTargetObserver,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player,undefined,observe);
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
   return next;
 }
 

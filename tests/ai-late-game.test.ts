@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+import { getSpellcraftDefinition } from "../lib/game/spellcraft.ts";
 import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
@@ -15,6 +16,7 @@ import {
   createGame,
   advanceHeadlessGame,
   advanceHeadlessGameWithRecruitStopDiagnostics,
+  advanceHeadlessGameWithSpellcraftTargetDiagnostics,
   gameTransition,
   scoreMinionForAi,
   type BoardMinionInstance,
@@ -391,4 +393,34 @@ test("actual recruit stop diagnostic identifies free and rewound refresh but lea
     assert.deepEqual(measured,advanceHeadlessGame(state));
     assert.equal(JSON.stringify(state),input);
   }
+});
+
+function spellcraftSickRiffFixture(): GameState{
+  const {state,player}=lateRecruit(0x6711,LIVE_ROSTER_VERSION);
+  player.board=[
+    minion("BG23_009","spellcraft-lurker"),
+    minion("BG26_505","spellcraft-shaker"),
+    minion("BG24_715","largest-body",{attack:100,health:100}),
+  ];
+  const definition=getSpellcraftDefinition("spellcraft-sick-riffs");
+  player.hand=[{kind:"spellcraft",instanceId:"spellcraft-riff",definitionId:definition.id,
+    cardId:definition.cardId,name:definition.name,description:definition.description,
+    spellFamily:"spellcraft",target:definition.target,effectMultiplier:1}];
+  player.gold=0;player.health=30;player.heroPowerId=null;player.trinketIds=[];
+  return state;
+}
+
+test("actual Spellcraft target observer sees ready copy and permanence and keeps normal game identical",()=>{
+  const state=spellcraftSickRiffFixture();
+  for(const player of state.players)player.isHuman=false;
+  const before=JSON.stringify(state);let count=0;
+  const measured=advanceHeadlessGameWithSpellcraftTargetDiagnostics(state,obs=>{
+    if(obs.effect!=="sickRiffs")return;
+    assert.ok(Object.isFrozen(obs));
+    assert.deepEqual([obs.readyPermanent,obs.readyCopies,obs.chosenPermanent,obs.chosenCopy],[1,1,false,false]);
+    count++;
+  });
+  assert.equal(count,1);
+  assert.deepEqual(measured,advanceHeadlessGame(state));
+  assert.equal(JSON.stringify(state),before);
 });
