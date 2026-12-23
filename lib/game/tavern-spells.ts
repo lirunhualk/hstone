@@ -6,6 +6,7 @@ import {
   FROSTLAMP_SEASON_ID,
   type FrostlampSeasonId,
 } from "./frostlamp-season.ts";
+import { S15_V61_ROSTER_VERSION, S15_SANCTIFY_ID, S15_EYES_OF_EARTH_MOTHER_ID } from "./s15-rotation-v61.ts";
 import { SYSTEM_TAVERN_SPELL_DEFINITIONS } from "./lobby-systems.ts";
 import type {
   EffectSupport,
@@ -595,17 +596,55 @@ const FROSTLAMP_TAVERN_SPELL_DEFINITIONS = Object.freeze([
   FROSTLAMP_KINDLING,
 ]);
 
+const S15_SPELL_REPLACEMENTS = [
+  { oldId:"tavern-spell-sanctify", newId:S15_SANCTIFY_ID, tier:4 as const, cost:1,
+    description:"使你具有圣盾的随从获得+4/+2。" },
+  { oldId:"tavern-spell-eyes-of-earth-mother", newId:S15_EYES_OF_EARTH_MOTHER_ID, tier:6 as const, cost:5,
+    description:"选择一个等级4或以下的友方随从，将其变为金色。" },
+] as const;
+
+export const S15_V61_TAVERN_SPELL_DEFINITIONS: readonly TavernSpellDefinition[] = Object.freeze(
+  S15_SPELL_REPLACEMENTS.map(({oldId,newId,...patch})=>{
+    const previous=TAVERN_SPELL_DEFINITIONS.find(definition=>definition.id===oldId);
+    if(!previous)throw new Error(`Missing historical spell ${oldId}`);
+    return {...previous,...patch,id:newId};
+  }),
+);
+const V61_CLASSIC_TAVERN_SPELLS = Object.freeze(TAVERN_SPELL_DEFINITIONS.map(definition=>{
+  const replacement=S15_SPELL_REPLACEMENTS.find(row=>row.oldId===definition.id);
+  return replacement ? S15_V61_TAVERN_SPELL_DEFINITIONS.find(row=>row.id===replacement.newId)! : definition;
+}));
+const V61_FROSTLAMP_TAVERN_SPELLS=Object.freeze([...V61_CLASSIC_TAVERN_SPELLS,FROSTLAMP_KINDLING]);
+
 export function tavernSpellDefinitionsForSeason(
   season?: FrostlampSeasonId,
+  rosterVersion?: string,
 ): readonly TavernSpellDefinition[] {
+  if(rosterVersion===S15_V61_ROSTER_VERSION)return season===FROSTLAMP_SEASON_ID
+    ? V61_FROSTLAMP_TAVERN_SPELLS:V61_CLASSIC_TAVERN_SPELLS;
   return season === FROSTLAMP_SEASON_ID
     ? FROSTLAMP_TAVERN_SPELL_DEFINITIONS
     : TAVERN_SPELL_DEFINITIONS;
 }
 
+/** Static registry includes both prints, but a match may use exactly one. */
+export function tavernSpellRotationEligibility(rosterVersion:unknown): {
+  required: readonly string[]; excluded: readonly string[];
+}{
+  return rosterVersion===S15_V61_ROSTER_VERSION
+    ? {required:S15_SPELL_REPLACEMENTS.map(row=>row.newId),excluded:S15_SPELL_REPLACEMENTS.map(row=>row.oldId)}
+    : {required:[],excluded:S15_SPELL_REPLACEMENTS.map(row=>row.newId)};
+}
+
+export function tavernSpellIdForRoster(id:string,rosterVersion:string):string{
+  const row=S15_SPELL_REPLACEMENTS.find(row=>row.oldId===id||row.newId===id);
+  return row ? (rosterVersion===S15_V61_ROSTER_VERSION?row.newId:row.oldId) : id;
+}
+
 const TAVERN_SPELL_BY_ID = new Map<string, TavernSpellDefinition>(
   [
     ...FROSTLAMP_TAVERN_SPELL_DEFINITIONS,
+    ...S15_V61_TAVERN_SPELL_DEFINITIONS,
     ...SYSTEM_TAVERN_SPELL_DEFINITIONS,
   ].map((definition) => [definition.id, definition]),
 );

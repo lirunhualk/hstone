@@ -4,15 +4,17 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
-import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote } from "../lib/game/engine.ts";
+import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
 import {
   FROSTLAMP_MINION_DEFINITIONS,
   FROSTLAMP_KINDLING_SPELL_ID,
   FROSTLAMP_SEASON_ID,
   FROSTLAMP_V1_SEASON_ID,
 } from "../lib/game/frostlamp-season.ts";
+import { getTavernSpellDefinition, tavernSpellDefinitionsForSeason } from "../lib/game/tavern-spells.ts";
+import { S15_SANCTIFY_ID, S15_EYES_OF_EARTH_MOTHER_ID } from "../lib/game/s15-rotation-v61.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { GameState } from "../lib/game/types.ts";
 
@@ -543,7 +545,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -570,7 +572,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V60_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V61_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -1295,5 +1297,108 @@ test("v60 Malchezaar charges two or four health refreshes, cannot be lethal, and
     state=beforeRecruit(saved,8);state.players[0].health=20;state.lobbySystemsEnabled=false;
     state=gameReducer(state,{type:"CONTINUE"});
     assert.equal(state.players[0].board[0].effectCounters?.healthRefreshesUsedThisTurn,0);
+  }
+});
+
+const V61_BOT="s15-BG33_809";
+const OLD_SANCTIFY="tavern-spell-sanctify", OLD_EYES="tavern-spell-eyes-of-earth-mother";
+
+function spellOnly(state:GameState,id:string,tier:number):GameState{
+  const player=state.players[0];player.shop=[];player.spellShop=null;player.additionalSpellShop=[];
+  player.gold=10;player.heroPowerId=null;player.trinketIds=[];player.tavernTier=tier as typeof player.tavernTier;
+  for(const key of Object.keys(state.spellPool))state.spellPool[key]=0;
+  state.spellPool[id]=3;
+  return gameReducer(state,{type:"REFRESH_SHOP"});
+}
+
+test("v61 rotates only one minion and two spell pools, rejecting retired and future spell identities",()=>{
+  const replaced=[OLD_EYES,OLD_SANCTIFY].sort(),updated=[S15_EYES_OF_EARTH_MOTHER_ID,S15_SANCTIFY_ID].sort();
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(0x611,undefined,season,S15_V60_ROSTER_VERSION);
+    const current=createGame(0x611,undefined,season,S15_V61_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(current.pool,id)),["BG33_809"]);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(old.pool,id)),[V61_BOT]);
+    assert.deepEqual(Object.keys(old.spellPool).filter(id=>!Object.hasOwn(current.spellPool,id)).sort(),replaced);
+    assert.deepEqual(Object.keys(current.spellPool).filter(id=>!Object.hasOwn(old.spellPool,id)).sort(),updated);
+    assert.deepEqual(restoreSave(old).spellPool,old.spellPool);assert.deepEqual(restoreSave(current).spellPool,current.spellPool);
+    for(const id of replaced){const invalid=structuredClone(current);invalid.spellPool[id]=1;assert.equal(normalizePersistedGameState(invalid),null);}
+    for(const id of updated){
+      const future=structuredClone(old);future.spellPool[id]=1;assert.equal(normalizePersistedGameState(future),null);
+      const missing=structuredClone(current);delete missing.spellPool[id];assert.equal(normalizePersistedGameState(missing),null);
+    }
+    assert.equal(tavernSpellDefinitionsForSeason(season,S15_V61_ROSTER_VERSION).filter(def=>def.cardId==="BG33_817").length,1);
+  }
+  const old=spellOnly(eligibleRotationState("BG33_809",S15_V60_ROSTER_VERSION),OLD_SANCTIFY,5);
+  const newGame=spellOnly(eligibleRotationState(V61_BOT),S15_SANCTIFY_ID,4);
+  const future=structuredClone(old);future.players[0].spellShop=newGame.players[0].spellShop;
+  assert.equal(normalizePersistedGameState(future),null);
+  const retired=structuredClone(newGame);retired.players[0].spellShop=old.players[0].spellShop;
+  assert.equal(normalizePersistedGameState(retired),null);
+  const frozen=gameReducer(old,{type:"TOGGLE_FREEZE"});
+  assert.equal(restoreSave(frozen).players[0].spellShop?.definitionId,OLD_SANCTIFY);
+  assert.equal(restoreSave(frozen).players[0].frozen,true);
+});
+
+test("v61 Sanctify shops at four stars and truly buffs only Divine Shield units +4/+2; old remains +6/0",()=>{
+  for(const [version,botId,spellId,tier,deltaAttack,deltaHealth] of [
+    [S15_V60_ROSTER_VERSION,"BG33_809",OLD_SANCTIFY,5,6,0],
+    [S15_V61_ROSTER_VERSION,V61_BOT,S15_SANCTIFY_ID,4,4,2],
+  ] as const){
+    let state=eligibleRotationState(botId,version);
+    state=buyCopies(state,botId);state=playMinion(state,botId);
+    state=buyCopies(state,"BG24_715");state=playMinion(state,"BG24_715");
+    state=spellOnly(state,spellId,tier-1);assert.equal(state.players[0].spellShop,null);
+    state=spellOnly(state,spellId,tier);
+    const offer=state.players[0].spellShop;assert.ok(offer);
+    assert.deepEqual([offer.definitionId,offer.cardId,offer.tier,offer.cost],[spellId,"BG33_817",tier,1]);
+    assert.equal(getTavernSpellPurchaseQuote(state,"player-0",offer.instanceId)?.cost,1);
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+    const card=state.players[0].hand.find(c=>c.definitionId===spellId)!;assert.ok(card);
+    const before=state.players[0].board.map(c=>[c.instanceId,c.attack,c.health,c.divineShield] as const);
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId});
+    for(const [instance,a,h,shield] of before){
+      const next=state.players[0].board.find(c=>c.instanceId===instance)!;
+      assert.deepEqual([next.attack,next.health],[a+(shield?deltaAttack:0),h+(shield?deltaHealth:0)]);
+    }
+  }
+});
+
+test("v61 Sparkbot enters at four stars and dies to generate the match's new Sanctify print",()=>{
+  for(const n of [1,3]){
+    let state=eligibleRotationState(V61_BOT);
+    state=refreshOnly(state,V61_BOT,n,3);assert.equal(state.players[0].shop.length,0);
+    state=refreshOnly(state,V61_BOT,n,4);assert.equal(state.players[0].shop.length,n);
+    for(let i=0;i<n;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    const bot=state.players[0].hand[0];assert.ok(bot.kind==="minion");
+    assert.deepEqual([bot.cardId,bot.attack,bot.health,bot.tier,bot.divineShield,bot.taunt],n===3?["BG33_809_G",8,2,4,true,true]:["BG33_809",4,1,4,true,true]);
+    state=playMinion(state,V61_BOT);
+    isolateV57Fight(state);state=gameReducer(state,{type:"END_TURN"});
+    const rewards=state.players[0].hand.filter(card=>card.definitionId===S15_SANCTIFY_ID);
+    assert.equal(rewards.length,n===3?2:1);
+    assert.ok(rewards.every(card=>card.kind==="tavernSpell"&&card.tier===4&&card.cost===1));
+    assert.equal(restoreSave(state).players[0].hand.filter(card=>card.definitionId===S15_SANCTIFY_ID).length,rewards.length);
+  }
+});
+
+test("v61 Earth Mother costs five Gold, retains tier-four target and actual Golden transformation",()=>{
+  for(const [version,id,cost] of [[S15_V60_ROSTER_VERSION,OLD_EYES,4],[S15_V61_ROSTER_VERSION,S15_EYES_OF_EARTH_MOTHER_ID,5]] as const){
+    let state=eligibleRotationState("s15-BG32_873",version);
+    state=buyCopies(state,"s15-BG32_873");state=playMinion(state,"s15-BG32_873");
+    state=spellOnly(state,id,5);assert.equal(state.players[0].spellShop,null);
+    state=spellOnly(state,id,6);
+    const offer=state.players[0].spellShop;assert.ok(offer);
+    assert.deepEqual([offer.definitionId,offer.cardId,offer.tier,offer.cost],[id,"EBG_Spell_017",6,cost]);
+    state.players[0].gold=cost-1;
+    assert.equal(getTavernSpellPurchaseQuote(state,"player-0",offer.instanceId)?.cost,cost);
+    assert.deepEqual(gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId}).players[0].hand,state.players[0].hand);
+    state.players[0].gold=cost;
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+    assert.equal(state.players[0].gold,0);
+    const card=state.players[0].hand.find(c=>c.definitionId===id)!;assert.ok(card);
+    const target=state.players[0].board[0];assert.equal(target.tier,4);
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,targetInstanceId:target.instanceId});
+    assert.equal(state.players[0].board[0].golden,true);
+    assert.deepEqual([state.players[0].board[0].attack,state.players[0].board[0].health],[16,16]);
+    assert.equal(getTavernSpellDefinition(id).cost,cost);
   }
 });

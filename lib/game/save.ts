@@ -19,6 +19,7 @@ import {
   TAVERN_SPELL_DEFINITIONS,
   getTavernSpellDefinition,
   tavernSpellDefinitionsForSeason,
+  tavernSpellRotationEligibility,
   tavernSpellIsAvailable,
 } from "./tavern-spells.ts";
 import {
@@ -1433,6 +1434,7 @@ function hasValidSpellPool(
 function repairSpellPool(value: Record<string, unknown>): boolean {
   const definitions = tavernSpellDefinitionsForSeason(
     isFrostlampSeason(value.season) ? value.season : undefined,
+    typeof value.contentVersion==="string"?value.contentVersion:undefined,
   );
   return hasValidSpellPool(value, definitions) || rebuildSpellPool(value, definitions);
 }
@@ -2627,9 +2629,13 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const pool = value.pool;
   const rotation = isS15RotationRosterVersion(value.contentVersion);
   const eligibility = rosterRotationEligibility(value.contentVersion);
-  const excluded = new Set(eligibility.excluded);
+  const spellEligibility=tavernSpellRotationEligibility(value.contentVersion);
+  const excluded = new Set([...eligibility.excluded,...spellEligibility.excluded]);
   const poolExcluded = new Set(eligibility.poolExcluded);
   if (isRecord(pool) && Object.keys(pool).some((id) => poolExcluded.has(id))) return false;
+  if (isRecord(value.spellPool)&&Object.keys(value.spellPool).some(id=>spellEligibility.excluded.includes(id)))return false;
+  if(spellEligibility.required.length&&!isRecord(value.spellPool)) return false;
+  if(isRecord(value.spellPool)&&spellEligibility.required.some(id=>!Object.hasOwn(value.spellPool as Record<string,unknown>,id)))return false;
   if (rotation) {
     if (!isRecord(pool)) return false;
     for (const id of eligibility.required) {
@@ -2644,8 +2650,8 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
     (!rotation && card.resilient === true) ||
     (Array.isArray(card.attachments) && card.attachments.some(invalidCard)));
   if (Array.isArray(value.players) && value.players.some((player) => isRecord(player) &&
-    ["board", "hand", "shop", "ghostHand"].some((field) =>
-      Array.isArray(player[field]) && player[field].some(invalidCard)))) return false;
+    (invalidCard(player.spellShop)||["board", "hand", "shop", "ghostHand","additionalSpellShop"].some((field) =>
+      Array.isArray(player[field]) && player[field].some(invalidCard))))) return false;
   if (isRecord(value.pendingInteraction) && Array.isArray(value.pendingInteraction.options) &&
       value.pendingInteraction.options.some(invalidCard)) return false;
   if (value.season === undefined) {

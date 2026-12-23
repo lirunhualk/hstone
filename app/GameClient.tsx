@@ -226,6 +226,7 @@ const TOUCH_DRAG_THRESHOLD_PX = 12;
 const TAVERN_SPELL_DEFINITION_IDS = new Set([
   FROSTLAMP_KINDLING_SPELL_ID,
   ...TAVERN_SPELL_DEFINITIONS.map((definition) => definition.id),
+  ...tavernSpellDefinitionsForSeason(undefined,LIVE_ROSTER_VERSION).map(definition=>definition.id),
 ]);
 const VALID_HERO_POWER_COUNTER_KEYS = new Set<string>(
   Object.values(HERO_POWER_COUNTER_KEYS),
@@ -944,11 +945,12 @@ function isPendingCardPlayedEvent(value: unknown): boolean {
 function isTavernSpellPool(
   value: unknown,
   season: GameState["season"],
+  rosterVersion: string,
 ): value is Record<string, number> {
   if (!isRecord(value)) {
     return false;
   }
-  const definitions = tavernSpellDefinitionsForSeason(season);
+  const definitions = tavernSpellDefinitionsForSeason(season,rosterVersion);
   const entries = Object.entries(value);
   return (
     entries.length === definitions.length &&
@@ -2028,7 +2030,7 @@ function isGameState(value: unknown): value is GameState {
       ? typeof candidate.systemEventId === "string" &&
         isSystemEventDefinitionId(candidate.systemEventId)
       : candidate.systemEventId === null) &&
-    isTavernSpellPool(candidate.spellPool, candidate.season) &&
+    isTavernSpellPool(candidate.spellPool, candidate.season, candidate.contentVersion) &&
     isHumanScoutingReports(candidate.humanScoutingReports) &&
     isPersistedActiveTribes(
       candidate.activeTribes,
@@ -13476,7 +13478,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v60：舞蹈王子玛克扎尔和巨大的金刚鹦鹉更新身材，保留 v59 卡池更新与霜灯旅季规则。
+              S15 渐进卡池 v61：神圣火花机器人、圣洁庇护与大地母亲之眼已更新，保留 v60 卡池更新与霜灯旅季规则。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>

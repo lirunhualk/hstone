@@ -4,8 +4,9 @@
  */
 import { createAiLateGameBenchmarkGame, aiLateGamePoolIdentity } from "./benchmark-ai-late-game.ts";
 import { advanceHeadlessGame } from "../lib/game/engine.ts";
+import { tavernSpellRotationEligibility } from "../lib/game/tavern-spells.ts";
 import { getAiStrategyProfile } from "../lib/game/ai.ts";
-import { S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, rosterRotationEligibility } from "../lib/game/content.ts";
+import { S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, rosterRotationEligibility } from "../lib/game/content.ts";
 
 const v54 = process.argv.includes("--v54");
 const v55 = process.argv.includes("--v55");
@@ -14,7 +15,8 @@ const v57 = process.argv.includes("--v57");
 const v58 = process.argv.includes("--v58");
 const v59 = process.argv.includes("--v59");
 const v60 = process.argv.includes("--v60");
-const version = v60 ? S15_V60_ROSTER_VERSION : v59 ? S15_V59_ROSTER_VERSION : v58 ? S15_V58_ROSTER_VERSION : v57 ? S15_V57_ROSTER_VERSION : v56 ? S15_V56_ROSTER_VERSION : v55 ? S15_V55_ROSTER_VERSION : v54 ? S15_V54_ROSTER_VERSION : S15_V53_ROSTER_VERSION;
+const v61 = process.argv.includes("--v61");
+const version = v61 ? S15_V61_ROSTER_VERSION : v60 ? S15_V60_ROSTER_VERSION : v59 ? S15_V59_ROSTER_VERSION : v58 ? S15_V58_ROSTER_VERSION : v57 ? S15_V57_ROSTER_VERSION : v56 ? S15_V56_ROSTER_VERSION : v55 ? S15_V55_ROSTER_VERSION : v54 ? S15_V54_ROSTER_VERSION : S15_V53_ROSTER_VERSION;
 const rules = aiLateGamePoolIdentity("frostlamp", version);
 const eligibility = rosterRotationEligibility(version);
 const ids = eligibility.required;
@@ -22,20 +24,33 @@ const excluded = new Set(eligibility.excluded);
 const poolExcluded = new Set(eligibility.poolExcluded);
 type Counts = Record<string, Record<"shop" | "board" | "hand", number>>;
 const perProfile: Record<string, Counts> = {};
+const spellEligibility=tavernSpellRotationEligibility(version);
+const spellCounts=Object.fromEntries(spellEligibility.required.map(id=>[id,{shop:0,hand:0}]));
 let completed = 0;
 let truncated = 0;
 let steps = 0;
-const startSeed = v60 ? 98_560_001 : v59 ? 98_450_001 : v58 ? 98_390_001 : v57 ? 98_370_001 : v56 ? 98_350_001 : v55 ? 98_330_001 : v54 ? 98_310_001 : 98_300_001;
+const startSeed = v61 ? 98_610_001 : v60 ? 98_560_001 : v59 ? 98_450_001 : v58 ? 98_390_001 : v57 ? 98_370_001 : v56 ? 98_350_001 : v55 ? 98_330_001 : v54 ? 98_310_001 : 98_300_001;
 const seeds = 12;
 // v58 uses two initialization-only chosen blocks to cover all ten tribes.
-const seedRanges=v60?[{startSeed:98_560_001,seeds:6},{startSeed:98_570_001,seeds:6}]:v59?[{startSeed:98_450_001,seeds:6},{startSeed:98_470_001,seeds:6}]:v58?[{startSeed:98_390_001,seeds:6},{startSeed:98_410_001,seeds:6}]:[{startSeed,seeds}];
+const seedRanges=v61?[{startSeed:98_610_001,seeds:6},{startSeed:98_620_001,seeds:6}]:v60?[{startSeed:98_560_001,seeds:6},{startSeed:98_570_001,seeds:6}]:v59?[{startSeed:98_450_001,seeds:6},{startSeed:98_470_001,seeds:6}]:v58?[{startSeed:98_390_001,seeds:6},{startSeed:98_410_001,seeds:6}]:[{startSeed,seeds}];
 const selectedSeeds=seedRanges.flatMap(range=>Array.from({length:range.seeds},(_,i)=>range.startSeed+i));
 for (const seed of selectedSeeds) {
   let state = createAiLateGameBenchmarkGame("frostlamp", seed, version);
   let rounds = 0;
   while (state.phase !== "gameOver" && rounds < 60) {
     if (Object.keys(state.pool).some((id) => poolExcluded.has(id))) throw new Error(`Retired or future print in pool ${seed}`);
+    if(Object.keys(state.spellPool).some(id=>spellEligibility.excluded.includes(id)))throw new Error(`Retired or future spell in pool ${seed}`);
+    if(spellEligibility.required.some(id=>!Object.hasOwn(state.spellPool,id)))throw new Error(`Missing spell print ${seed}`);
     for (const player of state.players) {
+      for(const [zone,cards] of [
+        ["shop",[player.spellShop,...player.additionalSpellShop].filter(card=>card!==null)],
+        ["hand",player.hand],
+      ] as const){
+        for(const card of cards){
+          if(spellEligibility.excluded.includes(card.definitionId)) throw new Error(`Retired or future spell recruited ${seed}`);
+          if(spellCounts[card.definitionId])spellCounts[card.definitionId][zone]++;
+        }
+      }
       const key = getAiStrategyProfile(player.id).id;
       const counts = perProfile[key] ??= Object.fromEntries(ids.map((id) => [id, { shop: 0, board: 0, hand: 0 }]));
       for (const zone of ["shop", "board", "hand"] as const) {
@@ -52,5 +67,5 @@ for (const seed of selectedSeeds) {
   else truncated += 1;
   steps += rounds;
 }
-console.log(JSON.stringify({ rules, startSeed, seeds, ...((v58||v59||v60)?{seedRanges}:{}), completed, truncated, steps, perProfile }, null, 2));
+console.log(JSON.stringify({ rules, startSeed, seeds, ...((v58||v59||v60||v61)?{seedRanges}:{}), completed, truncated, steps, perProfile,...(v61?{spellCounts}:{}) }, null, 2));
 if (truncated) process.exitCode = 1;

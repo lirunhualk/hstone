@@ -17,12 +17,14 @@ import {
   FROSTLAMP_KINDLING_SPELL_ID,
   FROSTLAMP_SEASON_ID,
 } from "./frostlamp-season.ts";
+import { S15_SANCTIFY_ID } from "./s15-rotation-v61.ts";
 import { refreshTimewarpDescription } from "./timewarp.ts";
 import {
   TAVERN_SPELL_DEFINITIONS,
   getTavernSpellDefinition,
   tavernSpellCanTargetShop,
   tavernSpellDefinitionsForSeason,
+  tavernSpellIdForRoster,
   tavernSpellGrantsStats,
   tavernSpellIsAvailable,
   tavernSpellNeedsTarget,
@@ -4571,7 +4573,7 @@ function enableTavernSpecialAvailability(state: GameState): void {
       state.pool[definition.id] = POOL_COPIES_BY_TIER[definition.tier];
     }
   }
-  for (const definition of tavernSpellDefinitionsForSeason(state.season)) {
+  for (const definition of tavernSpellDefinitionsForSeason(state.season,state.contentVersion)) {
     if (
       !tavernSpellIsAvailable(definition, previousActiveTribes) &&
       tavernSpellIsAvailable(definition, LOBBY_TRIBES)
@@ -5666,6 +5668,8 @@ function createTavernSpell(
   state: GameState,
   definition: TavernSpellDefinition,
 ): TavernSpellInstance {
+  const matchedId=tavernSpellIdForRoster(definition.id,state.contentVersion);
+  if(matchedId!==definition.id)definition=getTavernSpellDefinition(matchedId);
   const instance: TavernSpellInstance = {
     kind: "tavernSpell",
     instanceId: `card-${state.nextInstanceId}`,
@@ -5882,7 +5886,7 @@ function drawTavernSpell(
   excludedDefinitionIds: ReadonlySet<string> = new Set(),
   exactTier?: TavernTier,
 ): TavernSpellInstance | null {
-  const eligible = tavernSpellDefinitionsForSeason(state.season).filter(
+  const eligible = tavernSpellDefinitionsForSeason(state.season,state.contentVersion).filter(
     (definition) =>
       definition.tier <= tavernTier &&
       (exactTier === undefined || definition.tier === exactTier) &&
@@ -5916,7 +5920,7 @@ function reserveTavernSpellDiscoverOptions(
   state: GameState,
   maximumTier: TavernTier,
 ): TavernSpellInstance[] {
-  const eligible = tavernSpellDefinitionsForSeason(state.season).filter(
+  const eligible = tavernSpellDefinitionsForSeason(state.season,state.contentVersion).filter(
     (definition) =>
       definition.tier <= maximumTier &&
       tavernSpellIsAvailable(definition, state.activeTribes),
@@ -5931,10 +5935,10 @@ function randomGeneratedTavernSpellDefinition(
   state: GameState,
   effect: GainRandomTavernSpellEffect,
 ): TavernSpellDefinition | null {
-  const eligible = tavernSpellDefinitionsForSeason(state.season).filter(
+  const eligible = tavernSpellDefinitionsForSeason(state.season,state.contentVersion).filter(
     (definition) =>
       (effect.filter.definitionIds === undefined ||
-        effect.filter.definitionIds.includes(definition.id)) &&
+        effect.filter.definitionIds.some(id=>tavernSpellIdForRoster(id,state.contentVersion)===definition.id)) &&
       (effect.filter.cost === undefined ||
         definition.cost === effect.filter.cost) &&
       (effect.filter.minimumCost === undefined || definition.cost >= effect.filter.minimumCost) &&
@@ -15401,7 +15405,7 @@ function resolveDarkmoonPrizePulse(
       }
       return;
     case "darkmoonSpreadTome": {
-      const candidates = TAVERN_SPELL_DEFINITIONS.filter(
+      const candidates = tavernSpellDefinitionsForSeason(undefined,state.contentVersion).filter(
         (candidate) =>
           candidate.cost >= 2 &&
           tavernSpellIsAvailable(candidate, state.activeTribes),
@@ -15901,7 +15905,7 @@ function addRandomStatTavernSpell(
   if (player.hand.length >= MAX_HAND_SIZE) {
     return false;
   }
-  const eligible = tavernSpellDefinitionsForSeason(state.season).filter(
+  const eligible = tavernSpellDefinitionsForSeason(state.season,state.contentVersion).filter(
     (definition) =>
       tavernSpellGrantsStats(definition) &&
       tavernSpellIsAvailable(definition, state.activeTribes),
@@ -17753,8 +17757,8 @@ function applyTavernSpellEffect(
       buffMinionsFromTavernSpell(
         player,
         player.board.filter((minion) => minion.divineShield),
-        6,
-        0,
+        definition.id===S15_SANCTIFY_ID ? 4 : 6,
+        definition.id===S15_SANCTIFY_ID ? 2 : 0,
       );
       break;
     case "waveOfGold":
@@ -22866,9 +22870,11 @@ function baseTavernSpellAiScore(
     case "hostileBounty":
     case "misplacedTeaSet":
     case "queensCommand":
-    case "sanctify":
     case "waveOfGold":
       return boardSize * 4;
+    case "sanctify":
+      return spell.definitionId===S15_SANCTIFY_ID
+        ? player.board.filter(minion=>minion.divineShield).length*4 : boardSize*4;
   }
 }
 
@@ -39150,7 +39156,7 @@ export function createGame(
         ? POOL_COPIES_BY_TIER[definition.tier]
         : 0;
   }
-  for (const definition of tavernSpellDefinitionsForSeason(state.season)) {
+  for (const definition of tavernSpellDefinitionsForSeason(state.season,state.contentVersion)) {
     spellPool[definition.id] =
       tavernSpellIsAvailable(definition, state.activeTribes)
         ? SPELL_POOL_COPIES_BY_TIER[definition.tier]

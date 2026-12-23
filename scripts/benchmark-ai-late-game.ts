@@ -58,7 +58,7 @@ export function aiLateGamePoolIdentity(
   const season = mode === "frostlamp" ? FROSTLAMP_SEASON_ID : undefined;
   const poolHash = createHash("sha256").update(JSON.stringify({
     minions: minionDefinitionsForSeason(season, rosterVersion),
-    spells: tavernSpellDefinitionsForSeason(season),
+    spells: tavernSpellDefinitionsForSeason(season,rosterVersion),
   })).digest("hex");
   return { mode, season: season ?? null, rosterVersion, poolHash, initialHealth: DEFAULT_INITIAL_HEALTH };
 }
