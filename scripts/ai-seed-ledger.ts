@@ -408,6 +408,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 98_470_006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v59-trinket-offers-98520001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_520_001,
+      endSeed: 98_520_024,
+      retirementReason: "actual-trinket-offer-diagnostics-not-independent-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-trinket-resource-v7-98500001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_500_001,
+      endSeed: 98_500_048,
+      retirementReason: "completed-development-screen-rejected-no-validation",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

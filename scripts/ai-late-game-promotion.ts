@@ -58,10 +58,15 @@ export function assessAiLateGamePromotion(
   }
   for (const profile of AI_STRATEGY_PROFILES) {
     const exposure = report.exposure?.[profile.id];
+    const trinketCompared=exposure?.comparedTrinketOffers??0;
+    const trinketDiverged=exposure?.divergentTrinketOffers??0;
     if (!exposure || !Number.isSafeInteger(exposure.comparedRecruitTurns) ||
         !Number.isSafeInteger(exposure.divergentRecruitTurns) ||
-        exposure.divergentRecruitTurns <= 0 ||
-        exposure.divergentRecruitTurns > exposure.comparedRecruitTurns) {
+        exposure.divergentRecruitTurns < 0 ||
+        exposure.divergentRecruitTurns > exposure.comparedRecruitTurns ||
+        !Number.isSafeInteger(trinketCompared)||!Number.isSafeInteger(trinketDiverged)||
+        trinketDiverged<0||trinketDiverged>trinketCompared||
+        exposure.divergentRecruitTurns+trinketDiverged<=0) {
       reasons.push(`${profile.id} has no demonstrated candidate transition divergence`);
     }
     const summary = report.byProfile[profile.id];

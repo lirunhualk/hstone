@@ -90,6 +90,7 @@ import {
   aiRefreshLimit,
   aiTargetBoardSize,
   getAiStrategyProfile,
+  getAiPolicyGeneration,
   shouldAiUpgrade,
   usesLateGameAiPolicy,
   withAiPolicyGenerationOverrides,
@@ -4201,6 +4202,50 @@ export function getTrinketAiScore(
   }
 }
 
+/** Standard offer scoring accepts an explicit generation so the offline
+ * comparison can evaluate the same visible options without nested overrides.
+ * Both retained live/historical generations intentionally use the old score. */
+function scoreStandardTrinketOffer(
+  state: GameState, player: PlayerState, definition: TrinketDefinition,
+  generation: AiPolicyGeneration = getAiPolicyGeneration(player.id),
+): number {
+  switch(generation){
+    case "composition-v5":
+    case "late-game-v6":
+      return getTrinketAiScore(state,player,definition);
+  }
+}
+
+type AiTrinketComparison = {
+  readonly candidateSeats: ReadonlySet<PlayerId>;
+  readonly baseline: AiPolicyGeneration;
+  readonly onCompared: (id: PlayerId, diverged: boolean, source: "trinket") => void;
+};
+
+/** Offline-only observation of start-of-recruit offers, before purchasing.
+ * No game state or card instances are passed to the observer. */
+export interface AiTrinketOfferDiagnostic {
+  readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round: number;
+  readonly tier: TrinketTier;
+  readonly source: string;
+  readonly gold: number;
+  readonly healthWithArmor: number;
+  readonly tavernTier: number;
+  readonly boardSize: number;
+  readonly handSize: number;
+  readonly chosenId: string | null;
+  readonly options: readonly Readonly<{
+    id: string;
+    cost: number;
+    affordable: boolean;
+    score: number;
+    matchingMinions: number;
+    effect: TrinketDefinition["effect"];
+  }>[];
+}
+type AiTrinketOfferObserver = (observation: AiTrinketOfferDiagnostic) => void;
+
 interface TrinketOfferOptions {
   eligible?: (player: PlayerState) => boolean;
   candidateEligible?: (
@@ -4216,6 +4261,8 @@ function offerTrinkets(
   state: GameState,
   tier: TrinketTier,
   options: TrinketOfferOptions,
+  observe?: AiTrinketOfferObserver,
+  comparison?: AiTrinketComparison,
 ): boolean {
   const human = humanPlayer(state);
   const isEligible = options.eligible ?? (() => true);
@@ -4240,16 +4287,32 @@ function offerTrinkets(
     if (!player.alive || player.isHuman || !isEligible(player)) {
       continue;
     }
-    const choice = drawOptions(player)
-      .filter((definition) => definition.cost <= player.gold)
-      .sort((left, right) => {
-        const scoreDifference =
-          getTrinketAiScore(state, player, right) -
-          getTrinketAiScore(state, player, left);
-        return scoreDifference !== 0
-          ? scoreDifference
-          : left.id.localeCompare(right.id);
-    })[0];
+    const drawn = drawOptions(player);
+    const standard=options.source==="lesser-trinket-offer"||options.source==="greater-trinket-offer";
+    const score=(definition:TrinketDefinition,generation?:AiPolicyGeneration)=>standard
+      ? scoreStandardTrinketOffer(state,player,definition,generation)
+      : getTrinketAiScore(state,player,definition);
+    const choose=(generation?:AiPolicyGeneration)=>drawn
+      .filter(definition=>definition.cost<=player.gold)
+      .sort((left,right)=>score(right,generation)-score(left,generation)||left.id.localeCompare(right.id))[0];
+    const choice=choose();
+    const compare=standard&&comparison?.candidateSeats.has(player.id);
+    const reference=compare?choose(comparison?.baseline):undefined;
+    if (observe) {
+      observe(Object.freeze({
+        profile: getAiStrategyProfile(player.id).id,
+        round: state.round, tier, source: options.source, gold: player.gold,
+        healthWithArmor: player.health + player.armor, tavernTier: player.tavernTier,
+        boardSize: player.board.length, handSize: player.hand.length,
+        chosenId: choice?.id ?? null,
+        options: Object.freeze(drawn.map((definition) => Object.freeze({
+          id: definition.id, cost: definition.cost, affordable: definition.cost <= player.gold,
+          score: score(definition),
+          matchingMinions: player.board.filter(minion=>definition.associatedTribes.some(tribe=>minionHasTribe(minion,tribe))).length,
+          effect: definition.effect,
+        }))),
+      }));
+    }
     if (choice) {
       const replaceTrinketId = options.replaceTrinketId?.(player) ?? null;
       const additionalTrinketSourceId =
@@ -4269,7 +4332,8 @@ function offerTrinkets(
           choice,
         );
       } else {
-        applyTrinketDefinition(state, player, choice);
+        const granted=applyTrinketDefinition(state, player, choice);
+        if(compare) comparison?.onCompared(player.id,granted&&choice.id!==reference?.id,"trinket");
       }
     }
   }
@@ -4335,7 +4399,7 @@ function playerHasMysteriousOrb(player: PlayerState): boolean {
   );
 }
 
-function flushPendingTrinketOffers(state: GameState): void {
+function flushPendingTrinketOffers(state: GameState, observe?: AiTrinketOfferObserver, comparison?: AiTrinketComparison): void {
   if (
     !state.lobbySystemsEnabled ||
     state.phase !== "recruit" ||
@@ -4348,7 +4412,7 @@ function flushPendingTrinketOffers(state: GameState): void {
       source: "lesser-trinket-offer",
       eligible: (player) =>
         !playerHasRawTrinketOfTier(player, "lesser"),
-    });
+    }, observe, comparison);
     if (state.pendingInteraction !== null) {
       return;
     }
@@ -4356,7 +4420,7 @@ function flushPendingTrinketOffers(state: GameState): void {
   offerTrinkets(state, "greater", {
     source: "ornate-clock-greater-trinket-offer",
     eligible: ornateClockIsDue,
-  });
+  }, observe, comparison);
   if (state.pendingInteraction !== null) {
     return;
   }
@@ -4364,7 +4428,7 @@ function flushPendingTrinketOffers(state: GameState): void {
     source: "trip-vouchers-greater-trinket-offer",
     eligible: (player) => dueTripVouchersId(player) !== null,
     replaceTrinketId: dueTripVouchersId,
-  });
+  }, observe, comparison);
   if (state.pendingInteraction !== null) {
     return;
   }
@@ -4375,7 +4439,7 @@ function flushPendingTrinketOffers(state: GameState): void {
       candidateEligible: (player, definition) =>
         !player.trinketIds.includes(definition.id),
       additionalTrinketSourceId: dueMysteriousOrbId,
-    });
+    }, observe, comparison);
     if (state.pendingInteraction !== null) {
       return;
     }
@@ -4384,7 +4448,7 @@ function flushPendingTrinketOffers(state: GameState): void {
       eligible: (player) =>
         !playerHasRawTrinketOfTier(player, "greater") &&
         !playerHasMysteriousOrb(player),
-    });
+    }, observe, comparison);
   }
 }
 
@@ -38193,7 +38257,7 @@ function finishRecruitCombat(
   state.phase = "combat";
 }
 
-function beginNextRecruit(state: GameState): void {
+function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObserver, comparison?: AiTrinketComparison): void {
   const alivePlayers = state.players.filter((player) => player.alive);
   const human = humanPlayer(state);
   if ((human.isHuman && !human.alive) || alivePlayers.length <= 1) {
@@ -38877,7 +38941,7 @@ function beginNextRecruit(state: GameState): void {
         offerTrinkets(state, "lesser", {
           source: "marin-lesser-trinket-offer",
           eligible: (p) => p.id === player.id,
-        });
+        }, observeTrinkets);
       }
     }
     if (playerHasHeroPower(player, "chooseGreaterTrinketAtTurn8") && state.round === 8) {
@@ -38886,7 +38950,7 @@ function beginNextRecruit(state: GameState): void {
         offerTrinkets(state, "greater", {
           source: "button-greater-trinket-offer",
           eligible: (p) => p.id === player.id,
-        });
+        }, observeTrinkets);
       }
     }
     if (playerHasHeroPower(player, "timeWarpAtTurn5") && state.round === 5) {
@@ -38920,7 +38984,7 @@ function beginNextRecruit(state: GameState): void {
     applySystemEventAtTurnStart(state);
     flushPendingMysteryCubeReplacements(state, human);
     if (state.pendingInteraction === null) {
-      flushPendingTrinketOffers(state);
+      flushPendingTrinketOffers(state, observeTrinkets, comparison);
     }
   }
   if (state.pendingInteraction === null) {
@@ -39154,6 +39218,19 @@ export function advanceHeadlessGameWithRecruitStopDiagnostics(
   return next;
 }
 
+/** Actual start-of-recruit offers; same phase transition and RNG as live AI. */
+export function advanceHeadlessGameWithTrinketOfferDiagnostics(
+  state: GameState,
+  observe: AiTrinketOfferObserver,
+): GameState {
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if (next.phase==="combat") beginNextRecruit(next,observe);
+  else advanceMutableHeadlessGame(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
 /** Actual unused manual hero-power quote after recruit, before end-of-turn effects. */
 export interface AiHeroPowerStopDiagnostic {
   readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
@@ -39273,15 +39350,16 @@ export function advanceHeadlessGameWithHandPressureDiagnostics(
  * Benchmark-only counterfactual comparison of each candidate seat's authentic
  * recruit turn against the baseline on an identical pre-turn state. The
  * alternate transition is discarded; neither policy sees its output.
- * A different state means a real executed transition changed, not merely a
- * different heuristic score. The normal simulation never executes this path.
+ * Standard trinket offers compare the actually granted choice to the baseline
+ * choice on the same visible options, and report this separately from recruit
+ * state divergence. The normal simulation never executes these comparisons.
  */
 export function advanceHeadlessGameWithPolicyComparison(
   state: GameState,
   modes: ReadonlyMap<PlayerId, AiPolicyGeneration>,
   candidateSeats: ReadonlySet<PlayerId>,
   baseline: AiPolicyGeneration,
-  onCompared: (playerId: PlayerId, diverged: boolean) => void,
+  onCompared: (playerId: PlayerId, diverged: boolean, source?: "recruit" | "trinket") => void,
 ): GameState {
   assertHeadlessInvariant(state, "input");
   const next = cloneState(state);
@@ -39305,7 +39383,7 @@ export function advanceHeadlessGameWithPolicyComparison(
         finishPlayerRecruit(current, player);
       });
       if (reference) {
-        onCompared(player.id, JSON.stringify(reference) !== JSON.stringify(current));
+        onCompared(player.id, JSON.stringify(reference) !== JSON.stringify(current), "recruit");
       }
     }, current => {
       // Combat entry arranges the board again with each seat's last legal
@@ -39314,7 +39392,7 @@ export function advanceHeadlessGameWithPolicyComparison(
       withAiPolicyGenerationOverrides(modes, () => finishRecruitCombat(current));
     });
   } else if (next.phase === "combat") {
-    withAiPolicyGenerationOverrides(modes, () => beginNextRecruit(next));
+    withAiPolicyGenerationOverrides(modes, () => beginNextRecruit(next,undefined,{candidateSeats,baseline,onCompared}));
   }
   assertHeadlessInvariant(next, "output");
   return next;

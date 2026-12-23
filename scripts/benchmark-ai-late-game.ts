@@ -103,6 +103,8 @@ interface LateGameDiagnostics {
 export interface AiDecisionExposure {
   comparedRecruitTurns: number;
   divergentRecruitTurns: number;
+  comparedTrinketOffers?: number;
+  divergentTrinketOffers?: number;
 }
 
 export interface AiLateGameSeedResult {
@@ -162,11 +164,16 @@ export function runAiLateGameSeed(
       while (current.phase !== "gameOver" && current.round <= options.maxRounds) {
         const before = current;
         current = mode === "frostlamp"
-          ? advanceHeadlessGameWithPolicyComparison(current, modes, candidateSeats, options.baseline, (id, diverged) => {
+          ? advanceHeadlessGameWithPolicyComparison(current, modes, candidateSeats, options.baseline, (id, diverged, source) => {
             const profile = getAiStrategyProfile(id).id;
             const bucket = exposure[profile] ??= { comparedRecruitTurns: 0, divergentRecruitTurns: 0 };
-            bucket.comparedRecruitTurns += 1;
-            bucket.divergentRecruitTurns += Number(diverged);
+            if(source==="trinket"){
+              bucket.comparedTrinketOffers=(bucket.comparedTrinketOffers??0)+1;
+              bucket.divergentTrinketOffers=(bucket.divergentTrinketOffers??0)+Number(diverged);
+            }else{
+              bucket.comparedRecruitTurns += 1;
+              bucket.divergentRecruitTurns += Number(diverged);
+            }
           })
           : withAiPolicyGenerationOverrides(modes, () => advanceHeadlessGame(current));
         if (before.phase !== "recruit") continue;
@@ -290,6 +297,10 @@ export function summarizeAiLateGameBenchmark(
       const aggregate = exposure[profile.id] ??= { comparedRecruitTurns: 0, divergentRecruitTurns: 0 };
       aggregate.comparedRecruitTurns += observed.comparedRecruitTurns;
       aggregate.divergentRecruitTurns += observed.divergentRecruitTurns;
+      if(observed.comparedTrinketOffers!==undefined){
+        aggregate.comparedTrinketOffers=(aggregate.comparedTrinketOffers??0)+observed.comparedTrinketOffers;
+        aggregate.divergentTrinketOffers=(aggregate.divergentTrinketOffers??0)+(observed.divergentTrinketOffers??0);
+      }
     }
     let placement = 0;
     let topFour = 0;

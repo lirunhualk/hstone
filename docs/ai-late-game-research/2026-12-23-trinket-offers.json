@@ -1,0 +1,1855 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v59",
+    "poolHash": "784d245fc699bc5af8351aa4e2c25f6c2b582a41edcc505528c04e4125cdbfce",
+    "initialHealth": 40
+  },
+  "startSeed": 98520001,
+  "seeds": 24,
+  "complete": 24,
+  "truncated": 0,
+  "scope": "actual start-of-recruit offers on standard and hero/special offer paths; no counterfactual, counts are not independent",
+  "engineSha256": "840b6bb786dc152b8f70b2c298b5b23767888dca2473f4151509c90516c7ee3b",
+  "picks": 383,
+  "noChoice": 0,
+  "ties": 78,
+  "allOfficial": 341,
+  "cheapAlternative": 123,
+  "lowHealth": 20,
+  "lowHealthCheapAlternative": 8,
+  "bySource": {
+    "lesser-trinket-offer": 192,
+    "greater-trinket-offer": 191
+  },
+  "byProfile": {
+    "balanced": 96,
+    "magnetic": 48,
+    "tempo": 48,
+    "triple": 47,
+    "powerLevel": 48,
+    "economy": 48,
+    "deathrattle": 48
+  },
+  "cards": {
+    "greater-trinket-bg30-magicitem-310": {
+      "name": "瑞文戴尔肖像",
+      "affordable": 9,
+      "chosen": 6,
+      "offered": 9,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 42,
+      "cost": 2
+    },
+    "greater-trinket-bg30-magicitem-403": {
+      "name": "铁炉堡锻砧",
+      "affordable": 13,
+      "chosen": 0,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bg30-magicitem-406": {
+      "name": "屠夫钩镰",
+      "affordable": 3,
+      "chosen": 1,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 3
+    },
+    "greater-trinket-bg30-magicitem-410t2": {
+      "name": "鬃尖笔墨套装",
+      "affordable": 9,
+      "chosen": 5,
+      "offered": 9,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 35,
+      "cost": 1
+    },
+    "greater-trinket-bg30-magicitem-418": {
+      "name": "铜须肖像",
+      "affordable": 1,
+      "chosen": 0,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "greater-trinket-bg30-magicitem-420t": {
+      "name": "麦迪文之书",
+      "affordable": 15,
+      "chosen": 0,
+      "offered": 15,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "greater-trinket-bg30-magicitem-422t": {
+      "name": "游学者卷轴",
+      "affordable": 3,
+      "chosen": 3,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 0
+    },
+    "greater-trinket-bg30-magicitem-426t": {
+      "name": "多彩罗盘",
+      "affordable": 10,
+      "chosen": 0,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "greater-trinket-bg30-magicitem-439": {
+      "name": "新潮眼罩",
+      "affordable": 5,
+      "chosen": 1,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 7
+    },
+    "greater-trinket-bg30-magicitem-442": {
+      "name": "鲜血魔像标签",
+      "affordable": 6,
+      "chosen": 1,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 5
+    },
+    "greater-trinket-bg30-magicitem-540": {
+      "name": "猛猿标签",
+      "affordable": 2,
+      "chosen": 0,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 5
+    },
+    "greater-trinket-bg30-magicitem-541": {
+      "name": "虚空坠饰",
+      "affordable": 10,
+      "chosen": 0,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 5
+    },
+    "greater-trinket-bg30-magicitem-544t": {
+      "name": "诺米标签",
+      "affordable": 8,
+      "chosen": 2,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 4
+    },
+    "greater-trinket-bg30-magicitem-545": {
+      "name": "冰箱磁贴",
+      "affordable": 6,
+      "chosen": 0,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bg30-magicitem-546": {
+      "name": "罐装宝石",
+      "affordable": 5,
+      "chosen": 5,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 35,
+      "cost": 0
+    },
+    "greater-trinket-bg30-magicitem-547t": {
+      "name": "舒适的棺椁",
+      "affordable": 4,
+      "chosen": 1,
+      "offered": 4,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 7,
+      "cost": 4
+    },
+    "greater-trinket-bg30-magicitem-555": {
+      "name": "惊喜肖像",
+      "affordable": 17,
+      "chosen": 4,
+      "offered": 17,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 28,
+      "cost": 5
+    },
+    "greater-trinket-bg30-magicitem-701": {
+      "name": "萨格拉斯之眼",
+      "affordable": 6,
+      "chosen": 3,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 5
+    },
+    "greater-trinket-bg30-magicitem-801": {
+      "name": "罪碑标签",
+      "affordable": 15,
+      "chosen": 0,
+      "offered": 15,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 3
+    },
+    "greater-trinket-bg30-magicitem-828": {
+      "name": "沙锤手肖像",
+      "affordable": 4,
+      "chosen": 2,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 5
+    },
+    "greater-trinket-bg30-magicitem-864": {
+      "name": "吉尔尼斯带刺玫瑰",
+      "affordable": 4,
+      "chosen": 2,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 1
+    },
+    "greater-trinket-bg30-magicitem-876": {
+      "name": "操纵者肖像",
+      "affordable": 21,
+      "chosen": 0,
+      "offered": 21,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "greater-trinket-bg30-magicitem-879t": {
+      "name": "达拉然奶酪轮",
+      "affordable": 5,
+      "chosen": 1,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 1
+    },
+    "greater-trinket-bg30-magicitem-886": {
+      "name": "强固之盾",
+      "affordable": 8,
+      "chosen": 3,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 3
+    },
+    "greater-trinket-bg30-magicitem-914t": {
+      "name": "鱼人语实用手册",
+      "affordable": 2,
+      "chosen": 2,
+      "offered": 2,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 14,
+      "cost": 1
+    },
+    "greater-trinket-bg30-magicitem-919": {
+      "name": "纳沙塔尔明信片",
+      "affordable": 8,
+      "chosen": 3,
+      "offered": 8,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 21,
+      "cost": 6
+    },
+    "greater-trinket-bg30-magicitem-920": {
+      "name": "恶鳞寿司卷",
+      "affordable": 9,
+      "chosen": 2,
+      "offered": 9,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 14,
+      "cost": 5
+    },
+    "greater-trinket-bg30-magicitem-924t": {
+      "name": "藏宝海湾美酒",
+      "affordable": 4,
+      "chosen": 2,
+      "offered": 4,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 14,
+      "cost": 0
+    },
+    "greater-trinket-bg30-magicitem-942": {
+      "name": "机械加拉克苏斯标签",
+      "affordable": 15,
+      "chosen": 11,
+      "offered": 15,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 77,
+      "cost": 3
+    },
+    "greater-trinket-bg30-magicitem-943": {
+      "name": "测绘员肖像",
+      "affordable": 4,
+      "chosen": 2,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 1
+    },
+    "greater-trinket-bg30-magicitem-944": {
+      "name": "救赎者肖像",
+      "affordable": 17,
+      "chosen": 0,
+      "offered": 17,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "greater-trinket-bg30-magicitem-951": {
+      "name": "熔岩提灯",
+      "affordable": 6,
+      "chosen": 4,
+      "offered": 6,
+      "chosenLowHealth": 2,
+      "chosenBoardSize": 28,
+      "cost": 3
+    },
+    "greater-trinket-bg30-magicitem-987": {
+      "name": "民谣歌手肖像",
+      "affordable": 3,
+      "chosen": 3,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 0
+    },
+    "greater-trinket-bg30-magicitem-988t": {
+      "name": "野猪之神标签",
+      "affordable": 8,
+      "chosen": 3,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 2
+    },
+    "greater-trinket-bg30-magicitem-989t": {
+      "name": "艺匠之瓮",
+      "affordable": 2,
+      "chosen": 2,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 0
+    },
+    "greater-trinket-bg30-magicitem-993": {
+      "name": "帕格的鱼竿",
+      "affordable": 11,
+      "chosen": 0,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bg30-magicitem-995": {
+      "name": "青铜龙时钟",
+      "affordable": 1,
+      "chosen": 1,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 5
+    },
+    "greater-trinket-bg30-magicitem-999": {
+      "name": "玄奥的法术书",
+      "affordable": 8,
+      "chosen": 4,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 28,
+      "cost": 3
+    },
+    "greater-trinket-bg31-magicitem-903": {
+      "name": "智慧之球补给",
+      "affordable": 14,
+      "chosen": 0,
+      "offered": 14,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "greater-trinket-bg32-magicitem-172": {
+      "name": "砰砰的怪物肖像",
+      "affordable": 10,
+      "chosen": 4,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 28,
+      "cost": 2
+    },
+    "greater-trinket-bg32-magicitem-200": {
+      "name": "全能辅食",
+      "affordable": 3,
+      "chosen": 2,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 0
+    },
+    "greater-trinket-bg32-magicitem-232": {
+      "name": "鲨鱼火炮",
+      "affordable": 5,
+      "chosen": 3,
+      "offered": 5,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 21,
+      "cost": 0
+    },
+    "greater-trinket-bg32-magicitem-270t": {
+      "name": "邪恶魔典",
+      "affordable": 6,
+      "chosen": 2,
+      "offered": 6,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 14,
+      "cost": 5
+    },
+    "greater-trinket-bg32-magicitem-283": {
+      "name": "女沙皇肖像",
+      "affordable": 10,
+      "chosen": 3,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 3
+    },
+    "greater-trinket-bg32-magicitem-284": {
+      "name": "阿格姆标签",
+      "affordable": 3,
+      "chosen": 2,
+      "offered": 3,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 14,
+      "cost": 0
+    },
+    "greater-trinket-bg32-magicitem-306": {
+      "name": "先锋标签",
+      "affordable": 3,
+      "chosen": 0,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 3
+    },
+    "greater-trinket-bg32-magicitem-361t": {
+      "name": "口袋工厂",
+      "affordable": 11,
+      "chosen": 0,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "greater-trinket-bg32-magicitem-362t": {
+      "name": "旅店老板的炉火",
+      "affordable": 15,
+      "chosen": 0,
+      "offered": 15,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "greater-trinket-bg32-magicitem-363": {
+      "name": "精灵龙鳞",
+      "affordable": 4,
+      "chosen": 2,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 3
+    },
+    "greater-trinket-bg32-magicitem-364": {
+      "name": "诗心龙肖像",
+      "affordable": 3,
+      "chosen": 0,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bg32-magicitem-366": {
+      "name": "引路蜡烛",
+      "affordable": 11,
+      "chosen": 0,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "greater-trinket-bg32-magicitem-367": {
+      "name": "鬼魅标签",
+      "affordable": 8,
+      "chosen": 0,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 3
+    },
+    "greater-trinket-bg32-magicitem-801t": {
+      "name": "森林之心",
+      "affordable": 7,
+      "chosen": 3,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 4
+    },
+    "greater-trinket-bg32-magicitem-807": {
+      "name": "馆长标签",
+      "affordable": 13,
+      "chosen": 0,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bg32-magicitem-808t": {
+      "name": "血缚耳环",
+      "affordable": 2,
+      "chosen": 0,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 6
+    },
+    "greater-trinket-bg32-magicitem-860t": {
+      "name": "甲虫之戒",
+      "affordable": 2,
+      "chosen": 0,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 5
+    },
+    "greater-trinket-bg32-magicitem-888": {
+      "name": "回收标签",
+      "affordable": 6,
+      "chosen": 3,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 3
+    },
+    "greater-trinket-bg32-magicitem-901": {
+      "name": "镀金罗盘",
+      "affordable": 12,
+      "chosen": 0,
+      "offered": 12,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "greater-trinket-bg32-magicitem-922": {
+      "name": "魅音排箫",
+      "affordable": 2,
+      "chosen": 1,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 4
+    },
+    "greater-trinket-bg32-magicitem-926": {
+      "name": "摩戈尔肖像",
+      "affordable": 3,
+      "chosen": 1,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 1
+    },
+    "greater-trinket-bg32-magicitem-998": {
+      "name": "巨怪肖像",
+      "affordable": 9,
+      "chosen": 5,
+      "offered": 9,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 35,
+      "cost": 2
+    },
+    "greater-trinket-bg35-magicitem-151t": {
+      "name": "亵渎者肖像",
+      "affordable": 6,
+      "chosen": 4,
+      "offered": 6,
+      "chosenLowHealth": 2,
+      "chosenBoardSize": 28,
+      "cost": 1
+    },
+    "greater-trinket-bg35-magicitem-154": {
+      "name": "乌祖尔标签",
+      "affordable": 15,
+      "chosen": 13,
+      "offered": 15,
+      "chosenLowHealth": 2,
+      "chosenBoardSize": 91,
+      "cost": 0
+    },
+    "greater-trinket-bg35-magicitem-156": {
+      "name": "魔焰肖像",
+      "affordable": 18,
+      "chosen": 5,
+      "offered": 18,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 35,
+      "cost": 6
+    },
+    "greater-trinket-bg35-magicitem-300t": {
+      "name": "铜制线圈",
+      "affordable": 5,
+      "chosen": 1,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 3
+    },
+    "greater-trinket-bg35-magicitem-431t": {
+      "name": "棘刺肩铠",
+      "affordable": 5,
+      "chosen": 3,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 1
+    },
+    "greater-trinket-bg35-magicitem-432": {
+      "name": "鲜血坠饰",
+      "affordable": 5,
+      "chosen": 2,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 3
+    },
+    "greater-trinket-bg35-magicitem-435": {
+      "name": "血缚之戒",
+      "affordable": 3,
+      "chosen": 2,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 0
+    },
+    "greater-trinket-bg35-magicitem-700": {
+      "name": "荒羽尘掸",
+      "affordable": 4,
+      "chosen": 2,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 1
+    },
+    "greater-trinket-bg35-magicitem-701": {
+      "name": "獠牙脚链",
+      "affordable": 2,
+      "chosen": 0,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 5
+    },
+    "greater-trinket-bg35-magicitem-710": {
+      "name": "迷你船模",
+      "affordable": 2,
+      "chosen": 1,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 3
+    },
+    "greater-trinket-bg35-magicitem-711": {
+      "name": "防护戒指",
+      "affordable": 3,
+      "chosen": 0,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 3
+    },
+    "greater-trinket-bg35-magicitem-712": {
+      "name": "私掠者肖像",
+      "affordable": 5,
+      "chosen": 2,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 5
+    },
+    "greater-trinket-bg35-magicitem-713": {
+      "name": "结实的撬棍",
+      "affordable": 4,
+      "chosen": 3,
+      "offered": 4,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 21,
+      "cost": 0
+    },
+    "greater-trinket-bg35-magicitem-714": {
+      "name": "火药桶",
+      "affordable": 4,
+      "chosen": 0,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bg35-magicitem-731": {
+      "name": "死亡之触苹果",
+      "affordable": 6,
+      "chosen": 0,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bg35-magicitem-732": {
+      "name": "灵魂酵罐",
+      "affordable": 5,
+      "chosen": 2,
+      "offered": 5,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 14,
+      "cost": 3
+    },
+    "greater-trinket-bg35-magicitem-733": {
+      "name": "典狱长标签",
+      "affordable": 9,
+      "chosen": 5,
+      "offered": 9,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 35,
+      "cost": 2
+    },
+    "greater-trinket-bg35-magicitem-740": {
+      "name": "飞天魔像肖像",
+      "affordable": 12,
+      "chosen": 6,
+      "offered": 12,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 42,
+      "cost": 3
+    },
+    "greater-trinket-bg35-magicitem-741": {
+      "name": "B-Box拳手肖像",
+      "affordable": 2,
+      "chosen": 1,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 5
+    },
+    "greater-trinket-bg35-magicitem-742": {
+      "name": "手风琴机器人肖像",
+      "affordable": 8,
+      "chosen": 0,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 5
+    },
+    "greater-trinket-bg35-magicitem-743": {
+      "name": "电极吸附器",
+      "affordable": 8,
+      "chosen": 2,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 5
+    },
+    "greater-trinket-bg35-magicitem-750": {
+      "name": "魔鳍标签",
+      "affordable": 2,
+      "chosen": 2,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 4
+    },
+    "greater-trinket-bg35-magicitem-752": {
+      "name": "小瞎眼标签",
+      "affordable": 4,
+      "chosen": 0,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bg35-magicitem-753": {
+      "name": "奔波尔霸标签",
+      "affordable": 1,
+      "chosen": 0,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "greater-trinket-bg35-magicitem-755": {
+      "name": "切米尔拼贴画",
+      "affordable": 3,
+      "chosen": 1,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 5
+    },
+    "greater-trinket-bg35-magicitem-803t": {
+      "name": "麦克斯韦标签",
+      "affordable": 6,
+      "chosen": 0,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bg35-magicitem-812": {
+      "name": "腐蚀秘典",
+      "affordable": 17,
+      "chosen": 0,
+      "offered": 17,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "greater-trinket-bg35-magicitem-816t": {
+      "name": "未知宝珠",
+      "affordable": 12,
+      "chosen": 0,
+      "offered": 12,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "greater-trinket-bg35-magicitem-820": {
+      "name": "安全徽章",
+      "affordable": 12,
+      "chosen": 0,
+      "offered": 12,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "greater-trinket-bg35-magicitem-821t": {
+      "name": "万花筒",
+      "affordable": 12,
+      "chosen": 0,
+      "offered": 12,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "greater-trinket-bg35-magicitem-823t": {
+      "name": "老旧的烛台",
+      "affordable": 13,
+      "chosen": 0,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "greater-trinket-bg35-magicitem-838": {
+      "name": "双线缝针",
+      "affordable": 25,
+      "chosen": 0,
+      "offered": 25,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "greater-trinket-bg35-magicitem-840t": {
+      "name": "多彩之泪",
+      "affordable": 1,
+      "chosen": 1,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 1
+    },
+    "greater-trinket-bg35-magicitem-850t": {
+      "name": "袋中旋风",
+      "affordable": 8,
+      "chosen": 6,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 42,
+      "cost": 1
+    },
+    "greater-trinket-bg35-magicitem-861": {
+      "name": "投球手肖像",
+      "affordable": 5,
+      "chosen": 0,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 5
+    },
+    "greater-trinket-bg35-magicitem-862": {
+      "name": "爆燃余烬",
+      "affordable": 8,
+      "chosen": 2,
+      "offered": 8,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 14,
+      "cost": 6
+    },
+    "greater-trinket-bg35-magicitem-863": {
+      "name": "雪崩标签",
+      "affordable": 8,
+      "chosen": 5,
+      "offered": 8,
+      "chosenLowHealth": 1,
+      "chosenBoardSize": 35,
+      "cost": 1
+    },
+    "greater-trinket-bg35-magicitem-923": {
+      "name": "魔力丝带",
+      "affordable": 3,
+      "chosen": 0,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bg35-magicitem-924": {
+      "name": "碎地者肖像",
+      "affordable": 5,
+      "chosen": 3,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 3
+    },
+    "greater-trinket-bg35-magicitem-925": {
+      "name": "珊瑚长矛",
+      "affordable": 5,
+      "chosen": 1,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 4
+    },
+    "greater-trinket-bg35-magicitem-930": {
+      "name": "战队口哨",
+      "affordable": 11,
+      "chosen": 0,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "greater-trinket-bg35-magicitem-931t": {
+      "name": "转录打字机",
+      "affordable": 9,
+      "chosen": 0,
+      "offered": 9,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "greater-trinket-bobs-tip-jar": {
+      "name": "鲍勃的小费罐",
+      "affordable": 14,
+      "chosen": 6,
+      "offered": 14,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 42,
+      "cost": 0
+    },
+    "lesser-trinket-bg30-magicitem-301": {
+      "name": "永恒肖像",
+      "affordable": 9,
+      "chosen": 3,
+      "offered": 9,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 18,
+      "cost": 6
+    },
+    "lesser-trinket-bg30-magicitem-303": {
+      "name": "自动机肖像",
+      "affordable": 11,
+      "chosen": 9,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 46,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-410": {
+      "name": "鬃尖笔墨套装",
+      "affordable": 6,
+      "chosen": 5,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 28,
+      "cost": 0
+    },
+    "lesser-trinket-bg30-magicitem-411": {
+      "name": "猪猪储蓄罐",
+      "affordable": 7,
+      "chosen": 7,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 33,
+      "cost": 0
+    },
+    "lesser-trinket-bg30-magicitem-416": {
+      "name": "古神信物",
+      "affordable": 6,
+      "chosen": 0,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "lesser-trinket-bg30-magicitem-420": {
+      "name": "麦迪文之书",
+      "affordable": 7,
+      "chosen": 0,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-422": {
+      "name": "游学者卷轴",
+      "affordable": 10,
+      "chosen": 8,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 46,
+      "cost": 0
+    },
+    "lesser-trinket-bg30-magicitem-423": {
+      "name": "旅店老板的酒杯",
+      "affordable": 13,
+      "chosen": 0,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "lesser-trinket-bg30-magicitem-425": {
+      "name": "艾泽拉斯星球仪",
+      "affordable": 15,
+      "chosen": 1,
+      "offered": 15,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 6,
+      "cost": 0
+    },
+    "lesser-trinket-bg30-magicitem-426": {
+      "name": "多彩罗盘",
+      "affordable": 9,
+      "chosen": 0,
+      "offered": 9,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "lesser-trinket-bg30-magicitem-430": {
+      "name": "摇滚音乐盒",
+      "affordable": 12,
+      "chosen": 0,
+      "offered": 12,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-434": {
+      "name": "大教堂模型",
+      "affordable": 4,
+      "chosen": 1,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 6,
+      "cost": 3
+    },
+    "lesser-trinket-bg30-magicitem-437": {
+      "name": "天灾之杖",
+      "affordable": 7,
+      "chosen": 3,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 16,
+      "cost": 3
+    },
+    "lesser-trinket-bg30-magicitem-544": {
+      "name": "诺米标签",
+      "affordable": 18,
+      "chosen": 9,
+      "offered": 18,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 51,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-547": {
+      "name": "舒适的棺椁",
+      "affordable": 7,
+      "chosen": 2,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 10,
+      "cost": 3
+    },
+    "lesser-trinket-bg30-magicitem-700": {
+      "name": "死亡护命匣",
+      "affordable": 7,
+      "chosen": 4,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 0
+    },
+    "lesser-trinket-bg30-magicitem-703": {
+      "name": "神秘魔方",
+      "affordable": 5,
+      "chosen": 0,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 5
+    },
+    "lesser-trinket-bg30-magicitem-706": {
+      "name": "映像吊坠",
+      "affordable": 6,
+      "chosen": 0,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 6
+    },
+    "lesser-trinket-bg30-magicitem-707": {
+      "name": "提克特斯标签",
+      "affordable": 8,
+      "chosen": 0,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 3
+    },
+    "lesser-trinket-bg30-magicitem-713": {
+      "name": "泣血之心",
+      "affordable": 11,
+      "chosen": 6,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 31,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-804": {
+      "name": "古老的许愿叉骨",
+      "affordable": 13,
+      "chosen": 0,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "lesser-trinket-bg30-magicitem-821": {
+      "name": "鱼的肖像",
+      "affordable": 12,
+      "chosen": 7,
+      "offered": 12,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 34,
+      "cost": 0
+    },
+    "lesser-trinket-bg30-magicitem-841": {
+      "name": "辐光护手",
+      "affordable": 8,
+      "chosen": 4,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 20,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-868": {
+      "name": "回溯者肖像",
+      "affordable": 11,
+      "chosen": 6,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 36,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-888": {
+      "name": "纪念品货架",
+      "affordable": 19,
+      "chosen": 1,
+      "offered": 19,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 4,
+      "cost": 0
+    },
+    "lesser-trinket-bg30-magicitem-891": {
+      "name": "旅途兑换券",
+      "affordable": 13,
+      "chosen": 0,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-900": {
+      "name": "滑翔龙翼",
+      "affordable": 2,
+      "chosen": 2,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 10,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-902": {
+      "name": "神圣重槌",
+      "affordable": 1,
+      "chosen": 1,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 5,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-914": {
+      "name": "鱼人语实用手册",
+      "affordable": 1,
+      "chosen": 0,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-917": {
+      "name": "锈蚀的三叉戟",
+      "affordable": 6,
+      "chosen": 3,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 13,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-924": {
+      "name": "藏宝海湾美酒",
+      "affordable": 6,
+      "chosen": 5,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 24,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-931": {
+      "name": "幸运猫咪",
+      "affordable": 1,
+      "chosen": 0,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-973": {
+      "name": "随从诱饵",
+      "affordable": 11,
+      "chosen": 0,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-981": {
+      "name": "达拉然之眼",
+      "affordable": 13,
+      "chosen": 0,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "lesser-trinket-bg30-magicitem-988": {
+      "name": "野猪之神标签",
+      "affordable": 7,
+      "chosen": 3,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 19,
+      "cost": 1
+    },
+    "lesser-trinket-bg30-magicitem-994": {
+      "name": "尤格糕点",
+      "affordable": 21,
+      "chosen": 0,
+      "offered": 21,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 5
+    },
+    "lesser-trinket-bg30-magicitem-998": {
+      "name": "鲍勃摇头玩偶",
+      "affordable": 6,
+      "chosen": 0,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "lesser-trinket-bg32-magicitem-170": {
+      "name": "法术扳手",
+      "affordable": 13,
+      "chosen": 4,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 18,
+      "cost": 2
+    },
+    "lesser-trinket-bg32-magicitem-271": {
+      "name": "华丽的时钟",
+      "affordable": 11,
+      "chosen": 0,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "lesser-trinket-bg32-magicitem-276": {
+      "name": "神秘墓碑",
+      "affordable": 7,
+      "chosen": 4,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 21,
+      "cost": 1
+    },
+    "lesser-trinket-bg32-magicitem-300": {
+      "name": "普崔塞德标签",
+      "affordable": 7,
+      "chosen": 2,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 12,
+      "cost": 2
+    },
+    "lesser-trinket-bg32-magicitem-350": {
+      "name": "黄金残片",
+      "affordable": 7,
+      "chosen": 3,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 19,
+      "cost": 4
+    },
+    "lesser-trinket-bg32-magicitem-360": {
+      "name": "怨毒熏香",
+      "affordable": 7,
+      "chosen": 2,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 10,
+      "cost": 3
+    },
+    "lesser-trinket-bg32-magicitem-361": {
+      "name": "口袋工厂",
+      "affordable": 11,
+      "chosen": 0,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 6
+    },
+    "lesser-trinket-bg32-magicitem-400": {
+      "name": "异变神龛",
+      "affordable": 13,
+      "chosen": 0,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "lesser-trinket-bg32-magicitem-416": {
+      "name": "战鼓",
+      "affordable": 2,
+      "chosen": 1,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 4,
+      "cost": 2
+    },
+    "lesser-trinket-bg32-magicitem-428": {
+      "name": "磨损的藏宝图",
+      "affordable": 9,
+      "chosen": 0,
+      "offered": 9,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "lesser-trinket-bg32-magicitem-803": {
+      "name": "金刚鹦鹉肖像",
+      "affordable": 2,
+      "chosen": 2,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 2
+    },
+    "lesser-trinket-bg32-magicitem-808": {
+      "name": "血缚耳环",
+      "affordable": 7,
+      "chosen": 4,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 17,
+      "cost": 0
+    },
+    "lesser-trinket-bg32-magicitem-817": {
+      "name": "伦德尔标签",
+      "affordable": 10,
+      "chosen": 0,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "lesser-trinket-bg32-magicitem-821": {
+      "name": "朝圣小鬼标签",
+      "affordable": 4,
+      "chosen": 2,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 9,
+      "cost": 2
+    },
+    "lesser-trinket-bg32-magicitem-822": {
+      "name": "集市标签",
+      "affordable": 4,
+      "chosen": 3,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 13,
+      "cost": 0
+    },
+    "lesser-trinket-bg32-magicitem-830": {
+      "name": "邪能元素肖像",
+      "affordable": 15,
+      "chosen": 6,
+      "offered": 15,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 36,
+      "cost": 2
+    },
+    "lesser-trinket-bg32-magicitem-831": {
+      "name": "商贩元素肖像",
+      "affordable": 6,
+      "chosen": 0,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 5
+    },
+    "lesser-trinket-bg32-magicitem-844": {
+      "name": "牺牲祭坛",
+      "affordable": 8,
+      "chosen": 0,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-bg32-magicitem-858": {
+      "name": "探险者的望远镜",
+      "affordable": 7,
+      "chosen": 0,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-bg32-magicitem-860": {
+      "name": "甲虫之戒",
+      "affordable": 2,
+      "chosen": 1,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 0
+    },
+    "lesser-trinket-bg32-magicitem-893": {
+      "name": "蓝鳃脚蹼",
+      "affordable": 2,
+      "chosen": 1,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 6,
+      "cost": 2
+    },
+    "lesser-trinket-bg32-magicitem-894": {
+      "name": "祝福肖像",
+      "affordable": 2,
+      "chosen": 1,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 5,
+      "cost": 0
+    },
+    "lesser-trinket-bg32-magicitem-930": {
+      "name": "古风卷轴",
+      "affordable": 5,
+      "chosen": 2,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 10,
+      "cost": 3
+    },
+    "lesser-trinket-bg32-magicitem-931": {
+      "name": "艾萨拉的雕像",
+      "affordable": 7,
+      "chosen": 2,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 12,
+      "cost": 2
+    },
+    "lesser-trinket-bg32-magicitem-951": {
+      "name": "黄金吊坠",
+      "affordable": 10,
+      "chosen": 7,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 33,
+      "cost": 1
+    },
+    "lesser-trinket-bg32-magicitem-957": {
+      "name": "诈骗犯肖像",
+      "affordable": 7,
+      "chosen": 3,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 16,
+      "cost": 6
+    },
+    "lesser-trinket-bg35-magicitem-150": {
+      "name": "被诅咒的水晶",
+      "affordable": 7,
+      "chosen": 1,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 7,
+      "cost": 2
+    },
+    "lesser-trinket-bg35-magicitem-151": {
+      "name": "亵渎者肖像",
+      "affordable": 4,
+      "chosen": 1,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 5,
+      "cost": 1
+    },
+    "lesser-trinket-bg35-magicitem-152": {
+      "name": "恶魔挂毯",
+      "affordable": 5,
+      "chosen": 1,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 6,
+      "cost": 1
+    },
+    "lesser-trinket-bg35-magicitem-300": {
+      "name": "铜制线圈",
+      "affordable": 14,
+      "chosen": 9,
+      "offered": 14,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 51,
+      "cost": 1
+    },
+    "lesser-trinket-bg35-magicitem-301": {
+      "name": "废铁回收机标签",
+      "affordable": 13,
+      "chosen": 2,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 14,
+      "cost": 4
+    },
+    "lesser-trinket-bg35-magicitem-302": {
+      "name": "积雷标签",
+      "affordable": 11,
+      "chosen": 10,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 54,
+      "cost": 0
+    },
+    "lesser-trinket-bg35-magicitem-305": {
+      "name": "螺号肖像",
+      "affordable": 2,
+      "chosen": 0,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 5
+    },
+    "lesser-trinket-bg35-magicitem-306": {
+      "name": "典狱长标签",
+      "affordable": 5,
+      "chosen": 0,
+      "offered": 5,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 3
+    },
+    "lesser-trinket-bg35-magicitem-309": {
+      "name": "厄戈尔标签",
+      "affordable": 1,
+      "chosen": 0,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 6
+    },
+    "lesser-trinket-bg35-magicitem-430": {
+      "name": "废料铁匠肖像",
+      "affordable": 7,
+      "chosen": 4,
+      "offered": 7,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 22,
+      "cost": 0
+    },
+    "lesser-trinket-bg35-magicitem-434": {
+      "name": "珠宝盒",
+      "affordable": 8,
+      "chosen": 3,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 17,
+      "cost": 0
+    },
+    "lesser-trinket-bg35-magicitem-801": {
+      "name": "副厨师长标签",
+      "affordable": 1,
+      "chosen": 0,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "lesser-trinket-bg35-magicitem-803": {
+      "name": "麦克斯韦标签",
+      "affordable": 8,
+      "chosen": 0,
+      "offered": 8,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 3
+    },
+    "lesser-trinket-bg35-magicitem-814": {
+      "name": "满当当的钱包",
+      "affordable": 6,
+      "chosen": 0,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "lesser-trinket-bg35-magicitem-815": {
+      "name": "魔术师的高帽",
+      "affordable": 9,
+      "chosen": 0,
+      "offered": 9,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "lesser-trinket-bg35-magicitem-816": {
+      "name": "未知宝珠",
+      "affordable": 10,
+      "chosen": 0,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "lesser-trinket-bg35-magicitem-817": {
+      "name": "镜匣",
+      "affordable": 11,
+      "chosen": 0,
+      "offered": 11,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 3
+    },
+    "lesser-trinket-bg35-magicitem-818": {
+      "name": "神秘宝珠",
+      "affordable": 13,
+      "chosen": 0,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "lesser-trinket-bg35-magicitem-821": {
+      "name": "万花筒",
+      "affordable": 10,
+      "chosen": 0,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-bg35-magicitem-823": {
+      "name": "老旧的烛台",
+      "affordable": 12,
+      "chosen": 0,
+      "offered": 12,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "lesser-trinket-bg35-magicitem-834": {
+      "name": "双头飞龙肖像",
+      "affordable": 1,
+      "chosen": 0,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "lesser-trinket-bg35-magicitem-840": {
+      "name": "多彩之泪",
+      "affordable": 2,
+      "chosen": 0,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "lesser-trinket-bg35-magicitem-850": {
+      "name": "袋中旋风",
+      "affordable": 19,
+      "chosen": 13,
+      "offered": 19,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 65,
+      "cost": 0
+    },
+    "lesser-trinket-bg35-magicitem-851": {
+      "name": "水车",
+      "affordable": 12,
+      "chosen": 5,
+      "offered": 12,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 29,
+      "cost": 1
+    },
+    "lesser-trinket-bg35-magicitem-870": {
+      "name": "跳蛙骑士肖像",
+      "affordable": 1,
+      "chosen": 0,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-bg35-magicitem-871": {
+      "name": "熊妈妈标签",
+      "affordable": 1,
+      "chosen": 0,
+      "offered": 1,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "lesser-trinket-bg35-magicitem-872": {
+      "name": "蛇首之杖",
+      "affordable": 2,
+      "chosen": 0,
+      "offered": 2,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 3
+    },
+    "lesser-trinket-bg35-magicitem-890": {
+      "name": "沉没的船锚",
+      "affordable": 4,
+      "chosen": 0,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 6
+    },
+    "lesser-trinket-bg35-magicitem-920": {
+      "name": "泡泡王冠",
+      "affordable": 4,
+      "chosen": 2,
+      "offered": 4,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 11,
+      "cost": 0
+    },
+    "lesser-trinket-bg35-magicitem-921": {
+      "name": "贝壳项链",
+      "affordable": 3,
+      "chosen": 1,
+      "offered": 3,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 6,
+      "cost": 0
+    },
+    "lesser-trinket-bg35-magicitem-922": {
+      "name": "赶潮纳迦肖像",
+      "affordable": 6,
+      "chosen": 0,
+      "offered": 6,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 4
+    },
+    "lesser-trinket-bg35-magicitem-931": {
+      "name": "转录打字机",
+      "affordable": 13,
+      "chosen": 0,
+      "offered": 13,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    },
+    "lesser-trinket-goblin-wallet": {
+      "name": "地精钱包",
+      "affordable": 10,
+      "chosen": 0,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 1
+    },
+    "lesser-trinket-goldenizer-supply": {
+      "name": "点金补给",
+      "affordable": 10,
+      "chosen": 0,
+      "offered": 10,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 0
+    },
+    "lesser-trinket-oilcan": {
+      "name": "调酒机器人的油壶",
+      "affordable": 9,
+      "chosen": 0,
+      "offered": 9,
+      "chosenLowHealth": 0,
+      "chosenBoardSize": 0,
+      "cost": 2
+    }
+  }
+}

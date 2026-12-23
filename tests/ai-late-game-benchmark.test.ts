@@ -14,7 +14,7 @@ import {
 } from "../scripts/benchmark-ai-late-game.ts";
 
 import { LIVE_ROSTER_VERSION, getMinionDefinition } from "../lib/game/content.ts";
-import { advanceHeadlessGame, advanceHeadlessGameWithHandPressureDiagnostics, advanceHeadlessGameWithHeroPowerStopDiagnostics, advanceHeadlessGameWithRecruitStopDiagnostics, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
+import { advanceHeadlessGame, advanceHeadlessGameWithHandPressureDiagnostics, advanceHeadlessGameWithHeroPowerStopDiagnostics, advanceHeadlessGameWithTrinketOfferDiagnostics, advanceHeadlessGameWithRecruitStopDiagnostics, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
 import { withAiPolicyGenerationOverrides } from "../lib/game/ai.ts";
 import { FROSTLAMP_SEASON_ID, FROSTLAMP_KINDLING_SPELL_ID } from "../lib/game/frostlamp-season.ts";
 import { assessAiLateGamePromotion } from "../scripts/ai-late-game-promotion.ts";
@@ -141,6 +141,15 @@ test("promotion gate accepts only an adequately sized, complete, noninferior pro
   assert.equal(assessAiLateGamePromotion(report, "late-game-v6").passed, false);
   assert.equal(assessAiLateGamePromotion({ ...report, rules: aiLateGamePoolIdentity("neutral") }, "composition-v5").passed, false);
   assert.equal(assessAiLateGamePromotion({ ...report, exposure: {} }, "composition-v5").passed, false);
+  const trinketOnly=Object.fromEntries(Object.keys(report.exposure).map(profile=>[profile,{
+    comparedRecruitTurns:100,divergentRecruitTurns:0,comparedTrinketOffers:10,divergentTrinketOffers:1,
+  }]));
+  assert.equal(assessAiLateGamePromotion({...report,exposure:trinketOnly},"composition-v5").passed,true);
+  const invalidTrinkets={...trinketOnly,balanced:{...trinketOnly.balanced,divergentTrinketOffers:11}};
+  assert.equal(assessAiLateGamePromotion({...report,exposure:invalidTrinkets},"composition-v5").passed,false);
+  const invalidRecruit={...trinketOnly,balanced:{...trinketOnly.balanced,divergentRecruitTurns:-1}};
+  assert.equal(assessAiLateGamePromotion({...report,exposure:invalidRecruit},"composition-v5").passed,false);
+
   assert.equal(assessAiLateGamePromotion({ ...report, placementDelta: {
     ...placement, mean: -0.01, confidence95: [-0.10, 0.08],
   } }, "composition-v5").passed, false);
@@ -299,4 +308,44 @@ test("comparison harness equals ordinary mixed-policy transitions across combat 
     state=measured;
   }
   assert.ok(compared>0);
+});
+
+test("actual trinket offer diagnostics preserve the normal transition and record the paid legal selection",()=>{
+  let state=createAiLateGameBenchmarkGame("frostlamp",0x77a34);
+  let observations=0;
+  while(state.phase!=="gameOver" && state.round<=9){
+    const before=JSON.stringify(state);
+    const measured=advanceHeadlessGameWithTrinketOfferDiagnostics(state,obs=>{
+      assert.ok(Object.isFrozen(obs));
+      assert.ok(Object.isFrozen(obs.options));
+      assert.ok(obs.options.every(Object.isFrozen));
+      assert.ok(!Object.hasOwn(obs,"playerId"));
+      assert.ok(obs.options.length<=4);
+      const affordable=obs.options.filter(option=>option.affordable).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id));
+      assert.equal(obs.chosenId,affordable[0]?.id??null);
+      assert.ok(obs.options.every(option=>option.affordable===(option.cost<=obs.gold)));
+      if(obs.chosenId) observations++;
+    });
+    assert.deepEqual(measured,advanceHeadlessGame(state));
+    assert.equal(JSON.stringify(state),before);
+    state=measured;
+  }
+  assert.ok(observations>=8);
+});
+
+test("trinket comparisons count separately and unchanged live scoring has no divergence",()=>{
+  let state=createAiLateGameBenchmarkGame("frostlamp",0x77a34);
+  const modes=new Map(state.players.map(p=>[p.id,"late-game-v6" as const]));
+  const candidates=new Set(state.players.map(p=>p.id));
+  let trinkets=0,recruits=0;
+  while(state.phase!=="gameOver"&&state.round<=9){
+    const expected=withAiPolicyGenerationOverrides(modes,()=>advanceHeadlessGame(state));
+    const measured=advanceHeadlessGameWithPolicyComparison(state,modes,candidates,"late-game-v6",(_,changed,source)=>{
+      assert.equal(changed,false);
+      if(source==="trinket")trinkets++;
+      else if(source==="recruit")recruits++;
+    });
+    assert.deepEqual(measured,expected);state=measured;
+  }
+  assert.ok(trinkets>0);assert.ok(recruits>0);
 });
