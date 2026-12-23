@@ -105,7 +105,7 @@ function playerById(state: GameState, playerId = "player-1"): PlayerState {
 }
 
 /** One living Tavern 6 AI (player-1, balanced) against the idle human seat. */
-function lateRecruit(seed: number, rosterVersion: typeof CURRENT_ROSTER_VERSION | typeof LIVE_ROSTER_VERSION = CURRENT_ROSTER_VERSION): { state: GameState; player: PlayerState } {
+function lateRecruit(seed: number, rosterVersion: import("../lib/game/content.ts").PlayableRosterVersion = CURRENT_ROSTER_VERSION): { state: GameState; player: PlayerState } {
   const state = createGame(seed,undefined,undefined,rosterVersion);
   state.round = 12;
   state.lobbySystemsEnabled = false;
@@ -852,4 +852,15 @@ test("loss-sale automation keeps the original physical order when a sale trigger
   const actual=recruitWith(state,"late-game-v6");
   assert.ok(!actual.board.some(card=>card.instanceId==="loss-sale"));
   assert.ok([...actual.board,...actual.hand].some(card=>card.kind==="minion"&&card.definitionId==="BG34_140"&&card.golden));
+});
+
+test("v74 actual AI legally buys and plays each returned recruit",()=>{
+  for(const id of ["s15-BG19_010","s15-BG26_800"]){
+    const {state,player}=lateRecruit(0x7401,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=[];
+    player.shop=[minion(id,"returning-minion")];
+    const next=recruitWith(state,"late-game-v6");
+    assert.ok(next.board.some(c=>c.definitionId===id&&c.instanceId==="returning-minion"),id);
+    assert.equal(next.gold,0);
+  }
 });

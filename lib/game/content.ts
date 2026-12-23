@@ -23,7 +23,8 @@ import { S15_V70_ROSTER_VERSION, S15_SHAMAN_ID, S15_REFINER_ID } from "./s15-rot
 import { S15_V71_ROSTER_VERSION, S15_SYLVAR_ID, S15_BOTANIST_ID } from "./s15-rotation-v71.ts";
 import { S15_V72_ROSTER_VERSION, S15_REWINDER_ID, S15_FORAGER_ID } from "./s15-rotation-v72.ts";
 import { S15_V73_ROSTER_VERSION, S15_TOMB_RAIDER_ID, S15_GOLDRINN_ID } from "./s15-rotation-v73.ts";
-export { S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION };
+import { S15_V74_ROSTER_VERSION, S15_V74_ADDITIONS, S15_V74_TOKENS } from "./s15-rotation-v74.ts";
+export { S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION };
 import { BUDDY_MINION_DEFINITIONS } from "./buddies.ts";
 import {
   FROSTLAMP_MINION_DEFINITIONS,
@@ -46,15 +47,16 @@ export const S15_V57_ROSTER_VERSION = "battlegrounds-36.0.3-247416-s15-mix-v57";
 export const S15_V58_ROSTER_VERSION = "battlegrounds-36.0.3-247416-s15-mix-v58";
 export const S15_V59_ROSTER_VERSION = "battlegrounds-36.0.3-247416-s15-mix-v59";
 export const S15_V60_ROSTER_VERSION = "battlegrounds-36.0.3-247416-s15-mix-v60";
-export const LIVE_ROSTER_VERSION = S15_V73_ROSTER_VERSION;
-export type PlayableRosterVersion = typeof CURRENT_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION | typeof S15_V63_ROSTER_VERSION | typeof S15_V64_ROSTER_VERSION | typeof S15_V65_ROSTER_VERSION | typeof S15_V66_ROSTER_VERSION | typeof S15_V67_ROSTER_VERSION | typeof S15_V68_ROSTER_VERSION | typeof S15_V69_ROSTER_VERSION | typeof S15_V70_ROSTER_VERSION | typeof S15_V71_ROSTER_VERSION | typeof S15_V72_ROSTER_VERSION | typeof S15_V73_ROSTER_VERSION;
+export const LIVE_ROSTER_VERSION = S15_V74_ROSTER_VERSION;
+export type PlayableRosterVersion = typeof CURRENT_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION | typeof S15_V63_ROSTER_VERSION | typeof S15_V64_ROSTER_VERSION | typeof S15_V65_ROSTER_VERSION | typeof S15_V66_ROSTER_VERSION | typeof S15_V67_ROSTER_VERSION | typeof S15_V68_ROSTER_VERSION | typeof S15_V69_ROSTER_VERSION | typeof S15_V70_ROSTER_VERSION | typeof S15_V71_ROSTER_VERSION | typeof S15_V72_ROSTER_VERSION | typeof S15_V73_ROSTER_VERSION | typeof S15_V74_ROSTER_VERSION;
 export function isS15RotationRosterVersion(value: unknown): boolean {
-  return value === S15_V53_ROSTER_VERSION || value === S15_V54_ROSTER_VERSION || value === S15_V55_ROSTER_VERSION || value === S15_V56_ROSTER_VERSION || value === S15_V57_ROSTER_VERSION || value === S15_V58_ROSTER_VERSION || value === S15_V59_ROSTER_VERSION || value === S15_V60_ROSTER_VERSION || value === S15_V61_ROSTER_VERSION || value === S15_V62_ROSTER_VERSION || value === S15_V63_ROSTER_VERSION || value === S15_V64_ROSTER_VERSION || value === S15_V65_ROSTER_VERSION || value === S15_V66_ROSTER_VERSION || value === S15_V67_ROSTER_VERSION || value === S15_V68_ROSTER_VERSION || value === S15_V69_ROSTER_VERSION || value === S15_V70_ROSTER_VERSION || value === S15_V71_ROSTER_VERSION || value === S15_V72_ROSTER_VERSION || value === S15_V73_ROSTER_VERSION;
+  return value === S15_V53_ROSTER_VERSION || value === S15_V54_ROSTER_VERSION || value === S15_V55_ROSTER_VERSION || value === S15_V56_ROSTER_VERSION || value === S15_V57_ROSTER_VERSION || value === S15_V58_ROSTER_VERSION || value === S15_V59_ROSTER_VERSION || value === S15_V60_ROSTER_VERSION || value === S15_V61_ROSTER_VERSION || value === S15_V62_ROSTER_VERSION || value === S15_V63_ROSTER_VERSION || value === S15_V64_ROSTER_VERSION || value === S15_V65_ROSTER_VERSION || value === S15_V66_ROSTER_VERSION || value === S15_V67_ROSTER_VERSION || value === S15_V68_ROSTER_VERSION || value === S15_V69_ROSTER_VERSION || value === S15_V70_ROSTER_VERSION || value === S15_V71_ROSTER_VERSION || value === S15_V72_ROSTER_VERSION || value === S15_V73_ROSTER_VERSION || value === S15_V74_ROSTER_VERSION;
 }
 export function isPlayableRosterVersion(value: unknown): value is PlayableRosterVersion {
   return value === CURRENT_ROSTER_VERSION || isS15RotationRosterVersion(value);
 }
 export function rosterVersionLabel(value: string): string {
+  if (value === S15_V74_ROSTER_VERSION) return "S15渐进卡池 v74";
   if (value === S15_V73_ROSTER_VERSION) return "S15渐进卡池 v73";
   if (value === S15_V72_ROSTER_VERSION) return "S15渐进卡池 v72";
   if (value === S15_V71_ROSTER_VERSION) return "S15渐进卡池 v71";
@@ -4988,7 +4990,8 @@ const S15_V73_ADDITIONS: readonly MinionDefinition[] = Object.freeze(
 );
 const S15_V73_ROTATION = Object.freeze([...S15_V72_ROTATION,...S15_V73_ADDITIONS]);
 const S15_V73_REPLACED_IDS = Object.freeze([...S15_V72_REPLACED_IDS,"BG30_129","BGS_018"]);
-const ALL_S15_ROTATION_IDS = Object.freeze([...S15_V73_ROTATION, ...S15_BEAST_TOKENS_V55].map(({ id }) => id));
+const S15_V74_ROTATION = Object.freeze([...S15_V73_ROTATION,...S15_V74_ADDITIONS]);
+const ALL_S15_ROTATION_IDS = Object.freeze([...S15_V74_ROTATION, ...S15_BEAST_TOKENS_V55, ...S15_V74_TOKENS].map(({ id }) => id));
 
 /** Pool eligibility belongs to the match's saved rotation, not the newest print. */
 export function rosterRotationEligibility(rosterVersion: unknown): {
@@ -4996,7 +4999,7 @@ export function rosterRotationEligibility(rosterVersion: unknown): {
   excluded: readonly string[];
   poolExcluded: readonly string[];
 } {
-  const live = rosterVersion === S15_V73_ROSTER_VERSION ? S15_V73_ROTATION : rosterVersion === S15_V72_ROSTER_VERSION ? S15_V72_ROTATION : rosterVersion === S15_V71_ROSTER_VERSION ? S15_V71_ROTATION : rosterVersion === S15_V70_ROSTER_VERSION ? S15_V70_ROTATION : rosterVersion === S15_V69_ROSTER_VERSION ? S15_V69_ROTATION : rosterVersion === S15_V68_ROSTER_VERSION ? S15_V68_ROTATION : rosterVersion === S15_V67_ROSTER_VERSION ? S15_V67_ROTATION : rosterVersion === S15_V66_ROSTER_VERSION ? S15_V66_ROTATION : rosterVersion === S15_V65_ROSTER_VERSION ? S15_V65_ROTATION
+  const live = rosterVersion === S15_V74_ROSTER_VERSION ? S15_V74_ROTATION : rosterVersion === S15_V73_ROSTER_VERSION ? S15_V73_ROTATION : rosterVersion === S15_V72_ROSTER_VERSION ? S15_V72_ROTATION : rosterVersion === S15_V71_ROSTER_VERSION ? S15_V71_ROTATION : rosterVersion === S15_V70_ROSTER_VERSION ? S15_V70_ROTATION : rosterVersion === S15_V69_ROSTER_VERSION ? S15_V69_ROTATION : rosterVersion === S15_V68_ROSTER_VERSION ? S15_V68_ROTATION : rosterVersion === S15_V67_ROSTER_VERSION ? S15_V67_ROTATION : rosterVersion === S15_V66_ROSTER_VERSION ? S15_V66_ROTATION : rosterVersion === S15_V65_ROSTER_VERSION ? S15_V65_ROTATION
     : rosterVersion === S15_V64_ROSTER_VERSION ? S15_V64_ROTATION
     : rosterVersion === S15_V63_ROSTER_VERSION ? S15_V63_ROTATION
     : (rosterVersion === S15_V61_ROSTER_VERSION || rosterVersion === S15_V62_ROSTER_VERSION) ? S15_V61_ROTATION
@@ -5009,9 +5012,9 @@ export function rosterRotationEligibility(rosterVersion: unknown): {
     : rosterVersion === S15_V54_ROSTER_VERSION ? S15_V54_ROTATION
     : rosterVersion === S15_V53_ROSTER_VERSION ? S15_V53_ROTATION : [];
   const required = live.map(({ id }) => id);
-  const eligible = (rosterVersion === S15_V55_ROSTER_VERSION || rosterVersion === S15_V56_ROSTER_VERSION || rosterVersion === S15_V57_ROSTER_VERSION || rosterVersion === S15_V58_ROSTER_VERSION || rosterVersion === S15_V59_ROSTER_VERSION || rosterVersion === S15_V60_ROSTER_VERSION || rosterVersion === S15_V61_ROSTER_VERSION || rosterVersion === S15_V62_ROSTER_VERSION || rosterVersion === S15_V63_ROSTER_VERSION || rosterVersion === S15_V64_ROSTER_VERSION || rosterVersion === S15_V65_ROSTER_VERSION || rosterVersion === S15_V66_ROSTER_VERSION || rosterVersion === S15_V67_ROSTER_VERSION || rosterVersion === S15_V68_ROSTER_VERSION || rosterVersion === S15_V69_ROSTER_VERSION || rosterVersion === S15_V70_ROSTER_VERSION || rosterVersion === S15_V71_ROSTER_VERSION || rosterVersion === S15_V72_ROSTER_VERSION || rosterVersion === S15_V73_ROSTER_VERSION)
-    ? [...required, ...S15_BEAST_TOKENS_V55.map(({ id }) => id)] : required;
-  const replaced = rosterVersion === S15_V73_ROSTER_VERSION ? S15_V73_REPLACED_IDS : rosterVersion === S15_V72_ROSTER_VERSION ? S15_V72_REPLACED_IDS : rosterVersion === S15_V71_ROSTER_VERSION ? S15_V71_REPLACED_IDS : rosterVersion === S15_V70_ROSTER_VERSION ? S15_V70_REPLACED_IDS : rosterVersion === S15_V69_ROSTER_VERSION ? S15_V69_REPLACED_IDS : rosterVersion === S15_V68_ROSTER_VERSION ? S15_V68_REPLACED_IDS : rosterVersion === S15_V67_ROSTER_VERSION ? S15_V67_REPLACED_IDS : rosterVersion === S15_V66_ROSTER_VERSION ? S15_V66_REPLACED_IDS : rosterVersion === S15_V65_ROSTER_VERSION ? S15_V65_REPLACED_IDS
+  const eligible = (rosterVersion === S15_V55_ROSTER_VERSION || rosterVersion === S15_V56_ROSTER_VERSION || rosterVersion === S15_V57_ROSTER_VERSION || rosterVersion === S15_V58_ROSTER_VERSION || rosterVersion === S15_V59_ROSTER_VERSION || rosterVersion === S15_V60_ROSTER_VERSION || rosterVersion === S15_V61_ROSTER_VERSION || rosterVersion === S15_V62_ROSTER_VERSION || rosterVersion === S15_V63_ROSTER_VERSION || rosterVersion === S15_V64_ROSTER_VERSION || rosterVersion === S15_V65_ROSTER_VERSION || rosterVersion === S15_V66_ROSTER_VERSION || rosterVersion === S15_V67_ROSTER_VERSION || rosterVersion === S15_V68_ROSTER_VERSION || rosterVersion === S15_V69_ROSTER_VERSION || rosterVersion === S15_V70_ROSTER_VERSION || rosterVersion === S15_V71_ROSTER_VERSION || rosterVersion === S15_V72_ROSTER_VERSION || rosterVersion === S15_V73_ROSTER_VERSION || rosterVersion === S15_V74_ROSTER_VERSION)
+    ? [...required, ...S15_BEAST_TOKENS_V55.map(({ id }) => id), ...(rosterVersion === S15_V74_ROSTER_VERSION ? S15_V74_TOKENS.map(({ id }) => id) : [])] : required;
+  const replaced = (rosterVersion === S15_V74_ROSTER_VERSION || rosterVersion === S15_V73_ROSTER_VERSION) ? S15_V73_REPLACED_IDS : rosterVersion === S15_V72_ROSTER_VERSION ? S15_V72_REPLACED_IDS : rosterVersion === S15_V71_ROSTER_VERSION ? S15_V71_REPLACED_IDS : rosterVersion === S15_V70_ROSTER_VERSION ? S15_V70_REPLACED_IDS : rosterVersion === S15_V69_ROSTER_VERSION ? S15_V69_REPLACED_IDS : rosterVersion === S15_V68_ROSTER_VERSION ? S15_V68_REPLACED_IDS : rosterVersion === S15_V67_ROSTER_VERSION ? S15_V67_REPLACED_IDS : rosterVersion === S15_V66_ROSTER_VERSION ? S15_V66_REPLACED_IDS : rosterVersion === S15_V65_ROSTER_VERSION ? S15_V65_REPLACED_IDS
     : rosterVersion === S15_V64_ROSTER_VERSION ? S15_V64_REPLACED_IDS
     : rosterVersion === S15_V63_ROSTER_VERSION ? S15_V63_REPLACED_IDS
     : (rosterVersion === S15_V61_ROSTER_VERSION || rosterVersion === S15_V62_ROSTER_VERSION) ? S15_V61_REPLACED_IDS
@@ -5024,12 +5027,12 @@ export function rosterRotationEligibility(rosterVersion: unknown): {
     : rosterVersion === S15_V54_ROSTER_VERSION ? S15_V54_REPLACED_IDS
     : rosterVersion === S15_V53_ROSTER_VERSION ? S15_V53_REPLACED_IDS : [];
   const excluded = [...replaced, ...ALL_S15_ROTATION_IDS.filter((id) => !eligible.includes(id))];
-  return { required, excluded, poolExcluded: [...excluded, ...S15_BEAST_TOKENS_V55.map(({ id }) => id)] };
+  return { required, excluded, poolExcluded: [...new Set([...excluded, ...S15_BEAST_TOKENS_V55.map(({ id }) => id), ...S15_V74_TOKENS.map(({ id }) => id)])] };
 }
 
 function rotateS15Batch(roster: readonly MinionDefinition[], version: PlayableRosterVersion): readonly MinionDefinition[] {
-  const replaced = version === S15_V73_ROSTER_VERSION ? S15_V73_REPLACED_IDS : version === S15_V72_ROSTER_VERSION ? S15_V72_REPLACED_IDS : version === S15_V71_ROSTER_VERSION ? S15_V71_REPLACED_IDS : version === S15_V70_ROSTER_VERSION ? S15_V70_REPLACED_IDS : version === S15_V69_ROSTER_VERSION ? S15_V69_REPLACED_IDS : version === S15_V68_ROSTER_VERSION ? S15_V68_REPLACED_IDS : version === S15_V67_ROSTER_VERSION ? S15_V67_REPLACED_IDS : version === S15_V66_ROSTER_VERSION ? S15_V66_REPLACED_IDS : version === S15_V65_ROSTER_VERSION ? S15_V65_REPLACED_IDS : version === S15_V64_ROSTER_VERSION ? S15_V64_REPLACED_IDS : version === S15_V63_ROSTER_VERSION ? S15_V63_REPLACED_IDS : version === S15_V61_ROSTER_VERSION ? S15_V61_REPLACED_IDS : version === S15_V60_ROSTER_VERSION ? S15_V60_REPLACED_IDS : version === S15_V59_ROSTER_VERSION ? S15_V59_REPLACED_IDS : version === S15_V58_ROSTER_VERSION ? S15_V58_REPLACED_IDS : version === S15_V57_ROSTER_VERSION ? S15_V57_REPLACED_IDS : version === S15_V56_ROSTER_VERSION ? S15_V56_REPLACED_IDS : version === S15_V55_ROSTER_VERSION ? S15_V55_REPLACED_IDS : version === S15_V54_ROSTER_VERSION ? S15_V54_REPLACED_IDS : S15_V53_REPLACED_IDS;
-  const additions = version === S15_V73_ROSTER_VERSION ? S15_V73_ROTATION : version === S15_V72_ROSTER_VERSION ? S15_V72_ROTATION : version === S15_V71_ROSTER_VERSION ? S15_V71_ROTATION : version === S15_V70_ROSTER_VERSION ? S15_V70_ROTATION : version === S15_V69_ROSTER_VERSION ? S15_V69_ROTATION : version === S15_V68_ROSTER_VERSION ? S15_V68_ROTATION : version === S15_V67_ROSTER_VERSION ? S15_V67_ROTATION : version === S15_V66_ROSTER_VERSION ? S15_V66_ROTATION : version === S15_V65_ROSTER_VERSION ? S15_V65_ROTATION : version === S15_V64_ROSTER_VERSION ? S15_V64_ROTATION : version === S15_V63_ROSTER_VERSION ? S15_V63_ROTATION : version === S15_V61_ROSTER_VERSION ? S15_V61_ROTATION : version === S15_V60_ROSTER_VERSION ? S15_V60_ROTATION : version === S15_V59_ROSTER_VERSION ? S15_V59_ROTATION : version === S15_V58_ROSTER_VERSION ? S15_V58_ROTATION : version === S15_V57_ROSTER_VERSION ? S15_V57_ROTATION : version === S15_V56_ROSTER_VERSION ? S15_V56_ROTATION : version === S15_V55_ROSTER_VERSION ? S15_V55_ROTATION : version === S15_V54_ROSTER_VERSION ? S15_V54_ROTATION : S15_V53_ROTATION;
+  const replaced = (version === S15_V74_ROSTER_VERSION || version === S15_V73_ROSTER_VERSION) ? S15_V73_REPLACED_IDS : version === S15_V72_ROSTER_VERSION ? S15_V72_REPLACED_IDS : version === S15_V71_ROSTER_VERSION ? S15_V71_REPLACED_IDS : version === S15_V70_ROSTER_VERSION ? S15_V70_REPLACED_IDS : version === S15_V69_ROSTER_VERSION ? S15_V69_REPLACED_IDS : version === S15_V68_ROSTER_VERSION ? S15_V68_REPLACED_IDS : version === S15_V67_ROSTER_VERSION ? S15_V67_REPLACED_IDS : version === S15_V66_ROSTER_VERSION ? S15_V66_REPLACED_IDS : version === S15_V65_ROSTER_VERSION ? S15_V65_REPLACED_IDS : version === S15_V64_ROSTER_VERSION ? S15_V64_REPLACED_IDS : version === S15_V63_ROSTER_VERSION ? S15_V63_REPLACED_IDS : version === S15_V61_ROSTER_VERSION ? S15_V61_REPLACED_IDS : version === S15_V60_ROSTER_VERSION ? S15_V60_REPLACED_IDS : version === S15_V59_ROSTER_VERSION ? S15_V59_REPLACED_IDS : version === S15_V58_ROSTER_VERSION ? S15_V58_REPLACED_IDS : version === S15_V57_ROSTER_VERSION ? S15_V57_REPLACED_IDS : version === S15_V56_ROSTER_VERSION ? S15_V56_REPLACED_IDS : version === S15_V55_ROSTER_VERSION ? S15_V55_REPLACED_IDS : version === S15_V54_ROSTER_VERSION ? S15_V54_REPLACED_IDS : S15_V53_REPLACED_IDS;
+  const additions = version === S15_V74_ROSTER_VERSION ? S15_V74_ROTATION : version === S15_V73_ROSTER_VERSION ? S15_V73_ROTATION : version === S15_V72_ROSTER_VERSION ? S15_V72_ROTATION : version === S15_V71_ROSTER_VERSION ? S15_V71_ROTATION : version === S15_V70_ROSTER_VERSION ? S15_V70_ROTATION : version === S15_V69_ROSTER_VERSION ? S15_V69_ROTATION : version === S15_V68_ROSTER_VERSION ? S15_V68_ROTATION : version === S15_V67_ROSTER_VERSION ? S15_V67_ROTATION : version === S15_V66_ROSTER_VERSION ? S15_V66_ROTATION : version === S15_V65_ROSTER_VERSION ? S15_V65_ROTATION : version === S15_V64_ROSTER_VERSION ? S15_V64_ROTATION : version === S15_V63_ROSTER_VERSION ? S15_V63_ROTATION : version === S15_V61_ROSTER_VERSION ? S15_V61_ROTATION : version === S15_V60_ROSTER_VERSION ? S15_V60_ROTATION : version === S15_V59_ROSTER_VERSION ? S15_V59_ROTATION : version === S15_V58_ROSTER_VERSION ? S15_V58_ROTATION : version === S15_V57_ROSTER_VERSION ? S15_V57_ROTATION : version === S15_V56_ROSTER_VERSION ? S15_V56_ROTATION : version === S15_V55_ROSTER_VERSION ? S15_V55_ROTATION : version === S15_V54_ROSTER_VERSION ? S15_V54_ROTATION : S15_V53_ROTATION;
   return Object.freeze([...roster.filter(({ id }) => !replaced.includes(id)), ...additions]);
 }
 const V53_CLASSIC_ROSTER = rotateS15Batch(MINION_DEFINITIONS, S15_V53_ROSTER_VERSION);
@@ -5100,10 +5103,18 @@ const V72_FROSTLAMP_V1_ROSTER = rotateS15Batch(FROSTLAMP_V1_ROSTER, S15_V72_ROST
 const V73_CLASSIC_ROSTER = rotateS15Batch(MINION_DEFINITIONS, S15_V73_ROSTER_VERSION);
 const V73_FROSTLAMP_ROSTER = rotateS15Batch(FROSTLAMP_ROSTER, S15_V73_ROSTER_VERSION);
 const V73_FROSTLAMP_V1_ROSTER = rotateS15Batch(FROSTLAMP_V1_ROSTER, S15_V73_ROSTER_VERSION);
+const V74_CLASSIC_ROSTER = rotateS15Batch(MINION_DEFINITIONS, S15_V74_ROSTER_VERSION);
+const V74_FROSTLAMP_ROSTER = rotateS15Batch(FROSTLAMP_ROSTER, S15_V74_ROSTER_VERSION);
+const V74_FROSTLAMP_V1_ROSTER = rotateS15Batch(FROSTLAMP_V1_ROSTER, S15_V74_ROSTER_VERSION);
 export function minionDefinitionsForSeason(
   season?: FrostlampSeasonId,
   rosterVersion: string = CURRENT_ROSTER_VERSION,
 ): readonly MinionDefinition[] {
+  if (rosterVersion === S15_V74_ROSTER_VERSION) {
+    if (season === FROSTLAMP_SEASON_ID) return V74_FROSTLAMP_ROSTER;
+    if (season === FROSTLAMP_V1_SEASON_ID) return V74_FROSTLAMP_V1_ROSTER;
+    return V74_CLASSIC_ROSTER;
+  }
   if (rosterVersion === S15_V73_ROSTER_VERSION) {
     if (season === FROSTLAMP_SEASON_ID) return V73_FROSTLAMP_ROSTER;
     if (season === FROSTLAMP_V1_SEASON_ID) return V73_FROSTLAMP_V1_ROSTER;
@@ -5212,7 +5223,7 @@ export function minionDefinitionsForSeason(
 export const MINION_BY_ID: Readonly<Record<string, MinionDefinition>> =
   Object.freeze(
     Object.fromEntries(
-      [...FROSTLAMP_ROSTER, ...S15_V73_ROTATION, ...S15_BEAST_TOKENS_V55].map((definition) => [definition.id, definition]),
+      [...FROSTLAMP_ROSTER, ...S15_V74_ROTATION, ...S15_BEAST_TOKENS_V55, ...S15_V74_TOKENS].map((definition) => [definition.id, definition]),
     ),
   );
 

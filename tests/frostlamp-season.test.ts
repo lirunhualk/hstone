@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
 import {
@@ -557,7 +557,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION | typeof S15_V63_ROSTER_VERSION | typeof S15_V64_ROSTER_VERSION | typeof S15_V65_ROSTER_VERSION | typeof S15_V66_ROSTER_VERSION | typeof S15_V67_ROSTER_VERSION | typeof S15_V68_ROSTER_VERSION | typeof S15_V69_ROSTER_VERSION | typeof S15_V70_ROSTER_VERSION | typeof S15_V71_ROSTER_VERSION | typeof S15_V72_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION | typeof S15_V63_ROSTER_VERSION | typeof S15_V64_ROSTER_VERSION | typeof S15_V65_ROSTER_VERSION | typeof S15_V66_ROSTER_VERSION | typeof S15_V67_ROSTER_VERSION | typeof S15_V68_ROSTER_VERSION | typeof S15_V69_ROSTER_VERSION | typeof S15_V70_ROSTER_VERSION | typeof S15_V71_ROSTER_VERSION | typeof S15_V72_ROSTER_VERSION | typeof S15_V73_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -584,7 +584,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V73_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V74_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -2018,6 +2018,46 @@ test("v73 Tomb Raider and Goldrinn actual shop tier, triples and saved stats",()
       state=restoreSave(playMinion(state,id));
       const after=state.players[0].board.find(c=>c.definitionId===id)!;
       assert.deepEqual([after.attack,after.health,after.golden],[attack*scale,health*scale,copies===3]);
+    }
+  }
+});
+
+test("v74 adds two eligible returning recruits, never pools the generated Cubling or historical token",()=>{
+  const added=["s15-BG19_010","s15-BG26_800"];
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const covered=new Set<string>();
+    for(let seed=0x740;seed<0x750;seed++){
+      const old=createGame(seed,undefined,season,S15_V73_ROSTER_VERSION);
+      const current=createGame(seed,undefined,season,S15_V74_ROSTER_VERSION);
+      assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(current.pool,id)),[]);
+      const newIds=Object.keys(current.pool).filter(id=>!Object.hasOwn(old.pool,id));
+      for(const id of newIds){assert.ok(added.includes(id));covered.add(id);}
+      assert.deepEqual(Object.keys(old.spellPool),Object.keys(current.spellPool));
+      assert.deepEqual(restoreSave(old).pool,old.pool);
+      assert.deepEqual(restoreSave(current).pool,current.pool);
+      for(const id of [...added,"s15-BG26_800t"]){const future=structuredClone(old);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);}
+      assert.ok(!Object.hasOwn(current.pool,"s15-BG26_800t"));
+      for(const id of ["live-sewer-rat-token","live-half-shell-token"]){assert.equal(current.pool[id],0);}
+      const forged=structuredClone(current);forged.pool["s15-BG26_800t"]=1;assert.equal(normalizePersistedGameState(forged),null);
+    }
+    assert.deepEqual([...covered].sort(),added.sort());
+  }
+});
+
+test("v74 exact normal and golden returning minions through actual shop, triple and restored save",()=>{
+  for(const [id,tier,attack,health] of [["s15-BG19_010",2,3,2],["s15-BG26_800",1,4,1]] as const){
+    for(const copies of [1,3]){
+      let state=eligibleRotationState(id,S15_V74_ROSTER_VERSION);
+      if(tier>1){state=refreshOnly(state,id,copies,tier-1);assert.equal(state.players[0].shop.length,0);}
+      state=refreshOnly(state,id,copies,tier);
+      assert.equal(state.players[0].shop.length,copies);
+      for(let i=0;i<copies;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+      const card=state.players[0].hand.find(c=>c.definitionId===id)!;
+      assert.ok(card.kind==="minion");const scale=copies===3?2:1;
+      assert.deepEqual([card.attack,card.health,card.golden,card.poolCopies],[attack*scale,health*scale,copies===3,copies]);
+      state=restoreSave(playMinion(state,id));
+      const after=state.players[0].board.find(c=>c.definitionId===id)!;
+      assert.deepEqual([after.attack,after.health,after.golden,after.poolCopies],[attack*scale,health*scale,copies===3,copies]);
     }
   }
 });

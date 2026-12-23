@@ -140,8 +140,9 @@ function runCombat(
   humanBoard: BoardMinionInstance[],
   enemyBoard: BoardMinionInstance[],
   configure?: (state: GameState, human: PlayerState) => void,
+  version?: import("../lib/game/content.ts").PlayableRosterVersion,
 ): { state: GameState; battle: BattleSummary } {
-  const state = createGame(seed);
+  const state = createGame(seed,undefined,undefined,version);
   const human = humanPlayer(state);
   const enemy = state.players.find((player) => player.id !== human.id);
   assert.ok(enemy);
@@ -1852,4 +1853,37 @@ test("a ghost Rakanishu does not strengthen Tide Raiser's automatic combat Taver
     ),
     "the eliminated Hero's +7/+7 Rakanishu bonus must not affect ghost casts",
   );
+});
+
+test("v74 Sewer Rat creates one matching golden Turtle and Manasaber creates regular Cublings even when golden",()=>{
+  for(const golden of [false,true]){
+    for(const [id,token,count,attack,health,tokenGolden] of [
+      ["s15-BG19_010","live-half-shell-token",1,golden?4:2,golden?6:3,golden],
+      ["s15-BG26_800","s15-BG26_800t",golden?4:2,0,1,false],
+    ] as const){
+      const source=definitionMinion(id,"ret-v74",{golden,attack:1,health:1,taunt:true});
+      const {battle,state}=runCombat(0x7400+Number(golden),[source],
+        [enemyWall("rat-v74-wall"),inertMinion("rat-v74-filler")],
+        s=>{s.activeTribes=["beast"];}, "battlegrounds-36.0.3-247416-s15-mix-v74");
+      const summons=battle.events.filter(e=>e.type==="summon"&&e.actorInstanceId===source.instanceId);
+      assert.equal(summons.length,count);
+      for(const event of summons){
+        assert.deepEqual([event.minion?.definitionId,event.minion?.attack,event.minion?.health,event.minion?.golden,event.minion?.taunt,event.minion?.poolCopies],
+          [token,attack,health,tokenGolden,true,0]);
+      }
+      assert.equal(state.pool[token]??0,0);
+      assert.ok(!humanPlayer(state).board.some(m=>m.definitionId===token));
+    }
+  }
+});
+
+test("v74 Manasaber respects the actual seven-slot cap on its golden four-token Deathrattle",()=>{
+  const source=definitionMinion("s15-BG26_800","full-manasaber",{golden:true,attack:1,health:1,taunt:true});
+  const {battle}=runCombat(0x7407,
+    [source,...Array.from({length:6},(_,i)=>inertMinion("full-"+i))],
+    [enemyWall("full-wall")],s=>{s.activeTribes=["beast"];},
+    "battlegrounds-36.0.3-247416-s15-mix-v74");
+  const summons=battle.events.filter(e=>e.type==="summon"&&e.actorInstanceId===source.instanceId);
+  assert.equal(summons.length,1);
+  assert.deepEqual([summons[0].minion?.definitionId,summons[0].minion?.golden,summons[0].minion?.taunt],["s15-BG26_800t",false,true]);
 });

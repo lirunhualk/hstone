@@ -13479,7 +13479,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v73：古墓捣蛋鬼和巨狼戈德林已更新，保留 v72 卡池更新与霜灯旅季规则。
+              S15 渐进卡池 v74：下水道老鼠和魔刃豹回归，保留 v73 卡池更新与霜灯旅季规则。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>
