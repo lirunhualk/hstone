@@ -26,6 +26,8 @@ import {
   advanceHeadlessGameWithGrowthReplacementDiagnostics,
   advanceHeadlessGameWithUpgradePressureDiagnostics,
   advanceHeadlessGameWithRefreshConversionDiagnostics,
+  advanceHeadlessGameWithResourceSpellDiagnostics,
+  type AiResourceSpellDiagnostic,
   type AiRefreshConversionDiagnostic,
   gameTransition,
   scoreMinionForAi,
@@ -605,4 +607,37 @@ test("actual competing purchase closes a previously affordable refresh-pulse off
   const measured=advanceHeadlessGameWithRefreshConversionDiagnostics(state,obs=>rows.push(obs));
   assert.deepEqual(measured,advanceHeadlessGame(state));
   assert.ok(rows.some(row=>row.firstBudgetBlockBy==="other-minion"&&row.everCertifiedAffordable&&!row.affordableSafe&&row.purchaseCost===3));
+});
+
+test("resource-spell diagnostics record only actual purchased and cast physical spells without changing state",()=>{
+  for(const definitionId of ["tavern-spell-hasty-excavation","tavern-spell-leaf-through-the-pages"]){
+    const {state,player}=lateRecruit(0xac820,LIVE_ROSTER_VERSION);
+    for(const seat of state.players)seat.isHuman=false;
+    player.heroPowerId=null;player.trinketIds=[];
+    player.gold=2;player.board=plainBodies(7,100);
+    const definition=getTavernSpellDefinition(definitionId);
+    player.spellShop={kind:"tavernSpell",instanceId:"visible-resource",definitionId:definition.id,
+      cardId:definition.cardId,name:definition.name,description:definition.description,
+      tier:definition.tier,cost:definition.cost,target:definition.target,spellFamily:"tavern"};
+    for(const id of Object.keys(state.spellPool))state.spellPool[id]=0;
+    // The purchased spell returns to the pool. Do not assume later offers are
+    // the same physical card, or attribute later fungible spending causally.
+    const rows:AiResourceSpellDiagnostic[]=[];
+    const measured=advanceHeadlessGameWithResourceSpellDiagnostics(state,row=>rows.push(row));
+    assert.deepEqual(measured,advanceHeadlessGame(state));
+    const first=rows.find(row=>row.definitionId===definitionId)!;
+    assert.ok(first?.cast);assert.equal(first.stillInHand,false);
+    assert.equal(first.goldBeforeBuy,2);assert.equal(first.cost,definition.cost);
+    if(definitionId.includes("hasty")){
+      assert.equal(first.currency,"health");
+      assert.equal(first.primaryGoldGranted,1);
+      assert.equal(first.netGoldAtCast,1);
+    }else{
+      assert.equal(first.currency,"gold");
+      assert.equal(first.primaryRefreshesGranted,2);
+      assert.equal(first.netRefreshesAtCast,2);
+      assert.ok(first.subsequentFreeRefreshesUsed>=1);
+    }
+    assert.ok(rows.every(row=>row.subsequentGoldSpent>=0&&row.subsequentFreeRefreshesUsed>=0));
+  }
 });

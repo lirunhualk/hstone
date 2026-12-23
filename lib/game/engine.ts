@@ -12827,6 +12827,43 @@ function buyMinion(
   return true;
 }
 
+/** Headless observation of physical paid or free immediate-resource spells.
+ * No trial state, hidden randomness, policy change, or mutable state escapes. */
+export interface AiResourceSpellDiagnostic {
+  readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round: number;
+  readonly tier: number;
+  readonly definitionId: string;
+  readonly effect: TavernSpellEffect;
+  readonly currency: "gold" | "health";
+  readonly cost: number;
+  readonly goldBeforeBuy: number;
+  readonly refreshesBeforeBuy: number;
+  readonly handBeforeBuy: number;
+  readonly cast: boolean;
+  readonly primaryGoldGranted: number;
+  readonly primaryRefreshesGranted: number;
+  readonly netGoldAtCast: number;
+  readonly netRefreshesAtCast: number;
+  readonly subsequentGoldSpent: number;
+  readonly subsequentFreeRefreshesUsed: number;
+  readonly endGold: number;
+  readonly endFreeRefreshes: number;
+  readonly stillInHand: boolean;
+}
+type MutableResourceSpellFields = { -readonly [Key in keyof AiResourceSpellDiagnostic]: AiResourceSpellDiagnostic[Key] };
+type AiResourceSpellObservation = Omit<MutableResourceSpellFields,"subsequentGoldSpent"|"subsequentFreeRefreshesUsed"|"endGold"|"endFreeRefreshes"|"stillInHand"> & {
+  spentAtCast:number;
+  usedAtCast:number;
+};
+type AiResourceSpellTracking = {
+  player: PlayerState;
+  purchases: Map<string,AiResourceSpellObservation>;
+  freeRefreshesUsed:number;
+};
+const aiResourceSpellTrackers = new WeakMap<GameState,AiResourceSpellTracking>();
+const AI_RESOURCE_SPELL_EFFECTS = new Set<TavernSpellEffect>(["gainOneGold","gainTwoGold","hastyExcavation","freeRefreshes"]);
+
 function buyTavernSpell(
   state: GameState,
   player: PlayerState,
@@ -12847,6 +12884,15 @@ function buyTavernSpell(
   if (!quote?.affordable) {
     return false;
   }
+  const tracker=aiResourceSpellTrackers.get(state);
+  const effect=tracker?.player===player?getTavernSpellDefinition(spell.definitionId).effect:undefined;
+  const observed=effect&&AI_RESOURCE_SPELL_EFFECTS.has(effect)?{
+    profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
+    definitionId:spell.definitionId,effect,currency:quote.currency,cost:quote.cost,
+    goldBeforeBuy:player.gold,refreshesBeforeBuy:player.freeRefreshes,handBeforeBuy:player.hand.length,
+    cast:false,primaryGoldGranted:0,primaryRefreshesGranted:0,netGoldAtCast:0,netRefreshesAtCast:0,
+    spentAtCast:0,usedAtCast:0,
+  }:undefined;
   const currency = quote.currency;
   const usesFreeTavernSpellPurchase =
     player.freeTavernSpellPurchases > 0 &&
@@ -12917,6 +12963,7 @@ function buyTavernSpell(
       player.systemEventCounters.sinDoreiCopyRound = state.round;
     }
   }
+  if(observed)tracker?.purchases.set(spell.instanceId,observed);
   return true;
 }
 
@@ -17975,6 +18022,10 @@ function castTavernSpell(
   ) {
     return false;
   }
+  const tracker=aiResourceSpellTrackers.get(state);
+  const observed=tracker?.player===player?tracker.purchases.get(card.instanceId):undefined;
+  const goldBefore=observed?player.gold:0;
+  const refreshesBefore=observed?player.freeRefreshes:0;
   const isSystemSpell = isSystemTavernSpellDefinitionId(definition.id);
   player.hand.splice(handIndex, 1);
   const extraCasts = extraFirstSpellCasts(state, player);
@@ -18040,6 +18091,15 @@ function castTavernSpell(
     player.pendingTavernSpellDefinitionId = null;
   }
   finishCardPlayed(state, player);
+  if(observed&&tracker){
+    observed.cast=true;
+    observed.primaryGoldGranted=immediateAiSpellGoldGain(definition.effect)*castCount;
+    observed.primaryRefreshesGranted=(definition.effect==="freeRefreshes"?2:0)*castCount;
+    observed.netGoldAtCast=player.gold-goldBefore;
+    observed.netRefreshesAtCast=player.freeRefreshes-refreshesBefore;
+    observed.spentAtCast=player.goldSpentThisTurn;
+    observed.usedAtCast=tracker.freeRefreshesUsed;
+  }
   return true;
 }
 
@@ -18110,6 +18170,8 @@ function refreshShop(state: GameState, player: PlayerState,observePulse?:Refresh
     );
   } else if (player.freeRefreshes > 0) {
     player.freeRefreshes -= 1;
+    const tracker=aiResourceSpellTrackers.get(state);
+    if(tracker?.player===player)tracker.freeRefreshesUsed++;
   } else if (quote.currency === "health") {
     damageRecruitPlayer(player, quote.cost);
   } else {
@@ -39740,6 +39802,36 @@ export function advanceHeadlessGameWithRefreshConversionDiagnostics(
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       runAiRecruit(current,player,undefined,undefined,undefined,undefined,undefined,undefined,undefined,observe);
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Same legal recruit path; only paid/free purchases actually completed on this state
+ * are observed. Subsequent gold/refresh use is temporal, not causal attribution. */
+export function advanceHeadlessGameWithResourceSpellDiagnostics(
+  state:GameState,observe:(diagnostic:AiResourceSpellDiagnostic)=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      const tracked:AiResourceSpellTracking={player,purchases:new Map(),freeRefreshesUsed:0};
+      aiResourceSpellTrackers.set(current,tracked);
+      try{
+        runAiRecruit(current,player);
+        for(const [instanceId,row] of tracked.purchases){
+          const {spentAtCast,usedAtCast,...purchase}=row;
+          observe(Object.freeze({...purchase,
+            subsequentGoldSpent:purchase.cast?player.goldSpentThisTurn-spentAtCast:0,
+            subsequentFreeRefreshesUsed:purchase.cast?tracked.freeRefreshesUsed-usedAtCast:0,
+            endGold:player.gold,endFreeRefreshes:player.freeRefreshes,
+            stillInHand:player.hand.some(card=>card.instanceId===instanceId),
+          }));
+        }
+      }finally{aiResourceSpellTrackers.delete(current);}
       finishPlayerRecruit(current,player);
     });
   }else if(next.phase==="combat")beginNextRecruit(next);
