@@ -29,6 +29,8 @@ import {
   advanceHeadlessGameWithRefreshConversionDiagnostics,
   advanceHeadlessGameWithResourceSpellDiagnostics,
   advanceHeadlessGameWithMinionResourceDiagnostics,
+  createAiMinionJourneySession,
+  type AiMinionJourneyDiagnostic,
   type AiMinionResourceDiagnostic,
   type AiResourceSpellDiagnostic,
   type AiRefreshConversionDiagnostic,
@@ -727,5 +729,53 @@ test("v71 AI resolves Botanist's actual new Choose One with no human interaction
     const after=recruitWith(state,"late-game-v6");
     assert.ok(after.board.some(c=>c.instanceId===botanist.instanceId));
     assert.equal(after.tavernSpellAttackBonus+after.tavernSpellHealthBonus,golden?4:2);
+  }
+});
+
+test("cross-round journey tracks a previously held physical minion until actual later play",()=>{
+  let {state,player}=lateRecruit(0xac920,LIVE_ROSTER_VERSION);
+  for(const seat of state.players)seat.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+  player.board=plainBodies(7,100).filter(card=>card.definitionId!=="BG35_801");
+  player.board.push(minion("BG29_611","journey-body",{attack:100,health:100}));
+  state.pool["BG35_801"]=1;
+  const spell=getTavernSpellDefinition("tavern-spell-new-sprout");
+  player.hand=[{kind:"tavernSpell",instanceId:"journey-sprout",definitionId:spell.id,cardId:spell.cardId,name:spell.name,
+    description:spell.description,tier:spell.tier,cost:spell.cost,target:spell.target,spellFamily:"tavern"}];
+  const rows:AiMinionJourneyDiagnostic[]=[];
+  const journey=createAiMinionJourneySession(row=>rows.push(row));
+  const step=()=>{
+    const measured=journey.advance(state);assert.deepEqual(measured,advanceHeadlessGame(state));state=measured;
+  };
+  step();assert.equal(rows.length,0);assert.equal(state.phase,"combat");
+  step();assert.equal(state.phase,"recruit");
+  player=playerById(state);player.board.pop();player.gold=0;player.shop=[];player.spellShop=null;player.additionalSpellShop=[];
+  step();
+  const row=rows.find(r=>r.definitionId==="BG35_801");
+  assert.ok(row);assert.equal(row.outcome,"played");assert.equal(row.resolvedRound,row.acquiredRound+1);
+  journey.close(state.round);
+});
+
+test("cross-round journey marks actual combat hand summon, not merely a reserved hand card",()=>{
+  for(const full of [false,true]){
+    const {state,player}=lateRecruit(0xac921,LIVE_ROSTER_VERSION);
+    for(const seat of state.players)seat.isHuman=false;
+    player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+    player.board=plainBodies(full?7:5,100).filter(card=>card.definitionId!=="BG32_330");
+    if(full)player.board.push(minion("BG29_611","journey-summon-body",{attack:100,health:100}));
+    state.pool["BG32_330"]=1;
+    const spell=getTavernSpellDefinition("tavern-spell-new-sprout");
+    player.hand=[{kind:"tavernSpell",instanceId:"combat-journey-sprout",definitionId:spell.id,cardId:spell.cardId,name:spell.name,
+      description:spell.description,tier:spell.tier,cost:spell.cost,target:spell.target,spellFamily:"tavern"}];
+    const rows:AiMinionJourneyDiagnostic[]=[];
+    const journey=createAiMinionJourneySession(row=>rows.push(row));
+    const measured=journey.advance(state);
+    assert.deepEqual(measured,advanceHeadlessGame(state));
+    if(!full){
+      const row=rows.find(r=>r.definitionId==="BG32_330");
+      assert.ok(row);assert.equal(row.outcome,"combat-hand-summon");assert.equal(row.resolvedRound,row.acquiredRound);
+    }else assert.equal(rows.length,0);
+    journey.close(measured.round);
+    if(full)assert.ok(rows.some(r=>r.definitionId==="BG32_330"&&r.outcome==="censored"));
   }
 });

@@ -5828,7 +5828,7 @@ export interface AiMinionResourceDiagnostic {
 }
 type AiMinionResourceRecord = {
   -readonly [K in keyof Omit<AiMinionResourceDiagnostic,"outcome"|"endHandSize"|"endBoardSize"|"heldImmediateAction"|"heldReserved">]: AiMinionResourceDiagnostic[K]
-};
+} & {firstHeldAtRecruitEnd?:boolean;combatHandSummoned?:boolean};
 interface AiMinionResourcePaidSpell{
   readonly instanceId:string;
   readonly definitionId:string;
@@ -5845,9 +5845,17 @@ type AiMinionResourceTracking = {
   activePaidSpell:AiMinionResourcePaidSpell|null;
 };
 const aiMinionResourceTrackers = new WeakMap<GameState,AiMinionResourceTracking>();
+/** Optional scope for a single real game's previously acquired physical cards.
+ * It never enters GameState, saves, policy, scoring, or hidden simulations. */
+const aiMinionJourneyTrackers = new WeakMap<GameState,Map<PlayerId,Map<string,AiMinionResourceRecord>>>();
+function noteAiJourneyCombatHandSummon(context:CombatContext,ownerId:PlayerId,instanceId:string):void{
+  if(context.ghostOwnerId===ownerId)return;
+  const record=aiMinionJourneyTrackers.get(context.state)?.get(ownerId)?.get(instanceId);
+  if(record?.firstHeldAtRecruitEnd)record.combatHandSummoned=true;
+}
 function trackedAiMinionResource(state:GameState,player:PlayerState,instanceId:string):AiMinionResourceRecord|undefined{
   const tracker=aiMinionResourceTrackers.get(state);
-  return tracker?.player===player?tracker.acquired.get(instanceId):undefined;
+  return tracker?.player===player?tracker.acquired.get(instanceId):aiMinionJourneyTrackers.get(state)?.get(player.id)?.get(instanceId);
 }
 
 interface AddCardToHandOptions {
@@ -29911,6 +29919,7 @@ function summonPendingStartOfCombatHandMinions(
       if (!inserted) {
         return;
       }
+      noteAiJourneyCombatHandSummon(context,ownerId,selected.instanceId);
       context.startOfCombatSummonedHandInstanceIds[ownerId].add(
         selected.instanceId,
       );
@@ -31031,7 +31040,7 @@ function resolveRallySummonFromHand(
       context.state,
       selected,
     );
-    insertCombatMinion(
+    const inserted=insertCombatMinion(
       context,
       ownerId,
       summoned,
@@ -31040,6 +31049,7 @@ function resolveRallySummonFromHand(
       `${definition.name}的进击从手牌召唤了${summoned.name}（仅限本场战斗）。`,
       "rallyFromHand",
     );
+    if(inserted)noteAiJourneyCombatHandSummon(context,ownerId,selected.instanceId);
   }
 }
 
@@ -36091,6 +36101,7 @@ function resolveCombatSummonLinkedHandMinions(
       "deathlyStrikerFromHand",
     );
     if (inserted) {
+      noteAiJourneyCombatHandSummon(context,ownerId,linked.instanceId);
       summonedCount += 1;
     }
   }
@@ -37915,7 +37926,7 @@ function resolveInHandStartOfCombatMinions(
       summoned.attack *= 2;
       summoned.health *= 2;
     }
-    insertCombatMinion(
+    const inserted=insertCombatMinion(
       context,
       player.id,
       summoned,
@@ -37924,6 +37935,7 @@ function resolveInHandStartOfCombatMinions(
       `${card.name}从手牌召唤了一个仅限本场战斗的复制。`,
       "inHandStartOfCombat",
     );
+    if(inserted)noteAiJourneyCombatHandSummon(context,player.id,card.instanceId);
   }
 }
 
@@ -39958,6 +39970,77 @@ export function advanceHeadlessGameWithMinionResourceDiagnostics(
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
+}
+
+export type AiMinionJourneyOutcome="played"|"triple"|"magnetic"|"combat-hand-summon"|"sold"|"eliminated"|"game-over-held"|"removed"|"censored";
+export interface AiMinionJourneyDiagnostic{
+  readonly profile:ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly origin:AiMinionResourceOrigin;
+  readonly definitionId:string;
+  readonly paidSpell:AiMinionResourcePaidSpell|null;
+  readonly acquiredRound:number;
+  readonly resolvedRound:number;
+  readonly delayed:boolean;
+  readonly handBefore:number;
+  readonly outcome:AiMinionJourneyOutcome;
+}
+/** One session per independent game. Follow only cards physically held at
+ * their initial recruit end, until first realized action or terminal state.
+ * Track recruit actions and four actual hand-summon paths, not generic hand
+ * stat contributions. Unclassified removals remain explicit. */
+export function createAiMinionJourneySession(observe:(diagnostic:AiMinionJourneyDiagnostic)=>void){
+  const carried=new Map<PlayerId,Map<string,AiMinionResourceRecord>>();
+  let ended=false;
+  const emit=(row:AiMinionResourceRecord,round:number,outcome:AiMinionJourneyOutcome)=>observe(Object.freeze({
+    profile:row.profile,origin:row.origin,definitionId:row.definitionId,paidSpell:row.paidSpell,
+    acquiredRound:row.round,resolvedRound:round,delayed:row.delayed,handBefore:row.handBefore,outcome,
+  }));
+  return {
+    advance(state:GameState):GameState{
+      if(ended)throw new Error("minion journey session already ended");
+      assertHeadlessInvariant(state,"input");
+      const next=cloneState(state);
+      aiMinionJourneyTrackers.set(next,carried);
+      try{
+        if(next.phase==="recruit"){
+          endTurn(next,(current,player)=>{
+            const acquired=carried.get(player.id)??new Map<string,AiMinionResourceRecord>();
+            carried.set(player.id,acquired);
+            aiMinionResourceTrackers.set(current,{player,acquired,paidSpells:new Map(),activePaidSpell:null});
+            try{
+              runAiRecruit(current,player);
+              for(const [id,row] of acquired){
+                if(row.firstHeldAtRecruitEnd===undefined){
+                  row.firstHeldAtRecruitEnd=player.hand.some(card=>card.kind==="minion"&&card.instanceId===id);
+                }
+              }
+              finishPlayerRecruit(current,player);
+            }finally{aiMinionResourceTrackers.delete(current);}
+          });
+        }else if(next.phase==="combat")beginNextRecruit(next);
+      }finally{aiMinionJourneyTrackers.delete(next);}
+      for(const [ownerId,rows] of carried){
+        const player=findPlayer(next,ownerId);
+        for(const [id,row] of rows){
+          if(row.firstHeldAtRecruitEnd!==true){rows.delete(id);continue;}
+          const held=player?.hand.some(card=>card.kind==="minion"&&card.instanceId===id)??false;
+          const board=player?.board.some(card=>card.instanceId===id)??false;
+          const outcome:AiMinionJourneyOutcome|undefined=row.tripled?"triple":row.magnetized?"magnetic":
+            row.sold?"sold":row.played||board?"played":row.combatHandSummoned?"combat-hand-summon":
+            !player?.alive?"eliminated":!held?"removed":next.phase==="gameOver"?"game-over-held":undefined;
+          if(outcome){emit(row,next.round,outcome);rows.delete(id);}
+        }
+        if(rows.size===0)carried.delete(ownerId);
+      }
+      assertHeadlessInvariant(next,"output");return next;
+    },
+    close(round:number):void{
+      if(ended)return;
+      ended=true;
+      for(const rows of carried.values())for(const row of rows.values())if(row.firstHeldAtRecruitEnd)emit(row,round,"censored");
+      carried.clear();
+    },
+  };
 }
 
 /** Actual start-of-recruit offers; same phase transition and RNG as live AI. */

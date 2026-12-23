@@ -1,0 +1,575 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v71",
+    "poolHash": "d37f35b68c1f3de296b4f3701c0374f4b75271a42cb9ecc16a36d9937ab72c2c",
+    "initialHealth": 40
+  },
+  "startSeed": 99170001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "steps": 902,
+  "total": {
+    "tracked": 755,
+    "delayed": 69,
+    "firstSameCombat": 8,
+    "laterRecruitUse": 233,
+    "laterCombatUse": 3,
+    "elapsedToUseSum": 493,
+    "outcome": {
+      "played": 64,
+      "triple": 60,
+      "magnetic": 4,
+      "combat-hand-summon": 11,
+      "sold": 105,
+      "eliminated": 439,
+      "game-over-held": 72,
+      "removed": 0,
+      "censored": 0
+    }
+  },
+  "byOrigin": {
+    "discover": {
+      "tracked": 317,
+      "delayed": 69,
+      "firstSameCombat": 5,
+      "laterRecruitUse": 122,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 215,
+      "outcome": {
+        "played": 48,
+        "triple": 5,
+        "magnetic": 4,
+        "combat-hand-summon": 5,
+        "sold": 65,
+        "eliminated": 160,
+        "game-over-held": 30,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "effect-draw": {
+      "tracked": 357,
+      "delayed": 0,
+      "firstSameCombat": 2,
+      "laterRecruitUse": 89,
+      "laterCombatUse": 3,
+      "elapsedToUseSum": 223,
+      "outcome": {
+        "played": 13,
+        "triple": 42,
+        "magnetic": 0,
+        "combat-hand-summon": 5,
+        "sold": 34,
+        "eliminated": 225,
+        "game-over-held": 38,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "generated-copy": {
+      "tracked": 81,
+      "delayed": 0,
+      "firstSameCombat": 1,
+      "laterRecruitUse": 22,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 55,
+      "outcome": {
+        "played": 3,
+        "triple": 13,
+        "magnetic": 0,
+        "combat-hand-summon": 1,
+        "sold": 6,
+        "eliminated": 54,
+        "game-over-held": 4,
+        "removed": 0,
+        "censored": 0
+      }
+    }
+  },
+  "byProfile": {
+    "tempo": {
+      "tracked": 87,
+      "delayed": 11,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 26,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 50,
+      "outcome": {
+        "played": 11,
+        "triple": 4,
+        "magnetic": 1,
+        "combat-hand-summon": 0,
+        "sold": 10,
+        "eliminated": 47,
+        "game-over-held": 14,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "triple": {
+      "tracked": 107,
+      "delayed": 9,
+      "firstSameCombat": 3,
+      "laterRecruitUse": 34,
+      "laterCombatUse": 1,
+      "elapsedToUseSum": 77,
+      "outcome": {
+        "played": 7,
+        "triple": 6,
+        "magnetic": 0,
+        "combat-hand-summon": 4,
+        "sold": 21,
+        "eliminated": 58,
+        "game-over-held": 11,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "powerLevel": {
+      "tracked": 97,
+      "delayed": 5,
+      "firstSameCombat": 3,
+      "laterRecruitUse": 34,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 88,
+      "outcome": {
+        "played": 8,
+        "triple": 12,
+        "magnetic": 0,
+        "combat-hand-summon": 3,
+        "sold": 14,
+        "eliminated": 52,
+        "game-over-held": 8,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "deathrattle": {
+      "tracked": 78,
+      "delayed": 7,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 26,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 64,
+      "outcome": {
+        "played": 8,
+        "triple": 11,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 7,
+        "eliminated": 44,
+        "game-over-held": 8,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "economy": {
+      "tracked": 109,
+      "delayed": 7,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 30,
+      "laterCombatUse": 1,
+      "elapsedToUseSum": 60,
+      "outcome": {
+        "played": 8,
+        "triple": 10,
+        "magnetic": 2,
+        "combat-hand-summon": 1,
+        "sold": 10,
+        "eliminated": 78,
+        "game-over-held": 0,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "balanced": {
+      "tracked": 197,
+      "delayed": 18,
+      "firstSameCombat": 1,
+      "laterRecruitUse": 61,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 110,
+      "outcome": {
+        "played": 16,
+        "triple": 11,
+        "magnetic": 1,
+        "combat-hand-summon": 1,
+        "sold": 33,
+        "eliminated": 112,
+        "game-over-held": 23,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "magnetic": {
+      "tracked": 80,
+      "delayed": 12,
+      "firstSameCombat": 1,
+      "laterRecruitUse": 22,
+      "laterCombatUse": 1,
+      "elapsedToUseSum": 44,
+      "outcome": {
+        "played": 6,
+        "triple": 6,
+        "magnetic": 0,
+        "combat-hand-summon": 2,
+        "sold": 10,
+        "eliminated": 48,
+        "game-over-held": 8,
+        "removed": 0,
+        "censored": 0
+      }
+    }
+  },
+  "byPaidEffect": {
+    "cloneHorn": {
+      "tracked": 97,
+      "delayed": 0,
+      "firstSameCombat": 2,
+      "laterRecruitUse": 24,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 51,
+      "outcome": {
+        "played": 3,
+        "triple": 18,
+        "magnetic": 0,
+        "combat-hand-summon": 2,
+        "sold": 3,
+        "eliminated": 65,
+        "game-over-held": 6,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "stirTheGraveyard": {
+      "tracked": 42,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 18,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 30,
+      "outcome": {
+        "played": 4,
+        "triple": 0,
+        "magnetic": 4,
+        "combat-hand-summon": 0,
+        "sold": 10,
+        "eliminated": 22,
+        "game-over-held": 2,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "temperatureShift": {
+      "tracked": 92,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 26,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 84,
+      "outcome": {
+        "played": 1,
+        "triple": 18,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 7,
+        "eliminated": 56,
+        "game-over-held": 10,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "stealRandomShopMinion": {
+      "tracked": 26,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 6,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 16,
+      "outcome": {
+        "played": 0,
+        "triple": 1,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 5,
+        "eliminated": 17,
+        "game-over-held": 3,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "reservedCorpse": {
+      "tracked": 40,
+      "delayed": 0,
+      "firstSameCombat": 1,
+      "laterRecruitUse": 16,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 36,
+      "outcome": {
+        "played": 2,
+        "triple": 2,
+        "magnetic": 0,
+        "combat-hand-summon": 1,
+        "sold": 12,
+        "eliminated": 22,
+        "game-over-held": 1,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "chefsChoice": {
+      "tracked": 46,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 11,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 17,
+      "outcome": {
+        "played": 4,
+        "triple": 4,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 3,
+        "eliminated": 28,
+        "game-over-held": 7,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "headhunter": {
+      "tracked": 35,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 5,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 9,
+      "outcome": {
+        "played": 1,
+        "triple": 1,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 3,
+        "eliminated": 26,
+        "game-over-held": 4,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "searchThePast": {
+      "tracked": 63,
+      "delayed": 63,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 36,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 55,
+      "outcome": {
+        "played": 25,
+        "triple": 0,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 11,
+        "eliminated": 25,
+        "game-over-held": 2,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "discoverTierOne": {
+      "tracked": 6,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 2,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 6,
+      "outcome": {
+        "played": 1,
+        "triple": 0,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 1,
+        "eliminated": 3,
+        "game-over-held": 1,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "recruitTrainee": {
+      "tracked": 36,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 4,
+      "laterCombatUse": 2,
+      "elapsedToUseSum": 18,
+      "outcome": {
+        "played": 1,
+        "triple": 1,
+        "magnetic": 0,
+        "combat-hand-summon": 2,
+        "sold": 2,
+        "eliminated": 24,
+        "game-over-held": 6,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "friendlyBounty": {
+      "tracked": 37,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 11,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 18,
+      "outcome": {
+        "played": 0,
+        "triple": 4,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 7,
+        "eliminated": 23,
+        "game-over-held": 3,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "planarTelescope": {
+      "tracked": 2,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 1,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 1,
+      "outcome": {
+        "played": 1,
+        "triple": 0,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 0,
+        "eliminated": 1,
+        "game-over-held": 0,
+        "removed": 0,
+        "censored": 0
+      }
+    }
+  },
+  "byPressure": {
+    "discover/hand-0-6": {
+      "tracked": 277,
+      "delayed": 63,
+      "firstSameCombat": 5,
+      "laterRecruitUse": 119,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 206,
+      "outcome": {
+        "played": 47,
+        "triple": 5,
+        "magnetic": 4,
+        "combat-hand-summon": 5,
+        "sold": 63,
+        "eliminated": 129,
+        "game-over-held": 24,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "effect-draw/hand-0-6": {
+      "tracked": 325,
+      "delayed": 0,
+      "firstSameCombat": 2,
+      "laterRecruitUse": 88,
+      "laterCombatUse": 3,
+      "elapsedToUseSum": 219,
+      "outcome": {
+        "played": 13,
+        "triple": 41,
+        "magnetic": 0,
+        "combat-hand-summon": 5,
+        "sold": 34,
+        "eliminated": 199,
+        "game-over-held": 33,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "generated-copy/hand-0-6": {
+      "tracked": 75,
+      "delayed": 0,
+      "firstSameCombat": 1,
+      "laterRecruitUse": 22,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 55,
+      "outcome": {
+        "played": 3,
+        "triple": 13,
+        "magnetic": 0,
+        "combat-hand-summon": 1,
+        "sold": 6,
+        "eliminated": 49,
+        "game-over-held": 3,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "discover/hand-7+": {
+      "tracked": 40,
+      "delayed": 6,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 3,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 9,
+      "outcome": {
+        "played": 1,
+        "triple": 0,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 2,
+        "eliminated": 31,
+        "game-over-held": 6,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "effect-draw/hand-7+": {
+      "tracked": 32,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 1,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 4,
+      "outcome": {
+        "played": 0,
+        "triple": 1,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 0,
+        "eliminated": 26,
+        "game-over-held": 5,
+        "removed": 0,
+        "censored": 0
+      }
+    },
+    "generated-copy/hand-7+": {
+      "tracked": 6,
+      "delayed": 0,
+      "firstSameCombat": 0,
+      "laterRecruitUse": 0,
+      "laterCombatUse": 0,
+      "elapsedToUseSum": 0,
+      "outcome": {
+        "played": 0,
+        "triple": 0,
+        "magnetic": 0,
+        "combat-hand-summon": 0,
+        "sold": 0,
+        "eliminated": 5,
+        "game-over-held": 1,
+        "removed": 0,
+        "censored": 0
+      }
+    }
+  },
+  "scope": "first actual observed use or terminal of discover/effect-draw/generated-copy minion held at original recruit end from round>=6 (all tavern tiers); exact carried physical ids, four actual hand-to-combat summon paths, recruit play/triple/magnetize/sale; first recognized event only; absence unknown removal, elimination and winner-held separate; no combat stat contribution, eventual board survival, value, or causal inference; combat-only temporary copy counts as use not permanent placement",
+  "engineSha256": "8fb5d5db2ee9ae24891325871811d3ea0e7ea1f0a3acb74986b4c88b682e6180"
+}
