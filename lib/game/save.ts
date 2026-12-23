@@ -1,7 +1,7 @@
-import { isStagedS15DefinitionId } from "./s15-staged-content.ts";
 import {
   CURRENT_ROSTER_VERSION,
-  LIVE_ROSTER_VERSION,
+  isS15RotationRosterVersion,
+  rosterRotationEligibility,
   isPlayableRosterVersion,
   TIER_SEVEN_MINION_DEFINITIONS,
   TIMEWARP_MINION_DEFINITIONS,
@@ -2625,22 +2625,28 @@ function repairTimewarpMetadata(value: Record<string, unknown>): boolean {
 
 function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const pool = value.pool;
-  const liveRotation = value.contentVersion === LIVE_ROSTER_VERSION;
-  if (liveRotation) {
-    // The previous print remains registered for old games, not obtainable
-    // from this version. Inactive tribes still own a zero-count pool entry.
-    if (!isRecord(pool) || Object.hasOwn(pool, "BG25_016")) return false;
-    for (const id of ["s15-BG37_005", "s15-BG25_016"]) {
+  const rotation = isS15RotationRosterVersion(value.contentVersion);
+  const eligibility = rosterRotationEligibility(value.contentVersion);
+  const excluded = new Set(eligibility.excluded);
+  if (isRecord(pool) && Object.keys(pool).some((id) => excluded.has(id))) return false;
+  if (rotation) {
+    if (!isRecord(pool)) return false;
+    for (const id of eligibility.required) {
       const count = pool[id];
       if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) return false;
     }
-  } else {
-    if (isRecord(pool) && Object.keys(pool).some(isStagedS15DefinitionId)) return false;
-    if (Array.isArray(value.players) && value.players.some((player) => isRecord(player) &&
-      ["board", "hand", "shop", "ghostHand"].some((field) =>
-        Array.isArray(player[field]) && player[field].some((card: unknown) =>
-          isRecord(card) && (isStagedS15DefinitionId(card.definitionId) || card.resilient === true))))) return false;
   }
+  // Existing pieces and pending Discover options must belong to this match,
+  // even though historical definitions remain available for old saves.
+  const invalidCard = (card: unknown): boolean => isRecord(card) && (
+    (typeof card.definitionId === "string" && excluded.has(card.definitionId)) ||
+    (!rotation && card.resilient === true) ||
+    (Array.isArray(card.attachments) && card.attachments.some(invalidCard)));
+  if (Array.isArray(value.players) && value.players.some((player) => isRecord(player) &&
+    ["board", "hand", "shop", "ghostHand"].some((field) =>
+      Array.isArray(player[field]) && player[field].some(invalidCard)))) return false;
+  if (isRecord(value.pendingInteraction) && Array.isArray(value.pendingInteraction.options) &&
+      value.pendingInteraction.options.some(invalidCard)) return false;
   if (value.season === undefined) {
     return !isRecord(pool) ||
       FROSTLAMP_MINION_DEFINITIONS.every(({ id }) => !Object.hasOwn(pool, id));

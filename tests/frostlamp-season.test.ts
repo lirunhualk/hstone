@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
 import {
@@ -450,16 +450,16 @@ const OLD_TECH = "BG25_016";
 test("v53 rotates only two prints in fresh games while v52 remains pinned", () => {
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
     const old = createGame(0x5130d, undefined, season);
-    const live = createGame(0x5130d, undefined, season, LIVE_ROSTER_VERSION);
+    const live = createGame(0x5130d, undefined, season, S15_V53_ROSTER_VERSION);
     assert.equal(old.contentVersion, CURRENT_ROSTER_VERSION);
-    assert.equal(live.contentVersion, LIVE_ROSTER_VERSION);
+    assert.equal(live.contentVersion, S15_V53_ROSTER_VERSION);
     assert.deepEqual(live.activeTribes, old.activeTribes);
     assert.deepEqual(Object.keys(old.pool).filter((id) => !Object.hasOwn(live.pool, id)), [OLD_TECH]);
     assert.deepEqual(Object.keys(live.pool).filter((id) => !Object.hasOwn(old.pool, id)), [S15_DOG, S15_TECH]);
     assert.ok(live.pool[S15_TECH] > 0);
     assert.equal(live.pool[S15_DOG] > 0, live.activeTribes.includes("demon"));
-    assert.equal(minionDefinitionsForSeason(season, LIVE_ROSTER_VERSION).filter((d) => d.cardId === OLD_TECH).length, 1);
-    assert.equal(minionDefinitionsForSeason(season, LIVE_ROSTER_VERSION).find((d) => d.cardId === OLD_TECH)?.id, S15_TECH);
+    assert.equal(minionDefinitionsForSeason(season, S15_V53_ROSTER_VERSION).filter((d) => d.cardId === OLD_TECH).length, 1);
+    assert.equal(minionDefinitionsForSeason(season, S15_V53_ROSTER_VERSION).find((d) => d.cardId === OLD_TECH)?.id, S15_TECH);
     assert.deepEqual(getMinionDefinition(OLD_TECH).rally, [{ kind: "removeTargetKeywords", keywords: ["reborn", "taunt"] }]);
     assert.deepEqual(restoreSave(old).pool, old.pool);
     assert.deepEqual(restoreSave(live).pool, live.pool);
@@ -470,7 +470,7 @@ test("v53 rotates only two prints in fresh games while v52 remains pinned", () =
 });
 
 test("v53 shop, triple and Discover yield actual new cards and preserve them on save/reload", () => {
-  let state = createGame(0x5130d, undefined, FROSTLAMP_SEASON_ID, LIVE_ROSTER_VERSION);
+  let state = createGame(0x5130d, undefined, FROSTLAMP_SEASON_ID, S15_V53_ROSTER_VERSION);
   // Force the deterministic fixture's eligible tribes and legal tavern tier.
   const human = state.players[0];
   state.activeTribes = ["demon", "beast", "mech", "dragon", "pirate"];
@@ -501,21 +501,21 @@ test("v53 shop, triple and Discover yield actual new cards and preserve them on 
   assert.deepEqual([tech.attack, tech.health, tech.divineShield, tech.windfury], [3, 4, true, true]);
   state = gameReducer(state, { type: "PLAY_HAND_CARD", cardInstanceId: tech.instanceId });
   const restored = restoreSave(state);
-  assert.equal(restored.contentVersion, LIVE_ROSTER_VERSION);
+  assert.equal(restored.contentVersion, S15_V53_ROSTER_VERSION);
   // The existing normalizer removes empty learnedDeathrattles arrays.
   const identity = (game: GameState) => game.players[0].board.map(({ instanceId, definitionId, cardId, golden, attack, health, resilient, divineShield, windfury, poolCopies }) =>
     ({ instanceId, definitionId, cardId, golden, attack, health, resilient, divineShield, windfury, poolCopies }));
   assert.deepEqual(identity(restored), identity(state));
   assert.deepEqual(restoreSave(restored), restored);
   assert.equal(createAiTrainingObservation(restored, 0).own.board[0].resilient, true);
-  assert.equal(createAiTrainingObservation(restored, 0).public.contentVersion, LIVE_ROSTER_VERSION);
+  assert.equal(createAiTrainingObservation(restored, 0).public.contentVersion, S15_V53_ROSTER_VERSION);
   assert.equal(createAiTrainingObservation(restored, 0).schemaVersion, 6);
   state = gameReducer(restored, { type: "SELL_MINION", boardIndex: 0 });
   assert.equal(state.pool[S15_DOG], 3);
 });
 
 test("v53 new recruit offers never contain the superseded print", () => {
-  let state = createGame(0x5130e, undefined, FROSTLAMP_SEASON_ID, LIVE_ROSTER_VERSION);
+  let state = createGame(0x5130e, undefined, FROSTLAMP_SEASON_ID, S15_V53_ROSTER_VERSION);
   state.players[0].tavernTier = 4;
   state.players[0].gold = 30;
   state.players[0].shop = [];
@@ -528,4 +528,182 @@ test("v53 new recruit offers never contain the superseded print", () => {
   assert.ok(golden?.kind === "minion");
   assert.deepEqual([golden.cardId, golden.attack, golden.health, golden.divineShield, golden.windfury], ["BG25_016_G", 6, 8, true, true]);
   assert.ok(!Object.hasOwn(state.pool, OLD_TECH));
+});
+
+
+const V54_BATCH = [
+  ["BG31_815", 1, 3, 3, "BG31_815_G"],
+  ["BG29_300", 2, 2, 6, "BG29_300_G"],
+  ["BG28_595", 5, 8, 8, "BG28_595_G"],
+  ["BG_BOT_911", 2, 2, 4, "TB_BaconUps_099"],
+  ["BG_DEEP_015", 3, 3, 1, "BG_DEEP_015_G"],
+  ["BG34_175", 5, 5, 5, "BG34_175_G"],
+  ["BG32_821", 6, 8, 7, "BG32_821_G"],
+] as const;
+
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION): GameState {
+  for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
+    const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
+    if (state.pool[id] > 0) return state;
+  }
+  throw new Error(`No eligible fixture for ${id}`);
+}
+
+function refreshOnly(state: GameState, id: string, copies: number, tier: number): GameState {
+  const human = state.players[0];
+  human.shop = [];
+  human.gold = 30;
+  human.tavernTier = tier as typeof human.tavernTier;
+  for (const key of Object.keys(state.pool)) state.pool[key] = 0;
+  state.pool[id] = copies;
+  return gameReducer(state, { type: "REFRESH_SHOP" });
+}
+
+function buyCopies(state: GameState, id: string, copies = 1): GameState {
+  state = refreshOnly(state, id, copies, 6);
+  assert.ok(state.players[0].shop.every((card) => card.definitionId === id));
+  assert.equal(state.players[0].shop.length, copies);
+  for (let i = 0; i < copies; i += 1) state = gameReducer(state, { type: "BUY_MINION", shopIndex: 0 });
+  return state;
+}
+
+test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
+  assert.equal(LIVE_ROSTER_VERSION, S15_V54_ROSTER_VERSION);
+  const replaced = V54_BATCH.map(([id]) => id);
+  const activated = replaced.map((id) => `s15-${id}`);
+  for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
+    const v53 = createGame(0x541, undefined, season, S15_V53_ROSTER_VERSION);
+    const v54 = createGame(0x541, undefined, season, LIVE_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(v53.pool).filter((id) => !Object.hasOwn(v54.pool, id)).sort(), [...replaced].sort());
+    assert.deepEqual(Object.keys(v54.pool).filter((id) => !Object.hasOwn(v53.pool, id)).sort(), [...activated].sort());
+    assert.deepEqual(restoreSave(v53).pool, v53.pool);
+    assert.deepEqual(restoreSave(v54).pool, v54.pool);
+    const invalidV53 = structuredClone(v53);
+    invalidV53.pool[activated[0]] = 1;
+    assert.equal(normalizePersistedGameState(invalidV53), null);
+    const invalidV54 = structuredClone(v54);
+    invalidV54.pool[replaced[0]] = 1;
+    assert.equal(normalizePersistedGameState(invalidV54), null);
+    const absentV54 = structuredClone(v54);
+    delete absentV54.pool[activated[0]];
+    assert.equal(normalizePersistedGameState(absentV54), null);
+    assert.deepEqual(rosterRotationEligibility(S15_V53_ROSTER_VERSION).required, [S15_DOG,S15_TECH]);
+  }
+  for (const [id,tier,attack,health,goldenId] of V54_BATCH) {
+    const versioned = `s15-${id}`;
+    const old = getMinionDefinition(id), next = getMinionDefinition(versioned);
+    assert.deepEqual([next.cardId,next.goldenCardId,next.tier,next.attack,next.health,next.collectible], [old.cardId,goldenId,tier,attack,health,true]);
+    // After removing print metadata, the implemented runtime effect is exactly the old tested definition.
+    const effectOnly = ({ id, tier, attack, health, goldenCardId, goldenDescription, ...rest }: typeof old) => {
+      void id; void tier; void attack; void health; void goldenCardId; void goldenDescription;
+      return rest;
+    };
+    assert.deepEqual(effectOnly(next), effectOnly(old));
+    assert.equal(minionDefinitionsForSeason(FROSTLAMP_SEASON_ID, LIVE_ROSTER_VERSION).filter((card) => card.cardId === old.cardId).length, 1);
+    assert.equal(minionDefinitionsForSeason(FROSTLAMP_SEASON_ID, S15_V53_ROSTER_VERSION).find((card) => card.cardId === old.cardId)?.id, id);
+  }
+});
+
+test("all v54 prints recruit at verified tiers and triple into verified golden attributes and CardIDs", () => {
+  for (const [id,tier,attack,health,goldenId] of V54_BATCH) {
+    const versioned = `s15-${id}`;
+    let state = eligibleRotationState(versioned);
+    if (tier > 1) {
+      state = refreshOnly(state, versioned, 3, tier - 1);
+      assert.equal(state.players[0].shop.length, 0, versioned);
+      assert.equal(state.pool[versioned], 3);
+    }
+    state = refreshOnly(state, versioned, 3, tier);
+    assert.equal(state.players[0].shop.length, 3, versioned);
+    assert.ok(state.players[0].shop.every((card) => card.definitionId === versioned && card.tier === tier && card.attack === attack && card.health === health));
+    for (let i = 0; i < 3; i += 1) state = gameReducer(state, { type: "BUY_MINION", shopIndex: 0 });
+    const golden = state.players[0].hand[0];
+    assert.ok(golden?.kind === "minion", versioned);
+    assert.deepEqual([golden.definitionId,golden.cardId,golden.golden,golden.tier,golden.attack,golden.health,golden.poolCopies],
+      [versioned,goldenId,true,tier,attack*2,health*2,3], versioned);
+    const restored = restoreSave(state);
+    assert.equal(restored.players[0].hand[0].definitionId, versioned);
+    assert.equal(restored.players[0].hand[0].cardId, goldenId);
+    assert.equal(restored.contentVersion, LIVE_ROSTER_VERSION);
+    assert.ok(!Object.hasOwn(restored.pool, id));
+  }
+});
+
+test("v54 golden Sand Dune and the two Dragon engines still execute their printed effects", () => {
+  let elemental = buyCopies(eligibleRotationState("s15-BG31_815"), "s15-BG31_815", 3);
+  elemental = playMinion(elemental, "s15-BG31_815");
+  const buff = elemental.players[0].tavernTypeBuffs.find((value) => value.tribes.includes("elemental"));
+  assert.ok(buff);
+  assert.deepEqual([buff.attack,buff.health], [2,2]);
+
+  let dragons = buyCopies(eligibleRotationState("s15-BG28_595"), "s15-BG28_595", 3);
+  dragons = playMinion(dragons, "s15-BG28_595");
+  dragons = buyCopies(dragons, "s15-BG32_821", 3);
+  dragons = playMinion(dragons, "s15-BG32_821");
+  const before = dragons.players[0];
+  const spellsBefore = before.hand.filter((card) => card.kind === "tavernSpell").length;
+  const after = gameReducer(dragons, { type: "END_TURN" }).players[0];
+  assert.equal(after.hand.filter((card) => card.kind === "tavernSpell").length - spellsBefore, 4);
+  assert.equal(after.tavernSpellAttackBonus - before.tavernSpellAttackBonus, 2);
+  assert.equal(after.tavernSpellHealthBonus - before.tavernSpellHealthBonus, 2);
+});
+
+test("v54 new Magnetic prints attach with their real keywords and trigger the updated Lancer", () => {
+  let state = buyCopies(eligibleRotationState("s15-BG34_175"), "s15-BG34_175");
+  state = playMinion(state, "s15-BG34_175");
+  state = buyCopies(state, "BG32_172");
+  state = playMinion(state, "BG32_172");
+  const hostId = state.players[0].board.find((card) => card.definitionId === "BG32_172")!.instanceId;
+  for (const id of ["s15-BG_BOT_911","s15-BG_DEEP_015"]) {
+    state = buyCopies(state, id);
+    const card = state.players[0].hand.find((entry) => entry.definitionId === id);
+    assert.ok(card?.kind === "minion");
+    state = gameReducer(state, { type: "MAGNETIZE_MINION", cardInstanceId: card.instanceId, targetInstanceId: hostId });
+  }
+  const host = state.players[0].board.find((card) => card.instanceId === hostId);
+  const lancer = state.players[0].board.find((card) => card.definitionId === "s15-BG34_175");
+  assert.ok(host && lancer);
+  assert.deepEqual([host.divineShield,host.taunt,host.reborn], [true,true,true]);
+  assert.deepEqual(host.attachments.map((card) => card.definitionId), ["s15-BG_BOT_911","s15-BG_DEEP_015"]);
+  assert.deepEqual([lancer.attack,lancer.health], [15,15]);
+  assert.deepEqual([host.attack,host.health], [17,17]);
+  assert.equal(restoreSave(state).players[0].board[1].attachments.length, 2);
+});
+
+test("a real v53 old-print purchase is restored without switching its stats or pool", () => {
+  let state = buyCopies(eligibleRotationState("BG29_300", S15_V53_ROSTER_VERSION), "BG29_300");
+  state = playMinion(state, "BG29_300");
+  state = refreshOnly(state, "BG29_300", 2, 2);
+  state = gameReducer(state, {type:"TOGGLE_FREEZE"});
+  const old = restoreSave(state);
+  assert.equal(old.contentVersion, S15_V53_ROSTER_VERSION);
+  assert.deepEqual([old.players[0].board[0].definitionId,old.players[0].board[0].health], ["BG29_300",5]);
+  assert.equal(old.players[0].shop[0].definitionId, "BG29_300");
+  assert.ok(old.players[0].frozen);
+  assert.ok(!Object.hasOwn(old.pool, "s15-BG29_300"));
+});
+
+test("v54 Winterfin retains its damage-triggered hand growth", () => {
+  let state = buyCopies(eligibleRotationState("s15-BG29_300"), "s15-BG29_300");
+  state = playMinion(state, "s15-BG29_300");
+  state = buyCopies(state, S15_TECH);
+  const human = state.players[0], winterfin = human.board[0];
+  const target = human.hand.find((card) => card.definitionId === S15_TECH);
+  assert.ok(target?.kind === "minion");
+  winterfin.attack = 10;
+  winterfin.health = 100;
+  const opponent = state.players[1];
+  opponent.board = [{ ...winterfin, definitionId: "BG25_013", cardId: "BG25_013",
+    instanceId: "one-hit-enemy", attack: 1, health: 1, taunt: false }];
+  for (const [index, player] of state.players.entries()) {
+    player.gold = 0;
+    player.shop = [];
+    if (index > 1) { player.alive = false; player.health = 0; player.board = []; }
+  }
+  const settled = gameReducer(state, {type:"END_TURN"});
+  const retained = settled.players[0].hand.find((card) => card.instanceId === target.instanceId);
+  assert.ok(retained?.kind === "minion");
+  assert.deepEqual([retained.attack-target.attack,retained.health-target.health], [2,1]);
+  assert.equal(settled.lastBattle?.events.filter((event) => event.type === "handBuff" &&
+    event.actorInstanceId === winterfin.instanceId).length, 1);
 });

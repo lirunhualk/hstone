@@ -1,4 +1,4 @@
-import { LIVE_ROSTER_VERSION } from "./content.ts";
+import { isS15RotationRosterVersion } from "./content.ts";
 import {
   getHumanScoutingReport,
   getPublicLastRoundResult,
@@ -1152,7 +1152,7 @@ export function createAiTrainingObservation(
   }
   const player = state.players[controlledSeat];
   const observation: AiTrainingObservation = {
-    schemaVersion: state.contentVersion === LIVE_ROSTER_VERSION
+    schemaVersion: isS15RotationRosterVersion(state.contentVersion)
       ? AI_TRAINING_ROTATION_OBSERVATION_VERSION : AI_TRAINING_OBSERVATION_VERSION,
     controlledSeat,
     public: {

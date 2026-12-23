@@ -1,12 +1,14 @@
 import { normalizePersistedGameState } from "./save.ts";
 import type { GameState } from "./types.ts";
 
-/** An old deployed client only knows the original v11 key. Keep it intact
- * and keep rotated matches in a different namespace, including on rollback. */
-export const ACTIVE_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotation";
+/** Each earlier client knows only its own active key. Older storage namespaces
+ * are read-only fallbacks, including on rollback. */
+export const ACTIVE_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotation.v54";
+export const V53_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11.rotation";
 export const LEGACY_GAME_SAVE_KEY = "hearthstone-battlegrounds-local.save.v11";
 export const GAME_SAVE_READ_KEYS = [
   ACTIVE_GAME_SAVE_KEY,
+  V53_GAME_SAVE_KEY,
   LEGACY_GAME_SAVE_KEY,
   ...[10, 9, 8, 7, 6, 5].map((version) => `hearthstone-battlegrounds-local.save.v${version}`),
 ] as const;

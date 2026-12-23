@@ -89,6 +89,7 @@ import {
 } from "../lib/game/client-save";
 import {
   LIVE_ROSTER_VERSION,
+  rosterVersionLabel,
   isPlayableRosterVersion,
   TRIBE_NAMES,
   getMinionDefinition,
@@ -230,14 +231,6 @@ const VALID_HERO_POWER_COUNTER_KEYS = new Set<string>(
   Object.values(HERO_POWER_COUNTER_KEYS),
 );
 
-function safeReadLocalStorage(key: string): string | null {
-  try {
-    return window.localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
 function safeWriteLocalStorage(key: string, value: string): boolean {
   try {
     window.localStorage.setItem(key, value);
@@ -247,7 +240,11 @@ function safeWriteLocalStorage(key: string, value: string): boolean {
   }
 }
 
-const gameSaveStorage = { read: safeReadLocalStorage, write: safeWriteLocalStorage };
+const gameSaveStorage = {
+  // A denied read is not a missing save; let hydration disable writes.
+  read: (key: string) => window.localStorage.getItem(key),
+  write: safeWriteLocalStorage,
+};
 
 function safeReadSessionStorage(key: string): string | null {
   try {
@@ -8793,7 +8790,7 @@ export default function GameClient() {
               .map((tribe) => TRIBE_NAMES[tribe])
               .join("、")}`}
           >
-            第 {game.round} 回合 · {seasonLabel} · {game.contentVersion === LIVE_ROSTER_VERSION ? "S15渐进卡池 v53" : "原卡池 v52"} · 本局 {game.activeTribes.length} 种族
+            第 {game.round} 回合 · {seasonLabel} · {rosterVersionLabel(game.contentVersion)} · 本局 {game.activeTribes.length} 种族
           </small>
         </div>
         <span className="phase-pill">{phaseLabel(game.phase)}</span>
@@ -13479,7 +13476,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v53：新增强韧地狱犬、更新辛多雷直射手（保留霜灯旅季规则）。
+              S15 渐进卡池 v54：保留坚韧与新版辛多雷直射手；更新沙丘土著、巨饿冬鳍鱼人、生火专家、吵吵模组、义肢假手、废铁枪骑士和邪火咒龙（保留霜灯旅季规则）。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>
