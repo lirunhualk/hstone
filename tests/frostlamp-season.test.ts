@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote } from "../lib/game/engine.ts";
 import {
@@ -543,7 +543,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -570,7 +570,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V56_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V57_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -910,5 +910,120 @@ test("v55 retired cards still survive a board and frozen shop restore",()=>{
   assert.equal(loaded.contentVersion,S15_V55_ROSTER_VERSION);
   assert.equal(loaded.players[0].board[0].definitionId,V56_RETIRED[0]);
   assert.equal(loaded.players[0].shop[0].definitionId,V56_RETIRED[1]);
+  assert.equal(loaded.players[0].frozen,true);
+});
+
+const V57_WHELP="s15-BG28_590";
+const V57_DJINNI="s15-BGS_121";
+const V57_RETIRED=["BG26_529","BG35_882"];
+
+test("v57 reintroduces two exact new prints; every legacy version retains its pool",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const previous=createGame(0x571,undefined,season,S15_V56_ROSTER_VERSION);
+    const current=createGame(0x571,undefined,season,S15_V57_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(previous.pool).filter(id=>!Object.hasOwn(current.pool,id)).sort(),[...V57_RETIRED].sort());
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(previous.pool,id)).sort(),[V57_WHELP,V57_DJINNI].sort());
+    assert.deepEqual(restoreSave(previous).pool,previous.pool);
+    assert.deepEqual(restoreSave(current).pool,current.pool);
+    for(const id of V57_RETIRED) {
+      const invalid=structuredClone(current);invalid.pool[id]=1;
+      assert.equal(normalizePersistedGameState(invalid),null);
+    }
+    for(const id of [V57_WHELP,V57_DJINNI]) {
+      const invalid=structuredClone(previous);invalid.pool[id]=1;
+      assert.equal(normalizePersistedGameState(invalid),null);
+    }
+  }
+});
+
+function isolateV57Fight(state:GameState):void {
+  const human=state.players[0],enemy=state.players[1];
+  human.heroPowerId=null;human.trinketIds=[];human.health=40;human.hand=[];
+  const available=enemy.shop.find(card=>card.attack>0)!;assert.ok(available);
+  enemy.board=[{...structuredClone(available),attack:200,health:200,taunt:true,divineShield:false,reborn:false}];
+  enemy.shop=[];enemy.hand=[];enemy.gold=0;enemy.heroPowerId=null;enemy.trinketIds=[];enemy.health=40;
+  for(const p of state.players.slice(2)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+}
+
+test("v57 Emerald Proto-Whelp trades zero attack for real permanent normal and Golden growth",()=>{
+  for(const n of [1,3]){
+    let state=buyCopies(eligibleRotationState(V57_WHELP),V57_WHELP,n);
+    const whelp=state.players[0].hand[0];assert.ok(whelp.kind==="minion");
+    assert.deepEqual([whelp.cardId,whelp.attack,whelp.health,whelp.tier],n===3?["BG28_590_G",0,6,1]:["BG28_590",0,3,1]);
+    state=playMinion(state,V57_WHELP);
+    isolateV57Fight(state);
+    state=gameReducer(state,{type:"END_TURN"});
+    const grown=state.players[0].board.find(card=>card.definitionId===V57_WHELP)!;
+    assert.deepEqual([grown.attack,grown.health],n===3?[2,8]:[1,4]);
+    const loaded=restoreSave(state).players[0].board.find(card=>card.definitionId===V57_WHELP)!;
+    assert.deepEqual([loaded.instanceId,loaded.cardId,loaded.attack,loaded.health,loaded.golden],[grown.instanceId,grown.cardId,grown.attack,grown.health,grown.golden]);
+  }
+});
+
+test("v57 Gentle Djinni unlocks at five and dies to draw one or two eligible Elementals",()=>{
+  for(const n of [1,3]){
+    let state=refreshOnly(eligibleRotationState(V57_DJINNI),V57_DJINNI,n,4);
+    assert.equal(state.players[0].shop.length,0);
+    state=refreshOnly(state,V57_DJINNI,n,5);
+    assert.equal(state.players[0].shop.length,n);
+    for(let i=0;i<n;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    const djinni=state.players[0].hand[0];assert.ok(djinni.kind==="minion");
+    assert.deepEqual([djinni.cardId,djinni.attack,djinni.health,djinni.taunt,djinni.tier],
+      n===3?["TB_BaconUps_165",10,12,true,5]:["BGS_121",5,6,true,5]);
+    state=playMinion(state,V57_DJINNI);
+    isolateV57Fight(state);
+    state.pool.BGS_115=3;state.pool.BG32_846=3;
+    state=gameReducer(state,{type:"END_TURN"});
+    const gained=state.players[0].hand;
+    assert.equal(gained.length,n===3?2:1);
+    assert.ok(gained.every(card=>card.definitionId==="BGS_115"));
+    assert.equal(state.pool.BG32_846,3);
+    assert.equal(state.pool.BGS_115,3-gained.length);
+    assert.deepEqual(restoreSave(state).players[0].hand.map(card=>[card.instanceId,card.definitionId]),gained.map(card=>[card.instanceId,card.definitionId]));
+  }
+});
+
+test("v57 Djinni is not a Battlecry and generates nothing if the legal Elemental pool is exhausted",()=>{
+  let state=buyCopies(eligibleRotationState(V57_DJINNI),V57_DJINNI);
+  state=playMinion(state,V57_DJINNI);
+  assert.equal(state.players[0].hand.length,0);
+  isolateV57Fight(state);
+  state.players[0].tavernTier=5;
+  state.pool.BG32_846=3;
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.deepEqual(state.players[0].hand,[]);
+  assert.equal(state.pool.BG32_846,3);
+});
+
+test("v57 Golden Djinni respects the single remaining hand slot without draining the extra copy",()=>{
+  let state=buyCopies(eligibleRotationState(V57_DJINNI),V57_DJINNI,3);
+  state=playMinion(state,V57_DJINNI);isolateV57Fight(state);
+  const human=state.players[0],fillCard=human.spellShop;
+  assert.ok(fillCard);
+  human.hand=Array.from({length:9},(_,i)=>({...structuredClone(fillCard),instanceId:"fixture-djinni-hand-"+i}));
+  state.pool.BGS_115=3;state.pool.BG32_846=3;state.pool.BG35_801=3;
+  human.tavernTier=5;
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.equal(state.players[0].hand.length,10);
+  assert.equal(state.players[0].hand.filter(c=>c.definitionId==="BGS_115").length,1);
+  assert.equal(state.pool.BGS_115,2);assert.equal(state.pool.BG32_846,3);assert.equal(state.pool.BG35_801,3);
+});
+
+test("v56 retired prints keep real board and frozen shop on save recovery",()=>{
+  const oldVersion=S15_V56_ROSTER_VERSION;
+  let state=eligibleRotationState(V57_RETIRED[0],oldVersion);
+  if(!state.activeTribes.includes("elemental")){
+    for(let i=1;i<200;i++){
+      const candidate=createGame(0x570000+i*0x9e3779,undefined,FROSTLAMP_SEASON_ID,oldVersion);
+      if(candidate.activeTribes.includes("dragon")&&candidate.activeTribes.includes("elemental")){state=candidate;break;}
+    }
+  }
+  state=buyCopies(state,V57_RETIRED[0]);state=playMinion(state,V57_RETIRED[0]);
+  state=refreshOnly(state,V57_RETIRED[1],2,5);state=gameReducer(state,{type:"TOGGLE_FREEZE"});
+  const loaded=restoreSave(state);
+  assert.equal(loaded.contentVersion,oldVersion);
+  assert.equal(loaded.players[0].board[0].definitionId,V57_RETIRED[0]);
+  assert.equal(loaded.players[0].shop[0].definitionId,V57_RETIRED[1]);
   assert.equal(loaded.players[0].frozen,true);
 });

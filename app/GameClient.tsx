@@ -13476,7 +13476,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v56：加入廉价船员（2 金币）和飞猴，南海卖艺者、狡猾的迅猛龙退池；保留 v55 卡池更新与霜灯旅季规则。
+              S15 渐进卡池 v57：回归翡翠始祖雏龙和温和的灯神，蓄势主唱幼龙、火焰之地的逸火退池；保留 v56 卡池更新与霜灯旅季规则。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>
