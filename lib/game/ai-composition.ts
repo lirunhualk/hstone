@@ -227,6 +227,9 @@ export function aiCompositionValue(
     if (!effect) continue;
     const sourceIndex = board.indexOf(source);
     switch (effect.kind) {
+      case "gainRandomBonusKeywords":
+        growth += (effect.attack + effect.health) * scale * repetitions;
+        break;
       case "applyBloodGemToAllPerBonusKeyword":
         growth += (board.length - (effect.excludeSelf ? 1 : 0)) * gemStats * effect.count *
           (effect.goldenMode === "doubleCount" ? scale : 1) *

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, S15_V75_ROSTER_VERSION, S15_V76_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, S15_V75_ROSTER_VERSION, S15_V76_ROSTER_VERSION, S15_V77_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
 import {
@@ -557,7 +557,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION | typeof S15_V63_ROSTER_VERSION | typeof S15_V64_ROSTER_VERSION | typeof S15_V65_ROSTER_VERSION | typeof S15_V66_ROSTER_VERSION | typeof S15_V67_ROSTER_VERSION | typeof S15_V68_ROSTER_VERSION | typeof S15_V69_ROSTER_VERSION | typeof S15_V70_ROSTER_VERSION | typeof S15_V71_ROSTER_VERSION | typeof S15_V72_ROSTER_VERSION | typeof S15_V73_ROSTER_VERSION | typeof S15_V74_ROSTER_VERSION | typeof S15_V75_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION | typeof S15_V62_ROSTER_VERSION | typeof S15_V63_ROSTER_VERSION | typeof S15_V64_ROSTER_VERSION | typeof S15_V65_ROSTER_VERSION | typeof S15_V66_ROSTER_VERSION | typeof S15_V67_ROSTER_VERSION | typeof S15_V68_ROSTER_VERSION | typeof S15_V69_ROSTER_VERSION | typeof S15_V70_ROSTER_VERSION | typeof S15_V71_ROSTER_VERSION | typeof S15_V72_ROSTER_VERSION | typeof S15_V73_ROSTER_VERSION | typeof S15_V74_ROSTER_VERSION | typeof S15_V75_ROSTER_VERSION | typeof S15_V76_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -584,7 +584,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V76_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V77_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -2202,4 +2202,68 @@ test("v76 golden deathrattle only gives gems until the actual hand limit",()=>{
   assert.equal(state.players[0].hand.filter(c=>c.kind==="bloodGem"&&c.bonusKeyword==="tauntForQuilboar").length,1);
   const receipts=state.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.cardKind==="bloodGem");
   assert.deepEqual(receipts?.map(e=>e.cardGainResult),["added","handFull"]);
+});
+
+const V77_KEYWORDS=["divineShield","reborn","resilient","taunt","venomous","windfury"] as const;
+test("v77 adds two eligible recruits, preserves previous saves and Cubling exclusion",()=>{
+  const added=["s15-BG31_149","s15-BG32_332"];
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(0x771,undefined,season,S15_V76_ROSTER_VERSION);
+    const current=createGame(0x771,undefined,season,S15_V77_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(current.pool,id)),[]);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(old.pool,id)).sort(),added.sort());
+    assert.deepEqual(Object.keys(old.spellPool),Object.keys(current.spellPool));
+    assert.deepEqual(restoreSave(old).pool,old.pool);
+    assert.deepEqual(restoreSave(current).pool,current.pool);
+    for(const id of added){const future=structuredClone(old);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);}
+    assert.ok(!Object.hasOwn(current.pool,"s15-BG26_800t"));
+  }
+});
+test("v77 normal and golden Bubble Gunner actually gains distinct S15 keywords through recruit and save",()=>{
+  const id="s15-BG31_149",seen=new Set<string>();
+  for(const n of [1,3]){
+    for(let seed=0;seed<24;seed++){
+      let state=buyCopies(eligibleRotationState(id,S15_V77_ROSTER_VERSION),id,n);
+      const pre=state.players[0].hand.find(c=>c.definitionId===id)!;assert.ok(pre.kind==="minion");
+      assert.deepEqual([pre.attack,pre.health,pre.golden],[n===3?4:2,n===3?4:2,n===3]);
+      state.rngState=(0x771000+seed*58371)>>>0;
+      state=restoreSave(playMinion(state,id));
+      const target=state.players[0].board.find(c=>c.definitionId===id)!;
+      assert.equal(target.stealth,false);assert.equal(target.poisonous,false);
+      const keywords=V77_KEYWORDS.filter(k=>target[k]===true);
+      assert.equal(keywords.length,n===3?2:1);
+      for(const k of keywords)seen.add(k);
+    }
+  }
+  assert.deepEqual([...seen].sort(),[...V77_KEYWORDS].sort());
+});
+test("v77 golden Bubble Gunner adds only a missing keyword and saturation adds none",()=>{
+  const id="s15-BG31_149";
+  for(const missing of [0,1]){
+    let state=buyCopies(eligibleRotationState(id,S15_V77_ROSTER_VERSION),id,3);
+    const card=state.players[0].hand.find(c=>c.definitionId===id)!;assert.ok(card.kind==="minion");
+    for(const k of V77_KEYWORDS)card[k]=true;
+    if(missing)card.resilient=false;
+    state=restoreSave(playMinion(state,id));
+    const target=state.players[0].board.find(c=>c.definitionId===id)!;
+    assert.equal(V77_KEYWORDS.filter(k=>target[k]).length,6);
+    assert.equal(target.stealth,false);
+  }
+});
+test("v77 Sefin Apprentice actually grows and gains keywords at end of turn including saturated board",()=>{
+  const id="s15-BG32_332";
+  for(const n of [1,3])for(const saturated of [false,true]){
+    let state=eligibleRotationState(id,S15_V77_ROSTER_VERSION);
+    state=refreshOnly(state,id,n,3);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,n);state=playMinion(state,id);
+    const target=state.players[0].board.find(c=>c.definitionId===id)!;
+    if(saturated)for(const k of V77_KEYWORDS)target[k]=true;
+    isolateV57Fight(state);
+    state=gameReducer(state,{type:"END_TURN"});
+    const after=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
+    const expected=n===3?12:6;
+    assert.deepEqual([after.attack,after.health],[expected,expected]);
+    assert.equal(V77_KEYWORDS.filter(k=>after[k]).length,saturated?6:n===3?2:1);
+    assert.equal(after.stealth,false);
+  }
 });

@@ -2206,3 +2206,16 @@ test("v71 Surfing Sylvar buffs only adjacent minions with each friendly Golden r
     }
   }
 });
+
+test("v77 golden Sefin Apprentice repeats keyword gains and stats with Drakkari",()=>{
+  let state=createGame(0x770b,undefined,undefined,"battlegrounds-36.0.3-247416-s15-mix-v77");
+  const player=humanPlayer(state);
+  const apprentice=goldenMinion("s15-BG32_332","v77-sefin");
+  const drakkari=definitionMinion("BG26_ICC_901","v77-drakkari");
+  player.board=[apprentice,drakkari];
+  prepareDuel(state);
+  state=gameReducer(state,{type:"END_TURN"});
+  const next=boardMinion(humanPlayer(state),apprentice.instanceId);
+  assertStats(next,16,16);
+  assert.equal([next.divineShield,next.reborn,next.resilient,next.taunt,next.venomous,next.windfury].filter(Boolean).length,4);
+});

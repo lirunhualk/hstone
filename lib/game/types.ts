@@ -298,6 +298,13 @@ export interface GetRandomMinionEffect {
   goldenMode?: "doubleCount";
 }
 
+export interface GainRandomBonusKeywordsEffect {
+  kind: "gainRandomBonusKeywords";
+  count: number;
+  attack: number;
+  health: number;
+}
+
 export interface GrantKeywordEffect {
   kind: "grantKeyword";
   keyword: "reborn";
@@ -581,6 +588,7 @@ export type MinionEffect =
   | BuffOtherFriendlyTribeByFamilyPlayedEffect
   | GetRandomMinionEffect
   | GrantKeywordEffect
+  | GainRandomBonusKeywordsEffect
   | DamageAllMinionsEffect
   | GainBloodGemsEffect
   | ImproveBloodGemsEffect
@@ -914,6 +922,7 @@ export interface GiveStatsToLeftmostHandMinionEffect {
 }
 
 export type EndOfTurnEffect =
+  | GainRandomBonusKeywordsEffect
   | MenagerieEndOfTurnEffect
   | BuffEndOfTurnEffect
   | GainBloodGemsEffect

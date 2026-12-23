@@ -887,3 +887,15 @@ test("v76 actual AI buys the returning early recruits",()=>{
     assert.equal(next.gold,0);
   }
 });
+
+test("v77 actual AI buys keyword recruits and Bubble Gunner gains one actual keyword",()=>{
+  for(const id of ["s15-BG31_149","s15-BG32_332"]){
+    const {state,player}=lateRecruit(0x7701,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=[];
+    player.shop=[minion(id,"keyword-return")];
+    const next=recruitWith(state,"late-game-v6");
+    const target=next.board.find(c=>c.definitionId===id&&c.instanceId==="keyword-return");assert.ok(target,id);
+    assert.equal(next.gold,0);
+    assert.equal([target.taunt,target.divineShield,target.reborn,target.resilient,target.venomous,target.windfury].filter(Boolean).length,1);
+  }
+});

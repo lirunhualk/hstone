@@ -871,3 +871,23 @@ test("ghost Rylak Discover Battlecries cannot mutate persistent hands, while gho
   assert.deepEqual(persistedMagnetGhost.board, magnetBoardBefore);
   assert.equal(magnetCombat.pool.BG_BOT_911, 1);
 });
+
+test("v77 combat-triggered Bubble Gunner battlecry grants distinct combat keywords without leaking persistence",()=>{
+  for(const golden of [false,true]){
+    const state=createGame(0x770a,undefined,undefined,"battlegrounds-36.0.3-247416-s15-mix-v77");
+    const player=humanPlayer(state);
+    const gunner=golden?goldenMinion("s15-BG31_149","v77-gunner",{attack:0,health:100_000}):
+      minion("s15-BG31_149","v77-gunner",{attack:0,health:100_000});
+    const rylak=minion("BG26_801","v77-rylak",{attack:1,health:1});
+    player.board=[gunner,rylak];
+    prepareDuel(state,[lethalWall("v77-rylak-wall")]);
+    const combat=gameReducer(state,{type:"END_TURN"});
+    const buffs=combat.lastBattle?.events.filter(e=>e.type==="buff"&&e.actorInstanceId===gunner.instanceId&&e.targetInstanceId===gunner.instanceId);
+    assert.equal(buffs?.length,golden?2:1);
+    const last=buffs?.at(-1)?.minion;assert.ok(last);
+    assert.equal([last.divineShield,last.reborn,last.resilient,last.taunt,last.venomous,last.windfury].filter(Boolean).length,golden?2:1);
+    assert.ok(buffs?.every(e=>!e.retained));
+    const retained=humanPlayer(combat).board.find(c=>c.instanceId===gunner.instanceId)!;
+    assert.equal([retained.divineShield,retained.reborn,retained.resilient,retained.taunt,retained.venomous,retained.windfury].filter(Boolean).length,0);
+  }
+});
