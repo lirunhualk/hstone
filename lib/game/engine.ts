@@ -17046,6 +17046,13 @@ function refreshWithChillmereMosaic(
 
 type NonHumanChoiceMode = "best" | "random";
 
+function naturalBlessingMatches(target:BoardMinionInstance,minion:BoardMinionInstance):boolean{
+  const targetTribes=target.tribes.filter(tribe=>tribe!=="neutral"&&tribe!=="all");
+  return target.tribes.includes("all")
+    ? minion.tribes.some(tribe=>tribe!=="neutral")
+    : targetTribes.some(tribe=>minionHasTribe(minion,tribe));
+}
+
 function applyTavernSpellEffect(
   state: GameState,
   player: PlayerState,
@@ -17465,20 +17472,7 @@ function applyTavernSpellEffect(
               )
             : []),
         ];
-        const targetTribes = target.tribes.filter(
-          (tribe) => tribe !== "neutral" && tribe !== "all",
-        );
-        const matches = target.tribes.includes("all")
-          ? allRecruitMinions.filter((minion) =>
-              minion.tribes.some((tribe) => tribe !== "neutral"),
-            )
-          : targetTribes.length === 0
-            ? []
-            : allRecruitMinions.filter((minion) =>
-                targetTribes.some((tribe) =>
-                  minionHasTribe(minion, tribe),
-                ),
-              );
+        const matches = allRecruitMinions.filter(minion=>naturalBlessingMatches(target,minion));
         const amount=definition.id===S15_NATURAL_BLESSING_ID?2:3;
         buffMinionsFromTavernSpell(player, matches, amount, amount);
       }
@@ -21999,9 +21993,40 @@ function playBestAiSpellcraft(
   return false;
 }
 
+/** Observes successful real Natural Blessing casts, scoped to recruit decisions. */
+export interface AiBlessingTargetDiagnostic {
+  readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round:number;
+  readonly tier:number;
+  readonly chosenBoard:number;
+  readonly bestBoard:number;
+  readonly chosenHand:number;
+  readonly bestHandAtBestBoard:number;
+  readonly chosenShop:number;
+  readonly chosenNeutral:boolean;
+}
+type AiBlessingTargetObserver=(observation:AiBlessingTargetDiagnostic)=>void;
+
+function naturalBlessingOwnedCounts(player:PlayerState,target:BoardMinionInstance):{board:number;hand:number;shop:number}{
+  return {
+    board:player.board.filter(minion=>naturalBlessingMatches(target,minion)).length,
+    hand:playerHasTrinketCardId(player,BLESSING_PORTRAIT_CARD_ID)
+      ?player.hand.filter(card=>card.kind==="minion"&&naturalBlessingMatches(target,card)).length:0,
+    shop:player.shop.filter(minion=>naturalBlessingMatches(target,minion)).length,
+  };
+}
+function bestNaturalBlessingTarget(player:PlayerState,targets:readonly BoardMinionInstance[]):BoardMinionInstance{
+  const scored=targets.map(target=>({target,...naturalBlessingOwnedCounts(player,target)}));
+  const bestBoard=Math.max(...scored.map(row=>row.board));
+  const boardBest=scored.filter(row=>row.board===bestBoard);
+  const bestHand=Math.max(...boardBest.map(row=>row.hand));
+  return bestMinionByScore(player,boardBest.filter(row=>row.hand===bestHand).map(row=>row.target));
+}
+
 function playBestAiTavernSpell(
   state: GameState,
   player: PlayerState,
+  observeBlessing?:AiBlessingTargetObserver,
 ): boolean {
   const spells = player.hand.filter(
     (card): card is TavernSpellInstance => card.kind === "tavernSpell",
@@ -22078,12 +22103,19 @@ function playBestAiTavernSpell(
                   );
             })[0]
           : bestMinionByScore(player, targets));
-      return castTavernSpell(
-        state,
-        player,
-        spell.instanceId,
-        target.instanceId,
-      );
+      let observation:AiBlessingTargetDiagnostic|undefined;
+      if(observeBlessing&&definition.id===S15_NATURAL_BLESSING_ID){
+        const chosen=naturalBlessingOwnedCounts(player,target);
+        const best=naturalBlessingOwnedCounts(player,bestNaturalBlessingTarget(player,targets));
+        observation=Object.freeze({
+          profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
+          chosenBoard:chosen.board,bestBoard:best.board,chosenHand:chosen.hand,bestHandAtBestBoard:best.hand,
+          chosenShop:chosen.shop,chosenNeutral:target.tribes.length===0||target.tribes.every(tribe=>tribe==="neutral"),
+        });
+      }
+      const cast=castTavernSpell(state,player,spell.instanceId,target.instanceId);
+      if(cast&&observation)observeBlessing?.(observation);
+      return cast;
     }
     return castTavernSpell(state, player, spell.instanceId);
   }
@@ -22623,7 +22655,7 @@ function recordAiMinionDecisionDivergence(
   }
 }
 
-function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:AiSpellcraftTargetObserver): void {
+function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver): void {
   while (
     player.hand.length > 0 ||
     player.pendingSpellcraft.length > 0 ||
@@ -22684,7 +22716,7 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
       action,
     );
     if (!action) {
-      if (playBestAiTavernSpell(state, player)) {
+      if (playBestAiTavernSpell(state, player, observeBlessing)) {
         continue;
       }
       if (playBestAiSpellcraft(state, player, observeSpellcraft)) {
@@ -22699,7 +22731,7 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
       if (sellMinion(state, player, action.boardIndex)) {
         continue;
       }
-      if (playBestAiTavernSpell(state, player)) {
+      if (playBestAiTavernSpell(state, player, observeBlessing)) {
         continue;
       }
       if (playBestAiSpellcraft(state, player, observeSpellcraft)) {
@@ -24447,12 +24479,12 @@ export interface AiRecruitStopDiagnostic {
   readonly costlessSpellWindow: "free" | "rewind" | null;
 }
 
-function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver): void {
+function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
   let actions = 0;
   let upgradedThisTurn = false;
-  playAiHand(state, player, observeSpellcraft);
+  playAiHand(state, player, observeSpellcraft, observeBlessing);
   actions += sellAiMaturePatientScouts(state, player);
   actions += sellAiLossBonusMinions(state, player);
 
@@ -24498,7 +24530,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   let stoppedCostlessSpellWindow: AiRecruitStopDiagnostic["costlessSpellWindow"] = null;
   let stoppedLowGoldSpellWindow = false;
   while (actions < 50) {
-    playAiHand(state, player, observeSpellcraft);
+    playAiHand(state, player, observeSpellcraft, observeBlessing);
     actions += sellAiMaturePatientScouts(state, player);
     actions += sellAiLossBonusMinions(state, player);
     if (actions >= 50) {
@@ -24649,7 +24681,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           buyMinion(state, player, magneticShopIndex)
         ) {
           actions += 1;
-          playAiHand(state, player, observeSpellcraft);
+          playAiHand(state, player, observeSpellcraft, observeBlessing);
           continue;
         }
         const certifiedOffer = player.shop[shopIndex];
@@ -24661,7 +24693,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           // Sell triggers can fill the hand or otherwise mutate recruit state;
           // playAiHand can now replace safely without a partial sell-and-buy.
           actions += 1;
-          playAiHand(state, player, observeSpellcraft);
+          playAiHand(state, player, observeSpellcraft, observeBlessing);
           continue;
         }
       }
@@ -24836,7 +24868,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     break;
   }
 
-  playAiHand(state, player, observeSpellcraft);
+  playAiHand(state, player, observeSpellcraft, observeBlessing);
   sellAiMaturePatientScouts(state, player);
   sellAiLossBonusMinions(state, player);
   const bestRemainingIndex = bestShopIndex(player);
@@ -39299,6 +39331,22 @@ export function advanceHeadlessGameWithSpellcraftTargetDiagnostics(
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       runAiRecruit(current,player,undefined,observe);
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Actual Natural Blessing casts, not trial decisions. */
+export function advanceHeadlessGameWithBlessingTargetDiagnostics(
+  state:GameState,observe:AiBlessingTargetObserver,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player,undefined,undefined,observe);
       finishPlayerRecruit(current,player);
     });
   }else if(next.phase==="combat")beginNextRecruit(next);

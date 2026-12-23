@@ -19,6 +19,7 @@ import {
   advanceHeadlessGame,
   advanceHeadlessGameWithRecruitStopDiagnostics,
   advanceHeadlessGameWithSpellcraftTargetDiagnostics,
+  advanceHeadlessGameWithBlessingTargetDiagnostics,
   gameTransition,
   scoreMinionForAi,
   type BoardMinionInstance,
@@ -444,4 +445,32 @@ test("v62 AI uses cheap Perfect Vision on a positive friendly target, never a st
     assert.deepEqual([other.attack,other.health],safe?[20,20]:[25,25]);
     assert.equal(after.hand.some(c=>c.instanceId==="new-vision-card"),!safe);
   }
+});
+
+function naturalBlessingFixture():GameState{
+  const {state,player}=lateRecruit(0x6204,LIVE_ROSTER_VERSION);
+  for(const seat of state.players)seat.isHuman=false;
+  player.board=[
+    minion("BG24_715","blessing-neutral",{attack:100,health:100}),
+    minion("s15-BG34_175","blessing-mech-1"),
+    minion("s15-BG33_809","blessing-mech-2"),
+  ];
+  const definition=getTavernSpellDefinition("s15-tavern-spell-natural-blessing");
+  player.hand=[{kind:"tavernSpell",instanceId:"natural-blessing",definitionId:definition.id,
+    cardId:definition.cardId,name:definition.name,description:definition.description,
+    tier:definition.tier,cost:definition.cost,target:definition.target,spellFamily:"tavern"}];
+  player.gold=0;player.heroPowerId=null;player.trinketIds=[];
+  return state;
+}
+test("actual Natural Blessing observer records missed friendly group and leaves actual game identical",()=>{
+  const state=naturalBlessingFixture();
+  const before=JSON.stringify(state);let count=0;
+  const measured=advanceHeadlessGameWithBlessingTargetDiagnostics(state,obs=>{
+    assert.ok(Object.isFrozen(obs));
+    assert.deepEqual([obs.chosenBoard,obs.bestBoard,obs.chosenHand,obs.chosenNeutral],[0,2,0,true]);
+    count++;
+  });
+  assert.equal(count,1);
+  assert.deepEqual(measured,advanceHeadlessGame(state));
+  assert.equal(JSON.stringify(state),before);
 });

@@ -520,6 +520,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 98_660_012,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v62-natural-blessing-targets-98670001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_670_001,
+      endSeed: 98_670_024,
+      retirementReason: "actual-natural-blessing-target-diagnostic-not-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-natural-blessing-target-v7-98680001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_680_001,
+      endSeed: 98_680_048,
+      retirementReason: "completed-development-rejected",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

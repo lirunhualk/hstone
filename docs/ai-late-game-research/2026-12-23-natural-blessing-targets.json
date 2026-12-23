@@ -1,0 +1,105 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v62",
+    "poolHash": "16ad755b23a9d7c735a99cc30895935159c1ff4906df1bdcab2096626ff798fb",
+    "initialHealth": 40
+  },
+  "startSeed": 98670001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "total": {
+    "casts": 115,
+    "chosenBoard": 386,
+    "bestBoard": 505,
+    "missedBoard": 50,
+    "zeroInsteadOfPositive": 3,
+    "chosenHand": 0,
+    "missedHandAtSameBoard": 0,
+    "neutral": 3,
+    "chosenShop": 101
+  },
+  "byProfile": {
+    "triple": {
+      "casts": 17,
+      "chosenBoard": 74,
+      "bestBoard": 83,
+      "missedBoard": 5,
+      "zeroInsteadOfPositive": 1,
+      "chosenHand": 0,
+      "missedHandAtSameBoard": 0,
+      "neutral": 1,
+      "chosenShop": 20
+    },
+    "balanced": {
+      "casts": 27,
+      "chosenBoard": 79,
+      "bestBoard": 116,
+      "missedBoard": 11,
+      "zeroInsteadOfPositive": 0,
+      "chosenHand": 0,
+      "missedHandAtSameBoard": 0,
+      "neutral": 0,
+      "chosenShop": 23
+    },
+    "deathrattle": {
+      "casts": 14,
+      "chosenBoard": 44,
+      "bestBoard": 58,
+      "missedBoard": 5,
+      "zeroInsteadOfPositive": 0,
+      "chosenHand": 0,
+      "missedHandAtSameBoard": 0,
+      "neutral": 0,
+      "chosenShop": 26
+    },
+    "magnetic": {
+      "casts": 21,
+      "chosenBoard": 84,
+      "bestBoard": 105,
+      "missedBoard": 11,
+      "zeroInsteadOfPositive": 0,
+      "chosenHand": 0,
+      "missedHandAtSameBoard": 0,
+      "neutral": 0,
+      "chosenShop": 9
+    },
+    "tempo": {
+      "casts": 13,
+      "chosenBoard": 42,
+      "bestBoard": 53,
+      "missedBoard": 6,
+      "zeroInsteadOfPositive": 1,
+      "chosenHand": 0,
+      "missedHandAtSameBoard": 0,
+      "neutral": 1,
+      "chosenShop": 7
+    },
+    "powerLevel": {
+      "casts": 15,
+      "chosenBoard": 39,
+      "bestBoard": 59,
+      "missedBoard": 8,
+      "zeroInsteadOfPositive": 1,
+      "chosenHand": 0,
+      "missedHandAtSameBoard": 0,
+      "neutral": 1,
+      "chosenShop": 7
+    },
+    "economy": {
+      "casts": 8,
+      "chosenBoard": 24,
+      "bestBoard": 31,
+      "missedBoard": 4,
+      "zeroInsteadOfPositive": 0,
+      "chosenHand": 0,
+      "missedHandAtSameBoard": 0,
+      "neutral": 0,
+      "chosenShop": 9
+    }
+  },
+  "scope": "actual successful new Natural Blessing casts at round>=6 and tier>=3; count current persistent friendly board bodies, portrait hand and transient shop separately; not causal data",
+  "engineSha256": "c802b870adae96fa7c98d02a15a3ad8ce580d3213d20000001776a332f0b1d80"
+}
