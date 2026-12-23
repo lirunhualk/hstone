@@ -13478,7 +13478,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v61：神圣火花机器人、圣洁庇护与大地母亲之眼已更新，保留 v60 卡池更新与霜灯旅季规则。
+              S15 渐进卡池 v62：完美形象与自然祝福已更新，保留 v61 卡池更新与霜灯旅季规则。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>

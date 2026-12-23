@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { getSpellcraftDefinition } from "../lib/game/spellcraft.ts";
+import { getTavernSpellDefinition } from "../lib/game/tavern-spells.ts";
+import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
 import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
@@ -423,4 +425,23 @@ test("actual Spellcraft target observer sees ready copy and permanence and keeps
   assert.equal(count,1);
   assert.deepEqual(measured,advanceHeadlessGame(state));
   assert.equal(JSON.stringify(state),before);
+});
+
+test("v62 AI uses cheap Perfect Vision on a positive friendly target, never a stronger body",()=>{
+  for(const safe of [true,false]){
+    const {state,player}=lateRecruit(0x6202,LIVE_ROSTER_VERSION);
+    player.board=[minion("BG24_715","vision-strong",{attack:100,health:100}),
+      minion("BG20_100","vision-other",{attack:safe?4:25,health:safe?4:25})];
+    const definition=getTavernSpellDefinition(S15_PERFECT_VISION_ID);
+    player.hand=[{kind:"tavernSpell",instanceId:"new-vision-card",definitionId:definition.id,
+      cardId:definition.cardId,name:definition.name,description:definition.description,
+      tier:definition.tier,cost:definition.cost,target:definition.target,spellFamily:"tavern"}];
+    player.gold=0;player.heroPowerId=null;player.trinketIds=[];
+    const after=recruitWith(state,"late-game-v6");
+    const strong=after.board.find(m=>m.instanceId==="vision-strong")!;
+    assert.deepEqual([strong.attack,strong.health],[100,100]);
+    const other=after.board.find(m=>m.instanceId==="vision-other")!;
+    assert.deepEqual([other.attack,other.health],safe?[20,20]:[25,25]);
+    assert.equal(after.hand.some(c=>c.instanceId==="new-vision-card"),!safe);
+  }
 });

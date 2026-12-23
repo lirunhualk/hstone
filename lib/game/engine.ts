@@ -18,6 +18,7 @@ import {
   FROSTLAMP_SEASON_ID,
 } from "./frostlamp-season.ts";
 import { S15_SANCTIFY_ID } from "./s15-rotation-v61.ts";
+import { S15_NATURAL_BLESSING_ID, S15_PERFECT_VISION_ID } from "./s15-rotation-v62.ts";
 import { refreshTimewarpDescription } from "./timewarp.ts";
 import {
   TAVERN_SPELL_DEFINITIONS,
@@ -17478,7 +17479,8 @@ function applyTavernSpellEffect(
                   minionHasTribe(minion, tribe),
                 ),
               );
-        buffMinionsFromTavernSpell(player, matches, 3, 3);
+        const amount=definition.id===S15_NATURAL_BLESSING_ID?2:3;
+        buffMinionsFromTavernSpell(player, matches, amount, amount);
       }
       break;
     case "shiftingTide":
@@ -22015,6 +22017,11 @@ function playBestAiTavernSpell(
     const definition = getTavernSpellDefinition(spell.definitionId);
     if (tavernSpellNeedsTarget(definition)) {
       const legalTargets = tavernSpellLegalTargets(player, definition);
+      if(definition.id===S15_PERFECT_VISION_ID){
+        const target=bestNewPerfectVisionTarget(player);
+        if(!target)continue;
+        return castTavernSpell(state,player,spell.instanceId,target.instanceId);
+      }
       const targets =
         definition.effect === "stackedAvalanche"
           ? legalTargets.filter((candidate) =>
@@ -22761,6 +22768,16 @@ function canAiPurchaseTavernSpell(
     : quote.affordable;
 }
 
+/** The new low-price print sets stats rather than adding them. Never shrink an
+ * existing friendly board minion or waste the spell on an unchanged body. */
+function bestNewPerfectVisionTarget(player:PlayerState):BoardMinionInstance|undefined{
+  const bonus=recruitTavernSpellBuffBonus(player);
+  const attack=20+bonus.attack,health=20+bonus.health;
+  return player.board.filter(target=>target.attack<=attack&&target.health<=health&&
+      (target.attack<attack||target.health<health))
+    .sort((a,b)=>(a.attack+a.health)-(b.attack+b.health)||a.instanceId.localeCompare(b.instanceId))[0];
+}
+
 function baseTavernSpellAiScore(
   player: PlayerState,
   spell: TavernSpellInstance,
@@ -22768,6 +22785,8 @@ function baseTavernSpellAiScore(
   const effect = getTavernSpellDefinition(spell.definitionId).effect;
   const boardSize = player.board.length;
   const targetCount = tavernSpellLegalTargets(player, spell).length;
+  if(spell.definitionId===S15_PERFECT_VISION_ID)return bestNewPerfectVisionTarget(player)?10:0;
+  if(spell.definitionId===S15_NATURAL_BLESSING_ID)return targetCount>0?8:0;
   switch (effect) {
     case "discoverTierOne":
     case "recruitTrainee":

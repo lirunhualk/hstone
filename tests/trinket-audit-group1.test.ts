@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { LIVE_MINION_DEFINITIONS, getMinionDefinition } from "../lib/game/content.ts";
+import { LIVE_MINION_DEFINITIONS, getMinionDefinition, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION } from "../lib/game/content.ts";
+import { S15_NATURAL_BLESSING_ID } from "../lib/game/s15-rotation-v62.ts";
 import { createTrinketAliasDefinitionId } from "../lib/game/lobby-systems.ts";
 import {
   ACTIVE_TRINKET_DEFINITIONS,
@@ -306,4 +307,14 @@ test("bought Souvenir Powder Keg copies grant only their own three Pirates an ex
     assert.equal(actualCount, expectedCount, `${source.instanceId} must use only its actual Powder Keg grants`);
   }
   assert.equal(summons.length, 6);
+});
+
+test("Blessing Portrait generates the exact Natural Blessing print of its saved roster",()=>{
+  for(const [version,id,cost] of [[S15_V61_ROSTER_VERSION,"tavern-spell-natural-blessing",4],[S15_V62_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2]] as const){
+    let state=createGame(0x6203,undefined,undefined,version);
+    state=buyTrinket(state,"BG32_MagicItem_894");
+    const spell=human(state).hand.find(card=>card.definitionId===id);
+    assert.ok(spell?.kind==="tavernSpell");assert.equal(spell.cost,cost);
+    assert.equal(spell.cardId,"BG28_845");
+  }
 });

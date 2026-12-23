@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
 import {
@@ -15,6 +15,7 @@ import {
 } from "../lib/game/frostlamp-season.ts";
 import { getTavernSpellDefinition, tavernSpellDefinitionsForSeason } from "../lib/game/tavern-spells.ts";
 import { S15_SANCTIFY_ID, S15_EYES_OF_EARTH_MOTHER_ID } from "../lib/game/s15-rotation-v61.ts";
+import { S15_PERFECT_VISION_ID, S15_NATURAL_BLESSING_ID } from "../lib/game/s15-rotation-v62.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { GameState } from "../lib/game/types.ts";
 
@@ -545,7 +546,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION | typeof S15_V58_ROSTER_VERSION | typeof S15_V59_ROSTER_VERSION | typeof S15_V60_ROSTER_VERSION | typeof S15_V61_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -572,7 +573,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V61_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V62_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -1400,5 +1401,72 @@ test("v61 Earth Mother costs five Gold, retains tier-four target and actual Gold
     assert.equal(state.players[0].board[0].golden,true);
     assert.deepEqual([state.players[0].board[0].attack,state.players[0].board[0].health],[16,16]);
     assert.equal(getTavernSpellDefinition(id).cost,cost);
+  }
+});
+
+const OLD_VISION="tavern-spell-perfect-vision";
+const OLD_BLESSING="tavern-spell-natural-blessing";
+
+test("v62 rotates only two more spells and preserves v61, minion pools and spell eligibility",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(0x621,undefined,season,S15_V61_ROSTER_VERSION);
+    const current=createGame(0x621,undefined,season,S15_V62_ROSTER_VERSION);
+    assert.deepEqual(current.pool,old.pool);
+    assert.deepEqual(Object.keys(old.spellPool).filter(id=>!Object.hasOwn(current.spellPool,id)).sort(),[OLD_VISION,OLD_BLESSING].sort());
+    assert.deepEqual(Object.keys(current.spellPool).filter(id=>!Object.hasOwn(old.spellPool,id)).sort(),[S15_PERFECT_VISION_ID,S15_NATURAL_BLESSING_ID].sort());
+    assert.ok(Object.hasOwn(current.spellPool,S15_SANCTIFY_ID)&&Object.hasOwn(current.spellPool,S15_EYES_OF_EARTH_MOTHER_ID));
+    assert.deepEqual(restoreSave(old).spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(current).spellPool,current.spellPool);
+    for(const id of [OLD_VISION,OLD_BLESSING]){const invalid=structuredClone(current);invalid.spellPool[id]=1;assert.equal(normalizePersistedGameState(invalid),null);}
+    for(const id of [S15_PERFECT_VISION_ID,S15_NATURAL_BLESSING_ID]){
+      const future=structuredClone(old);future.spellPool[id]=1;assert.equal(normalizePersistedGameState(future),null);
+      const missing=structuredClone(current);delete missing.spellPool[id];assert.equal(normalizePersistedGameState(missing),null);
+    }
+  }
+});
+
+test("v62 Natural Blessing costs two and gives only matching tribe +2/+2, v61 still four and +3/+3",()=>{
+  for(const [version,id,cost,amount] of [[S15_V61_ROSTER_VERSION,OLD_BLESSING,4,3],[S15_V62_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2]] as const){
+    let state=eligibleRotationState("s15-BG33_809",version);
+    for(const minion of ["s15-BG33_809","s15-BG34_175","BG24_715"]){
+      state=buyCopies(state,minion);state=playMinion(state,minion);
+    }
+    state=spellOnly(state,id,3);assert.equal(state.players[0].spellShop,null);
+    state=spellOnly(state,id,4);
+    const offer=state.players[0].spellShop!;assert.ok(offer);
+    assert.deepEqual([offer.definitionId,offer.cardId,offer.cost,offer.tier],[id,"BG28_845",cost,4]);
+    state.players[0].gold=cost-1;
+    assert.deepEqual(gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId}).players[0].hand,state.players[0].hand);
+    state.players[0].gold=cost;
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+    assert.equal(state.players[0].gold,0);
+    const card=state.players[0].hand.find(c=>c.definitionId===id)!;
+    const target=state.players[0].board.find(c=>c.definitionId==="s15-BG33_809")!;
+    const before=state.players[0].board.map(c=>[c.instanceId,c.attack,c.health,c.tribes.includes("mech")] as const);
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,targetInstanceId:target.instanceId});
+    for(const [instance,a,h,matching] of before){
+      const next=state.players[0].board.find(c=>c.instanceId===instance)!;
+      assert.deepEqual([next.attack,next.health],[a+(matching?amount:0),h+(matching?amount:0)]);
+    }
+  }
+});
+
+test("v62 Perfect Vision costs a single Gold at six stars and really sets stats, including downward for human choice",()=>{
+  for(const [version,id,cost] of [[S15_V61_ROSTER_VERSION,OLD_VISION,2],[S15_V62_ROSTER_VERSION,S15_PERFECT_VISION_ID,1]] as const){
+    let state=eligibleRotationState("s15-BG33_809",version);
+    state=buyCopies(state,"s15-BG33_809");state=playMinion(state,"s15-BG33_809");
+    state=spellOnly(state,id,5);assert.equal(state.players[0].spellShop,null);
+    state=spellOnly(state,id,6);
+    const offer=state.players[0].spellShop!;assert.ok(offer);
+    assert.deepEqual([offer.definitionId,offer.cardId,offer.cost,offer.tier],[id,"BG28_838",cost,6]);
+    state.players[0].gold=cost-1;
+    assert.deepEqual(gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId}).players[0].hand,state.players[0].hand);
+    state.players[0].gold=cost;
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+    assert.equal(state.players[0].gold,0);
+    const card=state.players[0].hand.find(c=>c.definitionId===id)!;
+    const target=state.players[0].board[0];target.attack=50;target.health=4;
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,targetInstanceId:target.instanceId});
+    assert.deepEqual([state.players[0].board[0].attack,state.players[0].board[0].health],[20,20]);
   }
 });
