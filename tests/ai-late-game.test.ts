@@ -876,3 +876,14 @@ test("v75 AI legally buys and uses each returning spell generator",()=>{
     assert.ok(next.board.some(c=>c.health>getMinionDefinition(id).health),id);
   }
 });
+
+test("v76 actual AI buys the returning early recruits",()=>{
+  for(const id of ["s15-BG32_860","s15-BG35_432"]){
+    const {state,player}=lateRecruit(0x7601,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=[];
+    player.shop=[minion(id,"resource-return")];
+    const next=recruitWith(state,"late-game-v6");
+    assert.ok(next.board.some(c=>c.definitionId===id&&c.instanceId==="resource-return"),id);
+    assert.equal(next.gold,0);
+  }
+});
