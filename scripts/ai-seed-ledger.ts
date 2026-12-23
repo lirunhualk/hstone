@@ -366,6 +366,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 98_370_012,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "late-game-golden-marginal-v7-98270001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_270_001,
+      endSeed: 98_270_048,
+      retirementReason: "completed-development-screen-rejected-no-validation",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
