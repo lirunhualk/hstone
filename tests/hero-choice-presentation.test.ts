@@ -204,3 +204,10 @@ test("lobby reveal keeps the tribe summary out of the centered hero grid", () =>
     /transform:\s*translateX\(-50%\);/u,
   );
 });
+
+test("new-game dialog derives its card-pool release label from the live roster", () => {
+  const note=GAME_CLIENT_SOURCE.match(/id="start-season-description">(.+?)<\/p>/u)?.[1];
+  assert.ok(note);
+  assert.match(note, /\{rosterVersionLabel\(LIVE_ROSTER_VERSION\)\}/u);
+  assert.doesNotMatch(note, /S15\s*渐进卡池\s*v\d+/u);
+});

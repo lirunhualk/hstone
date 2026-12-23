@@ -13479,7 +13479,7 @@ export default function GameClient() {
             <p className="season-note" id="start-season-description">
               <strong>{FROSTLAMP_SEASON_NAME}</strong>{" · "}
               酒馆加入 {FROSTLAMP_MINION_DEFINITIONS.length} 张原创随从和法术「引灯火种」。
-              S15 渐进卡池 v77：气泡枪手和鳛芙的学徒回归，保留 v76 卡池更新与霜灯旅季规则。
+              {rosterVersionLabel(LIVE_ROSTER_VERSION)}：已实现的官方 S15 卡牌逐批进入新局，保留霜灯旅季规则。
               {FROSTLAMP_BONUS_RULE}{FROSTLAMP_KINDLING_RULE}
               利用低费酒馆法术，配合 6 星长夜领航官强化全队。
             </p>
