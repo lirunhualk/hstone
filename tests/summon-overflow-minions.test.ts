@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {S15_V73_ROSTER_VERSION,S15_TOMB_RAIDER_ID} from "../lib/game/s15-rotation-v73.ts";
 
 import { isCombatPlaybackEvent } from "../lib/game/combat-presentation.ts";
 import {
@@ -558,4 +559,164 @@ test("ghost overflow animates without writing permanent stats back to the elimin
   assert.ok(buffs.every(isCombatPlaybackEvent));
   assert.ok(buffs.every((event) => event.retained === false));
   assert.deepEqual(combat.players[3].board, boardBefore);
+});
+test("v73 Recruit multi-summons fill the last slot, then each failed summon buffs the full warband with ordinary or Golden scaling", () => {
+  for (const [caseIndex, golden] of [false, true].entries()) {
+    const state = createGame(0xfa00 + caseIndex,undefined,undefined,S15_V73_ROSTER_VERSION);
+    const player = humanPlayer(state);
+    const source = minion("BG30_125", `overflow-recruit-source-${caseIndex}`);
+    const watcher = (golden ? goldenMinion : minion)(
+      S15_TOMB_RAIDER_ID,
+      `overflow-recruit-watcher-${caseIndex}`,
+    );
+    const graverobber = minion(
+      "BG28_303",
+      `overflow-recruit-graverobber-${caseIndex}`,
+    );
+    player.board = [source, watcher, ...fillers(4, `overflow-recruit-${caseIndex}`)];
+    player.hand = [graverobber];
+
+    const next = playGraverobberAndDestroy(state, source.instanceId);
+    const nextPlayer = humanPlayer(next);
+    const attackTotal=golden?12:6;const healthTotal=golden?8:4;
+    const grownWatcher = nextPlayer.board.find(
+      (candidate) => candidate.instanceId === watcher.instanceId,
+    );
+    const playedGraverobber = nextPlayer.board.find(
+      (candidate) => candidate.instanceId === graverobber.instanceId,
+    );
+    const skeletons = nextPlayer.board.filter(
+      (candidate) => candidate.definitionId === "live-skeleton-token",
+    );
+
+    assert.equal(nextPlayer.board.length, 7);
+    assert.equal(skeletons.length, 1);
+    assert.ok(grownWatcher);
+    assert.ok(playedGraverobber);
+    assert.deepEqual(
+      [grownWatcher.attack, grownWatcher.health],
+      golden ? [8 + attackTotal, 20 + healthTotal] : [4 + attackTotal, 10 + healthTotal],
+    );
+    assert.deepEqual(
+      [playedGraverobber.attack, playedGraverobber.health],
+      [4 + attackTotal, 4 + healthTotal],
+    );
+    assert.deepEqual(
+      [skeletons[0].attack, skeletons[0].health],
+      [1 + attackTotal, 1 + healthTotal],
+    );
+  }
+});
+
+test("v73 combat overflow emits replayable events, persists original units, keeps token buffs combat-only, and counts failed Reborn", () => {
+  const state = createGame(0xfa40,undefined,undefined,S15_V73_ROSTER_VERSION);
+  state.lobbySystemsEnabled = false;
+  const player = humanPlayer(state);
+  const source = minion("BG30_125", "overflow-combat-source", {
+    attack: 1,
+    health: 1,
+    reborn: true,
+  });
+  const watcher = minion(S15_TOMB_RAIDER_ID, "overflow-combat-watcher");
+  const durableFillers = fillers(5, "overflow-combat", 100_000);
+  const originalTarget = durableFillers[0];
+  player.board = [source, watcher, ...durableFillers];
+  prepareDuel(state, [
+    minion("defender-of-argus", "overflow-combat-enemy", {
+      attack: 100,
+      health: 1_000_000,
+      taunt: false,
+    }),
+  ]);
+
+  const combat = gameReducer(state, { type: "END_TURN" });
+  const battle = combat.lastBattle;
+  assert.ok(battle);
+  const triggers = battle.events.filter(
+    (event) =>
+      event.type === "trigger" &&
+      event.actorInstanceId === watcher.instanceId &&
+      event.message.includes("战队已满"),
+  );
+  assert.equal(triggers.length, 3);
+  assert.ok(triggers.every(isCombatPlaybackEvent));
+
+  const skeletonSummon = battle.events.find(
+    (event) =>
+      event.type === "summon" &&
+      event.actorInstanceId === source.instanceId &&
+      event.minion?.definitionId === "live-skeleton-token",
+  );
+  assert.ok(skeletonSummon?.targetInstanceId);
+  const originalBuffs = battle.events.filter(
+    (event) =>
+      event.type === "buff" &&
+      event.actorInstanceId === watcher.instanceId &&
+      event.targetInstanceId === originalTarget.instanceId,
+  );
+  const tokenBuffs = battle.events.filter(
+    (event) =>
+      event.type === "buff" &&
+      event.actorInstanceId === watcher.instanceId &&
+      event.targetInstanceId === skeletonSummon.targetInstanceId,
+  );
+  assert.equal(originalBuffs.length, 3);
+  assert.equal(tokenBuffs.length, 3);
+  assert.ok(originalBuffs.every(isCombatPlaybackEvent));
+  assert.ok(tokenBuffs.every(isCombatPlaybackEvent));
+  assert.ok(
+    originalBuffs.every(
+      (event) => event.retained === true && event.retentionMultiplier === 1,
+    ),
+  );
+  assert.ok(tokenBuffs.every((event) => event.retained === false));
+  assert.deepEqual(
+    tokenBuffs.map((event) => [event.attackDelta, event.healthDelta]),
+    [
+      [3, 2],
+      [3, 2],
+      [3, 2],
+    ],
+  );
+  assert.equal(
+    battle.events.some(
+      (event) =>
+        event.type === "summon" &&
+        event.summonReason === "reborn" &&
+        event.minion?.definitionId === source.definitionId,
+    ),
+    false,
+  );
+
+  const persisted = humanPlayer(combat);
+  const persistedWatcher = persisted.board.find(
+    (candidate) => candidate.instanceId === watcher.instanceId,
+  );
+  const persistedTarget = persisted.board.find(
+    (candidate) => candidate.instanceId === originalTarget.instanceId,
+  );
+  const persistedSource = persisted.board.find(
+    (candidate) => candidate.instanceId === source.instanceId,
+  );
+  assert.ok(persistedWatcher);
+  assert.ok(persistedTarget);
+  assert.ok(persistedSource);
+  assert.deepEqual(
+    [persistedWatcher.attack, persistedWatcher.health],
+    [13, 16],
+  );
+  assert.deepEqual(
+    [persistedTarget.attack, persistedTarget.health],
+    [9, 100_006],
+  );
+  assert.deepEqual(
+    [persistedSource.attack, persistedSource.health],
+    [1, 1],
+  );
+  assert.equal(
+    persisted.board.some(
+      (candidate) => candidate.instanceId === skeletonSummon.targetInstanceId,
+    ),
+    false,
+  );
 });

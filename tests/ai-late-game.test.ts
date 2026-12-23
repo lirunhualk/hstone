@@ -5,6 +5,7 @@ import { getSpellcraftDefinition } from "../lib/game/spellcraft.ts";
 import { getTavernSpellDefinition } from "../lib/game/tavern-spells.ts";
 import { S15_AUTO_ASSEMBLER_ID, S15_AUTOMATON_ID } from "../lib/game/s15-rotation-v63.ts";
 import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
+import {S15_GOLDRINN_ID,S15_V73_ROSTER_VERSION} from "../lib/game/s15-rotation-v73.ts";
 import { S15_BOTANIST_ID } from "../lib/game/s15-rotation-v71.ts";
 import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
@@ -794,4 +795,15 @@ test("visible two-buy triple diagnostic observes real baseline purchases and pre
   assert.deepEqual(next,advanceHeadlessGame(state));
   const row=rows.find(r=>r.definitionId==="BG27_002");
   assert.ok(row);assert.equal(row.cost,6);assert.equal(row.bought,0);
+});
+
+test("v73 AI legally purchases and plays Goldrinn for an existing Beast board",()=>{
+  const {state,player}=lateRecruit(0x7301,S15_V73_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+  player.board=["BG32_204","BG35_604","BG31_809"].map((id,i)=>minion(id,"v73-beast-"+i,{attack:12,health:12}));
+  player.shop=[minion(S15_GOLDRINN_ID,"v73-goldrinn-shop")];
+  const next=recruitWith(state,"late-game-v6");
+  const goldrinn=next.board.find(c=>c.definitionId===S15_GOLDRINN_ID);
+  assert.ok(goldrinn);assert.equal(goldrinn.instanceId,"v73-goldrinn-shop");
+  assert.equal(next.gold,0);
 });

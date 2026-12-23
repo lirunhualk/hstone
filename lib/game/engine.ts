@@ -24,6 +24,7 @@ import { S15_V64_ROSTER_VERSION } from "./s15-rotation-v64.ts";
 import { S15_V68_ROSTER_VERSION } from "./s15-rotation-v68.ts";
 import { S15_V69_ROSTER_VERSION } from "./s15-rotation-v69.ts";
 import { S15_V70_ROSTER_VERSION } from "./s15-rotation-v70.ts";
+import { S15_V73_ROSTER_VERSION } from "./s15-rotation-v73.ts";
 import { S15_V72_ROSTER_VERSION, S15_REWINDER_ID } from "./s15-rotation-v72.ts";
 import { S15_V71_ROSTER_VERSION, isBotanistChoiceDefinitionId } from "./s15-rotation-v71.ts";
 import { S15_V67_ROSTER_VERSION } from "./s15-rotation-v67.ts";
@@ -3291,7 +3292,7 @@ function applyOfficialTrinketOnAcquire(
       addGeneratedMinionCopyToHand(
         state,
         player,
-        state.contentVersion===S15_V72_ROSTER_VERSION?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
+        (state.contentVersion===S15_V72_ROSTER_VERSION||state.contentVersion===S15_V73_ROSTER_VERSION)?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
       );
       addGeneratedMinionCopyToHand(state, player, "BGS_004");
       break;
@@ -9899,7 +9900,7 @@ function applyRecruitEffects(
   );
   for (const effect of effects) {
     if (effect.kind === "timewarpDeathrattle") {
-      resolveTimewarpRecruitDeathrattle(state, player, source, effect.action, scale, context.deathBoardIndex ?? player.board.length);
+      resolveTimewarpRecruitDeathrattle(state, player, source, effect.action, scale, context.deathBoardIndex ?? player.board.length, effect.amount);
     } else if (effect.kind === "gainRandomSpellcraft") {
       addRandomSpellcraftSpells(state, player, effect.count * scale, 7);
     } else if (effect.kind === "buff") {
@@ -10825,7 +10826,7 @@ function observeTimewarpRecruitWarband(player: PlayerState, mechanic: "rebornWar
 }
 
 function resolveTimewarpRecruitDeathrattle(state: GameState, player: PlayerState, source: MinionInstance,
-  action: Extract<MinionEffect, { kind: "timewarpDeathrattle" }>["action"], scale: number, insertAt: number): void {
+  action: Extract<MinionEffect, { kind: "timewarpDeathrattle" }>["action"], scale: number, insertAt: number, printedAmount?:number): void {
   if (action === "leapfrog") {
     const candidates = player.board.filter((m) => m.instanceId !== source.instanceId && minionHasTribe(m, "beast"));
     if (!candidates.length) return;
@@ -10833,10 +10834,14 @@ function resolveTimewarpRecruitDeathrattle(state: GameState, player: PlayerState
     stackTimewarpDeathrattles(target, [{ sourceInstanceId: source.instanceId, definitionId: "BG34_Giant_031", golden: scale > 1 }]);
     buffMinions([target], scale, scale, player.board, player);
   } else if (action === "permanentBeasts") {
-    const amount = 4 * scale;
+    const amount = (printedAmount ?? 4) * scale;
     player.beastArmyAttackBonus = (player.beastArmyAttackBonus ?? 0) + amount;
     player.beastArmyHealthBonus = (player.beastArmyHealthBonus ?? 0) + amount;
-    buffMinions(ownedMinionCards(player).filter((m) => minionHasTribe(m, "beast")), amount, amount, player.board, player);
+    // New-version army bonus is applied on acquisition, not to unowned shop cards.
+    const targets=state.contentVersion===S15_V73_ROSTER_VERSION
+      ? [...player.board,...player.hand.filter((card):card is BoardMinionInstance=>card.kind==="minion")]
+      : ownedMinionCards(player);
+    buffMinions(targets.filter((m) => minionHasTribe(m, "beast")), amount, amount, player.board, player);
   } else if (action === "overflowSkeletons") {
     for (let count = 0; count < 5 * scale; count += 1) {
       if (rejectRecruitSummonForFullBoard(player)) {
@@ -12022,6 +12027,10 @@ function resolveTriples(
         definitionHasTribe(definition, "undead")
           ? player.undeadArmyHealthBonus
           : 0;
+      const beastArmyAttack = state.contentVersion===S15_V73_ROSTER_VERSION && definitionHasTribe(definition,"beast")
+        ? player.beastArmyAttackBonus??0:0;
+      const beastArmyHealth = state.contentVersion===S15_V73_ROSTER_VERSION && definitionHasTribe(definition,"beast")
+        ? player.beastArmyHealthBonus??0:0;
       const beetleAttack =
         definitionId === BEETLE_TOKEN_DEFINITION_ID
           ? player.beetleAttackBonus
@@ -12037,7 +12046,7 @@ function resolveTriples(
             ? minion.attack
             : minion.attack -
               definition.attack -
-              undeadArmyAttack -
+              undeadArmyAttack - beastArmyAttack -
               beetleAttack -
               (minion.whereverAttackBonus ?? 0)),
         0,
@@ -12049,7 +12058,7 @@ function resolveTriples(
             ? minion.health
             : minion.health -
               definition.health -
-              undeadArmyHealth -
+              undeadArmyHealth - beastArmyHealth -
               beetleHealth -
               (minion.whereverHealthBonus ?? 0)),
         0,
@@ -12119,12 +12128,12 @@ function resolveTriples(
       golden.name = `金色·${definition.name}`;
       golden.attack =
         definition.attack * 2 +
-        undeadArmyAttack +
+        undeadArmyAttack + beastArmyAttack +
         beetleAttack +
         extraAttack;
       golden.health =
         definition.health * 2 +
-        undeadArmyHealth +
+        undeadArmyHealth + beastArmyHealth +
         beetleHealth +
         extraHealth;
       golden.bloodGemAttack = consumed.reduce(
@@ -19039,6 +19048,10 @@ function baseMinionScore(
           repetitions *
           deathrattleScale *
           0.45;
+      } else if(effect.kind==="timewarpDeathrattle"&&effect.action==="permanentBeasts"&&effect.amount!==undefined){
+        const targets=[...projectedBoard,...player.hand.filter((card):card is BoardMinionInstance=>card.kind==="minion")]
+          .filter(target=>minionHasTribe(target,"beast")).length;
+        score+=Math.max(1,targets)*effect.amount*2*(minion.golden?2:1)*deathrattleScale*0.35;
       } else if (effect.kind === "improveUndeadArmy") {
         const eligibleTargets = [
           ...projectedBoard,
@@ -28008,7 +28021,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION)?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
+    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||context.state.contentVersion===S15_V73_ROSTER_VERSION)?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {
@@ -28822,7 +28835,7 @@ function timewarpCombatGainCopy(context: CombatContext, ownerId: PlayerId, sourc
 }
 
 function resolveTimewarpDeathrattle(context: CombatContext, death: DeadMinion, component: MinionEffectSource,
-  action: "leapfrog" | "undeadCreation" | "permanentBeasts" | "overflowSkeletons" | "opponentCopy"): void {
+  action: "leapfrog" | "undeadCreation" | "permanentBeasts" | "overflowSkeletons" | "opponentCopy", printedAmount?:number): void {
   const { ownerId, minion: source } = death;
   const board = context.boards[ownerId];
   const scale = component.golden ? 2 : 1;
@@ -28833,7 +28846,7 @@ function resolveTimewarpDeathrattle(context: CombatContext, death: DeadMinion, c
     stackTimewarpDeathrattles(target, [{ ...component, count: 1 }]);
     pushTimewarpCombatBuff(context, ownerId, source, target, scale, scale, false);
   } else if (action === "permanentBeasts") {
-    const amount = 4 * scale;
+    const amount = (printedAmount ?? 4) * scale;
     const previous = context.tribeBuffs[ownerId].beast ?? { attack: 0, health: 0 };
     context.tribeBuffs[ownerId].beast = { attack: previous.attack + amount, health: previous.health + amount };
     for (const target of board.filter((m) => m.health > 0 && minionHasTribe(m, "beast"))) {
@@ -28841,7 +28854,7 @@ function resolveTimewarpDeathrattle(context: CombatContext, death: DeadMinion, c
       observeDirectCombatStatGain(context, ownerId, target, amount, amount);
       pushBattleEvent(context.events, { type: "buff", actorPlayerId: ownerId, actorInstanceId: source.instanceId,
         targetPlayerId: ownerId, targetInstanceId: target.instanceId, attackDelta: amount, healthDelta: amount,
-        minion: cloneMinion(target), retained: persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
+        minion: cloneMinion(target), retained: context.state.contentVersion===S15_V73_ROSTER_VERSION ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
     }
     const owner = persistentCombatOwner(context, ownerId);
     if (owner) {
@@ -36270,7 +36283,7 @@ function resolveOneDeathrattle(
       }
       for (const effect of effects) {
         if (effect.kind === "timewarpDeathrattle") {
-          resolveTimewarpDeathrattle(context, death, component, effect.action);
+          resolveTimewarpDeathrattle(context, death, component, effect.action,effect.amount);
         } else if (effect.kind === "summonLinkedHandMinions") {
           resolveCombatSummonLinkedHandMinions(
             context,

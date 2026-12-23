@@ -1190,6 +1190,8 @@ export type TimewarpMechanic =
 export interface TimewarpDeathrattleEffect {
   kind: "timewarpDeathrattle";
   action: "leapfrog" | "undeadCreation" | "permanentBeasts" | "overflowSkeletons" | "opponentCopy";
+  /** Explicit printed amount for shared permanent Beast effect; legacy Timewarp defaults to 4. */
+  amount?: number;
 }
 
 export interface GainRandomSpellcraftEffect {

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
 
 import { getMinionDefinition } from "../lib/game/content.ts";
 import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
@@ -32,8 +33,8 @@ function wall(instanceId: string, overrides: Partial<BoardMinionInstance> = {}):
   return minion("annihilan-battlemaster", instanceId, { attack: 0, health: 1_000_000, ...overrides });
 }
 
-function setup(seed = 0x34e0): GameState {
-  const state = createGame(seed);
+function setup(seed = 0x34e0,version?:typeof S15_V73_ROSTER_VERSION): GameState {
+  const state = createGame(seed,undefined,undefined,version);
   state.lobbySystemsEnabled = false;
   state.pendingInteraction = null;
   state.activeTribes = ["beast", "undead", "mech", "dragon", "naga"];
@@ -234,6 +235,92 @@ test("ghost Timewarp active Deathrattles and damage observers cannot write any p
   const next = gameReducer(state, { type: "END_TURN" });
   const ghostBattle = next.lastRoundBattles.find((summary) => summary.isGhost && summary.playerBId === ghost.id);
   assert.ok(ghostBattle?.events.some((event) => event.type === "buff" && event.actorInstanceId === "ghost-observer"), "the ghost's active Deathrattles really triggered its observer");
+  assert.deepEqual(next.players.map(ledgers), before);
+  assert.deepEqual(next.players[3].board, ghostBoard);
+  assert.deepEqual(next.pool, pool);
+});
+for (const golden of [false, true]) {
+  test(`v73 Goldrinn carries its Beast bonus through hand, purchase, generation and reload (${golden ? "golden" : "normal"})`, () => {
+    let state = setup(0x34e0,S15_V73_ROSTER_VERSION);
+    const amount = golden ? 12 : 6;
+    const beast = minion("tabbycat-token", "owned-beast", { attack: 0, health: 1_000_000 });
+    const unowned = minion("cave-hydra", "shop-beast");
+    human(state).board = [minion(S15_GOLDRINN_ID, "goldrinn", { golden, attack: 0, health: 1, taunt: true }), beast];
+    human(state).hand = [minion("alleycat", "hand-beast"), minion("harvest-golem", "hand-mech")];
+    human(state).shop = [unowned]; human(state).frozen = true;
+    state = gameReducer(state, { type: "END_TURN" });
+    assert.deepEqual([owned(state, "owned-beast").attack, owned(state, "owned-beast").health], [amount, beast.health + amount]);
+    assert.deepEqual(human(state).hand.map((card) => card.kind === "minion" ? [card.attack, card.health] : null), [[1 + amount, 1 + amount], [2, 3]]);
+    assert.deepEqual(human(state).shop[0], unowned, "unowned shop minions do not receive the persistent bonus");
+    state = gameReducer(restored(state), { type: "CONTINUE" });
+    human(state).gold = 10;
+    state = gameReducer(state, { type: "BUY_MINION", shopIndex: 0 });
+    const purchased = human(state).hand.find((card) => card.instanceId === "shop-beast");
+    assert.ok(purchased?.kind === "minion");
+    assert.deepEqual([purchased.attack, purchased.health], [unowned.attack + amount, unowned.health + amount]);
+    state = gameReducer(state, { type: "PLAY_HAND_CARD", cardInstanceId: "hand-beast" });
+    const generated = human(state).board.find((card) => card.definitionId === "tabbycat-token" && card.instanceId !== "owned-beast");
+    assert.ok(generated);
+    assert.deepEqual([generated.attack, generated.health, generated.poolCopies], [1 + amount, 1 + amount, 0]);
+  });
+}
+
+
+test("v73 Goldrinn grants one army bonus to future combat summons and one to a real triple after reload",()=>{
+  let state=setup(0x34e0,S15_V73_ROSTER_VERSION);
+  human(state).board=[minion(S15_GOLDRINN_ID,"goldrinn-v73",{attack:1,health:1,taunt:true}),minion("BG32_204","summon-after",{attack:1,health:1}),wall("durable",{attack:10,health:100_000})];
+  state.players[1].board=[wall("enemy",{attack:1000,health:50})];
+  state=gameReducer(state,{type:"END_TURN"});
+  const battleLog=battle(state);
+  const gain=battleLog.events.find(e=>e.type==="buff"&&e.actorInstanceId==="goldrinn-v73"&&e.targetInstanceId==="summon-after");
+  const summon=battleLog.events.find(e=>e.type==="summon"&&e.actorInstanceId==="summon-after"&&e.minion?.definitionId==="live-beetle-token");
+  assert.ok(gain&&summon&&summon.minion);assert.ok(gain.index<summon.index);
+  const base=getMinionDefinition("live-beetle-token");
+  assert.deepEqual([summon.minion.attack,summon.minion.health],[base.attack+6+2,base.health+6+2]);
+  assert.equal(human(state).beetleAttackBonus,2);
+  assert.equal(human(state).beastArmyAttackBonus,6);
+  state=gameReducer(restored(state),{type:"CONTINUE"});
+  const player=human(state);player.board=[];player.hand=[];player.shop=[];
+  player.gold=30;player.tavernTier=6;player.heroPowerId=null;player.trinketIds=[];
+  state.activeTribes=["beast"];for(const id of Object.keys(state.pool))state.pool[id]=0;
+  state.pool["BG32_204"]=3;
+  state=gameReducer(state,{type:"REFRESH_SHOP"});
+  assert.equal(human(state).shop.length,3);
+  for(let i=0;i<3;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  const card=human(state).hand.find(c=>c.definitionId==="BG32_204");
+  assert.ok(card?.kind==="minion"&&card.golden);
+  const d=getMinionDefinition(card.definitionId);
+  assert.deepEqual([card.attack,card.health],[d.attack*2+6,d.health*2+6]);
+  const restoredCard=restored(state).players[0].hand.find(c=>c.definitionId==="BG32_204");
+  assert.ok(restoredCard?.kind==="minion");assert.deepEqual([restoredCard.attack,restoredCard.health,restoredCard.golden,restoredCard.poolCopies],[card.attack,card.health,true,3]);
+});
+test("v73 ghost Goldrinn active Deathrattles and damage observers cannot write any player's ledgers or hand", () => {
+  const state = setup(0x34e0,S15_V73_ROSTER_VERSION);
+  for (const [index, player] of state.players.entries()) {
+    player.alive = index < 3; player.health = index < 3 ? 10_000 : 0;
+    player.board = index < 3 ? [wall(`living-${index}`, { attack: 1_000 })] : [];
+  }
+  const ghost = state.players[3]; ghost.eliminatedRound = 0;
+  ghost.board = [
+    minion("BG34_Giant_370", "ghost-hawk", { attack: 0, health: 1_000_000 }),
+    minion("BG34_Giant_590", "ghost-festergut", { attack: 0, health: 1_000_000 }),
+    minion("BG34_Giant_619", "ghost-forager", { attack: 0, health: 1_000_000 }),
+    minion(S15_GOLDRINN_ID, "ghost-goldrinn", { attack: 0, health: 1_000_000 }),
+    minion("BG34_Giant_609", "ghost-observer", { attack: 0, health: 1_000_000 }),
+    minion("BG34_Giant_069", "ghost-piper", { attack: 0, health: 1_000_000 }),
+    minion("tabbycat-token", "ghost-beast", { attack: 0, health: 1_000_000 }),
+  ];
+  assert.equal(getScheduledPairings(state).find((pair) => pair.isGhost)?.playerBId, ghost.id);
+  const ledgers = (player: PlayerState) => ({ hand: player.hand, deathrattles: player.deathrattlesTriggered,
+    gems: [player.bloodGemAttack, player.bloodGemHealth], beasts: [player.beastArmyAttackBonus, player.beastArmyHealthBonus],
+    undead: [player.undeadArmyAttackBonus, player.undeadArmyHealthBonus],
+    counters: player.board.map((card) => [card.instanceId, card.effectCounters]) });
+  const before = structuredClone(state.players.map(ledgers));
+  const ghostBoard = structuredClone(ghost.board); const pool = structuredClone(state.pool);
+  const next = gameReducer(state, { type: "END_TURN" });
+  const ghostBattle = next.lastRoundBattles.find((summary) => summary.isGhost && summary.playerBId === ghost.id);
+  assert.ok(ghostBattle?.events.some((event) => event.type === "buff" && event.actorInstanceId === "ghost-observer"), "the ghost's active Deathrattles really triggered its observer");
+  assert.ok(ghostBattle?.events.some(e=>e.type==="buff"&&e.actorInstanceId==="ghost-goldrinn"&&e.attackDelta===6&&e.retained===false));
   assert.deepEqual(next.players.map(ledgers), before);
   assert.deepEqual(next.players[3].board, ghostBoard);
   assert.deepEqual(next.pool, pool);
