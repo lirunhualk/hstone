@@ -1,0 +1,165 @@
+{
+  "method": "mixed-lobby-mirrored-generations-v3",
+  "policyVersion": "late-game-v6-slot-tier",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-v52",
+    "poolHash": "23e9b622743cc0c462115a39d326e339ac6fcc8f30fb7882c43ab004e5da2868",
+    "initialHealth": 40
+  },
+  "source": {
+    "revision": "39ff6229e5b9919dfcd32b4c7b8f8a764be35bb8",
+    "evaluatorSha256": "6ab18cbebc611db1182c733c56fb0cbed9ee99f326abb0a4927047dbb07aaa77"
+  },
+  "exposure": {
+    "balanced": {
+      "comparedRecruitTurns": 1119,
+      "divergentRecruitTurns": 76
+    },
+    "magnetic": {
+      "comparedRecruitTurns": 564,
+      "divergentRecruitTurns": 39
+    },
+    "tempo": {
+      "comparedRecruitTurns": 540,
+      "divergentRecruitTurns": 40
+    },
+    "triple": {
+      "comparedRecruitTurns": 530,
+      "divergentRecruitTurns": 22
+    },
+    "powerLevel": {
+      "comparedRecruitTurns": 522,
+      "divergentRecruitTurns": 68
+    },
+    "economy": {
+      "comparedRecruitTurns": 546,
+      "divergentRecruitTurns": 49
+    },
+    "deathrattle": {
+      "comparedRecruitTurns": 541,
+      "divergentRecruitTurns": 31
+    }
+  },
+  "candidate": "gold-trigger-v7",
+  "baseline": "late-game-v6",
+  "startSeed": 98130001,
+  "seeds": 48,
+  "games": 96,
+  "truncatedGames": 0,
+  "placementDelta": {
+    "samples": 48,
+    "mean": 0.07291666666666667,
+    "confidence95": [
+      -0.13544232997963018,
+      0.2812756633129635
+    ]
+  },
+  "topFourRateDelta": {
+    "samples": 48,
+    "mean": -0.033854166666666664,
+    "confidence95": [
+      -0.08831614254898754,
+      0.020607809215654208
+    ]
+  },
+  "winRateDelta": {
+    "samples": 48,
+    "mean": 0.015625,
+    "confidence95": [
+      -0.021301952823894854,
+      0.052551952823894854
+    ]
+  },
+  "byProfile": {
+    "balanced": {
+      "samples": 48,
+      "mean": -0.14583333333333334,
+      "confidence95": [
+        -0.5426669704902611,
+        0.2510003038235945
+      ]
+    },
+    "magnetic": {
+      "samples": 48,
+      "mean": 0.25,
+      "confidence95": [
+        -0.2735997876132614,
+        0.7735997876132614
+      ]
+    },
+    "tempo": {
+      "samples": 48,
+      "mean": 0.4583333333333333,
+      "confidence95": [
+        -0.11630433645228305,
+        1.0329710031189496
+      ]
+    },
+    "triple": {
+      "samples": 48,
+      "mean": -0.041666666666666664,
+      "confidence95": [
+        -0.5920874706573235,
+        0.5087541373239902
+      ]
+    },
+    "powerLevel": {
+      "samples": 48,
+      "mean": 0.2708333333333333,
+      "confidence95": [
+        -0.19872166889558895,
+        0.7403883355622556
+      ]
+    },
+    "economy": {
+      "samples": 48,
+      "mean": 0.14583333333333334,
+      "confidence95": [
+        -0.4772327408051298,
+        0.7688994074717965
+      ]
+    },
+    "deathrattle": {
+      "samples": 48,
+      "mean": -0.20833333333333334,
+      "confidence95": [
+        -0.8285746022589724,
+        0.41190793559230565
+      ]
+    }
+  },
+  "lateGame": {
+    "candidate": {
+      "lateTurns": 2068,
+      "unchangedBoardRate": 0.511605415860735,
+      "lowTierMinionsPerTierFiveBoard": 2.3121272365805168,
+      "heldHandMinionsPerTurn": 2.8341392649903288,
+      "leftoverGoldPerTurn": 1.7108317214700193,
+      "boardStatsPerTurn": 913.0807543520309
+    },
+    "baseline": {
+      "lateTurns": 2086,
+      "unchangedBoardRate": 0.4827420901246405,
+      "lowTierMinionsPerTierFiveBoard": 2.485133795837463,
+      "heldHandMinionsPerTurn": 2.8346116970278046,
+      "leftoverGoldPerTurn": 1.741131351869607,
+      "boardStatsPerTurn": 876.5455417066155
+    }
+  },
+  "promotionGate": {
+    "passed": false,
+    "reasons": [
+      "require at least 100 independent seeds, two complete games each",
+      "placement must improve by at least 0.05 and upper 95% bound must be negative",
+      "top-four rate must be nonnegative with lower 95% bound >= -0.03",
+      "magnetic placement exceeds profile noninferiority limits",
+      "tempo placement exceeds profile noninferiority limits",
+      "triple placement exceeds profile noninferiority limits",
+      "powerLevel placement exceeds profile noninferiority limits",
+      "economy placement exceeds profile noninferiority limits",
+      "deathrattle placement exceeds profile noninferiority limits"
+    ]
+  }
+}

@@ -247,6 +247,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 98_120_024,
       retirementReason: "production-mode-v3-calibration-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "late-game-gold-trigger-v7-98130001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_130_001,
+      endSeed: 98_130_048,
+      retirementReason: "completed-production-development-screen-rejected-no-validation",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
