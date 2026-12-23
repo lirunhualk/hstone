@@ -1,3 +1,4 @@
+import { S15_V66_ROSTER_VERSION, S15_WAVELING_ID } from "../lib/game/s15-rotation-v66.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -649,4 +650,75 @@ test("a ghost Plagued Cadaver buffs only its combat copy and never writes back",
     [combatOnlyBuff.attackDelta, combatOnlyBuff.healthDelta],
     [2, 0],
   );
+});
+
+test("v66 Waveling installs independent normal, Golden, and Titus refresh pulses without touching the current page", () => {
+  const scenarios = [
+    { golden: false, titus: false, pulses: 1 },
+    { golden: true, titus: false, pulses: 2 },
+    { golden: false, titus: true, pulses: 2 },
+    { golden: true, titus: true, pulses: 4 },
+  ] as const;
+
+  for (const scenario of scenarios) {
+    let state = createGame(
+      0x348560 + Number(scenario.golden) * 10 + Number(scenario.titus),undefined,undefined,S15_V66_ROSTER_VERSION,
+    );
+    const source = scenario.golden
+      ? goldenMinion(S15_WAVELING_ID, `water-whelp-${scenario.pulses}`, {
+          health: 1,
+          taunt: true,
+        })
+      : definitionMinion(S15_WAVELING_ID, `water-whelp-${scenario.pulses}`, {
+          health: 1,
+          taunt: true,
+        });
+    const board = [source];
+    if (scenario.titus) {
+      board.push(
+        definitionMinion("BG25_354", `water-titus-${scenario.pulses}`, {
+          attack: 0,
+          health: 20,
+        }),
+      );
+    }
+    isolateCombat(state, board, [
+      enemyWall(`water-enemy-${scenario.pulses}`),
+    ]);
+    let human = humanPlayer(state);
+    const currentOffer = definitionMinion(
+      "BG25_001",
+      `water-current-offer-${scenario.pulses}`,
+    );
+    human.shop = [currentOffer];
+    const currentPageBefore = structuredClone(human.shop);
+
+    state = gameReducer(state, { type: "END_TURN" });
+    human = humanPlayer(state);
+    assert.deepEqual(human.shop, currentPageBefore);
+    assert.deepEqual(
+      human.rideTheWindBuffs,
+      Array.from({ length: scenario.pulses }, () => ({
+        attack: 6,
+        health: 6,
+      })),
+    );
+
+    setOnlyMinionPoolDefinition(state, "BG25_001");
+    state = gameReducer(state, { type: "CONTINUE" });
+    human = humanPlayer(state);
+    assert.ok(human.shop.length > 0);
+    assert.deepEqual(printedShopStatDeltas(human), {
+      attack: scenario.pulses * 6,
+      health: scenario.pulses * 6,
+    });
+
+    state = gameReducer(state, { type: "REFRESH_SHOP" });
+    human = humanPlayer(state);
+    assert.ok(human.shop.length > 0);
+    assert.deepEqual(printedShopStatDeltas(human), {
+      attack: scenario.pulses * 6,
+      health: scenario.pulses * 6,
+    });
+  }
 });

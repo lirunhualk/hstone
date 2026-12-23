@@ -1,3 +1,4 @@
+import { S15_V66_ROSTER_VERSION, S15_DJINN_ID } from "../lib/game/s15-rotation-v66.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -1118,4 +1119,49 @@ test("v36 saves migrate to v38 with complete damage observers and unchanged pers
       ["BG29_806", "BG29_806_G", "complete"],
     ],
   );
+});
+
+test("v66 Golden Djinn with Brann installs four independent future Refresh pulses", () => {
+  let state = createGame(0xd3420,undefined,undefined,S15_V66_ROSTER_VERSION);
+  let player = humanPlayer(state);
+  const brann = definitionMinion("BG_LOE_077", "lamp-brann");
+  const lamp = goldenMinion(S15_DJINN_ID, "golden-lamp");
+  const currentOffer = definitionMinion(
+    "BG25_001",
+    "lamp-current-offer",
+  );
+  const currentStats = [currentOffer.attack, currentOffer.health];
+  player.board = [brann];
+  player.shop = [currentOffer];
+  player.hand = [lamp];
+  player.gold = 1;
+
+  state = playHandMinion(state, lamp.instanceId);
+  player = humanPlayer(state);
+  assert.deepEqual(
+    player.rideTheWindBuffs,
+    Array.from({ length: 4 }, () => ({
+      attack: 10,
+      health: 10,
+    })),
+  );
+  assert.deepEqual(
+    [player.shop[0].attack, player.shop[0].health],
+    currentStats,
+    "the Battlecry installs only future Refresh effects",
+  );
+
+  state = gameReducer(state, { type: "REFRESH_SHOP" });
+  player = humanPlayer(state);
+  const totalRefreshGain = player.shop.reduce((total, minion) => {
+    const definition = getMinionDefinition(minion.definitionId);
+    return (
+      total +
+      minion.attack -
+      definition.attack +
+      minion.health -
+      definition.health
+    );
+  }, 0);
+  assert.equal(totalRefreshGain, 80);
 });
