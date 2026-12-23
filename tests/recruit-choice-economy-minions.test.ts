@@ -11,6 +11,7 @@ import {
   type PlayerState,
   type Tribe,
 } from "../lib/game/engine.ts";
+import { S15_V72_ROSTER_VERSION, S15_REWINDER_ID } from "../lib/game/s15-rotation-v72.ts";
 import { getMinionDefinition } from "../lib/game/content.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 
@@ -1201,4 +1202,47 @@ test("Percussionist completes a discovered Soul Rewinder triple before damage, s
   assert.equal(goldenRewinder.grantsTripleReward, true);
   assert.equal(state.pool.BG26_174, 0);
   assert.equal(state.pendingInteraction, null);
+});
+test("v72 ordinary and Golden Soul Rewinders grow while one Malchezaar damage event is rewound only once", () => {
+  let state = createGame(0xc420,undefined,undefined,S15_V72_ROSTER_VERSION);
+  const player = humanPlayer(state);
+  const ordinary = definitionMinion(S15_REWINDER_ID, "rewinder-ordinary");
+  const golden = goldenMinion(S15_REWINDER_ID, "rewinder-golden");
+  const malchezaar = definitionMinion("s15-BG26_524", "rewinder-malchezaar");
+  player.board = [ordinary, golden, malchezaar];
+  player.gold = 0;
+  player.health = 20;
+  player.armor = 2;
+  player.freeRefreshes = 0;
+
+  const quote = getTavernRefreshQuote(state, player.id);
+  assert.deepEqual(quote, {
+    currency: "health",
+    cost: 1,
+    affordable: true,
+    remainingRefreshes: MAX_TAVERN_REFRESHES_PER_TURN,
+    remainingHealthRefreshes: 2,
+  });
+  state = gameReducer(state, { type: "REFRESH_SHOP" });
+  const nextPlayer = humanPlayer(state);
+  assert.equal(nextPlayer.health, 20);
+  assert.equal(nextPlayer.armor, 2);
+  assert.equal(
+    nextPlayer.board.find(
+      (minion) => minion.instanceId === ordinary.instanceId,
+    )?.health,
+    ordinary.health + 2,
+  );
+  assert.equal(
+    nextPlayer.board.find(
+      (minion) => minion.instanceId === golden.instanceId,
+    )?.health,
+    golden.health + 4,
+  );
+  assert.equal(
+    nextPlayer.board.find(
+      (minion) => minion.instanceId === malchezaar.instanceId,
+    )?.effectCounters?.healthRefreshesUsedThisTurn,
+    1,
+  );
 });

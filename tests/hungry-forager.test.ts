@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { S15_V72_ROSTER_VERSION, S15_FORAGER_ID } from "../lib/game/s15-rotation-v72.ts";
 
 import {
   CURRENT_ROSTER_VERSION,
@@ -1305,4 +1306,169 @@ test("v27 saves migrate through v31 with refreshed Golden Forager metadata and n
     ),
     migratedState,
   );
+});
+test("v72 a full-board Golden Hungry Forager spends its two summons across separate later slots", () => {
+  const state = createGame(0x5d003,undefined,undefined,S15_V72_ROSTER_VERSION);
+  const human = humanPlayer(state);
+  const firstDisposable = filler(
+    "split-golden-disposable-a",
+    { attack: 1, health: 1 },
+  );
+  const secondDisposable = filler(
+    "split-golden-disposable-b",
+    { attack: 1, health: 1 },
+  );
+  const forager = goldenMinion(
+    S15_FORAGER_ID,
+    "split-golden-forager",
+    { attack: 0, health: 1_000_000 },
+  );
+  const tauntTank = filler("split-golden-taunt-tank", {
+    taunt: true,
+  });
+  const highest = definitionMinion(
+    "BG34_638t",
+    "split-golden-highest",
+    {
+      tribe: "murloc",
+      tribes: ["murloc"],
+      attack: 31,
+      health: 37,
+    },
+  );
+  const second = definitionMinion(
+    "BG34_636t",
+    "split-golden-second",
+    {
+      tribe: "murloc",
+      tribes: ["murloc"],
+      attack: 23,
+      health: 29,
+    },
+  );
+  human.board = [
+    firstDisposable,
+    secondDisposable,
+    forager,
+    filler("split-golden-filler-a"),
+    filler("split-golden-filler-b"),
+    filler("split-golden-filler-c"),
+    tauntTank,
+  ];
+  human.hand = [second, highest];
+  isolateTwoPlayerBattle(state, [
+    enemyWall("split-golden-wall"),
+  ]);
+
+  const combat = gameReducer(state, { type: "END_TURN" });
+  const battle = combat.lastBattle;
+  assert.ok(battle);
+  const firstDeath = battle.events.find(
+    (event) =>
+      event.type === "death" &&
+      event.actorInstanceId === firstDisposable.instanceId,
+  );
+  const secondDeath = battle.events.find(
+    (event) =>
+      event.type === "death" &&
+      event.actorInstanceId === secondDisposable.instanceId,
+  );
+  const summons = foragerSummons(
+    battle.events,
+    forager.instanceId,
+  );
+
+  assert.ok(firstDeath);
+  assert.ok(secondDeath);
+  assert.equal(summons.length, 2);
+  assert.deepEqual(
+    summons.map((event) => event.minion?.definitionId),
+    [highest.definitionId, second.definitionId],
+  );
+  assert.ok(firstDeath.index < summons[0].index);
+  assert.ok(summons[0].index < secondDeath.index);
+  assert.ok(secondDeath.index < summons[1].index);
+  assert.deepEqual(
+    summons.map((event) => event.boardIndex),
+    [6, 6],
+  );
+  assert.notEqual(
+    summons[0].minion?.instanceId,
+    summons[1].minion?.instanceId,
+  );
+});
+
+test("v72 a full board delays Hungry Forager until a slot opens and the queue survives its source", () => {
+  const state = createGame(0x5d004,undefined,undefined,S15_V72_ROSTER_VERSION);
+  const human = humanPlayer(state);
+  const forager = definitionMinion(
+    S15_FORAGER_ID,
+    "delayed-dead-forager",
+    { attack: 4, health: 5 },
+  );
+  const handMurloc = definitionMinion(
+    "BG34_638t",
+    "delayed-hand-murloc",
+    {
+      tribe: "murloc",
+      tribes: ["murloc"],
+      attack: 29,
+      health: 31,
+      poolCopies: 1,
+    },
+  );
+  human.board = [
+    forager,
+    ...Array.from({ length: 6 }, (_, index) =>
+      filler(`delayed-filler-${index}`),
+    ),
+  ];
+  human.hand = [handMurloc];
+  isolateTwoPlayerBattle(state, [
+    enemyWall("delayed-forager-wall"),
+  ]);
+  const permanentBoardBefore = structuredClone(human.board);
+  const handBefore = structuredClone(human.hand);
+
+  const combat = gameReducer(state, { type: "END_TURN" });
+  const battle = combat.lastBattle;
+  assert.ok(battle);
+  const start = battle.events.find(
+    (event) =>
+      event.type === "startOfCombat" &&
+      event.actorInstanceId === forager.instanceId,
+  );
+  const attack = battle.events.find(
+    (event) =>
+      event.type === "attack" &&
+      event.actorInstanceId === forager.instanceId,
+  );
+  const death = battle.events.find(
+    (event) =>
+      event.type === "death" &&
+      event.actorInstanceId === forager.instanceId,
+  );
+  const [summon] = foragerSummons(
+    battle.events,
+    forager.instanceId,
+  );
+
+  assert.ok(start);
+  assert.ok(attack);
+  assert.ok(death);
+  assert.ok(summon);
+  assert.ok(start.index < attack.index);
+  assert.ok(attack.index < death.index);
+  assert.ok(death.index < summon.index);
+  assert.equal(summon.boardIndex, 6);
+  assert.equal(
+    summon.minion?.definitionId,
+    handMurloc.definitionId,
+  );
+  assert.deepEqual(
+    battle.initialBoards[state.humanPlayerId],
+    permanentBoardBefore,
+  );
+  assert.deepEqual(humanPlayer(combat).board, permanentBoardBefore);
+  assert.deepEqual(humanPlayer(combat).hand, handBefore);
 });

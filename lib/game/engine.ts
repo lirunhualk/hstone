@@ -24,6 +24,7 @@ import { S15_V64_ROSTER_VERSION } from "./s15-rotation-v64.ts";
 import { S15_V68_ROSTER_VERSION } from "./s15-rotation-v68.ts";
 import { S15_V69_ROSTER_VERSION } from "./s15-rotation-v69.ts";
 import { S15_V70_ROSTER_VERSION } from "./s15-rotation-v70.ts";
+import { S15_V72_ROSTER_VERSION, S15_REWINDER_ID } from "./s15-rotation-v72.ts";
 import { S15_V71_ROSTER_VERSION, isBotanistChoiceDefinitionId } from "./s15-rotation-v71.ts";
 import { S15_V67_ROSTER_VERSION } from "./s15-rotation-v67.ts";
 import { S15_V66_ROSTER_VERSION } from "./s15-rotation-v66.ts";
@@ -1390,7 +1391,7 @@ function damageRecruitPlayer(
       observers.push({
         source,
         attack:
-          component.definitionId === SOUL_REWINDER_DEFINITION_ID &&
+          (component.definitionId === SOUL_REWINDER_DEFINITION_ID || component.definitionId === S15_REWINDER_ID) &&
           playerHasTrinketCardId(player, REWINDER_PORTRAIT_CARD_ID)
             ? (trigger.health ?? 0) * (component.golden ? 2 : 1)
             : 0,
@@ -3290,7 +3291,7 @@ function applyOfficialTrinketOnAcquire(
       addGeneratedMinionCopyToHand(
         state,
         player,
-        SOUL_REWINDER_DEFINITION_ID,
+        state.contentVersion===S15_V72_ROSTER_VERSION?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
       );
       addGeneratedMinionCopyToHand(state, player, "BGS_004");
       break;
@@ -27949,7 +27950,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION)?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
+    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION)?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {

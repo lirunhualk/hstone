@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { S15_V72_ROSTER_VERSION, S15_REWINDER_ID } from "../lib/game/s15-rotation-v72.ts";
 
 import {
   ACTIVE_TRINKET_DEFINITIONS,
@@ -541,4 +542,23 @@ test("Shark Cannon tracks Gold across transactions and improves each pulse", () 
     assert.equal(target.attack, before.attack + totalBuff);
     assert.equal(target.health, before.health + totalBuff);
   }
+});
+
+test("v72 Rewinder Portrait grants the new print and doubles its printed health gain into matching attack",()=>{
+  let state=createGame(0xd401,undefined,undefined,S15_V72_ROSTER_VERSION);
+  humanPlayer(state).hand=[];
+  state=acquireTrinketByCardId(state,"BG30_MagicItem_868");
+  const player=humanPlayer(state);
+  assert.deepEqual(player.hand.map(c=>c.definitionId).sort(),["BGS_004",S15_REWINDER_ID].sort());
+  const template=player.shop[0];
+  assert.ok(template);
+  const rewinder=definitionMinion(template,S15_REWINDER_ID,"v72-rewinder");
+  const weaver=definitionMinion(template,"BGS_004","v72-weaver");
+  const demon=definitionMinion(template,"BG25_041","v72-demon");
+  player.board=[rewinder,weaver];player.hand=[demon];
+  const next=gameReducer(state,{type:"PLAY_MINION",handIndex:0});
+  const after=humanPlayer(next).board.find(c=>c.instanceId===rewinder.instanceId);
+  assert.equal(after?.attack,rewinder.attack+2);
+  assert.equal(after?.health,rewinder.health+2);
+  assert.equal(humanPlayer(next).health,player.health);
 });
