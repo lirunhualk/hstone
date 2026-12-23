@@ -8420,9 +8420,11 @@ function trimTavernForAssignedHeroPower(
   }
 }
 
+type RefreshPulseObserver=(instanceId:string,attack:number,health:number)=>void;
 function applyAfterTavernRefreshEffects(
   state: GameState,
   player: PlayerState,
+  observePulse?:RefreshPulseObserver,
 ): void {
   addYseraDragonToTavern(state, player);
   applyExtraTavernMinionTrinkets(state, player);
@@ -8460,7 +8462,9 @@ function applyAfterTavernRefreshEffects(
     for (const buff of player.rideTheWindBuffs) {
       const target =
         player.shop[randomIndex(state, player.shop.length)];
+      const beforeAttack=target.attack,beforeHealth=target.health;
       buffMinions([target], buff.attack, buff.health, player.shop);
+      observePulse?.(target.instanceId,target.attack-beforeAttack,target.health-beforeHealth);
     }
   }
   applyAfterTavernRefreshedTrinkets(player);
@@ -18073,7 +18077,7 @@ function playHandCard(
     : false;
 }
 
-function refreshShop(state: GameState, player: PlayerState): boolean {
+function refreshShop(state: GameState, player: PlayerState,observePulse?:RefreshPulseObserver): boolean {
   const warbandCopyRefresh = pendingWarbandCopyRefreshTrinket(player);
   const guidingCandleRefresh = availableGuidingCandleRefresh(player);
   const wishboneHeroRefresh = availableWishboneHeroRefresh(player);
@@ -18117,7 +18121,7 @@ function refreshShop(state: GameState, player: PlayerState): boolean {
     releaseShop(state, player);
     fillShop(state, player, false, 6);
     applyQueuedDemonFodderToRefresh(state, player);
-    applyAfterTavernRefreshEffects(state, player);
+    applyAfterTavernRefreshEffects(state, player,observePulse);
     applyAfterManualRefreshTrinkets(state, player);
     return true;
   }
@@ -18134,7 +18138,7 @@ function refreshShop(state: GameState, player: PlayerState): boolean {
       fillShop(state, player, false);
     }
     applyQueuedDemonFodderToRefresh(state, player);
-    applyAfterTavernRefreshEffects(state, player);
+    applyAfterTavernRefreshEffects(state, player,observePulse);
     applyAfterManualRefreshTrinkets(state, player);
     return true;
   }
@@ -18144,7 +18148,7 @@ function refreshShop(state: GameState, player: PlayerState): boolean {
       player.helpfulRefreshes -= 1;
     }
     applyQueuedDemonFodderToRefresh(state, player);
-    applyAfterTavernRefreshEffects(state, player);
+    applyAfterTavernRefreshEffects(state, player,observePulse);
     applyAfterManualRefreshTrinkets(state, player);
     return true;
   }
@@ -18152,7 +18156,7 @@ function refreshShop(state: GameState, player: PlayerState): boolean {
   releaseShop(state, player);
   fillShop(state, player, false);
   applyQueuedDemonFodderToRefresh(state, player);
-  applyAfterTavernRefreshEffects(state, player);
+  applyAfterTavernRefreshEffects(state, player,observePulse);
   applyAfterManualRefreshTrinkets(state, player);
   // NEW: refreshRandomKeyword - Enhance-o: random keyword to random tavern minion
   if (
@@ -24665,9 +24669,106 @@ function executeAiUpgradeWithPressureObserver(state:GameState,player:PlayerState
   return upgraded;
 }
 
-function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver): void {
+/** Direct refresh pulse attribution and the actual recruit disposition of
+ * that visible offer. No hypothetical refresh or future RNG. */
+export interface AiRefreshConversionDiagnostic {
+  readonly profile:ReturnType<typeof getAiStrategyProfile>["id"];
+  readonly round:number;readonly tier:number;
+  readonly pulses:number;readonly pulseAttack:number;readonly pulseHealth:number;
+  readonly outcome:"bought"|"refreshed-away"|"unfrozen-end"|"frozen-end"|"removed-other";
+  readonly gold:number;readonly boardSize:number;readonly handSize:number;
+  readonly visibleAttack:number|null;readonly visibleHealth:number|null;
+  readonly purchaseCost:number|null;readonly currency:"gold"|"health"|null;
+  readonly affordableSafe:boolean;readonly certifiedImmediate:boolean;readonly everCertifiedAffordable:boolean;
+  readonly firstBudgetBlockBy:"other-minion"|"spell"|"upgrade"|null;
+}
+type AiRefreshConversionObserver=(diagnostic:AiRefreshConversionDiagnostic)=>void;
+type RefreshPulseTotal={pulses:number;attack:number;health:number;everCertifiedAffordable:boolean;firstBudgetBlockBy:AiRefreshConversionDiagnostic["firstBudgetBlockBy"]};
+function describeRefreshConversion(
+  state:GameState,player:PlayerState,instanceId:string,pulse:RefreshPulseTotal,
+  outcome:AiRefreshConversionDiagnostic["outcome"],
+):AiRefreshConversionDiagnostic{
+  const index=player.shop.findIndex(card=>card.instanceId===instanceId);
+  const offer=index<0?undefined:player.shop[index];
+  const quote=offer?getMinionPurchaseQuote(state,player.id,index):null;
+  const affordableSafe=!!offer&&canAiPurchaseMinion(state,player,index);
+  const profile=getAiStrategyProfile(player.id);
+  let certifiedImmediate=false;
+  if(offer&&affordableSafe){
+    const copies=tripleProgressForCandidate(player,offer);
+    if(player.board.length===MAX_BOARD_SIZE){
+      certifiedImmediate=copies>=2||player.board.some(target=>canMagnetize(offer,target))||
+        aiReplacementPlan(player,offer)!==null;
+    }else{
+      const weakest=player.board.length?player.board[weakestBoardIndex(player)]:undefined;
+      certifiedImmediate=player.board.length<aiTargetBoardSize(state.round)||copies>=1||
+        !weakest||minionScore(player,offer)>=minionScore(player,weakest)+profile.replacementMargin/2;
+    }
+  }
+  return Object.freeze({profile:profile.id,round:state.round,tier:player.tavernTier,
+    pulses:pulse.pulses,pulseAttack:pulse.attack,pulseHealth:pulse.health,
+    outcome:offer?outcome:"removed-other",gold:player.gold,boardSize:player.board.length,
+    handSize:player.hand.length,visibleAttack:offer?.attack??null,visibleHealth:offer?.health??null,
+    purchaseCost:quote?.cost??null,currency:quote?.currency??null,affordableSafe,certifiedImmediate,
+    everCertifiedAffordable:pulse.everCertifiedAffordable||certifiedImmediate,firstBudgetBlockBy:pulse.firstBudgetBlockBy});
+}
+
+function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver,observeConversion?:AiRefreshConversionObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
+  const tracked=observeConversion?new Map<string,RefreshPulseTotal>():undefined;
+  // Record only a successful competing action with an unchanged gold
+  // quote that crosses the affordability boundary on that same offer.
+  const beforeBudgetAction=()=>tracked?[...tracked].flatMap(([id,pulse])=>{
+    if(pulse.firstBudgetBlockBy!==null)return [];
+    const row=describeRefreshConversion(state,player,id,pulse,"unfrozen-end");
+    return row.certifiedImmediate&&row.currency==="gold"&&row.purchaseCost!==null?
+      [{id,cost:row.purchaseCost,gold:row.gold}]:[];
+  }):[];
+  const settleBudgetAction=(before:ReturnType<typeof beforeBudgetAction>,action:NonNullable<AiRefreshConversionDiagnostic["firstBudgetBlockBy"]>)=>{
+    for(const {id,cost,gold} of before){
+      const pulse=tracked?.get(id);
+      if(!pulse||pulse.firstBudgetBlockBy!==null||player.gold>=cost||player.gold>=gold)continue;
+      const index=player.shop.findIndex(offer=>offer.instanceId===id);
+      const quote=index>=0?getMinionPurchaseQuote(state,player.id,index):null;
+      if(quote?.currency==="gold"&&quote.cost===cost){
+        pulse.firstBudgetBlockBy=action;
+        pulse.everCertifiedAffordable=true;
+      }
+    }
+  };
+  const buyTracked=(index:number):boolean=>{
+    const id=player.shop[index]?.instanceId;
+    const pulse=id?tracked?.get(id):undefined;
+    const row=pulse&&id?describeRefreshConversion(state,player,id,pulse,"bought"):undefined;
+    const before=beforeBudgetAction();
+    const bought=buyMinion(state,player,index);
+    if(bought&&row&&id){tracked?.delete(id);observeConversion?.(row);}
+    if(bought)settleBudgetAction(before,"other-minion");
+    return bought;
+  };
+  const buyTrackedSpell=(id:string)=>{
+    const before=beforeBudgetAction();
+    const bought=buyTavernSpell(state,player,id);
+    if(bought)settleBudgetAction(before,"spell");
+    return bought;
+  };
+  const upgradeTracked=()=>{
+    const before=beforeBudgetAction();
+    const upgraded=executeAiUpgradeWithPressureObserver(state,player,observeUpgrade);
+    if(upgraded)settleBudgetAction(before,"upgrade");
+    return upgraded;
+  };
+  const observeVisibleOpportunities=()=>{
+    if(!tracked)return;
+    for(const [id,pulse] of tracked){
+      if(!pulse.everCertifiedAffordable){
+        pulse.everCertifiedAffordable=describeRefreshConversion(state,player,id,pulse,"unfrozen-end").certifiedImmediate;
+      }
+    }
+  };
+  const snapshotUnbought=(outcome:AiRefreshConversionDiagnostic["outcome"])=>tracked?
+    [...tracked].map(([id,pulse])=>describeRefreshConversion(state,player,id,pulse,outcome)):[];
   let actions = 0;
   let upgradedThisTurn = false;
   playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
@@ -24697,7 +24798,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       actions,
       0,
     ) &&
-    executeAiUpgradeWithPressureObserver(state,player,observeUpgrade)
+    upgradeTracked()
   ) {
     upgradedThisTurn = true;
     actions += 1;
@@ -24716,12 +24817,14 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   let stoppedCostlessSpellWindow: AiRecruitStopDiagnostic["costlessSpellWindow"] = null;
   let stoppedLowGoldSpellWindow = false;
   while (actions < 50) {
+    observeVisibleOpportunities();
     playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
     actions += sellAiMaturePatientScouts(state, player);
     actions += sellAiLossBonusMinions(state, player);
     if (actions >= 50) {
       break;
     }
+    observeVisibleOpportunities();
     if (
       !upgradedThisTurn &&
       shouldUpgradeAiTavernWithResidual(
@@ -24731,7 +24834,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
         actions,
         refreshes,
       ) &&
-      executeAiUpgradeWithPressureObserver(state,player,observeUpgrade)
+      upgradeTracked()
     ) {
       upgradedThisTurn = true;
       actions += 1;
@@ -24813,7 +24916,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
         (spellCurrency === "health"
           ? 3
           : Math.max(1.5, spellPurchaseCost * 1.7)) &&
-      buyTavernSpell(state, player, spellOffer.instanceId)
+      buyTrackedSpell(spellOffer.instanceId)
     ) {
       actions += 1;
       continue;
@@ -24826,7 +24929,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       if (
         player.board.length >= MAX_BOARD_SIZE &&
         minionCompletesTriple &&
-        buyMinion(state, player, shopIndex)
+        buyTracked(shopIndex)
       ) {
         // Buying the third card resolves the triple atomically and frees its
         // occupied board slots. Do not sell a real warband minion first.
@@ -24851,7 +24954,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
             weakestScore + profile.replacementMargin / 2;
         if (
           shouldBuy &&
-          buyMinion(state, player, shopIndex)
+          buyTracked(shopIndex)
         ) {
           actions += 1;
           continue;
@@ -24864,7 +24967,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
         );
         if (
           magneticShopIndex >= 0 &&
-          buyMinion(state, player, magneticShopIndex)
+          buyTracked(magneticShopIndex)
         ) {
           actions += 1;
           playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
@@ -24873,7 +24976,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
         const certifiedOffer = player.shop[shopIndex];
         if (
           aiReplacementPlan(player, certifiedOffer) !== null &&
-          buyMinion(state, player, shopIndex)
+          buyTracked(shopIndex)
         ) {
           // Secure the offer that passed the margin before selling anything.
           // Sell triggers can fill the hand or otherwise mutate recruit state;
@@ -25027,7 +25130,27 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       player.shop.some((minion) => minion.instanceId === galakrondChainTargetInstanceId);
     if (protectedOffer) shouldRefresh = false;
     if (shouldRefresh) {
-      refreshShop(state, player);
+      if(tracked){
+        const prior=[...tracked].map(([id,pulse])=>({id,pulse,row:describeRefreshConversion(state,player,id,pulse,"refreshed-away")}));
+        const nextPulses=new Map<string,RefreshPulseTotal>();
+        const refreshed=refreshShop(state,player,(id,a,h)=>{
+          const total=nextPulses.get(id)??{pulses:0,attack:0,health:0,everCertifiedAffordable:false,firstBudgetBlockBy:null};
+          total.pulses++;total.attack+=a;total.health+=h;nextPulses.set(id,total);
+        });
+        if(refreshed){
+          for(const {id,pulse,row} of prior){
+            if(row.outcome!=="removed-other"&&player.shop.some(offer=>offer.instanceId===id)){
+              const total=nextPulses.get(id)??{pulses:0,attack:0,health:0,everCertifiedAffordable:false,firstBudgetBlockBy:null};
+              total.pulses+=pulse.pulses;total.attack+=pulse.attack;total.health+=pulse.health;total.everCertifiedAffordable ||= row.everCertifiedAffordable;
+              total.firstBudgetBlockBy ||= row.firstBudgetBlockBy;
+              nextPulses.set(id,total);
+            }else observeConversion?.(row);
+          }
+          tracked.clear();
+          for(const [id,pulse] of nextPulses)tracked.set(id,pulse);
+          observeVisibleOpportunities();
+        }
+      }else refreshShop(state, player);
       refreshes += 1;
       actions += 1;
       continue;
@@ -25159,6 +25282,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     shouldFreeze = true;
   }
   player.frozen = shouldFreeze;
+  for(const row of snapshotUnbought(player.frozen?"frozen-end":"unfrozen-end"))observeConversion?.(row);
   reconcileConditionalMinions(player);
   arrangeAiBoard(player);
   if (observeStop) observeStop(Object.freeze({
@@ -39597,6 +39721,23 @@ export function advanceHeadlessGameWithUpgradePressureDiagnostics(
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       runAiRecruit(current,player,undefined,undefined,undefined,undefined,undefined,undefined,observe);
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Headless-only, on actual AI manual refresh pulses; other spell/hero
+ * refresh sources are deliberately not attributed. */
+export function advanceHeadlessGameWithRefreshConversionDiagnostics(
+  state:GameState,observe:AiRefreshConversionObserver,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player,undefined,undefined,undefined,undefined,undefined,undefined,undefined,observe);
       finishPlayerRecruit(current,player);
     });
   }else if(next.phase==="combat")beginNextRecruit(next);

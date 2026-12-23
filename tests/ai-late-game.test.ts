@@ -25,6 +25,8 @@ import {
   advanceHeadlessGameWithOpenSlotGrowthDiagnostics,
   advanceHeadlessGameWithGrowthReplacementDiagnostics,
   advanceHeadlessGameWithUpgradePressureDiagnostics,
+  advanceHeadlessGameWithRefreshConversionDiagnostics,
+  type AiRefreshConversionDiagnostic,
   gameTransition,
   scoreMinionForAi,
   type BoardMinionInstance,
@@ -561,4 +563,46 @@ test("actual upgrade observer uses own previous completed battle damage and leav
   assert.equal(seen,1);
   assert.deepEqual(measured,advanceHeadlessGame(state));
   assert.equal(JSON.stringify(state),before);
+});
+
+test("actual AI manual refresh pulses close into paid purchases or left-visible outcomes without changing play",()=>{
+  const setup=(strong:boolean)=>{
+    const {state,player}=lateRecruit(0xac818,LIVE_ROSTER_VERSION);
+    for(const seat of state.players)seat.isHuman=false;
+    player.heroPowerId=null;player.trinketIds=[];
+    player.gold=strong?5:4;
+    player.board=plainBodies(strong?7:6,strong?200:4);
+    player.rideTheWindBuffs=[{attack:10,health:10}];
+    state.pool["BG35_123"]=30;
+    return state;
+  };
+  for(const strong of [false,true]){
+    const state=setup(strong);
+    const rows:AiRefreshConversionDiagnostic[]=[];
+    const observed=advanceHeadlessGameWithRefreshConversionDiagnostics(state,row=>rows.push(row));
+    assert.deepEqual(observed,advanceHeadlessGame(state));
+    assert.ok(rows.length>0);
+    assert.ok(rows.every(row=>row.pulseAttack===row.pulses*10&&row.pulseHealth===row.pulses*10));
+    if(strong){
+      assert.ok(rows.some(row=>row.outcome==="refreshed-away"||row.outcome==="unfrozen-end"||row.outcome==="frozen-end"));
+      assert.ok(rows.every(row=>row.outcome!=="bought"));
+    }else{
+      assert.ok(rows.some(row=>row.outcome==="bought"&&row.affordableSafe&&row.certifiedImmediate));
+      assert.ok(observed.players[1].board.some(card=>card.definitionId==="BG35_123"&&card.attack>=16));
+    }
+  }
+});
+
+test("actual competing purchase closes a previously affordable refresh-pulse offer at unchanged quote",()=>{
+  // Tiny deterministic fixture, not a benchmark seed or strength test.
+  const {state,player}=lateRecruit(0xac819,LIVE_ROSTER_VERSION);
+  for(const seat of state.players)seat.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];
+  player.gold=4;player.board=plainBodies(6,4);
+  player.rideTheWindBuffs=[{attack:1,health:1}];
+  state.pool["BG35_123"]=1;state.pool["BG24_715"]=1;
+  const rows:AiRefreshConversionDiagnostic[]=[];
+  const measured=advanceHeadlessGameWithRefreshConversionDiagnostics(state,obs=>rows.push(obs));
+  assert.deepEqual(measured,advanceHeadlessGame(state));
+  assert.ok(rows.some(row=>row.firstBudgetBlockBy==="other-minion"&&row.everCertifiedAffordable&&!row.affordableSafe&&row.purchaseCost===3));
 });

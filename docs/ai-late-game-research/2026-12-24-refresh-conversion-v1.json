@@ -1,0 +1,153 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v67",
+    "poolHash": "0ee226846be34eac9b17988e5dfc65cf4ff66a0a2287aa95c2c49a425589007c",
+    "initialHealth": 40
+  },
+  "startSeed": 98960001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "total": {
+    "offers": 913,
+    "pulses": 1648,
+    "actualPulseStats": 21742,
+    "outcomes": {
+      "bought": 154,
+      "refreshed-away": 314,
+      "unfrozen-end": 294,
+      "frozen-end": 137,
+      "removed-other": 14
+    },
+    "purchasedPulseStats": 4149,
+    "safeCertifiedRefreshAway": 0,
+    "safeCertifiedUnfrozen": 0,
+    "everCertifiedButNotBought": 87,
+    "everCertifiedLaterUnaffordable": 53
+  },
+  "byProfile": {
+    "triple": {
+      "offers": 56,
+      "pulses": 66,
+      "actualPulseStats": 854,
+      "outcomes": {
+        "bought": 12,
+        "refreshed-away": 19,
+        "unfrozen-end": 12,
+        "frozen-end": 13,
+        "removed-other": 0
+      },
+      "purchasedPulseStats": 217,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 4,
+      "everCertifiedLaterUnaffordable": 3
+    },
+    "deathrattle": {
+      "offers": 129,
+      "pulses": 227,
+      "actualPulseStats": 3026,
+      "outcomes": {
+        "bought": 30,
+        "refreshed-away": 29,
+        "unfrozen-end": 42,
+        "frozen-end": 28,
+        "removed-other": 0
+      },
+      "purchasedPulseStats": 901,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 37,
+      "everCertifiedLaterUnaffordable": 28
+    },
+    "balanced": {
+      "offers": 217,
+      "pulses": 352,
+      "actualPulseStats": 4842,
+      "outcomes": {
+        "bought": 38,
+        "refreshed-away": 82,
+        "unfrozen-end": 72,
+        "frozen-end": 24,
+        "removed-other": 1
+      },
+      "purchasedPulseStats": 784,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 17,
+      "everCertifiedLaterUnaffordable": 9
+    },
+    "magnetic": {
+      "offers": 151,
+      "pulses": 336,
+      "actualPulseStats": 4456,
+      "outcomes": {
+        "bought": 36,
+        "refreshed-away": 48,
+        "unfrozen-end": 34,
+        "frozen-end": 31,
+        "removed-other": 2
+      },
+      "purchasedPulseStats": 1209,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 11,
+      "everCertifiedLaterUnaffordable": 5
+    },
+    "powerLevel": {
+      "offers": 32,
+      "pulses": 42,
+      "actualPulseStats": 554,
+      "outcomes": {
+        "bought": 4,
+        "refreshed-away": 9,
+        "unfrozen-end": 15,
+        "frozen-end": 4,
+        "removed-other": 0
+      },
+      "purchasedPulseStats": 92,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 3,
+      "everCertifiedLaterUnaffordable": 3
+    },
+    "tempo": {
+      "offers": 100,
+      "pulses": 123,
+      "actualPulseStats": 1949,
+      "outcomes": {
+        "bought": 10,
+        "refreshed-away": 30,
+        "unfrozen-end": 41,
+        "frozen-end": 10,
+        "removed-other": 9
+      },
+      "purchasedPulseStats": 194,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 0,
+      "everCertifiedLaterUnaffordable": 0
+    },
+    "economy": {
+      "offers": 228,
+      "pulses": 502,
+      "actualPulseStats": 6061,
+      "outcomes": {
+        "bought": 24,
+        "refreshed-away": 97,
+        "unfrozen-end": 78,
+        "frozen-end": 27,
+        "removed-other": 2
+      },
+      "purchasedPulseStats": 752,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 15,
+      "everCertifiedLaterUnaffordable": 5
+    }
+  },
+  "scope": "actual manual AI refresh random persistent stat pulses in round>=6 tier>=3; exact before/after pulse deltas, physical visible offer later bought, refreshed away, frozen/unfrozen end, or removed by another action; purchase certification is baseline heuristic not proof of optimality; purchase is not proof the stats survived until combat; other refresh sources not attributed",
+  "engineSha256": "10dd040503eb24c0e17fa931804fe07ebfab994b84546778a84313cf0dc3b362"
+}

@@ -1,0 +1,201 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v67",
+    "poolHash": "0ee226846be34eac9b17988e5dfc65cf4ff66a0a2287aa95c2c49a425589007c",
+    "initialHealth": 40
+  },
+  "startSeed": 98965001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "total": {
+    "offers": 2056,
+    "pulses": 3903,
+    "actualPulseStats": 52543,
+    "outcomes": {
+      "bought": 233,
+      "refreshed-away": 748,
+      "unfrozen-end": 649,
+      "frozen-end": 391,
+      "removed-other": 35
+    },
+    "purchasedPulseStats": 6438,
+    "safeCertifiedRefreshAway": 0,
+    "safeCertifiedUnfrozen": 0,
+    "everCertifiedButNotBought": 114,
+    "everCertifiedLaterUnaffordable": 90,
+    "firstBudgetBlockNotBought": {
+      "other-minion": 76,
+      "spell": 11,
+      "upgrade": 0,
+      "unknown": 27
+    }
+  },
+  "byProfile": {
+    "deathrattle": {
+      "offers": 162,
+      "pulses": 254,
+      "actualPulseStats": 3093,
+      "outcomes": {
+        "bought": 32,
+        "refreshed-away": 61,
+        "unfrozen-end": 53,
+        "frozen-end": 14,
+        "removed-other": 2
+      },
+      "purchasedPulseStats": 747,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 12,
+      "everCertifiedLaterUnaffordable": 8,
+      "firstBudgetBlockNotBought": {
+        "other-minion": 5,
+        "spell": 1,
+        "upgrade": 0,
+        "unknown": 6
+      }
+    },
+    "magnetic": {
+      "offers": 243,
+      "pulses": 341,
+      "actualPulseStats": 4661,
+      "outcomes": {
+        "bought": 22,
+        "refreshed-away": 105,
+        "unfrozen-end": 79,
+        "frozen-end": 30,
+        "removed-other": 7
+      },
+      "purchasedPulseStats": 460,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 6,
+      "everCertifiedLaterUnaffordable": 6,
+      "firstBudgetBlockNotBought": {
+        "other-minion": 4,
+        "spell": 2,
+        "upgrade": 0,
+        "unknown": 0
+      }
+    },
+    "balanced": {
+      "offers": 543,
+      "pulses": 1347,
+      "actualPulseStats": 18565,
+      "outcomes": {
+        "bought": 43,
+        "refreshed-away": 172,
+        "unfrozen-end": 183,
+        "frozen-end": 135,
+        "removed-other": 10
+      },
+      "purchasedPulseStats": 1349,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 40,
+      "everCertifiedLaterUnaffordable": 32,
+      "firstBudgetBlockNotBought": {
+        "other-minion": 27,
+        "spell": 4,
+        "upgrade": 0,
+        "unknown": 9
+      }
+    },
+    "powerLevel": {
+      "offers": 307,
+      "pulses": 587,
+      "actualPulseStats": 7559,
+      "outcomes": {
+        "bought": 44,
+        "refreshed-away": 84,
+        "unfrozen-end": 117,
+        "frozen-end": 59,
+        "removed-other": 3
+      },
+      "purchasedPulseStats": 1298,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 20,
+      "everCertifiedLaterUnaffordable": 13,
+      "firstBudgetBlockNotBought": {
+        "other-minion": 14,
+        "spell": 2,
+        "upgrade": 0,
+        "unknown": 4
+      }
+    },
+    "tempo": {
+      "offers": 310,
+      "pulses": 617,
+      "actualPulseStats": 8462,
+      "outcomes": {
+        "bought": 43,
+        "refreshed-away": 113,
+        "unfrozen-end": 67,
+        "frozen-end": 77,
+        "removed-other": 10
+      },
+      "purchasedPulseStats": 1432,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 23,
+      "everCertifiedLaterUnaffordable": 19,
+      "firstBudgetBlockNotBought": {
+        "other-minion": 15,
+        "spell": 2,
+        "upgrade": 0,
+        "unknown": 6
+      }
+    },
+    "economy": {
+      "offers": 341,
+      "pulses": 590,
+      "actualPulseStats": 7954,
+      "outcomes": {
+        "bought": 35,
+        "refreshed-away": 143,
+        "unfrozen-end": 101,
+        "frozen-end": 60,
+        "removed-other": 2
+      },
+      "purchasedPulseStats": 907,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 8,
+      "everCertifiedLaterUnaffordable": 8,
+      "firstBudgetBlockNotBought": {
+        "other-minion": 7,
+        "spell": 0,
+        "upgrade": 0,
+        "unknown": 1
+      }
+    },
+    "triple": {
+      "offers": 150,
+      "pulses": 167,
+      "actualPulseStats": 2249,
+      "outcomes": {
+        "bought": 14,
+        "refreshed-away": 70,
+        "unfrozen-end": 49,
+        "frozen-end": 16,
+        "removed-other": 1
+      },
+      "purchasedPulseStats": 245,
+      "safeCertifiedRefreshAway": 0,
+      "safeCertifiedUnfrozen": 0,
+      "everCertifiedButNotBought": 5,
+      "everCertifiedLaterUnaffordable": 4,
+      "firstBudgetBlockNotBought": {
+        "other-minion": 4,
+        "spell": 0,
+        "upgrade": 0,
+        "unknown": 1
+      }
+    }
+  },
+  "scope": "actual manual AI refresh random persistent stat pulses in round>=6 tier>=3; exact before/after pulse deltas, physical visible offer later bought, refreshed away, frozen/unfrozen end, or removed by another action; purchase certification is baseline heuristic not proof of optimality; purchase is not proof the stats survived until combat; other refresh sources not attributed; first budget block requires actual successful competing action and unchanged gold quote above remaining gold on same still-visible offer; event may precede recovery, not a value judgment",
+  "engineSha256": "fcfa1325b5e1425fbcbdfce6d0a99dc3a7761027bae02ad730ab647ba54b03c7"
+}
