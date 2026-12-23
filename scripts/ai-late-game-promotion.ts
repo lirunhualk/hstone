@@ -1,7 +1,7 @@
 // Pure, conservative proposal gate. Passing does not modify the live policy;
 // it is necessary (not sufficient) evidence for explicit review and release.
 import { AI_STRATEGY_PROFILES, type AiPolicyGeneration } from "../lib/game/ai.ts";
-import type { AiLateGameBenchmarkReport } from "./benchmark-ai-late-game.ts";
+import { aiLateGamePoolIdentity, AI_LATE_GAME_PRODUCTION_MODE, type AiLateGameBenchmarkReport } from "./benchmark-ai-late-game.ts";
 
 export const AI_LATE_GAME_PROMOTION_GATE = Object.freeze({
   minimumSeeds: 100,
@@ -17,8 +17,17 @@ export function assessAiLateGamePromotion(
 ): { passed: boolean; reasons: string[] } {
   const reasons: string[] = [];
   const thresholds = AI_LATE_GAME_PROMOTION_GATE;
-  if (report.method !== "mixed-lobby-mirrored-generations-v2") {
-    reasons.push("require seed-clustered profile report v2");
+  if (report.method !== "mixed-lobby-mirrored-generations-v3") {
+    reasons.push("require seed-clustered production profile report v3");
+  }
+  const expectedRules = aiLateGamePoolIdentity(AI_LATE_GAME_PRODUCTION_MODE);
+  if (!report.rules || Object.entries(expectedRules).some(([key, value]) =>
+    report.rules[key as keyof typeof expectedRules] !== value)) {
+    reasons.push("require the current production Frostlamp rules and pool identity");
+  }
+  if (!/^[a-f0-9]{40}$/.test(report.source?.revision ?? "") ||
+      !/^[a-f0-9]{64}$/.test(report.source?.evaluatorSha256 ?? "")) {
+    reasons.push("require source revision and evaluator digest");
   }
   if (report.baseline !== expectedBaseline || report.candidate === report.baseline) {
     reasons.push("candidate must be distinct and baseline must be the current policy");
@@ -48,6 +57,13 @@ export function assessAiLateGamePromotion(
     }
   }
   for (const profile of AI_STRATEGY_PROFILES) {
+    const exposure = report.exposure?.[profile.id];
+    if (!exposure || !Number.isSafeInteger(exposure.comparedRecruitTurns) ||
+        !Number.isSafeInteger(exposure.divergentRecruitTurns) ||
+        exposure.divergentRecruitTurns <= 0 ||
+        exposure.divergentRecruitTurns > exposure.comparedRecruitTurns) {
+      reasons.push(`${profile.id} has no demonstrated candidate transition divergence`);
+    }
     const summary = report.byProfile[profile.id];
     if (!validSummary(summary) || summary.mean > thresholds.maxProfilePlacementDelta ||
       summary.confidence95[1] > thresholds.maxProfilePlacementUpper95) {

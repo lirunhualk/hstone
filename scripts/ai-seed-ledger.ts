@@ -240,6 +240,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 96_100_200,
       retirementReason: "completed-development-or-validation-screen-no-production-promotion",
     }),
+    Object.freeze({
+      id: "late-game-frostlamp-calibration-98120001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 98_120_001,
+      endSeed: 98_120_024,
+      retirementReason: "production-mode-v3-calibration-not-independent-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

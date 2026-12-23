@@ -91,6 +91,8 @@ import {
   getAiStrategyProfile,
   shouldAiUpgrade,
   usesLateGameAiPolicy,
+  withAiPolicyGenerationOverrides,
+  type AiPolicyGeneration,
 } from "./ai.ts";
 import {
   AI_RESIDUAL_CONTEXT_VERSION,
@@ -38015,7 +38017,13 @@ function finishPlayerRecruit(state: GameState, player: PlayerState): void {
   flushPendingSystemSpells(state, player);
 }
 
-function endTurn(state: GameState): void {
+function endTurn(
+  state: GameState,
+  recruitPlayer: (state: GameState, player: PlayerState) => void = (current, player) => {
+    runAiRecruit(current, player);
+    finishPlayerRecruit(current, player);
+  },
+): void {
   const human = humanPlayer(state);
   if (human.isHuman && human.alive) {
     finishPlayerRecruit(state, human);
@@ -38025,8 +38033,7 @@ function endTurn(state: GameState): void {
   );
   shuffleInPlace(state, aiPlayers);
   for (const player of aiPlayers) {
-    runAiRecruit(state, player);
-    finishPlayerRecruit(state, player);
+    recruitPlayer(state, player);
   }
   finishRecruitCombat(state);
 }
@@ -39045,6 +39052,52 @@ export function advanceHeadlessGame(state: GameState): GameState {
   return next;
 }
 
+/**
+ * Benchmark-only counterfactual comparison of each candidate seat's authentic
+ * recruit turn against the baseline on an identical pre-turn state. The
+ * alternate transition is discarded; neither policy sees its output.
+ * A different state means a real executed transition changed, not merely a
+ * different heuristic score. The normal simulation never executes this path.
+ */
+export function advanceHeadlessGameWithPolicyComparison(
+  state: GameState,
+  modes: ReadonlyMap<PlayerId, AiPolicyGeneration>,
+  candidateSeats: ReadonlySet<PlayerId>,
+  baseline: AiPolicyGeneration,
+  onCompared: (playerId: PlayerId, diverged: boolean) => void,
+): GameState {
+  assertHeadlessInvariant(state, "input");
+  const next = cloneState(state);
+  if (next.phase === "recruit") {
+    endTurn(next, (current, player) => {
+      const compare = current.round >= 4 && candidateSeats.has(player.id);
+      let reference: GameState | undefined;
+      if (compare) {
+        reference = cloneState(current);
+        const alternateModes = new Map(modes);
+        alternateModes.set(player.id, baseline);
+        const alternatePlayer = reference.players.find((seat) => seat.id === player.id)!;
+        const alternateState = reference;
+        withAiPolicyGenerationOverrides(alternateModes, () => {
+          runAiRecruit(alternateState, alternatePlayer);
+          finishPlayerRecruit(alternateState, alternatePlayer);
+        });
+      }
+      withAiPolicyGenerationOverrides(modes, () => {
+        runAiRecruit(current, player);
+        finishPlayerRecruit(current, player);
+      });
+      if (reference) {
+        onCompared(player.id, JSON.stringify(reference) !== JSON.stringify(current));
+      }
+    });
+  } else if (next.phase === "combat") {
+    withAiPolicyGenerationOverrides(modes, () => beginNextRecruit(next));
+  }
+  assertHeadlessInvariant(next, "output");
+  return next;
+}
+
 /** Private-to-the-harness continuation, never part of a model observation. */
 export interface HeadlessRecruitContinuation {
   readonly round: number;
@@ -39461,8 +39514,9 @@ export function createLobbyGame(
 export function createHeadlessLobbyGame(
   seed?: number,
   initialHealth = DEFAULT_INITIAL_HEALTH,
+  season?: GameState["season"],
 ): GameState {
-  const state = createLobbyGame(seed, initialHealth);
+  const state = createLobbyGame(seed, initialHealth, season);
   const offer = state.pendingInteraction;
   if (
     offer?.kind !== "heroChoice" ||

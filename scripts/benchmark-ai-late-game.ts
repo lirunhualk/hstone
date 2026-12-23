@@ -1,10 +1,19 @@
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { readFileSync, readdirSync } from "node:fs";
+import { DEFAULT_INITIAL_HEALTH } from "../lib/game/setup.ts";
+import { CURRENT_ROSTER_VERSION, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { tavernSpellDefinitionsForSeason } from "../lib/game/tavern-spells.ts";
+import { FROSTLAMP_SEASON_ID } from "../lib/game/frostlamp-season.ts";
 import { availableParallelism } from "node:os";
 import { pathToFileURL } from "node:url";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 
 import {
   advanceHeadlessGame,
+  advanceHeadlessGameWithPolicyComparison,
   createHeadlessGame,
+  createHeadlessLobbyGame,
   type GameState,
 } from "../lib/game/engine.ts";
 import {
@@ -27,7 +36,39 @@ import { assessAiLateGamePromotion } from "./ai-late-game-promotion.ts";
  * player id, which cancels seat and profile effects.
  */
 export const AI_LATE_GAME_BENCHMARK_METHOD =
-  "mixed-lobby-mirrored-generations-v2";
+  "mixed-lobby-mirrored-generations-v3";
+
+export type AiLateGameMode = "neutral" | "frostlamp";
+export const AI_LATE_GAME_PRODUCTION_MODE: AiLateGameMode = "frostlamp";
+
+export function createAiLateGameBenchmarkGame(mode: AiLateGameMode, seed: number): GameState {
+  if (mode === "frostlamp") return createHeadlessLobbyGame(seed, DEFAULT_INITIAL_HEALTH, FROSTLAMP_SEASON_ID);
+  if (mode === "neutral") return createHeadlessGame(seed, DEFAULT_INITIAL_HEALTH);
+  throw new Error(`unknown late-game benchmark mode ${String(mode)}`);
+}
+
+export function aiLateGamePoolIdentity(mode: AiLateGameMode) {
+  const season = mode === "frostlamp" ? FROSTLAMP_SEASON_ID : undefined;
+  const poolHash = createHash("sha256").update(JSON.stringify({
+    minions: minionDefinitionsForSeason(season),
+    spells: tavernSpellDefinitionsForSeason(season),
+  })).digest("hex");
+  return { mode, season: season ?? null, rosterVersion: CURRENT_ROSTER_VERSION, poolHash, initialHealth: DEFAULT_INITIAL_HEALTH };
+}
+
+function sourceIdentity() {
+  const root = new URL("../lib/game/", import.meta.url);
+  const files = readdirSync(root, { recursive: true, encoding: "utf8" })
+    .filter((file) => /\.(ts|json)$/.test(file)).sort();
+  const hash = createHash("sha256");
+  for (const file of files) hash.update(file).update("\0").update(readFileSync(new URL(file, root)));
+  for (const file of ["benchmark-ai-late-game.ts", "ai-late-game-promotion.ts"]) {
+    hash.update(file).update("\0").update(readFileSync(new URL(file, import.meta.url)));
+  }
+  let revision = "unknown";
+  try { revision = execFileSync("git", ["rev-parse", "HEAD"], { cwd: new URL("..", import.meta.url), encoding: "utf8" }).trim(); } catch { /* source digest is still available */ }
+  return { revision, evaluatorSha256: hash.digest("hex") };
+}
 
 const PLAYER_IDS = Array.from({ length: 8 }, (_, index) => `player-${index}`);
 const LATE_ROUND = 10;
@@ -39,6 +80,7 @@ export interface AiLateGameBenchmarkOptions {
   readonly candidate: AiPolicyGeneration;
   readonly baseline: AiPolicyGeneration;
   readonly workers?: number;
+  readonly mode?: AiLateGameMode;
 }
 
 interface LateGameDiagnostics {
@@ -51,7 +93,14 @@ interface LateGameDiagnostics {
   boardStats: number;
 }
 
+export interface AiDecisionExposure {
+  comparedRecruitTurns: number;
+  divergentRecruitTurns: number;
+}
+
 export interface AiLateGameSeedResult {
+  readonly mode: AiLateGameMode;
+  readonly exposure: Readonly<Partial<Record<AiStrategyId, AiDecisionExposure>>>;
   readonly seed: number;
   readonly completedGames: number;
   readonly truncatedGames: number;
@@ -89,6 +138,8 @@ export function runAiLateGameSeed(
     candidate: emptyDiagnostics(),
     baseline: emptyDiagnostics(),
   };
+  const mode = options.mode ?? "neutral";
+  const exposure: Partial<Record<AiStrategyId, AiDecisionExposure>> = {};
   let completedGames = 0;
   let truncatedGames = 0;
   for (const arrangement of [0, 1]) {
@@ -96,12 +147,21 @@ export function runAiLateGameSeed(
       [playerId, generationFor(options, arrangement, index)] as const));
     const roleOf = (playerId: string) =>
       PLAYER_IDS.indexOf(playerId) % 2 === arrangement ? "candidate" : "baseline";
-    const state = withAiPolicyGenerationOverrides(modes, () => {
-      let current: GameState = createHeadlessGame(seed);
+    const state = (() => {
+      let current: GameState = withAiPolicyGenerationOverrides(modes,
+        () => createAiLateGameBenchmarkGame(mode, seed));
+      const candidateSeats = new Set(PLAYER_IDS.filter((id) => roleOf(id) === "candidate"));
       const previousBoards = new Map<string, string>();
       while (current.phase !== "gameOver" && current.round <= options.maxRounds) {
         const before = current;
-        current = advanceHeadlessGame(current);
+        current = mode === "frostlamp"
+          ? advanceHeadlessGameWithPolicyComparison(current, modes, candidateSeats, options.baseline, (id, diverged) => {
+            const profile = getAiStrategyProfile(id).id;
+            const bucket = exposure[profile] ??= { comparedRecruitTurns: 0, divergentRecruitTurns: 0 };
+            bucket.comparedRecruitTurns += 1;
+            bucket.divergentRecruitTurns += Number(diverged);
+          })
+          : withAiPolicyGenerationOverrides(modes, () => advanceHeadlessGame(current));
         if (before.phase !== "recruit") continue;
         for (const player of current.players) {
           const wasAlive = before.players.find((candidate) =>
@@ -127,7 +187,7 @@ export function runAiLateGameSeed(
         }
       }
       return current;
-    });
+    })();
     if (state.phase === "gameOver") {
       completedGames += 1;
     } else {
@@ -141,7 +201,7 @@ export function runAiLateGameSeed(
     }
     placements.push(result);
   }
-  return { seed, completedGames, truncatedGames, placements, diagnostics };
+  return { seed, mode, exposure, completedGames, truncatedGames, placements, diagnostics };
 }
 
 interface PairedSummary {
@@ -187,6 +247,9 @@ function lateGameSummary(value: LateGameDiagnostics): AiLateGameSummary {
 export interface AiLateGameBenchmarkReport {
   readonly method: typeof AI_LATE_GAME_BENCHMARK_METHOD;
   readonly policyVersion: string;
+  readonly rules: ReturnType<typeof aiLateGamePoolIdentity>;
+  readonly source: ReturnType<typeof sourceIdentity>;
+  readonly exposure: Readonly<Partial<Record<AiStrategyId, AiDecisionExposure>>>;
   readonly candidate: AiPolicyGeneration;
   readonly baseline: AiPolicyGeneration;
   readonly startSeed: number;
@@ -205,12 +268,22 @@ export function summarizeAiLateGameBenchmark(
   options: AiLateGameBenchmarkOptions,
   results: readonly AiLateGameSeedResult[],
 ): AiLateGameBenchmarkReport {
+  const mode = options.mode ?? "neutral";
+  if (results.some((result) => result.mode !== mode)) throw new Error("cannot pool results from different rulesets");
+  const exposure: Partial<Record<AiStrategyId, AiDecisionExposure>> = {};
   const placementDeltas: number[] = [];
   const topFourDeltas: number[] = [];
   const winDeltas: number[] = [];
   const profileDeltas = new Map<AiStrategyId, number[]>();
   const totals = { candidate: emptyDiagnostics(), baseline: emptyDiagnostics() };
   for (const result of results) {
+    for (const profile of AI_STRATEGY_PROFILES) {
+      const observed = result.exposure[profile.id];
+      if (!observed) continue;
+      const aggregate = exposure[profile.id] ??= { comparedRecruitTurns: 0, divergentRecruitTurns: 0 };
+      aggregate.comparedRecruitTurns += observed.comparedRecruitTurns;
+      aggregate.divergentRecruitTurns += observed.divergentRecruitTurns;
+    }
     let placement = 0;
     let topFour = 0;
     let wins = 0;
@@ -254,6 +327,9 @@ export function summarizeAiLateGameBenchmark(
   return {
     method: AI_LATE_GAME_BENCHMARK_METHOD,
     policyVersion: AI_POLICY_VERSION,
+    rules: aiLateGamePoolIdentity(mode),
+    source: sourceIdentity(),
+    exposure,
     candidate: options.candidate,
     baseline: options.baseline,
     startSeed: options.startSeed,
@@ -281,6 +357,7 @@ function validateOptions(options: AiLateGameBenchmarkOptions): void {
       throw new Error(`${label} must be a positive integer`);
     }
   }
+  if (options.mode !== undefined && options.mode !== "neutral" && options.mode !== "frostlamp") throw new Error("unknown late-game benchmark mode");
   for (const generation of [options.candidate, options.baseline]) {
     if (generation !== "composition-v5" && generation !== "late-game-v6") {
       throw new Error(`unknown AI policy generation ${String(generation)}`);
@@ -294,6 +371,7 @@ export async function runAiLateGameBenchmark(
   onProgress?: (done: number, total: number) => void,
 ): Promise<AiLateGameBenchmarkReport> {
   validateOptions(options);
+  const sourceBefore = sourceIdentity();
   const seeds = Array.from({ length: options.seeds }, (_, index) =>
     options.startSeed + index);
   const workerCount = Math.max(1, Math.min(options.workers ?? 1, seeds.length));
@@ -328,7 +406,14 @@ export async function runAiLateGameBenchmark(
       })));
   }
   results.sort((left, right) => left.seed - right.seed);
-  return summarizeAiLateGameBenchmark(options, results);
+  const report = summarizeAiLateGameBenchmark(options, results);
+  if (sourceBefore.revision !== report.source.revision || sourceBefore.evaluatorSha256 !== report.source.evaluatorSha256) {
+    throw new Error("benchmark source changed during evaluation");
+  }
+  if (results.length !== seeds.length || results.some((result, index) => result.seed !== seeds[index])) {
+    throw new Error("benchmark did not return the complete unique seed schedule");
+  }
+  return report;
 }
 
 function parseArguments(argv: readonly string[]): AiLateGameBenchmarkOptions {
@@ -338,6 +423,7 @@ function parseArguments(argv: readonly string[]): AiLateGameBenchmarkOptions {
   };
   return {
     seeds: Number(value("seeds") ?? 40),
+    mode: (value("mode") ?? AI_LATE_GAME_PRODUCTION_MODE) as AiLateGameMode,
     // The v6 rollout consumed 94_000_001-94_600_040 and 95_000_001-95_000_200.
     startSeed: Number(value("start-seed") ?? 98_000_001),
     maxRounds: Number(value("max-rounds") ?? 40),

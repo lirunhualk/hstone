@@ -3,6 +3,8 @@ import test from "node:test";
 
 import {
   AI_LATE_GAME_BENCHMARK_METHOD,
+  aiLateGamePoolIdentity,
+  createAiLateGameBenchmarkGame,
   runAiLateGameBenchmark,
   runAiLateGameSeed,
   summarizeAiLateGameBenchmark,
@@ -11,6 +13,9 @@ import {
   type AiLateGameBenchmarkReport,
 } from "../scripts/benchmark-ai-late-game.ts";
 
+import { advanceHeadlessGame, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
+import { withAiPolicyGenerationOverrides } from "../lib/game/ai.ts";
+import { FROSTLAMP_SEASON_ID, FROSTLAMP_KINDLING_SPELL_ID } from "../lib/game/frostlamp-season.ts";
 import { assessAiLateGamePromotion } from "../scripts/ai-late-game-promotion.ts";
 
 const OPTIONS: AiLateGameBenchmarkOptions = {
@@ -75,7 +80,7 @@ test("a candidate that always takes the top four reports negative placement", ()
     ),
   );
   const result: AiLateGameSeedResult = {
-    seed: 1,
+    seed: 1, mode: "neutral", exposure: {},
     completedGames: 2,
     truncatedGames: 0,
     placements,
@@ -104,7 +109,7 @@ test("protected seed intervals are refused before any game runs", async () => {
   );
 });
 
-test("promotion gate accepts only an adequately sized, complete, noninferior v2 report", () => {
+test("promotion gate accepts only an adequately sized, complete, noninferior production v3 report", () => {
   // Synthetic report, not an empirical strength claim.
   const placement = { samples: 200, mean: -0.12, confidence95: [-0.20, -0.04] as const };
   const rate = { samples: 200, mean: 0.01, confidence95: [-0.015, 0.035] as const };
@@ -118,6 +123,11 @@ test("promotion gate accepts only an adequately sized, complete, noninferior v2 
   };
   const report: AiLateGameBenchmarkReport = {
     method: AI_LATE_GAME_BENCHMARK_METHOD, policyVersion: "fixture",
+    rules: aiLateGamePoolIdentity("frostlamp"),
+    source: { revision: "a".repeat(40), evaluatorSha256: "b".repeat(64) },
+    exposure: Object.fromEntries(Object.keys(byProfile).map((profile) =>
+      [profile, { comparedRecruitTurns: 100, divergentRecruitTurns: 10 }])),
+
     candidate: "late-game-v6", baseline: "composition-v5",
     startSeed: 99_000_001, seeds: 200, games: 400, truncatedGames: 0,
     placementDelta: placement, topFourRateDelta: rate, winRateDelta: rate, byProfile,
@@ -128,6 +138,8 @@ test("promotion gate accepts only an adequately sized, complete, noninferior v2 
   assert.equal(assessAiLateGamePromotion({ ...report, truncatedGames: 1 }, "composition-v5").passed, false);
   assert.equal(assessAiLateGamePromotion({ ...report, seeds: 10, games: 20 }, "composition-v5").passed, false);
   assert.equal(assessAiLateGamePromotion(report, "late-game-v6").passed, false);
+  assert.equal(assessAiLateGamePromotion({ ...report, rules: aiLateGamePoolIdentity("neutral") }, "composition-v5").passed, false);
+  assert.equal(assessAiLateGamePromotion({ ...report, exposure: {} }, "composition-v5").passed, false);
   assert.equal(assessAiLateGamePromotion({ ...report, placementDelta: {
     ...placement, mean: -0.01, confidence95: [-0.10, 0.08],
   } }, "composition-v5").passed, false);
@@ -141,7 +153,7 @@ test("promotion gate accepts only an adequately sized, complete, noninferior v2 
 
 test("two balanced seats in one seed do not inflate the profile sample count", () => {
   const fixtures = [0, 1].map((i) => ({
-    seed: i + 1, completedGames: 2, truncatedGames: 0,
+    seed: i + 1, mode: "neutral" as const, exposure: {}, completedGames: 2, truncatedGames: 0,
     placements: [
       { "player-0": 1, "player-1": 8, "player-2": 2, "player-3": 3, "player-4": 4, "player-5": 5, "player-6": 6, "player-7": 7 },
       { "player-0": 8, "player-1": 1, "player-2": 2, "player-3": 3, "player-4": 4, "player-5": 5, "player-6": 6, "player-7": 7 },
@@ -152,4 +164,57 @@ test("two balanced seats in one seed do not inflate the profile sample count", (
   assert.equal(report.byProfile.balanced.samples, 2);
   assert.equal(report.byProfile.balanced.mean, -7);
   assert.deepEqual(report.byProfile.balanced.confidence95, [-7, -7]);
+});
+
+
+test("production lane matches the browser Frostlamp lobby and preserves the legacy default", () => {
+  const seed = 98_101_001;
+  const interactive = createLobbyGame(seed, undefined, FROSTLAMP_SEASON_ID);
+  const offer = interactive.pendingInteraction;
+  assert.ok(offer?.kind === "heroChoice");
+  for (const player of interactive.players) player.isHuman = false;
+  const expected = gameReducer(interactive, {
+    type: "RESOLVE_INTERACTION",
+    interactionId: offer.interactionId,
+    optionInstanceId: offer.optionIds[0],
+  });
+  const actual = createAiLateGameBenchmarkGame("frostlamp", seed);
+  assert.deepEqual(actual, expected);
+  assert.ok(actual.lobbySystemsEnabled && actual.systemEventId);
+  assert.equal(actual.players.every((player) => !player.isHuman && player.heroId), true);
+  assert.equal(new Set(actual.players.map((player) => player.heroId)).size, 8);
+  assert.notEqual(aiLateGamePoolIdentity("frostlamp").poolHash, aiLateGamePoolIdentity("neutral").poolHash);
+  const neutral = createAiLateGameBenchmarkGame("neutral", seed);
+  assert.equal(neutral.season, undefined);
+  assert.ok(!neutral.lobbySystemsEnabled);
+  assert.ok(Object.hasOwn(actual.spellPool, FROSTLAMP_KINDLING_SPELL_ID));
+  assert.ok(!Object.hasOwn(neutral.spellPool, FROSTLAMP_KINDLING_SPELL_ID));
+  let current = actual;
+  while (current.round < 7 && current.phase !== "gameOver") {
+    current = advanceHeadlessGame(current);
+    if (current.phase === "recruit" && [4, 7].includes(current.round)) {
+      assert.ok(current.players.some((player) => player.alive &&
+        player.hand.some((card) => card.definitionId === FROSTLAMP_KINDLING_SPELL_ID)));
+    }
+  }
+  assert.equal(current.round, 7);
+});
+
+test("comparison lane preserves exact production state; identical policy never diverges", () => {
+  let current = createAiLateGameBenchmarkGame("frostlamp", 98_101_002);
+  const modes = new Map(current.players.map((player) => [player.id, "late-game-v6" as const]));
+  const seats = new Set(current.players.map((player) => player.id));
+  let compared = 0;
+  while (current.round <= 7 && current.phase !== "gameOver") {
+    const before = JSON.stringify(current);
+    const ordinary = withAiPolicyGenerationOverrides(modes, () => advanceHeadlessGame(current));
+    const measured = advanceHeadlessGameWithPolicyComparison(current, modes, seats, "late-game-v6", (_, diverged) => {
+      compared += 1;
+      assert.equal(diverged, false);
+    });
+    assert.equal(JSON.stringify(current), before);
+    assert.deepEqual(measured, ordinary);
+    current = measured;
+  }
+  assert.ok(compared > 0);
 });
