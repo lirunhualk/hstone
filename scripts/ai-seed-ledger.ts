@@ -926,6 +926,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 99430006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v76-realizable-spell-engines-99450001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 99450001,
+      endSeed: 99450048,
+      retirementReason: "completed-development-rejected",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "purpose": "development-only composition spell engine candidate; no promotion without independent holdout",
+  "cardTree": "a3de30a29a9a57a828fa47910ffb59bfd17fdee7",
+  "baseRemoteCommit": "0b4074c4894e8e3294e135c359eba95b5897495b",
+  "poolHash": "996f669f760dd383657186662ea1988504c70fd8c77a94647a30f3d79bb4439b",
+  "baseline": "late-game-v6",
+  "mode": "frostlamp",
+  "maxRounds": 60,
+  "candidate": "realizable-spell-engines-v7",
+  "publicGate": {
+    "minTier": 4,
+    "directHeldSpellWhitelist": [
+      "fortify",
+      "pointy-arrow",
+      "tavern-dish-banana",
+      "shiny-ring",
+      "might-of-stormwind"
+    ],
+    "totalSpellCap": 3,
+    "triggerCredit": 0.5,
+    "avoidDuplicate": "exclude existing Frostlamp trigger projection and delayed army/combat, no portrait bonus",
+    "generated": "only direct single-effect gainTavernSpell without attachments, actual hand space, ordinary/golden fixed count, cap remaining"
+  },
+  "development": {
+    "startSeed": 99450001,
+    "seeds": 48,
+    "completeGames": 96,
+    "truncatedGames": 0,
+    "eachProfileActualRecruitDivergence": true,
+    "maximumMeanPlacementDelta": -0.05,
+    "minimumTopFourAndWinDelta": 0,
+    "maximumEachProfileMeanPlacementDelta": 0.1
+  },
+  "formalHoldout": {
+    "startSeed": 99460001,
+    "seeds": 200,
+    "gate": "existing assessAiLateGamePromotion + actual recruit divergence across all seven profiles, source revision and exact frozen evaluator; no post-development tuning"
+  },
+  "safety": "no hidden future draws, RNG, purchases, extra health risk or modified rules; exact current physical board, known visible held spells and guaranteed direct battlecry supply; no credit for invalid/no legal target; half value conservative relative to prior baseline.",
+  "files": [
+    {
+      "path": "lib/game/ai.ts",
+      "baseSha256": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+      "candidateSha256": "d27b0a4c59c332c38aafa1dde084b9edbe9e401a9070f1c60399832be4faae5a",
+      "unifiedDiff": "--- a/lib/game/ai.ts\n+++ b/lib/game/ai.ts\n@@ -21,7 +21,7 @@\n  * previous generation stays reachable only through scoped headless overrides\n  * so mixed-lobby benchmarks can compare both under identical rules.\n  */\n-export type AiPolicyGeneration = \"composition-v5\" | \"late-game-v6\";\n+export type AiPolicyGeneration = \"composition-v5\" | \"late-game-v6\" | \"realizable-spell-engines-v7\";\n \n export const AI_LIVE_POLICY_GENERATION: AiPolicyGeneration = \"late-game-v6\";\n \n@@ -324,7 +324,7 @@\n     if (!/^player-[0-7]$/.test(playerId)) {\n       throw new Error(`AI policy generation override has unknown seat ${playerId}`);\n     }\n-    if (generation !== \"composition-v5\" && generation !== \"late-game-v6\") {\n+    if (generation !== \"composition-v5\" && generation !== \"late-game-v6\" && generation !== \"realizable-spell-engines-v7\") {\n       throw new Error(\n         `${playerId} has unknown AI policy generation ${String(generation)}`,\n       );\n@@ -358,7 +358,7 @@\n \n /** True when the seat runs the late-game slot and curve logic. */\n export function usesLateGameAiPolicy(playerId: PlayerId): boolean {\n-  return getAiPolicyGeneration(playerId) === \"late-game-v6\";\n+  return getAiPolicyGeneration(playerId) !== \"composition-v5\";\n }\n \n /**\n"
+    },
+    {
+      "path": "lib/game/engine.ts",
+      "baseSha256": "802676609e49b91d52f8298b603dfc4adea053396ee608f7179b8bff832d0d42",
+      "candidateSha256": "710a3a395b6a02b265ad3c30060cfbe35b2c863e51ce1714c0adc94bf687bd00",
+      "unifiedDiff": "--- a/lib/game/engine.ts\n+++ b/lib/game/engine.ts\n@@ -4233,6 +4233,7 @@\n   switch(generation){\n     case \"composition-v5\":\n     case \"late-game-v6\":\n+    case \"realizable-spell-engines-v7\":\n       return getTrinketAiScore(state,player,definition);\n   }\n }\n"
+    },
+    {
+      "path": "lib/game/ai-composition.ts",
+      "baseSha256": "7ca2396499f8ed1797a00ac82b439875699a7f1f6c8aac3c7e9fc054a1e7c4d1",
+      "candidateSha256": "3c51932e1062ad6020da4be1d0b7f0e7642e1ee3c2fd9f2ac91d368a73765b1f",
+      "unifiedDiff": "--- a/lib/game/ai-composition.ts\n+++ b/lib/game/ai-composition.ts\n@@ -1,4 +1,4 @@\n-import { getAiStrategyProfile } from \"./ai.ts\";\n+import { getAiPolicyGeneration, getAiStrategyProfile } from \"./ai.ts\";\n import { getMinionDefinition, TRIBE_NAMES } from \"./content.ts\";\n import { FROSTLAMP_KINDLING_SPELL_ID } from \"./frostlamp-season.ts\";\n import { getTrinketDefinition } from \"./lobby-systems.ts\";\n@@ -166,6 +166,45 @@\n   return value * extra;\n }\n \n+/** Only direct freely castable stat spells with legal own-board targets.\n+ * No discovery, refresh, shop purchase, stochastic result or future offer. */\n+const GUARANTEED_TRIGGER_SPELLS = new Set([\n+  \"tavern-spell-fortify\", \"tavern-spell-pointy-arrow\",\n+  \"tavern-spell-tavern-dish-banana\", \"tavern-spell-shiny-ring\",\n+  \"tavern-spell-might-of-stormwind\",\n+]);\n+function heldGuaranteedTriggerSpells(player: PlayerState): number {\n+  return Math.min(3,player.hand.filter(card=>card.kind===\"tavernSpell\"&&GUARANTEED_TRIGGER_SPELLS.has(card.definitionId)).length);\n+}\n+function useRealizableSpellEngines(player: PlayerState): boolean {\n+  return player.tavernTier>=4 && getAiPolicyGeneration(player.id)===\"realizable-spell-engines-v7\";\n+}\n+/** Additional durable board stats per guaranteed cast, excluding the existing\n+ * Frostlamp valuation, delayed combat/army value and portrait extra bonuses.\n+ * The existing maximum matching returns only actual distinct physical targets.\n+ */\n+export function realizableSpellEnginePulse(board: readonly BoardMinionInstance[]): number {\n+  let value=0;\n+  for(const source of board){\n+    for(const {definition,scale} of components(source)){\n+      if(definition.id===\"frostlamp-night-navigator\"||definition.id===\"frostlamp-ember-mechanic\")continue;\n+      for(const effect of definition.afterTavernSpellCast??[]){\n+        if(effect.kind===\"onePerTribe\"){\n+          value+=distinctTribeTargetCount(board)*(effect.attack+effect.health)*scale;\n+        }else if(effect.kind===\"buffKeyword\"&&effect.keyword===\"divineShield\"){\n+          value+=board.filter(target=>target.divineShield).length*(effect.attack+effect.health)*scale;\n+        }else if(effect.kind===\"buff\"&&!effect.tierParity&&!effect.taunt){\n+          const targets=effect.target===\"allFriendly\"?board.length:\n+            effect.target===\"otherFriendly\"?board.filter(target=>target!==source).length:\n+            effect.target===\"self\"?1:\n+            0;\n+          value+=targets*(effect.attack+effect.health)*scale;\n+        }\n+      }\n+    }\n+  }\n+  return value;\n+}\n /** A short visible-state growth estimate, never a rollout or a new RNG source. */\n export function aiCompositionValue(\n   player: PlayerState, board: readonly BoardMinionInstance[] = player.board,\n@@ -186,6 +225,9 @@\n   const edible = player.shop.filter((offer) => !boardIds.has(offer.instanceId))\n     .map((offer) => ({ attack: offer.attack, health: offer.health }));\n   let growth = 0;\n+  if(useRealizableSpellEngines(player)){\n+    growth+=0.5*heldGuaranteedTriggerSpells(player)*realizableSpellEnginePulse(board);\n+  }\n   const spellSources = sources.filter(({ definition }) =>\n     definition.id === \"frostlamp-night-navigator\" ||\n     definition.id === \"frostlamp-ember-mechanic\");\n@@ -338,6 +380,7 @@\n   const keywords = new Set(player.hand.flatMap((card) =>\n     card.kind === \"bloodGem\" && card.bonusKeyword ? [card.bonusKeyword] : []));\n   let value = 0;\n+  let generatedTriggerSpells=0;\n   for (const { definition, scale } of components(minion)) {\n     for (const effect of definition.battlecry ?? []) {\n       if (space > 0 && effect.kind === \"gainTavernSpell\" &&\n@@ -347,6 +390,12 @@\n         space -= gained;\n         continue;\n       }\n+      if(useRealizableSpellEngines(player)&&space>0&&minion.attachments.length===0&&definition.battlecry?.length===1&&effect.kind===\"gainTavernSpell\"&&GUARANTEED_TRIGGER_SPELLS.has(effect.definitionId)){\n+        const gained=Math.min(space,effect.count*(effect.goldenMode===\"doubleCount\"?scale:1));\n+        generatedTriggerSpells+=gained;\n+        space-=gained;\n+        continue;\n+      }\n       if (effect.kind !== \"gainBloodGems\" || effect.count <= 0 || space <= 0) continue;\n       if (effect.bonusKeyword && !keywords.has(effect.bonusKeyword)) {\n         value += keywordGemValue(player, board, effect.bonusKeyword);\n@@ -354,6 +403,9 @@\n       }\n       space -= effect.count;\n     }\n+  }\n+  if(useRealizableSpellEngines(player)){\n+    value+=0.5*Math.min(generatedTriggerSpells,3-heldGuaranteedTriggerSpells(player))*realizableSpellEnginePulse(board);\n   }\n   return value * (player.health + player.armor <\n     getAiStrategyProfile(player.id).minimumUpgradeHealth ? 0.6 : 1.25);\n"
+    },
+    {
+      "path": "scripts/benchmark-ai-late-game.ts",
+      "baseSha256": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+      "candidateSha256": "503afe6ea31c98cbb4fdafa531b30ae8b3346a7c2e374ec8e4c98e44c795e0ba",
+      "unifiedDiff": "--- a/scripts/benchmark-ai-late-game.ts\n+++ b/scripts/benchmark-ai-late-game.ts\n@@ -377,7 +377,7 @@\n   }\n   if (options.mode !== undefined && options.mode !== \"neutral\" && options.mode !== \"frostlamp\") throw new Error(\"unknown late-game benchmark mode\");\n   for (const generation of [options.candidate, options.baseline]) {\n-    if (generation !== \"composition-v5\" && generation !== \"late-game-v6\") {\n+    if (generation !== \"composition-v5\" && generation !== \"late-game-v6\" && generation !== \"realizable-spell-engines-v7\") {\n       throw new Error(`unknown AI policy generation ${String(generation)}`);\n     }\n   }\n"
+    },
+    {
+      "path": "tests/ai-late-game.test.ts",
+      "baseSha256": "b93e38183ef7d41fe386973eae887737dfa46102e2c94018a13e549d98a92464",
+      "candidateSha256": "b60cc228c8604aa2b93381c5f891d9a0a964fc4d93bab4be1e977d2a0429f891",
+      "unifiedDiff": "--- a/tests/ai-late-game.test.ts\n+++ b/tests/ai-late-game.test.ts\n@@ -1,4 +1,5 @@\n import assert from \"node:assert/strict\";\n+import { aiCompositionValue, aiCompositionOnPlayValue, realizableSpellEnginePulse } from \"../lib/game/ai-composition.ts\";\n import test from \"node:test\";\n \n import { getSpellcraftDefinition } from \"../lib/game/spellcraft.ts\";\n@@ -887,3 +888,33 @@\n     assert.equal(next.gold,0);\n   }\n });\n+\n+test(\"realizable spell engine credit only counts distinct current bodies and legal held spells\",()=>{\n+  const {player}=lateRecruit(0x7621,LIVE_ROSTER_VERSION);\n+  const scaler=minion(\"BG27_005\",\"whole-board\",{golden:true});\n+  const other=minion(\"BG28_741\",\"shield-scaler\",{divineShield:true});\n+  player.board=[scaler,other];\n+  const spell=getTavernSpellDefinition(\"tavern-spell-shiny-ring\");\n+  player.hand=[{...spell,kind:\"tavernSpell\",definitionId:spell.id,instanceId:\"ring\",spellFamily:\"tavern\"}];\n+  assert.equal(realizableSpellEnginePulse(player.board),8);\n+  const base=aiCompositionValue(player);\n+  withAiPolicyGenerationOverrides(new Map([[player.id,\"realizable-spell-engines-v7\"]]),()=>{\n+    assert.equal(aiCompositionValue(player)-base,5);\n+    player.hand=[];\n+    assert.equal(aiCompositionValue(player),base);\n+  });\n+  assert.equal(getAiPolicyGeneration(player.id),\"late-game-v6\");\n+});\n+test(\"returning Firescale gives value only for legal generated spells on visible engine board with hand room\",()=>{\n+  const {player}=lateRecruit(0x7622,LIVE_ROSTER_VERSION);\n+  const engine=minion(\"BG27_005\",\"whole-board\");\n+  const hoarder=minion(\"s15-BG32_820\",\"hoarder\",{golden:true});\n+  player.board=[engine];player.hand=[];\n+  const projected=[engine,hoarder];\n+  assert.equal(aiCompositionOnPlayValue(player,hoarder,projected),0);\n+  withAiPolicyGenerationOverrides(new Map([[player.id,\"realizable-spell-engines-v7\"]]),()=>{\n+    assert.equal(aiCompositionOnPlayValue(player,hoarder,projected),2.5);\n+    player.hand=Array.from({length:10},(_,i)=>minion(\"BG27_002\",\"full-\"+i));\n+    assert.equal(aiCompositionOnPlayValue(player,hoarder,projected),0);\n+  });\n+});\n"
+    }
+  ]
+}
