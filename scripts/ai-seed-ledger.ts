@@ -184,6 +184,62 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 95_000_200,
       retirementReason: "completed-late-game-v6-mixed-lobby-validation",
     }),
+    Object.freeze({
+      id: "late-game-v7-search-96010001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 96_010_001,
+      endSeed: 96_010_024,
+      retirementReason: "completed-development-or-validation-screen-no-production-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-v7-marginal-spend-96020001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 96_020_001,
+      endSeed: 96_020_032,
+      retirementReason: "completed-development-or-validation-screen-no-production-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-v7-combat-tech-96030001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 96_030_001,
+      endSeed: 96_030_032,
+      retirementReason: "completed-development-or-validation-screen-no-production-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-v7-growth-horizon-96040001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 96_040_001,
+      endSeed: 96_040_048,
+      retirementReason: "completed-development-or-validation-screen-no-production-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-v7-spell-engine-96050001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 96_050_001,
+      endSeed: 96_050_048,
+      retirementReason: "completed-development-or-validation-screen-no-production-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-v7-discover-timing-96060001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 96_060_001,
+      endSeed: 96_060_048,
+      retirementReason: "completed-development-or-validation-screen-no-production-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-v7-discover-fit-development-96070001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 96_070_001,
+      endSeed: 96_070_048,
+      retirementReason: "completed-development-or-validation-screen-no-production-promotion",
+    }),
+    Object.freeze({
+      id: "late-game-v7-discover-fit-validation-96100001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 96_100_001,
+      endSeed: 96_100_200,
+      retirementReason: "completed-development-or-validation-screen-no-production-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

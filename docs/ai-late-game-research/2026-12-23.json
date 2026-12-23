@@ -1,0 +1,896 @@
+{
+  "baseCommit": "e1e9a123efea050db8ff094db7a6ba54748c84fd",
+  "date": "2026-12-23",
+  "productionPolicy": "late-game-v6",
+  "promotion": "rejected",
+  "reports": [
+    {
+      "experiment": "search",
+      "method": "mixed-lobby-mirrored-generations-v1",
+      "policyVersion": "late-game-v6-slot-tier",
+      "candidate": "late-game-v7-search",
+      "baseline": "late-game-v6",
+      "startSeed": 96010001,
+      "seeds": 24,
+      "games": 48,
+      "truncatedGames": 0,
+      "placementDelta": {
+        "samples": 24,
+        "mean": 0.015625,
+        "confidence95": [
+          -0.006801030787548162,
+          0.038051030787548165
+        ]
+      },
+      "topFourRateDelta": {
+        "samples": 24,
+        "mean": -0.005208333333333333,
+        "confidence95": [
+          -0.023144106344341685,
+          0.01272743967767502
+        ]
+      },
+      "winRateDelta": {
+        "samples": 24,
+        "mean": 0.010416666666666666,
+        "confidence95": [
+          -0.010000000000000014,
+          0.030833333333333345
+        ]
+      },
+      "byProfile": {
+        "balanced": {
+          "samples": 48,
+          "mean": 0.16666666666666666,
+          "confidence95": [
+            -0.001798803555602968,
+            0.3351321368889363
+          ]
+        },
+        "magnetic": {
+          "samples": 24,
+          "mean": -0.08333333333333333,
+          "confidence95": [
+            -0.284819358549694,
+            0.11815269188302731
+          ]
+        },
+        "tempo": {
+          "samples": 24,
+          "mean": 0.125,
+          "confidence95": [
+            -0.05440824630038529,
+            0.3044082463003853
+          ]
+        },
+        "triple": {
+          "samples": 24,
+          "mean": 0,
+          "confidence95": [
+            -0.11797813602405381,
+            0.11797813602405381
+          ]
+        },
+        "powerLevel": {
+          "samples": 24,
+          "mean": -0.20833333333333334,
+          "confidence95": [
+            -0.47159029345621417,
+            0.054923626789547514
+          ]
+        },
+        "economy": {
+          "samples": 24,
+          "mean": -0.08333333333333333,
+          "confidence95": [
+            -0.284819358549694,
+            0.11815269188302731
+          ]
+        },
+        "deathrattle": {
+          "samples": 24,
+          "mean": 0.041666666666666664,
+          "confidence95": [
+            -0.10181951742140016,
+            0.18515285075473348
+          ]
+        }
+      },
+      "lateGame": {
+        "candidate": {
+          "lateTurns": 644,
+          "unchangedBoardRate": 0.37577639751552794,
+          "lowTierMinionsPerTierFiveBoard": 2.046204620462046,
+          "heldHandMinionsPerTurn": 1.2888198757763976,
+          "leftoverGoldPerTurn": 1.2748447204968945,
+          "boardStatsPerTurn": 351.8695652173913
+        },
+        "baseline": {
+          "lateTurns": 652,
+          "unchangedBoardRate": 0.38650306748466257,
+          "lowTierMinionsPerTierFiveBoard": 2.060457516339869,
+          "heldHandMinionsPerTurn": 1.2929447852760736,
+          "leftoverGoldPerTurn": 1.289877300613497,
+          "boardStatsPerTurn": 360.7239263803681
+        }
+      }
+    },
+    {
+      "experiment": "marginal-spend",
+      "method": "mixed-lobby-mirrored-generations-v1",
+      "policyVersion": "late-game-v6-slot-tier",
+      "candidate": "late-game-v7-marginal",
+      "baseline": "late-game-v6",
+      "startSeed": 96020001,
+      "seeds": 32,
+      "games": 64,
+      "truncatedGames": 0,
+      "placementDelta": {
+        "samples": 32,
+        "mean": -0.01953125,
+        "confidence95": [
+          -0.2711375422086446,
+          0.2320750422086446
+        ]
+      },
+      "topFourRateDelta": {
+        "samples": 32,
+        "mean": 0,
+        "confidence95": [
+          -0.0631949269350205,
+          0.0631949269350205
+        ]
+      },
+      "winRateDelta": {
+        "samples": 32,
+        "mean": 0.0234375,
+        "confidence95": [
+          -0.027497031379950493,
+          0.07437203137995049
+        ]
+      },
+      "byProfile": {
+        "balanced": {
+          "samples": 64,
+          "mean": -0.296875,
+          "confidence95": [
+            -0.7327020095940208,
+            0.13895200959402076
+          ]
+        },
+        "magnetic": {
+          "samples": 32,
+          "mean": 0.15625,
+          "confidence95": [
+            -0.4790416764076979,
+            0.7915416764076979
+          ]
+        },
+        "tempo": {
+          "samples": 32,
+          "mean": 0.125,
+          "confidence95": [
+            -0.3630201939237959,
+            0.6130201939237959
+          ]
+        },
+        "triple": {
+          "samples": 32,
+          "mean": 0.15625,
+          "confidence95": [
+            -0.40111305818472776,
+            0.7136130581847278
+          ]
+        },
+        "powerLevel": {
+          "samples": 32,
+          "mean": 0.75,
+          "confidence95": [
+            0.11537539671332142,
+            1.3846246032866785
+          ]
+        },
+        "economy": {
+          "samples": 32,
+          "mean": -0.46875,
+          "confidence95": [
+            -1.1330941693905545,
+            0.19559416939055452
+          ]
+        },
+        "deathrattle": {
+          "samples": 32,
+          "mean": -0.28125,
+          "confidence95": [
+            -0.8665724486995292,
+            0.3040724486995292
+          ]
+        }
+      },
+      "lateGame": {
+        "candidate": {
+          "lateTurns": 882,
+          "unchangedBoardRate": 0.41383219954648526,
+          "lowTierMinionsPerTierFiveBoard": 2.035322777101096,
+          "heldHandMinionsPerTurn": 1.4365079365079365,
+          "leftoverGoldPerTurn": 1.3287981859410432,
+          "boardStatsPerTurn": 367.9886621315193
+        },
+        "baseline": {
+          "lateTurns": 855,
+          "unchangedBoardRate": 0.3684210526315789,
+          "lowTierMinionsPerTierFiveBoard": 2.0226986128625475,
+          "heldHandMinionsPerTurn": 1.327485380116959,
+          "leftoverGoldPerTurn": 1.2374269005847953,
+          "boardStatsPerTurn": 349.46783625730995
+        }
+      }
+    },
+    {
+      "experiment": "combat-tech",
+      "method": "mixed-lobby-mirrored-generations-v1",
+      "policyVersion": "late-game-v6-slot-tier",
+      "candidate": "late-game-v7-tech",
+      "baseline": "late-game-v6",
+      "startSeed": 96030001,
+      "seeds": 32,
+      "games": 64,
+      "truncatedGames": 0,
+      "placementDelta": {
+        "samples": 32,
+        "mean": 0.015625,
+        "confidence95": [
+          -0.012955981086007349,
+          0.044205981086007345
+        ]
+      },
+      "topFourRateDelta": {
+        "samples": 32,
+        "mean": 0,
+        "confidence95": [
+          0,
+          0
+        ]
+      },
+      "winRateDelta": {
+        "samples": 32,
+        "mean": -0.015625,
+        "confidence95": [
+          -0.03692800552398273,
+          0.005678005523982729
+        ]
+      },
+      "byProfile": {
+        "balanced": {
+          "samples": 64,
+          "mean": 0,
+          "confidence95": [
+            -0.07560864148142503,
+            0.07560864148142503
+          ]
+        },
+        "magnetic": {
+          "samples": 32,
+          "mean": 0.0625,
+          "confidence95": [
+            -0.06,
+            0.185
+          ]
+        },
+        "tempo": {
+          "samples": 32,
+          "mean": 0.03125,
+          "confidence95": [
+            -0.03,
+            0.0925
+          ]
+        },
+        "triple": {
+          "samples": 32,
+          "mean": -0.03125,
+          "confidence95": [
+            -0.0925,
+            0.03
+          ]
+        },
+        "powerLevel": {
+          "samples": 32,
+          "mean": 0,
+          "confidence95": [
+            -0.0880065979931197,
+            0.0880065979931197
+          ]
+        },
+        "economy": {
+          "samples": 32,
+          "mean": 0.0625,
+          "confidence95": [
+            -0.022712022095930914,
+            0.14771202209593093
+          ]
+        },
+        "deathrattle": {
+          "samples": 32,
+          "mean": 0,
+          "confidence95": [
+            0,
+            0
+          ]
+        }
+      },
+      "lateGame": {
+        "candidate": {
+          "lateTurns": 865,
+          "unchangedBoardRate": 0.4531791907514451,
+          "lowTierMinionsPerTierFiveBoard": 2.2254901960784315,
+          "heldHandMinionsPerTurn": 1.2196531791907514,
+          "leftoverGoldPerTurn": 1.2034682080924854,
+          "boardStatsPerTurn": 322.8300578034682
+        },
+        "baseline": {
+          "lateTurns": 860,
+          "unchangedBoardRate": 0.4558139534883721,
+          "lowTierMinionsPerTierFiveBoard": 2.2281134401972875,
+          "heldHandMinionsPerTurn": 1.1848837209302325,
+          "leftoverGoldPerTurn": 1.216279069767442,
+          "boardStatsPerTurn": 323.80930232558137
+        }
+      }
+    },
+    {
+      "experiment": "growth-horizon",
+      "method": "mixed-lobby-mirrored-generations-v1",
+      "policyVersion": "late-game-v6-slot-tier",
+      "candidate": "late-game-v7-growth",
+      "baseline": "late-game-v6",
+      "startSeed": 96040001,
+      "seeds": 48,
+      "games": 96,
+      "truncatedGames": 0,
+      "placementDelta": {
+        "samples": 48,
+        "mean": 0.0078125,
+        "confidence95": [
+          -0.1381569455673129,
+          0.1537819455673129
+        ]
+      },
+      "topFourRateDelta": {
+        "samples": 48,
+        "mean": -0.005208333333333333,
+        "confidence95": [
+          -0.045796582758878435,
+          0.03537991609221176
+        ]
+      },
+      "winRateDelta": {
+        "samples": 48,
+        "mean": 0.005208333333333333,
+        "confidence95": [
+          -0.028974749018757674,
+          0.03939141568542434
+        ]
+      },
+      "byProfile": {
+        "balanced": {
+          "samples": 96,
+          "mean": -0.010416666666666666,
+          "confidence95": [
+            -0.2880501463655455,
+            0.2672168130322121
+          ]
+        },
+        "magnetic": {
+          "samples": 48,
+          "mean": 0.020833333333333332,
+          "confidence95": [
+            -0.4059781828315532,
+            0.4476448494982198
+          ]
+        },
+        "tempo": {
+          "samples": 48,
+          "mean": 0.041666666666666664,
+          "confidence95": [
+            -0.34525418094532867,
+            0.42858751427866204
+          ]
+        },
+        "triple": {
+          "samples": 48,
+          "mean": -0.08333333333333333,
+          "confidence95": [
+            -0.49941235156062075,
+            0.3327456848939541
+          ]
+        },
+        "powerLevel": {
+          "samples": 48,
+          "mean": 0.1875,
+          "confidence95": [
+            -0.2960501928518819,
+            0.6710501928518819
+          ]
+        },
+        "economy": {
+          "samples": 48,
+          "mean": 0.20833333333333334,
+          "confidence95": [
+            -0.25102477313302607,
+            0.6676914397996928
+          ]
+        },
+        "deathrattle": {
+          "samples": 48,
+          "mean": -0.2916666666666667,
+          "confidence95": [
+            -0.7797806493052317,
+            0.19644731597189835
+          ]
+        }
+      },
+      "lateGame": {
+        "candidate": {
+          "lateTurns": 1291,
+          "unchangedBoardRate": 0.40201394268009294,
+          "lowTierMinionsPerTierFiveBoard": 2.20452640402347,
+          "heldHandMinionsPerTurn": 0.9643687064291248,
+          "leftoverGoldPerTurn": 1.185127807900852,
+          "boardStatsPerTurn": 328.93028659953524
+        },
+        "baseline": {
+          "lateTurns": 1296,
+          "unchangedBoardRate": 0.41358024691358025,
+          "lowTierMinionsPerTierFiveBoard": 2.226968174204355,
+          "heldHandMinionsPerTurn": 0.908179012345679,
+          "leftoverGoldPerTurn": 1.2353395061728396,
+          "boardStatsPerTurn": 323.52932098765433
+        }
+      }
+    },
+    {
+      "experiment": "spell-engine",
+      "method": "mixed-lobby-mirrored-generations-v1",
+      "policyVersion": "late-game-v6-slot-tier",
+      "candidate": "late-game-v7-spell-engine",
+      "baseline": "late-game-v6",
+      "startSeed": 96050001,
+      "seeds": 48,
+      "games": 96,
+      "truncatedGames": 0,
+      "placementDelta": {
+        "samples": 48,
+        "mean": 0.0026041666666666665,
+        "confidence95": [
+          -0.07713589329538237,
+          0.08234422662871571
+        ]
+      },
+      "topFourRateDelta": {
+        "samples": 48,
+        "mean": 0.0026041666666666665,
+        "confidence95": [
+          -0.025163506122259757,
+          0.030371839455593092
+        ]
+      },
+      "winRateDelta": {
+        "samples": 48,
+        "mean": 0.005208333333333333,
+        "confidence95": [
+          -0.012597976766558848,
+          0.023014643433225512
+        ]
+      },
+      "byProfile": {
+        "balanced": {
+          "samples": 96,
+          "mean": -0.08333333333333333,
+          "confidence95": [
+            -0.26613767381950654,
+            0.09947100715283987
+          ]
+        },
+        "magnetic": {
+          "samples": 48,
+          "mean": 0,
+          "confidence95": [
+            -0.2104133048674637,
+            0.2104133048674637
+          ]
+        },
+        "tempo": {
+          "samples": 48,
+          "mean": 0.020833333333333332,
+          "confidence95": [
+            -0.28514142477666643,
+            0.32680809144333306
+          ]
+        },
+        "triple": {
+          "samples": 48,
+          "mean": 0.20833333333333334,
+          "confidence95": [
+            -0.0523802491744044,
+            0.46904691584107105
+          ]
+        },
+        "powerLevel": {
+          "samples": 48,
+          "mean": 0.10416666666666667,
+          "confidence95": [
+            -0.1381397438389243,
+            0.34647307717225767
+          ]
+        },
+        "economy": {
+          "samples": 48,
+          "mean": -0.08333333333333333,
+          "confidence95": [
+            -0.3621933056505456,
+            0.19552663898387895
+          ]
+        },
+        "deathrattle": {
+          "samples": 48,
+          "mean": -0.0625,
+          "confidence95": [
+            -0.21020781129557942,
+            0.08520781129557942
+          ]
+        }
+      },
+      "lateGame": {
+        "candidate": {
+          "lateTurns": 1211,
+          "unchangedBoardRate": 0.43270024772914945,
+          "lowTierMinionsPerTierFiveBoard": 2.197345132743363,
+          "heldHandMinionsPerTurn": 0.9843104872006606,
+          "leftoverGoldPerTurn": 1.3203963666391412,
+          "boardStatsPerTurn": 311.57142857142856
+        },
+        "baseline": {
+          "lateTurns": 1216,
+          "unchangedBoardRate": 0.44161184210526316,
+          "lowTierMinionsPerTierFiveBoard": 2.162976085031001,
+          "heldHandMinionsPerTurn": 0.990953947368421,
+          "leftoverGoldPerTurn": 1.3231907894736843,
+          "boardStatsPerTurn": 312.2787828947368
+        }
+      }
+    },
+    {
+      "experiment": "discover-timing",
+      "method": "mixed-lobby-mirrored-generations-v1",
+      "policyVersion": "late-game-v6-slot-tier",
+      "candidate": "late-game-v7-discover",
+      "baseline": "late-game-v6",
+      "startSeed": 96060001,
+      "seeds": 48,
+      "games": 96,
+      "truncatedGames": 0,
+      "placementDelta": {
+        "samples": 48,
+        "mean": 0,
+        "confidence95": [
+          0,
+          0
+        ]
+      },
+      "topFourRateDelta": {
+        "samples": 48,
+        "mean": 0,
+        "confidence95": [
+          0,
+          0
+        ]
+      },
+      "winRateDelta": {
+        "samples": 48,
+        "mean": 0,
+        "confidence95": [
+          0,
+          0
+        ]
+      },
+      "byProfile": {
+        "balanced": {
+          "samples": 96,
+          "mean": 0,
+          "confidence95": [
+            0,
+            0
+          ]
+        },
+        "magnetic": {
+          "samples": 48,
+          "mean": 0,
+          "confidence95": [
+            0,
+            0
+          ]
+        },
+        "tempo": {
+          "samples": 48,
+          "mean": 0,
+          "confidence95": [
+            0,
+            0
+          ]
+        },
+        "triple": {
+          "samples": 48,
+          "mean": 0,
+          "confidence95": [
+            0,
+            0
+          ]
+        },
+        "powerLevel": {
+          "samples": 48,
+          "mean": 0,
+          "confidence95": [
+            0,
+            0
+          ]
+        },
+        "economy": {
+          "samples": 48,
+          "mean": 0,
+          "confidence95": [
+            0,
+            0
+          ]
+        },
+        "deathrattle": {
+          "samples": 48,
+          "mean": 0,
+          "confidence95": [
+            0,
+            0
+          ]
+        }
+      },
+      "lateGame": {
+        "candidate": {
+          "lateTurns": 1229,
+          "unchangedBoardRate": 0.42066720911310007,
+          "lowTierMinionsPerTierFiveBoard": 1.9763365468886942,
+          "heldHandMinionsPerTurn": 1.1090317331163548,
+          "leftoverGoldPerTurn": 1.2693246541903986,
+          "boardStatsPerTurn": 319.86411716842963
+        },
+        "baseline": {
+          "lateTurns": 1229,
+          "unchangedBoardRate": 0.42066720911310007,
+          "lowTierMinionsPerTierFiveBoard": 1.9763365468886942,
+          "heldHandMinionsPerTurn": 1.1090317331163548,
+          "leftoverGoldPerTurn": 1.2693246541903986,
+          "boardStatsPerTurn": 319.86411716842963
+        }
+      }
+    },
+    {
+      "experiment": "discover-fit-development",
+      "method": "mixed-lobby-mirrored-generations-v1",
+      "policyVersion": "late-game-v6-slot-tier",
+      "candidate": "late-game-v7-discover-fit",
+      "baseline": "late-game-v6",
+      "startSeed": 96070001,
+      "seeds": 48,
+      "games": 96,
+      "truncatedGames": 0,
+      "placementDelta": {
+        "samples": 48,
+        "mean": -0.0546875,
+        "confidence95": [
+          -0.10824633170983419,
+          -0.0011286682901658143
+        ]
+      },
+      "topFourRateDelta": {
+        "samples": 48,
+        "mean": 0.018229166666666668,
+        "confidence95": [
+          0.00037622276338860824,
+          0.03608211056994473
+        ]
+      },
+      "winRateDelta": {
+        "samples": 48,
+        "mean": 0.005208333333333333,
+        "confidence95": [
+          -0.012597976766558848,
+          0.023014643433225512
+        ]
+      },
+      "byProfile": {
+        "balanced": {
+          "samples": 96,
+          "mean": -0.052083333333333336,
+          "confidence95": [
+            -0.16211023561248591,
+            0.057943568945819236
+          ]
+        },
+        "magnetic": {
+          "samples": 48,
+          "mean": -0.14583333333333334,
+          "confidence95": [
+            -0.4131976412875715,
+            0.12153097462090487
+          ]
+        },
+        "tempo": {
+          "samples": 48,
+          "mean": -0.020833333333333332,
+          "confidence95": [
+            -0.12984884776915503,
+            0.08818218110248838
+          ]
+        },
+        "triple": {
+          "samples": 48,
+          "mean": -0.020833333333333332,
+          "confidence95": [
+            -0.16949874176549887,
+            0.12783207509883218
+          ]
+        },
+        "powerLevel": {
+          "samples": 48,
+          "mean": 0,
+          "confidence95": [
+            -0.1544011538559759,
+            0.1544011538559759
+          ]
+        },
+        "economy": {
+          "samples": 48,
+          "mean": -0.125,
+          "confidence95": [
+            -0.39638108820524137,
+            0.14638108820524137
+          ]
+        },
+        "deathrattle": {
+          "samples": 48,
+          "mean": -0.020833333333333332,
+          "confidence95": [
+            -0.14448629992359394,
+            0.10281963325692728
+          ]
+        }
+      },
+      "lateGame": {
+        "candidate": {
+          "lateTurns": 1320,
+          "unchangedBoardRate": 0.4113636363636364,
+          "lowTierMinionsPerTierFiveBoard": 1.9555375909458368,
+          "heldHandMinionsPerTurn": 1.2227272727272727,
+          "leftoverGoldPerTurn": 1.2492424242424243,
+          "boardStatsPerTurn": 341.87348484848485
+        },
+        "baseline": {
+          "lateTurns": 1290,
+          "unchangedBoardRate": 0.40232558139534885,
+          "lowTierMinionsPerTierFiveBoard": 2,
+          "heldHandMinionsPerTurn": 1.1550387596899225,
+          "leftoverGoldPerTurn": 1.2705426356589147,
+          "boardStatsPerTurn": 332.5674418604651
+        }
+      }
+    },
+    {
+      "experiment": "discover-fit-validation",
+      "method": "mixed-lobby-mirrored-generations-v2",
+      "policyVersion": "late-game-v6-slot-tier",
+      "candidate": "late-game-v7-discover-fit",
+      "baseline": "late-game-v6",
+      "startSeed": 96100001,
+      "seeds": 200,
+      "games": 400,
+      "truncatedGames": 0,
+      "placementDelta": {
+        "samples": 200,
+        "mean": -0.004375,
+        "confidence95": [
+          -0.049876012986404386,
+          0.04112601298640439
+        ]
+      },
+      "topFourRateDelta": {
+        "samples": 200,
+        "mean": 0.00125,
+        "confidence95": [
+          -0.01039923865780649,
+          0.012899238657806488
+        ]
+      },
+      "winRateDelta": {
+        "samples": 200,
+        "mean": -0.00125,
+        "confidence95": [
+          -0.01302799189016636,
+          0.010527991890166361
+        ]
+      },
+      "byProfile": {
+        "balanced": {
+          "samples": 200,
+          "mean": -0.0175,
+          "confidence95": [
+            -0.09803094882461633,
+            0.06303094882461632
+          ]
+        },
+        "magnetic": {
+          "samples": 200,
+          "mean": 0.01,
+          "confidence95": [
+            -0.10114388881130865,
+            0.12114388881130864
+          ]
+        },
+        "tempo": {
+          "samples": 200,
+          "mean": -0.015,
+          "confidence95": [
+            -0.11755057925985923,
+            0.08755057925985923
+          ]
+        },
+        "triple": {
+          "samples": 200,
+          "mean": -0.01,
+          "confidence95": [
+            -0.11850727322031722,
+            0.09850727322031723
+          ]
+        },
+        "powerLevel": {
+          "samples": 200,
+          "mean": -0.015,
+          "confidence95": [
+            -0.15357725817179407,
+            0.12357725817179406
+          ]
+        },
+        "economy": {
+          "samples": 200,
+          "mean": 0.015,
+          "confidence95": [
+            -0.10164195182104559,
+            0.1316419518210456
+          ]
+        },
+        "deathrattle": {
+          "samples": 200,
+          "mean": 0.015,
+          "confidence95": [
+            -0.06295242847742233,
+            0.09295242847742233
+          ]
+        }
+      },
+      "lateGame": {
+        "candidate": {
+          "lateTurns": 5385,
+          "unchangedBoardRate": 0.37715877437325906,
+          "lowTierMinionsPerTierFiveBoard": 2.0454545454545454,
+          "heldHandMinionsPerTurn": 1.2551532033426185,
+          "leftoverGoldPerTurn": 1.2382544103992572,
+          "boardStatsPerTurn": 317.36267409470753
+        },
+        "baseline": {
+          "lateTurns": 5373,
+          "unchangedBoardRate": 0.3759538432905267,
+          "lowTierMinionsPerTierFiveBoard": 2.036045106725735,
+          "heldHandMinionsPerTurn": 1.261678764191327,
+          "leftoverGoldPerTurn": 1.2268751163223526,
+          "boardStatsPerTurn": 315.7746138097897
+        }
+      }
+    }
+  ]
+}

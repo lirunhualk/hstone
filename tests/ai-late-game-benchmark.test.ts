@@ -8,7 +8,10 @@ import {
   summarizeAiLateGameBenchmark,
   type AiLateGameBenchmarkOptions,
   type AiLateGameSeedResult,
+  type AiLateGameBenchmarkReport,
 } from "../scripts/benchmark-ai-late-game.ts";
+
+import { assessAiLateGamePromotion } from "../scripts/ai-late-game-promotion.ts";
 
 const OPTIONS: AiLateGameBenchmarkOptions = {
   seeds: 1,
@@ -83,7 +86,7 @@ test("a candidate that always takes the top four reports negative placement", ()
   assert.equal(report.topFourRateDelta.mean, 1);
   assert.equal(report.winRateDelta.mean, 0.25);
   assert.equal(report.byProfile.magnetic.mean, -4);
-  assert.equal(report.byProfile.balanced.samples, 2);
+  assert.equal(report.byProfile.balanced.samples, 1);
 });
 
 test("protected seed intervals are refused before any game runs", async () => {
@@ -99,4 +102,54 @@ test("protected seed intervals are refused before any game runs", async () => {
     runAiLateGameBenchmark({ ...OPTIONS, seeds: 0 }),
     /seeds must be a positive integer/,
   );
+});
+
+test("promotion gate accepts only an adequately sized, complete, noninferior v2 report", () => {
+  // Synthetic report, not an empirical strength claim.
+  const placement = { samples: 200, mean: -0.12, confidence95: [-0.20, -0.04] as const };
+  const rate = { samples: 200, mean: 0.01, confidence95: [-0.015, 0.035] as const };
+  const byProfile = Object.fromEntries(
+    ["balanced", "magnetic", "tempo", "triple", "powerLevel", "economy", "deathrattle"]
+      .map((name) => [name, { samples: 200, mean: -0.06, confidence95: [-0.23, 0.11] }]),
+  ) as unknown as AiLateGameBenchmarkReport["byProfile"];
+  const diagnostic = {
+    lateTurns: 100, unchangedBoardRate: 0.4, lowTierMinionsPerTierFiveBoard: 2,
+    heldHandMinionsPerTurn: 1, leftoverGoldPerTurn: 1, boardStatsPerTurn: 300,
+  };
+  const report: AiLateGameBenchmarkReport = {
+    method: AI_LATE_GAME_BENCHMARK_METHOD, policyVersion: "fixture",
+    candidate: "late-game-v6", baseline: "composition-v5",
+    startSeed: 99_000_001, seeds: 200, games: 400, truncatedGames: 0,
+    placementDelta: placement, topFourRateDelta: rate, winRateDelta: rate, byProfile,
+    lateGame: { candidate: diagnostic, baseline: diagnostic },
+  };
+  assert.deepEqual(assessAiLateGamePromotion(report, "composition-v5"),
+    { passed: true, reasons: [] });
+  assert.equal(assessAiLateGamePromotion({ ...report, truncatedGames: 1 }, "composition-v5").passed, false);
+  assert.equal(assessAiLateGamePromotion({ ...report, seeds: 10, games: 20 }, "composition-v5").passed, false);
+  assert.equal(assessAiLateGamePromotion(report, "late-game-v6").passed, false);
+  assert.equal(assessAiLateGamePromotion({ ...report, placementDelta: {
+    ...placement, mean: -0.01, confidence95: [-0.10, 0.08],
+  } }, "composition-v5").passed, false);
+  assert.equal(assessAiLateGamePromotion({ ...report, byProfile: {
+    ...byProfile, powerLevel: { samples: 200, mean: 0.2, confidence95: [0, 0.4] },
+  } }, "composition-v5").passed, false);
+  assert.equal(assessAiLateGamePromotion({ ...report, byProfile: {
+    ...byProfile, balanced: { ...byProfile.balanced, samples: 400 },
+  } }, "composition-v5").passed, false);
+});
+
+test("two balanced seats in one seed do not inflate the profile sample count", () => {
+  const fixtures = [0, 1].map((i) => ({
+    seed: i + 1, completedGames: 2, truncatedGames: 0,
+    placements: [
+      { "player-0": 1, "player-1": 8, "player-2": 2, "player-3": 3, "player-4": 4, "player-5": 5, "player-6": 6, "player-7": 7 },
+      { "player-0": 8, "player-1": 1, "player-2": 2, "player-3": 3, "player-4": 4, "player-5": 5, "player-6": 6, "player-7": 7 },
+    ],
+    diagnostics: { candidate: emptyDiagnostics(), baseline: emptyDiagnostics() },
+  }));
+  const report = summarizeAiLateGameBenchmark({ ...OPTIONS, seeds: 2 }, fixtures);
+  assert.equal(report.byProfile.balanced.samples, 2);
+  assert.equal(report.byProfile.balanced.mean, -7);
+  assert.deepEqual(report.byProfile.balanced.confidence95, [-7, -7]);
 });

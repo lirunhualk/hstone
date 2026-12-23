@@ -9,6 +9,7 @@ import {
 } from "../lib/game/engine.ts";
 import {
   AI_POLICY_VERSION,
+  AI_LIVE_POLICY_GENERATION,
   AI_STRATEGY_PROFILES,
   getAiStrategyProfile,
   withAiPolicyGenerationOverrides,
@@ -16,6 +17,7 @@ import {
   type AiStrategyId,
 } from "../lib/game/ai.ts";
 import { assertAiBenchmarkSeedAccess } from "./ai-seed-ledger.ts";
+import { assessAiLateGamePromotion } from "./ai-late-game-promotion.ts";
 
 /**
  * Mixed-lobby comparison of two shared AI policy generations. Every seed is
@@ -25,7 +27,7 @@ import { assertAiBenchmarkSeedAccess } from "./ai-seed-ledger.ts";
  * player id, which cancels seat and profile effects.
  */
 export const AI_LATE_GAME_BENCHMARK_METHOD =
-  "mixed-lobby-mirrored-generations-v1";
+  "mixed-lobby-mirrored-generations-v2";
 
 const PLAYER_IDS = Array.from({ length: 8 }, (_, index) => `player-${index}`);
 const LATE_ROUND = 10;
@@ -225,12 +227,19 @@ export function summarizeAiLateGameBenchmark(
     placementDeltas.push(placement / 8);
     topFourDeltas.push(topFour / 8);
     winDeltas.push(wins / 8);
+    const seedProfileDeltas = new Map<AiStrategyId, number[]>();
     for (const [index, playerId] of PLAYER_IDS.entries()) {
       const candidateArrangement = index % 2;
       const delta = result.placements[candidateArrangement][playerId] -
         result.placements[1 - candidateArrangement][playerId];
       const profile = getAiStrategyProfile(playerId).id;
-      profileDeltas.set(profile, [...(profileDeltas.get(profile) ?? []), delta]);
+      seedProfileDeltas.set(profile, [...(seedProfileDeltas.get(profile) ?? []), delta]);
+    }
+    // Balanced has two seats (player-0 and player-1); their results from the
+    // same lobby seed are correlated. Every profile gets one observation per seed.
+    for (const [profile, deltas] of seedProfileDeltas) {
+      const seedMean = deltas.reduce((sum, delta) => sum + delta, 0) / deltas.length;
+      profileDeltas.set(profile, [...(profileDeltas.get(profile) ?? []), seedMean]);
     }
     for (const role of ["candidate", "baseline"] as const) {
       for (const key of Object.keys(totals[role]) as (keyof LateGameDiagnostics)[]) {
@@ -351,5 +360,9 @@ if (!isMainThread && parentPort) {
       process.stderr.write(`late-game benchmark: ${done}/${total} seeds\n`);
     }
   });
-  process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
+  const promotionGate = assessAiLateGamePromotion(report, AI_LIVE_POLICY_GENERATION);
+  process.stdout.write(`${JSON.stringify({ ...report, promotionGate }, null, 2)}\n`);
+  if (process.argv.includes("--require-promotion") && !promotionGate.passed) {
+    process.exitCode = 1;
+  }
 }
