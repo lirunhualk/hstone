@@ -381,6 +381,7 @@ export interface RallyTriggerLeftmostDeathrattleEffect {
 }
 
 export type RallyEffect =
+  | GainBloodGemsEffect
   | ImproveBeetlesEffect
   | SummonEffect
   | GetRandomMinionEffect

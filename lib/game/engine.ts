@@ -19200,7 +19200,13 @@ function baseMinionScore(
       score += minion.attack * (minion.golden ? 0.8 : 0.55);
     }
     for (const effect of definition.rally ?? []) {
-      if (effect.kind === "grantSourceMaxHealth") {
+      if (effect.kind === "gainBloodGems") {
+        // A combat attack is not guaranteed; value one potential trigger and
+        // the current spell capacity, not an unlimited generation loop.
+        const count=minion.golden?(effect.goldenCount??2*effect.count):effect.count;
+        score += Math.min(Math.max(0,MAX_HAND_SIZE-player.hand.length),count) *
+          (player.bloodGemAttack+player.bloodGemHealth) * 0.65;
+      } else if (effect.kind === "grantSourceMaxHealth") {
         const eligibleTargets = player.board.filter(
           (target) =>
             target.definitionId !== minion.definitionId &&
@@ -33196,6 +33202,10 @@ function triggerRallyOnce(
     }
     const effects = definition.rally ?? [];
     for (const effect of effects) {
+      if (effect.kind === "gainBloodGems") {
+        resolveCombatGainBloodGems(context,ownerId,attacker,component,effect,"进击");
+        continue;
+      }
       if (effect.kind === "improveBeetles") {
         improveBeetlesInCombat(context, ownerId, attacker, component, effect, "进击");
         continue;

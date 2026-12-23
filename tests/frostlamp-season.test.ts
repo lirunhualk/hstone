@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 
-import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
+import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
 import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote } from "../lib/game/engine.ts";
 import {
@@ -543,7 +543,7 @@ const V54_BATCH = [
   ["BG32_821", 6, 8, 7, "BG32_821_G"],
 ] as const;
 
-function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION): GameState {
+function eligibleRotationState(id: string, version = LIVE_ROSTER_VERSION as typeof LIVE_ROSTER_VERSION | typeof S15_V53_ROSTER_VERSION | typeof S15_V54_ROSTER_VERSION | typeof S15_V55_ROSTER_VERSION | typeof S15_V56_ROSTER_VERSION | typeof S15_V57_ROSTER_VERSION): GameState {
   for (let seed = 0x54a00; seed < 0x54b00; seed += 1) {
     const state = createGame(seed, undefined, FROSTLAMP_SEASON_ID, version);
     if (state.pool[id] > 0) return state;
@@ -570,7 +570,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V57_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V58_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -1025,5 +1025,113 @@ test("v56 retired prints keep real board and frozen shop on save recovery",()=>{
   assert.equal(loaded.contentVersion,oldVersion);
   assert.equal(loaded.players[0].board[0].definitionId,V57_RETIRED[0]);
   assert.equal(loaded.players[0].shop[0].definitionId,V57_RETIRED[1]);
+  assert.equal(loaded.players[0].frozen,true);
+});
+
+const V58_SYNTH="s15-BG26_963";
+const V58_ROADBOAR="s15-BG20_101";
+const V58_RETIRED=["BG33_241","BG20_203"];
+
+test("v58 rotates two new prints and retains exact v57 pool and historical identities",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const previous=createGame(0x581,undefined,season,S15_V57_ROSTER_VERSION);
+    const current=createGame(0x581,undefined,season,S15_V58_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(previous.pool).filter(id=>!Object.hasOwn(current.pool,id)).sort(),[...V58_RETIRED].sort());
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(previous.pool,id)).sort(),[V58_SYNTH,V58_ROADBOAR].sort());
+    assert.deepEqual(restoreSave(previous).pool,previous.pool);
+    assert.deepEqual(restoreSave(current).pool,current.pool);
+    for(const id of V58_RETIRED){
+      const invalid=structuredClone(current);invalid.pool[id]=1;
+      assert.equal(normalizePersistedGameState(invalid),null);
+    }
+    for(const id of [V58_SYNTH,V58_ROADBOAR]){
+      const invalid=structuredClone(previous);invalid.pool[id]=1;
+      assert.equal(normalizePersistedGameState(invalid),null);
+    }
+  }
+});
+
+test("v58 Electric Synthesizer has separate real recruitment and combat buffs only for other Dragons",()=>{
+  for(const n of [1,3]){
+    let state=eligibleRotationState(V58_SYNTH);
+    state=buyCopies(state,"s15-BG28_590");state=playMinion(state,"s15-BG28_590");
+    state=buyCopies(state,"BG24_715");state=playMinion(state,"BG24_715");
+    const humanBefore=state.players[0];
+    const plain=humanBefore.board.find(card=>card.definitionId==="BG24_715")!;
+    const neutralStats=[plain.attack,plain.health];
+    state=refreshOnly(state,V58_SYNTH,n,1);
+    assert.equal(state.players[0].shop.length,0);
+    state=refreshOnly(state,V58_SYNTH,n,2);
+    assert.equal(state.players[0].shop.length,n);
+    for(let i=0;i<n;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    const synthesis=state.players[0].hand[0];assert.ok(synthesis.kind==="minion");
+    assert.deepEqual([synthesis.cardId,synthesis.attack,synthesis.health,synthesis.tier],n===3?["BG26_963_G",6,8,2]:["BG26_963",3,4,2]);
+    state=playMinion(state,V58_SYNTH);
+    const whelp=state.players[0].board.find(card=>card.definitionId==="s15-BG28_590")!;
+    const synth=state.players[0].board.find(card=>card.definitionId===V58_SYNTH)!;
+    const untouched=state.players[0].board.find(card=>card.definitionId==="BG24_715")!;
+    const delta=n===3?2:1;
+    assert.deepEqual([whelp.attack,whelp.health],[delta,3+delta]);
+    assert.deepEqual([synth.attack,synth.health],n===3?[6,8]:[3,4]);
+    assert.deepEqual([untouched.attack,untouched.health],neutralStats);
+    isolateV57Fight(state);
+    state=gameReducer(state,{type:"END_TURN"});
+    const battle=state.lastRoundBattles.find(b=>b.playerAId==="player-0"||b.playerBId==="player-0")!;
+    const buffs=battle.events.filter(event=>event.type==="buff"&&event.actorInstanceId===synth.instanceId);
+    assert.equal(buffs.length,1);assert.equal(buffs[0].targetInstanceId,whelp.instanceId);
+    assert.deepEqual([buffs[0].attackDelta,buffs[0].healthDelta,buffs[0].retained],[delta,delta,false]);
+    const stored=restoreSave(state).players[0].board.find(card=>card.definitionId==="s15-BG28_590")!;
+    assert.deepEqual([stored.attack,stored.health],[delta+1,4+delta]);
+  }
+});
+
+test("v58 Roadboar gets normal or golden gems by attacking, never from playing",()=>{
+  for(const n of [1,3]){
+    let state=eligibleRotationState(V58_ROADBOAR);
+    state=refreshOnly(state,V58_ROADBOAR,n,1);
+    assert.equal(state.players[0].shop.length,0);
+    state=refreshOnly(state,V58_ROADBOAR,n,2);
+    assert.equal(state.players[0].shop.length,n);
+    for(let i=0;i<n;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    const boar=state.players[0].hand[0];assert.ok(boar.kind==="minion");
+    assert.deepEqual([boar.cardId,boar.attack,boar.health,boar.tier],n===3?["BG20_101_G",4,10,2]:["BG20_101",2,5,2]);
+    state=playMinion(state,V58_ROADBOAR);
+    assert.equal(state.players[0].hand.filter(card=>card.kind==="bloodGem").length,0);
+    state=buyCopies(state,"BG24_715");state=playMinion(state,"BG24_715");
+    isolateV57Fight(state);
+    // Two minions versus one gives the player first attack; Roadboar is leftmost.
+    state=gameReducer(state,{type:"END_TURN"});
+    const gems=state.players[0].hand.filter(card=>card.kind==="bloodGem");
+    assert.equal(gems.length,n===3?2:1);
+    assert.equal(restoreSave(state).players[0].hand.filter(card=>card.kind==="bloodGem").length,gems.length);
+  }
+});
+
+test("v58 Golden Roadboar respects actual hand capacity and cannot create a second blocked gem",()=>{
+  let state=buyCopies(eligibleRotationState(V58_ROADBOAR),V58_ROADBOAR,3);
+  state=playMinion(state,V58_ROADBOAR);
+  state=buyCopies(state,"BG24_715");state=playMinion(state,"BG24_715");
+  isolateV57Fight(state);
+  const human=state.players[0],fill=human.spellShop;assert.ok(fill);
+  human.hand=Array.from({length:9},(_,i)=>({...structuredClone(fill),instanceId:"fixture-roadboar-hand-"+i}));
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.equal(state.players[0].hand.length,10);
+  assert.equal(state.players[0].hand.filter(card=>card.kind==="bloodGem").length,1);
+});
+
+test("v57 retains both newly retired v58 prints, including a frozen shop",()=>{
+  let state=eligibleRotationState(V58_RETIRED[0],S15_V57_ROSTER_VERSION);
+  if(!state.activeTribes.includes("quilboar")){
+    for(let i=1;i<200;i++){
+      const candidate=createGame(0x580000+i*0x9e3779,undefined,FROSTLAMP_SEASON_ID,S15_V57_ROSTER_VERSION);
+      if(candidate.activeTribes.includes("dragon")&&candidate.activeTribes.includes("quilboar")){state=candidate;break;}
+    }
+  }
+  state=buyCopies(state,V58_RETIRED[0]);state=playMinion(state,V58_RETIRED[0]);
+  state=refreshOnly(state,V58_RETIRED[1],2,2);state=gameReducer(state,{type:"TOGGLE_FREEZE"});
+  const loaded=restoreSave(state);
+  assert.equal(loaded.contentVersion,S15_V57_ROSTER_VERSION);
+  assert.equal(loaded.players[0].board[0].definitionId,V58_RETIRED[0]);
+  assert.equal(loaded.players[0].shop[0].definitionId,V58_RETIRED[1]);
   assert.equal(loaded.players[0].frozen,true);
 });
