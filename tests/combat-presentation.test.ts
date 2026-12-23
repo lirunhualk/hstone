@@ -471,11 +471,13 @@ test("combat playback state machine pauses, steps, seeks, replays, and completes
   });
 });
 
-test("combat playback uses fixed 4× timing with a minimum event delay of 180 ms", () => {
-  assert.equal(combatPlaybackEventDelay(event("attack", 1)), 200);
-  assert.equal(combatPlaybackEventDelay(event("damage", 2)), 180);
-  assert.equal(combatPlaybackEventDelay(event("death", 3)), 180);
-  assert.equal(combatPlaybackEventDelay(event("heroDamage", 4)), 213);
+test("combat playback uses fixed 5× timing, including a proportional minimum delay of 144 ms", () => {
+  assert.equal(combatPlaybackEventDelay(event("attack", 1)), 160);
+  assert.equal(combatPlaybackEventDelay(event("damage", 2)), 144);
+  assert.equal(combatPlaybackEventDelay(event("death", 3)), 144);
+  assert.equal(combatPlaybackEventDelay(event("heroDamage", 4)), 170);
+  assert.equal(combatPlaybackEventDelay(event("buff", 5)), 144);
+  assert.equal(combatPlaybackEventDelay(undefined), 144);
 });
 
 test("automatic playback holds the final event before revealing the result", () => {

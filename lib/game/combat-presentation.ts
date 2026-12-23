@@ -1,7 +1,9 @@
 import type { BattleEvent, BattleSummary, PlayerId } from "./types";
 
 export const COMBAT_START_INTRO_DURATION_MS = 2_800;
-export const COMBAT_PLAYBACK_SPEED = 4;
+export const COMBAT_PLAYBACK_SPEED = 5;
+/** Keep the former 180ms at 4× readability floor proportional to speed. */
+const MIN_EVENT_DELAY_AT_NORMAL_SPEED_MS = 720;
 
 const BASE_EVENT_DELAY_MS: Record<BattleEvent["type"], number> = {
   battleStart: 850,
@@ -27,7 +29,10 @@ export function combatPlaybackEventDelay(
   event: BattleEvent | undefined,
 ): number {
   const baseDelay = event && BASE_EVENT_DELAY_MS[event.type];
-  return Math.max(180, Math.round((baseDelay ?? 650) / COMBAT_PLAYBACK_SPEED));
+  return Math.round(
+    Math.max(MIN_EVENT_DELAY_AT_NORMAL_SPEED_MS, baseDelay ?? 650) /
+      COMBAT_PLAYBACK_SPEED,
+  );
 }
 
 export function combatPlaybackKey(
