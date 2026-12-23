@@ -24060,8 +24060,13 @@ function sellAiLossBonusMinions(
   player: PlayerState,
 ): number {
   let sold = 0;
-  for (let index = player.board.length - 1; index >= 0; index -= 1) {
-    const minion = player.board[index];
+  // A real sale may immediately Discover or generate a third copy, which
+  // removes multiple original minions. Never retain a mutable board index.
+  const originalIds=player.board.map(card=>card.instanceId).reverse();
+  for(const id of originalIds){
+    const index=player.board.findIndex(card=>card.instanceId===id);
+    if(index<0)continue;
+    const minion=player.board[index];
     if (
       getMinionSellValue(state, player.id, minion) <= minion.sellValue
     ) {
@@ -24082,8 +24087,14 @@ function sellAiMaturePatientScouts(
     return 0;
   }
   let sold = 0;
-  for (let index = player.board.length - 1; index >= 0; index -= 1) {
-    const minion = player.board[index];
+  // A real sale may immediately Discover or generate a third copy, which
+  // removes multiple original minions. Never retain a mutable board index.
+  const originalIds=player.board.map(card=>card.instanceId).reverse();
+  for(const id of originalIds){
+    if(player.hand.length>=MAX_HAND_SIZE)break;
+    const index=player.board.findIndex(card=>card.instanceId===id);
+    if(index<0)continue;
+    const minion=player.board[index];
     if (
       minion.definitionId !== PATIENT_SCOUT_DEFINITION_ID ||
       effectCounter(minion, PATIENT_SCOUT_TIER_COUNTER, 1) < 5
@@ -24880,6 +24891,68 @@ function describeRefreshConversion(
     everCertifiedAffordable:pulse.everCertifiedAffordable||certifiedImmediate,firstBudgetBlockBy:pulse.firstBudgetBlockBy});
 }
 
+type AiTwoReplacementPlan={
+  firstId:string;secondId:string|null;gain:number;firstGain:number;
+};
+/** Static, own-visible two-purchase formation estimate. No reducer, pool, RNG
+ * or future shop is inspected. Only the first real action is ever considered
+ * by callers; its outcome is observed before ordinary policy continues. */
+function findAiTwoReplacementAlternative(state:GameState,player:PlayerState,baselineIndex:number,excludedId:string|null):
+  {baseline:AiTwoReplacementPlan;alternative:AiTwoReplacementPlan}|null{
+  const baselineOffer=player.shop[baselineIndex],profile=getAiStrategyProfile(player.id);
+  if(!baselineOffer||state.round<6||player.tavernTier<4||
+    player.board.length!==MAX_BOARD_SIZE||player.hand.length>MAX_HAND_SIZE-2||
+    player.gold<2||player.systemEventCounters.gargonnisActive)return null;
+  // Preserve existing immediate triples and magnetic paths. This is an
+  // ordinary full-board replacement comparison, not a new legal action.
+  if(player.shop.some((offer,index)=>offer.instanceId!==excludedId&&canAiPurchaseMinion(state,player,index)&&
+    (tripleProgressForCandidate(player,offer)>=2||player.board.some(target=>canMagnetize(offer,target)))))return null;
+  const offers=player.shop.flatMap((offer,index)=>{
+    if(offer.instanceId===excludedId||offer.golden||!canAiPurchaseMinion(state,player,index)||
+      tripleProgressForCandidate(player,offer)!==0||projectedAiMinionPlayDamage(state,player,offer).rawDamage>0)return [];
+    const quote=getMinionPurchaseQuote(state,player.id,index);
+    return quote?.currency==="gold"&&quote.cost>0?[{offer,cost:quote.cost}]:[];
+  });
+  if(offers.length<2||!offers.some(x=>x.offer.instanceId===baselineOffer.instanceId))return null;
+  const plans:AiTwoReplacementPlan[]=[];
+  for(const first of offers){
+    const replacement=aiReplacementPlan(player,first.offer);
+    if(!replacement)continue;
+    const removed=player.board[replacement.boardIndex];
+    if(minionEffectSources(removed).some(component=>(getMinionDefinition(component.definitionId).afterSold?.length??0)>0))continue;
+    const acquired=aiAcquisitionView(player,first.offer);
+    const projection:PlayerState={...player,
+      board:[...player.board.filter((_,index)=>index!==replacement.boardIndex),acquired],
+      shop:player.shop.filter(card=>card.instanceId!==first.offer.instanceId),
+      gold:player.gold-first.cost};
+    let plan:AiTwoReplacementPlan={firstId:first.offer.instanceId,secondId:null,gain:replacement.gain,firstGain:replacement.gain};
+    for(const second of offers){
+      if(second.offer.instanceId===first.offer.instanceId||second.offer.definitionId===first.offer.definitionId||
+        first.cost+second.cost>player.gold||tripleProgressForCandidate(projection,second.offer)!==0||
+        projection.board.some(target=>canMagnetize(second.offer,target))||
+        projectedAiMinionPlayDamage(state,projection,second.offer).rawDamage>0)continue;
+      const next=aiReplacementPlan(projection,second.offer);
+      if(!next||projection.board[next.boardIndex].instanceId===acquired.instanceId||
+        minionEffectSources(projection.board[next.boardIndex]).some(component=>(getMinionDefinition(component.definitionId).afterSold?.length??0)>0))continue;
+      const gain=replacement.gain+next.gain;
+      if(gain>plan.gain)plan={firstId:first.offer.instanceId,secondId:second.offer.instanceId,gain,firstGain:replacement.gain};
+    }
+    plans.push(plan);
+  }
+  const baseline=plans.find(p=>p.firstId===baselineOffer.instanceId);
+  if(!baseline)return null;
+  const alternative=plans.filter(p=>p.firstId!==baseline.firstId&&p.secondId!==null&&
+      !(p.firstId===baseline.secondId&&p.secondId===baseline.firstId))
+    .sort((a,b)=>b.gain-a.gain||a.firstId.localeCompare(b.firstId))[0];
+  // Reuse the existing profile margin; do not tune an extra threshold.
+  return alternative&&alternative.gain>baseline.gain+profile.replacementMargin?{baseline,alternative}:null;
+}
+export interface AiTwoReplacementDiagnostic{
+  readonly profile:ReturnType<typeof getAiStrategyProfile>["id"];readonly round:number;readonly tier:number;
+  readonly gold:number;readonly baselineGain:number;readonly alternativeGain:number;
+  readonly baselineFirstPurchased:boolean;readonly alternativePurchased:number;
+}
+type AiTwoReplacementObserver=(row:AiTwoReplacementDiagnostic)=>void;
 type AiVisibleTripleBundle={definitionId:string;firstId:string;secondId:string;cost:number;score:number};
 /** A two-purchase plan uses only current visible offers, owned copies and actual
  * quotes. No clone, future roll, hidden state or hypothetical effects. */
@@ -24924,11 +24997,12 @@ export interface AiVisibleTripleBundleDiagnostic{
   readonly bought:0|1|2;
 }
 type AiVisibleTripleBundleObserver=(row:AiVisibleTripleBundleDiagnostic)=>void;
-function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver,observeConversion?:AiRefreshConversionObserver,observeBundle?:AiVisibleTripleBundleObserver): void {
+function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver,observeConversion?:AiRefreshConversionObserver,observeBundle?:AiVisibleTripleBundleObserver,observeTwoReplacement?:AiTwoReplacementObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
   const observedBundles=observeBundle?new Map<string,{plan:AiVisibleTripleBundle;gold:number;handSize:number;tier:number}>():undefined;
-  const actuallyBought=observeBundle?new Set<string>():undefined;
+  const alternativeOrders=observeTwoReplacement?new Map<string,{baseline:AiTwoReplacementPlan;alternative:AiTwoReplacementPlan;gold:number;tier:number}>():undefined;
+  const actuallyBought=observeBundle||observeTwoReplacement?new Set<string>():undefined;
   const tracked=observeConversion?new Map<string,RefreshPulseTotal>():undefined;
   // Record only a successful competing action with an unchanged gold
   // quote that crosses the affordability boundary on that same offer.
@@ -25193,6 +25267,13 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           actions += 1;
           playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
           continue;
+        }
+        if(alternativeOrders){
+          const row=findAiTwoReplacementAlternative(state,player,shopIndex,galakrondChainTargetInstanceId);
+          if(row){
+            const key=[row.baseline.firstId,row.alternative.firstId,row.alternative.secondId].join("/");
+            if(!alternativeOrders.has(key))alternativeOrders.set(key,{...row,gold:player.gold,tier:player.tavernTier});
+          }
         }
         const certifiedOffer = player.shop[shopIndex];
         if (
@@ -25509,6 +25590,11 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   if(observedBundles&&actuallyBought)for(const {plan,gold,handSize,tier} of observedBundles.values()){
     const bought=Number(actuallyBought.has(plan.firstId))+Number(actuallyBought.has(plan.secondId)) as 0|1|2;
     observeBundle?.(Object.freeze({profile:profile.id,round:state.round,tier,definitionId:plan.definitionId,cost:plan.cost,gold,handSize,bought}));
+  }
+  if(alternativeOrders&&actuallyBought)for(const {baseline,alternative,gold,tier} of alternativeOrders.values()){
+    observeTwoReplacement?.(Object.freeze({profile:profile.id,round:state.round,tier,gold,
+      baselineGain:baseline.gain,alternativeGain:alternative.gain,baselineFirstPurchased:actuallyBought.has(baseline.firstId),
+      alternativePurchased:Number(actuallyBought.has(alternative.firstId))+Number(alternative.secondId!==null&&actuallyBought.has(alternative.secondId))}));
   }
   if (observeStop) observeStop(Object.freeze({
     profile: profile.id, round: state.round, tier: player.tavernTier,
@@ -39981,6 +40067,19 @@ export function advanceHeadlessGameWithVisibleTripleBundleDiagnostics(state:Game
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       runAiRecruit(current,player,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,observe);
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+/** Actual baseline full-board replacement opportunities and physical purchase outcomes. */
+export function advanceHeadlessGameWithTwoReplacementDiagnostics(state:GameState,observe:AiTwoReplacementObserver):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,undefined,observe);
       finishPlayerRecruit(current,player);
     });
   }else if(next.phase==="combat")beginNextRecruit(next);

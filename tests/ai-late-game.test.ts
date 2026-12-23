@@ -32,6 +32,8 @@ import {
   advanceHeadlessGameWithMinionResourceDiagnostics,
   createAiMinionJourneySession,
   advanceHeadlessGameWithVisibleTripleBundleDiagnostics,
+  advanceHeadlessGameWithTwoReplacementDiagnostics,
+  type AiTwoReplacementDiagnostic,
   type AiVisibleTripleBundleDiagnostic,
   type AiMinionJourneyDiagnostic,
   type AiMinionResourceDiagnostic,
@@ -806,4 +808,48 @@ test("v73 AI legally purchases and plays Goldrinn for an existing Beast board",(
   const goldrinn=next.board.find(c=>c.definitionId===S15_GOLDRINN_ID);
   assert.ok(goldrinn);assert.equal(goldrinn.instanceId,"v73-goldrinn-shop");
   assert.equal(next.gold,0);
+});
+
+function twoReplacementFixture(gold=6){
+  const {state,player}=lateRecruit(0x7302,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=gold;
+  player.board=plainBodies(6,1,"BG27_002");
+  player.board.push(minion("BG29_611","extra",{attack:1,health:1}));
+  player.bloodGemAttack=1;player.bloodGemHealth=1;
+  player.shop=[minion("BG26_ICC_901","a"),minion("s15-BG35_431","b",{taunt:true,divineShield:true,reborn:true}),minion("BG27_002","c",{attack:40,health:40}),minion("BG26_135","d",{attack:39,health:39})];
+  return state;
+}
+test("static two replacement observer records a different visible pair without altering the actual baseline",()=>{
+  const state=twoReplacementFixture();
+  for(const seat of state.players)seat.isHuman=false;
+  const rows:AiTwoReplacementDiagnostic[]=[];
+  const actual=advanceHeadlessGameWithTwoReplacementDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(actual,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.profile==="balanced");
+  assert.ok(row);assert.ok(row.alternativeGain>row.baselineGain);
+  assert.equal(row.baselineFirstPurchased,true);
+});
+
+test("mature Scout sale can discover a third copy and remove two earlier board entities without stale-index crashes",()=>{
+  const {state,player}=lateRecruit(0x7303,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+  state.activeTribes=["quilboar","beast","mech","dragon","pirate"];
+  player.board=[minion("s15-BG33_885","owned-a"),minion("s15-BG33_885","owned-b"),minion("BG24_715","scout",{effectCounters:{patientScoutDiscoverTier:5}})];
+  state.pool["s15-BG33_885"]=1;
+  const actual=recruitWith(state,"late-game-v6");
+  const golden=[...actual.board,...actual.hand].find(card=>card.kind==="minion"&&card.definitionId==="s15-BG33_885"&&card.golden);
+  assert.ok(golden);assert.ok(!actual.board.some(card=>card.instanceId==="scout"));
+});
+
+test("loss-sale automation keeps the original physical order when a sale triggers a Flurgl triple",()=>{
+  const {state,player}=lateRecruit(0x7304,LIVE_ROSTER_VERSION);
+  player.heroPowerId="hero-power-tb_baconshop_hp_056";player.heroPowerCounters={flurglSells:1};player.trinketIds=[];player.gold=0;
+  state.activeTribes=["murloc","beast","mech","dragon","pirate"];
+  player.board=[minion("BG34_140","murloc-a"),minion("BG34_140","murloc-b"),minion("BG24_018","loss-sale")];
+  state.pool["BG34_140"]=1;
+  const opponent=state.players[0];
+  state.lastRoundBattles=[{round:state.round-1,playerAId:opponent.id,playerBId:player.id,playerAName:opponent.name,playerBName:player.name,isGhost:false,winnerId:opponent.id,damageToPlayerA:0,damageToPlayerB:5,playerAHealthBefore:40,playerBHealthBefore:40,playerAHealthAfter:40,playerBHealthAfter:35,playerAArmorBefore:0,playerBArmorBefore:0,playerAArmorAfter:0,playerBArmorAfter:0,initialBoards:{},finalBoards:{},events:[]}];
+  const actual=recruitWith(state,"late-game-v6");
+  assert.ok(!actual.board.some(card=>card.instanceId==="loss-sale"));
+  assert.ok([...actual.board,...actual.hand].some(card=>card.kind==="minion"&&card.definitionId==="BG34_140"&&card.golden));
 });

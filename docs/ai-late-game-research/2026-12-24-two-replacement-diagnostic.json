@@ -1,0 +1,58 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v73",
+    "poolHash": "8696da6616c5fa6dbb03d6a9744dd11edca20a3d230f3e697949fd2ef553dc67",
+    "initialHealth": 40
+  },
+  "startSeed": 99271001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "steps": 910,
+  "total": {
+    "plans": 7,
+    "baselineFirstPurchased": 7,
+    "alternativePurchased": [
+      1,
+      3,
+      3
+    ],
+    "estimatedGainDiff": 25.24000000000001
+  },
+  "byProfile": {
+    "triple": {
+      "plans": 3,
+      "baselineFirstPurchased": 3,
+      "alternativePurchased": [
+        1,
+        2,
+        0
+      ],
+      "estimatedGainDiff": 10.940000000000001
+    },
+    "deathrattle": {
+      "plans": 2,
+      "baselineFirstPurchased": 2,
+      "alternativePurchased": [
+        0,
+        0,
+        2
+      ],
+      "estimatedGainDiff": 7
+    },
+    "tempo": {
+      "plans": 2,
+      "baselineFirstPurchased": 2,
+      "alternativePurchased": [
+        0,
+        1,
+        1
+      ],
+      "estimatedGainDiff": 7.300000000000008
+    }
+  },
+  "scope": "static two replacement alternative over baseline best first (with its own best static second), initial visible gold quotes, distinct positions, no hidden state; dedup original physical order per recruit and count actual baseline purchases, not independent or simulated gains",
+  "engineSha256": "18e31682b8882a0021c66c48e059b55077d182e6910eb53953910a84ec56fd4b"
+}

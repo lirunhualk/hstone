@@ -1,0 +1,22 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v73",
+    "poolHash": "8696da6616c5fa6dbb03d6a9744dd11edca20a3d230f3e697949fd2ef553dc67"
+  },
+  "startSeed": 99270001,
+  "seeds": 24,
+  "status": "aborted",
+  "completed": null,
+  "truncated": null,
+  "error": "TypeError: Cannot read properties of undefined (reading 'definitionId') at sellAiMaturePatientScouts during actual recruit",
+  "engineSha256": "46fb1d0609094bfbab7699c0651a713add3d852dc997e4ed66fcefc443dc1795",
+  "scriptSha256": "2fa787d8280efd01a6fda81803dbc691354ae2d73f14138a7886adafd2d085aa",
+  "retiredEntireRange": true,
+  "noResult": true,
+  "freshCorrectedDiagnostic": {
+    "startSeed": 99271001,
+    "seeds": 24
+  },
+  "controlledReproduction": "Two earlier on-board Sanguine Refiners and a mature Scout; only the matching Tier 5 Refiner in pool. Selling Scout Discover collapses two earlier board slots into a golden; old descending index dereferences nonexistent board slot. Regression fails before physical-ID iteration fix and passes afterward."
+}
