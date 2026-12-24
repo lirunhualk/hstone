@@ -1,0 +1,19 @@
+{
+  "protocol": "actual-spell-engine-sequence-v1",
+  "baseCommit": "3e3fbf6f8a61973a3fb9a6fca1301c99ec7d3ffa",
+  "baseTree": "268f9092626dbd757f11ed47c25ddf69027f3d10",
+  "source": {
+    "../lib/game/engine.ts": "e053905c12e181b63fde7cd269f010680bb9bd48fe36b1bb4193a615e2987a51",
+    "./diagnose-ai-spell-engine-sequences.ts": "e9899d42676666ae7a7bcbde75421ddeacf5422b5729900a248edee2856838ce",
+    "./ai-spell-engine-sequence-summary.ts": "dfe7194e4f30378116ae3546a4b32b4c89d60fe39aa88423ba799400c9b61b8a"
+  },
+  "seedEnvelope": {
+    "start": 101010001,
+    "end": 101012000
+  },
+  "selection": "256 hash candidates selected 24 by initial public five tribes only",
+  "minWindows": 20,
+  "minSeats": 7,
+  "capPhases": 80,
+  "scope": "R6+ tier3+ seven physical seats; actual accepted board-targeted Tavern spell casts from eight direct positive spell effect types, already visible affordable gold engine offer at cast, later exact same original purchase AND play (not a replacement ID or triple). Strong timing window additionally origin held/purchased, free slot and no owned copies, same target or plausible unprotected retarget excluding shifting tide. No hypothetical execution, no use of subsequent actions as policy input. No causal claim or deployment."
+}

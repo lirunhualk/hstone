@@ -1,0 +1,56 @@
+{
+  "protocol": "actual-spell-engine-sequence-v1",
+  "protocolFile": "2026-12-25-spell-engine-sequence-v1-protocol.json",
+  "protocolSha256": "101bccb094a52e6b5ced6f0c7d307b01d8f876fce5b7dcbda14df979322a14c1",
+  "manifestFile": "2026-12-25-spell-engine-sequence-v1-seeds.json",
+  "manifestSha256": "9b69ec01de0b3ef050a3fd736b727dc832c67b5f28dbba2046866c291305d605",
+  "archiveFile": "2026-12-25-spell-engine-sequence-v1-raw.json.gz",
+  "archiveSha256": "c44f6bded07fd66bbec327370c45b4ddda1a7965f06a6d28f650aca0212c4b4c",
+  "rawSha256": "3bf3c060382d619f06bf6aa6aadbb278cb0a6cbde73f7eb1e1ad69d13a1c1bee",
+  "summary": {
+    "recruits": 1580,
+    "casts": 1654,
+    "castsWithOffers": 148,
+    "offers": 161,
+    "purchasedAndPlayedPairs": 18,
+    "strongPairs": 1,
+    "windows": 1,
+    "seats": [
+      "player-3"
+    ],
+    "gate": false,
+    "bySeat": {
+      "player-3": 1
+    },
+    "byEngine": {
+      "BG27_005": {
+        "matched": 4,
+        "strong": 1
+      },
+      "BG28_741": {
+        "matched": 1,
+        "strong": 0
+      },
+      "frostlamp-night-navigator": {
+        "matched": 2,
+        "strong": 0
+      },
+      "s15-BG32_822": {
+        "matched": 1,
+        "strong": 0
+      },
+      "s15-BG34_692": {
+        "matched": 2,
+        "strong": 0
+      },
+      "s15-BG36_704": {
+        "matched": 4,
+        "strong": 0
+      },
+      "s15-BG37_328": {
+        "matched": 4,
+        "strong": 0
+      }
+    }
+  }
+}

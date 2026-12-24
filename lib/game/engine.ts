@@ -8281,6 +8281,66 @@ function reconcileConditionalMinions(player: PlayerState): void {
   }
 }
 
+/** Offline sequencing trace for the actual visible, affordable engine offer.
+ * It observes accepted actions only and never compares hypothetical game states. */
+export type AiSpellEngineOpportunity = {
+  instanceId:string; definitionId:string; cost:number; golden:boolean;
+  mechanisms:string[]; tribes:Tribe[]; shield:boolean; sameDefinitionOwned:number;
+};
+export type AiSpellEngineAction =
+  | {kind:"buy";instanceId:string;definitionId:string;cardKind:"minion"|"tavernSpell";currency:"gold"|"health";cost:number}
+  | {kind:"play";instanceId:string;definitionId:string}
+  | {kind:"cast";instanceId:string;definitionId:string;effect:TavernSpellEffect;
+      origin:"held"|"purchased"|"other";gold:number;handSize:number;boardSize:number;
+      targetId:string;targetDefinitionId:string;targetTribes:Tribe[];targetShield:boolean;
+      boardTribeCounts:Record<string,number>;handMurlocs:number;boardShields:number;
+      targetProtected:boolean;offers:AiSpellEngineOpportunity[]};
+export interface AiSpellEngineSequenceRow {
+  seat:PlayerId;profile:string;round:number;tier:number;startGold:number;startHandSize:number;
+  startSpellIds:string[];actions:AiSpellEngineAction[];
+}
+const aiSpellEngineSequenceTrackers=new WeakMap<GameState,{player:PlayerState;row:AiSpellEngineSequenceRow}>();
+const SEQUENCE_SPELL_EFFECTS=new Set<TavernSpellEffect>(["pointyArrow","tavernDishBanana","frostlampKindling","repairJob","seafoodStew","shiftingTide","backToBack","deepwaterClan"]);
+function spellEngineMechanisms(card:BoardMinionInstance):string[]{
+  const definition=getMinionDefinition(card.definitionId);
+  const mechanisms:string[]=[];
+  if(definition.afterTavernSpellCast?.some(effect=>effect.kind!=="copyPlayerCastOncePerTurn"))mechanisms.push("tavern");
+  if(definition.afterTribeTargetSpellBuff)mechanisms.push("tribe:"+definition.afterTribeTargetSpellBuff.tribe);
+  if(definition.afterTargetedSpellCastTavernBuff)mechanisms.push("self:tavernBuff");
+  if(definition.afterTargetedSpellCastBeastArmy)mechanisms.push("self:beastArmy");
+  if(definition.afterTargetedSpellCastTavernSpell)mechanisms.push("self:spell:"+definition.afterTargetedSpellCastTavernSpell.definitionId);
+  return mechanisms;
+}
+function prepareSpellEngineCastObservation(state:GameState,player:PlayerState,card:TavernSpellInstance,
+  definition:TavernSpellDefinition,target:BoardMinionInstance|undefined):(()=>void)|undefined{
+  const tracker=aiSpellEngineSequenceTrackers.get(state);
+  if(tracker?.player!==player||state.round<6||player.tavernTier<3||!target||
+     !player.board.includes(target)||!SEQUENCE_SPELL_EFFECTS.has(definition.effect)||isSystemTavernSpellDefinitionId(definition.id))return;
+  const offers:AiSpellEngineOpportunity[]=player.shop.flatMap((offer,index)=>{
+    const mechanisms=spellEngineMechanisms(offer);
+    if(!mechanisms.length)return [];
+    const quote=getMinionPurchaseQuote(state,player.id,index);
+    if(!quote?.affordable||quote.currency!=="gold")return [];
+    return [{instanceId:offer.instanceId,definitionId:offer.definitionId,cost:quote.cost,golden:offer.golden,
+      mechanisms,tribes:[...offer.tribes],shield:offer.divineShield,
+      sameDefinitionOwned:[...player.board,...player.hand.filter(c=>c.kind==="minion")].filter(c=>c.definitionId===offer.definitionId).length}];
+  });
+  const targetProtected=minionEffectSources(target).some(component=>{
+    const d=getMinionDefinition(component.definitionId);
+    return !!(d.afterTargetedSpellCast||d.afterTargetedSpellCastTavernSpell||d.afterTargetedSpellCastTavernBuff||
+      d.afterTargetedSpellCastBeastArmy||d.conditionalKeyword||d.afterSelfGainsAttack||d.timewarp);
+  })||tribeTargetSpellBuffSources(player.board,target).length>0;
+  const origin=tracker.row.startSpellIds.includes(card.instanceId)?"held":
+    tracker.row.actions.some(a=>a.kind==="buy"&&a.cardKind==="tavernSpell"&&a.instanceId===card.instanceId)?"purchased":"other";
+  const action:AiSpellEngineAction={kind:"cast",instanceId:card.instanceId,definitionId:card.definitionId,effect:definition.effect,origin,
+    gold:player.gold,handSize:player.hand.length,boardSize:player.board.length,targetId:target.instanceId,targetDefinitionId:target.definitionId,
+    targetTribes:[...target.tribes],targetShield:target.divineShield,targetProtected,offers,
+    boardTribeCounts:Object.fromEntries(LOBBY_TRIBES.map(tribe=>[tribe,player.board.filter(c=>minionHasTribe(c,tribe)).length])),
+    handMurlocs:player.hand.filter(c=>c.kind==="minion"&&minionHasTribe(c,"murloc")).length,
+    boardShields:player.board.filter(c=>c.divineShield).length};
+  return ()=>tracker.row.actions.push(action);
+}
+
 interface RecruitCardPurchase {
   kind: "minion" | "tavernSpell";
   definitionId: string;
@@ -8296,6 +8356,9 @@ function observeCardPurchase(
 ): void {
   const flow=aiRecruitFlowTrackers.get(state);
   if(flow?.player===player)flow.freshPurchases.push({...purchase});
+  const sequence=aiSpellEngineSequenceTrackers.get(state);
+  if(sequence?.player===player)sequence.row.actions.push({kind:"buy",instanceId:purchase.instanceId,
+    definitionId:purchase.definitionId,cardKind:purchase.kind,currency:purchase.currency,cost:purchase.cost});
   const freezeTracker=aiFreezeSettlementTrackers.get(state);
   if(freezeTracker?.player===player)freezeTracker.purchases.add(purchase.instanceId);
   const purchasedMinion =
@@ -14194,6 +14257,8 @@ function playMinion(
       ? player.board.length
       : Math.max(0, Math.min(boardIndex, player.board.length));
   player.board.splice(insertAt, 0, minion);
+  const sequence=aiSpellEngineSequenceTrackers.get(state);
+  if(sequence?.player===player)sequence.row.actions.push({kind:"play",instanceId:minion.instanceId,definitionId:minion.definitionId});
   const tracked=trackedAiMinionResource(state,player,minion.instanceId);
   if(tracked)tracked.played=true;
   beginCardPlayed(player, {
@@ -18454,12 +18519,14 @@ function castTavernSpell(
   ) {
     return false;
   }
+  const observeSequence=prepareSpellEngineCastObservation(state,player,card,definition,target);
   const tracker=aiResourceSpellTrackers.get(state);
   const observed=tracker?.player===player?tracker.purchases.get(card.instanceId):undefined;
   const goldBefore=observed?player.gold:0;
   const refreshesBefore=observed?player.freeRefreshes:0;
   const isSystemSpell = isSystemTavernSpellDefinitionId(definition.id);
   player.hand.splice(handIndex, 1);
+  observeSequence?.();
   const extraCasts = extraFirstSpellCasts(state, player);
   beginCardPlayed(player, {
     sourceInstanceId: card.instanceId,
@@ -41241,6 +41308,25 @@ export function advanceHeadlessGameWithSpellcraftTargetDiagnostics(
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
+}
+
+/** One detached sequence per actual recruit, no alternative or future state read. */
+export function advanceHeadlessGameWithSpellEngineSequenceDiagnostics(
+  state:GameState,observe:(row:AiSpellEngineSequenceRow)=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      const row:AiSpellEngineSequenceRow={seat:player.id,profile:getAiStrategyProfile(player.id).id,
+        round:current.round,tier:player.tavernTier,startGold:player.gold,startHandSize:player.hand.length,
+        startSpellIds:player.hand.filter(c=>c.kind==="tavernSpell").map(c=>c.instanceId),actions:[]};
+      aiSpellEngineSequenceTrackers.set(current,{player,row});
+      try{runAiRecruit(current,player);}finally{aiSpellEngineSequenceTrackers.delete(current);}
+      finishPlayerRecruit(current,player);
+      observe(row);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");return next;
 }
 
 /** Actual selected friendly Tavern spell targets; no alternative is executed. */

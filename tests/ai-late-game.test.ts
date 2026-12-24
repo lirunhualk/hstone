@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { summarizeSpellEngineSequences } from "../scripts/ai-spell-engine-sequence-summary.ts";
 
 import { getSpellcraftDefinition } from "../lib/game/spellcraft.ts";
 import { getTavernSpellDefinition } from "../lib/game/tavern-spells.ts";
@@ -29,6 +30,7 @@ import {
   advanceHeadlessGameWithSpellcraftTargetDiagnostics,
   advanceHeadlessGameWithBlessingTargetDiagnostics,
   advanceHeadlessGameWithTavernConversionDiagnostics,
+  advanceHeadlessGameWithSpellEngineSequenceDiagnostics,
   advanceHeadlessGameWithAssemblerDiagnostics,
   advanceHeadlessGameWithOpenSlotGrowthDiagnostics,
   advanceHeadlessGameWithGrowthReplacementDiagnostics,
@@ -1468,4 +1470,41 @@ test("v104 baseline AI legally recruits Tidecaller and realizes actual friendly 
   const after=recruited.board.find(c=>c.instanceId==="tidecaller")!;
   assert.equal(after.health,13);assert.ok(after.attack>=9);
   assert.deepEqual(recruited.board.filter(c=>c.instanceId==="big").map(c=>[c.attack,c.health]),[[100,100]]);
+});
+
+
+test("actual spell/engine sequence observes an existing affordable offer before buying and playing it",()=>{
+  for(const gold of [3,2]){
+    const {state,player}=lateRecruit(0x62115,LIVE_ROSTER_VERSION);
+    for(const p of state.players)p.isHuman=false;
+    player.heroPowerId=null;player.trinketIds=[];player.gold=gold;player.tavernTier=6;
+    player.board=[minion("s15-BG32_336","fish",{attack:100,health:100})];
+    player.shop=[minion("s15-BG36_704","tidecaller")];
+    const d=getTavernSpellDefinition("tavern-spell-pointy-arrow");
+    player.hand=[{kind:"tavernSpell",instanceId:"arrow",definitionId:d.id,cardId:d.cardId,name:d.name,
+      description:d.description,tier:d.tier,cost:d.cost,target:d.target,spellFamily:"tavern"}];
+    const input=JSON.stringify(state),rows:import("../lib/game/engine.ts").AiSpellEngineSequenceRow[]=[];
+    const observed=advanceHeadlessGameWithSpellEngineSequenceDiagnostics(state,row=>rows.push(row));
+    assert.deepEqual(observed,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),input);
+    const row=rows.find(r=>r.seat===player.id)!;
+    const cast=row.actions.find(a=>a.kind==="cast"&&a.instanceId==="arrow");
+    assert.ok(cast&&cast.kind==="cast",JSON.stringify(row));assert.equal(cast.origin,"held");
+    assert.equal(cast.targetId,"fish");assert.equal(cast.gold,gold);assert.equal(cast.boardTribeCounts.murloc,1);
+    if(gold===3){
+      assert.deepEqual(cast.offers.map(o=>[o.instanceId,o.cost,o.mechanisms]),[["tidecaller",3,["tribe:murloc"]]]);
+      const buy=row.actions.findIndex(a=>a.kind==="buy"&&a.instanceId==="tidecaller");
+      const play=row.actions.findIndex(a=>a.kind==="play"&&a.instanceId==="tidecaller");
+      assert.ok(buy>row.actions.indexOf(cast)&&play>buy);
+      const summary=summarizeSpellEngineSequences([{...row,seed:0x62115}]);
+      assert.equal(summary.strongPairs,1,JSON.stringify({row,summary}));assert.equal(summary.windows,1);assert.equal(summary.gate,false);
+      const reversed={...row,actions:[...row.actions].reverse(),seed:0x62115};
+      assert.equal(summarizeSpellEngineSequences([reversed]).purchasedAndPlayedPairs,0);
+      const wrongOffer=structuredClone(row);
+      const wrongCast=wrongOffer.actions.find(a=>a.kind==="cast")!;
+      if(wrongCast.kind!=="cast")throw Error("cast missing");
+      wrongCast.offers[0].instanceId="different-original";
+      assert.equal(summarizeSpellEngineSequences([{...wrongOffer,seed:0x62115}]).purchasedAndPlayedPairs,0);
+      cast.offers[0].mechanisms.push("mutated");assert.deepEqual(observed,advanceHeadlessGame(state));
+    }else assert.equal(cast.offers.length,0);
+  }
 });
