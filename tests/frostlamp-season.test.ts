@@ -1,4 +1,4 @@
-import {S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V94_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -2902,4 +2902,102 @@ test("v94 quote discounts remain public, including health-price spells, and old 
   const old=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V93_ROSTER_VERSION);
   old.players[0].shop[0].shopPriceReduction=1;
   assert.equal(normalizePersistedGameState(old),null);
+});
+
+test("v95 Gargoyle and Unholy Ritual enter their actual tier pools, old saves and enchant registry stay isolated",()=>{
+  const id="s15-BG37_041",spell="s15-BG37_900",payload="s15-BG37_900e";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V94_ROSTER_VERSION);
+    const current=createGame(123,undefined,season,S15_V95_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(key=>!Object.hasOwn(old.pool,key)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(key=>!Object.hasOwn(current.pool,key)),[]);
+    assert.deepEqual(Object.keys(current.spellPool).filter(key=>!Object.hasOwn(old.spellPool,key)),[spell]);
+    assert.ok(!Object.hasOwn(current.pool,payload));
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(current).spellPool,current.spellPool);
+    const invalid=structuredClone(old);invalid.spellPool[spell]=1;assert.equal(normalizePersistedGameState(invalid),null);
+    const invalidPayload=structuredClone(current);invalidPayload.pool[payload]=1;assert.equal(normalizePersistedGameState(invalidPayload),null);
+  }
+  for(const copies of [1,3]){
+    let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V95_ROSTER_VERSION);assert.ok(state.pool[id]>0);
+    state=refreshOnly(state,id,copies,1);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,copies);state=playMinion(state,id);
+    const player=restoreSave(state).players[0];
+    const card=player.board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([card.attack,card.health,card.golden,card.tier],[copies===3?6:3,copies===3?6:3,copies===3,2]);
+    assert.equal(player.hand.filter(c=>c.definitionId===spell).length,copies===3?2:1);
+  }
+});
+
+test("v95 Unholy Ritual is a tier-three one-gold Undead-only spell; repeated casts persist through save and triple",()=>{
+  const id="s15-BG37_041",spell="s15-BG37_900",payload="s15-BG37_900e";
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V95_ROSTER_VERSION);assert.ok(state.pool[id]>0);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,id);state=playMinion(state,id);
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  const body=state.players[0].board.find(c=>c.definitionId===id)!;
+  const other=state.players[0].board.find(c=>c.definitionId==="BG35_801")!;
+  let hand=state.players[0].hand.find(c=>c.definitionId===spell)!;
+  const before=JSON.stringify(state);
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:hand.instanceId,targetInstanceId:other.instanceId});
+  assert.equal(JSON.stringify(state),before);
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:hand.instanceId,targetInstanceId:body.instanceId});
+  state=spellOnly(state,spell,2);assert.equal(state.players[0].spellShop,null);
+  state=spellOnly(state,spell,3);
+  const offer=state.players[0].spellShop!;assert.equal(offer.definitionId,spell);assert.equal(getTavernSpellPurchaseQuote(state,state.players[0].id,offer.instanceId)?.cost,1);
+  state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+  hand=state.players[0].hand.find(c=>c.definitionId===spell)!;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:hand.instanceId,targetInstanceId:body.instanceId});
+  state=restoreSave(state);
+  let source=state.players[0].board.find(c=>c.definitionId===id)!;
+  assert.equal(source.learnedDeathrattles?.filter(r=>r.definitionId===payload).length,2);
+  state=buyCopies(state,id,2);state=playMinion(state,id);
+  source=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
+  assert.equal(source.golden,true);assert.equal(source.learnedDeathrattles?.filter(r=>r.definitionId===payload).length,2);
+  assert.ok(source.learnedDeathrattles?.every(r=>!r.golden));
+});
+
+test("v95 real combat and recruit deaths summon one base Skeleton per ritual, even on golden Gargoyle",()=>{
+  const id="s15-BG37_041",spell="s15-BG37_900",payload="s15-BG37_900e";
+  for(const copies of [1,3]){
+    let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V95_ROSTER_VERSION);assert.ok(state.pool[id]>0);
+    state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;
+    state=buyCopies(state,id,copies);state=playMinion(state,id);
+    const target=state.players[0].board.find(c=>c.definitionId===id)!;
+    const spells=state.players[0].hand.filter(c=>c.definitionId===spell);
+    for(const hand of spells)state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:hand.instanceId,targetInstanceId:target.instanceId});
+    const combat=structuredClone(restoreSave(state));isolateV57Fight(combat);
+    const fought=gameReducer(combat,{type:"END_TURN"});
+    const battle=fought.lastRoundBattles.find(b=>b.playerAId===combat.players[0].id||b.playerBId===combat.players[0].id)!;
+    const summoned=battle.events.filter(e=>e.type==="summon"&&e.minion?.definitionId==="live-skeleton-token"&&e.targetPlayerId===combat.players[0].id);
+    assert.equal(summoned.length,spells.length);
+    assert.ok(summoned.every(e=>e.minion?.golden===false&&e.minion?.attack===1&&e.minion?.health===1));
+    assert.equal(restoreSave(fought).players[0].board.find(c=>c.definitionId===id)?.learnedDeathrattles?.filter(r=>r.definitionId===payload).length,spells.length);
+    const slaughter="tavern-spell-slaughter";state=spellOnly(state,slaughter,6);
+    const offer=state.players[0].spellShop!;assert.equal(offer.definitionId,slaughter);
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+    const deathSpell=state.players[0].hand.find(c=>c.definitionId===slaughter)!;
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:deathSpell.instanceId,targetInstanceId:target.instanceId});
+    assert.equal(state.players[0].board.filter(c=>c.definitionId==="live-skeleton-token").length,spells.length);
+  }
+});
+
+test("v95 independently present copied ritual enchantments stack on ordinary triple, old discount restores",()=>{
+  const id="s15-BG37_041",spell="s15-BG37_900",payload="s15-BG37_900e";
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V95_ROSTER_VERSION);
+  state=buyCopies(state,id);state=playMinion(state,id);
+  const p=state.players[0],source=p.board.find(c=>c.definitionId===id)!;
+  const spellCard=p.hand.find(c=>c.definitionId===spell)!;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:spellCard.instanceId,targetInstanceId:source.instanceId});
+  const enchanted=state.players[0].board.find(c=>c.definitionId===id)!;
+  // Controlled copy of an enchanted physical body, distinct instance, same enchant lineage.
+  const copy={...structuredClone(enchanted),instanceId:"copied-gargoyle",poolCopies:0};
+  state.players[0].hand.push(copy);
+  state=buyCopies(state,id);
+  const gold=state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===id);
+  assert.ok(gold?.kind==="minion"&&gold.golden);
+  assert.equal(gold.learnedDeathrattles?.find(r=>r.definitionId===payload)?.count,2);
+  state=restoreSave(state);
+  assert.equal((state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===id) as typeof gold).learnedDeathrattles?.find(r=>r.definitionId===payload)?.count,2);
+  const offer=state.players[1].shop[0];assert.ok(offer);offer.shopPriceReduction=1;
+  assert.ok(normalizePersistedGameState(state));
 });

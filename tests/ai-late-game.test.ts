@@ -1197,3 +1197,12 @@ test("v94 baseline AI recruits Haggler and uses a discounted actual minion quote
   const bought=result.board.find(c=>c.instanceId==="discounted");
   assert.ok(bought);assert.equal(bought.shopPriceReduction,undefined);
 });
+
+test("v95 baseline AI recruits Gargoyle and legally casts its generated ritual on Undead",()=>{
+  const {state,player}=lateRecruit(0x951,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,1);
+  player.shop=[minion("s15-BG37_041","gargoyle")];
+  const recruited=recruitWith(state,"late-game-v6");
+  const body=recruited.board.find(c=>c.instanceId==="gargoyle");
+  assert.ok(body?.learnedDeathrattles?.some(r=>r.definitionId==="s15-BG37_900e"));
+});

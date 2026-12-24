@@ -175,6 +175,7 @@ import {
 } from "../lib/game/triple-forge-presentation";
 import {
   activeMinionKeywordVisuals,
+  minionDescriptionWithRitual,
   type MinionKeywordVisual,
 } from "../lib/game/minion-presentation";
 import { projectCombatBoard } from "../lib/game/playback";
@@ -2695,7 +2696,7 @@ function UnitCard({
       aria-label={`${unit.name}，${unit.tier} 级，${printedTribeLabel(
         unit,
       )}，${unit.attack} 攻击，${unit.health} 生命，${
-        unit.description
+        minionDescriptionWithRitual(unit)
       }${purchaseCost === undefined ? "" : `，购买费用${purchaseCost}${purchaseCurrency === "health" ? "点生命" : "枚金币"}`}${
         keywordVisuals.length > 0
           ? `，当前关键词：${keywordVisuals
@@ -3475,7 +3476,7 @@ function inspectionCardDescription(
       bonus ? `；${bonus}` : ""
     }。`;
   }
-  return card.description;
+  return card.kind==="minion"?minionDescriptionWithRitual(card):card.description;
 }
 
 function CardInspectionPreview({
@@ -10813,7 +10814,7 @@ export default function GameClient() {
                       {printedTribeLabel(selectedUnit)} · ATK{" "}
                       {selectedUnit.attack} / HP {selectedUnit.health}
                     </p>
-                    <p>{selectedUnit.description}</p>
+                    <p>{minionDescriptionWithRitual(selectedUnit)}</p>
                     {(selectedUnit.playableFromRound ?? 0) >
                       game.round && (
                       <p

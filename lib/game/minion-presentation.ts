@@ -1,3 +1,4 @@
+import { S15_UNHOLY_RITUAL_DEATHRATTLE_ID } from "./s15-rotation-v95.ts";
 import type { MinionInstance } from "./types";
 
 export type MinionKeywordVisualKind =
@@ -57,4 +58,10 @@ export function activeMinionKeywordVisuals(
   return KEYWORD_VISUALS.filter(({ field }) => minion[field]).map(
     ({ kind, label }) => ({ kind, label }),
   );
+}
+
+/** Show each permanent spell-granted Deathrattle without overwriting dynamic printed text. */
+export function minionDescriptionWithRitual(unit:Pick<MinionInstance,"description"|"learnedDeathrattles">):string{
+  const count=(unit.learnedDeathrattles??[]).filter(r=>r.definitionId===S15_UNHOLY_RITUAL_DEATHRATTLE_ID).reduce((sum,r)=>sum+(r.count??1),0);
+  return count? `${unit.description} 额外亡语：召唤一个1/1的骷髅（${count}次）。`:unit.description;
 }

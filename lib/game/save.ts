@@ -1,6 +1,8 @@
+import { S15_UNHOLY_RITUAL_DEATHRATTLE_ID } from "./s15-rotation-v95.ts";
 import {
   CURRENT_ROSTER_VERSION,
   S15_V94_ROSTER_VERSION,
+  S15_V95_ROSTER_VERSION,
   isS15RotationRosterVersion,
   rosterRotationEligibility,
   isPlayableRosterVersion,
@@ -1031,10 +1033,11 @@ function repairLearnedDeathrattles(value: unknown): void {
     ) {
       return false;
     }
+    if (entry.definitionId===S15_UNHOLY_RITUAL_DEATHRATTLE_ID && (entry.golden!==false || !/^ritual-\d+$/u.test(entry.sourceInstanceId))) return false;
     // Fish and Hurricane Mech copy arbitrary Deathrattles. Other minions can
     // acquire Leapfrogger's inherited payload, not unrelated fabricated text.
     if (value.definitionId !== "TB_BaconShop_HP_105t" &&
-      value.definitionId !== "BG34_Giant_599" && entry.definitionId !== "BG34_Giant_031") {
+      value.definitionId !== "BG34_Giant_599" && entry.definitionId !== "BG34_Giant_031" && entry.definitionId !== S15_UNHOLY_RITUAL_DEATHRATTLE_ID) {
       return false;
     }
     let definition: ReturnType<typeof getMinionDefinition>;
@@ -2655,7 +2658,7 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   }
   const invalidShopDiscount = (card: unknown, shop: boolean): boolean => isRecord(card) &&
     card.shopPriceReduction !== undefined &&
-    (!shop || value.contentVersion !== S15_V94_ROSTER_VERSION ||
+    (!shop || (value.contentVersion !== S15_V94_ROSTER_VERSION && value.contentVersion !== S15_V95_ROSTER_VERSION) ||
       (card.kind !== "minion" && card.kind !== "tavernSpell") ||
       typeof card.shopPriceReduction !== "number" || !Number.isSafeInteger(card.shopPriceReduction) || card.shopPriceReduction < 0);
   if (Array.isArray(value.players) && value.players.some(player => isRecord(player) &&
@@ -2664,7 +2667,9 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   // Existing pieces and pending Discover options must belong to this match,
   // even though historical definitions remain available for old saves.
   const invalidCard = (card: unknown): boolean => isRecord(card) && (
-    (typeof card.definitionId === "string" && excluded.has(card.definitionId)) ||
+    (typeof card.definitionId === "string" && (excluded.has(card.definitionId)||card.definitionId===S15_UNHOLY_RITUAL_DEATHRATTLE_ID)) ||
+    (value.contentVersion!==S15_V95_ROSTER_VERSION && Array.isArray(card.learnedDeathrattles) &&
+      card.learnedDeathrattles.some(r=>isRecord(r)&&r.definitionId===S15_UNHOLY_RITUAL_DEATHRATTLE_ID)) ||
     (!rotation && card.resilient === true) ||
     (Array.isArray(card.attachments) && card.attachments.some(invalidCard)));
   if (Array.isArray(value.players) && value.players.some((player) => isRecord(player) &&
