@@ -3,6 +3,8 @@ import test from "node:test";
 
 import {
   CURRENT_ROSTER_VERSION,
+  S15_V87_ROSTER_VERSION,
+  type PlayableRosterVersion,
   getMinionDefinition,
 } from "../lib/game/content.ts";
 import {
@@ -132,8 +134,9 @@ function runCombat(
   humanBoard: BoardMinionInstance[],
   enemyBoard: BoardMinionInstance[],
   configure?: (state: GameState, human: PlayerState) => void,
+  version:PlayableRosterVersion=CURRENT_ROSTER_VERSION,
 ): { state: GameState; battle: BattleSummary; humanId: string; enemyId: string } {
-  const state = createGame(seed);
+  const state = createGame(seed,undefined,undefined,version);
   const human = humanPlayer(state);
   const enemy = state.players.find(
     (player) => player.id !== human.id,
@@ -1090,4 +1093,34 @@ test("v29 saves migrate through v31 while preserving current fields and excludin
     ),
     false,
   );
+});
+
+test("v87 Napper gains one or two random spells before lethal primary attack; not from cleave",()=>{
+  for(const golden of [false,true]){
+    const napper=(golden?goldenMinion:definitionMinion)("s15-BG37_006","napper",{resilient:true,taunt:true});
+    const attacker=inertMinion("killer",{attack:100,health:500,cleave:true});
+    const neighbor=definitionMinion("s15-BG37_006","neighbor",{resilient:true});
+    const result=runCombat(0x8771,[napper,neighbor],[attacker,inertMinion("aux"),inertMinion("aux2")],undefined,S15_V87_ROSTER_VERSION);
+    const window=strikeWindow(result.battle,"killer");
+    assert.equal(window.filter(e=>e.type==="cardGain"&&e.actorInstanceId==="napper"&&e.cardGainResult==="added").length,golden?2:1);
+    assert.equal(window.filter(e=>e.type==="cardGain"&&e.actorInstanceId==="neighbor").length,0);
+    assert.ok(window.findIndex(e=>e.type==="cardGain"&&e.actorInstanceId==="napper")<window.findIndex(e=>e.type==="death"&&e.actorInstanceId==="napper"));
+    assert.equal(humanPlayer(result.state).hand.filter(c=>c.kind==="tavernSpell").length,golden?2:1);
+  }
+});
+
+test("v87 golden Napper respects hand capacity on a shielded primary strike",()=>{
+  const napper=goldenMinion("s15-BG37_006","napper",{resilient:true,taunt:true,divineShield:true});
+  const result=runCombat(0x8772,[napper],[inertMinion("killer",{attack:100,health:500}),inertMinion("aux")],
+    (_state,human)=>{human.hand=Array.from({length:9},(_,i)=>inertMinion("held"+i));},S15_V87_ROSTER_VERSION);
+  const first=strikeWindow(result.battle,"killer");
+  assert.equal(first.filter(e=>e.type==="cardGain"&&e.actorInstanceId==="napper"&&e.cardGainResult==="added").length,1);
+  assert.equal(first.filter(e=>e.type==="cardGain"&&e.actorInstanceId==="napper"&&e.cardGainResult==="handFull").length,1);
+  assert.equal(humanPlayer(result.state).hand.length,10);
+});
+
+test("v87 Napper attacking a passive target does not generate a spell",()=>{
+  const napper=definitionMinion("s15-BG37_006","napper",{resilient:true});
+  const result=runCombat(0x8773,[napper,inertMinion("aux")],[inertMinion("wall",{attack:0,health:1})],undefined,S15_V87_ROSTER_VERSION);
+  assert.equal(result.battle.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId==="napper").length,0);
 });

@@ -1281,6 +1281,8 @@ export interface MinionDefinition {
   afterMechPlayedOrMagnetized?: { attack: number; health: number };
   /** When this body is the chosen defender, shield distinct other allies before damage. */
   whenAttackedGrantOtherShield?: number;
+  /** Gain random Tavern spells when this is the chosen defender, before damage. */
+  whenAttackedGainTavernSpell?: number;
   /** Persistent gold Tavern-spell stats after a real friendly shield break. */
   afterFriendlyShieldLostSpellBonus?: { attack:number; health:number };
   afterCardPlayed?: CardPlayedTrigger;
