@@ -1213,6 +1213,41 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 100130006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v90-prefix-labels-100140001-aborted-v1",
+      disposition: "consumed",
+      startSeed: 100140001,
+      endSeed: 100140036,
+      retirementReason: "two-completed-before-card-review-abort-no-model-or-dataset",
+    }),
+    Object.freeze({
+      id: "frostlamp-v90-prereview-smoke-100170001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100170001,
+      endSeed: 100170006,
+      retirementReason: "pre-review-smoke-superseded-spell-bonus-fix",
+    }),
+    Object.freeze({
+      id: "frostlamp-v90-prereview-smoke-100180001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100180001,
+      endSeed: 100180006,
+      retirementReason: "pre-review-smoke-superseded-spell-bonus-fix",
+    }),
+    Object.freeze({
+      id: "frostlamp-v90-rotation-smoke-100190001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100190001,
+      endSeed: 100190006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v90-rotation-smoke-100200001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100200001,
+      endSeed: 100200006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

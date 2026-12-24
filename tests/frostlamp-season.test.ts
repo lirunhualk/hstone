@@ -1,4 +1,4 @@
-import {S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V89_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V90_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -2576,4 +2576,83 @@ test("v89 Saronite Colossus enters its real tier, combines and preserves v88",()
     const actual=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
     assert.deepEqual([actual.attack,actual.health,actual.golden,actual.tier],[d.attack*(n===3?2:1),d.health*(n===3?2:1),n===3,d.tier]);
   }
+});
+
+
+test("v90 Great Wolf Cub and Goldrinn's Blessing are versioned, with real normal and golden generation",()=>{
+  const cub="s15-BG37_322",spell="s15-BG37_320";
+  for (const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const prior=createGame(2,undefined,season,S15_V89_ROSTER_VERSION),current=createGame(2,undefined,season,S15_V90_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(prior.pool,id)),[cub]);
+    assert.deepEqual(Object.keys(prior.pool).filter(id=>!Object.hasOwn(current.pool,id)),[]);
+    assert.deepEqual(Object.keys(current.spellPool).filter(id=>!Object.hasOwn(prior.spellPool,id)),[spell]);
+    assert.deepEqual(Object.keys(prior.spellPool).filter(id=>!Object.hasOwn(current.spellPool,id)),[]);
+    assert.deepEqual(restoreSave(prior).spellPool,prior.spellPool);
+    assert.deepEqual(restoreSave(current).spellPool,current.spellPool);
+    const future=structuredClone(prior);future.spellPool[spell]=1;assert.equal(normalizePersistedGameState(future),null);
+    const missing=structuredClone(current);delete missing.spellPool[spell];assert.equal(normalizePersistedGameState(missing),null);
+  }
+  for(const copies of [1,3]){
+    let state=eligibleRotationState(cub,S15_V90_ROSTER_VERSION);
+    state=refreshOnly(state,cub,copies,2);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,cub,copies);state=playMinion(state,cub);
+    const player=state.players[0],body=player.board.find(c=>c.definitionId===cub)!;
+    assert.deepEqual([body.attack,body.health,body.golden],[copies===3?8:4,copies===3?10:5,copies===3]);
+    const spells=player.hand.filter(c=>c.definitionId===spell);
+    assert.equal(spells.length,copies===3?2:1);
+    assert.equal(getTavernSpellDefinition(spell).cost,1);
+    for(const item of spells)state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:item.instanceId});
+    state=restoreSave(state);assert.equal(state.players[0].beastArmyAttackBonus,spells.length*2);
+    assert.equal(state.players[0].beastArmyHealthBonus,spells.length*2);
+    assert.equal(state.players[0].board.find(c=>c.instanceId===body.instanceId)?.attack,body.attack+spells.length*2);
+    state=buyCopies(state,cub);
+    const newcomer=state.players[0].hand.find(c=>c.definitionId===cub);assert.ok(newcomer?.kind==="minion");
+    assert.equal(newcomer.attack,4+2*spells.length);
+    assert.equal(newcomer.health,5+2*spells.length);
+  }
+});
+
+test("v90 Goldrinn's Blessing purchasable at tier four, buffs owned Beasts only and not non-Beasts or shop",()=>{
+  const cub="s15-BG37_322",spell="s15-BG37_320";
+  let state=eligibleRotationState(cub,S15_V90_ROSTER_VERSION);
+  state=buyCopies(state,cub);state=playMinion(state,cub);
+  const generated=state.players[0].hand.find(c=>c.definitionId===spell)!;
+  state=buyCopies(state,"BG24_715");state=playMinion(state,"BG24_715");
+  state=refreshOnly(state,cub,2,4);
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  const boardBefore=state.players[0].board.map(c=>({id:c.instanceId,a:c.attack,h:c.health,isBeast:c.definitionId===cub}));
+  const held=state.players[0].hand.find(c=>c.definitionId===cub);assert.ok(held?.kind==="minion");
+  const shopBefore=structuredClone(state.players[0].shop);
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:generated.instanceId});
+  assert.deepEqual(state.players[0].shop,shopBefore);
+  for(const item of boardBefore){
+    const next=state.players[0].board.find(c=>c.instanceId===item.id)!;
+    assert.deepEqual([next.attack,next.health],[item.a+(item.isBeast?2:0),item.h+(item.isBeast?2:0)]);
+  }
+  const heldAfter=state.players[0].hand.find(c=>c.instanceId===held.instanceId);assert.ok(heldAfter?.kind==="minion");
+  assert.equal(heldAfter.attack,held.attack+2);
+  state=spellOnly(state,spell,3);assert.equal(state.players[0].spellShop,null);
+  state=spellOnly(state,spell,4);const offer=state.players[0].spellShop!;assert.ok(offer);
+  assert.equal(offer.definitionId,spell);
+  assert.equal(getTavernSpellPurchaseQuote(state,"player-0",offer.instanceId)?.cost,1);
+  state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+  const bought=state.players[0].hand.find(c=>c.definitionId===spell)!;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:bought.instanceId});
+  assert.equal(restoreSave(state).players[0].beastArmyAttackBonus,4);
+});
+
+
+test("v90 Goldrinn's Blessing applies existing spell stat bonuses to its permanent army aura",()=>{
+  const cub="s15-BG37_322",spell="s15-BG37_320";
+  let state=eligibleRotationState(cub,S15_V90_ROSTER_VERSION);
+  state=buyCopies(state,cub);state=playMinion(state,cub);
+  const hand=state.players[0].hand.find(c=>c.definitionId===spell)!;
+  state.players[0].tavernSpellAttackBonus=3;
+  state.players[0].tavernSpellHealthBonus=4;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:hand.instanceId});
+  assert.deepEqual([state.players[0].beastArmyAttackBonus,state.players[0].beastArmyHealthBonus],[5,6]);
+  assert.deepEqual([state.players[0].board[0].attack,state.players[0].board[0].health],[9,11]);
+  state=buyCopies(restoreSave(state),cub);
+  const future=state.players[0].hand.find(c=>c.definitionId===cub);assert.ok(future?.kind==="minion");
+  assert.deepEqual([future.attack,future.health],[9,11]);
 });

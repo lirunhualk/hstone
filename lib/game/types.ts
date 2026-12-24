@@ -1689,6 +1689,7 @@ export type TavernSpellEffect =
   | "deepwaterClan"
   | "defendersRites"
   | "misplacedTeaSet"
+  | "goldrinnBlessing"
   | "naturalBlessing"
   | "shiftingTide"
   | "temperatureShift"

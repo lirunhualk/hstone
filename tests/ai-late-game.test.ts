@@ -1105,3 +1105,13 @@ test("v89 baseline AI legally recruits Saronite Colossus for a summon warband",(
   const purchased=recruitWith(state,"late-game-v6");
   assert.ok(purchased.board.some(c=>c.instanceId==="v89-offer"));
 });
+
+test("v90 baseline AI recruits the cub and actually casts its generated blessing",()=>{
+  const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(3,1);
+  player.shop=[minion("s15-BG37_322","v90-offer")];
+  const purchased=recruitWith(state,"late-game-v6");
+  assert.ok(purchased.board.some(c=>c.instanceId==="v90-offer"));
+  assert.equal(purchased.beastArmyAttackBonus,2);
+  assert.equal(purchased.beastArmyHealthBonus,2);
+});

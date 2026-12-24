@@ -819,3 +819,29 @@ test("v86 Freebooter uses actual successful <=2-Gold purchases, not Health or ge
     assertBuff(3);
   }
 });
+
+test("v90 purchased Goldrinn's Blessing survives reload and applies exactly once to a combat token and triple",()=>{
+  const state0=setup(0x34e0,"battlegrounds-36.0.3-247416-s15-mix-v90");
+  let state=state0;
+  const d=getTavernSpellDefinition("s15-BG37_320");
+  human(state).hand=[{kind:"tavernSpell",definitionId:d.id,cardId:d.cardId,instanceId:"army-spell",name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target}];
+  human(state).board=[minion("BG32_204","summon-after",{attack:1,health:1,taunt:true}),wall("durable",{attack:10,health:100_000})];
+  state.players[1].board=[wall("enemy",{attack:1000,health:50})];
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:"army-spell"});
+  assert.equal(human(state).beastArmyAttackBonus,2);
+  state=gameReducer(restored(state),{type:"END_TURN"});
+  const summon=battle(state).events.find(e=>e.type==="summon"&&e.actorInstanceId==="summon-after"&&e.minion?.definitionId==="live-beetle-token");
+  assert.ok(summon?.minion);
+  const base=getMinionDefinition("live-beetle-token");
+  assert.deepEqual([summon.minion.attack,summon.minion.health],[base.attack+4,base.health+4]);
+  assert.equal(human(state).beastArmyAttackBonus,2);
+  state=gameReducer(restored(state),{type:"CONTINUE"});
+  const player=human(state);player.board=[];player.hand=[];player.shop=[];player.gold=30;player.tavernTier=6;player.heroPowerId=null;player.trinketIds=[];
+  state.activeTribes=["beast"];for(const id of Object.keys(state.pool))state.pool[id]=0;
+  state.pool["BG32_204"]=3;
+  state=gameReducer(state,{type:"REFRESH_SHOP"});
+  for(let i=0;i<3;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  const triple=human(state).hand.find(c=>c.definitionId==="BG32_204");assert.ok(triple?.kind==="minion"&&triple.golden);
+  const definition=getMinionDefinition(triple.definitionId);
+  assert.deepEqual([triple.attack,triple.health],[definition.attack*2+2,definition.health*2+2]);
+});
