@@ -1479,6 +1479,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 100610006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v98-three-gold-stop-balanced-development-100620001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100620001,
+      endSeed: 100630000,
+      retirementReason: "whole-public-initialization-envelope-retired-24-actual-seven-seat-development-seeds-not-holdout",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
