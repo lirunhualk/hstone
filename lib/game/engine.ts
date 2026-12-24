@@ -43585,3 +43585,156 @@ export function gameTransition(
 export function gameReducer(state: GameState, action: GameAction): GameState {
   return reduceGame(state, action);
 }
+
+/** Read-only, headless diagnostic of a bounded four-action battlecry cycle.
+ * The selected plan uses only the live own player's visible state; a single
+ * isolated transaction replay is used to reject invalid/random sequences.
+ * No production policy reads these outputs or executes this alternative. */
+export interface AiHeldBattlecryCycleRow {
+  seat:PlayerId; round:number; tier:number; handSize:number; boardSize:number; gold:number;
+  stop:AiRecruitStopDiagnostic["stopReason"];
+  eligible:number; cycles:number; plans:number;
+  status:"outside"|"protected"|"direct-action"|"no-plan"|"rng-or-interaction"|"illegal"|"unsafe-settlement"|"confirmed";
+  plan?:{soldId:string;soldDefinitionId:string;cycleId:string;cycleDefinitionId:string;finalId:string;finalDefinitionId:string;predictedBuff:number;predictedStatGain:number;predictedScoreGain:number};
+  settled?:{statGain:number;retainedStatGain:number;goldGain:number;handReduction:number;compositionGain:number};
+}
+
+function heldCycleCanSell(card:BoardMinionInstance): boolean {
+  const d=getMinionDefinition(card.definitionId);
+  return !card.golden && card.attachments.length===0 && !d.afterSold?.length && !d.sellDiscover &&
+    !flowRecurringSource(card) && !recurringRecruitGrowthSource(card);
+}
+
+function heldCycleOwnsPair(player:PlayerState,card:BoardMinionInstance): boolean{
+  return !card.golden && [...player.board,...player.hand].some(other=>other.kind==="minion"&&
+    other.instanceId!==card.instanceId&&!other.golden&&other.definitionId===card.definitionId);
+}
+
+/** Lower bound for one visible board-targeted positive printed battlecry,
+ * including repeated keyword scaling and the ordinary/golden print.
+ * The temporary body itself is never counted in the projected lasting gain.
+ * Other triggers, Brann and unknown/random outcomes are not credited. */
+function heldCyclePrintedBuff(player:PlayerState, ret:BoardMinionInstance[], cycle:BoardMinionInstance):number {
+  const d=getMinionDefinition(cycle.definitionId);
+  if(d.battlecryCastsTaughtTavernSpell||d.onPlayChoice||cycle.attachments.length||d.spellcraft)return 0;
+  const projected:PlayerState={...player,board:[...ret,cycle],hand:player.hand.filter(c=>c.instanceId!==cycle.instanceId)};
+  let stats=0;
+  for(const e of d.battlecry??[]){
+    if((e.kind!=="buff"&&e.kind!=="buffPerDistinctBonusKeyword")||
+      !["allFriendly","otherFriendly","friendlyTribe","otherFriendlyTribe"].includes(e.target)||
+      e.attack<0||e.health<0)return 0;
+    const count=ret.filter(c=>(e.target==="allFriendly"||e.target==="otherFriendly"||minionHasTribe(c,e.tribe))&&
+      (e.kind!=="buff"||e.tierParity===undefined||(c.tier%2===1)===(e.tierParity==="odd"))).length;
+    const repeats=e.kind==="buffPerDistinctBonusKeyword"?1+countS15DistinctBonusKeywords(projected.board):1;
+    stats+=count*(e.attack+e.health)*repeats;
+  }
+  const action=d.interactiveBattlecry;
+  if(action){
+    if(action.kind!=="targetedBuff")return 0;
+    const targets=action.target==="friendlyTribe"?projected.board.filter(c=>minionHasTribe(c,action.targetTribe)):ret;
+    if(targets.length&&bestMinionByScore(projected,targets).instanceId!==cycle.instanceId){
+      const attack=action.attack+action.attackPerTavernSpell*player.tavernSpellsCastThisTurn+(action.attackPerGoldSpentThisTurn??0)*player.goldSpentThisTurn;
+      const health=action.health+action.healthPerTavernSpell*player.tavernSpellsCastThisTurn+(action.healthPerGoldSpentThisTurn??0)*player.goldSpentThisTurn;
+      if(attack<0||health<0)return 0;
+      stats+=attack+health;
+    }
+  }
+  return stats*(cycle.golden?2:1);
+}
+
+export function diagnoseAiHeldBattlecryCycle(state:GameState,player:PlayerState,stop:AiRecruitStopDiagnostic["stopReason"]):AiHeldBattlecryCycleRow {
+  const row:AiHeldBattlecryCycleRow={seat:player.id,round:state.round,tier:player.tavernTier,handSize:player.hand.length,
+    boardSize:player.board.length,gold:player.gold,stop,eligible:0,cycles:0,plans:0,status:"outside"};
+  if(player.isHuman||!player.alive||state.round<6||player.tavernTier<3||player.board.length!==MAX_BOARD_SIZE||player.hand.length<2)return row;
+  if(state.pendingInteraction||player.frozen||stop==="action-limit"||stop==="protected-offer"){row.status="protected";return row;}
+  const reserved=aiReservedCombatHandMinionIds(state,player);
+  const eligible=aiHandMinionsAfterAncientSoulReservation(player,player.hand.filter((c):c is BoardMinionInstance=>
+    c.kind==="minion"&&(c.playableFromRound??0)<=state.round&&(c.destroyAfterPlayThroughRound??-1)<state.round&&
+    !reserved.has(c.instanceId)&&!getMinionDefinition(c.definitionId).inHandStartOfCombat&&canAiSafelyPlayMinion(state,player,c)));
+  if(chooseAiHandMinionAction(player,eligible)){row.status="direct-action";return row;}
+  const plain=eligible.filter(c=>!c.grantsTripleReward&&!c.attachments.length&&!heldCycleOwnsPair(player,c)&&
+    projectedAiMinionPlayDamage(state,player,c).rawDamage===0);
+  row.eligible=plain.length;
+  const cycleCards=plain.filter(c=>heldCycleCanSell(c) || (c.golden&&!getMinionDefinition(c.definitionId).afterSold?.length&&!getMinionDefinition(c.definitionId).sellDiscover&&!flowRecurringSource(c)&&!recurringRecruitGrowthSource(c)));
+  const opts=plain.map(c=>({card:c,options:aiReplacementOptions(player,c)}));
+  let best:AiHeldBattlecryCycleRow["plan"]|undefined;
+  for(let index=0;index<player.board.length;index++){
+    const source=player.board[index];
+    if(!heldCycleCanSell(source)||heldCycleOwnsPair(player,source))continue;
+    const retained=player.board.filter((_,i)=>i!==index);
+    for(const cycle of cycleCards){
+      const buff=heldCyclePrintedBuff(player,retained,cycle);
+      if(buff<=0)continue;
+      row.cycles++;
+      for(const {card:final,options} of opts){
+        if(cycle.instanceId===final.instanceId)continue;
+        const option=options.find(o=>o.boardIndex===index);
+        if(!option||option.growthLoss>1e-9)continue;
+        const predictedStatGain=flowStats(final)-flowStats(source)+buff;
+        const predictedScoreGain=option.gain+buff*getAiStrategyProfile(player.id).statWeight;
+        if(predictedStatGain<=0||predictedScoreGain<0)continue;
+        row.plans++;
+        const p={soldId:source.instanceId,soldDefinitionId:source.definitionId,cycleId:cycle.instanceId,cycleDefinitionId:cycle.definitionId,
+          finalId:final.instanceId,finalDefinitionId:final.definitionId,predictedBuff:buff,predictedStatGain,predictedScoreGain};
+        if(!best||p.predictedScoreGain>best.predictedScoreGain)best=p;
+      }
+    }
+  }
+  if(!best){row.status="no-plan";return row;}
+  row.plan=best;
+  // Offline alternative only: no output from an action that consumes RNG is
+  // inspected or used to choose another plan. There is no retry/rollout search.
+  const trial=cloneState(state), owner=findPlayer(trial,player.id);
+  if(!owner){row.status="illegal";return row;}
+  const rng=trial.rngState;
+  const step=(act:()=>boolean):boolean=>{
+    const success=act();
+    if(trial.rngState!==rng||trial.pendingInteraction){row.status="rng-or-interaction";return false;}
+    if(!success){row.status="illegal";return false;}
+    return true;
+  };
+  if(!step(()=>sellMinion(trial,owner,owner.board.findIndex(c=>c.instanceId===best.soldId))))return row;
+  const cycle=owner.hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.instanceId===best.cycleId);
+  if(!cycle||projectedAiMinionPlayDamage(trial,owner,cycle).rawDamage!==0){row.status="unsafe-settlement";return row;}
+  if(!step(()=>playHandCard(trial,owner,best.cycleId)))return row;
+  if(!step(()=>sellMinion(trial,owner,owner.board.findIndex(c=>c.instanceId===best.cycleId))))return row;
+  const final=owner.hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.instanceId===best.finalId);
+  if(!final||projectedAiMinionPlayDamage(trial,owner,final).rawDamage!==0){row.status="unsafe-settlement";return row;}
+  if(!step(()=>playHandCard(trial,owner,best.finalId)))return row;
+  const retained=player.board.filter(c=>c.instanceId!==best.soldId);
+  const expectedBoard=[...retained.map(c=>c.instanceId),best.finalId].sort();
+  const expectedHand=player.hand.filter(c=>c.instanceId!==best.cycleId&&c.instanceId!==best.finalId).map(c=>c.instanceId).sort();
+  const stats=(p:PlayerState)=>p.board.reduce((sum,c)=>sum+flowStats(c),0);
+  const retainedStatGain=retained.reduce((sum,c)=>sum+flowStats(owner.board.find(a=>a.instanceId===c.instanceId)??c)-flowStats(c),0);
+  const statGain=stats(owner)-stats(player),compositionGain=aiCompositionValue(owner)-aiCompositionValue(player);
+  const goldGain=owner.gold-player.gold;
+  // Preserve resources other than the two intended cards, and never
+  // consider a lost protected board role or weakened final formation a hit.
+  if(JSON.stringify(owner.board.map(c=>c.instanceId).sort())!==JSON.stringify(expectedBoard)||
+    JSON.stringify(owner.hand.map(c=>c.instanceId).sort())!==JSON.stringify(expectedHand)||
+    JSON.stringify(owner.shop)!==JSON.stringify(player.shop)||JSON.stringify(owner.spellShop)!==JSON.stringify(player.spellShop)||
+    JSON.stringify(owner.additionalSpellShop)!==JSON.stringify(player.additionalSpellShop)||
+    JSON.stringify(owner.pendingSystemSpellIds)!==JSON.stringify(player.pendingSystemSpellIds)||
+    JSON.stringify(owner.pendingSpellcraft)!==JSON.stringify(player.pendingSpellcraft)||
+    owner.health!==player.health||owner.armor!==player.armor||goldGain<1||
+    statGain<=0||retainedStatGain<=0||compositionGain< -1e-9){
+    row.status="unsafe-settlement";return row;
+  }
+  row.status="confirmed";row.settled={statGain,retainedStatGain,goldGain,handReduction:player.hand.length-owner.hand.length,compositionGain};
+  return row;
+}
+
+export function advanceHeadlessGameWithHeldBattlecryCycleDiagnostics(state:GameState,observe:(row:AiHeldBattlecryCycleRow)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      let stop:AiRecruitStopDiagnostic|undefined;
+      runAiRecruit(current,player,r=>{stop=r;});
+      if(!stop)throw new Error("missing actual recruit stop");
+      observe(diagnoseAiHeldBattlecryCycle(current,player,stop.stopReason));
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");return next;
+}

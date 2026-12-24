@@ -1,0 +1,19 @@
+{
+  "protocol": "held-battlecry-cycle-v1",
+  "baseCommit": "9671970f7ebb5508378f3a1a249ffa41658a89e5",
+  "baseTree": "5c6e0f918c6d2dd52fcd2b5b70bb102fd04dcc3c",
+  "source": {
+    "../lib/game/engine.ts": "6c410a28f03d70a89ff3262bdd3fa7c3a73ecc16cab7fc114fa683c7c929102c",
+    "./diagnose-ai-held-battlecry-cycle.ts": "992ab2395f44010571c1c815c6b6b1fa242daf6ae838f28437ac4bc5496f9ea6",
+    "./ai-held-battlecry-cycle-summary.ts": "f2fc24a39676ba3b8bea3a2116cd54807a2a0650af90cf4619e9c67efd0a432e"
+  },
+  "seedEnvelope": {
+    "start": 101150001,
+    "end": 101152000
+  },
+  "selection": "256 hash candidates selected 24 by initial public five tribes only",
+  "minWindows": 20,
+  "minSeats": 7,
+  "capPhases": 80,
+  "scope": "R6+, tier >=3, seven seats at real recruit stop. Full board, two safe held minions, no original direct play, protected/action-limit/frozen/paired/attached/sell-reward/recurring sources excluded. One highest predicted score plan from visible retained printed positive battlecry stats and existing final replacement score. Execute exact four legal actions on a detached clone only, abort upon RNG or pending interaction without inspecting resulting stats or retrying, preserve original input. Verify final seven board identities, hand exactly two consumed, same shop/health/armor/queues, gold refund, positive stat and retained gain, nonnegative composition. All baseline phase bytes equal. Threshold 20 deduplicated verified windows, all seven seats; no strength or candidate deployment claim."
+}

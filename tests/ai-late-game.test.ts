@@ -20,6 +20,8 @@ import {
 } from "../lib/game/ai.ts";
 import {
   createGame,
+  diagnoseAiHeldBattlecryCycle,
+  advanceHeadlessGameWithHeldBattlecryCycleDiagnostics,
   advanceHeadlessGame,
   advanceHeadlessGameWithRecruitFlowDiagnostics,
   advanceHeadlessGameWithEndTurnSourceDiagnostics,
@@ -1548,4 +1550,58 @@ test("v107 AI can buy and play Humming Bird with a visible mixed warband",()=>{
   fixture.player.shop=[minion("s15-BG26_805","bird")];
   const recruited=recruitWith(fixture.state,"late-game-v6");
   assert.ok(recruited.board.some(c=>c.instanceId==="bird"));
+});
+
+test("held battlecry cycle diagnostic settles four real actions, without editing live state",()=>{
+  const {state,player}=lateRecruit(0x62401,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];
+  player.board=plainBodies(7,200);
+  player.hand=[minion("BG35_702","cycle"),minion("BG29_611","replacement",{attack:100,health:100})];
+  player.tavernSpellsCastThisTurn=150;
+  const before=JSON.stringify(state);
+  const row=diagnoseAiHeldBattlecryCycle(state,player,"budget");
+  assert.equal(row.status,"confirmed",JSON.stringify(row));
+  assert.equal(row.settled!.statGain,404);
+  assert.equal(row.settled!.retainedStatGain,604);
+  assert.equal(row.settled!.handReduction,2);
+  assert.equal(row.settled!.goldGain,2);
+  assert.equal(JSON.stringify(state),before);
+  const changed=structuredClone(state);
+  const p=playerById(changed);
+  p.frozen=true;
+  assert.equal(diagnoseAiHeldBattlecryCycle(changed,p,"budget").status,"protected");
+  p.frozen=false;
+  p.hand=p.hand.slice(0,1);
+  assert.equal(diagnoseAiHeldBattlecryCycle(changed,p,"budget").status,"outside");
+  assert.equal(diagnoseAiHeldBattlecryCycle(state,player,"action-limit").status,"protected");
+  // Deryl's real sale consumes RNG; the diagnostic must discard the trial
+  // without recording any alternative stats or mutating its input.
+  const random=structuredClone(state),randomPlayer=playerById(random);
+  randomPlayer.heroPowerId="hero-power-tb_baconshop_hp_042";
+  for(const card of randomPlayer.board)(card.effectCounters??={}).derylHat=1;
+  const randomBefore=JSON.stringify(random);
+  const rejected=diagnoseAiHeldBattlecryCycle(random,randomPlayer,"budget");
+  assert.equal(rejected.status,"rng-or-interaction",JSON.stringify(rejected));
+  assert.equal(rejected.settled,undefined);
+  assert.equal(JSON.stringify(random),randomBefore);
+  const obvious=structuredClone(state),obviousPlayer=playerById(obvious);
+  obviousPlayer.hand=[minion("BG35_702","cycle"),minion("BG29_611","huge",{attack:999,health:999})];
+  assert.equal(diagnoseAiHeldBattlecryCycle(obvious,obviousPlayer,"budget").status,"direct-action");
+});
+
+test("held battlecry observer does not alter actual headless transition and detaches report",()=>{
+  const fixture=lateRecruit(0x62402,LIVE_ROSTER_VERSION);
+  const {state,player}=fixture;
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];
+  player.board=plainBodies(7,200);
+  player.hand=[minion("BG35_702","cycle"),minion("BG29_611","replacement",{attack:100,health:100})];
+  player.tavernSpellsCastThisTurn=150;
+  const rows:ReturnType<typeof diagnoseAiHeldBattlecryCycle>[]=[];
+  const expected=advanceHeadlessGame(state);
+  const actual=advanceHeadlessGameWithHeldBattlecryCycleDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(actual,expected);
+  assert.ok(rows.some(row=>row.seat===player.id));
+  rows[0].gold=-999;
+  assert.deepEqual(actual,expected);
 });

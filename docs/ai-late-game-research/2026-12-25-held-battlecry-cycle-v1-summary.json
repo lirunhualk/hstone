@@ -1,0 +1,37 @@
+{
+  "protocol": "held-battlecry-cycle-v1",
+  "protocolFile": "2026-12-25-held-battlecry-cycle-v1-protocol.json",
+  "protocolSha256": "b6532c3b5b70af4719d9ef800d08957132e04d4cf2038367ca4530eaef186e08",
+  "manifestFile": "2026-12-25-held-battlecry-cycle-v1-seeds.json",
+  "manifestSha256": "70c0f8bd4fc2c3a9059800bc34d23c91490c24b4eb20f7cf0116c12e58d584a3",
+  "archiveFile": "2026-12-25-held-battlecry-cycle-v1-raw.json.gz",
+  "archiveSha256": "b7262749c2c43e15af8a170ac33cfa18186fd16474bcef15a6152f6b58fc1398",
+  "rawSha256": "1d5e37c3ed776690b163255786aea1a4a8599a0bcf4fbbb3d6fb50ea07701a36",
+  "summary": {
+    "rows": 1531,
+    "status": {
+      "outside": 836,
+      "no-plan": 423,
+      "protected": 267,
+      "direct-action": 2,
+      "confirmed": 2,
+      "rng-or-interaction": 1
+    },
+    "planned": 3,
+    "confirmed": 2,
+    "distinctWindows": 2,
+    "distinctSeeds": 2,
+    "seats": {
+      "player-4": 1,
+      "player-6": 1
+    },
+    "cycles": {
+      "s15-BG31_148": 1,
+      "BG34_636t": 1
+    },
+    "retainedGain": 200,
+    "statGain": 116,
+    "goldGain": 4,
+    "gate": false
+  }
+}

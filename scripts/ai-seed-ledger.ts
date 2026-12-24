@@ -1696,6 +1696,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 101110006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "held-battlecry-cycle-v1-initialization-envelope-consumed",
+      disposition: "consumed",
+      startSeed: 101150001,
+      endSeed: 101152000,
+      retirementReason: "actual-recruit-diagnostic-not-independent-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

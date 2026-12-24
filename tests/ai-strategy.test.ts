@@ -6,6 +6,7 @@ import test from "node:test";
 import {gunzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 import { pathToFileURL,fileURLToPath } from "node:url";
+import {verifyHeldBattlecryCycleArchive} from "../scripts/verify-ai-held-battlecry-cycle-archive.ts";
 import {verifySevenSeatArchive} from "../scripts/verify-ai-seven-seat-archive.ts";
 import {verifyTavernConversionArchive} from "../scripts/verify-ai-tavern-conversion-archive.ts";
 import {verifyConsumedBaselineReplay} from "../scripts/verify-ai-consumed-baseline-replay.ts";
@@ -877,6 +878,7 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 101090001, 101090006],
       ["consumed", 101100001, 101100006],
       ["consumed", 101110001, 101110006],
+      ["consumed", 101150001, 101152000],
     ],
   );
   assert.deepEqual(
@@ -3669,4 +3671,27 @@ test("Tavern conversion seven-seat archive rejects promotion and precisely recon
   assert.deepEqual(entries.filter(e=>e.kind==="started").map(e=>e.seed),json.schedule);
   assert.deepEqual(entries.filter(e=>e.kind==="completed").map(e=>e.row),rows);
   assert.deepEqual(entries.at(-1).result,result);
+});
+
+test("closed held battlecry cycle archive recomputes exactly without reinitializing retired seeds",()=>{
+  const root=fileURLToPath(new URL("../docs/ai-late-game-research/",import.meta.url));
+  const indexName="2026-12-25-held-battlecry-cycle-v1-summary.json";
+  const original=join(root,indexName);
+  const report=verifyHeldBattlecryCycleArchive(original);
+  assert.equal(report.completed,24);assert.equal(report.phases,868);assert.equal(report.rows,1531);
+  assert.equal(report.confirmed,2);assert.equal(report.distinctWindows,2);
+  assert.deepEqual(report.seats,{"player-4":1,"player-6":1});assert.equal(report.gate,false);
+  const copyDir=mkdtempSync(join(tmpdir(),"held-cycle-archive-"));
+  try{
+    const index=JSON.parse(readFileSync(original,"utf8"));
+    for(const filename of [index.protocolFile,index.manifestFile,index.archiveFile]){
+      writeFileSync(join(copyDir,filename),readFileSync(join(root,filename)));
+    }
+    index.summary.confirmed=20;
+    const copyPath=join(copyDir,indexName);writeFileSync(copyPath,JSON.stringify(index));
+    assert.throws(()=>verifyHeldBattlecryCycleArchive(copyPath),/summary recompute/);
+    index.summary.confirmed=2;writeFileSync(copyPath,JSON.stringify(index));
+    const bytes=readFileSync(join(copyDir,index.archiveFile));bytes[bytes.length-1]^=1;writeFileSync(join(copyDir,index.archiveFile),bytes);
+    assert.throws(()=>verifyHeldBattlecryCycleArchive(copyPath),/checksum/);
+  } finally{rmSync(copyDir,{recursive:true,force:true});}
 });
