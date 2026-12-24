@@ -1367,6 +1367,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 100380006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v94-early-cleave-invest-100390001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100390001,
+      endSeed: 100390024,
+      retirementReason: "actual-early-cleave-retention-diagnostic-not-independent-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

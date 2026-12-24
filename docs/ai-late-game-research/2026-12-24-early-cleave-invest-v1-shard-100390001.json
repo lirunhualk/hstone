@@ -1,0 +1,138 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v94",
+    "poolHash": "3cd4dc5a757f4f75607079daada38d28302e4f81efc010ee6aae465b8ae59950",
+    "initialHealth": 40
+  },
+  "startSeed": 100390001,
+  "seeds": 8,
+  "completed": 8,
+  "truncated": 0,
+  "scope": "R5–7 seven physical AI seats; Blade Collector visible offer, unique seed/seat/round/instance, legal gold quote at actual best-shop decision. Early invest means R5–7 tier>=4, open board 3–6, no owned cleave, attack>=half max own attack ; visible attack-buff routes recorded separately. Per-stage baseline equality. Actual same-instance real battle rows through purchase+3, observational only.",
+  "gate": "At least 12 unbought early-invest offers, all seven profiles with early-invest exposure, at least three same-instance actual purchases still relevant and attacking at purchase+2 real battles; no failures/truncation. Only then consider separate fresh causal candidate. No causal strength estimate.",
+  "registry": [
+    {
+      "id": "cave-hydra",
+      "tier": 4,
+      "tribe": "beast",
+      "collectible": false
+    },
+    {
+      "id": "foe-reaper-4000",
+      "tier": 6,
+      "tribe": "mech",
+      "collectible": false
+    },
+    {
+      "id": "BG26_817",
+      "tier": 4,
+      "tribe": "pirate",
+      "collectible": true
+    }
+  ],
+  "totals": {
+    "offers": 0,
+    "legal": 0,
+    "bought": 0,
+    "legalBought": 0,
+    "combatRelevant": 0,
+    "relevantUnbought": 0,
+    "best": 0,
+    "earlyInvest": 0,
+    "earlyUnbought": 0,
+    "board": 0,
+    "hand": 0
+  },
+  "profiles": {},
+  "gatePass": false,
+  "retainedRelevant": [],
+  "games": [
+    {
+      "seed": 100390001,
+      "pirates": false,
+      "poolCleave": [],
+      "steps": 34,
+      "completed": true,
+      "lateBattles": 39,
+      "cleaveBoards": 0,
+      "bladeBoards": 0
+    },
+    {
+      "seed": 100390002,
+      "pirates": false,
+      "poolCleave": [],
+      "steps": 40,
+      "completed": true,
+      "lateBattles": 42,
+      "cleaveBoards": 0,
+      "bladeBoards": 0
+    },
+    {
+      "seed": 100390003,
+      "pirates": true,
+      "poolCleave": [
+        "BG26_817"
+      ],
+      "steps": 34,
+      "completed": true,
+      "lateBattles": 42,
+      "cleaveBoards": 2,
+      "bladeBoards": 2
+    },
+    {
+      "seed": 100390004,
+      "pirates": false,
+      "poolCleave": [],
+      "steps": 34,
+      "completed": true,
+      "lateBattles": 42,
+      "cleaveBoards": 0,
+      "bladeBoards": 0
+    },
+    {
+      "seed": 100390005,
+      "pirates": false,
+      "poolCleave": [],
+      "steps": 36,
+      "completed": true,
+      "lateBattles": 39,
+      "cleaveBoards": 0,
+      "bladeBoards": 0
+    },
+    {
+      "seed": 100390006,
+      "pirates": false,
+      "poolCleave": [],
+      "steps": 34,
+      "completed": true,
+      "lateBattles": 42,
+      "cleaveBoards": 0,
+      "bladeBoards": 0
+    },
+    {
+      "seed": 100390007,
+      "pirates": false,
+      "poolCleave": [],
+      "steps": 32,
+      "completed": true,
+      "lateBattles": 41,
+      "cleaveBoards": 0,
+      "bladeBoards": 0
+    },
+    {
+      "seed": 100390008,
+      "pirates": false,
+      "poolCleave": [],
+      "steps": 30,
+      "completed": true,
+      "lateBattles": 42,
+      "cleaveBoards": 0,
+      "bladeBoards": 0
+    }
+  ],
+  "rows": [],
+  "followups": [],
+  "scriptSha256": "7bd2f1b7413dc3f92c2c519b39670be26b83db286f9230e226bf207250a148c9"
+}
