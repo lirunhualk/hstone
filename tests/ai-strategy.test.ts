@@ -3,6 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import test from "node:test";
+import {gunzipSync} from "node:zlib";
+import {createHash} from "node:crypto";
 import { pathToFileURL,fileURLToPath } from "node:url";
 import {verifySevenSeatArchive} from "../scripts/verify-ai-seven-seat-archive.ts";
 import {verifyTavernConversionArchive} from "../scripts/verify-ai-tavern-conversion-archive.ts";
@@ -860,6 +862,7 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 100_920_001, 100_920_006],
       ["consumed", 100_930_001, 100_932_000],
       ["consumed", 100_940_001, 100_942_000],
+      ["consumed", 100_950_001, 100_952_000],
     ],
   );
   assert.deepEqual(
@@ -3635,4 +3638,21 @@ test("Tavern conversion recovery archive recomputes coverage and rejects tamperi
     writeFileSync(altered,JSON.stringify({...original,rawSha256:"0".repeat(64)}));
     assert.throws(()=>verifyTavernConversionArchive(altered),/raw checksum/);
   }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+test("Tavern conversion seven-seat archive rejects promotion and precisely reconciles durable journal",()=>{
+  const prefix=fileURLToPath(new URL("../docs/ai-late-game-research/2026-12-25-tavern-conversion-v7",import.meta.url));
+  const verified=verifySevenSeatArchive(prefix+".patch.json",prefix+"-seeds.json",prefix+"-dev.json");
+  assert.equal(verified.devGatePass,false);assert.equal(verified.games.finished,192);
+  assert.equal(verified.games.truncated,0);assert.equal(verified.games.actualChanges,51);
+  const json=JSON.parse(readFileSync(prefix+"-dev.json","utf8"));
+  const journal=gunzipSync(readFileSync(prefix+"-journal.jsonl.gz"));
+  assert.equal(createHash("sha256").update(journal).digest("hex"),"921122dd7d81e0ad92035372accb4b4bd21e60f5c8482645466adbd4a58279de");
+  const entries=journal.toString().trim().split("\n").map(line=>JSON.parse(line));
+  assert.deepEqual(entries.map(e=>e.kind),["header",...json.schedule.flatMap(()=>["started","completed"]),"result"]);
+  const {kind,...header}=entries[0];assert.equal(kind,"header");
+  const {rows,result,...reportHeader}=json;assert.deepEqual(header,reportHeader);
+  assert.deepEqual(entries.filter(e=>e.kind==="started").map(e=>e.seed),json.schedule);
+  assert.deepEqual(entries.filter(e=>e.kind==="completed").map(e=>e.row),rows);
+  assert.deepEqual(entries.at(-1).result,result);
 });

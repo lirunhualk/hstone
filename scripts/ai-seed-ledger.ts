@@ -1591,6 +1591,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 100942000,
       retirementReason: "whole-initialization-envelope-retired-24-real-target-conversion-diagnostic-games-not-holdout",
     }),
+    Object.freeze({
+      id: "frostlamp-v102-tavern-conversion-v7-dev-100950001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100950001,
+      endSeed: 100952000,
+      retirementReason: "whole-initialization-envelope-retired-192-game-seven-seat-development-rejected",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
