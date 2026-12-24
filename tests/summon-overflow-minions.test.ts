@@ -13,6 +13,7 @@ import {
 } from "../lib/game/engine.ts";
 import {
   MINION_DEFINITIONS,
+  S15_V89_ROSTER_VERSION,
   getMinionDefinition,
 } from "../lib/game/content.ts";
 
@@ -719,4 +720,64 @@ test("v73 combat overflow emits replayable events, persists original units, keep
     ),
     false,
   );
+});
+
+test("v89 Colossus assigns each excess Recruit summon only to highest living Health, normal and Golden",()=>{
+  for(const golden of [false,true]){
+    const state=createGame(0x8901,undefined,undefined,S15_V89_ROSTER_VERSION),player=humanPlayer(state);
+    const source=minion("BG30_125","source"),watcher=(golden?goldenMinion:minion)("s15-BG37_039","colossus");
+    const others=fillers(4,"other");others[0].health=100;
+    player.board=[source,watcher,...others];player.hand=[minion("BG28_303","graverobber")];
+    const result=humanPlayer(playGraverobberAndDestroy(state,source.instanceId));
+    const target=result.board.find(c=>c.instanceId===others[0].instanceId)!;
+    const total=golden?48:24;
+    assert.equal(result.board.length,7);
+    assert.deepEqual([target.attack,target.health],[total,100+total]);
+    assert.deepEqual([result.board.find(c=>c.instanceId==="colossus")?.attack,result.board.find(c=>c.instanceId==="colossus")?.health],[watcher.attack,watcher.health]);
+    assert.equal(result.board.find(c=>c.instanceId===others[1].instanceId)?.health,20);
+  }
+});
+
+test("v89 Colossus counts actual combat overflow and blocked Reborn, without ordinary persistent writeback",()=>{
+  for(const golden of [false,true]){
+    const state=createGame(0x8902,undefined,undefined,S15_V89_ROSTER_VERSION);
+    state.lobbySystemsEnabled=false;
+    const player=humanPlayer(state),source=minion("BG30_125","source",{attack:1,health:1,reborn:true});
+    const watcher=(golden?goldenMinion:minion)("s15-BG37_039","colossus");
+    const others=fillers(5,"other",100_000);others[0].health=200_000;
+    player.board=[source,watcher,...others];
+    prepareDuel(state,[minion("defender-of-argus","enemy",{attack:100,health:1_000_000,taunt:false})]);
+    const result=gameReducer(state,{type:"END_TURN"});
+    const events=result.lastBattle?.events.filter(e=>e.type==="buff"&&e.actorInstanceId==="colossus")??[];
+    assert.equal(events.length,3);
+    assert.ok(events.every(e=>e.targetInstanceId===others[0].instanceId&&e.attackDelta===(golden?24:12)&&e.healthDelta===(golden?24:12)&&e.retained===false));
+    const persisted=humanPlayer(result).board.find(c=>c.instanceId===others[0].instanceId)!;
+    assert.deepEqual([persisted.attack,persisted.health],[0,200_000]);
+  }
+});
+
+test("v89 Colossus does not reward a legal summon with space or an illegal full-board hand play",()=>{
+  let state=createGame(0x8903,undefined,undefined,S15_V89_ROSTER_VERSION),player=humanPlayer(state);
+  const source=minion("BG30_125","source"),watcher=minion("s15-BG37_039","colossus",{health:100});
+  player.board=[source,watcher];player.hand=[minion("BG28_303","graverobber")];
+  state=playGraverobberAndDestroy(state,source.instanceId);player=humanPlayer(state);
+  assert.equal(player.board.find(c=>c.instanceId==="colossus")?.health,100);
+  player.board=[watcher,...fillers(6,"full")];player.hand=[minion("BG28_303","illegal")];
+  const next=gameReducer(state,{type:"PLAY_MINION",handIndex:0});
+  assert.deepEqual(humanPlayer(next).board,player.board);
+});
+
+test("v89 Colossus breaks a highest-Health tie with one real target, repeatably",()=>{
+  const run=()=>{
+    const state=createGame(0x8904,undefined,undefined,S15_V89_ROSTER_VERSION),player=humanPlayer(state);
+    const source=minion("BG30_125","source"),watcher=minion("s15-BG37_039","colossus");
+    const others=fillers(4,"tie");
+    others[0].health=others[1].health=100;
+    player.board=[source,watcher,...others];player.hand=[minion("BG28_303","graverobber")];
+    const next=playGraverobberAndDestroy(state,source.instanceId);
+    const health=humanPlayer(next).board.filter(c=>["tie-0","tie-1"].includes(c.instanceId)).map(c=>c.health);
+    assert.deepEqual([...health].sort((a,b)=>a-b),[100,124]);
+    return next;
+  };
+  assert.deepEqual(run(),run());
 });

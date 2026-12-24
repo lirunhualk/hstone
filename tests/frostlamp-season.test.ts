@@ -1,4 +1,4 @@
-import {S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V88_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V89_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -2547,6 +2547,28 @@ test("v88 Shackled Shade enters its real tier, combines and preserves v87",()=>{
   for(const n of [1,3]){
     let state=createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V88_ROSTER_VERSION);
     for(let seed=2;!state.activeTribes.includes("undead")&&seed<=50;seed++)state=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V88_ROSTER_VERSION);
+    assert.ok(state.pool[id]>0);
+    const d=getMinionDefinition(id);
+    state=refreshOnly(state,id,n,d.tier-1);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,n);state=playMinion(state,id);
+    const actual=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([actual.attack,actual.health,actual.golden,actual.tier],[d.attack*(n===3?2:1),d.health*(n===3?2:1),n===3,d.tier]);
+  }
+});
+
+test("v89 Saronite Colossus enters its real tier, combines and preserves v88",()=>{
+  const id="s15-BG37_039";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const prior=createGame(2,undefined,season,S15_V88_ROSTER_VERSION),current=createGame(2,undefined,season,S15_V89_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(prior.pool).filter(id=>!Object.hasOwn(current.pool,id)),[]);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(prior.pool,id)),[id]);
+    assert.deepEqual(prior.spellPool,current.spellPool);
+    assert.deepEqual(restoreSave(prior).pool,prior.pool);assert.deepEqual(restoreSave(current).pool,current.pool);
+    const future=structuredClone(prior);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);
+  }
+  for(const n of [1,3]){
+    let state=createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V89_ROSTER_VERSION);
+    for(let seed=2;!state.activeTribes.includes("undead")&&seed<=50;seed++)state=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V89_ROSTER_VERSION);
     assert.ok(state.pool[id]>0);
     const d=getMinionDefinition(id);
     state=refreshOnly(state,id,n,d.tier-1);assert.equal(state.players[0].shop.length,0);

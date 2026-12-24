@@ -38,6 +38,7 @@ import { S15_V85_ROSTER_VERSION } from "./s15-rotation-v85.ts";
 import { S15_V86_ROSTER_VERSION } from "./s15-rotation-v86.ts";
 import { S15_V87_ROSTER_VERSION } from "./s15-rotation-v87.ts";
 import { S15_V88_ROSTER_VERSION } from "./s15-rotation-v88.ts";
+import { S15_V89_ROSTER_VERSION } from "./s15-rotation-v89.ts";
 import { resourceRallyAdvanceIndex } from "./ai-resource-rally-order.ts";
 import { S15_V79_ROSTER_VERSION } from "./s15-rotation-v79.ts";
 import { S15_V78_ROSTER_VERSION } from "./s15-rotation-v78.ts";
@@ -3309,7 +3310,7 @@ function applyOfficialTrinketOnAcquire(
       addGeneratedMinionCopyToHand(
         state,
         player,
-        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION)))))))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
+        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION)))))))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
       );
       addGeneratedMinionCopyToHand(state, player, "BGS_004");
       break;
@@ -9734,11 +9735,20 @@ function generatedMinionDefinitions(
   );
 }
 
+/** Highest current Health, using the existing game RNG only to break a real tie. */
+function highestHealthOverflowTarget<T extends MinionInstance>(state:GameState,board:readonly T[]):T|undefined{
+  const living=board.filter(card=>card.health>0);
+  if(living.length===0)return undefined;
+  const maximum=Math.max(...living.map(card=>card.health));
+  const tied=living.filter(card=>card.health===maximum);
+  return tied.length===1?tied[0]:tied[randomIndex(state,tied.length)];
+}
+
 /**
  * Resolves the replacement trigger for an actual Recruit-phase summon attempt
  * that cannot enter because all seven warband slots are occupied.
  */
-function rejectRecruitSummonForFullBoard(player: PlayerState): boolean {
+function rejectRecruitSummonForFullBoard(state:GameState,player: PlayerState): boolean {
   if (player.board.length < MAX_BOARD_SIZE) {
     return false;
   }
@@ -9753,6 +9763,11 @@ function rejectRecruitSummonForFullBoard(player: PlayerState): boolean {
       continue;
     }
     for (const component of minionEffectSources(watcher)) {
+      const highest=getMinionDefinition(component.definitionId).onFriendlySummonOverflowToHighestHealth;
+      if(highest){
+        const target=highestHealthOverflowTarget(state,player.board);
+        if(target)buffMinions([target],highest.attack*(component.golden?2:1),highest.health*(component.golden?2:1),player.board,player);
+      }
       const effect = getMinionDefinition(
         component.definitionId,
       ).onFriendlySummonOverflow;
@@ -10441,7 +10456,7 @@ function applyRecruitEffects(
       const summonCount = baseCount * (doublesCount ? 2 : 1);
       const summonedTokens: BoardMinionInstance[] = [];
       for (let count = 0; count < summonCount; count += 1) {
-        if (rejectRecruitSummonForFullBoard(player)) {
+        if (rejectRecruitSummonForFullBoard(state,player)) {
           continue;
         }
         const summoned = createMinionInstance(state, effect.definitionId, 0);
@@ -10486,7 +10501,7 @@ function applyRecruitEffects(
       if (candidates.length === 0) {
         continue;
       }
-      if (rejectRecruitSummonForFullBoard(player)) {
+      if (rejectRecruitSummonForFullBoard(state,player)) {
         continue;
       }
       const definition = candidates[randomIndex(state, candidates.length)];
@@ -10928,13 +10943,13 @@ function resolveTimewarpRecruitDeathrattle(state: GameState, player: PlayerState
     player.beastArmyAttackBonus = (player.beastArmyAttackBonus ?? 0) + amount;
     player.beastArmyHealthBonus = (player.beastArmyHealthBonus ?? 0) + amount;
     // New-version army bonus is applied on acquisition, not to unowned shop cards.
-    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION))))))))
+    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION))))))))
       ? [...player.board,...player.hand.filter((card):card is BoardMinionInstance=>card.kind==="minion")]
       : ownedMinionCards(player);
     buffMinions(targets.filter((m) => minionHasTribe(m, "beast")), amount, amount, player.board, player);
   } else if (action === "overflowSkeletons") {
     for (let count = 0; count < 5 * scale; count += 1) {
-      if (rejectRecruitSummonForFullBoard(player)) {
+      if (rejectRecruitSummonForFullBoard(state,player)) {
         applyRecruitEffects(state, player, source, [{ kind: "improveUndeadArmy", attack: 1, health: 0 }], 1);
         continue;
       }
@@ -10959,7 +10974,7 @@ function resolveTimewarpRecruitDeathrattle(state: GameState, player: PlayerState
         card = createPutricideCustomUndead(state, player, utility[randomIndex(state, utility.length)].definitionId, combat[randomIndex(state, combat.length)].definitionId);
       }
       addCardToHand(state, player, cloneMinionAsGeneratedCopy(state, card));
-      if (!rejectRecruitSummonForFullBoard(player)) {
+      if (!rejectRecruitSummonForFullBoard(state,player)) {
         const summoned = cloneMinionAsGeneratedCopy(state, card);
         player.board.splice(Math.min(insertAt + count, player.board.length), 0, summoned);
         applyRecruitSummonTriggers(state, player, summoned);
@@ -11329,7 +11344,7 @@ function summonExactRecruitSnapshot(
   player: PlayerState,
   snapshot: ExactRecruitResummonSnapshot,
 ): void {
-  if (rejectRecruitSummonForFullBoard(player)) {
+  if (rejectRecruitSummonForFullBoard(state,player)) {
     returnMinionToPool(state, snapshot.minion);
     return;
   }
@@ -12134,9 +12149,9 @@ function resolveTriples(
         definitionHasTribe(definition, "undead")
           ? player.undeadArmyHealthBonus
           : 0;
-      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION)))))))) && definitionHasTribe(definition,"beast")
+      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION)))))))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyAttackBonus??0:0;
-      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION)))))))) && definitionHasTribe(definition,"beast")
+      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION)))))))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyHealthBonus??0:0;
       const beetleAttack =
         definitionId === BEETLE_TOKEN_DEFINITION_ID
@@ -14258,7 +14273,7 @@ function destroyRecruitMinion(
       source.temporaryCrabDeathrattles) * repetitions;
   for (let count = 0; count < crabDeathrattlePulses; count += 1) {
     observeRecruitDeathrattleTriggered(player);
-    if (rejectRecruitSummonForFullBoard(player)) {
+    if (rejectRecruitSummonForFullBoard(state,player)) {
       observeTimewarpRecruitWarband(player, "deathrattleWarband");
       continue;
     }
@@ -14280,7 +14295,7 @@ function destroyRecruitMinion(
     count += 1
   ) {
     observeRecruitDeathrattleTriggered(player);
-    if (rejectRecruitSummonForFullBoard(player)) {
+    if (rejectRecruitSummonForFullBoard(state,player)) {
       observeTimewarpRecruitWarband(player, "deathrattleWarband");
       continue;
     }
@@ -14299,7 +14314,7 @@ function destroyRecruitMinion(
     applyRecruitSummonTriggers(state, player, crab);
     observeTimewarpRecruitWarband(player, "deathrattleWarband");
   }
-  if (source.reborn && !rejectRecruitSummonForFullBoard(player)) {
+  if (source.reborn && !rejectRecruitSummonForFullBoard(state,player)) {
     const reborn = createMinionInstance(
       state,
       source.definitionId,
@@ -19494,6 +19509,14 @@ function baseMinionScore(
         card.instanceId!==minion.instanceId&&minionHasTribe(card,"mech")).length;
       score += Math.min(3,visibleMechs) * (definition.afterMechPlayedOrMagnetized.attack+
         definition.afterMechPlayedOrMagnetized.health) * (minion.golden?2:1) * 0.65;
+    }
+    if(definition.onFriendlySummonOverflowToHighestHealth){
+      const summons=projectedBoard.reduce((n,card)=>n+minionDeathrattleSources(card).reduce((m,part)=>{
+        return m+(getMinionDefinition(part.definitionId).deathrattle??[]).reduce((count,e)=>
+          e.kind==="summon"&&typeof e.count==="number"?count+Math.max(0,e.count-1):count,0);
+      },0),0);
+      score+=Math.min(2,summons)*(definition.onFriendlySummonOverflowToHighestHealth.attack+
+        definition.onFriendlySummonOverflowToHighestHealth.health)*(minion.golden?2:1)*0.4;
     }
     if(definition.id==="s15-BG37_876"){
       const deathrattles=projectedBoard.filter(card=>card.instanceId!==minion.instanceId&&minionHasDeathrattle(card)).length;
@@ -27297,6 +27320,19 @@ function rejectCombatSummonForFullBoard(
       continue;
     }
     for (const component of minionEffectSources(watcher)) {
+      const highest=getMinionDefinition(component.definitionId).onFriendlySummonOverflowToHighestHealth;
+      if(highest){
+        const target=highestHealthOverflowTarget(context.state,board);
+        if(target){
+          const attack=highest.attack*(component.golden?2:1),health=highest.health*(component.golden?2:1);
+          const gain=applyCombatEnchantingGain(context,ownerId,target,{attack,health});
+          pushBattleEvent(context.events,{type:"buff",actorPlayerId:ownerId,actorInstanceId:watcher.instanceId,
+            targetPlayerId:ownerId,targetInstanceId:target.instanceId,actorMinion:cloneMinion(watcher),
+            attackDelta:attack,healthDelta:health+gain.attackGainHealth,minion:cloneMinion(target),
+            retained:gain.retentionMultiplier>0,...(gain.retentionMultiplier>0?{retentionMultiplier:gain.retentionMultiplier}:{}),
+            message:`${watcher.name}发现战队已满，使${target.name}获得+${attack}/+${health}。`});
+        }
+      }
       const effect = getMinionDefinition(
         component.definitionId,
       ).onFriendlySummonOverflow;
@@ -28377,7 +28413,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION)))))))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
+    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION)))))))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {
@@ -29218,7 +29254,7 @@ function resolveTimewarpDeathrattle(context: CombatContext, death: DeadMinion, c
       observeDirectCombatStatGain(context, ownerId, target, amount, amount);
       pushBattleEvent(context.events, { type: "buff", actorPlayerId: ownerId, actorInstanceId: source.instanceId,
         targetPlayerId: ownerId, targetInstanceId: target.instanceId, attackDelta: amount, healthDelta: amount,
-        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION)))))))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
+        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION)))))))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
     }
     const owner = persistentCombatOwner(context, ownerId);
     if (owner) {
@@ -29266,7 +29302,7 @@ function applyStartOfCombatEffects(
   for (const source of openingSources ?? [...board]) {
     for (const component of minionEffectSources(source)) {
       // A preceding opening damage pulse may have removed an initial source.
-      if ((context.state.contentVersion === S15_V81_ROSTER_VERSION||(context.state.contentVersion === S15_V82_ROSTER_VERSION||(context.state.contentVersion === S15_V83_ROSTER_VERSION||context.state.contentVersion === S15_V84_ROSTER_VERSION||context.state.contentVersion === S15_V85_ROSTER_VERSION||(context.state.contentVersion === S15_V86_ROSTER_VERSION||context.state.contentVersion === S15_V87_ROSTER_VERSION||context.state.contentVersion === S15_V88_ROSTER_VERSION)))) &&
+      if ((context.state.contentVersion === S15_V81_ROSTER_VERSION||(context.state.contentVersion === S15_V82_ROSTER_VERSION||(context.state.contentVersion === S15_V83_ROSTER_VERSION||context.state.contentVersion === S15_V84_ROSTER_VERSION||context.state.contentVersion === S15_V85_ROSTER_VERSION||(context.state.contentVersion === S15_V86_ROSTER_VERSION||context.state.contentVersion === S15_V87_ROSTER_VERSION||context.state.contentVersion === S15_V88_ROSTER_VERSION||context.state.contentVersion === S15_V89_ROSTER_VERSION)))) &&
           !board.some(card => card.instanceId === source.instanceId && card.health > 0)) break;
       resolveTimewarpCombatStart(context, ownerId, source, component);
       const effects =
@@ -38888,7 +38924,7 @@ function simulateBattle(
   applyStartOfCombatTrinkets(context, playerB.id);
   // Freeze both sides' physical opening sources before the first side acts.
   // Fresh summons from opening damage are not themselves opening sources.
-  const openingSourcesB = (state.contentVersion === S15_V81_ROSTER_VERSION||(state.contentVersion === S15_V82_ROSTER_VERSION||(state.contentVersion === S15_V83_ROSTER_VERSION||state.contentVersion === S15_V84_ROSTER_VERSION||state.contentVersion === S15_V85_ROSTER_VERSION||(state.contentVersion === S15_V86_ROSTER_VERSION||state.contentVersion === S15_V87_ROSTER_VERSION||state.contentVersion === S15_V88_ROSTER_VERSION))))
+  const openingSourcesB = (state.contentVersion === S15_V81_ROSTER_VERSION||(state.contentVersion === S15_V82_ROSTER_VERSION||(state.contentVersion === S15_V83_ROSTER_VERSION||state.contentVersion === S15_V84_ROSTER_VERSION||state.contentVersion === S15_V85_ROSTER_VERSION||(state.contentVersion === S15_V86_ROSTER_VERSION||state.contentVersion === S15_V87_ROSTER_VERSION||state.contentVersion === S15_V88_ROSTER_VERSION||state.contentVersion === S15_V89_ROSTER_VERSION))))
     ? [...boardB] : undefined;
   applyStartOfCombatEffects(context, playerA.id);
   applyStartOfCombatEffects(context, playerB.id, openingSourcesB);

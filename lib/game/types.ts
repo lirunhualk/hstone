@@ -1298,6 +1298,8 @@ export interface MinionDefinition {
     attack: number;
     health: number;
   };
+  /** On a real overflow, buff a highest-current-health living friendly minion. */
+  onFriendlySummonOverflowToHighestHealth?: {attack:number;health:number};
   afterFriendlyDamaged?: FriendlyDamagedTrigger;
   afterFriendlyDealsDamage?: FriendlyDamageDealtTrigger;
   /** Recruit-phase hero damage is rewound once, then every observer grows. */

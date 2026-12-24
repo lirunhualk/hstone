@@ -1097,3 +1097,11 @@ test("v88 baseline AI recruits Shackled Shade from legal visible five-star offer
   const purchased=recruitWith(state,"late-game-v6");
   assert.ok(purchased.board.some(c=>c.instanceId==="v88-offer"));
 });
+
+test("v89 baseline AI legally recruits Saronite Colossus for a summon warband",()=>{
+  const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=[minion("BG30_125","summoner"),...plainBodies(2,1)];
+  player.shop=[minion("s15-BG37_039","v89-offer")];
+  const purchased=recruitWith(state,"late-game-v6");
+  assert.ok(purchased.board.some(c=>c.instanceId==="v89-offer"));
+});
