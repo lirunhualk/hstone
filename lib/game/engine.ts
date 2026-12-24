@@ -2,7 +2,7 @@ import { S15_V100_ROSTER_VERSION } from "./s15-rotation-v100.ts";
 import { S15_V99_ROSTER_VERSION } from "./s15-rotation-v99.ts";
 import { S15_V98_ROSTER_VERSION } from "./s15-rotation-v98.ts";
 import { S15_V97_ROSTER_VERSION } from "./s15-rotation-v97.ts";
-import { S15_V96_ROSTER_VERSION } from "./s15-rotation-v96.ts";
+import { S15_V96_ROSTER_VERSION, S15_REPAIR_JOB_ID } from "./s15-rotation-v96.ts";
 // Explicit `.ts` specifiers keep the pure engine directly runnable by Node
 // 24's built-in type stripping as well as by the app's Vite bundler.
 import {
@@ -2130,6 +2130,7 @@ function addGeneratedTavernSpellToHand(
   definitionId: string,
 ): boolean {
   if (player.hand.length >= MAX_HAND_SIZE) {
+    recordHandCapacityGrant(state,player,"generated-spell","blocked","tavernSpell",definitionId,1);
     return false;
   }
   return addCardToHand(
@@ -5913,6 +5914,7 @@ function addCardToHand(
   options: AddCardToHandOptions = {},
 ): boolean {
   if (player.hand.length >= MAX_HAND_SIZE) {
+    recordHandCapacityGrant(state,player,"addCardToHand","blocked",card.kind,card.definitionId,1);
     return false;
   }
   if (card.kind === "minion" || card.kind === "tavernSpell") delete card.shopPriceReduction;
@@ -5935,6 +5937,7 @@ function addCardToHand(
     }
   }
   player.hand.push(card);
+  recordHandCapacityGrant(state,player,"addCardToHand","added",card.kind,card.definitionId,1);
   if (card.kind === "minion") {
     refreshDynamicMinionDescription(card, player);
   }
@@ -5972,6 +5975,7 @@ function grantSystemSpell(
   }
   if (player.hand.length >= MAX_HAND_SIZE) {
     player.pendingSystemSpellIds.push(definitionId);
+    recordHandCapacityGrant(state,player,"system-spell","queued","tavernSpell",definitionId,1);
     return false;
   }
   return addCardToHand(
@@ -6198,6 +6202,7 @@ function addMinionSpellcraft(
     round: state.round,
     ...(rewardTier === undefined ? {} : { rewardTier }),
   });
+  recordHandCapacityGrant(state,player,"spellcraft-enqueue","queued","spellcraft",spellcraft.definitionId,1);
   flushPendingSpellcraft(state, player);
   return true;
 }
@@ -10194,17 +10199,15 @@ function applyRecruitEffects(
       const definition = getTavernSpellDefinition(
         effect.definitionId,
       );
-      for (
-        let count = 0;
-        count < gainCount && player.hand.length < MAX_HAND_SIZE;
-        count += 1
-      ) {
+      let count = 0;
+      for (; count < gainCount && player.hand.length < MAX_HAND_SIZE; count += 1) {
         addCardToHand(
           state,
           player,
           createTavernSpell(state, definition),
         );
       }
+      if (count < gainCount) recordHandCapacityGrant(state,player,"fixed-recruit-spell","blocked","tavernSpell",effect.definitionId,gainCount-count,source.instanceId);
     } else if (effect.kind === "gainGeneratedSpell") {
       const gainCount =
         effect.count *
@@ -16215,6 +16218,7 @@ function addDrawnMinionToHand(
     return;
   }
   if (player.hand.length >= MAX_HAND_SIZE) {
+    recordHandCapacityGrant(state,player,"drawn-minion","blocked","minion",minion.definitionId,1);
     returnMinionToPool(state, minion);
     return;
   }
@@ -16252,6 +16256,7 @@ function addGeneratedMinionCopyToHand(
   golden = false,
 ): void {
   if (player.hand.length >= MAX_HAND_SIZE) {
+    recordHandCapacityGrant(state,player,"generated-minion","blocked","minion",definitionId,1);
     return;
   }
   const minion = createMinionInstance(state, definitionId, 0);
@@ -16278,6 +16283,7 @@ function addCopiedShopMinionToHand(
   source: BoardMinionInstance,
 ): boolean {
   if (player.hand.length >= MAX_HAND_SIZE) {
+    recordHandCapacityGrant(state,player,"copied-shop-minion","blocked","minion",source.definitionId,1);
     return false;
   }
   const copy = cloneMinionAsGeneratedCopy(state, source);
@@ -23425,6 +23431,7 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
     );
     const legacyAction = chooseAiHandMinionAction(player, legacyMinions);
     const action = chooseAiHandMinionAction(player, minions);
+    recordHandCapacityChoice(state,player,action);
     recordAiMinionDecisionDivergence(
       state,
       player,
@@ -40900,6 +40907,92 @@ export function advanceHeadlessGameWithEndTurnSourceDiagnostics(state:GameState,
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
+}
+
+/** Offline real hand-capacity observer. Actual insertion, known capacity
+ * rejections and enqueues are separate; a queued card may later be added.
+ * Does not count unobserved effects or invent a random reward. */
+type HandCapacityGrant={stage:string;path:string;result:"added"|"blocked"|"queued";kind:string;definitionId:string;count:number;handSize:number;sourceId?:string};
+type HandCapacityChoice={action:string;sourceId:string|null;definitionId:string|null;handSize:number;boardSize:number;gold:number;heldRepairJobTargets:number;sourceGolden:boolean};
+type HandCapacitySnapshot={
+  gold:number;boardSize:number;hand:Array<{id:string;definitionId:string;kind:string;state:string;golden:boolean}>;
+  queuedSystem:number;queuedSpellcraft:number;frozen:boolean;
+};
+export interface AiHandCapacityRow{
+  seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];round:number;phase:"recruit"|"combat";
+  before:HandCapacitySnapshot;afterActions:HandCapacitySnapshot|null;afterEndTurn:HandCapacitySnapshot|null;after:HandCapacitySnapshot;
+  stop:AiRecruitStopDiagnostic|null;grants:HandCapacityGrant[];choices:HandCapacityChoice[];
+}
+type HandCapacityTracker={player:PlayerState;stage:string;grants:HandCapacityGrant[];choices:HandCapacityChoice[];before:HandCapacitySnapshot;
+  afterActions:HandCapacitySnapshot|null;afterEndTurn:HandCapacitySnapshot|null;stop:AiRecruitStopDiagnostic|null};
+const aiHandCapacityTrackers=new WeakMap<GameState,Map<PlayerId,HandCapacityTracker>>();
+function recordHandCapacityGrant(state:GameState,player:PlayerState,path:string,result:HandCapacityGrant["result"],kind:string,definitionId:string,count:number,sourceId?:string):void{
+  const tracker=aiHandCapacityTrackers.get(state)?.get(player.id);
+  if(tracker?.player!==player)return;
+  tracker.grants.push({stage:tracker.stage,path,result,kind,definitionId,count,handSize:player.hand.length,...(sourceId?{sourceId}:{})});
+}
+function recordHandCapacityChoice(state:GameState,player:PlayerState,action:AiHandMinionAction|null):void{
+  const tracker=aiHandCapacityTrackers.get(state)?.get(player.id);
+  if(tracker?.player!==player||player.hand.length<9)return;
+  const repairs=player.hand.filter(c=>c.kind==="tavernSpell"&&c.definitionId===S15_REPAIR_JOB_ID);
+  tracker.choices.push({action:action?.kind??"spell-fallback",sourceId:action?.source.instanceId??null,definitionId:action?.source.definitionId??null,
+    handSize:player.hand.length,boardSize:player.board.length,gold:player.gold,sourceGolden:action?.source.golden??false,
+    heldRepairJobTargets:repairs.length?player.board.length:0});
+}
+function handCapacitySnapshot(state:GameState,player:PlayerState):HandCapacitySnapshot{
+  // Classify the real current reservation and readiness without executing probes.
+  const classify=player.hand.length>=9;
+  const reserved=classify?aiReservedCombatHandMinionIds(state,player):new Set<string>();
+  const available=player.hand.filter((c):c is BoardMinionInstance=>classify&&c.kind==="minion"&&
+    (c.playableFromRound??0)<=state.round&&(c.destroyAfterPlayThroughRound??-1)<state.round&&
+    !reserved.has(c.instanceId)&&getMinionDefinition(c.definitionId).inHandStartOfCombat===undefined&&canAiSafelyPlayMinion(state,player,c));
+  const eligible=new Set(aiHandMinionsAfterAncientSoulReservation(player,available).map(c=>c.instanceId));
+  return {gold:player.gold,boardSize:player.board.length,queuedSystem:player.pendingSystemSpellIds.length,
+    queuedSpellcraft:player.pendingSpellcraft.length,frozen:player.frozen,
+    hand:player.hand.map(c=>{
+      let status:string;
+      if(!classify)status="not-classified-below-nine";
+      else if(c.kind==="minion"){
+        status=(c.playableFromRound??0)>state.round?"delayed":(c.destroyAfterPlayThroughRound??-1)>=state.round?"destroy-on-play":
+          getMinionDefinition(c.definitionId).inHandStartOfCombat!==undefined?"in-hand-combat":reserved.has(c.instanceId)?"reserved-combat":
+          !canAiSafelyPlayMinion(state,player,c)?"unsafe":!eligible.has(c.instanceId)?"reserved-ancient":
+          player.board.length<MAX_BOARD_SIZE?"open-slot":player.board.some(t=>canMagnetize(c,t))?"magnetic":
+          aiReplacementPlan(player,c,usesLateGameAiPolicy(player.id)?0:getAiStrategyProfile(player.id).replacementMargin)?"replacement":"no-scored-replacement";
+      }else if(c.kind==="tavernSpell"){
+        const d=getTavernSpellDefinition(c.definitionId);
+        status=tavernSpellNeedsTarget(d)?tavernSpellLegalTargets(player,d).length?"target-exists":"no-target":"untargeted";
+      }else if(c.kind==="spellcraft"){
+        const d=getSpellcraftDefinition(c.definitionId);
+        status=spellcraftNeedsTarget(d)?spellcraftLegalTargets(player,d).length?"target-exists":"no-target":"untargeted";
+      }else status=c.kind==="bloodGem"?(player.board.length?"target-exists":"no-target"):"other-resource";
+      return {id:c.instanceId,definitionId:c.definitionId,kind:c.kind,state:status,golden:c.kind==="minion"&&c.golden};
+    })};
+}
+export function advanceHeadlessGameWithHandCapacityDiagnostics(state:GameState,observe:(row:AiHandCapacityRow)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  if(next.phase==="gameOver")return next;
+  const phase=next.phase;
+  const tracked=new Map<PlayerId,HandCapacityTracker>();
+  for(const player of next.players.filter(p=>p.alive&&!p.isHuman)){
+    tracked.set(player.id,{player,stage:phase==="recruit"?"before-actions":"start-next",grants:[],choices:[],
+      before:handCapacitySnapshot(next,player),afterActions:null,afterEndTurn:null,stop:null});
+  }
+  aiHandCapacityTrackers.set(next,tracked);
+  try{
+    if(phase==="recruit"){
+      endTurn(next,(current,player)=>{
+        const row=tracked.get(player.id)!;row.stage="actions";
+        runAiRecruit(current,player,stop=>{row.stop=stop;});
+        row.afterActions=handCapacitySnapshot(current,player);row.stage="end-turn";
+        finishPlayerRecruit(current,player);
+        row.afterEndTurn=handCapacitySnapshot(current,player);row.stage="combat";
+      });
+    }else beginNextRecruit(next);
+  }finally{aiHandCapacityTrackers.delete(next);}
+  for(const row of tracked.values())observe({seat:row.player.id,profile:getAiStrategyProfile(row.player.id).id,round:state.round,phase,
+    before:row.before,afterActions:row.afterActions,afterEndTurn:row.afterEndTurn,after:handCapacitySnapshot(next,row.player),
+    stop:row.stop,grants:row.grants,choices:row.choices});
+  assertHeadlessInvariant(next,"output");return next;
 }
 
 /** Actual Spellcraft casts during recruit, not a simulated extra turn. */

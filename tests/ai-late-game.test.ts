@@ -22,6 +22,7 @@ import {
   advanceHeadlessGame,
   advanceHeadlessGameWithRecruitFlowDiagnostics,
   advanceHeadlessGameWithEndTurnSourceDiagnostics,
+  advanceHeadlessGameWithHandCapacityDiagnostics,
   advanceHeadlessGameWithRecruitStopDiagnostics,
   advanceHeadlessGameWithHandSaleSettlementDiagnostics,
   createAiFreezeSettlementSession,
@@ -1340,4 +1341,49 @@ test("visible growth inputs observe actual keyword set and food selection withou
   assert.ok(watcher.visible);assert.equal(watcher.visible.before.elementalCount,2);assert.equal(watcher.stats,42);
   watcher.visible.before.keywords.splice(0);eater.visible.after.shop[0].health=999999;
   assert.deepEqual(observed,advanceHeadlessGame(state));
+});
+
+test("actual full-hand Golden Rescue Bot loses one guaranteed Repair Job; cast-first real sequence keeps both; nine-card control",()=>{
+  const repair="s15-BG36_624",rescue="s15-BG36_854";
+  function setup(n:number){
+    const {state,player}=lateRecruit(0x995,LIVE_ROSTER_VERSION);
+    player.board=plainBodies(6,200);player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+    const d=getTavernSpellDefinition(repair);
+    player.hand=[minion(rescue,"golden-rescue",{golden:true,attack:8,health:2}),
+      {kind:"tavernSpell",instanceId:"existing-repair",definitionId:d.id,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target},
+      ...Array.from({length:n-2},(_,i)=>minion("BG35_801","delayed-"+i,{golden:true,playableFromRound:state.round+1}))];
+    return {state,player};
+  }
+  for(const n of [10,9]){
+    const {state,player}=setup(n);
+    for(const p of state.players)p.isHuman=false;
+    const rows:import("../lib/game/engine.ts").AiHandCapacityRow[]=[];
+    const original=JSON.stringify(state);
+    const observed=advanceHeadlessGameWithHandCapacityDiagnostics(state,row=>rows.push(row));
+    assert.deepEqual(observed,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),original);
+    const row=rows.find(r=>r.seat===player.id)!;
+    const blocked=row.grants.filter(g=>g.stage==="actions"&&g.path==="fixed-recruit-spell"&&g.definitionId===repair).reduce((s,g)=>s+g.count,0);
+    assert.equal(blocked,n===10?1:0);
+    assert.equal(row.grants.filter(g=>g.stage==="actions"&&g.result==="added"&&g.definitionId===repair).length,n===10?1:2);
+    assert.ok(row.choices.some(c=>c.action==="play"&&c.definitionId===rescue&&c.handSize===n));
+    assert.equal(row.before.hand.filter(c=>c.state==="delayed").length,n-2);
+  }
+  const negative=setup(10);
+  for(const p of negative.state.players)p.isHuman=false;
+  const held=negative.player.hand.find(c=>c.instanceId==="golden-rescue")!;
+  assert.ok(held.kind==="minion");held.playableFromRound=negative.state.round+1;
+  const controlRows:import("../lib/game/engine.ts").AiHandCapacityRow[]=[];
+  const control=advanceHeadlessGameWithHandCapacityDiagnostics(negative.state,row=>controlRows.push(row));
+  assert.deepEqual(control,advanceHeadlessGame(negative.state));
+  assert.ok(!controlRows.find(r=>r.seat===negative.player.id)!.grants.some(g=>g.path==="fixed-recruit-spell"&&g.result==="blocked"));
+  assert.ok(controlRows.find(r=>r.seat===negative.player.id)!.afterActions!.hand.some(c=>c.id==="golden-rescue"&&c.state==="delayed"));
+  // Exercise exactly the legal cast-first sequence in the real human engine,
+  // without replacing the AI policy or copying a hypothetical reward.
+  const {state,player}=setup(10);
+  const human=state.players[0];human.board=player.board;human.hand=player.hand;human.heroPowerId=null;human.trinketIds=[];
+  player.board=[];player.hand=[];
+  let t=gameTransition(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:"existing-repair",targetInstanceId:human.board[0].instanceId});
+  assert.equal(t.accepted,true);
+  t=gameTransition(t.state,{type:"PLAY_HAND_CARD",cardInstanceId:"golden-rescue"});
+  assert.equal(t.accepted,true);assert.equal(t.state.players[0].hand.filter(c=>c.definitionId===repair).length,2);
 });

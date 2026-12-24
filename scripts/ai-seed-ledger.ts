@@ -1514,6 +1514,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 100700000,
       retirementReason: "whole-initialization-envelope-retired-24-actual-visible-input-games-and-equivalence-replays-not-holdout",
     }),
+    Object.freeze({
+      id: "frostlamp-v100-hand-capacity-balanced-diagnostic-100730001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100730001,
+      endSeed: 100740000,
+      retirementReason: "whole-initialization-envelope-retired-24-actual-capacity-games-and-equivalence-replays-not-holdout",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

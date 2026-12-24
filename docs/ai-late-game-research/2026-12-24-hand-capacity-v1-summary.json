@@ -1,0 +1,778 @@
+{
+  "metadata": {
+    "protocol": "actual-hand-capacity-v1",
+    "rules": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v100",
+      "poolHash": "1550f5612faedf43bd0c18b8d29cdfd359e3161cc2e8c0112ad91ae6504c8a1a",
+      "initialHealth": 40
+    },
+    "manifestSha256": "397552fa14b097429a28bcd7a643980caa0ba6c7db36c2541180f788d246fc0a",
+    "source": {
+      "../lib/game/engine.ts": "6474dfd9167ee2596c974bafa401355e1aa75afa613c6ef3f9f551a8b2341548",
+      "./diagnose-ai-hand-capacity.ts": "bc2a550be653b130a24cac5b19b4eea63104e5a7d8d9d9e1b82e5fffc8098536",
+      "./verify-balanced-seed-manifest.ts": "c81f7077ebfc18df2cd5ec627ac6fcd73fbd5647af1c9d1c1f4104fe37ce8b7b"
+    },
+    "scope": "R6+ physical seats 1..7; actual capacity boundaries and choice observations; selected low-level reported grants are not exhaustive; combat cardGain reports separately counted, never added to lower-level counts; classifications at hand>=9 are visible policy readiness proxies, not legal execution proof; survivor conditional",
+    "completed": 24,
+    "phases": [
+      {
+        "seed": 100731409,
+        "phaseCount": 40,
+        "trajectorySha256": "50a85bc30f4ffd9514b3a94fc84ec52d501074f582b683ff93a4e6eecd6f020b"
+      },
+      {
+        "seed": 100730086,
+        "phaseCount": 44,
+        "trajectorySha256": "52d52a462f3c799f4790c5deb5a23b8a82af96b075e542e2f4011d543030febf"
+      },
+      {
+        "seed": 100739530,
+        "phaseCount": 38,
+        "trajectorySha256": "5dd283d7c56a3026704c8b74b278e8fad8c214228aff7e77c3f82239f90c3aac"
+      },
+      {
+        "seed": 100738712,
+        "phaseCount": 34,
+        "trajectorySha256": "86e78ee7d9d4edf85724caaafafca709f4e6d6ca18c4555d1ca81368f026a249"
+      },
+      {
+        "seed": 100734174,
+        "phaseCount": 46,
+        "trajectorySha256": "e5f39f88360aeffa24465eb1c5a3c920e644fb2f2b18d79e535835ad3a8393c2"
+      },
+      {
+        "seed": 100732592,
+        "phaseCount": 34,
+        "trajectorySha256": "932ae406fb216c2ec066f65076670eddb9555056cc7a5dcfe43d0549a2868068"
+      },
+      {
+        "seed": 100738241,
+        "phaseCount": 52,
+        "trajectorySha256": "00496d69dc19e7194af3896f9aa4656ec1dad269c612505b37a2ab86cf69c5e4"
+      },
+      {
+        "seed": 100736365,
+        "phaseCount": 38,
+        "trajectorySha256": "d876b9124cd0c85996098b353d05dd2c237a5c196c3477f73c468cde05af7336"
+      },
+      {
+        "seed": 100735737,
+        "phaseCount": 38,
+        "trajectorySha256": "1d96538cb355539f09e64f0d3e9b048b18d50d98c4e538726c183755167a78c1"
+      },
+      {
+        "seed": 100738546,
+        "phaseCount": 44,
+        "trajectorySha256": "e01f51a8ef022370ab6b33c38dec2a807a9b04eb029db571d318ed430f2b9974"
+      },
+      {
+        "seed": 100737968,
+        "phaseCount": 28,
+        "trajectorySha256": "e1ce91c97a92c8f1631f8bc18b97d724d9f7a7aae8c2ecb65ec7242a993e441d"
+      },
+      {
+        "seed": 100732635,
+        "phaseCount": 44,
+        "trajectorySha256": "a00280866f5ee2707b63362108adf391bffe82472fc1bdd7304a73201b52bc1a"
+      },
+      {
+        "seed": 100733506,
+        "phaseCount": 50,
+        "trajectorySha256": "b7a944da967b6eee138782a078db4d1849626f6da5dbfa9eae23d045f4a0a61b"
+      },
+      {
+        "seed": 100732566,
+        "phaseCount": 34,
+        "trajectorySha256": "7b2f045ac9e031ede6e14a8ce7c432f645c1071f7c7290a1ee1ffb6378ae51b6"
+      },
+      {
+        "seed": 100730806,
+        "phaseCount": 36,
+        "trajectorySha256": "89caa3d60e421c2b15137740a916232af255708a840118ee26cbcd76deafe072"
+      },
+      {
+        "seed": 100735998,
+        "phaseCount": 34,
+        "trajectorySha256": "f20fdd0e4008631fae79f4217faa3f27ddef32c349c69d830d88e3e232f41de3"
+      },
+      {
+        "seed": 100738548,
+        "phaseCount": 32,
+        "trajectorySha256": "c280a2611e6cb7e8be1f1b118e9acf72aa03fa5666ed0ad78ec388ef97945bee"
+      },
+      {
+        "seed": 100733210,
+        "phaseCount": 40,
+        "trajectorySha256": "49dc365cf4f58203e9b86fcf5dd5960b815045e73f2fc5aa2fed3116052eb508"
+      },
+      {
+        "seed": 100731824,
+        "phaseCount": 34,
+        "trajectorySha256": "a3f0f0bf23d34d81ea296aa48875b4eeed3e80ee6d749e64580a2a65c771184f"
+      },
+      {
+        "seed": 100735484,
+        "phaseCount": 30,
+        "trajectorySha256": "e4a1ae5d0934d4f9ec29dba01694c0de5a68d752c77383c869f3aed1d874d31b"
+      },
+      {
+        "seed": 100737608,
+        "phaseCount": 38,
+        "trajectorySha256": "c1fdde679a4e8bf37c36cc4300d66de84181a221a3dd340f6aefc53f1a198357"
+      },
+      {
+        "seed": 100734744,
+        "phaseCount": 44,
+        "trajectorySha256": "b7323f003f5c1ea530d99e7c5e7ee45e628367c19450908b6f04680826376fb4"
+      },
+      {
+        "seed": 100739060,
+        "phaseCount": 34,
+        "trajectorySha256": "2d8134470e4ecc6aa289b2b9d19823218d00d8866c109aaaecdb2d0c309abeac"
+      },
+      {
+        "seed": 100739784,
+        "phaseCount": 30,
+        "trajectorySha256": "a031b10f3044681667793d100d3859ecb3863426898fca9d23bb468f87708b93"
+      }
+    ],
+    "allRecruitRows": 1625,
+    "allStartNextRows": 1477,
+    "total": {
+      "n": 408,
+      "seeds": 22,
+      "recruit": 225,
+      "startNext": 183,
+      "fullBefore": 138,
+      "fullActions": 68,
+      "fullGold": 57,
+      "fullGoldSum": 1219,
+      "fullGoldEnteredFull": 53,
+      "fullGoldNextLoss": 29,
+      "fullEnd": 83,
+      "becameFullAtEnd": 15,
+      "becameFullInCombat": 38,
+      "fullNextRecruit": 141,
+      "fullGoldHeldStates": {
+        "minion/no-scored-replacement": 530,
+        "tavernSpell/no-target": 39,
+        "minion/reserved-combat": 1
+      },
+      "fullGoldStops": {
+        "hand-full": 57
+      },
+      "added": 1559,
+      "blocked": 80,
+      "queued": 14,
+      "blockedByPath": {
+        "start-next/generated-minion/minion/BG25_807t": 6,
+        "start-next/generated-minion/minion/BG25_807t3": 7,
+        "start-next/generated-minion/minion/BG25_807t4": 5,
+        "start-next/generated-minion/minion/BG31_176": 5,
+        "start-next/generated-minion/minion/BGS_115": 2,
+        "start-next/generated-spell/tavernSpell/tavern-spell-stacked-avalanche": 2,
+        "start-next/generated-spell/tavernSpell/tavern-spell-tavern-dish-banana": 28,
+        "start-next/generated-minion/minion/BG26_814": 1,
+        "actions/addCardToHand/minion/BG33_890t": 3,
+        "start-next/generated-spell/tavernSpell/frostlamp-kindling": 1,
+        "actions/fixed-recruit-spell/tavernSpell/frostlamp-kindling": 1,
+        "start-next/generated-minion/minion/BG25_807t2": 5,
+        "start-next/generated-minion/minion/BG34_637t": 3,
+        "start-next/generated-minion/minion/BG34_635t": 2,
+        "start-next/generated-minion/minion/BG34_638t": 4,
+        "start-next/generated-minion/minion/BG34_634t": 1,
+        "start-next/generated-minion/minion/BG34_636t": 1,
+        "actions/generated-minion/minion/BG32_330": 1,
+        "start-next/addCardToHand/minion/BG25_HERO_100pt": 2
+      },
+      "combatReportedGains": {
+        "tavernSpell/added": 144,
+        "minion/added": 51,
+        "minion/handFull": 32,
+        "tavernSpell/handFull": 27,
+        "bloodGem/added": 167,
+        "bloodGem/handFull": 19
+      },
+      "nearFullChoices": {
+        "spell-fallback": 657,
+        "magnetize": 81,
+        "replace": 51,
+        "play": 68
+      },
+      "fullGoldenRescueWithRepair": 0
+    },
+    "stages": {
+      "6-8": {
+        "n": 23,
+        "seeds": 10,
+        "recruit": 10,
+        "startNext": 13,
+        "fullBefore": 5,
+        "fullActions": 0,
+        "fullGold": 0,
+        "fullGoldSum": 0,
+        "fullGoldEnteredFull": 0,
+        "fullGoldNextLoss": 0,
+        "fullEnd": 0,
+        "becameFullAtEnd": 0,
+        "becameFullInCombat": 3,
+        "fullNextRecruit": 9,
+        "fullGoldHeldStates": {},
+        "fullGoldStops": {},
+        "added": 151,
+        "blocked": 5,
+        "queued": 0,
+        "blockedByPath": {
+          "start-next/generated-minion/minion/BGS_115": 1,
+          "start-next/generated-spell/tavernSpell/tavern-spell-stacked-avalanche": 1,
+          "start-next/generated-spell/tavernSpell/frostlamp-kindling": 1,
+          "start-next/generated-spell/tavernSpell/tavern-spell-tavern-dish-banana": 2
+        },
+        "combatReportedGains": {
+          "tavernSpell/added": 7,
+          "bloodGem/added": 68,
+          "minion/added": 1,
+          "bloodGem/handFull": 2
+        },
+        "nearFullChoices": {
+          "spell-fallback": 10,
+          "replace": 2,
+          "play": 2
+        },
+        "fullGoldenRescueWithRepair": 0
+      },
+      "9-11": {
+        "n": 64,
+        "seeds": 17,
+        "recruit": 33,
+        "startNext": 31,
+        "fullBefore": 16,
+        "fullActions": 0,
+        "fullGold": 0,
+        "fullGoldSum": 0,
+        "fullGoldEnteredFull": 0,
+        "fullGoldNextLoss": 0,
+        "fullEnd": 1,
+        "becameFullAtEnd": 1,
+        "becameFullInCombat": 10,
+        "fullNextRecruit": 18,
+        "fullGoldHeldStates": {},
+        "fullGoldStops": {},
+        "added": 301,
+        "blocked": 19,
+        "queued": 5,
+        "blockedByPath": {
+          "start-next/generated-minion/minion/BG25_807t": 2,
+          "start-next/generated-minion/minion/BG25_807t3": 1,
+          "start-next/generated-minion/minion/BG25_807t4": 2,
+          "start-next/generated-minion/minion/BGS_115": 1,
+          "start-next/generated-spell/tavernSpell/tavern-spell-stacked-avalanche": 1,
+          "start-next/generated-spell/tavernSpell/tavern-spell-tavern-dish-banana": 7,
+          "actions/addCardToHand/minion/BG33_890t": 3,
+          "start-next/generated-minion/minion/BG34_638t": 1,
+          "start-next/generated-minion/minion/BG25_807t2": 1
+        },
+        "combatReportedGains": {
+          "tavernSpell/added": 34,
+          "minion/added": 10,
+          "minion/handFull": 3,
+          "tavernSpell/handFull": 1,
+          "bloodGem/added": 40,
+          "bloodGem/handFull": 1
+        },
+        "nearFullChoices": {
+          "spell-fallback": 77,
+          "magnetize": 6,
+          "replace": 5,
+          "play": 7
+        },
+        "fullGoldenRescueWithRepair": 0
+      },
+      "12-15": {
+        "n": 152,
+        "seeds": 17,
+        "recruit": 83,
+        "startNext": 69,
+        "fullBefore": 47,
+        "fullActions": 20,
+        "fullGold": 11,
+        "fullGoldSum": 118,
+        "fullGoldEnteredFull": 11,
+        "fullGoldNextLoss": 4,
+        "fullEnd": 31,
+        "becameFullAtEnd": 11,
+        "becameFullInCombat": 11,
+        "fullNextRecruit": 53,
+        "fullGoldHeldStates": {
+          "minion/no-scored-replacement": 104,
+          "tavernSpell/no-target": 5,
+          "minion/reserved-combat": 1
+        },
+        "fullGoldStops": {
+          "hand-full": 11
+        },
+        "added": 522,
+        "blocked": 27,
+        "queued": 7,
+        "blockedByPath": {
+          "start-next/generated-minion/minion/BG26_814": 1,
+          "start-next/generated-spell/tavernSpell/tavern-spell-tavern-dish-banana": 13,
+          "start-next/generated-minion/minion/BG25_807t4": 1,
+          "start-next/generated-minion/minion/BG25_807t3": 2,
+          "start-next/generated-minion/minion/BG25_807t2": 2,
+          "start-next/generated-minion/minion/BG34_637t": 2,
+          "start-next/generated-minion/minion/BG34_635t": 2,
+          "start-next/generated-minion/minion/BG34_638t": 2,
+          "start-next/generated-minion/minion/BG34_634t": 1,
+          "start-next/generated-minion/minion/BG34_636t": 1
+        },
+        "combatReportedGains": {
+          "tavernSpell/added": 42,
+          "tavernSpell/handFull": 7,
+          "bloodGem/added": 40,
+          "bloodGem/handFull": 8,
+          "minion/added": 16,
+          "minion/handFull": 3
+        },
+        "nearFullChoices": {
+          "spell-fallback": 319,
+          "magnetize": 33,
+          "replace": 33,
+          "play": 42
+        },
+        "fullGoldenRescueWithRepair": 0
+      },
+      "16-80": {
+        "n": 169,
+        "seeds": 15,
+        "recruit": 99,
+        "startNext": 70,
+        "fullBefore": 70,
+        "fullActions": 48,
+        "fullGold": 46,
+        "fullGoldSum": 1101,
+        "fullGoldEnteredFull": 42,
+        "fullGoldNextLoss": 25,
+        "fullEnd": 51,
+        "becameFullAtEnd": 3,
+        "becameFullInCombat": 14,
+        "fullNextRecruit": 61,
+        "fullGoldHeldStates": {
+          "minion/no-scored-replacement": 426,
+          "tavernSpell/no-target": 34
+        },
+        "fullGoldStops": {
+          "hand-full": 46
+        },
+        "added": 585,
+        "blocked": 29,
+        "queued": 2,
+        "blockedByPath": {
+          "start-next/generated-minion/minion/BG31_176": 5,
+          "actions/fixed-recruit-spell/tavernSpell/frostlamp-kindling": 1,
+          "start-next/generated-spell/tavernSpell/tavern-spell-tavern-dish-banana": 6,
+          "start-next/generated-minion/minion/BG25_807t2": 2,
+          "start-next/generated-minion/minion/BG25_807t": 4,
+          "start-next/generated-minion/minion/BG25_807t3": 4,
+          "start-next/generated-minion/minion/BG25_807t4": 2,
+          "start-next/generated-minion/minion/BG34_638t": 1,
+          "start-next/generated-minion/minion/BG34_637t": 1,
+          "actions/generated-minion/minion/BG32_330": 1,
+          "start-next/addCardToHand/minion/BG25_HERO_100pt": 2
+        },
+        "combatReportedGains": {
+          "tavernSpell/added": 61,
+          "minion/added": 24,
+          "minion/handFull": 26,
+          "tavernSpell/handFull": 19,
+          "bloodGem/added": 19,
+          "bloodGem/handFull": 8
+        },
+        "nearFullChoices": {
+          "spell-fallback": 251,
+          "magnetize": 42,
+          "replace": 11,
+          "play": 17
+        },
+        "fullGoldenRescueWithRepair": 0
+      }
+    },
+    "profiles": {
+      "balanced": {
+        "n": 24,
+        "seeds": 6,
+        "recruit": 15,
+        "startNext": 9,
+        "fullBefore": 6,
+        "fullActions": 6,
+        "fullGold": 5,
+        "fullGoldSum": 54,
+        "fullGoldEnteredFull": 5,
+        "fullGoldNextLoss": 2,
+        "fullEnd": 7,
+        "becameFullAtEnd": 1,
+        "becameFullInCombat": 0,
+        "fullNextRecruit": 7,
+        "fullGoldHeldStates": {
+          "minion/no-scored-replacement": 47,
+          "tavernSpell/no-target": 3
+        },
+        "fullGoldStops": {
+          "hand-full": 5
+        },
+        "added": 86,
+        "blocked": 0,
+        "queued": 0,
+        "blockedByPath": {},
+        "combatReportedGains": {
+          "tavernSpell/added": 18
+        },
+        "nearFullChoices": {
+          "spell-fallback": 35,
+          "replace": 1,
+          "play": 1,
+          "magnetize": 3
+        },
+        "fullGoldenRescueWithRepair": 0
+      },
+      "deathrattle": {
+        "n": 75,
+        "seeds": 9,
+        "recruit": 41,
+        "startNext": 34,
+        "fullBefore": 26,
+        "fullActions": 13,
+        "fullGold": 10,
+        "fullGoldSum": 108,
+        "fullGoldEnteredFull": 9,
+        "fullGoldNextLoss": 4,
+        "fullEnd": 13,
+        "becameFullAtEnd": 0,
+        "becameFullInCombat": 8,
+        "fullNextRecruit": 27,
+        "fullGoldHeldStates": {
+          "minion/reserved-combat": 1,
+          "minion/no-scored-replacement": 72,
+          "tavernSpell/no-target": 27
+        },
+        "fullGoldStops": {
+          "hand-full": 10
+        },
+        "added": 335,
+        "blocked": 13,
+        "queued": 5,
+        "blockedByPath": {
+          "start-next/generated-minion/minion/BGS_115": 2,
+          "start-next/generated-spell/tavernSpell/tavern-spell-stacked-avalanche": 2,
+          "actions/addCardToHand/minion/BG33_890t": 3,
+          "start-next/generated-spell/tavernSpell/frostlamp-kindling": 1,
+          "start-next/generated-spell/tavernSpell/tavern-spell-tavern-dish-banana": 4,
+          "actions/fixed-recruit-spell/tavernSpell/frostlamp-kindling": 1
+        },
+        "combatReportedGains": {
+          "tavernSpell/added": 22,
+          "minion/added": 4,
+          "tavernSpell/handFull": 4,
+          "bloodGem/added": 47,
+          "bloodGem/handFull": 7
+        },
+        "nearFullChoices": {
+          "spell-fallback": 131,
+          "replace": 18,
+          "play": 22,
+          "magnetize": 11
+        },
+        "fullGoldenRescueWithRepair": 0
+      },
+      "economy": {
+        "n": 137,
+        "seeds": 12,
+        "recruit": 72,
+        "startNext": 65,
+        "fullBefore": 50,
+        "fullActions": 19,
+        "fullGold": 16,
+        "fullGoldSum": 163,
+        "fullGoldEnteredFull": 15,
+        "fullGoldNextLoss": 11,
+        "fullEnd": 28,
+        "becameFullAtEnd": 9,
+        "becameFullInCombat": 12,
+        "fullNextRecruit": 50,
+        "fullGoldHeldStates": {
+          "minion/no-scored-replacement": 160
+        },
+        "fullGoldStops": {
+          "hand-full": 16
+        },
+        "added": 513,
+        "blocked": 25,
+        "queued": 4,
+        "blockedByPath": {
+          "start-next/generated-minion/minion/BG26_814": 1,
+          "start-next/generated-spell/tavernSpell/tavern-spell-tavern-dish-banana": 15,
+          "start-next/generated-minion/minion/BG34_638t": 3,
+          "start-next/generated-minion/minion/BG34_634t": 1,
+          "start-next/generated-minion/minion/BG34_637t": 2,
+          "start-next/generated-minion/minion/BG34_636t": 1,
+          "start-next/generated-minion/minion/BG34_635t": 1,
+          "actions/generated-minion/minion/BG32_330": 1
+        },
+        "combatReportedGains": {
+          "tavernSpell/added": 28,
+          "minion/added": 2,
+          "tavernSpell/handFull": 5,
+          "bloodGem/added": 108,
+          "bloodGem/handFull": 10
+        },
+        "nearFullChoices": {
+          "spell-fallback": 272,
+          "magnetize": 17,
+          "replace": 20,
+          "play": 27
+        },
+        "fullGoldenRescueWithRepair": 0
+      },
+      "magnetic": {
+        "n": 49,
+        "seeds": 5,
+        "recruit": 27,
+        "startNext": 22,
+        "fullBefore": 15,
+        "fullActions": 14,
+        "fullGold": 14,
+        "fullGoldSum": 578,
+        "fullGoldEnteredFull": 13,
+        "fullGoldNextLoss": 6,
+        "fullEnd": 14,
+        "becameFullAtEnd": 0,
+        "becameFullInCombat": 0,
+        "fullNextRecruit": 15,
+        "fullGoldHeldStates": {
+          "minion/no-scored-replacement": 131,
+          "tavernSpell/no-target": 9
+        },
+        "fullGoldStops": {
+          "hand-full": 14
+        },
+        "added": 117,
+        "blocked": 20,
+        "queued": 0,
+        "blockedByPath": {
+          "start-next/generated-spell/tavernSpell/tavern-spell-tavern-dish-banana": 1,
+          "start-next/generated-minion/minion/BG25_807t4": 3,
+          "start-next/generated-minion/minion/BG25_807t3": 6,
+          "start-next/generated-minion/minion/BG25_807t2": 4,
+          "start-next/generated-minion/minion/BG25_807t": 4,
+          "start-next/addCardToHand/minion/BG25_HERO_100pt": 2
+        },
+        "combatReportedGains": {
+          "tavernSpell/added": 3,
+          "minion/added": 7,
+          "bloodGem/added": 12,
+          "bloodGem/handFull": 2,
+          "minion/handFull": 2
+        },
+        "nearFullChoices": {
+          "magnetize": 4,
+          "spell-fallback": 71,
+          "replace": 3,
+          "play": 4
+        },
+        "fullGoldenRescueWithRepair": 0
+      },
+      "powerLevel": {
+        "n": 60,
+        "seeds": 6,
+        "recruit": 34,
+        "startNext": 26,
+        "fullBefore": 22,
+        "fullActions": 9,
+        "fullGold": 9,
+        "fullGoldSum": 288,
+        "fullGoldEnteredFull": 8,
+        "fullGoldNextLoss": 4,
+        "fullEnd": 9,
+        "becameFullAtEnd": 0,
+        "becameFullInCombat": 14,
+        "fullNextRecruit": 23,
+        "fullGoldHeldStates": {
+          "minion/no-scored-replacement": 90
+        },
+        "fullGoldStops": {
+          "hand-full": 9
+        },
+        "added": 263,
+        "blocked": 9,
+        "queued": 0,
+        "blockedByPath": {
+          "start-next/generated-minion/minion/BG31_176": 4,
+          "start-next/generated-spell/tavernSpell/tavern-spell-tavern-dish-banana": 5
+        },
+        "combatReportedGains": {
+          "tavernSpell/added": 61,
+          "minion/added": 33,
+          "minion/handFull": 27,
+          "tavernSpell/handFull": 12
+        },
+        "nearFullChoices": {
+          "spell-fallback": 62,
+          "replace": 2,
+          "play": 2,
+          "magnetize": 21
+        },
+        "fullGoldenRescueWithRepair": 0
+      },
+      "tempo": {
+        "n": 27,
+        "seeds": 7,
+        "recruit": 17,
+        "startNext": 10,
+        "fullBefore": 6,
+        "fullActions": 5,
+        "fullGold": 1,
+        "fullGoldSum": 10,
+        "fullGoldEnteredFull": 1,
+        "fullGoldNextLoss": 1,
+        "fullEnd": 5,
+        "becameFullAtEnd": 0,
+        "becameFullInCombat": 3,
+        "fullNextRecruit": 6,
+        "fullGoldHeldStates": {
+          "minion/no-scored-replacement": 10
+        },
+        "fullGoldStops": {
+          "hand-full": 1
+        },
+        "added": 112,
+        "blocked": 4,
+        "queued": 1,
+        "blockedByPath": {
+          "start-next/generated-minion/minion/BG25_807t": 1,
+          "start-next/generated-minion/minion/BG25_807t3": 1,
+          "start-next/generated-minion/minion/BG25_807t4": 2
+        },
+        "combatReportedGains": {
+          "tavernSpell/added": 11,
+          "minion/added": 4,
+          "minion/handFull": 2,
+          "tavernSpell/handFull": 6
+        },
+        "nearFullChoices": {
+          "spell-fallback": 45,
+          "replace": 6,
+          "play": 7,
+          "magnetize": 3
+        },
+        "fullGoldenRescueWithRepair": 0
+      },
+      "triple": {
+        "n": 36,
+        "seeds": 5,
+        "recruit": 19,
+        "startNext": 17,
+        "fullBefore": 13,
+        "fullActions": 2,
+        "fullGold": 2,
+        "fullGoldSum": 18,
+        "fullGoldEnteredFull": 2,
+        "fullGoldNextLoss": 1,
+        "fullEnd": 7,
+        "becameFullAtEnd": 5,
+        "becameFullInCombat": 1,
+        "fullNextRecruit": 13,
+        "fullGoldHeldStates": {
+          "minion/no-scored-replacement": 20
+        },
+        "fullGoldStops": {
+          "hand-full": 2
+        },
+        "added": 133,
+        "blocked": 9,
+        "queued": 4,
+        "blockedByPath": {
+          "start-next/generated-minion/minion/BG31_176": 1,
+          "start-next/generated-minion/minion/BG34_637t": 1,
+          "start-next/generated-spell/tavernSpell/tavern-spell-tavern-dish-banana": 3,
+          "start-next/generated-minion/minion/BG34_635t": 1,
+          "start-next/generated-minion/minion/BG34_638t": 1,
+          "start-next/generated-minion/minion/BG25_807t2": 1,
+          "start-next/generated-minion/minion/BG25_807t": 1
+        },
+        "combatReportedGains": {
+          "tavernSpell/added": 1,
+          "minion/added": 1,
+          "minion/handFull": 1
+        },
+        "nearFullChoices": {
+          "spell-fallback": 41,
+          "magnetize": 22,
+          "play": 5,
+          "replace": 1
+        },
+        "fullGoldenRescueWithRepair": 0
+      }
+    }
+  },
+  "shards": [
+    {
+      "file": "2026-12-24-hand-capacity-v1-rows-1.json.gz",
+      "seeds": [
+        100731409,
+        100730086,
+        100739530,
+        100738712,
+        100734174,
+        100732592
+      ],
+      "rows": 107,
+      "sha256": "290c6cf1eb5ca1aae1ac91069212c3b5f91503c9807e7bfbc019629aa538dc0e",
+      "jsonSha256": "4bb524691a47af46f92a66706fbcbb55d5f9b42b0da7ca83a943a80ee29e412e"
+    },
+    {
+      "file": "2026-12-24-hand-capacity-v1-rows-2.json.gz",
+      "seeds": [
+        100738241,
+        100736365,
+        100735737,
+        100738546,
+        100737968,
+        100732635
+      ],
+      "rows": 158,
+      "sha256": "5370f6c3274c7bb68002789eda3a1ab5de54eee03aaa20d8118ca097799f4025",
+      "jsonSha256": "8e874b1802857a03ce1f6cf5d4929a0128029a43fdc2593dc0480a8576e9d6d3"
+    },
+    {
+      "file": "2026-12-24-hand-capacity-v1-rows-3.json.gz",
+      "seeds": [
+        100733506,
+        100732566,
+        100730806,
+        100735998,
+        100738548,
+        100733210
+      ],
+      "rows": 104,
+      "sha256": "24bd54a3266c1d99b9665a03022061f9a4db3fe8ab7b3d6b07943431c607e34b",
+      "jsonSha256": "4e87c9baf776032fded64619ec0204590753e2190c24457be7312ccf65470213"
+    },
+    {
+      "file": "2026-12-24-hand-capacity-v1-rows-4.json.gz",
+      "seeds": [
+        100731824,
+        100735484,
+        100737608,
+        100734744,
+        100739060,
+        100739784
+      ],
+      "rows": 39,
+      "sha256": "b656370d37dfb5c90bc7d2725aac2c7b36c278be1e71fe06fe1f89326e0b2ede",
+      "jsonSha256": "14e4ebfa2f82315a87885ca0945f94a974113d2ddf4faccdfab484ac0a065fdb"
+    }
+  ],
+  "rawSha256": "126bc8d46184ae5373fbac2ff4bc2242430ecd969f191a7285665b9477526e5d"
+}
