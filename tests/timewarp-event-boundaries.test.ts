@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
 
-import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
 import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { BattleSummary, BoardMinionInstance, GameState, MinionInstance, PlayerState, TavernSpellInstance } from "../lib/game/types.ts";
@@ -240,7 +240,7 @@ test("ghost Timewarp active Deathrattles and damage observers cannot write any p
   assert.deepEqual(next.players[3].board, ghostBoard);
   assert.deepEqual(next.pool, pool);
 });
-for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION] as const) {
+for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION] as const) {
 for (const golden of [false, true]) {
   test(`${version} Goldrinn carries its Beast bonus through hand, purchase, generation and reload (${golden ? "golden" : "normal"})`, () => {
     let state = setup(0x34e0,version);
@@ -383,7 +383,7 @@ test("v79 Hackerfin's actual combat Battlecry repeats on distinct living keyword
   const rylak=minion("BG26_801","rylak",{attack:1,health:1,taunt:true});
   const ally=minion("harvest-golem","ally",{attack:1,health:100000,windfury:true,venomous:true});
   human(state).board=[rylak,hacker,ally];
-  state.players[1].board=[wall("enemy",{attack:1000,health:100000})];
+  state.players[1].board=[wall("enemy",{attack:1000,health:20,alwaysAttacksLowestAttack:true})];
   const next=gameReducer(state,{type:"END_TURN"});
   const buffs=battle(next).events.filter(e=>e.type==="buff"&&e.actorInstanceId==="hacker"&&e.targetInstanceId==="ally");
   // Venomous and Windfury are two distinct keywords; Rylak is already dead.
@@ -626,4 +626,83 @@ test("v83 Defense Mechanism can shield a different eligible ally on each real Wi
   const shields=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="defense");
   assert.equal(shields.length,2);assert.equal(new Set(shields.map(e=>e.targetInstanceId)).size,2);
   assert.ok(shields.every(e=>e.targetInstanceId!=="defense"));
+});
+
+test("v84 Blue Whelp improves the actual persistent spell ledger on each Windfury attack",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x8411,S15_V84_ROSTER_VERSION);
+    human(state).board=[minion("s15-BG33_924","blue",{golden,attack:1,health:40,windfury:true}),wall("ally")];
+    human(state).tavernSpellHealthBonus=3;human(state).tavernSpellAttackBonus=5;
+    state.players[1].board=[wall("enemy",{attack:0,health:2})];
+    const next=gameReducer(state,{type:"END_TURN"});
+    const pulses=battle(next).events.filter(e=>e.permanentEffectImprovement&&e.actorInstanceId==="blue");
+    assert.equal(pulses.length,2);
+    assert.equal(human(restored(next)).tavernSpellHealthBonus,3+2*(golden?2:1));
+    assert.equal(human(next).tavernSpellAttackBonus,5);
+  }
+});
+
+test("v84 Light Generator observes each shield truly broken in the same incoming cleave",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x8412,S15_V84_ROSTER_VERSION);
+    human(state).board=[wall("left",{divineShield:true}),
+      minion("s15-BG37_178","generator",{golden,taunt:true,divineShield:true,health:1000,attack:0}),
+      wall("right",{divineShield:true})];
+    human(state).tavernSpellAttackBonus=3;human(state).tavernSpellHealthBonus=5;
+    state.players[1].board=[wall("cleave",{attack:50,health:10000,cleave:true}),
+      wall("f1"),wall("f2"),wall("f3")];
+    const next=gameReducer(state,{type:"END_TURN"});
+    const events=battle(next).events.filter(e=>e.permanentEffectImprovement&&e.actorInstanceId==="generator");
+    assert.equal(events.length,3);
+    assert.equal(human(restored(next)).tavernSpellAttackBonus,3+3*2*(golden?2:1));
+    assert.equal(human(next).tavernSpellHealthBonus,5);
+  }
+});
+
+test("v84 Ribbiting Magician improves spells on real Avenge (3), ordinary and golden",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x8413,S15_V84_ROSTER_VERSION);
+    human(state).board=[...["BG31_815","BG24_009","BG20_100","BG35_801","BG27_002","s15-BG37_238"].map((id,i)=>minion(id,`fragile-${i}`,{attack:1,health:1})),
+      minion("s15-BG37_323","magician",{golden,attack:20,health:1000})];
+    human(state).tavernSpellAttackBonus=1;human(state).tavernSpellHealthBonus=2;
+    state.players[1].board=[wall("enemy",{attack:1000,health:20,alwaysAttacksLowestAttack:true})];
+    const next=gameReducer(state,{type:"END_TURN"});
+    const events=battle(next).events;
+    assert.equal(events.filter(e=>e.type==="avenge"&&e.actorInstanceId==="magician").length,2);
+    assert.equal(events.filter(e=>e.permanentEffectImprovement&&e.actorInstanceId==="magician").length,2);
+    assert.deepEqual([human(next).tavernSpellAttackBonus,human(next).tavernSpellHealthBonus],
+      [1+4*(golden?2:1),2+2*(golden?2:1)]);
+  }
+});
+
+test("v84 spell growth persists through Continue and a later real Shiny Ring",()=>{
+  let state=setup(0x8414,S15_V84_ROSTER_VERSION);
+  human(state).board=[minion("s15-BG33_924","blue",{attack:1,health:40}),wall("ally")];
+  human(state).tavernSpellHealthBonus=1;
+  state.players[1].board=[wall("enemy",{attack:0,health:1})];
+  state=restored(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(human(state).tavernSpellHealthBonus,2);
+  state=gameReducer(state,{type:"CONTINUE"});
+  assert.equal(state.phase,"recruit");
+  const d=getTavernSpellDefinition("tavern-spell-shiny-ring");
+  human(state).hand=[{kind:"tavernSpell",definitionId:d.id,instanceId:"ring",cardId:d.cardId,
+    name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target}];
+  const before=owned(state,"ally");
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:"ring"});
+  assert.deepEqual([owned(state,"ally").attack,owned(state,"ally").health],[before.attack+1,before.health+3]);
+});
+
+test("v84 a ghost Blue Whelp attacks without changing its spell ledger",()=>{
+  const state=setup(0x8415,S15_V84_ROSTER_VERSION);
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?10000:0;p.board=i<3?[wall(`alive-${i}`,{attack:0,health:1})]:[];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;
+  ghost.board=[minion("s15-BG33_924","ghost-blue",{attack:1,health:100}),wall("ghost-ally")];
+  ghost.tavernSpellAttackBonus=3;ghost.tavernSpellHealthBonus=4;
+  assert.equal(getScheduledPairings(state).find(p=>p.isGhost)?.playerBId,ghost.id);
+  const next=gameReducer(state,{type:"END_TURN"});
+  const report=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);
+  assert.ok(report?.events.some(e=>e.type==="attack"&&e.actorInstanceId==="ghost-blue"));
+  assert.deepEqual([next.players[3].tavernSpellAttackBonus,next.players[3].tavernSpellHealthBonus],[3,4]);
 });

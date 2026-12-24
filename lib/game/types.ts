@@ -405,6 +405,7 @@ export interface RallyPlayBloodGemsEffect {
 
 export type RallyEffect =
   | RallyPlayBloodGemsEffect
+  | ImproveTavernSpellBuffsEffect
   | GainBloodGemsEffect
   | ImproveBeetlesEffect
   | SummonEffect
@@ -752,6 +753,7 @@ export interface FriendlyCombatDeathTrigger {
 }
 
 export type AvengeEffect =
+  | ImproveTavernSpellBuffsEffect
   | GainRandomSpellcraftEffect
   | GainRandomTavernSpellEffect
   | GainRandomGeneratedMinionEffect
@@ -1278,6 +1280,8 @@ export interface MinionDefinition {
   afterMechPlayedOrMagnetized?: { attack: number; health: number };
   /** When this body is the chosen defender, shield distinct other allies before damage. */
   whenAttackedGrantOtherShield?: number;
+  /** Persistent gold Tavern-spell stats after a real friendly shield break. */
+  afterFriendlyShieldLostSpellBonus?: { attack:number; health:number };
   afterCardPlayed?: CardPlayedTrigger;
   inHandAfterCardPlayed?: CardPlayedTrigger;
   /** Fires once after a card successfully enters this player's hand. */

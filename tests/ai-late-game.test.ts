@@ -1019,3 +1019,14 @@ test("v83 actual AI buys both mechanical observers on a suitable board",()=>{
     assert.ok(next.board.some(c=>c.instanceId==="v83-offer"&&c.definitionId===id));
   }
 });
+
+test("v84 baseline AI buys each Tavern spell growth engine on a viable board",()=>{
+  for(const id of ["s15-BG33_924","s15-BG37_178","s15-BG37_323"]){
+    const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+    player.board=plainBodies(3,1).map(c=>({...c,divineShield:true}));
+    player.shop=[minion(id,"v84-offer")];
+    const next=recruitWith(state,"late-game-v6");
+    assert.ok(next.board.some(c=>c.instanceId==="v84-offer"&&c.definitionId===id));
+  }
+});
