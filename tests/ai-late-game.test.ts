@@ -1040,3 +1040,28 @@ test("v85 AI recruits the new Elemental and Beast economy engines on a viable bo
     assert.ok(next.board.some(c=>c.instanceId==="v85-offer"&&c.definitionId===id));
   }
 });
+
+test("offline resource Rally lead advances one slot only when resources can be useful",async()=>{
+  const {resourceRallyAdvanceIndex}=await import("../lib/game/ai-resource-rally-order.ts");
+  const card=minion("s15-BG36_204","rally");
+  const bodies=Array.from({length:5},(_,i)=>minion("annihilan-battlemaster","ordinary-"+i,{attack:20,health:20,taunt:false}));
+  const own={board:[bodies[0],bodies[1],card,...bodies.slice(2)],hand:[],health:30,armor:0};
+  assert.equal(resourceRallyAdvanceIndex(own,8),2);
+  assert.equal(resourceRallyAdvanceIndex({...own,health:19},8),null);
+  assert.equal(resourceRallyAdvanceIndex({...own,hand:plainBodies(5,2).concat(plainBodies(4,3))},8),null);
+  assert.equal(resourceRallyAdvanceIndex({...own,board:[bodies[0],{...bodies[1],taunt:true},card,...bodies.slice(2)]},8),null);
+  assert.equal(resourceRallyAdvanceIndex({...own,board:[bodies[0],bodies[1],card,minion("s15-BG36_245","opening"),...bodies.slice(3)]},8),null);
+  assert.equal(resourceRallyAdvanceIndex({...own,board:[card,...bodies]},8),null);
+  const growth=minion("s15-BG33_924","growth");
+  assert.equal(resourceRallyAdvanceIndex({...own,hand:plainBodies(5,2).concat(plainBodies(4,3)),board:[bodies[0],bodies[1],growth,...bodies.slice(2)]},8),2);
+});
+
+test("offline resource Rally lead with empty candidate seats exactly matches normal headless play",async()=>{
+  const {createAiLateGameBenchmarkGame}=await import("../scripts/benchmark-ai-late-game.ts");
+  const {advanceHeadlessGameWithResourceRallyLead}=await import("../lib/game/engine.ts");
+  let state=createAiLateGameBenchmarkGame("frostlamp",0x8531,LIVE_ROSTER_VERSION);
+  for(let i=0;i<6;i++){
+    const expected=advanceHeadlessGame(state),actual=advanceHeadlessGameWithResourceRallyLead(state,new Set(),()=>assert.fail("no candidate"));
+    assert.deepEqual(actual,expected);state=expected;
+  }
+});

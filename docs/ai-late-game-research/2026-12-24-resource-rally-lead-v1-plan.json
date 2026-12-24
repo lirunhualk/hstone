@@ -1,0 +1,31 @@
+{
+  "protocol": "paired-mirrored-mixed-lobby-resource-rally-v1",
+  "baseTree": "3f1f0d0a8caee843100effa5e3322a79384fc50d",
+  "poolHash": "4fafbc0345eef4d47f613b26255a848e8065fbdf6316c9970e04f794c1d53731",
+  "policy": "late-game-v6",
+  "startSeed": 99890001,
+  "seeds": 24,
+  "shards": [
+    [
+      99890001,
+      12
+    ],
+    [
+      99890013,
+      12
+    ]
+  ],
+  "independentIfPass": [
+    99900001,
+    200
+  ],
+  "candidate": "After final legacy arrangement, R6–14 only with own HP+armor>=20 and five board cards. Move first resource/permanent growth Rally source forward by exactly one ordinary qualifying predecessor. Skip any attachment, learned deathrattle, positional support, opening effect or leftmost-deathrattle Rally board; do not cross a tactical body. Hand resources require >=2 slots; permanent growth does not. No opponent current board, RNG, extra actions or stats.",
+  "gate": "All 48 games completed with actual unique ranks 1..8, at least 30 real order changes and all 7 profiles exposed, equal-seed paired overall rank improvement >=.05 and 95% upper <0, top4 & win point estimates>=0 and confidence lower>=-.03, every profile mean deterioration<=.10 and upper<=.35. No retuning. If dev gate passes only, freeze then 200 fresh independent seeds; no live until full promotion and tests.",
+  "hashes": {
+    "lib/game/ai-resource-rally-order.ts": "6f90e06d1ede310e932cff481a1afa2f227eb01c1e4db36b95e11fefe61183ad",
+    "lib/game/engine.ts": "e6d0631eb5828de2910a4c1405fb20adc559a84b29c1f965e08ff8f77233bcbb",
+    "scripts/benchmark-ai-resource-rally-lead.ts": "53ad06c6145589e4255466d9842cf039a740b818b5ff860b0e701287be6feeb1",
+    "scripts/summarize-ai-resource-rally-lead.py": "ba4fcc6740c730e9a9330f059e0ece4f7a7c422b77d086ca5fae7cf050485aab",
+    "tests/ai-late-game.test.ts": "425b27e95631e39d56b2727f3de1c3df6617cc62c4881cb8dffd9cf58ca705a1"
+  }
+}

@@ -35,6 +35,7 @@ import { S15_V82_ROSTER_VERSION } from "./s15-rotation-v82.ts";
 import { S15_V83_ROSTER_VERSION } from "./s15-rotation-v83.ts";
 import { S15_V84_ROSTER_VERSION } from "./s15-rotation-v84.ts";
 import { S15_V85_ROSTER_VERSION } from "./s15-rotation-v85.ts";
+import { resourceRallyAdvanceIndex } from "./ai-resource-rally-order.ts";
 import { S15_V79_ROSTER_VERSION } from "./s15-rotation-v79.ts";
 import { S15_V78_ROSTER_VERSION } from "./s15-rotation-v78.ts";
 import { S15_V77_ROSTER_VERSION } from "./s15-rotation-v77.ts";
@@ -39333,6 +39334,7 @@ function endTurn(
 function finishRecruitCombat(
   state: GameState,
   preserveBoardOrderPlayerId?: PlayerId,
+  offlineAfterOrder?: (player:PlayerState,round:number)=>void,
 ): void {
   const previousRoundBattles = state.lastRoundBattles;
   const human = humanPlayer(state);
@@ -39363,6 +39365,10 @@ function finishRecruitCombat(
       pairing.playerB.id !== preserveBoardOrderPlayerId
     ) {
       arrangeAiBoard(pairing.playerB, playerBObservation);
+    }
+    if(offlineAfterOrder){
+      if(!pairing.playerA.isHuman)offlineAfterOrder(pairing.playerA,state.round);
+      if(!pairing.isGhost&&!pairing.playerB.isHuman)offlineAfterOrder(pairing.playerB,state.round);
     }
     pairing.playerA.lastOpponentId = pairing.playerB.id;
     if (!pairing.isGhost) {
@@ -40342,6 +40348,27 @@ export function advanceHeadlessGame(state: GameState): GameState {
   const next = cloneState(state);
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
+  return next;
+}
+
+/** Offline headless-only candidate. No additional RNG or opponent data, and
+ * no change in the live path; the callback observes only actual order changes. */
+export function advanceHeadlessGameWithResourceRallyLead(
+  state:GameState,candidateSeats:ReadonlySet<PlayerId>,
+  observe:(row:{playerId:PlayerId;round:number;definitionId:string;fromIndex:number})=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,undefined,current=>finishRecruitCombat(current,undefined,(player,round)=>{
+      if(!candidateSeats.has(player.id))return;
+      const index=resourceRallyAdvanceIndex(player,round);
+      if(index===null)return;
+      [player.board[index-1],player.board[index]]=[player.board[index],player.board[index-1]];
+      observe({playerId:player.id,round,definitionId:player.board[index-1].definitionId,fromIndex:index});
+    }));
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
   return next;
 }
 
