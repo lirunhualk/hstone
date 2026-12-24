@@ -1702,6 +1702,7 @@ export type TavernSpellEffect =
   | "goldrinnBlessing"
   | "unholyRitual"
   | "repairJob"
+  | "seafoodStew"
   | "naturalBlessing"
   | "shiftingTide"
   | "temperatureShift"

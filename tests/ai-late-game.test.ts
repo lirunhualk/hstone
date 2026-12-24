@@ -7,7 +7,7 @@ import { S15_AUTO_ASSEMBLER_ID, S15_AUTOMATON_ID } from "../lib/game/s15-rotatio
 import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
 import {S15_GOLDRINN_ID,S15_V73_ROSTER_VERSION} from "../lib/game/s15-rotation-v73.ts";
 import { S15_BOTANIST_ID } from "../lib/game/s15-rotation-v71.ts";
-import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION } from "../lib/game/content.ts";
+import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
   getAiPolicyGeneration,
@@ -580,7 +580,7 @@ test("actual upgrade observer uses own previous completed battle damage and leav
 });
 
 test("actual AI manual refresh pulses close into paid purchases or left-visible outcomes without changing play",()=>{
-  const setup=(strong:boolean,version:typeof LIVE_ROSTER_VERSION|typeof S15_V95_ROSTER_VERSION)=>{
+  const setup=(strong:boolean,version:typeof LIVE_ROSTER_VERSION|typeof S15_V95_ROSTER_VERSION|typeof S15_V96_ROSTER_VERSION)=>{
     const {state,player}=lateRecruit(0xac818,version);
     for(const seat of state.players)seat.isHuman=false;
     player.heroPowerId=null;player.trinketIds=[];
@@ -589,14 +589,14 @@ test("actual AI manual refresh pulses close into paid purchases or left-visible 
     player.rideTheWindBuffs=[{attack:10,health:10}];
     // Preserve the historical random fixture at its original roster. A new
     // roster changes the random draw; isolate the intended offer for v96.
-    if(version===LIVE_ROSTER_VERSION){
+    if(version!==S15_V95_ROSTER_VERSION){
       for(const id of Object.keys(state.pool))state.pool[id]=0;
       for(const id of Object.keys(state.spellPool))state.spellPool[id]=0;
     }
     state.pool["BG35_123"]=30;
     return state;
   };
-  for(const version of [S15_V95_ROSTER_VERSION,LIVE_ROSTER_VERSION] as const)for(const strong of [false,true]){
+  for(const version of [S15_V95_ROSTER_VERSION,S15_V96_ROSTER_VERSION,LIVE_ROSTER_VERSION] as const)for(const strong of [false,true]){
     const state=setup(strong,version);
     const rows:AiRefreshConversionDiagnostic[]=[];
     const observed=advanceHeadlessGameWithRefreshConversionDiagnostics(state,row=>rows.push(row));
@@ -1221,4 +1221,14 @@ test("v96 baseline AI recruits Rescue Bot and casts Repair Job on its owned boar
   assert.ok(result.board.some(c=>c.instanceId==="rescue"));
   assert.ok(!result.hand.some(c=>c.definitionId==="s15-BG36_624"));
   assert.ok(result.board.some(c=>c.attack>=6&&c.health>=9));
+});
+
+test("v97 baseline AI recruits Gourmet and uses generated Seafood Stew on its own warband",()=>{
+  const {state,player}=lateRecruit(0x971,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,1);
+  player.shop=[minion("s15-BG32_336","gourmet")];
+  const result=recruitWith(state,"late-game-v6");
+  assert.ok(result.board.some(c=>c.instanceId==="gourmet"));
+  assert.ok(!result.hand.some(c=>c.definitionId==="s15-BG32_337"));
+  assert.ok(result.board.some(c=>c.attack>=4&&c.health>=4));
 });

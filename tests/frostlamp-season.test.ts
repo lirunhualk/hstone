@@ -1,4 +1,4 @@
-import {S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -14,7 +14,7 @@ import {
   FROSTLAMP_SEASON_ID,
   FROSTLAMP_V1_SEASON_ID,
 } from "../lib/game/frostlamp-season.ts";
-import { getTavernSpellDefinition, tavernSpellDefinitionsForSeason } from "../lib/game/tavern-spells.ts";
+import { getTavernSpellDefinition, tavernSpellDefinitionsForSeason, tavernSpellIsAvailable, tavernSpellGrantsStats } from "../lib/game/tavern-spells.ts";
 import { S15_SANCTIFY_ID, S15_EYES_OF_EARTH_MOTHER_ID } from "../lib/game/s15-rotation-v61.ts";
 import { S15_PERFECT_VISION_ID, S15_NATURAL_BLESSING_ID } from "../lib/game/s15-rotation-v62.ts";
 import { S15_AUTOMATON_ID, S15_AUTO_ASSEMBLER_ID } from "../lib/game/s15-rotation-v63.ts";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V96_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V97_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3051,4 +3051,67 @@ test("v96 Repair Job is a 2 gold tier-three stat spell, buffs friendly board or 
   state=refreshOnly(state,id,1,4);const shop=state.players[0].shop[0];
   state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:state.players[0].hand.find(c=>c.definitionId===spell)!.instanceId,targetInstanceId:shop.instanceId});
   assert.deepEqual([state.players[0].shop[0].attack,state.players[0].shop[0].health],[8,9]);
+});
+
+test("v97 Gourmet and Seafood Stew add exact versioned pools, and v96 Repair Job and learned ritual remain valid",()=>{
+  const id="s15-BG32_336",spell="s15-BG32_337";
+  const definition=getTavernSpellDefinition(spell);
+  assert.equal(tavernSpellIsAvailable(definition,["beast","mech"]),false);
+  assert.equal(tavernSpellIsAvailable(definition,["beast","murloc"]),true);
+  assert.equal(tavernSpellGrantsStats(definition),true);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V96_ROSTER_VERSION);
+    const current=createGame(123,undefined,season,S15_V97_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(current.pool,k)),[]);
+    assert.deepEqual(Object.keys(current.spellPool).filter(k=>!Object.hasOwn(old.spellPool,k)),[spell]);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(current).spellPool,current.spellPool);
+    const future=structuredClone(old);future.spellPool[spell]=1;assert.equal(normalizePersistedGameState(future),null);
+    current.players[0].shop[0].shopPriceReduction=1;assert.ok(normalizePersistedGameState(current));
+  }
+  let state=eligibleRotationState("s15-BG37_041",S15_V97_ROSTER_VERSION);
+  state=buyCopies(state,"s15-BG37_041");state=playMinion(state,"s15-BG37_041");
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:state.players[0].hand.find(c=>c.definitionId==="s15-BG37_900")!.instanceId,targetInstanceId:state.players[0].board[0].instanceId});
+  assert.ok(restoreSave(state).players[0].board[0].learnedDeathrattles?.some(r=>r.definitionId==="s15-BG37_900e"));
+});
+test("v97 Gourmet ordinary/golden battlecry and actual combat deathrattle generate one/two Seafood Stews",()=>{
+  const id="s15-BG32_336",spell="s15-BG32_337";
+  for(const n of [1,3]){
+    let state=eligibleRotationState(id,S15_V97_ROSTER_VERSION);
+    state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+    state=refreshOnly(state,id,n,2);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,n);state=playMinion(state,id);
+    const body=state.players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([body.tier,body.attack,body.health,body.taunt,body.golden],[3,n===3?6:3,n===3?6:3,true,n===3]);
+    assert.equal(state.players[0].hand.filter(c=>c.definitionId===spell).length,n===3?2:1);
+    isolateV57Fight(state);
+    state=gameReducer(state,{type:"END_TURN"});
+    assert.equal(restoreSave(state).players[0].hand.filter(c=>c.definitionId===spell).length,n===3?2:1);
+  }
+});
+test("v97 Seafood Stew counts distinct living friendly Bonus Keywords, applies each pulse, and works at zero",()=>{
+  const id="s15-BG32_336",spell="s15-BG32_337";
+  for(const count of [0,1,3]){
+    let state=eligibleRotationState(id,S15_V97_ROSTER_VERSION);
+    state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+    state=buyCopies(state,id);state=playMinion(state,id);
+    state=buyCopies(state,id);state=playMinion(state,id);
+    // Two distinct physical bodies; duplicated Taunt counts once.
+    const bodies=state.players[0].board;
+    assert.equal(bodies.length,2);
+    for(const b of bodies){b.taunt=count>0;b.divineShield=false;b.reborn=false;b.resilient=false;b.venomous=false;b.windfury=false;}
+    if(count===3){bodies[0].resilient=true;bodies[1].windfury=true;}
+    state.players[0].tavernSpellAttackBonus=2;state.players[0].tavernSpellHealthBonus=3;
+    const body=bodies[0],before=[body.attack,body.health];
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:state.players[0].hand.find(c=>c.definitionId===spell)!.instanceId,targetInstanceId:body.instanceId});
+    const buffed=state.players[0].board.find(c=>c.instanceId===body.instanceId)!;
+    assert.deepEqual([buffed.attack,buffed.health],[before[0]+3*(1+count),before[1]+4*(1+count)]);
+    state=spellOnly(state,spell,2);assert.equal(state.players[0].spellShop,null);
+    state=spellOnly(state,spell,3);const offer=state.players[0].spellShop!;assert.equal(offer.definitionId,spell);
+    assert.equal(getTavernSpellPurchaseQuote(state,state.players[0].id,offer.instanceId)?.cost,2);
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+    state=refreshOnly(state,id,1,3);const shop=state.players[0].shop[0];
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:state.players[0].hand.find(c=>c.definitionId===spell)!.instanceId,targetInstanceId:shop.instanceId});
+    assert.deepEqual([state.players[0].shop[0].attack,state.players[0].shop[0].health],[3+3*(1+count),3+4*(1+count)]);
+  }
 });
