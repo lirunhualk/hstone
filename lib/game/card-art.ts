@@ -4,6 +4,9 @@ export type CardArtKind = "portrait" | "detail";
 
 export const CARD_ART_ORIGIN = "https://art.hearthstonejson.com/v1";
 export const CARD_ART_RETRY_DELAY_MS = 1_500;
+/** Bound a visible request that never fires load or error; offscreen lazy
+ * images do not consume this budget. */
+export const CARD_ART_SOURCE_TIMEOUT_MS = 5_000;
 export const CARD_ART_ID_PATTERN = /^[A-Za-z0-9_]+$/u;
 
 export const RENDER_CARD_ID_FALLBACKS: Readonly<Record<string,string>> = Object.freeze({
@@ -59,19 +62,32 @@ export function cardArtSources({cardId,kind,pagesBasePath,normalCardId,retry=fal
   return [...new Set(ordered)];
 }
 
-export type CardArtLoadState={readonly identity:string;readonly index:number;readonly attempt:0|1};
+export type CardArtLoadState={
+  readonly identity:string;
+  readonly index:number;
+  readonly attempt:0|1;
+  readonly loaded:boolean;
+};
 export function currentCardArtLoad(previous:CardArtLoadState|undefined,identity:string):CardArtLoadState{
-  return previous?.identity===identity?previous:{identity,index:0,attempt:0};
+  return previous?.identity===identity?previous:{identity,index:0,attempt:0,loaded:false};
+}
+function matchingPendingLoad(previous:CardArtLoadState|undefined,expected:CardArtLoadState):CardArtLoadState|undefined{
+  if(previous&&previous.identity!==expected.identity)return undefined;
+  const current=currentCardArtLoad(previous,expected.identity);
+  return current.index===expected.index&&current.attempt===expected.attempt&&!current.loaded
+    ?current:undefined;
+}
+export function markCardArtLoaded(previous:CardArtLoadState|undefined,expected:CardArtLoadState):CardArtLoadState|undefined{
+  const current=matchingPendingLoad(previous,expected);
+  return current?{...current,loaded:true}:previous;
 }
 export function advanceCardArtLoad(previous:CardArtLoadState|undefined,expected:CardArtLoadState):CardArtLoadState|undefined{
-  const current=currentCardArtLoad(previous,expected.identity);
-  // Duplicate error events and delayed events from old attempts do not
-  // skip a source. A mounted new card starts from its own first source.
-  if(current.index!==expected.index||current.attempt!==expected.attempt)return previous;
-  return {...current,index:current.index+1};
+  const current=matchingPendingLoad(previous,expected);
+  // Error and timeout share the same guarded transition. Neither may skip
+  // a later source, change a new identity, or discard an already decoded image.
+  return current?{...current,index:current.index+1}:previous;
 }
 export function retryCardArtLoad(previous:CardArtLoadState|undefined,expected:CardArtLoadState):CardArtLoadState|undefined{
-  const current=currentCardArtLoad(previous,expected.identity);
-  if(current.index!==expected.index||current.attempt!==expected.attempt||current.attempt!==0)return previous;
-  return {...current,index:0,attempt:1};
+  const current=matchingPendingLoad(previous,expected);
+  return current?.attempt===0?{...current,index:0,attempt:1}:previous;
 }

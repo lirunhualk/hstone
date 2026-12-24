@@ -137,8 +137,10 @@ import {
 import {
   cardArtSources,
   CARD_ART_RETRY_DELAY_MS,
+  CARD_ART_SOURCE_TIMEOUT_MS,
   currentCardArtLoad,
   advanceCardArtLoad,
+  markCardArtLoaded,
   retryCardArtLoad,
   type CardArtLoadState,
 } from "../lib/game/card-art";
@@ -3382,14 +3384,37 @@ const FROSTLAMP_ARTWORK = new Map<string, { glyph: string; hue: number }>([
 type CardArtworkProps={unit:{cardId:string;name:string};kind:"portrait"|"detail"};
 function CardArtwork(props:CardArtworkProps){
   // A replacement/triple can reuse the outer card slot with a new CardID.
-  // Remount the loader so delayed image errors cannot affect the new card.
+  // Remount the loader so delayed image events cannot affect the new card.
   return <CardArtworkLoader key={`${props.unit.cardId}:${props.kind}`} {...props}/>;
+}
+
+// One shared observer avoids installing hundreds of independent observers
+// during a lobby; a hidden lazy portrait does not burn its timeout budget.
+const cardArtVisibilityCallbacks=new WeakMap<Element,(visible:boolean)=>void>();
+let cardArtVisibilityObserver:IntersectionObserver|null=null;
+function observeCardArtVisibility(element:Element,onVisibility:(visible:boolean)=>void):()=>void {
+  if(typeof IntersectionObserver==="undefined"){
+    const timer=setTimeout(()=>onVisibility(true),0);
+    return ()=>clearTimeout(timer);
+  }
+  cardArtVisibilityObserver??=new IntersectionObserver(entries=>{
+    for(const entry of entries)cardArtVisibilityCallbacks.get(entry.target)?.(entry.isIntersecting);
+  });
+  cardArtVisibilityCallbacks.set(element,onVisibility);
+  cardArtVisibilityObserver.observe(element);
+  return ()=>{
+    cardArtVisibilityObserver?.unobserve(element);
+    cardArtVisibilityCallbacks.delete(element);
+  };
 }
 
 function CardArtworkLoader({unit,kind}:CardArtworkProps) {
   const cardId = encodeURIComponent(unit.cardId);
   const identity = `${unit.cardId}:${kind}`;
   const [artLoad, setArtLoad] = useState<CardArtLoadState>();
+  const [inView,setInView]=useState(kind==="detail");
+  const artworkRef=useRef<HTMLSpanElement>(null);
+  const imageRef=useRef<HTMLImageElement>(null);
   const load=currentCardArtLoad(artLoad,identity);
   const frostlampArt = FROSTLAMP_ARTWORK.get(unit.cardId);
   const availableSources=frostlampArt
@@ -3397,38 +3422,60 @@ function CardArtworkLoader({unit,kind}:CardArtworkProps) {
     : cardArtSources({cardId:unit.cardId,kind,pagesBasePath:PAGES_BASE_PATH,
         normalCardId:normalArtCardId(unit.cardId),retry:load.attempt===1});
   const source=availableSources[load.index];
-  // Retry once after the entire first chain fails. An interrupted CDN request
-  // must not leave the card permanently stuck on its text-only placeholder.
   useEffect(()=>{
-    if(source||frostlampArt||!availableSources.length||load.attempt!==0)return;
-    const timer=setTimeout(()=>setArtLoad(previous=>retryCardArtLoad(previous,{identity,index:load.index,attempt:0})),CARD_ART_RETRY_DELAY_MS);
+    const element=artworkRef.current;
+    if(!element||kind==="detail")return;
+    return observeCardArtVisibility(element,setInView);
+  },[kind]);
+  // A hanging CDN request may never fire onError; show the name immediately
+  // and advance even in that case, but only while the portrait is visible.
+  useEffect(()=>{
+    if(!source||!inView||load.loaded)return;
+    const expected:CardArtLoadState={identity,index:load.index,attempt:load.attempt,loaded:false};
+    const decoded=()=>imageRef.current?.complete===true&&imageRef.current.naturalWidth>0;
+    const timer=setTimeout(()=>{
+      const loaded=decoded();
+      setArtLoad(previous=>loaded?markCardArtLoaded(previous,expected):advanceCardArtLoad(previous,expected));
+    },decoded()?0:CARD_ART_SOURCE_TIMEOUT_MS);
     return ()=>clearTimeout(timer);
-  },[source,identity,load.index,load.attempt,frostlampArt,availableSources.length]);
+  },[source,inView,identity,load.index,load.attempt,load.loaded]);
+  // Retry once after the first chain is exhausted, only when visible.
+  useEffect(()=>{
+    if(source||!inView||frostlampArt||!availableSources.length||load.attempt!==0)return;
+    const timer=setTimeout(()=>setArtLoad(previous=>retryCardArtLoad(previous,{identity,index:load.index,attempt:0,loaded:false})),CARD_ART_RETRY_DELAY_MS);
+    return ()=>clearTimeout(timer);
+  },[source,inView,identity,load.index,load.attempt,frostlampArt,availableSources.length]);
   return (
     <span
+      ref={artworkRef}
       className={`${kind === "detail" ? "detail-art" : "card-art"}${
-        source ? " has-image" : ""
+        source&&load.loaded ? " has-image" : ""
       }${frostlampArt ? " frostlamp-card-art" : ""}`}
       data-fallback={unit.name}
       style={frostlampArt
         ? { "--frostlamp-art-hue": frostlampArt.hue } as CSSProperties
         : undefined}
     >
-      {source ? (
+      {(!source||!load.loaded)&&(frostlampArt
+        ?<span aria-hidden="true">{frostlampArt.glyph}</span>
+        :<span className="art-fallback">{unit.name}</span>)}
+      {source&&(
         // A plain img is required for the preferred source -> fallback chain.
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          ref={imageRef}
           key={`${identity}:${load.attempt}:${source}`}
           src={source}
           alt={kind === "detail" ? `${unit.name}卡牌图` : ""}
           draggable={false}
-          loading={kind === "detail" ? "eager" : "lazy"}
+          loading={kind === "detail"||inView ? "eager" : "lazy"}
+          style={load.loaded?undefined:{visibility:"hidden"}}
+          onLoad={event=>{
+            const valid=event.currentTarget.naturalWidth>0;
+            setArtLoad(previous=>valid?markCardArtLoaded(previous,load):advanceCardArtLoad(previous,load));
+          }}
           onError={() => setArtLoad(previous=>advanceCardArtLoad(previous,load))}
         />
-      ) : frostlampArt ? (
-        <span aria-hidden="true">{frostlampArt.glyph}</span>
-      ) : (
-        <span className="art-fallback">{unit.name}</span>
       )}
     </span>
   );

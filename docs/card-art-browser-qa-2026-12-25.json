@@ -1,0 +1,323 @@
+{
+  "protocol": "hstone-actual-pages-card-art-browser-v1",
+  "baselineCommit": "f1750c9e730bcec27bbe2374e310a8125ad0bf44",
+  "baselineTree": "e76773a14b733fd7c73d45b9a2eb18f18480fe46",
+  "roster": "battlegrounds-36.0.3-247416-s15-mix-v108",
+  "browser": "158.0.8127.0",
+  "fixture": "synthetic real buy/play, no user data; test sources fulfilled with 20x20 svg or failed/held. Fixed repeat includes original Frostlamp card.",
+  "fixedSourceSha256": {
+    "app/GameClient.tsx": "87f626ee11a49e93b5722ae97a1bb85517fd79bc6b3d1c39830ab67d6166332f",
+    "lib/game/card-art.ts": "d43f031a0cf9ddc2188cc9cce7573409454dbc5ec78c1062ee1963a713799b56",
+    "scripts/card-art-browser-fixture.mjs": "d4e4ed8f34eb90ac5d3e0521c734a79da36a5e993bf88880e042d87e58f8e6ab",
+    "scripts/verify-card-art-browser.py": "36a7ca22911bba85bbaa8183a6d971d6b1b8b66b0e7567d40321fb5b69e92346"
+  },
+  "baseline": [
+    {
+      "mode": "error-first",
+      "results": {
+        "BG36_730": {
+          "src": "https://art.hearthstonejson.com/v1/512x/BG36_730.webp",
+          "complete": true,
+          "naturalWidth": 20,
+          "fallback": null
+        },
+        "BG36_880": {
+          "src": "https://art.hearthstonejson.com/v1/512x/BG36_880.webp",
+          "complete": true,
+          "naturalWidth": 20,
+          "fallback": null
+        }
+      },
+      "requestCounts": {
+        "BG36_730": 2,
+        "BG36_880": 2
+      },
+      "requests": {
+        "BG36_730": [
+          "https://art.hearthstonejson.com/v1/256x/BG36_730.webp",
+          "https://art.hearthstonejson.com/v1/512x/BG36_730.webp"
+        ],
+        "BG36_880": [
+          "https://art.hearthstonejson.com/v1/256x/BG36_880.webp",
+          "https://art.hearthstonejson.com/v1/512x/BG36_880.webp"
+        ]
+      }
+    },
+    {
+      "mode": "held-first",
+      "results": {
+        "BG36_730": {
+          "src": "https://art.hearthstonejson.com/v1/256x/BG36_730.webp",
+          "complete": false,
+          "naturalWidth": 0,
+          "fallback": null
+        },
+        "BG36_880": {
+          "src": "https://art.hearthstonejson.com/v1/256x/BG36_880.webp",
+          "complete": false,
+          "naturalWidth": 0,
+          "fallback": null
+        }
+      },
+      "requestCounts": {
+        "BG36_730": 1,
+        "BG36_880": 1
+      },
+      "requests": {
+        "BG36_730": [
+          "https://art.hearthstonejson.com/v1/256x/BG36_730.webp"
+        ],
+        "BG36_880": [
+          "https://art.hearthstonejson.com/v1/256x/BG36_880.webp"
+        ]
+      }
+    },
+    {
+      "mode": "all-fail",
+      "results": {
+        "BG36_730": {
+          "src": null,
+          "complete": null,
+          "naturalWidth": null,
+          "fallback": "受困的钟舌恶魔"
+        },
+        "BG36_880": {
+          "src": null,
+          "complete": null,
+          "naturalWidth": null,
+          "fallback": "理性癫狂"
+        }
+      },
+      "requestCounts": {
+        "BG36_730": 8,
+        "BG36_880": 8
+      },
+      "requests": {
+        "BG36_730": [
+          "https://art.hearthstonejson.com/v1/256x/BG36_730.webp",
+          "https://art.hearthstonejson.com/v1/512x/BG36_730.webp",
+          "https://art.hearthstonejson.com/v1/render/latest/zhCN/512x/BG36_730.png",
+          "https://art.hearthstonejson.com/v1/render/latest/enUS/512x/BG36_730.png",
+          "https://art.hearthstonejson.com/v1/512x/BG36_730.webp",
+          "https://art.hearthstonejson.com/v1/256x/BG36_730.webp",
+          "https://art.hearthstonejson.com/v1/render/latest/zhCN/512x/BG36_730.png",
+          "https://art.hearthstonejson.com/v1/render/latest/enUS/512x/BG36_730.png"
+        ],
+        "BG36_880": [
+          "https://art.hearthstonejson.com/v1/256x/BG36_880.webp",
+          "https://art.hearthstonejson.com/v1/512x/BG36_880.webp",
+          "https://art.hearthstonejson.com/v1/render/latest/zhCN/512x/BG36_880.png",
+          "https://art.hearthstonejson.com/v1/render/latest/enUS/512x/BG36_880.png",
+          "https://art.hearthstonejson.com/v1/512x/BG36_880.webp",
+          "https://art.hearthstonejson.com/v1/256x/BG36_880.webp",
+          "https://art.hearthstonejson.com/v1/render/latest/zhCN/512x/BG36_880.png",
+          "https://art.hearthstonejson.com/v1/render/latest/enUS/512x/BG36_880.png"
+        ]
+      }
+    },
+    {
+      "mode": "detail",
+      "results": {
+        "BG36_730": "https://art.hearthstonejson.com/v1/256x/BG36_730.webp",
+        "BG36_880": "https://art.hearthstonejson.com/v1/256x/BG36_880.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 3,
+        "BG36_880": 3
+      },
+      "requests": {
+        "BG36_730": [
+          "https://art.hearthstonejson.com/v1/256x/BG36_730.webp",
+          "https://art.hearthstonejson.com/v1/render/latest/zhCN/512x/BG36_730.png",
+          "https://art.hearthstonejson.com/v1/render/latest/enUS/512x/BG36_730.png"
+        ],
+        "BG36_880": [
+          "https://art.hearthstonejson.com/v1/256x/BG36_880.webp",
+          "https://art.hearthstonejson.com/v1/render/latest/zhCN/512x/BG36_880.png",
+          "https://art.hearthstonejson.com/v1/render/latest/enUS/512x/BG36_880.png"
+        ]
+      }
+    }
+  ],
+  "fixed": [
+    {
+      "mode": "error-first",
+      "results": {
+        "BG36_730": "https://art.hearthstonejson.com/v1/512x/BG36_730.webp",
+        "BG36_880": "https://art.hearthstonejson.com/v1/512x/BG36_880.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 2,
+        "BG36_880": 2
+      }
+    },
+    {
+      "mode": "invalid-image",
+      "results": {
+        "BG36_730": "https://art.hearthstonejson.com/v1/512x/BG36_730.webp",
+        "BG36_880": "https://art.hearthstonejson.com/v1/512x/BG36_880.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 2,
+        "BG36_880": 2
+      }
+    },
+    {
+      "mode": "held-first",
+      "results": {
+        "BG36_730": "https://art.hearthstonejson.com/v1/512x/BG36_730.webp",
+        "BG36_880": "https://art.hearthstonejson.com/v1/512x/BG36_880.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 2,
+        "BG36_880": 2
+      }
+    },
+    {
+      "mode": "all-fail",
+      "results": {
+        "BG36_730": "受困的钟舌恶魔",
+        "BG36_880": "理性癫狂"
+      },
+      "requestCounts": {
+        "BG36_730": 8,
+        "BG36_880": 8
+      }
+    },
+    {
+      "mode": "detail",
+      "results": {
+        "BG36_730": "https://art.hearthstonejson.com/v1/256x/BG36_730.webp",
+        "BG36_880": "https://art.hearthstonejson.com/v1/256x/BG36_880.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 3,
+        "BG36_880": 3
+      }
+    },
+    {
+      "mode": "offscreen",
+      "results": {
+        "BG36_730": "https://art.hearthstonejson.com/v1/512x/BG36_730.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 2,
+        "BG36_880": 2
+      }
+    },
+    {
+      "mode": "original-local",
+      "results": {
+        "frostlamp-snow-courier": "/hstone/season-art/frostlamp-snow-courier.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 1,
+        "BG36_880": 1
+      },
+      "localRequestCount": 1
+    },
+    {
+      "mode": "original-error",
+      "results": {
+        "frostlamp-snow-courier": "信"
+      },
+      "requestCounts": {
+        "BG36_730": 1,
+        "BG36_880": 1
+      },
+      "localRequestCount": 1
+    }
+  ],
+  "actualPublicHead": [
+    {
+      "cardId": "BG36_730",
+      "status": 200,
+      "type": "image/webp"
+    },
+    {
+      "cardId": "BG36_880",
+      "status": 200,
+      "type": "image/webp"
+    }
+  ],
+  "caveat": "Synthetic request interception validates frontend transitions, not whether a specific user network will reach a third-party CDN.",
+  "fixedRootBasePath": [
+    {
+      "mode": "error-first",
+      "results": {
+        "BG36_730": "https://art.hearthstonejson.com/v1/512x/BG36_730.webp",
+        "BG36_880": "https://art.hearthstonejson.com/v1/512x/BG36_880.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 2,
+        "BG36_880": 2
+      }
+    },
+    {
+      "mode": "held-first",
+      "results": {
+        "BG36_730": "https://art.hearthstonejson.com/v1/512x/BG36_730.webp",
+        "BG36_880": "https://art.hearthstonejson.com/v1/512x/BG36_880.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 2,
+        "BG36_880": 2
+      }
+    },
+    {
+      "mode": "all-fail",
+      "results": {
+        "BG36_730": "受困的钟舌恶魔",
+        "BG36_880": "理性癫狂"
+      },
+      "requestCounts": {
+        "BG36_730": 8,
+        "BG36_880": 8
+      }
+    },
+    {
+      "mode": "detail",
+      "results": {
+        "BG36_730": "https://art.hearthstonejson.com/v1/256x/BG36_730.webp",
+        "BG36_880": "https://art.hearthstonejson.com/v1/256x/BG36_880.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 3,
+        "BG36_880": 3
+      }
+    },
+    {
+      "mode": "offscreen",
+      "results": {
+        "BG36_730": "https://art.hearthstonejson.com/v1/512x/BG36_730.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 2,
+        "BG36_880": 2
+      }
+    },
+    {
+      "mode": "original-local",
+      "results": {
+        "frostlamp-snow-courier": "/season-art/frostlamp-snow-courier.webp"
+      },
+      "requestCounts": {
+        "BG36_730": 1,
+        "BG36_880": 1
+      },
+      "localRequestCount": 1
+    },
+    {
+      "mode": "original-error",
+      "results": {
+        "frostlamp-snow-courier": "信"
+      },
+      "requestCounts": {
+        "BG36_730": 1,
+        "BG36_880": 1
+      },
+      "localRequestCount": 1
+    }
+  ],
+  "fixedBasePath": "/hstone"
+}
