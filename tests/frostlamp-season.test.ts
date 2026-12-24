@@ -1,4 +1,4 @@
-import {S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V97_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V98_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3113,5 +3113,67 @@ test("v97 Seafood Stew counts distinct living friendly Bonus Keywords, applies e
     state=refreshOnly(state,id,1,3);const shop=state.players[0].shop[0];
     state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:state.players[0].hand.find(c=>c.definitionId===spell)!.instanceId,targetInstanceId:shop.instanceId});
     assert.deepEqual([state.players[0].shop[0].attack,state.players[0].shop[0].health],[3+3*(1+count),3+4*(1+count)]);
+  }
+});
+
+test("v98 Imp-lusionist/Methodical Madness add exact demon-associated versioned pool and preserve v97 saves",()=>{
+  const id="s15-BG36_731",spell="s15-BG36_880";
+  const definition=getTavernSpellDefinition(spell);assert.equal(tavernSpellIsAvailable(definition,["beast","mech"]),false);
+  assert.equal(tavernSpellIsAvailable(definition,["beast","demon"]),true);assert.equal(tavernSpellGrantsStats(definition),true);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V97_ROSTER_VERSION);
+    const current=createGame(123,undefined,season,S15_V98_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(current.pool,k)),[]);
+    assert.deepEqual(Object.keys(current.spellPool).filter(k=>!Object.hasOwn(old.spellPool,k)),[spell]);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(current).spellPool,current.spellPool);
+    const future=structuredClone(old);future.spellPool[spell]=1;assert.equal(normalizePersistedGameState(future),null);
+    current.players[0].shop[0].shopPriceReduction=1;assert.ok(normalizePersistedGameState(current));
+  }
+});
+test("v98 Imp-lusionist ordinary/golden real combat deathrattle grants one/two Methodical Madness",()=>{
+  const id="s15-BG36_731",spell="s15-BG36_880";
+  for(const n of [1,3]){
+    let state=eligibleRotationState(id,S15_V98_ROSTER_VERSION);
+    state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+    state=refreshOnly(state,id,n,3);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,n);state=playMinion(state,id);
+    const body=state.players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([body.tier,body.attack,body.health,body.golden],[4,n===3?8:4,n===3?4:2,n===3]);
+    assert.equal(state.players[0].hand.filter(c=>c.definitionId===spell).length,0);
+    isolateV57Fight(state);state=gameReducer(state,{type:"END_TURN"});
+    assert.equal(restoreSave(state).players[0].hand.filter(c=>c.definitionId===spell).length,n===3?2:1);
+  }
+});
+test("v98 Methodical Madness consumes only real Tavern minions, transfers their six Bonus Keywords not Cleave/Stealth, and returns physical copies",()=>{
+  const id="s15-BG36_731",spell="s15-BG36_880",fodder="BG35_801";
+  for(const n of [1,2]){
+    let state=eligibleRotationState(id,S15_V98_ROSTER_VERSION);
+    state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+    state=buyCopies(state,id);state=playMinion(state,id);
+    state=buyCopies(state,fodder);state=playMinion(state,fodder);
+    const target=state.players[0].board.find(c=>c.definitionId===id)!;
+    const wrong=state.players[0].board.find(c=>c.definitionId===fodder)!;
+    state=spellOnly(state,spell,3);assert.equal(state.players[0].spellShop,null);
+    state=spellOnly(state,spell,4);const offer=state.players[0].spellShop!;assert.equal(offer.definitionId,spell);
+    assert.equal(getTavernSpellPurchaseQuote(state,state.players[0].id,offer.instanceId)?.cost,3);
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+    state=refreshOnly(state,fodder,n,4);
+    const shop=state.players[0].shop;
+    assert.equal(shop.length,n);
+    Object.assign(shop[0],{attack:5,health:7,taunt:true,divineShield:true,reborn:true,cleave:true,stealth:true,poisonous:true});
+    if(n===2)Object.assign(shop[1],{attack:11,health:13,resilient:true,venomous:true,windfury:true,divineShield:true});
+    const card=state.players[0].hand.find(c=>c.definitionId===spell)!;
+    const before=JSON.stringify(state);
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,targetInstanceId:wrong.instanceId});
+    assert.equal(JSON.stringify(state),before);
+    const poolBefore=state.pool[fodder];
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,targetInstanceId:target.instanceId});
+    const body=restoreSave(state).players[0].board.find(c=>c.instanceId===target.instanceId)!;
+    assert.deepEqual([body.attack,body.health],[4+5+(n===2?11:0),2+7+(n===2?13:0)]);
+    assert.ok(body.taunt&&body.divineShield&&body.reborn);
+    assert.equal(body.resilient===true,n===2);assert.equal(body.venomous,n===2);assert.equal(body.windfury,n===2);
+    assert.ok(!body.cleave&&!body.stealth&&!body.poisonous);
+    assert.equal(state.players[0].shop.length,0);assert.equal(state.pool[fodder],poolBefore+n);
   }
 });

@@ -7,7 +7,7 @@ import { S15_AUTO_ASSEMBLER_ID, S15_AUTOMATON_ID } from "../lib/game/s15-rotatio
 import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
 import {S15_GOLDRINN_ID,S15_V73_ROSTER_VERSION} from "../lib/game/s15-rotation-v73.ts";
 import { S15_BOTANIST_ID } from "../lib/game/s15-rotation-v71.ts";
-import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION } from "../lib/game/content.ts";
+import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
   getAiPolicyGeneration,
@@ -20,6 +20,7 @@ import {
 import {
   createGame,
   advanceHeadlessGame,
+  advanceHeadlessGameWithRecruitFlowDiagnostics,
   advanceHeadlessGameWithRecruitStopDiagnostics,
   advanceHeadlessGameWithHandSaleSettlementDiagnostics,
   createAiFreezeSettlementSession,
@@ -580,7 +581,7 @@ test("actual upgrade observer uses own previous completed battle damage and leav
 });
 
 test("actual AI manual refresh pulses close into paid purchases or left-visible outcomes without changing play",()=>{
-  const setup=(strong:boolean,version:typeof LIVE_ROSTER_VERSION|typeof S15_V95_ROSTER_VERSION|typeof S15_V96_ROSTER_VERSION)=>{
+  const setup=(strong:boolean,version:typeof LIVE_ROSTER_VERSION|typeof S15_V95_ROSTER_VERSION|typeof S15_V96_ROSTER_VERSION|typeof S15_V97_ROSTER_VERSION)=>{
     const {state,player}=lateRecruit(0xac818,version);
     for(const seat of state.players)seat.isHuman=false;
     player.heroPowerId=null;player.trinketIds=[];
@@ -596,7 +597,7 @@ test("actual AI manual refresh pulses close into paid purchases or left-visible 
     state.pool["BG35_123"]=30;
     return state;
   };
-  for(const version of [S15_V95_ROSTER_VERSION,S15_V96_ROSTER_VERSION,LIVE_ROSTER_VERSION] as const)for(const strong of [false,true]){
+  for(const version of [S15_V95_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V97_ROSTER_VERSION,LIVE_ROSTER_VERSION] as const)for(const strong of [false,true]){
     const state=setup(strong,version);
     const rows:AiRefreshConversionDiagnostic[]=[];
     const observed=advanceHeadlessGameWithRefreshConversionDiagnostics(state,row=>rows.push(row));
@@ -1231,4 +1232,45 @@ test("v97 baseline AI recruits Gourmet and uses generated Seafood Stew on its ow
   assert.ok(result.board.some(c=>c.instanceId==="gourmet"));
   assert.ok(!result.hand.some(c=>c.definitionId==="s15-BG32_337"));
   assert.ok(result.board.some(c=>c.attack>=4&&c.health>=4));
+});
+
+test("recruit flow captures physical paid actions and detached snapshots without changing real gameplay",()=>{
+  const {state,player}=lateRecruit(0x980,S15_V96_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,1);
+  player.shop=[minion("s15-BG36_854","flow-rescue")];
+  const input=JSON.stringify(state),rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),input);
+  const own=rows.find(r=>r.seat===player.id)!;
+  assert.ok(own);assert.equal(own.before.gold,3);assert.equal(own.goldSpend.minion,3);
+  assert.ok(own.purchases.some(p=>p.instanceId==="flow-rescue"&&p.cost===3&&p.currency==="gold"));
+  assert.ok(own.afterEndTurn.board.some(c=>c.instanceId==="flow-rescue"));
+  assert.ok(own.afterEndTurn.board.reduce((s,c)=>s+c.stats,0)>own.before.board.reduce((s,c)=>s+c.stats,0));
+  // Mutation of diagnostic output cannot mutate the game or original input.
+  own.afterEndTurn.board[0].stats=999999;
+  own.purchases[0].cost=999999;
+  assert.deepEqual(observed,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),input);
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(observed,()=>assert.fail("combat phase emitted recruit"));
+  assert.deepEqual(next,advanceHeadlessGame(observed));
+});
+
+test("v98 baseline AI uses Methodical Madness on an actual friendly Demon and consumes two shop bodies",()=>{
+  const {state,player}=lateRecruit(0x981,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;player.board=[minion("s15-BG36_731","imp")];
+  player.shop=[minion("BG35_801","food1",{attack:8,health:10,divineShield:true}),minion("BG35_801","food2",{attack:12,health:14,taunt:true})];
+  const d=getTavernSpellDefinition("s15-BG36_880");
+  player.hand=[{kind:"tavernSpell",instanceId:"madness",definitionId:d.id,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target}];
+  const result=recruitWith(state,"late-game-v6");
+  const body=result.board.find(c=>c.instanceId==="imp")!;
+  assert.deepEqual([body.attack,body.health,body.divineShield,body.taunt],[24,26,true,true]);
+  assert.ok(!result.hand.some(c=>c.instanceId==="madness"));
+});
+
+test("v98 baseline AI buys and plays a real Imp-lusionist offer when developing its occupied board",()=>{
+  const {state,player}=lateRecruit(0x982,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,1);
+  player.shop=[minion("s15-BG36_731","new-imp")];
+  const result=recruitWith(state,"late-game-v6");
+  assert.ok(result.board.some(c=>c.instanceId==="new-imp"));
 });

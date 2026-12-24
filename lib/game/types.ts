@@ -1703,6 +1703,7 @@ export type TavernSpellEffect =
   | "unholyRitual"
   | "repairJob"
   | "seafoodStew"
+  | "methodicalMadness"
   | "naturalBlessing"
   | "shiftingTide"
   | "temperatureShift"
