@@ -878,6 +878,9 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 101090001, 101090006],
       ["consumed", 101100001, 101100006],
       ["consumed", 101110001, 101110006],
+      ["consumed", 101120001, 101120006],
+      ["consumed", 101130001, 101130006],
+      ["consumed", 101140001, 101140006],
       ["consumed", 101150001, 101152000],
     ],
   );

@@ -198,9 +198,10 @@ function createGameWithTribes(
 function gameWithHelpfulRefresh(
   kind: NonNullable<PlayerState["lastHelpfulRefreshKind"]>,
   setup: (state: GameState, player: PlayerState) => void,
+  version: import("../lib/game/content.ts").PlayableRosterVersion = CURRENT_ROSTER_VERSION,
 ): GameState {
   for (let seed = 0x7600; seed < 0x7800; seed += 1) {
-    const state = createGame(seed);
+    const state = createGame(seed,undefined,undefined,version);
     const player = humanPlayer(state);
     player.tavernTier = 6;
     setup(state, player);
@@ -5310,4 +5311,25 @@ test("schema 5 saves migrate through schema 6 to schema 11", () => {
   assert.equal(humanPlayer(migrated).bloodGemHealth, 1);
   assert.equal(migrateSchema5GameState({ version: 5 }), null);
   assert.equal(migrateSchema6GameState({ version: 6 }), null);
+});
+
+test("v108 explicit Wisdomball Chromadrake copy cannot create a shared-pool copy on purchase or sale",()=>{
+  const id="BG34_634t";
+  let state=gameWithHelpfulRefresh("warbandCopies",(s,p)=>{
+    const template=p.shop[0];assert.ok(template);
+    p.heroPowerId=null;p.trinketIds=[];
+    p.board=[definitionMinion(template,id,"generated-source",{poolCopies:0})];
+    assert.ok(!Object.hasOwn(s.pool,id));
+  },"battlegrounds-36.0.3-247416-s15-mix-v108");
+  const p=humanPlayer(state);
+  assert.equal(p.shop[0].definitionId,id);
+  assert.equal(p.shop[0].poolCopies,0);
+  assert.equal(p.shop[0].poolCopiesOnPurchase,undefined);
+  p.gold=3;
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  const copy=humanPlayer(state).hand.find(c=>c.kind==="minion"&&c.definitionId===id);
+  assert.ok(copy?.kind==="minion");assert.equal(copy.poolCopies,0);
+  state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:copy.instanceId});
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:humanPlayer(state).board.findIndex(c=>c.instanceId===copy.instanceId)});
+  assert.ok(!Object.hasOwn(state.pool,id));
 });

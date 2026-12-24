@@ -1697,6 +1697,27 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
     Object.freeze({
+      id: "frostlamp-v108-rotation-smoke-101120001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101120001,
+      endSeed: 101120006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v108-rotation-smoke-101130001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101130001,
+      endSeed: 101130006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v108-rotation-smoke-101140001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101140001,
+      endSeed: 101140006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
+    Object.freeze({
       id: "held-battlecry-cycle-v1-initialization-envelope-consumed",
       disposition: "consumed",
       startSeed: 101150001,

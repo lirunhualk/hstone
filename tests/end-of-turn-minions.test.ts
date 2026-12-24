@@ -2262,3 +2262,46 @@ test("v100 Trapped Clapper ghost deathrattle cannot write to eliminated owner qu
   assert.ok(battle);assert.ok(battle.events.some(e=>e.type==="death"&&e.actorPlayerId===ghost.id&&e.actorInstanceId==="ghost-clapper"));
   assert.deepEqual(combat.players[3].demonFodderRefreshQueue,[3]);
 });
+
+test("v108 Twilight Traverser generates real normal Chromadrakes at end of turn; golden and Drakkari multiply grants",()=>{
+  const id="s15-BG37_012",version="battlegrounds-36.0.3-247416-s15-mix-v108";
+  const tokens=["BG34_634t","BG34_635t","BG34_636t","BG34_637t","BG34_638t"];
+  for(const [golden,drakkari,count] of [[false,false,1],[true,false,2],[true,true,4]] as const){
+    let state=createGame(123,undefined,undefined,version);
+    const p=humanPlayer(state); p.heroPowerId=null;p.trinketIds=[];p.hand=[];
+    const source=definitionMinion(id,"traverser",{golden});
+    p.board=[source,...(drakkari?[definitionMinion("BG26_ICC_901","enchanter")]:[])];
+    prepareDuel(state);
+    state=gameReducer(state,{type:"END_TURN"});
+    const hand=minionsInHand(humanPlayer(state));
+    assert.equal(hand.reduce((n,c)=>n+(c.golden?3:1),0),count);
+    assert.ok(hand.every(c=>tokens.includes(c.definitionId)&&c.poolCopies===0));
+    assert.ok(tokens.every(t=>!Object.hasOwn(state.pool,t)));
+    assert.ok(normalizePersistedGameState(JSON.parse(JSON.stringify(state))));
+    // A generated card can be played and sold without injecting it into the pool.
+    const recruit=continueAfterCombat(state);
+    const card=minionsInHand(humanPlayer(recruit))[0];
+    const played=playHandCard(recruit,card.instanceId);
+    const player=humanPlayer(played);
+    if(played.pendingInteraction) throw Error("Chromadrake battlecry unexpectedly required interaction");
+    assert.ok(player.board.some(c=>c.instanceId===card.instanceId));
+    const sold=gameReducer(played,{type:"SELL_MINION",boardIndex:player.board.findIndex(c=>c.instanceId===card.instanceId)});
+    assert.ok(!humanPlayer(sold).board.some(c=>c.instanceId===card.instanceId));
+    assert.ok(tokens.every(t=>!Object.hasOwn(sold.pool,t)));
+  }
+});
+
+test("v108 Twilight Traverser respects hand cap and does not trigger from hand",()=>{
+  const id="s15-BG37_012",version="battlegrounds-36.0.3-247416-s15-mix-v108";
+  for(const [onBoard,filled] of [[true,10],[true,9],[false,1]] as const){
+    let state=createGame(123,undefined,undefined,version);
+    const p=humanPlayer(state);p.heroPowerId=null;p.trinketIds=[];
+    const source=goldenMinion(id,"traverser");
+    p.board=onBoard?[source]:[definitionMinion("BG35_801","body")];
+    p.hand=Array.from({length:filled},(_,i)=>bloodGem("gem-"+i));
+    if(!onBoard)p.hand=[source];
+    prepareDuel(state);state=gameReducer(state,{type:"END_TURN"});
+    assert.equal(humanPlayer(state).hand.length,onBoard?10:1);
+    assert.equal(minionsInHand(humanPlayer(state)).length,onBoard?10-filled:1);
+  }
+});

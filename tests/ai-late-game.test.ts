@@ -1605,3 +1605,12 @@ test("held battlecry observer does not alter actual headless transition and deta
   rows[0].gold=-999;
   assert.deepEqual(actual,expected);
 });
+
+test("v108 AI can buy and play Twilight Traverser to build its midgame economy",()=>{
+  const fixture=lateRecruit(0x62510,LIVE_ROSTER_VERSION);
+  fixture.player.heroPowerId=null;fixture.player.trinketIds=[];fixture.player.gold=3;
+  fixture.player.board=[minion("BG29_611","mixed")];
+  fixture.player.shop=[minion("s15-BG37_012","traverser")];
+  const recruited=recruitWith(fixture.state,"late-game-v6");
+  assert.ok(recruited.board.some(c=>c.instanceId==="traverser"));
+});

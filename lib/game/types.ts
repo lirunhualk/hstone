@@ -962,6 +962,7 @@ export type EndOfTurnEffect =
   | GainTavernSpellEffect
   | GainRandomTavernSpellEffect
   | GainMinionEffect
+  | GainRandomGeneratedMinionEffect
   | BuffOwnedEffect
   | BuffLowerThanSourceEffect
   | ImproveTavernSpellBuffsEffect
