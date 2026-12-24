@@ -2219,3 +2219,46 @@ test("v77 golden Sefin Apprentice repeats keyword gains and stats with Drakkari"
   assertStats(next,16,16);
   assert.equal([next.divineShield,next.reborn,next.resilient,next.taunt,next.venomous,next.windfury].filter(Boolean).length,4);
 });
+
+test("v100 Trapped Clapper actual combat deathrattle queues each of the next three refreshes, Golden and Titus scale separately",()=>{
+  for(const [golden,titus] of [[false,false],[true,false],[true,true]] as const){
+    let state=createGame(0xf610,undefined,undefined,"battlegrounds-36.0.3-247416-s15-mix-v100");
+    let player=humanPlayer(state);
+    const source=definitionMinion("s15-BG36_730","clapper",{golden,taunt:true});
+    player.board=[source,...(titus?[definitionMinion("titus-rivendare","titus")]:[])];
+    player.hand=[];player.heroPowerId=null;player.trinketIds=[];player.demonFodderRefreshQueue=[1];
+    prepareDuel(state,[definitionMinion("BG35_801","hard-opponent",{attack:100,health:100_000})]);
+    clearMinionPool(state);clearSpellPool(state);
+    state=gameReducer(state,{type:"END_TURN"});
+    player=humanPlayer(state);
+    const count=(golden?2:1)*(titus?2:1);
+    assert.deepEqual(player.demonFodderRefreshQueue,[count+1,count,count]);
+    state=continueAfterCombat(state);
+    player=humanPlayer(state);
+    assert.deepEqual(player.demonFodderRefreshQueue,[count,count]);
+    assertStats(boardMinion(player,source.instanceId),source.attack+(count+1)*2,source.health+(count+1)*2);
+    for(let n=1;n<=2;n++){
+      player.freeRefreshes=1;player.shop=[];player.spellShop=null;player.additionalSpellShop=[];
+      state=gameReducer(state,{type:"REFRESH_SHOP"});player=humanPlayer(state);
+      assert.equal(player.demonFodderRefreshQueue.length,2-n);
+      assertStats(boardMinion(player,source.instanceId),source.attack+(count*(n+1)+1)*2,source.health+(count*(n+1)+1)*2);
+    }
+  }
+});
+
+test("v100 Trapped Clapper ghost deathrattle cannot write to eliminated owner queue",()=>{
+  const state=createGame(0xf611,undefined,undefined,"battlegrounds-36.0.3-247416-s15-mix-v100");
+  for(const p of state.players){
+    p.alive=false;p.health=0;p.gold=0;p.hand=[];p.board=[];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.frozen=false;p.eliminatedRound=undefined;
+  }
+  for(const [i,p] of state.players.slice(0,3).entries()){
+    p.alive=true;p.health=100;p.heroPowerId=null;p.trinketIds=[];
+    p.board=[definitionMinion("BG35_801","live-"+i,{attack:100,health:1000})];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;ghost.demonFodderRefreshQueue=[3];
+  ghost.board=[definitionMinion("s15-BG36_730","ghost-clapper",{golden:true,taunt:true})];
+  const combat=gameReducer(state,{type:"END_TURN"});
+  const battle=combat.lastRoundBattles.find(b=>b.isGhost&&(b.playerAId===ghost.id||b.playerBId===ghost.id));
+  assert.ok(battle);assert.ok(battle.events.some(e=>e.type==="death"&&e.actorPlayerId===ghost.id&&e.actorInstanceId==="ghost-clapper"));
+  assert.deepEqual(combat.players[3].demonFodderRefreshQueue,[3]);
+});

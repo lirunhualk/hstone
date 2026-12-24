@@ -7,7 +7,7 @@ import { S15_AUTO_ASSEMBLER_ID, S15_AUTOMATON_ID } from "../lib/game/s15-rotatio
 import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
 import {S15_GOLDRINN_ID,S15_V73_ROSTER_VERSION} from "../lib/game/s15-rotation-v73.ts";
 import { S15_BOTANIST_ID } from "../lib/game/s15-rotation-v71.ts";
-import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION, S15_V98_ROSTER_VERSION } from "../lib/game/content.ts";
+import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION, S15_V98_ROSTER_VERSION, S15_V99_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
   getAiPolicyGeneration,
@@ -582,7 +582,7 @@ test("actual upgrade observer uses own previous completed battle damage and leav
 });
 
 test("actual AI manual refresh pulses close into paid purchases or left-visible outcomes without changing play",()=>{
-  const setup=(strong:boolean,version:typeof LIVE_ROSTER_VERSION|typeof S15_V95_ROSTER_VERSION|typeof S15_V96_ROSTER_VERSION|typeof S15_V97_ROSTER_VERSION|typeof S15_V98_ROSTER_VERSION)=>{
+  const setup=(strong:boolean,version:typeof LIVE_ROSTER_VERSION|typeof S15_V95_ROSTER_VERSION|typeof S15_V96_ROSTER_VERSION|typeof S15_V97_ROSTER_VERSION|typeof S15_V98_ROSTER_VERSION|typeof S15_V99_ROSTER_VERSION)=>{
     const {state,player}=lateRecruit(0xac818,version);
     for(const seat of state.players)seat.isHuman=false;
     player.heroPowerId=null;player.trinketIds=[];
@@ -598,7 +598,7 @@ test("actual AI manual refresh pulses close into paid purchases or left-visible 
     state.pool["BG35_123"]=30;
     return state;
   };
-  for(const version of [S15_V95_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V98_ROSTER_VERSION,LIVE_ROSTER_VERSION] as const)for(const strong of [false,true]){
+  for(const version of [S15_V95_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V99_ROSTER_VERSION,LIVE_ROSTER_VERSION] as const)for(const strong of [false,true]){
     const state=setup(strong,version);
     const rows:AiRefreshConversionDiagnostic[]=[];
     const observed=advanceHeadlessGameWithRefreshConversionDiagnostics(state,row=>rows.push(row));
@@ -1310,4 +1310,14 @@ test("real end-turn source observer attributes self growth separately and cannot
   ordinary.retained[0].delta=999999;own.before.board[0].stats=999999;
   assert.deepEqual(observed,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),input);
   assert.deepEqual(advanceHeadlessGameWithEndTurnSourceDiagnostics(observed,()=>assert.fail("combat emitted recruit")),advanceHeadlessGame(observed));
+});
+
+test("v100 seven-seat baseline AI buys Trapped Clapper and real combat deathrattle queues Fodder",()=>{
+  const {state,player}=lateRecruit(0x994,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=[];
+  player.shop=[minion("s15-BG36_730","clapper")];
+  state.players[0].board=[minion("BG35_801","opponent",{attack:100,health:1000})];
+  const result=recruitWith(state,"late-game-v6");
+  assert.ok(result.board.some(c=>c.instanceId==="clapper"));
+  assert.deepEqual(result.demonFodderRefreshQueue,[1,1,1]);
 });
