@@ -21,7 +21,7 @@
     "test:timewarp": "node --experimental-strip-types --test tests/timewarp-recruit.test.ts tests/timewarp-combat.test.ts tests/timewarp-support.test.ts tests/timewarp-remaining-recruit.test.ts tests/timewarp-recruit-boundaries.test.ts tests/timewarp-remaining-combat.test.ts tests/timewarp-event-boundaries.test.ts tests/timewarp-save-compat.test.ts tests/tavern-special-save.test.ts",
     "test:ai-jev": "node --experimental-strip-types --test tests/ai-jev-client.test.ts tests/ai-jev-environment.test.ts tests/ai-jev-policy.test.ts tests/ai-jev-benchmark.test.ts tests/ai-jev-access.test.ts tests/ai-jev-network.test.mjs tests/ai-jev-journal.test.ts tests/ai-jev-report.test.ts tests/ai-jev-health.test.ts",
     "test:ai-midgame": "node --experimental-strip-types --test tests/ai-midgame-composition.test.ts",
-    "test:ai-late-game": "node --experimental-strip-types --test tests/ai-late-game.test.ts tests/ai-late-game-benchmark.test.ts tests/ai-tie-rank-bounds.test.ts",
+    "test:ai-late-game": "node --experimental-strip-types --test tests/ai-late-game.test.ts tests/ai-late-game-benchmark.test.ts tests/ai-tie-rank-bounds.test.ts tests/ai-seven-seat.test.ts",
     "report:ai-jev": "node --experimental-strip-types scripts/report-ai-jev.ts",
     "test:trinket-audit": "node --experimental-strip-types --test tests/trinket-audit-group1.test.ts tests/trinket-audit-group2.test.ts tests/trinket-audit-group3.test.ts",
     "test:damage-cap": "node --experimental-strip-types --test tests/damage-cap.test.ts",
