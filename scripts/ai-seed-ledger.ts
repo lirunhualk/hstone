@@ -1458,6 +1458,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 100570006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v97-recruit-flow-balanced-diagnostic-100580001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100580001,
+      endSeed: 100590000,
+      retirementReason: "whole-initialization-envelope-retired-24-actual-flow-games-and-equivalence-replays-not-holdout",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
