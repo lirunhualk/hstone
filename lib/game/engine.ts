@@ -13476,9 +13476,11 @@ function sellMinion(
   player: PlayerState,
   boardIndex: number,
 ): boolean {
+  const record=beginGrowthEngineSale(state,player,boardIndex);
   const sold = sellMinionTransaction(state, player, boardIndex) !== null;
   if (sold) {
     applyGoldThresholdTrinket(state, player);
+    record?.();
   }
   return sold;
 }
@@ -40795,8 +40797,39 @@ type EndTurnSnapshot={
   hand:Array<{id:string;definitionId:string;kind:string}>;
   gold:number;maxGold:number;pendingGold:number;hp:number;tavernStats:number;queued:number;
 };
+/** Visible own inputs for the two source families identified in the prior
+ * diagnostic, without any unseen tavern draw or opponent record. */
+type VisibleGrowthEngineInputs={
+  keywords:string[];elementalCount:number;watcherIds:string[];eaterIds:string[];
+  shop:Array<{id:string;definitionId:string;attack:number;health:number}>;
+  gold:number;handSize:number;boardSize:number;frozen:boolean;
+};
+type VisibleGrowthSale={soldId:string;definitionId:string;before:VisibleGrowthEngineInputs;after:VisibleGrowthEngineInputs};
+type GrowthEngineInputs={before:VisibleGrowthEngineInputs;afterActions:VisibleGrowthEngineInputs;stop:AiRecruitStopDiagnostic;refresh:ReturnType<typeof getTavernRefreshQuote>;sales:VisibleGrowthSale[]};
+function visibleGrowthEngineInputs(player:PlayerState):VisibleGrowthEngineInputs{
+  return {
+    keywords:S15_RANDOM_BONUS_KEYWORDS.filter(keyword=>player.board.some(c=>c.health>0&&c[keyword]===true)),
+    elementalCount:player.board.filter(c=>minionHasTribe(c,"elemental")).length,
+    watcherIds:player.board.filter(c=>minionEffectSources(c).some(component=>getMinionDefinition(component.definitionId).endOfTurn?.kind==="buffPerDistinctBonusKeyword")).map(c=>c.instanceId),
+    eaterIds:player.board.filter(c=>minionEffectSources(c).some(component=>{
+      const kind=getMinionDefinition(component.definitionId).endOfTurn?.kind;return kind==="consumeHighestHealthShop"||kind==="demonsConsumeShop";
+    })).map(c=>c.instanceId),
+    shop:player.shop.map(c=>({id:c.instanceId,definitionId:c.definitionId,attack:c.attack,health:c.health})),
+    gold:player.gold,handSize:player.hand.length,boardSize:player.board.length,frozen:player.frozen,
+  };
+}
+const aiVisibleGrowthSaleTrackers=new WeakMap<GameState,{player:PlayerState;sales:VisibleGrowthSale[]}>();
+function beginGrowthEngineSale(state:GameState,player:PlayerState,index:number):(()=>void)|undefined{
+  const tracker=aiVisibleGrowthSaleTrackers.get(state),source=player.board[index];
+  if(tracker?.player!==player||!source)return;
+  const before=visibleGrowthEngineInputs(player);
+  if(!before.watcherIds.length&&!before.eaterIds.length)return;
+  const soldId=source.instanceId,definitionId=source.definitionId;
+  return ()=>tracker.sales.push({soldId,definitionId,before,after:visibleGrowthEngineInputs(player)});
+}
 export interface AiEndTurnSourceEvent {
   kind:EndTurnSourceKind;definitionId:string;hostId:string|null;sourceId:string|null;
+  visible?:{before:VisibleGrowthEngineInputs;after:VisibleGrowthEngineInputs};
   golden:boolean;triggerCount:number;mechanic:string;
   retained:Array<{id:string;definitionId:string;delta:number}>;
   added:EndTurnSnapshot["board"];removed:EndTurnSnapshot["board"];
@@ -40806,8 +40839,9 @@ export interface AiEndTurnSourceEvent {
 export interface AiEndTurnSourceRow {
   seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];round:number;
   before:EndTurnSnapshot;after:EndTurnSnapshot;events:AiEndTurnSourceEvent[];
+  growth?:GrowthEngineInputs;
 }
-const aiEndTurnSourceTrackers=new WeakMap<GameState,{player:PlayerState;events:AiEndTurnSourceEvent[]}>();
+const aiEndTurnSourceTrackers=new WeakMap<GameState,{player:PlayerState;events:AiEndTurnSourceEvent[];captureVisibleGrowth:boolean}>();
 function endTurnSnapshot(player:PlayerState):EndTurnSnapshot {
   return {
     board:player.board.map(c=>({id:c.instanceId,definitionId:c.definitionId,stats:flowStats(c)})),
@@ -40822,6 +40856,7 @@ function beginEndTurnSource(state:GameState,player:PlayerState,kind:EndTurnSourc
   const tracker=aiEndTurnSourceTrackers.get(state);
   if(tracker?.player!==player)return;
   const before=endTurnSnapshot(player);
+  const visible=tracker.captureVisibleGrowth&&["consumeHighestHealthShop","demonsConsumeShop","buffPerDistinctBonusKeyword","gainRandomBonusKeywords"].includes(mechanic)?visibleGrowthEngineInputs(player):undefined;
   return ()=>{
     const after=endTurnSnapshot(player),prior=new Map(before.board.map(c=>[c.id,c])),now=new Set(after.board.map(c=>c.id));
     const beforeHand=new Set(before.hand.map(c=>c.id)),afterHand=new Set(after.hand.map(c=>c.id));
@@ -40831,6 +40866,7 @@ function beginEndTurnSource(state:GameState,player:PlayerState,kind:EndTurnSourc
     if(stats!==retained.reduce((sum,c)=>sum+c.delta,0)+added.reduce((sum,c)=>sum+c.stats,0)-removed.reduce((sum,c)=>sum+c.stats,0))
       throw Error("end-turn board identity mismatch");
     const event:AiEndTurnSourceEvent={kind,definitionId,hostId,sourceId,golden,triggerCount,mechanic,retained,added,removed,
+      ...(visible?{visible:{before:visible,after:visibleGrowthEngineInputs(player)}}:{}),
       handAdded:after.hand.filter(c=>!beforeHand.has(c.id)),handRemoved:before.hand.filter(c=>!afterHand.has(c.id)),
       stats,gold:after.gold-before.gold,maxGold:after.maxGold-before.maxGold,pendingGold:after.pendingGold-before.pendingGold,
       hp:after.hp-before.hp,tavernStats:after.tavernStats-before.tavernStats,queued:after.queued-before.queued};
@@ -40838,14 +40874,20 @@ function beginEndTurnSource(state:GameState,player:PlayerState,kind:EndTurnSourc
       [event.stats,event.gold,event.maxGold,event.pendingGold,event.hp,event.tavernStats,event.queued].some(x=>x!==0))tracker.events.push(event);
   };
 }
-export function advanceHeadlessGameWithEndTurnSourceDiagnostics(state:GameState,observe:(row:AiEndTurnSourceRow)=>void):GameState {
+export function advanceHeadlessGameWithEndTurnSourceDiagnostics(state:GameState,observe:(row:AiEndTurnSourceRow)=>void,captureVisibleGrowth=false):GameState {
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
-      runAiRecruit(current,player);
+      const beforeRecruit=captureVisibleGrowth?visibleGrowthEngineInputs(player):undefined;
+      const sales:VisibleGrowthSale[]=[];
+      let stop:AiRecruitStopDiagnostic|undefined;
+      if(captureVisibleGrowth)aiVisibleGrowthSaleTrackers.set(current,{player,sales});
+      try{runAiRecruit(current,player,captureVisibleGrowth?row=>{stop=row;}:undefined);}
+      finally{aiVisibleGrowthSaleTrackers.delete(current);}
+      const growth=beforeRecruit&&stop?{before:beforeRecruit,afterActions:visibleGrowthEngineInputs(player),stop,refresh:getTavernRefreshQuote(current,player.id),sales}:undefined;
       const before=endTurnSnapshot(player),events:AiEndTurnSourceEvent[]=[];
-      aiEndTurnSourceTrackers.set(current,{player,events});
+      aiEndTurnSourceTrackers.set(current,{player,events,captureVisibleGrowth});
       try{finishPlayerRecruit(current,player);}finally{aiEndTurnSourceTrackers.delete(current);}
       const after=endTurnSnapshot(player);
       const sum=(f:(e:AiEndTurnSourceEvent)=>number)=>events.reduce((n,e)=>n+f(e),0);
@@ -40853,7 +40895,7 @@ export function advanceHeadlessGameWithEndTurnSourceDiagnostics(state:GameState,
         sum(e=>e.handAdded.length-e.handRemoved.length)!==after.hand.length-before.hand.length||
         (["gold","maxGold","pendingGold","hp","tavernStats","queued"] as const).some(k=>sum(e=>e[k])!==after[k]-before[k]))
         throw Error("unattributed end-turn delta");
-      observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,after,events});
+      observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,after,events,...(growth?{growth}:{})});
     });
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");

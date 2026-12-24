@@ -1,0 +1,470 @@
+{
+  "metadata": {
+    "protocol": "actual-visible-growth-inputs-v1",
+    "rules": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v99",
+      "poolHash": "fdd5aed821f8f8b0222ab2ea89a3bf8f8bc330c14438d5ea678b72be75f75d7d",
+      "initialHealth": 40
+    },
+    "manifestSha256": "07ccb3b0782eec48045a241a92f351d4295210d2b6d08962f91065e6751d148a",
+    "source": {
+      "../lib/game/engine.ts": "a5e97631493db2f129908f5479725d861758399839120b49b66a893323a7898f",
+      "./diagnose-ai-visible-growth-inputs.ts": "0c8b9ac022119e443ef53c3a664e08b1638bfd4e07d619f817af9bf1f98ed1d0",
+      "./verify-balanced-seed-manifest.ts": "c81f7077ebfc18df2cd5ec627ac6fcd73fbd5647af1c9d1c1f4104fe37ce8b7b"
+    },
+    "scope": "R6+ actual physical seats 1..7, relevant subset; actual success sales, own visible shop and keyword set at source boundary; no hidden info or intervention; survivor conditional",
+    "completed": 24,
+    "phases": [
+      {
+        "seed": 100699427,
+        "phaseCount": 30,
+        "trajectorySha256": "6814c6190a6fecee2963ab7fdc935458041217b5862ddb4ea6183d09bdf77d75"
+      },
+      {
+        "seed": 100693632,
+        "phaseCount": 32,
+        "trajectorySha256": "8fc969a6957fc41fac025b011779c404d4a2ce3e430435a40721c25f9218d679"
+      },
+      {
+        "seed": 100693289,
+        "phaseCount": 36,
+        "trajectorySha256": "67de73e471cc73a13702775483acc6485cf215667dccd187b1b260d394c0bba4"
+      },
+      {
+        "seed": 100698457,
+        "phaseCount": 32,
+        "trajectorySha256": "dc79d3259432ff82dedd3263cc4245e2fc81777a6ee671dc56d69e14d2818b1f"
+      },
+      {
+        "seed": 100692675,
+        "phaseCount": 42,
+        "trajectorySha256": "f1f89df20e96b6d52a981c29092e1f8fc14ca6f71cf000d4e18512ea6da41ba2"
+      },
+      {
+        "seed": 100691187,
+        "phaseCount": 38,
+        "trajectorySha256": "3718cbc7c6101a5e24507615b62279b46e396748c860aad153b90ffb4c146ba5"
+      },
+      {
+        "seed": 100695687,
+        "phaseCount": 34,
+        "trajectorySha256": "4d2ef6be73c1222bc73c082610629f27bacfe0d78742197cbd03b36c4c97e5c1"
+      },
+      {
+        "seed": 100696849,
+        "phaseCount": 36,
+        "trajectorySha256": "ada96311406a8f395dcf993701b0961c5ceb780024a84dfcc86778cca4f0af0d"
+      },
+      {
+        "seed": 100694882,
+        "phaseCount": 36,
+        "trajectorySha256": "5439d987e31ca805393c529b6d05dafbb663f68c3102700595c21687df30fd80"
+      },
+      {
+        "seed": 100691967,
+        "phaseCount": 34,
+        "trajectorySha256": "8b1b7321b1198b22010352412e6bd1b2f7853e58d3730b62e1803fb59d6f61d6"
+      },
+      {
+        "seed": 100690097,
+        "phaseCount": 40,
+        "trajectorySha256": "57262204eb5cf87c56f54772e7c6734387f631cd2c2ac2f55844406f668a4ae9"
+      },
+      {
+        "seed": 100699549,
+        "phaseCount": 40,
+        "trajectorySha256": "3902896e1d19c24d5843aa4b01c429c184094e9573308aee7024088d80af352b"
+      },
+      {
+        "seed": 100693475,
+        "phaseCount": 42,
+        "trajectorySha256": "39d338ba1af2fdd0991965daf500988a64b26883807e00a1119e4fa0707dbb97"
+      },
+      {
+        "seed": 100698913,
+        "phaseCount": 40,
+        "trajectorySha256": "0a28b5342475ace3db387e9c52859e13cd8d4b7ba5ba6a385b4cd02b62f7256d"
+      },
+      {
+        "seed": 100692346,
+        "phaseCount": 34,
+        "trajectorySha256": "33a35f4e4de4366b01846a0f3e1d193d7aace03ac1779cae8a5849082fbd55df"
+      },
+      {
+        "seed": 100697357,
+        "phaseCount": 38,
+        "trajectorySha256": "90ce4cc7da7bcd1f117b3400e12a2c71c38c1c7ee3a76385886f0b77831031bc"
+      },
+      {
+        "seed": 100699516,
+        "phaseCount": 42,
+        "trajectorySha256": "09c62bf6d17a3a50c5fedb616176ad20263dacbb3525e9fac76c344d49abdfc6"
+      },
+      {
+        "seed": 100698667,
+        "phaseCount": 38,
+        "trajectorySha256": "c321ab11efd1ff89ee2c4c2f6b126b1ccbaea264fb0297c93ecfbc30af67e981"
+      },
+      {
+        "seed": 100697550,
+        "phaseCount": 36,
+        "trajectorySha256": "346281780b9c1376e45dd9902e8a9f80d264264aafa1e4c058429e3ca7dd2af6"
+      },
+      {
+        "seed": 100690039,
+        "phaseCount": 32,
+        "trajectorySha256": "284c4c5f4037d1c7f4c1c719add19a66a6c884c989908d545d70b1657bec3f80"
+      },
+      {
+        "seed": 100698205,
+        "phaseCount": 38,
+        "trajectorySha256": "0fa71596fb2912849bd11489e7fecfa3c2dda9f705277ec7e3369f12dd709026"
+      },
+      {
+        "seed": 100693663,
+        "phaseCount": 30,
+        "trajectorySha256": "884480a459fe2d691e19bc211c014e6b07d2ed3947cb1e0f9ad9b0c6be849e9e"
+      },
+      {
+        "seed": 100695791,
+        "phaseCount": 34,
+        "trajectorySha256": "32a6ee05090aa7b3e4dd2e7e28ce243fdedd7da878967bd98d74e55e4d13feac"
+      },
+      {
+        "seed": 100696379,
+        "phaseCount": 36,
+        "trajectorySha256": "83a4c2dd3b4c77157aabfb8d6b7c2135690065c7f82398cadc9cd1a4638cb31f"
+      }
+    ],
+    "allRecruitRows": 1509,
+    "total": {
+      "n": 266,
+      "seeds": 18,
+      "watcherCalls": 47,
+      "watcherStats": 6555,
+      "watcherKeywordTotal": 132,
+      "watcherElementalTotal": 184,
+      "sales": 146,
+      "watcherSold": 0,
+      "keywordLossWithRetainedWatcher": 0,
+      "lossStillAtEnd": 0,
+      "eaterAfterActions": 236,
+      "foodStartEmpty": 8,
+      "foodEmptyPayable": 0,
+      "foodEmptyPayableUnfrozen": 0,
+      "foodEmptyLegalBudgetStop": 0,
+      "eaterCalls": 268,
+      "eaterStats": 12817,
+      "emptyFoodCalls": 9,
+      "zeroFoodCalls": 9,
+      "zeroWithFood": 0
+    },
+    "stages": {
+      "6-8": {
+        "n": 19,
+        "seeds": 10,
+        "watcherCalls": 1,
+        "watcherStats": 14,
+        "watcherKeywordTotal": 1,
+        "watcherElementalTotal": 1,
+        "sales": 13,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 18,
+        "foodStartEmpty": 0,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 18,
+        "eaterStats": 284,
+        "emptyFoodCalls": 0,
+        "zeroFoodCalls": 0,
+        "zeroWithFood": 0
+      },
+      "9-11": {
+        "n": 77,
+        "seeds": 17,
+        "watcherCalls": 7,
+        "watcherStats": 777,
+        "watcherKeywordTotal": 20,
+        "watcherElementalTotal": 26,
+        "sales": 60,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 73,
+        "foodStartEmpty": 3,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 81,
+        "eaterStats": 2133,
+        "emptyFoodCalls": 3,
+        "zeroFoodCalls": 3,
+        "zeroWithFood": 0
+      },
+      "12-15": {
+        "n": 120,
+        "seeds": 17,
+        "watcherCalls": 27,
+        "watcherStats": 3714,
+        "watcherKeywordTotal": 74,
+        "watcherElementalTotal": 107,
+        "sales": 55,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 103,
+        "foodStartEmpty": 5,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 119,
+        "eaterStats": 5375,
+        "emptyFoodCalls": 5,
+        "zeroFoodCalls": 5,
+        "zeroWithFood": 0
+      },
+      "16-80": {
+        "n": 50,
+        "seeds": 12,
+        "watcherCalls": 12,
+        "watcherStats": 2050,
+        "watcherKeywordTotal": 37,
+        "watcherElementalTotal": 50,
+        "sales": 18,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 42,
+        "foodStartEmpty": 0,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 50,
+        "eaterStats": 5025,
+        "emptyFoodCalls": 1,
+        "zeroFoodCalls": 1,
+        "zeroWithFood": 0
+      }
+    },
+    "profiles": {
+      "balanced": {
+        "n": 40,
+        "seeds": 7,
+        "watcherCalls": 7,
+        "watcherStats": 133,
+        "watcherKeywordTotal": 10,
+        "watcherElementalTotal": 8,
+        "sales": 17,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 33,
+        "foodStartEmpty": 1,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 33,
+        "eaterStats": 918,
+        "emptyFoodCalls": 1,
+        "zeroFoodCalls": 1,
+        "zeroWithFood": 0
+      },
+      "deathrattle": {
+        "n": 25,
+        "seeds": 4,
+        "watcherCalls": 16,
+        "watcherStats": 2688,
+        "watcherKeywordTotal": 46,
+        "watcherElementalTotal": 63,
+        "sales": 18,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 18,
+        "foodStartEmpty": 3,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 18,
+        "eaterStats": 880,
+        "emptyFoodCalls": 3,
+        "zeroFoodCalls": 3,
+        "zeroWithFood": 0
+      },
+      "economy": {
+        "n": 16,
+        "seeds": 4,
+        "watcherCalls": 3,
+        "watcherStats": 595,
+        "watcherKeywordTotal": 12,
+        "watcherElementalTotal": 17,
+        "sales": 16,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 16,
+        "foodStartEmpty": 0,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 16,
+        "eaterStats": 844,
+        "emptyFoodCalls": 0,
+        "zeroFoodCalls": 0,
+        "zeroWithFood": 0
+      },
+      "magnetic": {
+        "n": 41,
+        "seeds": 7,
+        "watcherCalls": 9,
+        "watcherStats": 798,
+        "watcherKeywordTotal": 26,
+        "watcherElementalTotal": 29,
+        "sales": 23,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 33,
+        "foodStartEmpty": 2,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 33,
+        "eaterStats": 644,
+        "emptyFoodCalls": 2,
+        "zeroFoodCalls": 2,
+        "zeroWithFood": 0
+      },
+      "powerLevel": {
+        "n": 82,
+        "seeds": 9,
+        "watcherCalls": 0,
+        "watcherStats": 0,
+        "watcherKeywordTotal": 0,
+        "watcherElementalTotal": 0,
+        "sales": 39,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 82,
+        "foodStartEmpty": 1,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 104,
+        "eaterStats": 5842,
+        "emptyFoodCalls": 2,
+        "zeroFoodCalls": 2,
+        "zeroWithFood": 0
+      },
+      "tempo": {
+        "n": 32,
+        "seeds": 5,
+        "watcherCalls": 12,
+        "watcherStats": 2341,
+        "watcherKeywordTotal": 38,
+        "watcherElementalTotal": 67,
+        "sales": 18,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 24,
+        "foodStartEmpty": 0,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 33,
+        "eaterStats": 2700,
+        "emptyFoodCalls": 0,
+        "zeroFoodCalls": 0,
+        "zeroWithFood": 0
+      },
+      "triple": {
+        "n": 30,
+        "seeds": 6,
+        "watcherCalls": 0,
+        "watcherStats": 0,
+        "watcherKeywordTotal": 0,
+        "watcherElementalTotal": 0,
+        "sales": 15,
+        "watcherSold": 0,
+        "keywordLossWithRetainedWatcher": 0,
+        "lossStillAtEnd": 0,
+        "eaterAfterActions": 30,
+        "foodStartEmpty": 1,
+        "foodEmptyPayable": 0,
+        "foodEmptyPayableUnfrozen": 0,
+        "foodEmptyLegalBudgetStop": 0,
+        "eaterCalls": 31,
+        "eaterStats": 989,
+        "emptyFoodCalls": 1,
+        "zeroFoodCalls": 1,
+        "zeroWithFood": 0
+      }
+    }
+  },
+  "shards": [
+    {
+      "file": "2026-12-24-visible-growth-inputs-v1-rows-1.json.gz",
+      "seeds": [
+        100699427,
+        100693632,
+        100693289,
+        100698457,
+        100692675,
+        100691187
+      ],
+      "rows": 62,
+      "sha256": "89d852b11cfb521aed288d106c5b511bc604e6d8f8defefc70165a2f715ab205",
+      "jsonSha256": "3665f53d4b7465443fcacc8e75b51ce702ea8f26b6cc86e2f09247861535a5ab"
+    },
+    {
+      "file": "2026-12-24-visible-growth-inputs-v1-rows-2.json.gz",
+      "seeds": [
+        100695687,
+        100696849,
+        100694882,
+        100691967,
+        100690097,
+        100699549
+      ],
+      "rows": 70,
+      "sha256": "98e8819e3efa0ca4d3c936852c4c8e62a29f78d0290a4a5754bda4a4da9a6fa3",
+      "jsonSha256": "5ddc8fabf6021565324790a27157b7d7268632b31f460b58efa2efa1eab6b918"
+    },
+    {
+      "file": "2026-12-24-visible-growth-inputs-v1-rows-3.json.gz",
+      "seeds": [
+        100693475,
+        100698913,
+        100692346,
+        100697357,
+        100699516,
+        100698667
+      ],
+      "rows": 71,
+      "sha256": "5325e9940fc185055c4f687a501b87ff5cd0e0cdb6d6428c5df4f865c100b2ca",
+      "jsonSha256": "beccd9e336f71be8fefc1d60f7d8c97f7f0d865999e56b70b9a5c98d97946538"
+    },
+    {
+      "file": "2026-12-24-visible-growth-inputs-v1-rows-4.json.gz",
+      "seeds": [
+        100697550,
+        100690039,
+        100698205,
+        100693663,
+        100695791,
+        100696379
+      ],
+      "rows": 63,
+      "sha256": "8116e6dcfff9be309b495a1c1116f7b644309bdc07064c42b623418c03d5121c",
+      "jsonSha256": "56058c0e06708f0508f09f4d1c63d14eff18a9707b94b1b465d3cd788e4b9331"
+    }
+  ],
+  "rawSha256": "81d8576d52a27b7d6f40d3d1e439042a7c05cda6f1e66749c876a7888a8403b9"
+}

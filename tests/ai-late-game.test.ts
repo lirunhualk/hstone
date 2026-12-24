@@ -1321,3 +1321,23 @@ test("v100 seven-seat baseline AI buys Trapped Clapper and real combat deathratt
   assert.ok(result.board.some(c=>c.instanceId==="clapper"));
   assert.deepEqual(result.demonFodderRefreshQueue,[1,1,1]);
 });
+test("visible growth inputs observe actual keyword set and food selection without affecting live recruit",()=>{
+  const {state,player}=lateRecruit(0x995,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+  player.board=[minion("s15-BG37_883","watcher"),minion("BG34_500","eater"),minion("BG35_801","keyword",{taunt:true,divineShield:true})];
+  player.shop=[minion("BG35_801","high-health",{attack:3,health:20}),minion("BG35_801","high-attack",{attack:30,health:1})];
+  const rows:import("../lib/game/engine.ts").AiEndTurnSourceRow[]=[];
+  const observed=advanceHeadlessGameWithEndTurnSourceDiagnostics(state,row=>rows.push(row),true);
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const own=rows.find(r=>r.seat===player.id)!;
+  assert.ok(own.growth);assert.equal(own.growth.afterActions.gold,0);assert.deepEqual(own.growth.afterActions.keywords,["divineShield","taunt"]);
+  const eater=own.events.find(e=>e.hostId==="eater")!;
+  assert.ok(eater.visible);assert.equal(eater.stats,23);
+  assert.deepEqual(eater.visible.before.shop.map(c=>c.id),["high-health","high-attack"]);
+  assert.deepEqual(eater.visible.after.shop.map(c=>c.id),["high-attack"]);
+  const watcher=own.events.find(e=>e.hostId==="watcher")!;
+  assert.ok(watcher.visible);assert.equal(watcher.visible.before.elementalCount,2);assert.equal(watcher.stats,42);
+  watcher.visible.before.keywords.splice(0);eater.visible.after.shop[0].health=999999;
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+});
