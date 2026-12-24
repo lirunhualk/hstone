@@ -1453,3 +1453,19 @@ test("v103 baseline AI legally recruits Sanctifier and uses a held target spell"
   const after=recruited.board.find(c=>c.instanceId==="sanctifier")!;
   assert.deepEqual([after.attack,after.health],[12,10]);
 });
+
+test("v104 baseline AI legally recruits Tidecaller and realizes actual friendly spell growth",()=>{
+  const {state,player}=lateRecruit(0x62110,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=[minion("s15-BG32_336","fish")];
+  player.shop=[minion("s15-BG36_704","tidecaller")];
+  assert.ok(recruitWith(state,"late-game-v6").board.some(c=>c.instanceId==="tidecaller"));
+  const next=lateRecruit(0x62111,LIVE_ROSTER_VERSION);next.player.heroPowerId=null;next.player.trinketIds=[];next.player.gold=0;
+  next.player.board=[minion("s15-BG36_704","tidecaller"),minion("s15-BG32_336","fish"),minion("BG24_715","big",{attack:100,health:100})];
+  const d=getTavernSpellDefinition("tavern-spell-pointy-arrow");
+  next.player.hand=[{kind:"tavernSpell",instanceId:"arrow",definitionId:d.id,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target}];
+  const recruited=recruitWith(next.state,"late-game-v6");
+  assert.equal(recruited.tavernSpellsCast,1);assert.equal(recruited.hand.some(c=>c.instanceId==="arrow"),false);
+  const after=recruited.board.find(c=>c.instanceId==="tidecaller")!;
+  assert.equal(after.health,13);assert.ok(after.attack>=9);
+  assert.deepEqual(recruited.board.filter(c=>c.instanceId==="big").map(c=>[c.attack,c.health]),[[100,100]]);
+});

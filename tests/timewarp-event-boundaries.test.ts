@@ -992,3 +992,44 @@ test("v103 ghost Sanctifier triggers local Sanctify without mutating eliminated 
   assert.ok(log.events.some(e=>e.type==="buff"&&e.actorInstanceId==="ghost-sanctifier"&&e.attackDelta===4&&e.healthDelta===2&&!e.retained));
   assert.deepEqual(next.players[3].board,before);assert.equal(next.players[3].tavernSpellsCast,prior);
 });
+
+test("v104 combat Tidecaller uses each real friendly Murloc-targeted gem; hand persists, combat board is temporary",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x62109,"battlegrounds-36.0.3-247416-s15-mix-v104");
+    const p=human(state);
+    p.board=[minion("s15-BG33_886","rally",{attack:2,health:100}),minion("s15-BG33_884","warlord",{attack:0,health:100}),
+      minion("s15-BG36_704","tidecaller",{golden,attack:0,health:100}),minion("s15-BG32_336","murloc",{attack:0,health:100})];
+    p.hand=[minion("s15-BG32_336","held-fish"),minion("BG27_002","held-other")];
+    p.bloodGemAttack=1;p.bloodGemHealth=1;
+    state.players[1].board=[wall("enemy",{attack:0,health:3})];
+    const original=structuredClone(p),next=gameReducer(state,{type:"END_TURN"}),events=battle(next).events;
+    const gems=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="warlord"&&e.targetInstanceId==="tidecaller");
+    assert.equal(gems.length,3);
+    const scale=golden?2:1;
+    const buffs=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="tidecaller");
+    assert.equal(events.filter(e=>e.type==="buff"&&e.actorInstanceId==="warlord"&&e.targetInstanceId==="murloc").length,3);
+    assert.equal(buffs.length,12);
+    assert.ok(buffs.every(e=>e.attackDelta===3*scale&&e.healthDelta===4*scale&&!e.retained));
+    const handBuffs=events.filter(e=>e.type==="handBuff"&&e.actorInstanceId==="tidecaller");
+    assert.equal(handBuffs.length,6);assert.ok(handBuffs.every(e=>e.targetInstanceId==="held-fish"));
+    assert.deepEqual(human(next).board.map(c=>[c.attack,c.health]),original.board.map(c=>[c.attack,c.health]));
+    const hand=human(next).hand.find(c=>c.instanceId==="held-fish") as BoardMinionInstance;
+    const before=original.hand[0] as BoardMinionInstance;
+    assert.deepEqual([hand.attack,hand.health],[before.attack+18*scale,before.health+24*scale]);
+  }
+});
+test("v104 eliminated Tidecaller ghost buffs locally without leaking hand or board mutations",()=>{
+  const state=setup(0x62107,"battlegrounds-36.0.3-247416-s15-mix-v104");
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?10000:0;p.board=i<3?[wall("alive-"+i,{attack:0,health:1})]:[];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;
+  ghost.board=[minion("s15-BG33_886","ghost-rally",{attack:2,health:100}),minion("s15-BG33_884","ghost-warlord",{attack:0,health:100}),
+    minion("s15-BG36_704","ghost-tidecaller",{attack:0,health:100})];
+  ghost.hand=[minion("s15-BG32_336","secret-fish")];ghost.bloodGemAttack=1;ghost.bloodGemHealth=1;
+  const before=structuredClone(ghost),next=gameReducer(state,{type:"END_TURN"});
+  const log=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id)!;
+  assert.ok(log.events.some(e=>e.type==="buff"&&e.actorInstanceId==="ghost-tidecaller"&&e.attackDelta===3&&e.healthDelta===4&&!e.retained));
+  assert.ok(!log.events.some(e=>e.type==="handBuff"&&e.actorInstanceId==="ghost-tidecaller"));
+  assert.deepEqual(next.players[3].board,before.board);assert.deepEqual(next.players[3].hand,before.hand);
+});

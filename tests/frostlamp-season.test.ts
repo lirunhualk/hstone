@@ -1,4 +1,4 @@
-import {S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V103_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V104_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3462,4 +3462,109 @@ test("v103 Sanctifier answers a real generated Spellcraft and a real Blood Gem w
   s=gameReducer(s,{type:"CAST_BLOOD_GEM",cardInstanceId:gem.instanceId,targetInstanceId:idOf});
   assert.equal(s.players[0].tavernSpellsCast,count+1);assert.equal(s.players[0].hand.length,hand-1);
   assert.deepEqual([body().attack,body().health],[attack+gemAttack+4,health+gemHealth+2]);
+});
+
+test("v104 Tidecaller only adds the verified pool print and old versions remain restorable",()=>{
+  const id="s15-BG36_704";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V103_ROSTER_VERSION),current=createGame(123,undefined,season,S15_V104_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(current.pool,k)),[]);
+    assert.deepEqual(current.spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);
+    assert.deepEqual(restoreSave(current).pool,current.pool);
+    const future=structuredClone(old);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);
+  }
+  for(const copies of [1,3]){
+    let s=eligibleRotationState(id,S15_V104_ROSTER_VERSION);
+    s=refreshOnly(s,id,copies,4);assert.equal(s.players[0].shop.length,0);
+    s=buyCopies(s,id,copies);s=playMinion(s,id);
+    const body=restoreSave(s).players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([body.cardId,body.tier,body.tribes,body.attack,body.health,body.golden],
+      [copies===3?"BG36_704_G":"BG36_704",5,["murloc"],copies===3?12:6,copies===3?18:9,copies===3]);
+  }
+});
+test("v104 Tidecaller buffs living board and held Murlocs, golden doubles, direct shop target counts but untargeted or other-tribe spells do not",()=>{
+  const id="s15-BG36_704",fish="s15-BG32_336",other="BG24_715";
+  for(const copies of [1,3]){
+    let s=eligibleRotationState(id,S15_V104_ROSTER_VERSION);s.players[0].heroPowerId=null;s.players[0].trinketIds=[];
+    for(const [card,n] of [[id,copies],[fish,1],[other,1]] as const){s=buyCopies(s,card,n);s=playMinion(s,card);}
+    s=buyCopies(s,fish);s=buyCopies(s,other);
+    const board=s.players[0].board;
+    const fishId=board.find(c=>c.definitionId===fish)!.instanceId;
+    const sourceId=board.find(c=>c.definitionId===id)!.instanceId;
+    const otherId=board.find(c=>c.definitionId===other)!.instanceId;
+    const handFish=s.players[0].hand.find(c=>c.definitionId===fish)!.instanceId;
+    const handOther=s.players[0].hand.find(c=>c.definitionId===other)!.instanceId;
+    const stats=()=>Object.fromEntries([...s.players[0].board,...s.players[0].hand.filter(c=>c.kind==="minion")].map(c=>[c.instanceId,[c.attack,c.health]]));
+    function cast(targetId?:string,shopSource=false,spell="tavern-spell-pointy-arrow"){
+      s=spellOnly(s,spell,6);
+      s=gameReducer(s,{type:"BUY_TAVERN_SPELL",spellInstanceId:s.players[0].spellShop!.instanceId});
+      if(shopSource){s=refreshOnly(s,fish,1,6);targetId=s.players[0].shop[0].instanceId;}
+      const card=s.players[0].hand.find(c=>c.definitionId===spell)!;
+      s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,...(targetId?{targetInstanceId:targetId}:{})});
+      assert.ok(!s.players[0].hand.some(c=>c.instanceId===card.instanceId));
+    }
+    let prior=stats();cast(otherId);assert.deepEqual(stats()[fishId],prior[fishId]);assert.deepEqual(stats()[handFish],prior[handFish]);
+    const scale=copies===3?2:1;
+    prior=stats();cast(undefined,true);
+    for(const key of [fishId,sourceId,handFish])assert.deepEqual(stats()[key],[prior[key][0]+3*scale,prior[key][1]+4*scale]);
+    for(const key of [otherId,handOther])assert.deepEqual(stats()[key],prior[key]);
+    prior=stats();cast(undefined,false,"tavern-spell-tavern-coin");assert.deepEqual(stats(),prior);
+    for(const target of [fishId,sourceId]){
+      prior=stats();cast(target);
+      for(const key of [fishId,sourceId,handFish])
+        assert.deepEqual(stats()[key],[prior[key][0]+3*scale+(key===target?4:0),prior[key][1]+4*scale]);
+      for(const key of [otherId,handOther])assert.deepEqual(stats()[key],prior[key]);
+    }
+    const restored=restoreSave(s);
+    const snapshot=(cards:GameState["players"][number]["hand"])=>cards.map(c=>c.kind==="minion"?[c.instanceId,c.cardId,c.attack,c.health,c.golden]:[c.instanceId,c.cardId]);
+    assert.deepEqual(snapshot(restored.players[0].board),snapshot(s.players[0].board));
+    assert.deepEqual(snapshot(restored.players[0].hand),snapshot(s.players[0].hand));
+  }
+});
+test("v104 Tidecaller spellcraft and Blood Gem are actual target-spell events, not Tavern spell-only",()=>{
+  const id="s15-BG36_704",fish="s15-BG32_336";
+  const defs=[id,fish,"BG27_002","BG20_100"];
+  let s:GameState|undefined;
+  for(let seed=0x54a00;seed<0x54b00;seed++){
+    const candidate=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V104_ROSTER_VERSION);
+    if(defs.every(d=>candidate.pool[d]>0)){s=candidate;break;}
+  }
+  assert.ok(s);s.players[0].heroPowerId=null;s.players[0].trinketIds=[];
+  for(const d of defs){s=buyCopies(s,d);s=playMinion(s,d);}
+  const spell=s.players[0].hand.find(c=>c.definitionId==="generated-slimy-shield")!;
+  const gem=s.players[0].hand.find(c=>c.kind==="bloodGem")!;assert.ok(spell&&gem);
+  const target=s.players[0].board.find(c=>c.definitionId===fish)!.instanceId;
+  const source=()=>s!.players[0].board.find(c=>c.definitionId===id)!;
+  let prior=[source().attack,source().health];
+  s=gameReducer(s,{type:"CAST_SPELLCRAFT",cardInstanceId:spell.instanceId,targetInstanceId:target});
+  assert.deepEqual([source().attack,source().health],[prior[0]+3,prior[1]+4]);
+  prior=[source().attack,source().health];
+  s=gameReducer(s,{type:"CAST_BLOOD_GEM",cardInstanceId:gem.instanceId,targetInstanceId:target});
+  assert.deepEqual([source().attack,source().health],[prior[0]+3,prior[1]+4]);
+});
+test("v104 multiple live Tidecallers stack but a held source cannot trigger",()=>{
+  const id="s15-BG36_704";
+  let pair=eligibleRotationState(id,S15_V104_ROSTER_VERSION);pair.players[0].heroPowerId=null;pair.players[0].trinketIds=[];
+  pair=buyCopies(pair,id);pair=playMinion(pair,id);
+  pair=buyCopies(pair,id);pair=playMinion(pair,id);
+  function pointy(state:GameState,target:string){
+    state=spellOnly(state,"tavern-spell-pointy-arrow",6);
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:state.players[0].spellShop!.instanceId});
+    const spell=state.players[0].hand.find(c=>c.definitionId==="tavern-spell-pointy-arrow")!;
+    return gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target});
+  }
+  let before=pair.players[0].board.map(c=>[c.attack,c.health]);
+  pair=pointy(pair,pair.players[0].board[0].instanceId);
+  assert.deepEqual(pair.players[0].board.map(c=>[c.attack,c.health]),[[before[0][0]+10,before[0][1]+8],[before[1][0]+6,before[1][1]+8]]);
+  let held=eligibleRotationState(id,S15_V104_ROSTER_VERSION);held.players[0].heroPowerId=null;held.players[0].trinketIds=[];
+  held=buyCopies(held,"s15-BG32_336");held=playMinion(held,"s15-BG32_336");held=buyCopies(held,id);
+  before=held.players[0].board.map(c=>[c.attack,c.health]);
+  const handBefore=held.players[0].hand.find(c=>c.definitionId===id)!;
+  assert.equal(handBefore.kind,"minion");
+  held=pointy(held,held.players[0].board[0].instanceId);
+  assert.deepEqual(held.players[0].board.map(c=>[c.attack,c.health]),[[before[0][0]+4,before[0][1]]]);
+  const handAfter=held.players[0].hand.find(c=>c.definitionId===id)!;
+  assert.deepEqual(handAfter,handBefore);
 });

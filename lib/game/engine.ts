@@ -1,3 +1,4 @@
+import { S15_V104_ROSTER_VERSION } from "./s15-rotation-v104.ts";
 import { S15_V103_ROSTER_VERSION } from "./s15-rotation-v103.ts";
 import { S15_V102_ROSTER_VERSION, S15_MISPLACED_TEA_SET_ID } from "./s15-rotation-v102.ts";
 import { S15_V101_ROSTER_VERSION } from "./s15-rotation-v101.ts";
@@ -3325,7 +3326,7 @@ function applyOfficialTrinketOnAcquire(
       addGeneratedMinionCopyToHand(
         state,
         player,
-        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || state.contentVersion === S15_V103_ROSTER_VERSION)))))))))))))))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
+        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || state.contentVersion === S15_V104_ROSTER_VERSION))))))))))))))))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
       );
       addGeneratedMinionCopyToHand(state, player, "BGS_004");
       break;
@@ -6514,6 +6515,7 @@ function triggerRecruitTargetedSpellCast(
   if (target.health > 0) {
     applyAfterTargetedSpellCastTrinkets(player, target);
   }
+  triggerRecruitTribeTargetSpellBuff(player,target);
   if (
     target.health <= 0 ||
     !player.board.some(
@@ -6538,6 +6540,26 @@ function triggerRecruitTargetedSpellCast(
     }
   }
   return applyTargetedSpellCastTrigger(target);
+}
+
+function triggerRecruitTribeTargetSpellBuff(player:PlayerState,target:BoardMinionInstance):void{
+  // Unlike self-only target hooks, this printed tribe trigger does not
+  // require the spell target to be friendly. The cast path has already
+  // validated the direct target (including a visible Tavern minion).
+  for (const {effect,scale} of tribeTargetSpellBuffSources(player.board,target)) {
+    const targets=[...player.board,...player.hand.filter((card):card is BoardMinionInstance=>card.kind==="minion")]
+      .filter(card=>card.health>0&&minionHasTribe(card,effect.tribe));
+    buffMinions(targets,effect.attack*scale,effect.health*scale,player.board,player);
+  }
+}
+
+/** One actual source per live board component; targets of the original spell
+ * and the buff's tribe are independent of the source's own tribe. */
+function tribeTargetSpellBuffSources(board:readonly MinionInstance[],target:MinionInstance){
+  return board.filter(source=>source.health>0).flatMap(source=>minionEffectSources(source).flatMap(component=>{
+    const effect=getMinionDefinition(component.definitionId).afterTribeTargetSpellBuff;
+    return effect&&minionHasTribe(target,effect.tribe)?[{source,effect,scale:component.golden?2:1}]:[];
+  }));
 }
 
 function targetedTavernBuffAmount(target:MinionInstance):{attack:number;health:number}{
@@ -8135,7 +8157,7 @@ function flowRecurringSource(card:BoardMinionInstance):boolean{
     const d=getMinionDefinition(component.definitionId);
     return Boolean(d.endOfTurn||d.afterCardPlayed||d.afterTavernSpellCast?.length||
       d.afterHeroDamaged||d.afterFriendlySummoned||d.afterFriendlyDied||d.afterCardPurchased||
-      d.afterGoldSpent||d.afterCardAddedToHand||d.startOfTurnShopDiscount||d.afterTargetedSpellCastTavernBuff);
+      d.afterGoldSpent||d.afterCardAddedToHand||d.startOfTurnShopDiscount||d.afterTargetedSpellCastTavernBuff||d.afterTribeTargetSpellBuff);
   });
 }
 function flowStats(card:BoardMinionInstance):number{
@@ -11035,7 +11057,7 @@ function resolveTimewarpRecruitDeathrattle(state: GameState, player: PlayerState
     player.beastArmyAttackBonus = (player.beastArmyAttackBonus ?? 0) + amount;
     player.beastArmyHealthBonus = (player.beastArmyHealthBonus ?? 0) + amount;
     // New-version army bonus is applied on acquisition, not to unowned shop cards.
-    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || state.contentVersion === S15_V103_ROSTER_VERSION))))))))))))))))
+    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || state.contentVersion === S15_V104_ROSTER_VERSION)))))))))))))))))
       ? [...player.board,...player.hand.filter((card):card is BoardMinionInstance=>card.kind==="minion")]
       : ownedMinionCards(player);
     buffMinions(targets.filter((m) => minionHasTribe(m, "beast")), amount, amount, player.board, player);
@@ -12264,9 +12286,9 @@ function resolveTriples(
         definitionHasTribe(definition, "undead")
           ? player.undeadArmyHealthBonus
           : 0;
-      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || state.contentVersion === S15_V103_ROSTER_VERSION)))))))))))))))) && definitionHasTribe(definition,"beast")
+      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || state.contentVersion === S15_V104_ROSTER_VERSION))))))))))))))))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyAttackBonus??0:0;
-      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || state.contentVersion === S15_V103_ROSTER_VERSION)))))))))))))))) && definitionHasTribe(definition,"beast")
+      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || state.contentVersion === S15_V104_ROSTER_VERSION))))))))))))))))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyHealthBonus??0:0;
       const beetleAttack =
         definitionId === BEETLE_TOKEN_DEFINITION_ID
@@ -16161,6 +16183,10 @@ function castSpellcraft(
     }
     if (target && targetsFriendlyMinion) {
       triggerRecruitTargetedSpellCast(state, player, target);
+    } else if(target) {
+      // The new tribe observer also responds to directly targeted Tavern
+      // Spellcraft without activating legacy friendly-only trinket hooks.
+      triggerRecruitTribeTargetSpellBuff(player,target);
     }
     const defersCastCompletion =
       state.pendingInteraction?.kind === "spellcraftChoice" &&
@@ -20075,6 +20101,13 @@ function baseMinionScore(
         Math.max(1, Math.min(3, handFriendlyTargetSpells)) *
         3;
     }
+    if(definition.afterTribeTargetSpellBuff){
+      const effect=definition.afterTribeTargetSpellBuff;
+      const boardTargets=projectedBoard.filter(c=>minionHasTribe(c,effect.tribe)).length;
+      const handTargets=player.hand.filter(c=>c.kind==="minion"&&c.instanceId!==minion.instanceId&&minionHasTribe(c,effect.tribe)).length;
+      score+=(effect.attack+effect.health)*scale*Math.min(3,handFriendlyTargetSpells+1)*
+        (Math.min(5,boardTargets)+Math.min(3,handTargets)*0.45)*0.55;
+    }
     if(definition.afterTargetedSpellCastBeastArmy){
       const beasts=projectedBoard.filter(c=>minionHasTribe(c,"beast")).length;
       score+=definition.afterTargetedSpellCastBeastArmy*scale*Math.min(3,handFriendlyTargetSpells+1)*Math.min(5,beasts)*0.7;
@@ -22557,7 +22590,9 @@ function playBestAiBloodGem(
   })).filter((option) => option.gain > 0).sort((left, right) =>
     right.gain - left.gain || left.target.instanceId.localeCompare(right.target.instanceId),
   );
-  const target = growthTargets[0]?.target ?? bestMinionByScore(player, candidates);
+  const originalTarget = growthTargets[0]?.target ?? bestMinionByScore(player, candidates);
+  const target=keywordTargets.length===0&&usefulRoogugs.length===0&&!gem.bonusKeyword
+    ?bestAiFriendlyTribeSpellTarget(player,originalTarget,candidates):originalTarget;
   return castBloodGem(
     state,
     player,
@@ -22735,6 +22770,24 @@ function castWithTavernConversionObservation(state:GameState,player:PlayerState,
   return cast;
 }
 
+function bestAiFriendlyTribeSpellTarget(player:PlayerState,original:BoardMinionInstance,options:readonly BoardMinionInstance[]):BoardMinionInstance{
+  if(!player.board.includes(original)||!player.board.some(source=>minionEffectSources(source).some(c=>getMinionDefinition(c.definitionId).afterTribeTargetSpellBuff)))return original;
+  if(minionEffectSources(original).some(component=>{
+    const d=getMinionDefinition(component.definitionId);
+    return !!(d.afterTargetedSpellCast||d.afterTargetedSpellCastTavernSpell||d.afterTargetedSpellCastTavernBuff||
+      d.afterTargetedSpellCastBeastArmy||d.conditionalKeyword||d.afterSelfGainsAttack||d.timewarp);
+  }))return original;
+  const value=(target:BoardMinionInstance)=>tribeTargetSpellBuffSources(player.board,target).reduce((sum,{effect,scale})=>{
+    const board=player.board.filter(c=>c.health>0&&minionHasTribe(c,effect.tribe)).length;
+    const hand=player.hand.filter(c=>c.kind==="minion"&&minionHasTribe(c,effect.tribe)).length;
+    return sum+scale*(effect.attack+effect.health)*(board+hand*0.45);
+  },0);
+  const originalValue=value(original);
+  const best=[...options].filter(c=>player.board.includes(c)&&value(c)>originalValue).sort((a,b)=>
+    value(b)-value(a)||minionScore(player,b)-minionScore(player,a)||a.instanceId.localeCompare(b.instanceId))[0];
+  return best??original;
+}
+
 function playBestAiTavernSpell(
   state: GameState,
   player: PlayerState,
@@ -22801,7 +22854,7 @@ function playBestAiTavernSpell(
       const ritualTarget=definition.effect==="unholyRitual"?[...targets].sort((a,b)=>
         Number(b.taunt)-Number(a.taunt)||a.health-b.health||a.attack-b.attack||a.instanceId.localeCompare(b.instanceId))[0]:undefined;
       const repairTarget=(definition.effect==="repairJob"||definition.effect==="seafoodStew")&&player.board.length>0?bestMinionByScore(player,player.board):undefined;
-      const target =
+      const originalTarget =
         repairTarget ?? ritualTarget ?? hamuulTarget ??
         (definition.effect === "stackedAvalanche" ||
         definition.effect === "carefulMutation" ||
@@ -22818,6 +22871,8 @@ function playBestAiTavernSpell(
                   );
             })[0]
           : bestMinionByScore(player, targets));
+      const target=["pointyArrow","tavernDishBanana","frostlampKindling","repairJob","seafoodStew","backToBack"].includes(definition.effect)
+        ?bestAiFriendlyTribeSpellTarget(player,originalTarget,targets):originalTarget;
       let observation:AiBlessingTargetDiagnostic|undefined;
       if(observeBlessing&&definition.id===S15_NATURAL_BLESSING_ID){
         const chosen=naturalBlessingOwnedCounts(player,target);
@@ -23450,7 +23505,7 @@ function recurringRecruitGrowthSource(source:BoardMinionInstance):boolean{
     const d=getMinionDefinition(component.definitionId);
     return Boolean(d.endOfTurn||d.afterCardPlayed||d.afterCardAddedToHand||d.afterTavernSpellCast?.length||
       d.afterFriendlyPlayed||d.afterFriendlySummoned&&!d.afterFriendlySummoned.combatOnly||
-      d.extraBattlecries||d.extraEndOfTurnTriggers);
+      d.extraBattlecries||d.extraEndOfTurnTriggers||d.afterTribeTargetSpellBuff);
   });
 }
 function growthReplacementAlternative(player:PlayerState,options:readonly {boardIndex:number;gain:number;growthLoss:number}[],chosen:{boardIndex:number;gain:number;growthLoss:number}){
@@ -28729,7 +28784,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || context.state.contentVersion === S15_V103_ROSTER_VERSION)))))))))))))))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
+    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || (context.state.contentVersion === S15_V103_ROSTER_VERSION || context.state.contentVersion === S15_V104_ROSTER_VERSION))))))))))))))))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {
@@ -29096,6 +29151,26 @@ function pushCombatTargetedSpellCastTriggerEvent(
   target: MinionInstance,
   result: TargetedSpellCastTriggerResult,
 ): void {
+  for(const {source,effect,scale} of (target.health>0&&context.boards[ownerId].includes(target)?tribeTargetSpellBuffSources(context.boards[ownerId],target):[])){
+    const attack=effect.attack*scale,health=effect.health*scale;
+    for(const friendly of context.boards[ownerId].filter(card=>card.health>0&&minionHasTribe(card,effect.tribe))){
+      pushCombatSpellBuff(context,ownerId,source,friendly,attack,health,
+        source.name+"使"+friendly.name+"获得+"+attack+"/+"+health+"。");
+    }
+    // Combat board enchantments follow normal retention. The actual hand is
+    // persistent, with opponent hand contents redacted from public logs.
+    const handOwner=persistentCombatOwner(context,ownerId);
+    if(handOwner)for(const card of handOwner.hand){
+      if(card.kind!=="minion"||!minionHasTribe(card,effect.tribe))continue;
+      buffMinions([card],attack,health);
+      pushBattleEvent(context.events,{
+        type:"handBuff",actorPlayerId:ownerId,actorInstanceId:source.instanceId,targetPlayerId:ownerId,
+        targetInstanceId:handOwner.isHuman?card.instanceId:undefined,
+        cardName:handOwner.isHuman?card.name:undefined,cardKind:"minion",attackDelta:attack,healthDelta:health,
+        message:source.name+"使"+(handOwner.isHuman?"你手牌中的"+card.name:handOwner.name+"手牌中的一张随从牌")+"获得+"+attack+"/+"+health+"。",
+      });
+    }
+  }
   const army=target.health>0?targetedBeastArmyAmount(target):0;
   if(army>0){
     const previous=context.tribeBuffs[ownerId].beast??{attack:0,health:0};
@@ -29601,7 +29676,7 @@ function resolveTimewarpDeathrattle(context: CombatContext, death: DeadMinion, c
       observeDirectCombatStatGain(context, ownerId, target, amount, amount);
       pushBattleEvent(context.events, { type: "buff", actorPlayerId: ownerId, actorInstanceId: source.instanceId,
         targetPlayerId: ownerId, targetInstanceId: target.instanceId, attackDelta: amount, healthDelta: amount,
-        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || context.state.contentVersion === S15_V103_ROSTER_VERSION)))))))))))))))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
+        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || (context.state.contentVersion === S15_V103_ROSTER_VERSION || context.state.contentVersion === S15_V104_ROSTER_VERSION))))))))))))))))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
     }
     const owner = persistentCombatOwner(context, ownerId);
     if (owner) {
@@ -29649,7 +29724,7 @@ function applyStartOfCombatEffects(
   for (const source of openingSources ?? [...board]) {
     for (const component of minionEffectSources(source)) {
       // A preceding opening damage pulse may have removed an initial source.
-      if ((context.state.contentVersion === S15_V81_ROSTER_VERSION||(context.state.contentVersion === S15_V82_ROSTER_VERSION||(context.state.contentVersion === S15_V83_ROSTER_VERSION||context.state.contentVersion === S15_V84_ROSTER_VERSION||context.state.contentVersion === S15_V85_ROSTER_VERSION||(context.state.contentVersion === S15_V86_ROSTER_VERSION||context.state.contentVersion === S15_V87_ROSTER_VERSION||context.state.contentVersion === S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || context.state.contentVersion === S15_V103_ROSTER_VERSION)))))))))))) &&
+      if ((context.state.contentVersion === S15_V81_ROSTER_VERSION||(context.state.contentVersion === S15_V82_ROSTER_VERSION||(context.state.contentVersion === S15_V83_ROSTER_VERSION||context.state.contentVersion === S15_V84_ROSTER_VERSION||context.state.contentVersion === S15_V85_ROSTER_VERSION||(context.state.contentVersion === S15_V86_ROSTER_VERSION||context.state.contentVersion === S15_V87_ROSTER_VERSION||context.state.contentVersion === S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || (context.state.contentVersion === S15_V103_ROSTER_VERSION || context.state.contentVersion === S15_V104_ROSTER_VERSION))))))))))))) &&
           !board.some(card => card.instanceId === source.instanceId && card.health > 0)) break;
       resolveTimewarpCombatStart(context, ownerId, source, component);
       const effects =
@@ -39325,7 +39400,7 @@ function simulateBattle(
   applyStartOfCombatTrinkets(context, playerB.id);
   // Freeze both sides' physical opening sources before the first side acts.
   // Fresh summons from opening damage are not themselves opening sources.
-  const openingSourcesB = (state.contentVersion === S15_V81_ROSTER_VERSION||(state.contentVersion === S15_V82_ROSTER_VERSION||(state.contentVersion === S15_V83_ROSTER_VERSION||state.contentVersion === S15_V84_ROSTER_VERSION||state.contentVersion === S15_V85_ROSTER_VERSION||(state.contentVersion === S15_V86_ROSTER_VERSION||state.contentVersion === S15_V87_ROSTER_VERSION||state.contentVersion === S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || state.contentVersion === S15_V103_ROSTER_VERSION))))))))))))
+  const openingSourcesB = (state.contentVersion === S15_V81_ROSTER_VERSION||(state.contentVersion === S15_V82_ROSTER_VERSION||(state.contentVersion === S15_V83_ROSTER_VERSION||state.contentVersion === S15_V84_ROSTER_VERSION||state.contentVersion === S15_V85_ROSTER_VERSION||(state.contentVersion === S15_V86_ROSTER_VERSION||state.contentVersion === S15_V87_ROSTER_VERSION||state.contentVersion === S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || state.contentVersion === S15_V104_ROSTER_VERSION)))))))))))))
     ? [...boardB] : undefined;
   applyStartOfCombatEffects(context, playerA.id);
   applyStartOfCombatEffects(context, playerB.id, openingSourcesB);
