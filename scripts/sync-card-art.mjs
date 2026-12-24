@@ -1,8 +1,9 @@
-import { mkdir, rename, stat, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { MINION_DEFINITIONS } from "../lib/game/content.ts";
+import { registeredGameplayArtCardIds, normalArtCardId, CORE_SPELL_CARD_IDS } from "../lib/game/card-art-catalog.ts";
+import { CARD_ART_ID_PATTERN, remotePortraitUrls, remoteRenderUrls } from "../lib/game/card-art.ts";
 import { createGame } from "../lib/game/engine.ts";
 import {
   HERO_DEFINITIONS,
@@ -13,45 +14,12 @@ import {
   SYSTEM_TAVERN_SPELL_DEFINITIONS,
   TRINKET_DEFINITIONS,
 } from "../lib/game/lobby-systems.ts";
-import {
-  GENERATED_TARGETED_SPELL_DEFINITIONS,
-  SPELLCRAFT_DEFINITIONS,
-} from "../lib/game/spellcraft.ts";
-import { TAVERN_SPELL_DEFINITIONS } from "../lib/game/tavern-spells.ts";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STARTUP = process.argv.includes("--startup");
 const TIMEOUT_MS = STARTUP ? 7_000 : 20_000;
 const MAX_BYTES = 2_000_000;
-const CARD_ID_PATTERN = /^[A-Za-z0-9_]+$/;
-const RENDER_CARD_ID_FALLBACKS = {
-  BG_CFM_315t: "CFM_315t",
-  BG_CFM_316t: "CFM_316t",
-  BG_CS2_065: "CS2_065",
-  BG_EX1_534t: "EX1_534t",
-  BG_EX1_556t: "skele21",
-  BG_LOE_077: "LOE_077",
-};
 const RENDER_UNAVAILABLE = new Set(["BGS_034", "BG31_803"]);
-const CORE_SPELL_CARD_IDS = [
-  "BG20_GEM",
-  "BG28_521t",
-  "TB_BaconShop_Triples_01",
-];
-const SUPPORTED_CHOICE_CARD_IDS = [
-  "BG30_123t",
-  "BG30_123t2",
-  "BG30_123_Gt",
-  "BG30_123_Gt2",
-  "BG32_237t",
-  "BG32_237t2",
-  "BG32_237_Gt",
-  "BG32_237_Gt2",
-  "BG27_084t",
-  "BG27_084t2",
-  "BG27_084_Gt",
-  "BG27_084_Gt2",
-];
 const LOBBY_STARTUP_CARD_IDS = [
   ...HERO_DEFINITIONS.map((definition) => definition.cardId),
   ...SYSTEM_EVENT_DEFINITIONS.map((definition) => definition.cardId),
@@ -62,10 +30,7 @@ const LOBBY_STARTUP_CARD_IDS = [
 
 const allCardIds = [
   ...new Set([
-    ...MINION_DEFINITIONS.flatMap((definition) => [
-      definition.cardId,
-      definition.goldenCardId,
-    ]),
+    ...registeredGameplayArtCardIds(),
     ...HERO_POWER_DEFINITIONS.map((definition) => definition.cardId),
     ...HERO_DEFINITIONS.map((definition) => definition.cardId),
     ...TRINKET_DEFINITIONS.map((definition) => definition.cardId),
@@ -73,16 +38,7 @@ const allCardIds = [
     ...SYSTEM_TAVERN_SPELL_DEFINITIONS.map(
       (definition) => definition.cardId,
     ),
-    ...SPELLCRAFT_DEFINITIONS.flatMap((definition) => [
-      definition.cardId,
-      definition.goldenCardId,
-    ]),
-    ...GENERATED_TARGETED_SPELL_DEFINITIONS.map(
-      (definition) => definition.cardId,
-    ),
-    ...TAVERN_SPELL_DEFINITIONS.map((definition) => definition.cardId),
     ...CORE_SPELL_CARD_IDS,
-    ...SUPPORTED_CHOICE_CARD_IDS,
   ].filter((cardId) => typeof cardId === "string")),
 ].sort();
 const startupPlayer = STARTUP
@@ -98,23 +54,24 @@ const startupCardIds = startupPlayer
       ].filter((cardId) => typeof cardId === "string"),
     )
   : null;
-const cardIds = startupCardIds
-  ? allCardIds.filter((cardId) => startupCardIds.has(cardId))
-  : allCardIds;
+const explicitCardIds=process.argv.flatMap((arg,i)=>arg==="--card-id"?[process.argv[i+1]]:[]);
+if(explicitCardIds.some(id=>!id||!allCardIds.includes(id)))throw Error("Unknown --card-id: "+explicitCardIds.filter(id=>!allCardIds.includes(id)).join(", "));
+const cardIds=explicitCardIds.length?[...new Set(explicitCardIds)]:
+  startupCardIds?allCardIds.filter(cardId=>startupCardIds.has(cardId)):allCardIds;
 
 for (const cardId of cardIds) {
-  if (!CARD_ID_PATTERN.test(cardId)) {
+  if (!CARD_ART_ID_PATTERN.test(cardId)) {
     throw new Error(`Unsafe Hearthstone CardID: ${cardId}`);
   }
 }
 
 const jobs = cardIds.flatMap((cardId) => {
-  const renderCardId = RENDER_CARD_ID_FALLBACKS[cardId] ?? cardId;
+  const normal=normalArtCardId(cardId);
   const portraitJob = {
     kind: "webp",
     cardId,
     required: true,
-    url: `https://art.hearthstonejson.com/v1/256x/${cardId}.webp`,
+    urls: [...remotePortraitUrls(cardId),...(normal?remotePortraitUrls(normal):[]),...(!STARTUP?[remotePortraitUrls(cardId)[0]]:[])],
     target: path.join(
       ROOT,
       "public",
@@ -127,7 +84,7 @@ const jobs = cardIds.flatMap((cardId) => {
       kind: "png",
       cardId,
       required: false,
-      url: `https://art.hearthstonejson.com/v1/render/latest/zhCN/512x/${renderCardId}.png`,
+      urls: [remoteRenderUrls(cardId)[0]],
       target: path.join(
         ROOT,
         "public",
@@ -142,9 +99,10 @@ const jobs = cardIds.flatMap((cardId) => {
     : [portraitJob, renderJob];
 });
 
-async function hasCachedFile(target) {
+async function hasCachedFile(job) {
   try {
-    return (await stat(target)).size > 256;
+    validateBytes(await readFile(job.target),job.kind,"local cache");
+    return true;
   } catch {
     return false;
   }
@@ -170,23 +128,27 @@ function validateBytes(bytes, kind, contentType) {
 }
 
 async function download(job) {
-  if (await hasCachedFile(job.target)) {
+  if (await hasCachedFile(job)) {
     return "cached";
   }
   await mkdir(path.dirname(job.target), { recursive: true });
   const partial = `${job.target}.partial`;
-  const response = await fetch(job.url, {
-    headers: { "User-Agent": "hstone-local-fan-game/1.0" },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!response.ok) {
-    throw new Error(`${response.status} ${response.statusText}`);
+  const errors=[];
+  for(const url of job.urls){
+    try{
+      const response=await fetch(url,{
+        headers:{"User-Agent":"hstone-local-fan-game/1.0"},
+        signal:AbortSignal.timeout(TIMEOUT_MS),
+      });
+      if(!response.ok)throw Error(`${response.status} ${response.statusText}`);
+      const bytes=Buffer.from(await response.arrayBuffer());
+      validateBytes(bytes,job.kind,response.headers.get("content-type"));
+      await writeFile(partial,bytes);
+      await rename(partial,job.target);
+      return "downloaded";
+    }catch(error){errors.push(error instanceof Error?error.message:String(error));}
   }
-  const bytes = Buffer.from(await response.arrayBuffer());
-  validateBytes(bytes, job.kind, response.headers.get("content-type"));
-  await writeFile(partial, bytes);
-  await rename(partial, job.target);
-  return "downloaded";
+  throw Error(errors.join("; "));
 }
 
 let cursor = 0;

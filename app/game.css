@@ -6319,6 +6319,14 @@ button.hud-hero-power.is-unaffordable .hero-power-cost-badge {
   line-height: 1.45;
 }
 
+.details-content .keyword-rule-note,
+.card-inspection-copy .keyword-rule-note {
+  margin: 7px 0 0;
+  color: #ddd7ff;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
 .detail-keywords {
   display: flex;
   margin-top: 9px;

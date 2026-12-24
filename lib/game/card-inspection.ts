@@ -95,3 +95,9 @@ export function placeCardInspection({
     side,
   };
 }
+
+/** Use the actual instance flag, including acquired keywords; printed card
+ * text is not sufficient after a spell, magnetization or combat retention. */
+export function resilientRuleText(minion: {resilient?:boolean}):string|null{
+  return minion.resilient===true?"坚韧：被攻击时受到的伤害减半（向上取整）。":null;
+}

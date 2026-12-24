@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { interactionRequiresModalBackdrop, botanistChoiceAmounts } from "../lib/game/interaction-presentation.ts";
+import {registeredGameplayArtCardIds} from "../lib/game/card-art-catalog.ts";
+import {GENERATED_TARGETED_SPELL_DEFINITIONS} from "../lib/game/spellcraft.ts";
 import type { PendingInteraction } from "../lib/game/types.ts";
 
 const GAME_CLIENT_SOURCE = readFileSync(
@@ -110,18 +112,16 @@ test("spell target presentation follows the selected spell source family", () =>
 });
 
 test("card art sync includes generated spells and every Botanist choice", () => {
-  assert.ok(
-    CARD_ART_SYNC_SOURCE.includes(
-      "GENERATED_TARGETED_SPELL_DEFINITIONS",
-    ),
-  );
-  for (const cardId of [
-    "BG32_237t",
-    "BG32_237t2",
-    "BG32_237_Gt",
-    "BG32_237_Gt2",
-  ]) {
-    assert.ok(CARD_ART_SYNC_SOURCE.includes(`\"${cardId}\"`), cardId);
+  // The sync now uses the shared registry, including current and historical
+  // definitions. Assert actual IDs instead of incidental source-string names.
+  assert.ok(CARD_ART_SYNC_SOURCE.includes("...registeredGameplayArtCardIds()"));
+  const ids=new Set(registeredGameplayArtCardIds());
+  for(const definition of GENERATED_TARGETED_SPELL_DEFINITIONS){
+    assert.ok(ids.has(definition.cardId),definition.cardId);
+    if("goldenCardId" in definition&&typeof definition.goldenCardId==="string")assert.ok(ids.has(definition.goldenCardId),definition.goldenCardId);
+  }
+  for(const cardId of ["BG32_237t","BG32_237t2","BG32_237_Gt","BG32_237_Gt2"]){
+    assert.ok(ids.has(cardId),cardId);
   }
 });
 

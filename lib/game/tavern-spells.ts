@@ -739,6 +739,11 @@ const TAVERN_SPELL_BY_ID = new Map<string, TavernSpellDefinition>(
   ].map((definition) => [definition.id, definition]),
 );
 
+/** All registered definitions, including rotated and generated spells, for local art caching. */
+export function registeredTavernSpellDefinitions():readonly TavernSpellDefinition[]{
+  return [...TAVERN_SPELL_BY_ID.values()];
+}
+
 export function getTavernSpellDefinition(
   definitionId: string,
 ): TavernSpellDefinition {

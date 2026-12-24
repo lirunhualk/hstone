@@ -241,6 +241,11 @@ const SPELLCRAFT_BY_ID = new Map<string, SpellcraftDefinition>(
   ].map((definition) => [definition.id, definition]),
 );
 
+/** Include generated and historical spellcraft definitions in the art cache. */
+export function registeredSpellcraftDefinitions():readonly SpellcraftDefinition[]{
+  return [...SPELLCRAFT_BY_ID.values()];
+}
+
 export function getSpellcraftDefinition(
   definitionId: string,
 ): SpellcraftDefinition {

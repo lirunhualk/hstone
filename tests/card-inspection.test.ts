@@ -7,6 +7,7 @@ import {
   cardInspectionDelay,
   movedBeyondCardInspectionTolerance,
   placeCardInspection,
+  resilientRuleText,
 } from "../lib/game/card-inspection.ts";
 
 test("card inspection uses immediate keyboard focus and deliberate pointer delays", () => {
@@ -94,4 +95,14 @@ test("touch movement cancels inspection only after the tolerance", () => {
     movedBeyondCardInspectionTolerance(10, 10, 21, 10),
     true,
   );
+});
+
+
+test("the resilient explanation follows the actual minion instance including gained and removed keywords",()=>{
+  assert.equal(resilientRuleText({resilient:true}),"坚韧：被攻击时受到的伤害减半（向上取整）。");
+  assert.equal(resilientRuleText({resilient:false}),null);
+  assert.equal(resilientRuleText({}),null);
+  const unit={resilient:false};unit.resilient=true;
+  assert.ok(resilientRuleText(unit));unit.resilient=false;
+  assert.equal(resilientRuleText(unit),null);
 });

@@ -47,7 +47,7 @@ npm run assets:sync
 npm run dev
 ```
 
-按 `Ctrl+C` 可以关闭本地游戏服务。霜灯旅季原创卡图随应用发布，可直接离线显示。基础卡图完成缓存后可离线显示，未缓存时依次尝试 HearthstoneJSON 在线原画和文字回退。`start-game.cmd` 只预取首屏。需要完整离线基础卡图时可运行 `npm run assets:sync`。
+按 `Ctrl+C` 可以关闭本地游戏服务。霜灯旅季原创卡图随应用发布，可直接离线显示。基础卡图完成缓存后可离线显示；未缓存时依次尝试 HearthstoneJSON 的 256× 与 512× 原画、已登记普通/金色同卡原画和可用的完整卡面，失败后有一次自动重试，最后才显示文字。`start-game.cmd` 只预取首屏。需要完整离线基础卡图时可运行 `npm run assets:sync`。
 
 ## 已实现玩法
 
@@ -164,7 +164,9 @@ v50 收口了普通池最后 9 张特殊效果随从、全部 12 张当前七星
 
 ```powershell
 npm run dev              # 启动本地游戏
-npm run assets:sync      # 下载或补齐随从、法术、英雄、饰品与事件原画
+npm run assets:sync      # 下载或补齐所有已登记版本的随从、法术、英雄、饰品与事件原画
+npm run assets:sync -- --card-id BG36_730 --card-id BG36_880 # 单独重试指定卡牌
+npm run assets:audit     # 只检查当前及历史已登记卡牌的网络图片源，不下载整张图
 npm run data:bg:check    # 离线校验固定的 237 随从 + 65 法术快照
 npm run data:bg:generate # 从固定 build 下载并重建快照
 npm run data:trinkets:check    # 离线校验 204 件单人饰品快照

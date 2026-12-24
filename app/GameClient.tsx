@@ -130,9 +130,19 @@ import {
   cardInspectionDelay,
   movedBeyondCardInspectionTolerance,
   placeCardInspection,
+  resilientRuleText,
   type CardInspectionAnchor,
   type CardInspectionTrigger,
 } from "../lib/game/card-inspection";
+import {
+  cardArtSources,
+  CARD_ART_RETRY_DELAY_MS,
+  currentCardArtLoad,
+  advanceCardArtLoad,
+  retryCardArtLoad,
+  type CardArtLoadState,
+} from "../lib/game/card-art";
+import {normalArtCardId} from "../lib/game/card-art-catalog";
 import {
   createBoardDragPreview,
   createLiftedCardDragPreview,
@@ -3369,36 +3379,31 @@ const FROSTLAMP_ARTWORK = new Map<string, { glyph: string; hue: number }>([
   [FROSTLAMP_KINDLING_SPELL_ID, { glyph: "火", hue: 43 }],
 ]);
 
-function CardArtwork({
-  unit,
-  kind,
-}: {
-  unit: { cardId: string; name: string };
-  kind: "portrait" | "detail";
-}) {
+type CardArtworkProps={unit:{cardId:string;name:string};kind:"portrait"|"detail"};
+function CardArtwork(props:CardArtworkProps){
+  // A replacement/triple can reuse the outer card slot with a new CardID.
+  // Remount the loader so delayed image errors cannot affect the new card.
+  return <CardArtworkLoader key={`${props.unit.cardId}:${props.kind}`} {...props}/>;
+}
+
+function CardArtworkLoader({unit,kind}:CardArtworkProps) {
   const cardId = encodeURIComponent(unit.cardId);
-  const [artLoad, setArtLoad] = useState<{ cardId: string; sourceIndex: number }>();
-  const sourceIndex = artLoad?.cardId === cardId ? artLoad.sourceIndex : 0;
+  const identity = `${unit.cardId}:${kind}`;
+  const [artLoad, setArtLoad] = useState<CardArtLoadState>();
+  const load=currentCardArtLoad(artLoad,identity);
   const frostlampArt = FROSTLAMP_ARTWORK.get(unit.cardId);
-  const portraitLocal = `/card-art/portraits/${cardId}.webp`;
-  const portraitRemote = `https://art.hearthstonejson.com/v1/256x/${cardId}.webp`;
-  const renderLocal = `/card-art/renders/zhCN/${cardId}.png`;
-  const renderRemote = `https://art.hearthstonejson.com/v1/render/latest/zhCN/512x/${cardId}.png`;
-  const preferRemote = unit.cardId.includes("_MagicItem_");
-  const sources =
-    kind === "detail"
-      ? preferRemote
-        ? [renderRemote, portraitRemote, renderLocal, portraitLocal]
-        : [renderLocal, renderRemote, portraitLocal, portraitRemote]
-      : preferRemote
-        ? [portraitRemote, portraitLocal]
-        : [portraitLocal, portraitRemote];
-  const availableSources = frostlampArt
+  const availableSources=frostlampArt
     ? [`${PAGES_BASE_PATH ?? ""}/season-art/${cardId}.webp`]
-    : PAGES_BASE_PATH === undefined
-      ? sources
-      : sources.filter((source) => source.startsWith("https://"));
-  const source = availableSources[sourceIndex];
+    : cardArtSources({cardId:unit.cardId,kind,pagesBasePath:PAGES_BASE_PATH,
+        normalCardId:normalArtCardId(unit.cardId),retry:load.attempt===1});
+  const source=availableSources[load.index];
+  // Retry once after the entire first chain fails. An interrupted CDN request
+  // must not leave the card permanently stuck on its text-only placeholder.
+  useEffect(()=>{
+    if(source||frostlampArt||!availableSources.length||load.attempt!==0)return;
+    const timer=setTimeout(()=>setArtLoad(previous=>retryCardArtLoad(previous,{identity,index:load.index,attempt:0})),CARD_ART_RETRY_DELAY_MS);
+    return ()=>clearTimeout(timer);
+  },[source,identity,load.index,load.attempt,frostlampArt,availableSources.length]);
   return (
     <span
       className={`${kind === "detail" ? "detail-art" : "card-art"}${
@@ -3413,11 +3418,12 @@ function CardArtwork({
         // A plain img is required for the preferred source -> fallback chain.
         // eslint-disable-next-line @next/next/no-img-element
         <img
+          key={`${identity}:${load.attempt}:${source}`}
           src={source}
           alt={kind === "detail" ? `${unit.name}卡牌图` : ""}
           draggable={false}
           loading={kind === "detail" ? "eager" : "lazy"}
-          onError={() => setArtLoad({ cardId, sourceIndex: sourceIndex + 1 })}
+          onError={() => setArtLoad(previous=>advanceCardArtLoad(previous,load))}
         />
       ) : frostlampArt ? (
         <span aria-hidden="true">{frostlampArt.glyph}</span>
@@ -3546,6 +3552,9 @@ function CardInspectionPreview({
             bloodGemHealth,
           )}
         </p>
+        {inspection.card.kind==="minion"&&resilientRuleText(inspection.card)&&(
+          <p className="keyword-rule-note">{resilientRuleText(inspection.card)}</p>
+        )}
       </div>
     </aside>
   );
@@ -10861,6 +10870,11 @@ export default function GameClient() {
                         </span>
                       )}
                     </div>
+                    {resilientRuleText(selectedUnit) && (
+                      <p className="keyword-rule-note" data-testid="selected-minion-resilient-rule">
+                        {resilientRuleText(selectedUnit)}
+                      </p>
+                    )}
                     {selectedUnit.attachments.length > 0 && (
                       <section
                         className="magnetic-attachments"
