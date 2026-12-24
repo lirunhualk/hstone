@@ -1,4 +1,4 @@
-import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION } from "../lib/game/content.ts";
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION } from "../lib/game/content.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -1688,7 +1688,7 @@ test("v72 Automaton Portrait still waits on a full board and summons only the cu
       )!.index,
   );
 });
-for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION] as const) {
+for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION] as const) {
 test(`${version} Automaton Portrait still waits on a full board and summons only the current print`, () => {
   const state = createGame(411,undefined,undefined,version);
   const [human, enemy] = preparePlayers(state);

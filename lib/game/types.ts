@@ -396,7 +396,15 @@ export interface RallyTriggerLeftmostDeathrattleEffect {
   goldenMode?: "repeat";
 }
 
+export interface RallyPlayBloodGemsEffect {
+  kind:"playRallyBloodGems";
+  target:"self"|"otherFriendly";
+  count:number;
+  permanent?:true;
+}
+
 export type RallyEffect =
+  | RallyPlayBloodGemsEffect
   | GainBloodGemsEffect
   | ImproveBeetlesEffect
   | SummonEffect

@@ -963,3 +963,15 @@ test("v79 live AI legally buys both new keyword-scaling allies, not merely regis
     assert.ok(next.board.some(c=>c.instanceId==="v79-offer"&&c.definitionId===id));
   }
 });
+
+test("v80 actual AI recruits all three Rally Gem cards at appropriate stages",()=>{
+  for(const id of ["s15-BG33_886","s15-BG20_104","s15-BG33_883"]){
+    const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+    player.board=id==="s15-BG33_886"?[]:plainBodies(3,1);
+    if(id==="s15-BG33_886"){state.round=1;player.tavernTier=1;}
+    player.shop=[minion(id,"v80-offer")];
+    const next=recruitWith(state,"late-game-v6");
+    assert.ok(next.board.some(c=>c.instanceId==="v80-offer"&&c.definitionId===id));
+  }
+});

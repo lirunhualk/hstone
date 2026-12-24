@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
 
-import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
 import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { BattleSummary, BoardMinionInstance, GameState, MinionInstance, PlayerState, TavernSpellInstance } from "../lib/game/types.ts";
@@ -239,7 +239,7 @@ test("ghost Timewarp active Deathrattles and damage observers cannot write any p
   assert.deepEqual(next.players[3].board, ghostBoard);
   assert.deepEqual(next.pool, pool);
 });
-for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION] as const) {
+for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION] as const) {
 for (const golden of [false, true]) {
   test(`${version} Goldrinn carries its Beast bonus through hand, purchase, generation and reload (${golden ? "golden" : "normal"})`, () => {
     let state = setup(0x34e0,version);
@@ -389,4 +389,54 @@ test("v79 Hackerfin's actual combat Battlecry repeats on distinct living keyword
   assert.equal(buffs.length,3);
   assert.ok(buffs.every(e=>e.attackDelta===6&&e.healthDelta===4&&e.retained===false));
   assert.deepEqual([owned(next,"ally").attack,owned(next,"ally").health],[ally.attack,ally.health]);
+});
+
+test("v80 Bonker Windfury plays temporary upgraded gems on other friendly units in each real attack",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x8011,S15_V80_ROSTER_VERSION);
+    const source=minion("s15-BG20_104","bonker",{golden,attack:2,health:40});
+    const nonQuilboar=minion("harvest-golem","ally",{attack:0,health:10000});
+    const second=minion("s15-BG33_886","camp",{attack:0,health:10000});
+    human(state).board=[source,nonQuilboar,second];human(state).bloodGemAttack=2;human(state).bloodGemHealth=3;
+    state.players[1].board=[wall("enemy",{attack:0,health:3})];
+    const next=gameReducer(state,{type:"END_TURN"}),events=battle(next).events;
+    const buffs=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="bonker");
+    assert.equal(buffs.length,2*2*(golden?2:1));
+    assert.ok(buffs.every(e=>e.targetInstanceId==="ally"||e.targetInstanceId==="camp"));
+    assert.ok(buffs.every(e=>e.attackDelta===2&&e.healthDelta===3&&e.retained===false));
+    for(const c of [source,nonQuilboar,second])assert.deepEqual([owned(next,c.instanceId).attack,owned(next,c.instanceId).health,owned(next,c.instanceId).bloodGemAttack],[c.attack,c.health,0]);
+  }
+});
+
+test("v80 Camper and Razorfen use temporary versus permanent actual normal/golden self Gem pulses",()=>{
+  for(const golden of [false,true])for(const permanent of [false,true]){
+    const state=setup(0x8012,S15_V80_ROSTER_VERSION);
+    const source=minion(permanent?"s15-BG33_883":"s15-BG33_886","gem-rally",{golden,attack:1,health:40});
+    human(state).board=[source,wall("filler",{attack:0,health:100000})];
+    human(state).bloodGemAttack=2;human(state).bloodGemHealth=3;
+    state.players[1].board=[wall("enemy",{attack:0,health:1})];
+    const next=gameReducer(state,{type:"END_TURN"});
+    const gems=battle(next).events.filter(e=>e.type==="buff"&&e.actorInstanceId==="gem-rally");
+    const count=(permanent?4:1)*(golden?2:1);
+    assert.equal(gems.length,count);assert.ok(gems.every(e=>e.targetInstanceId==="gem-rally"&&e.attackDelta===2&&e.healthDelta===3&&e.retained===permanent));
+    const saved=owned(restored(next),"gem-rally");
+    assert.deepEqual([saved.attack,saved.health,saved.bloodGemAttack,saved.bloodGemHealth],
+      [source.attack+(permanent?count*2:0),source.health+(permanent?count*3:0),permanent?count*2:0,permanent?count*3:0]);
+  }
+});
+
+test("v80 ghost Razorfen can fire permanent Gem Rally in combat but cannot write its former owner's board",()=>{
+  const state=setup(0x8013,S15_V80_ROSTER_VERSION);
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?10000:0;p.board=i<3?[wall(`alive-${i}`,{attack:0,health:1})]:[];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;ghost.bloodGemAttack=2;ghost.bloodGemHealth=3;
+  ghost.board=[minion("s15-BG33_883","ghost-vine",{attack:1,health:100000}),wall("ghost-filler",{attack:0,health:100000})];
+  assert.equal(getScheduledPairings(state).find(p=>p.isGhost)?.playerBId,ghost.id);
+  const before=structuredClone(ghost.board);
+  const next=gameReducer(state,{type:"END_TURN"});
+  const result=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);
+  const buffs=result?.events.filter(e=>e.type==="buff"&&e.actorInstanceId==="ghost-vine");
+  assert.equal(buffs?.length,4);assert.ok(buffs?.every(e=>e.retained===false));
+  assert.deepEqual(next.players[3].board,before);
 });
