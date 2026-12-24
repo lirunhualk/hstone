@@ -1540,3 +1540,12 @@ test("v106 baseline AI plays the updated Balladist and assigns its actual spent-
   assert.ok(recruited.board.some(c=>c.instanceId==="balladist"));
   assert.equal(recruited.board.find(c=>c.instanceId==="target")?.health,110);
 });
+
+test("v107 AI can buy and play Humming Bird with a visible mixed warband",()=>{
+  const fixture=lateRecruit(0x62340,LIVE_ROSTER_VERSION);
+  fixture.player.heroPowerId=null;fixture.player.trinketIds=[];fixture.player.gold=3;
+  fixture.player.board=[minion("BG26_135","pirate"),minion("BG29_611","mixed")];
+  fixture.player.shop=[minion("s15-BG26_805","bird")];
+  const recruited=recruitWith(fixture.state,"late-game-v6");
+  assert.ok(recruited.board.some(c=>c.instanceId==="bird"));
+});

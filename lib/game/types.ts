@@ -1081,6 +1081,7 @@ export type StartOfCombatEffect =
   | StartOfCombatStitchedSalvagerEffect
   | { kind: "castOpeningTavernSpell"; definitionId: string; count: number }
   | { kind: "damageAllOtherMinions"; amount: number }
+  | { kind: "combatWideAttack"; amount: number }
   | { kind: "gainStatsAndBonusKeywordPerRepresentedTribe"; attack: number; health: number };
 
 export interface CombatEnchantmentRetentionEffect {

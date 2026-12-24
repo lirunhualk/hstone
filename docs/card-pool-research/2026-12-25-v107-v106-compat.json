@@ -1,0 +1,45 @@
+{
+  "protocol": "v106-exact-historical-smoke-replay",
+  "baselineCommit": "ccec58701a5b7ea1aa5bafbfac0851002ee8408a",
+  "roster": "battlegrounds-36.0.3-247416-s15-mix-v106",
+  "seedRange": [
+    101090001,
+    101090006
+  ],
+  "sameBytes": true,
+  "beforeSha256": "0ef26102af355f0289b759b5a37d75a731571f38988a646fe1bf088bb6380b97",
+  "afterSha256": "0ef26102af355f0289b759b5a37d75a731571f38988a646fe1bf088bb6380b97",
+  "method": "SHA256 concatenated JSON.stringify(initial and every subsequent complete phase state, including gameOver), at most 80 phases; before and after exact byte comparison; no candidate strength assertion",
+  "games": [
+    {
+      "seed": 101090001,
+      "phases": 32,
+      "sha256": "599fcb7a4892fdcb0ff458967425c41fdf1b2bf4033ad87883e25ac4a94dfe5b"
+    },
+    {
+      "seed": 101090002,
+      "phases": 36,
+      "sha256": "c447a21c78bc7f89ff6129b76a99351c3d591376570eb2d8091fd3720bc814a0"
+    },
+    {
+      "seed": 101090003,
+      "phases": 38,
+      "sha256": "d77a56df009fa0c77dc04dfbeaeb59e0cbf43dba67e10e697cb20af3e3b6c632"
+    },
+    {
+      "seed": 101090004,
+      "phases": 40,
+      "sha256": "8f9f31954fb7b8885afbe6a06070a59d24e82adffaea9b3466b832f16175bb13"
+    },
+    {
+      "seed": 101090005,
+      "phases": 32,
+      "sha256": "3a3bb092d01c0426624e168e5c06bef965dbde91588ecaca7ec712e0fb4c2564"
+    },
+    {
+      "seed": 101090006,
+      "phases": 32,
+      "sha256": "30c2128d3821df73c8ddcdd461e523b39afb8f4184596bbe30746cd6b07533b3"
+    }
+  ]
+}

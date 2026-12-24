@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  CURRENT_ROSTER_VERSION,
+  CURRENT_ROSTER_VERSION, S15_V107_ROSTER_VERSION,
   getMinionDefinition,
 } from "../lib/game/content.ts";
 import {
@@ -1509,4 +1509,93 @@ test("current v31 saves repair a missing ghost snapshot and reject pool ownershi
     ),
     null,
   );
+});
+
+test("v107 Humming Bird gives all friendly combatants Attack, including new mechs after the bird dies",()=>{
+  for(const golden of [false,true]){
+    const state=createGame(0x62301,undefined,undefined,S15_V107_ROSTER_VERSION);
+    const human=humanPlayer(state);
+    const enemy=keepOnlyOneOpponent(state,[definitionMinion("BG29_611","wall",{attack:100,health:100000,taunt:true,reborn:false})]);
+    human.heroPowerId=null;human.trinketIds=[];human.secretIds=[];
+    enemy.heroPowerId=null;enemy.trinketIds=[];enemy.secretIds=[];
+    const bird=golden?goldenMinion("s15-BG26_805","bird"):definitionMinion("s15-BG26_805","bird");
+    const golem=definitionMinion("harvest-golem","golem");
+    const neutral=definitionMinion("BG21_015","retaining-dragon",{attack:10,health:20});
+    human.board=[bird,golem,neutral];
+    const before=structuredClone(human.board),result=gameReducer(state,{type:"END_TURN"});
+    const battle=result.lastBattle!;
+    const aura=battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId==="bird");
+    assert.equal(aura.length,3);
+    assert.deepEqual(new Set(aura.map(e=>e.targetInstanceId)),new Set(["bird","golem","retaining-dragon"]));
+    assert.ok(aura.every(e=>e.attackDelta===(golden?2:1)&&e.retained===false));
+    const death=battle.events.find(e=>e.type==="death"&&e.targetInstanceId==="bird")??battle.events.find(e=>e.type==="death"&&e.actorInstanceId==="bird");
+    const token=battle.events.find(e=>e.type==="summon"&&e.minion?.definitionId==="damaged-golem-token");
+    assert.ok(token);assert.equal(token.minion?.attack,2+(golden?2:1));
+    assert.ok(death && death.index<token.index,"bird is dead before the token is summoned");
+    assert.deepEqual(humanPlayer(result).board.map(c=>[c.instanceId,c.attack,c.health]),before.map(c=>[c.instanceId,c.attack,c.health]));
+  }
+});
+
+test("v107 multiple Humming Birds stack, and true copied combat stats do not duplicate the aura",()=>{
+  for(const [secret,expected] of [["hero-secret-tb_bacon_secrets_04",8],["hero-secret-tb_bacon_secrets_15",6]] as const){
+    const state=createGame(0x62302,undefined,undefined,S15_V107_ROSTER_VERSION);
+    const human=humanPlayer(state);
+    const enemy=keepOnlyOneOpponent(state,[definitionMinion("BG29_611","wall",{attack:1,health:100000,taunt:true,reborn:false})]);
+    human.heroPowerId=null;human.trinketIds=[];human.secretIds=[secret];
+    enemy.heroPowerId=null;enemy.trinketIds=[];enemy.secretIds=[];
+    human.board=[definitionMinion("s15-BG26_805","bird"),goldenMinion("s15-BG26_805","gold-bird"),
+      definitionMinion("BG29_611","copy-target",{attack:5,health:50,taunt:true,reborn:false})];
+    const result=gameReducer(state,{type:"END_TURN"});
+    const battle=result.lastBattle!;
+    const copy=battle.events.find(e=>e.type==="summon"&&e.minion?.definitionId==="BG29_611"&&e.targetPlayerId===human.id);
+    assert.ok(copy,"secret made a copy");
+    assert.equal(copy.minion?.attack,expected);
+  }
+});
+
+test("v107 Humming Bird applies to reborn and hand-summoned friendly minions without persisting",()=>{
+  const state=createGame(0x62303,undefined,undefined,S15_V107_ROSTER_VERSION);
+  const human=humanPlayer(state);
+  const enemy=keepOnlyOneOpponent(state,[definitionMinion("BG29_611","wall",{attack:100,health:100000,taunt:true,reborn:false})]);
+  human.heroPowerId=null;human.trinketIds=[];human.secretIds=[];enemy.heroPowerId=null;enemy.trinketIds=[];enemy.secretIds=[];
+  human.board=[definitionMinion("s15-BG26_805","bird"),definitionMinion("BG_DEEP_015","reborn",{attack:3,health:1,reborn:true})];
+  human.hand=[definitionMinion("BG32_330","held",{attack:9,health:8})];
+  const result=gameReducer(state,{type:"END_TURN"}),battle=result.lastBattle!;
+  const hand=battle.events.find(e=>e.type==="summon"&&e.summonReason==="inHandStartOfCombat");
+  const reborn=battle.events.find(e=>e.type==="summon"&&e.summonReason==="reborn");
+  assert.ok(hand);assert.equal(hand.minion?.attack,10);
+  assert.ok(reborn);assert.equal(reborn.minion?.attack,getMinionDefinition("BG_DEEP_015").attack+1);
+  const kept=humanPlayer(result).hand.find(c=>c.instanceId==="held");
+  assert.ok(kept?.kind==="minion");assert.equal(kept.attack,9);
+});
+
+test("v107 Humming Bird's modifier is neither doubled by an exact snapshot nor lost when a later bird triggers",()=>{
+  const state=createGame(0x62304,undefined,undefined,S15_V107_ROSTER_VERSION);
+  const human=humanPlayer(state),enemy=keepOnlyOneOpponent(state,[definitionMinion("BG29_611","wall",{attack:100,health:100000,taunt:true,reborn:false})]);
+  human.heroPowerId=null;human.trinketIds=[];human.secretIds=[];enemy.heroPowerId=null;enemy.trinketIds=[];enemy.secretIds=[];
+  human.board=[definitionMinion("s15-BG26_805","first-bird"),definitionMinion("BG29_611","victim",{attack:6,health:11,taunt:false,reborn:false}),definitionMinion("BG31_999","stitch",{attack:0,health:1,taunt:true}),goldenMinion("s15-BG26_805","later-bird")];
+  const result=gameReducer(state,{type:"END_TURN"}),battle=result.lastBattle!;
+  const copy=battle.events.find(e=>e.type==="summon"&&e.summonReason==="stitchedSalvagerCopy");
+  assert.ok(copy);assert.equal(copy.minion?.attack,9);
+});
+
+test("v107 Humming Bird can benefit a ghost's own mixed board without modifying eliminated owner",()=>{
+  const state=createGame(0x62305,undefined,undefined,S15_V107_ROSTER_VERSION);
+  const human=humanPlayer(state);
+  keepOnlyOneOpponent(state,[definitionMinion("BG29_611","unrelated",{attack:1,health:100})]);
+  // Use the existing scheduled pairing's ghost opponent in an odd lobby.
+  const other=state.players[2];other.alive=true;other.health=100;other.board=[definitionMinion("BG29_611","other",{attack:1,health:100})];
+  for(const p of state.players){p.heroPowerId=null;p.trinketIds=[];p.secretIds=[];}
+  human.board=[definitionMinion("BG29_611","human",{attack:1,health:100})];
+  const ghost=state.players[3];ghost.alive=false;ghost.health=0;ghost.eliminatedRound=state.round;
+  ghost.board=[definitionMinion("s15-BG26_805","ghost-bird"),definitionMinion("harvest-golem","ghost-mech")];
+  const before=structuredClone(ghost.board);
+  // Make every eliminated candidate except this one ineligible for ghost pairing.
+  for(const p of state.players.slice(4)){p.eliminatedRound=undefined;p.board=[];}
+  const result=gameReducer(state,{type:"END_TURN"});
+  const events=result.lastRoundBattles.flatMap(b=>b.events);
+  const buff=events.find(e=>e.type==="buff"&&e.actorInstanceId==="ghost-bird"&&e.targetInstanceId==="ghost-mech");
+  assert.ok(buff,"ghost bird buffed its own mech");
+  assert.equal(buff.attackDelta,1);
+  assert.deepEqual(result.players.find(p=>p.id===ghost.id)?.board,before);
 });
