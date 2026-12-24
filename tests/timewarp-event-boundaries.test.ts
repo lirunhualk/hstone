@@ -1033,3 +1033,43 @@ test("v104 eliminated Tidecaller ghost buffs locally without leaking hand or boa
   assert.ok(!log.events.some(e=>e.type==="handBuff"&&e.actorInstanceId==="ghost-tidecaller"));
   assert.deepEqual(next.players[3].board,before.board);assert.deepEqual(next.players[3].hand,before.hand);
 });
+
+test("v105 combat Batty reacts to actual Tavern spell, consumes own shop card once and buffs only other Demon",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x62103,"battlegrounds-36.0.3-247416-s15-mix-v105");
+    const p=human(state);
+    p.board=[minion("s15-BG33_886","rally",{attack:2,health:100}),minion("s15-BG33_884","warlord",{attack:0,health:100}),
+      minion("s15-BG37_173","sanctifier",{attack:0,health:100}),minion("s15-BG31_871","batty",{golden,attack:0,health:100}),
+      minion("s15-BG36_762","recipient",{attack:0,health:100})];
+    p.shop=[minion("BG24_009","food",{attack:7,health:9,poolCopies:1})];
+    state.pool["BG24_009"]=0;
+    p.bloodGemAttack=1;p.bloodGemHealth=1;
+    state.players[1].board=[wall("enemy",{attack:0,health:3})];
+    const before=structuredClone(p.board),next=gameReducer(state,{type:"END_TURN"}),events=battle(next).events;
+    const cast=events.findIndex(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="sanctifier");
+    const buffs=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="batty");
+    assert.ok(cast>=0);assert.equal(buffs.length,1);
+    assert.ok(events.indexOf(buffs[0])>cast);
+    assert.deepEqual([buffs[0].targetInstanceId,buffs[0].attackDelta,buffs[0].healthDelta,buffs[0].retained],
+      ["recipient",golden?14:7,golden?18:9,false]);
+    assert.equal(human(next).shop.length,0);assert.equal(next.pool["BG24_009"],1);
+    assert.deepEqual(human(next).board.map(c=>[c.attack,c.health]),before.map(c=>[c.attack,c.health]));
+  }
+});
+test("v105 eliminated Batty ghost cannot consume a shop or mutate eliminated player",()=>{
+  const state=setup(0x62107,"battlegrounds-36.0.3-247416-s15-mix-v105");
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?10000:0;p.board=i<3?[wall("alive-"+i,{attack:0,health:1})]:[];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;
+  ghost.board=[minion("s15-BG33_886","ghost-rally",{attack:2,health:100}),minion("s15-BG33_884","ghost-warlord",{attack:0,health:100}),
+    minion("s15-BG37_173","ghost-sanctifier",{attack:0,health:100}),minion("s15-BG31_871","ghost-batty",{attack:0,health:100}),
+    minion("s15-BG36_762","ghost-demon",{attack:0,health:100})];
+  ghost.shop=[minion("BG24_009","ghost-food",{attack:7,health:9})];
+  ghost.bloodGemAttack=1;ghost.bloodGemHealth=1;
+  const before=structuredClone(ghost),next=gameReducer(state,{type:"END_TURN"});
+  const log=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id)!;
+  assert.ok(log.events.some(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="ghost-sanctifier"));
+  assert.ok(!log.events.some(e=>e.type==="buff"&&e.actorInstanceId==="ghost-batty"));
+  assert.deepEqual(next.players[3].board,before.board);assert.deepEqual(next.players[3].shop,before.shop);
+});

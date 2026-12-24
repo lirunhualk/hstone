@@ -1,4 +1,4 @@
-import {S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V104_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V105_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3567,4 +3567,82 @@ test("v104 multiple live Tidecallers stack but a held source cannot trigger",()=
   assert.deepEqual(held.players[0].board.map(c=>[c.attack,c.health]),[[before[0][0]+4,before[0][1]]]);
   const handAfter=held.players[0].hand.find(c=>c.definitionId===id)!;
   assert.deepEqual(handAfter,handBefore);
+});
+
+test("v105 Batty Terrorguard adds one exact print, preserves historical pools and triples",()=>{
+  const id="s15-BG31_871";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V104_ROSTER_VERSION),current=createGame(123,undefined,season,S15_V105_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(current.pool,k)),[]);
+    assert.deepEqual(current.spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);
+    assert.deepEqual(restoreSave(current).pool,current.pool);
+    const future=structuredClone(old);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);
+  }
+  for(const copies of [1,3]){
+    let state=eligibleRotationState(id,S15_V105_ROSTER_VERSION);
+    state=refreshOnly(state,id,copies,5);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,copies);state=playMinion(state,id);
+    const c=restoreSave(state).players[0].board.find(m=>m.definitionId===id)!;
+    assert.deepEqual([c.cardId,c.tier,c.tribes,c.attack,c.health,c.golden],
+      [copies===3?"BG31_871_G":"BG31_871",6,["demon"],copies===3?12:6,copies===3?4:2,copies===3]);
+  }
+});
+test("v105 Batty Tavern spell feeds another board Demon exactly once, golden doubles and pool returns",()=>{
+  const id="s15-BG31_871",demon="s15-BG36_762",food="BG24_009",coin="tavern-spell-tavern-coin";
+  for(const copies of [1,3]){
+    let s=eligibleRotationState(id,S15_V105_ROSTER_VERSION);s.players[0].heroPowerId=null;s.players[0].trinketIds=[];
+    s=buyCopies(s,id,copies);s=playMinion(s,id);
+    s=buyCopies(s,demon);s=playMinion(s,demon);
+    s=spellOnly(s,coin,6);s=gameReducer(s,{type:"BUY_TAVERN_SPELL",spellInstanceId:s.players[0].spellShop!.instanceId});
+    s=refreshOnly(s,food,2,6);
+    const source=s.players[0].board.find(c=>c.definitionId===id)!;
+    const recipient=s.players[0].board.find(c=>c.definitionId===demon)!;
+    const prior=structuredClone(s.players[0].board),offer=s.players[0].shop[0];
+    assert.equal(s.players[0].shop.length,2);assert.equal(s.pool[food],0);
+    const card=s.players[0].hand.find(c=>c.definitionId===coin)!;
+    s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId});
+    const after=s.players[0].board.find(c=>c.instanceId===recipient.instanceId)!;
+    const scale=copies===3?2:1;
+    assert.deepEqual([after.attack,after.health],[recipient.attack+offer.attack*scale,recipient.health+offer.health*scale]);
+    assert.deepEqual(s.players[0].board.find(c=>c.instanceId===source.instanceId),prior.find(c=>c.instanceId===source.instanceId));
+    assert.equal(s.players[0].shop.length,1);assert.equal(s.pool[food],1);
+    assert.ok(!s.players[0].hand.some(c=>c.instanceId===card.instanceId));
+    assert.deepEqual(restoreSave(s).players[0].board.map(c=>[c.cardId,c.attack,c.health]),s.players[0].board.map(c=>[c.cardId,c.attack,c.health]));
+  }
+});
+test("v105 Batty requires a different friendly Demon on board, and no food is a no-op",()=>{
+  const id="s15-BG31_871",demon="s15-BG36_762",food="BG24_009",coin="tavern-spell-tavern-coin";
+  for(const situation of ["onlySelf","heldSource","emptyShop"]){
+    let s=eligibleRotationState(id,S15_V105_ROSTER_VERSION);s.players[0].heroPowerId=null;s.players[0].trinketIds=[];
+    s=buyCopies(s,id);if(situation!=="heldSource")s=playMinion(s,id);
+    s=buyCopies(s,demon);if(situation!=="onlySelf")s=playMinion(s,demon);
+    s=spellOnly(s,coin,6);s=gameReducer(s,{type:"BUY_TAVERN_SPELL",spellInstanceId:s.players[0].spellShop!.instanceId});
+    if(situation!=="emptyShop")s=refreshOnly(s,food,1,6);
+    const card=s.players[0].hand.find(c=>c.definitionId===coin)!;
+    const shop=structuredClone(s.players[0].shop),board=structuredClone(s.players[0].board),pool=structuredClone(s.pool);
+    s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId});
+    assert.deepEqual(s.players[0].shop,shop);assert.deepEqual(s.players[0].board,board);assert.deepEqual(s.pool,pool);
+  }
+});
+test("v105 Batty does not consume shop on ordinary Spellcraft or Blood Gem",()=>{
+  const id="s15-BG31_871",demon="s15-BG36_762",food="BG24_009";
+  const defs=[id,demon,"BG27_002","BG20_100"];
+  let s:GameState|undefined;
+  for(let seed=0x54a00;seed<0x54b00;seed++){
+    const candidate=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V105_ROSTER_VERSION);
+    if(defs.every(d=>candidate.pool[d]>0)){s=candidate;break;}
+  }
+  assert.ok(s);s.players[0].heroPowerId=null;s.players[0].trinketIds=[];
+  for(const d of defs){s=buyCopies(s,d);s=playMinion(s,d);}
+  const craft=s.players[0].hand.find(c=>c.definitionId==="generated-slimy-shield")!;
+  const gem=s.players[0].hand.find(c=>c.kind==="bloodGem")!;assert.ok(craft&&gem);
+  s=refreshOnly(s,food,1,6);
+  const target=s.players[0].board.find(c=>c.definitionId===id)!.instanceId;
+  const shop=structuredClone(s.players[0].shop),before=s.players[0].tavernSpellsCast;
+  s=gameReducer(s,{type:"CAST_SPELLCRAFT",cardInstanceId:craft.instanceId,targetInstanceId:target});
+  assert.deepEqual(s.players[0].shop,shop);
+  s=gameReducer(s,{type:"CAST_BLOOD_GEM",cardInstanceId:gem.instanceId,targetInstanceId:target});
+  assert.deepEqual(s.players[0].shop,shop);assert.equal(s.players[0].tavernSpellsCast,before);
 });

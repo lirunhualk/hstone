@@ -1508,3 +1508,23 @@ test("actual spell/engine sequence observes an existing affordable offer before 
     }else assert.equal(cast.offers.length,0);
   }
 });
+
+test("v105 baseline AI recruits Batty Terrorguard with a visible Demon and spends a real spell to feed it",()=>{
+  let fixture=lateRecruit(0x62130,LIVE_ROSTER_VERSION);
+  fixture.player.heroPowerId=null;fixture.player.trinketIds=[];fixture.player.gold=3;
+  fixture.player.board=[minion("s15-BG36_762","recipient")];
+  fixture.player.shop=[minion("s15-BG31_871","batty"),minion("BG24_009","food",{attack:2,health:2})];
+  assert.ok(recruitWith(fixture.state,"late-game-v6").board.some(c=>c.instanceId==="batty"));
+  fixture=lateRecruit(0x62131,LIVE_ROSTER_VERSION);
+  fixture.player.heroPowerId=null;fixture.player.trinketIds=[];fixture.player.gold=0;
+  fixture.player.board=[minion("s15-BG36_762","recipient"),minion("s15-BG31_871","batty")];
+  fixture.player.shop=[minion("BG24_009","food",{attack:9,health:12})];
+  const d=getTavernSpellDefinition("tavern-spell-tavern-coin");
+  fixture.player.hand=[{kind:"tavernSpell",instanceId:"coin",definitionId:d.id,cardId:d.cardId,name:d.name,
+    description:d.description,tier:d.tier,cost:d.cost,target:d.target,spellFamily:"tavern"}];
+  const before=fixture.player.board[0];
+  const recruited=recruitWith(fixture.state,"late-game-v6");
+  assert.ok(!recruited.hand.some(c=>c.instanceId==="coin"));assert.ok(!recruited.shop.some(c=>c.instanceId==="food"));
+  const after=recruited.board.find(c=>c.instanceId==="recipient")!;
+  assert.deepEqual([after.attack,after.health],[before.attack+9,before.health+12]);
+});
