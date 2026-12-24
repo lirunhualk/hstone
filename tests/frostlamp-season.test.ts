@@ -1,4 +1,4 @@
-import {S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V98_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V99_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3175,5 +3175,61 @@ test("v98 Methodical Madness consumes only real Tavern minions, transfers their 
     assert.equal(body.resilient===true,n===2);assert.equal(body.venomous,n===2);assert.equal(body.windfury,n===2);
     assert.ok(!body.cleave&&!body.stealth&&!body.poisonous);
     assert.equal(state.players[0].shop.length,0);assert.equal(state.pool[fodder],poolBefore+n);
+  }
+});
+
+test("v99 Devilish Distractor is the sole added tier-five pool print, ordinary/golden, previous pools preserved",()=>{
+  const id="s15-BG36_762";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V98_ROSTER_VERSION),current=createGame(123,undefined,season,S15_V99_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(current.pool,k)),[]);
+    assert.deepEqual(current.spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(current).pool,current.pool);
+    const future=structuredClone(old);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);
+    current.players[0].shop[0].shopPriceReduction=1;assert.ok(normalizePersistedGameState(current));
+  }
+  for(const n of [1,3]){
+    let s=eligibleRotationState(id,S15_V99_ROSTER_VERSION);
+    s=refreshOnly(s,id,n,4);assert.equal(s.players[0].shop.length,0);
+    s=buyCopies(s,id,n);s=playMinion(s,id);
+    const body=restoreSave(s).players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([body.tier,body.attack,body.health,body.golden],[5,n===3?8:4,n===3?16:8,n===3]);
+  }
+});
+test("v99 targeted real casts on Devilish Distractor grow current and future Tavern minions, not owned allies or other spell targets",()=>{
+  const id="s15-BG36_762",other="BG35_801",spell="tavern-spell-fortify";
+  for(const n of [1,3]){
+    let s=eligibleRotationState(id,S15_V99_ROSTER_VERSION);
+    s.players[0].heroPowerId=null;s.players[0].trinketIds=[];
+    s=buyCopies(s,id,n);s=playMinion(s,id);
+    s=buyCopies(s,other);s=playMinion(s,other);
+    const target=s.players[0].board.find(c=>c.definitionId===id)!,ally=s.players[0].board.find(c=>c.definitionId===other)!;
+    const amount=n===3?2:1;
+    function purchaseCast(defId:string,targetId?:string,withShop=false){
+      s=spellOnly(s,defId,6);const offer=s.players[0].spellShop!;
+      assert.equal(offer.definitionId,defId);
+      s=gameReducer(s,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+      if(withShop)s=refreshOnly(s,other,1,6);
+      const hand=s.players[0].hand.find(c=>c.definitionId===defId)!;
+      const before=s.players[0].shop[0]&&[s.players[0].shop[0].attack,s.players[0].shop[0].health];
+      s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:hand.instanceId,...(targetId?{targetInstanceId:targetId}:{})});
+      return before;
+    }
+    purchaseCast(spell,ally.instanceId);
+    purchaseCast("tavern-spell-tavern-coin");
+    assert.equal(s.players[0].tavernMinionAttackBonus,0);
+    assert.equal(s.players[0].tavernMinionHealthBonus,0);
+    const ownedBefore=s.players[0].board.find(c=>c.instanceId===ally.instanceId)!;
+    const before=purchaseCast(spell,target.instanceId,true)!;
+    assert.deepEqual([s.players[0].shop[0].attack,s.players[0].shop[0].health],[before[0]+amount,before[1]+2*amount]);
+    assert.deepEqual([s.players[0].board.find(c=>c.instanceId===ally.instanceId)!.attack,s.players[0].board.find(c=>c.instanceId===ally.instanceId)!.health],[ownedBefore.attack,ownedBefore.health]);
+    purchaseCast(spell,target.instanceId);
+    s=restoreSave(s);
+    assert.equal(s.players[0].tavernMinionAttackBonus,2*amount);
+    assert.equal(s.players[0].tavernMinionHealthBonus,4*amount);
+    s=refreshOnly(s,other,1,6);
+    const def=getMinionDefinition(other);
+    assert.deepEqual([s.players[0].shop[0].attack,s.players[0].shop[0].health],[def.attack+2*amount,def.health+4*amount]);
   }
 });

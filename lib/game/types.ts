@@ -1362,6 +1362,7 @@ export interface MinionDefinition {
   afterTargetedSpellCast?: AfterTargetedSpellCastEffect;
   /** Permanent Beast army stats per targeted spell cast, doubled when golden. */
   afterTargetedSpellCastBeastArmy?: number;
+  afterTargetedSpellCastTavernBuff?: { attack:number; health:number };
   /** Live aura added to every stat grant made by a Tavern Spell. */
   tavernSpellBuffAura?: TavernSpellBuffAura;
   /** Dynamic stats per Tavern Spell actually cast during this game. */

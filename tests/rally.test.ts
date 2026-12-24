@@ -2583,3 +2583,34 @@ test("v92 ghost Moonbeast's real targeted combat Gem changes only ghost combat c
   assert.deepEqual(next.players[3].board,previous);
   assert.ok(next.players.every(p=>(p.beastArmyAttackBonus??0)===0));
 });
+
+test("v99 Devilish Distractor actual combat targeted Gem grows persistent Tavern once, not owned board",()=>{
+  for(const golden of [false,true]){
+    const state=createGame(5330,undefined,FROSTLAMP_SEASON_ID,"battlegrounds-36.0.3-247416-s15-mix-v99");
+    state.activeTribes=["demon","quilboar","undead","mech","dragon"];
+    const p=humanPlayer(state);
+    p.board=[definitionMinion("s15-BG20_104","bonker",{attack:1,health:1}),definitionMinion("s15-BG36_762","distractor",{golden,attack:1,health:100}),definitionMinion("tabbycat-token","cat",{attack:1,health:100})];
+    keepOnlyOneOpponent(state,[definitionMinion("BG29_611","enemy",{attack:1000,health:1000,taunt:true,reborn:false})]);
+    const next=gameReducer(state,{type:"END_TURN"}),b=next.lastBattle!;
+    const amount=golden?2:1;
+    assert.ok(b.events.some(e=>e.type==="buff"&&e.actorInstanceId==="bonker"&&e.targetInstanceId==="distractor"));
+    assert.equal(humanPlayer(next).tavernMinionAttackBonus,amount);
+    assert.equal(humanPlayer(next).tavernMinionHealthBonus,amount*2);
+    assert.ok(b.events.some(e=>e.type==="trigger"&&e.actorInstanceId==="distractor"&&e.attackDelta===amount&&e.healthDelta===2*amount&&e.permanentEffectImprovement));
+  }
+});
+test("v99 ghost Devilish Distractor cannot write persistent Tavern buffs to eliminated owner",()=>{
+  const state=createGame(5270,undefined,FROSTLAMP_SEASON_ID,"battlegrounds-36.0.3-247416-s15-mix-v99");
+  state.activeTribes=["demon","quilboar","undead","mech","dragon"];
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?100:0;p.gold=0;p.hand=[];p.board=i<3?[definitionMinion("BG29_611","wall-"+i,{attack:0,health:10000,reborn:false})]:[];
+    p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.frozen=false;p.eliminatedRound=undefined;
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=1;
+  ghost.board=[definitionMinion("s15-BG20_104","ghost-bonker",{attack:10,health:1000}),definitionMinion("s15-BG36_762","ghost-distractor",{attack:10,health:1000})];
+  const previous=structuredClone(ghost.board);
+  const next=gameReducer(state,{type:"END_TURN"}),battle=next.lastRoundBattles.find(b=>b.isGhost)!;
+  assert.ok(battle.events.some(e=>e.type==="buff"&&e.actorInstanceId==="ghost-bonker"&&e.targetInstanceId==="ghost-distractor"));
+  assert.deepEqual(next.players[3].board,previous);
+  assert.ok(next.players.every(p=>p.tavernMinionAttackBonus===0&&p.tavernMinionHealthBonus===0));
+});

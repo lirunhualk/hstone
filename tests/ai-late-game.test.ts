@@ -7,7 +7,7 @@ import { S15_AUTO_ASSEMBLER_ID, S15_AUTOMATON_ID } from "../lib/game/s15-rotatio
 import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
 import {S15_GOLDRINN_ID,S15_V73_ROSTER_VERSION} from "../lib/game/s15-rotation-v73.ts";
 import { S15_BOTANIST_ID } from "../lib/game/s15-rotation-v71.ts";
-import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION } from "../lib/game/content.ts";
+import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION, S15_V98_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
   getAiPolicyGeneration,
@@ -581,7 +581,7 @@ test("actual upgrade observer uses own previous completed battle damage and leav
 });
 
 test("actual AI manual refresh pulses close into paid purchases or left-visible outcomes without changing play",()=>{
-  const setup=(strong:boolean,version:typeof LIVE_ROSTER_VERSION|typeof S15_V95_ROSTER_VERSION|typeof S15_V96_ROSTER_VERSION|typeof S15_V97_ROSTER_VERSION)=>{
+  const setup=(strong:boolean,version:typeof LIVE_ROSTER_VERSION|typeof S15_V95_ROSTER_VERSION|typeof S15_V96_ROSTER_VERSION|typeof S15_V97_ROSTER_VERSION|typeof S15_V98_ROSTER_VERSION)=>{
     const {state,player}=lateRecruit(0xac818,version);
     for(const seat of state.players)seat.isHuman=false;
     player.heroPowerId=null;player.trinketIds=[];
@@ -597,7 +597,7 @@ test("actual AI manual refresh pulses close into paid purchases or left-visible 
     state.pool["BG35_123"]=30;
     return state;
   };
-  for(const version of [S15_V95_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V97_ROSTER_VERSION,LIVE_ROSTER_VERSION] as const)for(const strong of [false,true]){
+  for(const version of [S15_V95_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V98_ROSTER_VERSION,LIVE_ROSTER_VERSION] as const)for(const strong of [false,true]){
     const state=setup(strong,version);
     const rows:AiRefreshConversionDiagnostic[]=[];
     const observed=advanceHeadlessGameWithRefreshConversionDiagnostics(state,row=>rows.push(row));
@@ -1273,4 +1273,18 @@ test("v98 baseline AI buys and plays a real Imp-lusionist offer when developing 
   player.shop=[minion("s15-BG36_731","new-imp")];
   const result=recruitWith(state,"late-game-v6");
   assert.ok(result.board.some(c=>c.instanceId==="new-imp"));
+});
+
+test("v99 baseline AI buys Devilish Distractor and casts a real targeted spell to improve the Tavern",()=>{
+  const {state,player}=lateRecruit(0x991,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,1);
+  player.shop=[minion("s15-BG36_762","distractor")];
+  assert.ok(recruitWith(state,"late-game-v6").board.some(c=>c.instanceId==="distractor"));
+  const next=lateRecruit(0x992,LIVE_ROSTER_VERSION);
+  next.player.heroPowerId=null;next.player.trinketIds=[];next.player.gold=0;
+  next.player.board=[minion("s15-BG36_762","distractor"),...plainBodies(2,1)];
+  const d=getTavernSpellDefinition("tavern-spell-fortify");
+  next.player.hand=[{kind:"tavernSpell",definitionId:d.id,instanceId:"buff",cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target}];
+  const out=recruitWith(next.state,"late-game-v6");
+  assert.equal(out.tavernMinionAttackBonus,1);assert.equal(out.tavernMinionHealthBonus,2);
 });
