@@ -11,6 +11,7 @@ import {LIVE_ROSTER_VERSION,type PlayableRosterVersion} from "../lib/game/conten
 import {advanceHeadlessGame,advanceHeadlessGameWithPolicyComparison,type GameState} from "../lib/game/engine.ts";
 import {createAiLateGameBenchmarkGame,aiLateGamePoolIdentity} from "./benchmark-ai-late-game.ts";
 import {assertAiBenchmarkSeedAccess} from "./ai-seed-ledger.ts";
+import {verifyBalancedSeedManifest} from "./verify-balanced-seed-manifest.ts";
 import {assessTieAwareDeployment,competitionRankGroups,type ArmOutcome,type DeploymentSeed} from "./ai-tie-rank-bounds.ts";
 
 const IDS=Array.from({length:8},(_,i)=>"player-"+i);
@@ -61,7 +62,7 @@ function sourceIdentity(){
   for(const file of readdirSync(root,{recursive:true,encoding:"utf8"}).filter(f=>/\.(ts|json)$/.test(f)).sort()){
     hash.update(file).update("\0").update(readFileSync(new URL(file,root)));
   }
-  for(const path of ["benchmark-ai-seven-seat.ts","benchmark-ai-late-game.ts","ai-tie-rank-bounds.ts","ai-seed-ledger.ts"]){
+  for(const path of ["benchmark-ai-seven-seat.ts","benchmark-ai-late-game.ts","ai-tie-rank-bounds.ts","ai-seed-ledger.ts","select-balanced-tribe-seeds.ts","verify-balanced-seed-manifest.ts"]){
     hash.update(path).update("\0").update(readFileSync(new URL(path,import.meta.url)));
   }
   return hash.digest("hex");
@@ -69,17 +70,26 @@ function sourceIdentity(){
 function main(){
   const args=process.argv.slice(2);
   const read=(key:string)=>{const i=args.indexOf(key);if(i<0||i===args.length-1)throw Error("required "+key);return args[i+1];};
-  const startSeed=Number(read("--start-seed")),seeds=Number(read("--seeds"));
   const candidate=read("--candidate");
   if(candidate!=="late-game-v6"&&candidate!=="composition-v5")throw Error("known generation required");
-  if(!Number.isSafeInteger(startSeed)||startSeed<1||!Number.isSafeInteger(seeds)||seeds<1)throw Error("invalid seed schedule");
-  assertAiBenchmarkSeedAccess({startSeed,seeds});
-  const schedule=Array.from({length:seeds},(_,i)=>startSeed+i),rows=[];
+  let schedule:number[],manifestSha256:string|undefined;
+  if(args.includes("--seed-manifest")||args.includes("--manifest-sha256")){
+    if(args.includes("--start-seed")||args.includes("--seeds"))throw Error("choose either locked manifest or contiguous interval");
+    const verified=verifyBalancedSeedManifest(readFileSync(read("--seed-manifest"),"utf8"),read("--manifest-sha256"));
+    schedule=verified.schedule;manifestSha256=verified.manifestSha256;
+  }else{
+    const startSeed=Number(read("--start-seed")),seeds=Number(read("--seeds"));
+    if(!Number.isSafeInteger(startSeed)||startSeed<1||!Number.isSafeInteger(seeds)||seeds<1)throw Error("invalid seed schedule");
+    assertAiBenchmarkSeedAccess({startSeed,seeds});
+    schedule=Array.from({length:seeds},(_,i)=>startSeed+i);
+  }
+  const rows=[];
   for(const seed of schedule){rows.push(runSevenSeatSeed(seed,candidate));console.error("seven-seat "+seed+" complete");}
   const result=assessTieAwareDeployment(rows,schedule);
   console.log(JSON.stringify({method:"actual-seven-seat-substitution-v1",policy:AI_POLICY_VERSION,
     baseline:AI_LIVE_POLICY_GENERATION,candidate,placebo:candidate===AI_LIVE_POLICY_GENERATION,
     rules:aiLateGamePoolIdentity("frostlamp"),sourceSha256:sourceIdentity(),
+    ...(manifestSha256?{manifestSha256}:{}),
     profiles:IDS.map(id=>({id,profile:getAiStrategyProfile(id).id})),schedule,rows,result},null,2));
   if(result.unresolvedSeeds>0)process.exitCode=1;
 }

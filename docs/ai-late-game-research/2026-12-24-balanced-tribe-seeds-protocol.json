@@ -1,0 +1,28 @@
+{
+  "name": "initial-public-tribe-balance-v1",
+  "baseTree": "a23eb97f89dfdb4cce53e11d5dc6aface392711a",
+  "mode": "initialization only; 0 gameplay; not promotion evidence",
+  "requests": [
+    {
+      "blockStart": 100420001,
+      "blockSize": 10000,
+      "salt": "v95-initial-balance-demonstration-dev-v1",
+      "candidateCount": 256,
+      "selectCount": 24
+    },
+    {
+      "blockStart": 100440001,
+      "blockSize": 10000,
+      "salt": "v95-initial-balance-demonstration-validation-v1",
+      "candidateCount": 512,
+      "selectCount": 48
+    }
+  ],
+  "gate": "Unique SHA256 rejection-sampled candidate order; disjoint full blocks; initial public active tribes only; exactly 5 unique standard tribes eligible; choose lexicographically minimizing cumulative marginal error then pair error, tie fixed hash order; all ten selected tribe counts within one of N/2. If fail no sample rerun/tie tuning at this salt. No actual outcome, including init shop/hero, consumed. Entire two blocks retired after demonstration. Future candidate and holdout new envelopes locked before trials.",
+  "sources": {
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "tests/ai-balanced-seed-selection.test.ts": "5c45ca0e6891b4dd50d4e97c6093672851e7ab841cbc6489dd4e0117cfbcc170",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "5781154dd242b8e85c457c7af5eeeba6e890135d5f1d2e9ceb91b8bc9278bf80"
+  }
+}
