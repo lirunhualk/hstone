@@ -1064,6 +1064,8 @@ export type StartOfCombatEffect =
   | StartOfCombatSummonHighestAttackHandTribeEffect
   | StartOfCombatGrowingTribeBuffEffect
   | StartOfCombatStitchedSalvagerEffect
+  | { kind: "castOpeningTavernSpell"; definitionId: string; count: number }
+  | { kind: "damageAllOtherMinions"; amount: number }
   | { kind: "gainStatsAndBonusKeywordPerRepresentedTribe"; attack: number; health: number };
 
 export interface CombatEnchantmentRetentionEffect {

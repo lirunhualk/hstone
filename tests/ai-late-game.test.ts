@@ -975,3 +975,14 @@ test("v80 actual AI recruits all three Rally Gem cards at appropriate stages",()
     assert.ok(next.board.some(c=>c.instanceId==="v80-offer"&&c.definitionId===id));
   }
 });
+
+test("v81 both opening cards are legally bought by baseline AI on a survivable board",()=>{
+  for(const id of ["s15-BG36_245","s15-BG36_620"]){
+    const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+    player.board=plainBodies(3,1).map(c=>({...c,health:10}));
+    player.shop=[minion(id,"v81-offer")];
+    const next=recruitWith(state,"late-game-v6");
+    assert.ok(next.board.some(c=>c.instanceId==="v81-offer"&&c.definitionId===id));
+  }
+});

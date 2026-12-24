@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
 
-import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
 import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { BattleSummary, BoardMinionInstance, GameState, MinionInstance, PlayerState, TavernSpellInstance } from "../lib/game/types.ts";
@@ -240,7 +240,7 @@ test("ghost Timewarp active Deathrattles and damage observers cannot write any p
   assert.deepEqual(next.players[3].board, ghostBoard);
   assert.deepEqual(next.pool, pool);
 });
-for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION] as const) {
+for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION] as const) {
 for (const golden of [false, true]) {
   test(`${version} Goldrinn carries its Beast bonus through hand, purchase, generation and reload (${golden ? "golden" : "normal"})`, () => {
     let state = setup(0x34e0,version);
@@ -456,4 +456,62 @@ test("opening-pressure diagnostic attributes only actual pre-attack unretained o
   const first=changed.events.find(e=>e.type==="buff"&&e.actorInstanceId==="opening")!;
   first.retained=true;
   assert.equal(summarizeOpeningBattleSide(changed,human(state).id,4).statGain,8);
+});
+
+test("v81 Runic Arcanist actually casts two or four upgraded Shiny Rings before attacks",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x8111,S15_V81_ROSTER_VERSION);
+    const source=minion("s15-BG36_245","runic",{golden});
+    const ally=wall("ring-ally",{attack:0,health:100});
+    human(state).board=[source,ally];
+    human(state).tavernSpellAttackBonus=2;human(state).tavernSpellHealthBonus=3;
+    state.players[1].board=[wall("enemy",{attack:0,health:1})];
+    const next=gameReducer(state,{type:"END_TURN"}),events=battle(next).events;
+    const opening=events.slice(0,events.findIndex(e=>e.type==="attack"));
+    const casts=opening.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="runic");
+    assert.equal(casts.length,golden?4:2);
+    const buffs=opening.filter(e=>e.type==="buff"&&e.actorInstanceId==="runic");
+    assert.equal(buffs.length,2*casts.length);
+    assert.ok(buffs.every(e=>e.attackDelta===3&&e.healthDelta===4&&e.retained===false));
+    for(const c of [source,ally])assert.deepEqual([owned(next,c.instanceId).attack,owned(next,c.instanceId).health],[c.attack,c.health]);
+  }
+});
+
+test("v81 Boom-in-a-Box deals independent three-damage pulses to both sides, never self or venomous",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x8112,S15_V81_ROSTER_VERSION);
+    const boom=minion("s15-BG36_620","boom",{golden,venomous:true});
+    const ally=wall("boom-ally",{health:20,attack:0});
+    const shield=wall("shield",{health:20,attack:0,divineShield:true});
+    const enemy=wall("enemy",{health:20,attack:0});
+    // A dead initial opening source must not cast a spell after its death.
+    const dead=minion("s15-BG36_245","dead-runic",{health:3});
+    human(state).board=[boom,ally,shield];state.players[1].board=[enemy,dead];
+    const next=gameReducer(state,{type:"END_TURN"}),events=battle(next).events;
+    const opening=events.slice(0,events.findIndex(e=>e.type==="attack"));
+    const damage=opening.filter(e=>e.type==="damage"&&e.actorInstanceId==="boom");
+    assert.equal(damage.filter(e=>e.targetInstanceId==="boom").length,0);
+    for(const id of ["boom-ally","enemy"])assert.equal(damage.filter(e=>e.targetInstanceId===id).length,golden?2:1);
+    assert.equal(damage.filter(e=>e.targetInstanceId==="shield").length,golden?1:0);
+    assert.equal(opening.filter(e=>e.type==="shieldBroken"&&e.targetInstanceId==="shield").length,1);
+    assert.ok(damage.every(e=>e.amount===3));
+    assert.equal(opening.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="dead-runic").length,0);
+    assert.ok(opening.some(e=>e.type==="death"&&e.targetInstanceId==="dead-runic"||e.type==="death"&&e.actorInstanceId==="dead-runic"));
+    assert.equal(owned(next,"boom").health,boom.health);
+    assert.equal(owned(next,"boom-ally").health,ally.health);
+    assert.equal(owned(next,"shield").divineShield,true);
+  }
+});
+
+test("v81 golden Boom resolves a real deathrattle summon between separate opening damage pulses",()=>{
+  const state=setup(0x8113,S15_V81_ROSTER_VERSION);
+  human(state).board=[minion("s15-BG36_620","boom",{golden:true}),wall("ally")];
+  state.players[1].board=[minion("harvest-golem","golem",{health:3}),wall("enemy")];
+  const next=gameReducer(state,{type:"END_TURN"}),events=battle(next).events;
+  const opening=events.slice(0,events.findIndex(e=>e.type==="attack"));
+  const death=opening.findIndex(e=>e.type==="death"&&e.actorInstanceId==="golem");
+  const summon=opening.findIndex(e=>e.type==="summon"&&e.actorInstanceId==="golem");
+  assert.ok(death>=0&&summon>death);
+  const generated=opening[summon].minion!.instanceId;
+  assert.ok(opening.slice(summon+1).some(e=>e.type==="damage"&&e.actorInstanceId==="boom"&&e.targetInstanceId===generated&&e.amount===3));
 });

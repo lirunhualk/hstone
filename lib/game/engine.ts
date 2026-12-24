@@ -30,6 +30,7 @@ import { S15_V75_ROSTER_VERSION } from "./s15-rotation-v75.ts";
 import { S15_V76_ROSTER_VERSION } from "./s15-rotation-v76.ts";
 import { countS15DistinctBonusKeywords, S15_RANDOM_BONUS_KEYWORDS } from "./s15-bonus-keywords.ts";
 import { S15_V80_ROSTER_VERSION } from "./s15-rotation-v80.ts";
+import { S15_V81_ROSTER_VERSION } from "./s15-rotation-v81.ts";
 import { S15_V79_ROSTER_VERSION } from "./s15-rotation-v79.ts";
 import { S15_V78_ROSTER_VERSION } from "./s15-rotation-v78.ts";
 import { S15_V77_ROSTER_VERSION } from "./s15-rotation-v77.ts";
@@ -3300,7 +3301,7 @@ function applyOfficialTrinketOnAcquire(
       addGeneratedMinionCopyToHand(
         state,
         player,
-        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION)))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
+        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||state.contentVersion===S15_V81_ROSTER_VERSION)))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
       );
       addGeneratedMinionCopyToHand(state, player, "BGS_004");
       break;
@@ -10871,7 +10872,7 @@ function resolveTimewarpRecruitDeathrattle(state: GameState, player: PlayerState
     player.beastArmyAttackBonus = (player.beastArmyAttackBonus ?? 0) + amount;
     player.beastArmyHealthBonus = (player.beastArmyHealthBonus ?? 0) + amount;
     // New-version army bonus is applied on acquisition, not to unowned shop cards.
-    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION))))
+    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||state.contentVersion===S15_V81_ROSTER_VERSION))))
       ? [...player.board,...player.hand.filter((card):card is BoardMinionInstance=>card.kind==="minion")]
       : ownedMinionCards(player);
     buffMinions(targets.filter((m) => minionHasTribe(m, "beast")), amount, amount, player.board, player);
@@ -12062,9 +12063,9 @@ function resolveTriples(
         definitionHasTribe(definition, "undead")
           ? player.undeadArmyHealthBonus
           : 0;
-      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION)))) && definitionHasTribe(definition,"beast")
+      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||state.contentVersion===S15_V81_ROSTER_VERSION)))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyAttackBonus??0:0;
-      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION)))) && definitionHasTribe(definition,"beast")
+      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||state.contentVersion===S15_V81_ROSTER_VERSION)))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyHealthBonus??0:0;
       const beetleAttack =
         definitionId === BEETLE_TOKEN_DEFINITION_ID
@@ -19439,6 +19440,20 @@ function baseMinionScore(
             minionHasTribe(target, retention.tribe)),
       ).length;
       score += eligibleAllies * (minion.golden ? 4 : 2);
+    }
+    // New printed effects only. Avoid assuming the opponent's hidden warband.
+    for (const effect of definition.startOfCombat ?? []) {
+      if (effect.kind === "castOpeningTavernSpell") {
+        score += Math.max(1, projectedBoard.length) * effect.count * (minion.golden ? 2 : 1) * 0.9;
+      } else if (effect.kind === "damageAllOtherMinions") {
+        const pulses = minion.golden ? 2 : 1;
+        for (const ally of projectedBoard) {
+          if (ally.instanceId === minion.instanceId) continue;
+          const damage = Math.max(0, pulses - (ally.divineShield ? 1 : 0)) * effect.amount;
+          score -= (ally.divineShield ? 1 : 0) + Math.min(damage, ally.health) * 0.35;
+          if (damage >= ally.health && !(getMinionDefinition(ally.definitionId).deathrattle?.length || ally.reborn)) score -= 2;
+        }
+      }
     }
     const growingStartOfCombat = definition.startOfCombat?.find(
       (effect) => effect.kind === "growingTribeBuff",
@@ -28215,7 +28230,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION)))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
+    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||context.state.contentVersion===S15_V81_ROSTER_VERSION)))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {
@@ -29048,7 +29063,7 @@ function resolveTimewarpDeathrattle(context: CombatContext, death: DeadMinion, c
       observeDirectCombatStatGain(context, ownerId, target, amount, amount);
       pushBattleEvent(context.events, { type: "buff", actorPlayerId: ownerId, actorInstanceId: source.instanceId,
         targetPlayerId: ownerId, targetInstanceId: target.instanceId, attackDelta: amount, healthDelta: amount,
-        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION)))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
+        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||context.state.contentVersion===S15_V81_ROSTER_VERSION)))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
     }
     const owner = persistentCombatOwner(context, ownerId);
     if (owner) {
@@ -29090,10 +29105,14 @@ function resolveTimewarpDeathrattle(context: CombatContext, death: DeadMinion, c
 function applyStartOfCombatEffects(
   context: CombatContext,
   ownerId: PlayerId,
+  openingSources?: readonly MinionInstance[],
 ): void {
   const board = context.boards[ownerId];
-  for (const source of [...board]) {
+  for (const source of openingSources ?? [...board]) {
     for (const component of minionEffectSources(source)) {
+      // A preceding opening damage pulse may have removed an initial source.
+      if (context.state.contentVersion === S15_V81_ROSTER_VERSION &&
+          !board.some(card => card.instanceId === source.instanceId && card.health > 0)) break;
       resolveTimewarpCombatStart(context, ownerId, source, component);
       const effects =
         getMinionDefinition(component.definitionId).startOfCombat ?? [];
@@ -29109,6 +29128,31 @@ function applyStartOfCombatEffects(
       });
       const scale = component.golden ? 2 : 1;
       for (const effect of effects) {
+        if (effect.kind === "castOpeningTavernSpell") {
+          for (let cast = 0; cast < effect.count * scale; cast += 1) {
+            resolveCombatCastTavernSpell(
+              context, ownerId, source, component,
+              { kind: "castTavernSpell", definitionId: effect.definitionId }, "战斗开始效果",
+            );
+          }
+          continue;
+        }
+        if (effect.kind === "damageAllOtherMinions") {
+          for (let pulse = 0; pulse < scale; pulse += 1) {
+            const observations: CombatDamageObservation[] = [];
+            for (const targetOwnerId of context.playerIds) {
+              for (const target of [...context.boards[targetOwnerId]]) {
+                if (targetOwnerId === ownerId && target.instanceId === source.instanceId) continue;
+                const observation = dealCombatDamage(context, ownerId, source, targetOwnerId,
+                  target, effect.amount, false, true, false);
+                if (observation) observations.push(observation);
+              }
+            }
+            triggerDeferredDamageObservers(context, observations);
+            resolveCombatDeaths(context);
+          }
+          continue;
+        }
         if (effect.kind === "destroyNeighborsForStitchedSalvager") {
           const sourceIndex = board.findIndex(
             (minion) =>
@@ -38627,8 +38671,12 @@ function simulateBattle(
   summonPendingBeetles(context, playerB.id);
   applyStartOfCombatTrinkets(context, playerA.id);
   applyStartOfCombatTrinkets(context, playerB.id);
+  // Freeze both sides' physical opening sources before the first side acts.
+  // Fresh summons from opening damage are not themselves opening sources.
+  const openingSourcesB = state.contentVersion === S15_V81_ROSTER_VERSION
+    ? [...boardB] : undefined;
   applyStartOfCombatEffects(context, playerA.id);
-  applyStartOfCombatEffects(context, playerB.id);
+  applyStartOfCombatEffects(context, playerB.id, openingSourcesB);
   summonPendingStartOfCombatHandMinions(context, playerA.id);
   summonPendingStartOfCombatHandMinions(context, playerB.id);
   resolveInHandStartOfCombatMinions(context, playerA, false);
