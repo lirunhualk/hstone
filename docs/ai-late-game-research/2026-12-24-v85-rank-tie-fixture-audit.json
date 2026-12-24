@@ -1,0 +1,466 @@
+{
+  "scope": "Historical regression fixture only; no new evaluation, no updated v85 gate, no promotion",
+  "sourceSha256": "5cf773bb12019fb5e37d5e7b80b9b9058b03786b5540d1c00aaa522ac5f21938",
+  "evaluatorSha256": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+  "auditSha256": "64f98a7693ec7456d7f636ea978a118c48f868375ce3d217ec18f815ff19c660",
+  "originalDevGatePass": false,
+  "identicalNoChangePairs": 15,
+  "allEightSeatScreen": {
+    "protocol": "competition-rank-slot-bounds-v1",
+    "method": "mirrored-screen-only",
+    "evaluatedSeats": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "promotionEligible": false,
+    "games": {
+      "finished": 48,
+      "truncated": 0,
+      "tiedFinished": 35,
+      "top4CutoffTies": 5,
+      "actualChanges": 20
+    },
+    "validSeeds": 24,
+    "unresolvedSeeds": 0,
+    "metrics": {
+      "rank": {
+        "seeds": 24,
+        "lower": 0.03125,
+        "midrank": 0.078125,
+        "upper": 0.125,
+        "approximateSampling95": [
+          -0.10168006838074725,
+          0.27247267003006725
+        ]
+      },
+      "top4": {
+        "seeds": 24,
+        "lower": -0.020833333333333332,
+        "midrank": -0.01388888888888889,
+        "upper": -0.010416666666666666,
+        "approximateSampling95": [
+          -0.04907219972133175,
+          0.010000000000000014
+        ]
+      },
+      "win": {
+        "seeds": 24,
+        "lower": 0,
+        "midrank": 0,
+        "upper": 0,
+        "approximateSampling95": [
+          -0.04171157000717868,
+          0.04171157000717868
+        ]
+      }
+    }
+  },
+  "sevenSeatScreenNotDeployment": {
+    "protocol": "competition-rank-slot-bounds-v1",
+    "method": "mirrored-screen-only",
+    "evaluatedSeats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "promotionEligible": false,
+    "games": {
+      "finished": 48,
+      "truncated": 0,
+      "tiedFinished": 35,
+      "top4CutoffTies": 5,
+      "actualChanges": 20
+    },
+    "validSeeds": 24,
+    "unresolvedSeeds": 0,
+    "metrics": {
+      "rank": {
+        "seeds": 24,
+        "lower": 0.023809523809523805,
+        "midrank": 0.08035714285714286,
+        "upper": 0.13690476190476195,
+        "approximateSampling95": [
+          -0.12662302483212237,
+          0.30917820761424547
+        ]
+      },
+      "top4": {
+        "seeds": 24,
+        "lower": -0.023809523809523808,
+        "midrank": -0.017857142857142856,
+        "upper": -0.011904761904761904,
+        "approximateSampling95": [
+          -0.056082513967236285,
+          0.011428571428571413
+        ]
+      },
+      "win": {
+        "seeds": 24,
+        "lower": 0,
+        "midrank": 0,
+        "upper": 0,
+        "approximateSampling95": [
+          -0.04767036572248992,
+          0.04767036572248992
+        ]
+      }
+    }
+  },
+  "byProfile": {
+    "balanced": {
+      "protocol": "competition-rank-slot-bounds-v1",
+      "method": "mirrored-screen-only",
+      "evaluatedSeats": [
+        0,
+        1
+      ],
+      "promotionEligible": false,
+      "games": {
+        "finished": 48,
+        "truncated": 0,
+        "tiedFinished": 35,
+        "top4CutoffTies": 5,
+        "actualChanges": 20
+      },
+      "validSeeds": 24,
+      "unresolvedSeeds": 0,
+      "metrics": {
+        "rank": {
+          "seeds": 24,
+          "lower": -0.10416666666666667,
+          "midrank": 0.03125,
+          "upper": 0.16666666666666666,
+          "approximateSampling95": [
+            -0.31668428457799497,
+            0.39257759777065404
+          ]
+        },
+        "top4": {
+          "seeds": 24,
+          "lower": 0,
+          "midrank": 0.006944444444444443,
+          "upper": 0.020833333333333332,
+          "approximateSampling95": [
+            -0.058989068012026906,
+            0.06166666666666669
+          ]
+        },
+        "win": {
+          "seeds": 24,
+          "lower": 0,
+          "midrank": 0,
+          "upper": 0,
+          "approximateSampling95": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "deathrattle": {
+      "protocol": "competition-rank-slot-bounds-v1",
+      "method": "mirrored-screen-only",
+      "evaluatedSeats": [
+        7
+      ],
+      "promotionEligible": false,
+      "games": {
+        "finished": 48,
+        "truncated": 0,
+        "tiedFinished": 35,
+        "top4CutoffTies": 5,
+        "actualChanges": 20
+      },
+      "validSeeds": 24,
+      "unresolvedSeeds": 0,
+      "metrics": {
+        "rank": {
+          "seeds": 24,
+          "lower": 0.041666666666666664,
+          "midrank": 0.125,
+          "upper": 0.20833333333333334,
+          "approximateSampling95": [
+            -0.553850301132907,
+            0.7860548908916721
+          ]
+        },
+        "top4": {
+          "seeds": 24,
+          "lower": -0.041666666666666664,
+          "midrank": -0.041666666666666664,
+          "upper": -0.041666666666666664,
+          "approximateSampling95": [
+            -0.12333333333333338,
+            0.040000000000000056
+          ]
+        },
+        "win": {
+          "seeds": 24,
+          "lower": 0,
+          "midrank": 0,
+          "upper": 0,
+          "approximateSampling95": [
+            -0.11797813602405381,
+            0.11797813602405381
+          ]
+        }
+      }
+    },
+    "economy": {
+      "protocol": "competition-rank-slot-bounds-v1",
+      "method": "mirrored-screen-only",
+      "evaluatedSeats": [
+        6
+      ],
+      "promotionEligible": false,
+      "games": {
+        "finished": 48,
+        "truncated": 0,
+        "tiedFinished": 35,
+        "top4CutoffTies": 5,
+        "actualChanges": 20
+      },
+      "validSeeds": 24,
+      "unresolvedSeeds": 0,
+      "metrics": {
+        "rank": {
+          "seeds": 24,
+          "lower": 0,
+          "midrank": 0.020833333333333332,
+          "upper": 0.041666666666666664,
+          "approximateSampling95": [
+            -0.6130323773277998,
+            0.6253803108086277
+          ]
+        },
+        "top4": {
+          "seeds": 24,
+          "lower": -0.041666666666666664,
+          "midrank": -0.041666666666666664,
+          "upper": -0.041666666666666664,
+          "approximateSampling95": [
+            -0.12333333333333335,
+            0.04000000000000003
+          ]
+        },
+        "win": {
+          "seeds": 24,
+          "lower": 0.041666666666666664,
+          "midrank": 0.041666666666666664,
+          "upper": 0.041666666666666664,
+          "approximateSampling95": [
+            -0.10181951742140016,
+            0.18515285075473348
+          ]
+        }
+      }
+    },
+    "magnetic": {
+      "protocol": "competition-rank-slot-bounds-v1",
+      "method": "mirrored-screen-only",
+      "evaluatedSeats": [
+        2
+      ],
+      "promotionEligible": false,
+      "games": {
+        "finished": 48,
+        "truncated": 0,
+        "tiedFinished": 35,
+        "top4CutoffTies": 5,
+        "actualChanges": 20
+      },
+      "validSeeds": 24,
+      "unresolvedSeeds": 0,
+      "metrics": {
+        "rank": {
+          "seeds": 24,
+          "lower": -0.08333333333333333,
+          "midrank": -0.041666666666666664,
+          "upper": 0,
+          "approximateSampling95": [
+            -0.3168187909901178,
+            0.1668462800287147
+          ]
+        },
+        "top4": {
+          "seeds": 24,
+          "lower": 0,
+          "midrank": 0,
+          "upper": 0,
+          "approximateSampling95": [
+            0,
+            0
+          ]
+        },
+        "win": {
+          "seeds": 24,
+          "lower": -0.041666666666666664,
+          "midrank": -0.041666666666666664,
+          "upper": -0.041666666666666664,
+          "approximateSampling95": [
+            -0.12333333333333338,
+            0.040000000000000056
+          ]
+        }
+      }
+    },
+    "powerLevel": {
+      "protocol": "competition-rank-slot-bounds-v1",
+      "method": "mirrored-screen-only",
+      "evaluatedSeats": [
+        5
+      ],
+      "promotionEligible": false,
+      "games": {
+        "finished": 48,
+        "truncated": 0,
+        "tiedFinished": 35,
+        "top4CutoffTies": 5,
+        "actualChanges": 20
+      },
+      "validSeeds": 24,
+      "unresolvedSeeds": 0,
+      "metrics": {
+        "rank": {
+          "seeds": 24,
+          "lower": 0.041666666666666664,
+          "midrank": 0.10416666666666667,
+          "upper": 0.16666666666666666,
+          "approximateSampling95": [
+            -0.178392339473902,
+            0.39257759777065404
+          ]
+        },
+        "top4": {
+          "seeds": 24,
+          "lower": 0,
+          "midrank": 0,
+          "upper": 0,
+          "approximateSampling95": [
+            0,
+            0
+          ]
+        },
+        "win": {
+          "seeds": 24,
+          "lower": -0.041666666666666664,
+          "midrank": -0.041666666666666664,
+          "upper": -0.041666666666666664,
+          "approximateSampling95": [
+            -0.18515285075473348,
+            0.10181951742140016
+          ]
+        }
+      }
+    },
+    "tempo": {
+      "protocol": "competition-rank-slot-bounds-v1",
+      "method": "mirrored-screen-only",
+      "evaluatedSeats": [
+        3
+      ],
+      "promotionEligible": false,
+      "games": {
+        "finished": 48,
+        "truncated": 0,
+        "tiedFinished": 35,
+        "top4CutoffTies": 5,
+        "actualChanges": 20
+      },
+      "validSeeds": 24,
+      "unresolvedSeeds": 0,
+      "metrics": {
+        "rank": {
+          "seeds": 24,
+          "lower": -0.08333333333333333,
+          "midrank": 0.08333333333333333,
+          "upper": 0.25,
+          "approximateSampling95": [
+            -0.4731375700922083,
+            0.6277143311313842
+          ]
+        },
+        "top4": {
+          "seeds": 24,
+          "lower": -0.041666666666666664,
+          "midrank": -0.013888888888888886,
+          "upper": 0,
+          "approximateSampling95": [
+            -0.12333333333333338,
+            0.11797813602405381
+          ]
+        },
+        "win": {
+          "seeds": 24,
+          "lower": 0.041666666666666664,
+          "midrank": 0.041666666666666664,
+          "upper": 0.041666666666666664,
+          "approximateSampling95": [
+            -0.04000000000000004,
+            0.12333333333333338
+          ]
+        }
+      }
+    },
+    "triple": {
+      "protocol": "competition-rank-slot-bounds-v1",
+      "method": "mirrored-screen-only",
+      "evaluatedSeats": [
+        4
+      ],
+      "promotionEligible": false,
+      "games": {
+        "finished": 48,
+        "truncated": 0,
+        "tiedFinished": 35,
+        "top4CutoffTies": 5,
+        "actualChanges": 20
+      },
+      "validSeeds": 24,
+      "unresolvedSeeds": 0,
+      "metrics": {
+        "rank": {
+          "seeds": 24,
+          "lower": 0.125,
+          "midrank": 0.2708333333333333,
+          "upper": 0.4166666666666667,
+          "approximateSampling95": [
+            -0.3054585522642003,
+            0.7881885400677612
+          ]
+        },
+        "top4": {
+          "seeds": 24,
+          "lower": -0.041666666666666664,
+          "midrank": -0.02777777777777778,
+          "upper": 0,
+          "approximateSampling95": [
+            -0.12333333333333338,
+            0.11797813602405381
+          ]
+        },
+        "win": {
+          "seeds": 24,
+          "lower": 0,
+          "midrank": 0,
+          "upper": 0,
+          "approximateSampling95": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "promotionEligible": false
+}
