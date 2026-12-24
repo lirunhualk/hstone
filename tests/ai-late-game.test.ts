@@ -1387,3 +1387,12 @@ test("actual full-hand Golden Rescue Bot loses one guaranteed Repair Job; cast-f
   t=gameTransition(t.state,{type:"PLAY_HAND_CARD",cardInstanceId:"golden-rescue"});
   assert.equal(t.accepted,true);assert.equal(t.state.players[0].hand.filter(c=>c.definitionId===repair).length,2);
 });
+
+test("v101 baseline AI uses visible Rally composition to buy Bloodsnout",()=>{
+  const {state,player}=lateRecruit(0x57103,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.tavernTier=6;
+  player.board=[minion("s15-BG20_104","bonker"),minion("s15-BG33_883","vine")];
+  player.shop=[minion("s15-BG33_884","bloodsnout")];
+  const next=recruitWith(state,"late-game-v6");
+  assert.ok(next.board.some(c=>c.instanceId==="bloodsnout"));
+});

@@ -1,4 +1,4 @@
-import {S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V100_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V101_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3251,5 +3251,25 @@ test("v100 Trapped Clapper is the sole added tier-three pool print, ordinary and
     s=buyCopies(s,id,n);s=playMinion(s,id);
     const body=restoreSave(s).players[0].board.find(c=>c.definitionId===id)!;
     assert.deepEqual([body.tier,body.attack,body.health,body.golden],[3,n===3?4:2,n===3?4:2,n===3]);
+  }
+});
+
+test("v101 Bloodsnout is an additive six-star Quilboar with golden and historical compatibility",()=>{
+  const id="s15-BG33_884";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(2,undefined,season,S15_V100_ROSTER_VERSION),next=createGame(2,undefined,season,S15_V101_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(next.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(next.pool,k)),[]);
+    assert.deepEqual(next.spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(next).pool,next.pool);
+    const future=structuredClone(old);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);
+    next.players[0].shop[0].shopPriceReduction=1;assert.ok(normalizePersistedGameState(next));
+  }
+  for(const n of [1,3]){
+    let s=eligibleRotationState(id,S15_V101_ROSTER_VERSION);
+    s=refreshOnly(s,id,n,5);assert.equal(s.players[0].shop.length,0);
+    s=buyCopies(s,id,n);s=playMinion(s,id);
+    const body=restoreSave(s).players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([body.tier,body.attack,body.health,body.golden],[6,n===3?10:5,n===3?10:5,n===3]);
   }
 });

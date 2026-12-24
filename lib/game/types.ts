@@ -436,7 +436,13 @@ export interface BuffFriendlyAttackerEffect {
   goldenMode?: "doubleStats";
 }
 
+export interface PlayBloodGemsOnRallyAttackEffect {
+  kind: "playBloodGemsOnRallyAttack";
+  count: number;
+}
+
 export type FriendlyAttackTriggerEffect =
+  | PlayBloodGemsOnRallyAttackEffect
   | BuffFriendlyAttackerEffect
   | CastTavernSpellEffect;
 

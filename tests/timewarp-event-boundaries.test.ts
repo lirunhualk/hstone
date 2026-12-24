@@ -845,3 +845,56 @@ test("v90 purchased Goldrinn's Blessing survives reload and applies exactly once
   const definition=getMinionDefinition(triple.definitionId);
   assert.deepEqual([triple.attack,triple.health],[definition.attack*2+2,definition.health*2+2]);
 });
+
+test("v101 Bloodsnout observes each actual Rally attack, not extra Rally repetitions, with normal/golden temporary Gems",()=>{
+  for(const golden of [false,true]) for(const extra of [false,true]){
+    const state=setup(0x57101,"battlegrounds-36.0.3-247416-s15-mix-v101");
+    const p=human(state);
+    const attacker=minion("s15-BG20_104","rally-attacker",{attack:2,health:40});
+    const watcher=minion("s15-BG33_884","bloodsnout",{golden,attack:0,health:1000});
+    const other=extra?minion("BG34_Giant_376","other",{attack:0,health:1000}):wall("other",{attack:0,health:1000});
+    p.board=[attacker,watcher,other];p.bloodGemAttack=2;p.bloodGemHealth=3;
+    state.players[1].board=[wall("enemy",{attack:0,health:20})];
+    const next=gameReducer(state,{type:"END_TURN"});
+    const events=battle(next).events;
+    const count=(golden?6:3);
+    const pulses=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="bloodsnout");
+    assert.equal(pulses.length,2*3*count);
+    for(const c of p.board){
+      assert.equal(pulses.filter(e=>e.targetInstanceId===c.instanceId).length,2*count);
+      assert.deepEqual([owned(next,c.instanceId).attack,owned(next,c.instanceId).health,owned(next,c.instanceId).bloodGemAttack],[c.attack,c.health,0]);
+    }
+    assert.ok(pulses.every(e=>e.attackDelta===2&&e.healthDelta===3&&e.retained===false));
+    assert.equal(events.filter(e=>e.type==="attack"&&e.actorInstanceId==="rally-attacker").length,2);
+  }
+});
+
+test("v101 Bloodsnout does not respond to a non-Rally attack",()=>{
+  const state=setup(0x57102,"battlegrounds-36.0.3-247416-s15-mix-v101");
+  human(state).board=[wall("ordinary",{attack:2,health:10}),minion("s15-BG33_884","bloodsnout",{attack:0,health:10})];
+  state.players[1].board=[wall("enemy",{attack:0,health:1})];
+  const next=gameReducer(state,{type:"END_TURN"});
+  assert.equal(battle(next).events.filter(e=>e.actorInstanceId==="bloodsnout"&&e.type==="buff").length,0);
+});
+
+test("v101 enemy Rally attacks do not trigger a friendly Bloodsnout, and ghost pulses never persist",()=>{
+  const state=setup(0x57104,"battlegrounds-36.0.3-247416-s15-mix-v101");
+  human(state).board=[wall("ordinary",{attack:1,health:3}),minion("s15-BG33_884","bloodsnout",{attack:0,health:6})];
+  state.players[1].board=[minion("s15-BG33_886","enemy-rally",{attack:20,health:20})];
+  const next=gameReducer(state,{type:"END_TURN"});
+  assert.ok(battle(next).events.some(e=>e.type==="attack"&&e.actorInstanceId==="enemy-rally"));
+  assert.equal(battle(next).events.filter(e=>e.actorInstanceId==="bloodsnout"&&e.type==="buff").length,0);
+  const ghostState=setup(0x57105,"battlegrounds-36.0.3-247416-s15-mix-v101");
+  for(const [i,p] of ghostState.players.entries()){
+    p.alive=i<3;p.health=i<3?10000:0;p.board=i<3?[wall("alive-"+i,{attack:0,health:1})]:[];
+  }
+  const ghost=ghostState.players[3];ghost.eliminatedRound=0;
+  ghost.board=[minion("s15-BG33_886","ghost-rally",{attack:2,health:1000}),minion("s15-BG33_884","ghost-warlord",{attack:0,health:1000})];
+  ghost.bloodGemAttack=2;ghost.bloodGemHealth=3;
+  const before=structuredClone(ghost.board);
+  const ghostNext=gameReducer(ghostState,{type:"END_TURN"});
+  const ghostBattle=ghostNext.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id)!;
+  const pulses=ghostBattle.events.filter(e=>e.type==="buff"&&e.actorInstanceId==="ghost-warlord");
+  assert.equal(pulses.length,6);assert.ok(pulses.every(e=>!e.retained));
+  assert.deepEqual(ghostNext.players[3].board,before);
+});
