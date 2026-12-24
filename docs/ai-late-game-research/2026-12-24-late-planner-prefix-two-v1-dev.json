@@ -1,0 +1,5245 @@
+{
+  "method": "late-planner-prefix-two-v1",
+  "policy": "late-game-v6-slot-tier",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v89",
+    "poolHash": "ca55068cf14c8a3705375f6e922c08d98a4f58bcd2268b3c0f58c9dad91bc4ab",
+    "initialHealth": 40
+  },
+  "sourceSha256": "9d302146589fc052dad900476e54e94ea001f27882ff3fd4865c265e94683791",
+  "profiles": [
+    {
+      "seat": 0,
+      "profile": "balanced"
+    },
+    {
+      "seat": 1,
+      "profile": "balanced"
+    },
+    {
+      "seat": 2,
+      "profile": "magnetic"
+    },
+    {
+      "seat": 3,
+      "profile": "tempo"
+    },
+    {
+      "seat": 4,
+      "profile": "triple"
+    },
+    {
+      "seat": 5,
+      "profile": "powerLevel"
+    },
+    {
+      "seat": 6,
+      "profile": "economy"
+    },
+    {
+      "seat": 7,
+      "profile": "deathrattle"
+    }
+  ],
+  "shards": [
+    {
+      "startSeed": 100080001,
+      "seeds": 4,
+      "sha256": "48b35a9bbe478b01612bcba5e11004ebc97ecc3c381588e4b42250e4160da453"
+    },
+    {
+      "startSeed": 100080005,
+      "seeds": 4,
+      "sha256": "c203007a14d21cc304a5fcc4cc9a37d6190f34c1fc507c4d11db5726314312fe"
+    }
+  ],
+  "schedule": [
+    100080001,
+    100080002,
+    100080003,
+    100080004,
+    100080005,
+    100080006,
+    100080007,
+    100080008
+  ],
+  "rows": [
+    {
+      "seed": 100080001,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          4,
+          3,
+          8,
+          2,
+          6,
+          5,
+          6,
+          1
+        ],
+        "steps": 32,
+        "trajectorySha256": "8d71ee9370a4298b6e972cf0ba47079ff2fcb5bfb6dfe1cad838965abd49acd8",
+        "traces": [],
+        "failure": null,
+        "prefixActions": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            7,
+            2,
+            8,
+            4,
+            5,
+            3,
+            5,
+            1
+          ],
+          "steps": 34,
+          "trajectorySha256": "3d6add1c9b6ac94d5c7b7a09ca3481c293a6f7b80e6e4a32ac3a4318eb099fa9",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 15,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "BUY_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "BUY_MINION",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 11,
+          "actualChanges": 7,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            4,
+            3,
+            8,
+            2,
+            6,
+            5,
+            6,
+            1
+          ],
+          "steps": 32,
+          "trajectorySha256": "34894a33f5c414706d3bae730801bef8464e9686d15c178310fe0ae36630e5f9",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 2,
+          "actualChanges": 1,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            3,
+            4,
+            8,
+            2,
+            6,
+            5,
+            6,
+            1
+          ],
+          "steps": 36,
+          "trajectorySha256": "2f4a3297b63b94066fdb112e5aaff0e9b95e12397d5e1f413005c7b60bb71a83",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 18,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 20,
+          "actualChanges": 7,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            4,
+            3,
+            8,
+            2,
+            6,
+            5,
+            6,
+            1
+          ],
+          "steps": 32,
+          "trajectorySha256": "0c5552ae677b3afeaf91628c905e4702bb4fb7e13ee1ef3dd55b3001e423742b",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "BUY_MINION",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 5,
+          "actualChanges": 1,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            4,
+            3,
+            8,
+            2,
+            6,
+            5,
+            6,
+            1
+          ],
+          "steps": 36,
+          "trajectorySha256": "88d123cdf5ba42781c5d454bc55e0490425b126c54718b35be169bc5b244dce6",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "PLAY_HAND_CARD",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 4,
+          "actualChanges": 2,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            3,
+            4,
+            8,
+            2,
+            6,
+            5,
+            7,
+            1
+          ],
+          "steps": 42,
+          "trajectorySha256": "e43fb76de72140a360bb70915eae3ebfbaff4349829d3d7ade704379e200e0ec",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 6,
+          "actualChanges": 2,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            8,
+            3,
+            6,
+            5,
+            6,
+            1
+          ],
+          "steps": 30,
+          "trajectorySha256": "31fe7611442c47d643f71e4425fd3da0e015c4134f0b144effb7d7b339b0a2bc",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 14,
+          "actualChanges": 7,
+          "identicalNoChangeProven": false
+        }
+      ]
+    },
+    {
+      "seed": 100080002,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          5,
+          6,
+          7,
+          2,
+          3,
+          4,
+          1,
+          8
+        ],
+        "steps": 38,
+        "trajectorySha256": "834c185e82e740ff887a46c5c2a2904375ec4fe089e07e39ad3dc484c2bf0139",
+        "traces": [],
+        "failure": null,
+        "prefixActions": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            3,
+            5,
+            7,
+            2,
+            3,
+            6,
+            1,
+            8
+          ],
+          "steps": 38,
+          "trajectorySha256": "c71852bc12d1f0d1c0cd457fac337580502490d11c004347b3204534c24abb1d",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 7,
+          "actualChanges": 2,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            5,
+            6,
+            7,
+            2,
+            3,
+            4,
+            1,
+            8
+          ],
+          "steps": 38,
+          "trajectorySha256": "834c185e82e740ff887a46c5c2a2904375ec4fe089e07e39ad3dc484c2bf0139",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 6,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            4,
+            3,
+            1,
+            2,
+            7,
+            7,
+            5,
+            6
+          ],
+          "steps": 38,
+          "trajectorySha256": "1dccaae2ab17cd2fb8f9ea230e604638584e3a100285891a96532b33c750dbe6",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "PLAY_HAND_CARD",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 16,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 18,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 19,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 22,
+          "actualChanges": 10,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            1,
+            6,
+            4,
+            2,
+            8,
+            6,
+            3,
+            5
+          ],
+          "steps": 48,
+          "trajectorySha256": "8dbf8aaf35ab2ac287a1e8f1f2250d1756d6b050c2b78961d1239f9243b6b398",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 10,
+          "actualChanges": 4,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            4,
+            4,
+            7,
+            2,
+            3,
+            4,
+            1,
+            7
+          ],
+          "steps": 36,
+          "trajectorySha256": "c11487f4b6d27e29c6cdacddeeb8436918e7d1e1357f18f90ac7ab6f35f61976",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 15,
+          "actualChanges": 4,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            1,
+            4,
+            3,
+            5,
+            8,
+            6,
+            2,
+            7
+          ],
+          "steps": 38,
+          "trajectorySha256": "23353defdb7f06b5281258b612b89af3fcf2eca86596b8ca88e5dabd764480d2",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 16,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 17,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 18,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 19,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 24,
+          "actualChanges": 4,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            4,
+            2,
+            7,
+            4,
+            6,
+            3,
+            1,
+            8
+          ],
+          "steps": 36,
+          "trajectorySha256": "ed3d8ce29f4270a3874d7a6b84fc9403d3f1762132fee3c60de10771ab016b39",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "PLAY_HAND_CARD",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 6,
+          "actualChanges": 1,
+          "identicalNoChangeProven": false
+        }
+      ]
+    },
+    {
+      "seed": 100080003,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          1,
+          6,
+          3,
+          8,
+          5,
+          6,
+          3,
+          2
+        ],
+        "steps": 44,
+        "trajectorySha256": "df82ec3c4c9e2c0ccb580ffdcd8283151fd483db755b09e27f31c0f604fffbdd",
+        "traces": [],
+        "failure": null,
+        "prefixActions": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            5,
+            6,
+            4,
+            8,
+            2,
+            6,
+            3,
+            1
+          ],
+          "steps": 38,
+          "trajectorySha256": "08b83c5a3d187e717f9c0e027b3587cf14b42a21a6fad6e002d669c081621c04",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 12,
+          "actualChanges": 5,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            3,
+            7,
+            5,
+            3,
+            5,
+            8,
+            2,
+            1
+          ],
+          "steps": 34,
+          "trajectorySha256": "255e7db95f1762cb5320ed8a8e539be795d526a5bf6740614d9f61e53b665eef",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 15,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 10,
+          "actualChanges": 5,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            3,
+            6,
+            5,
+            7,
+            1,
+            7,
+            3,
+            2
+          ],
+          "steps": 44,
+          "trajectorySha256": "77e1355c6796ead8391c7b287b674633520a2fae7c6881272e41fdb68ecc44c1",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 3,
+          "actualChanges": 1,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            1,
+            7,
+            3,
+            8,
+            4,
+            6,
+            4,
+            2
+          ],
+          "steps": 44,
+          "trajectorySha256": "e554eb49b2b07d6539db0eb0ccd4cff91691725793f5f03af51c89b6f823432f",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [
+                "PLAY_HAND_CARD",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "PLAY_HAND_CARD",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 2,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 13,
+          "actualChanges": 4,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            5,
+            5,
+            3,
+            8,
+            4,
+            1,
+            7,
+            2
+          ],
+          "steps": 44,
+          "trajectorySha256": "d8656bacdb26bae59e2dc9312dc77835f5ec1687297c0e0f326050be32d804fd",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 16,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 18,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 19,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 20,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 21,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 22,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 19,
+          "actualChanges": 8,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            1,
+            7,
+            4,
+            8,
+            3,
+            6,
+            5,
+            2
+          ],
+          "steps": 44,
+          "trajectorySha256": "be66337f026de2ede8e1f3bdb6953230a061ce49e4096e65476116381185e74c",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 15,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 16,
+          "actualChanges": 6,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            1,
+            6,
+            5,
+            8,
+            3,
+            7,
+            4,
+            2
+          ],
+          "steps": 46,
+          "trajectorySha256": "924d976a50ce9b196aa1f8706b7a3f1c4a8df776fe777e94a1fff1e6c99760c7",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 14,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 18,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 19,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 20,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 21,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 22,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 23,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 18,
+          "actualChanges": 6,
+          "identicalNoChangeProven": false
+        }
+      ]
+    },
+    {
+      "seed": 100080004,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          6,
+          7,
+          1,
+          7,
+          3,
+          5,
+          2,
+          3
+        ],
+        "steps": 32,
+        "trajectorySha256": "dfbeddc95506b85d3296dc75d36b21b3dadebdfc56640dca00da0dd822d27ea1",
+        "traces": [],
+        "failure": null,
+        "prefixActions": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            6,
+            8,
+            3,
+            6,
+            5,
+            1,
+            2,
+            3
+          ],
+          "steps": 38,
+          "trajectorySha256": "c7bc78feecc8b4d337da62859d71100f0d325ec853456b0638d2d2e2ae0e3cfb",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 8,
+          "actualChanges": 4,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            6,
+            6,
+            1,
+            8,
+            2,
+            5,
+            3,
+            3
+          ],
+          "steps": 32,
+          "trajectorySha256": "6e9dadb55a33f5576ece73c219f8c0327a103073ea28327575f8e5f414a2e5bd",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 16,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 15,
+          "actualChanges": 8,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            6,
+            7,
+            1,
+            7,
+            3,
+            4,
+            2,
+            4
+          ],
+          "steps": 32,
+          "trajectorySha256": "51a2553989a73145613c66a39225361653f8cc286b9fd79b42582943809e2bd3",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 8,
+          "actualChanges": 4,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            5,
+            7,
+            2,
+            7,
+            5,
+            1,
+            4,
+            3
+          ],
+          "steps": 38,
+          "trajectorySha256": "2f3f3816f929b48e110f098873785f596597e3e22eedb36fb9111202b46d01ef",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 7,
+          "actualChanges": 3,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            7,
+            7,
+            2,
+            6,
+            4,
+            1,
+            3,
+            5
+          ],
+          "steps": 36,
+          "trajectorySha256": "444b396a6a0d4ac657d0eb185cda98c37cadf99f21dd11fa9410bf7202741b9c",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 18,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 22,
+          "actualChanges": 10,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            6,
+            6,
+            4,
+            8,
+            5,
+            3,
+            2,
+            1
+          ],
+          "steps": 38,
+          "trajectorySha256": "54b9cae62139b4401b622ca0f85d36fbcd98d7f4a99f3d34818006f7f3ebbd1f",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 18,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 19,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 23,
+          "actualChanges": 11,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            6,
+            6,
+            3,
+            8,
+            5,
+            3,
+            2,
+            1
+          ],
+          "steps": 36,
+          "trajectorySha256": "f23746387106fcdca5c527c4d0f08f7295a363c11fd53b6d16eb926dce9b7d79",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 16,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 18,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 16,
+          "actualChanges": 10,
+          "identicalNoChangeProven": false
+        }
+      ]
+    },
+    {
+      "seed": 100080005,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          5,
+          8,
+          3,
+          6,
+          2,
+          6,
+          3,
+          1
+        ],
+        "steps": 32,
+        "trajectorySha256": "51041755abcb477c8616d61916b5ad89d1a5a81cd538f0a1845c8f49a66f48c6",
+        "traces": [],
+        "failure": null,
+        "prefixActions": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            5,
+            8,
+            3,
+            6,
+            2,
+            6,
+            3,
+            1
+          ],
+          "steps": 32,
+          "trajectorySha256": "51041755abcb477c8616d61916b5ad89d1a5a81cd538f0a1845c8f49a66f48c6",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 1,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            5,
+            5,
+            3,
+            7,
+            4,
+            7,
+            2,
+            1
+          ],
+          "steps": 38,
+          "trajectorySha256": "3658e517c14eefb1889b1c2d8a0d9eb9be9ed76d2d94c8aff2c2dc1010360b39",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 14,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 12,
+          "actualChanges": 3,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            4,
+            8,
+            1,
+            6,
+            4,
+            6,
+            3,
+            2
+          ],
+          "steps": 38,
+          "trajectorySha256": "6ddb037e861a91eaeb77ee97ddcbb6b4f8d685c45323f11abfc0218bc68067c4",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 6,
+          "actualChanges": 3,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            3,
+            8,
+            3,
+            7,
+            2,
+            6,
+            5,
+            1
+          ],
+          "steps": 32,
+          "trajectorySha256": "a64f9c08557c3de76f6916ee4b946b6021efd1aa01ab2006bb828fb3d0b30957",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 18,
+          "actualChanges": 8,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            5,
+            8,
+            3,
+            6,
+            2,
+            6,
+            3,
+            1
+          ],
+          "steps": 32,
+          "trajectorySha256": "51041755abcb477c8616d61916b5ad89d1a5a81cd538f0a1845c8f49a66f48c6",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            5,
+            8,
+            4,
+            7,
+            2,
+            6,
+            3,
+            1
+          ],
+          "steps": 36,
+          "trajectorySha256": "b01a61fbf0d354d147247aa2d5ee9cee02f67f70159da4641600a4d2b29d7a5c",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 14,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 15,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 9,
+          "actualChanges": 4,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            5,
+            8,
+            3,
+            6,
+            2,
+            6,
+            3,
+            1
+          ],
+          "steps": 32,
+          "trajectorySha256": "52bc0c70f448b5863983382698a23eedada993c5b486de49953e7e008e9ab1c1",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 16,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 12,
+          "actualChanges": 1,
+          "identicalNoChangeProven": false
+        }
+      ]
+    },
+    {
+      "seed": 100080006,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          8,
+          7,
+          5
+        ],
+        "steps": 36,
+        "trajectorySha256": "71d81a4b6b229a0289fc7d98db86415ca81e9bc8fbd896e8dce31ff96a6081df",
+        "traces": [],
+        "failure": null,
+        "prefixActions": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            7,
+            6,
+            5,
+            2,
+            3,
+            8,
+            3,
+            1
+          ],
+          "steps": 34,
+          "trajectorySha256": "35919dad54fc3fd7f50e3d40e60fad6b56b0ee01e8ca90819b830f700f9e1908",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 8,
+          "actualChanges": 5,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            7,
+            1,
+            3,
+            3,
+            2,
+            7,
+            5,
+            5
+          ],
+          "steps": 34,
+          "trajectorySha256": "1fd6c8b4892df534bc462dc542dc4a491fd1bea849472a66154a84ea1f106f5a",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 14,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 15,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 16,
+          "actualChanges": 5,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            3,
+            1,
+            8,
+            5,
+            5,
+            7,
+            3,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "85045ca0fea2eca3185c540cc2e018454e9fc6e4042e96f431bf633a8e646050",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 6,
+          "actualChanges": 3,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            4,
+            4,
+            3,
+            2,
+            1,
+            8,
+            6,
+            6
+          ],
+          "steps": 34,
+          "trajectorySha256": "a141776b92a1b6007662d96337a5536e459d7a28a848838e2a305220ae378e85",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 18,
+          "actualChanges": 9,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            3,
+            5,
+            3,
+            2,
+            1,
+            8,
+            6,
+            6
+          ],
+          "steps": 38,
+          "trajectorySha256": "0d59c5130bd54ce18278317838a63fb78823a7bc1337f3ae253ec10c8b42cac9",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 1,
+          "actualChanges": 1,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            2,
+            4,
+            1,
+            7,
+            4,
+            3
+          ],
+          "steps": 36,
+          "trajectorySha256": "6584b372faa40a575f8681fde84d83f56fffab4a4cd30b5023dabc55b9342ee3",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 14,
+          "actualChanges": 7,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            1,
+            4,
+            2,
+            8,
+            5,
+            7
+          ],
+          "steps": 34,
+          "trajectorySha256": "cf17d5a5bc2bb2212f0153f2b757831d39e90ed21d17c74e6a4d420e1cac86c6",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 5,
+          "actualChanges": 1,
+          "identicalNoChangeProven": false
+        }
+      ]
+    },
+    {
+      "seed": 100080007,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          3,
+          2,
+          5,
+          6,
+          7,
+          7,
+          1,
+          4
+        ],
+        "steps": 34,
+        "trajectorySha256": "765d849da0539c71951db09813fb99ad31e5ae5dd70339e56f5ad1c77c78ffa2",
+        "traces": [],
+        "failure": null,
+        "prefixActions": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            6,
+            7,
+            7,
+            1,
+            3
+          ],
+          "steps": 38,
+          "trajectorySha256": "16f53f50d14214213bee2eea1d84a34f2874a15b45dc2a893ed60eab5a3455fd",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_MINION"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 17,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 18,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 19,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 15,
+          "actualChanges": 7,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            6,
+            7,
+            7,
+            1,
+            4
+          ],
+          "steps": 36,
+          "trajectorySha256": "f094ffb7023c6b689c9d863502b7dd803c49e68272dde375fe4d06921d425cde",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 10,
+          "actualChanges": 5,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            6,
+            7,
+            7,
+            1,
+            4
+          ],
+          "steps": 34,
+          "trajectorySha256": "765d849da0539c71951db09813fb99ad31e5ae5dd70339e56f5ad1c77c78ffa2",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 2,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            6,
+            7,
+            7,
+            1,
+            4
+          ],
+          "steps": 34,
+          "trajectorySha256": "4c2c5dcb4323262e139a0a4263f22d8c5c904047c89bfcd039476008151c755b",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 2,
+          "actualChanges": 1,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            3,
+            3,
+            5,
+            6,
+            7,
+            7,
+            1,
+            2
+          ],
+          "steps": 34,
+          "trajectorySha256": "ddaabc584ef38a48bed4eda41cd82f740fb81ae9c4f6084dd4300695254c3387",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 2,
+          "actualChanges": 1,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            4,
+            2,
+            5,
+            6,
+            7,
+            7,
+            1,
+            3
+          ],
+          "steps": 40,
+          "trajectorySha256": "391612baa99d6b44f2f9120ee466711a8a6cbff2107c3f9c10010887e45b6ae8",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_MINION"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 18,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 19,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 20,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 25,
+          "actualChanges": 13,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            1,
+            3,
+            5,
+            6,
+            7,
+            7,
+            2,
+            4
+          ],
+          "steps": 34,
+          "trajectorySha256": "867cb0ba0f03dc0e870b9da6a310e546bd51b210812fcc1ecac8613498096ef7",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 11,
+          "actualChanges": 4,
+          "identicalNoChangeProven": false
+        }
+      ]
+    },
+    {
+      "seed": 100080008,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          6,
+          4,
+          8,
+          4,
+          3,
+          7,
+          1,
+          2
+        ],
+        "steps": 40,
+        "trajectorySha256": "d13d40f34287046ccad0fe2a803fbe4ef9085eac77870e59820f518edc4736a0",
+        "traces": [],
+        "failure": null,
+        "prefixActions": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            6,
+            3,
+            8,
+            7,
+            4,
+            4,
+            1,
+            2
+          ],
+          "steps": 38,
+          "trajectorySha256": "0876878b3b064cd6e404c016a3171d0d829a34ad537c8318a265cd36e22741a6",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_BLOOD_GEM"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "MAGNETIZE_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 16,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 17,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 20,
+          "actualChanges": 6,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            4,
+            2,
+            8,
+            4,
+            6,
+            7,
+            3,
+            1
+          ],
+          "steps": 42,
+          "trajectorySha256": "23fdaacad41de29cdf2483c61ca6d6c70504d4b47b03deb4af2453ee7dc781ef",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 12,
+          "actualChanges": 6,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            3,
+            3,
+            8,
+            7,
+            5,
+            6,
+            1,
+            2
+          ],
+          "steps": 36,
+          "trajectorySha256": "5cefe40621370cbd6998902598d56285cb473f7a33f61bf490f67c2e6caf17c1",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "PLAY_HAND_CARD",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "PLAY_HAND_CARD",
+                "PLAY_HAND_CARD"
+              ],
+              "choices": 1,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 10,
+          "actualChanges": 2,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            5,
+            5,
+            8,
+            4,
+            3,
+            7,
+            1,
+            2
+          ],
+          "steps": 36,
+          "trajectorySha256": "7bbee31adec57b34aa8bd8c2b162de409286fd6c0c8559ea2967a97f8278e855",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 16,
+          "actualChanges": 9,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            3,
+            3,
+            8,
+            6,
+            5,
+            7,
+            1,
+            2
+          ],
+          "steps": 40,
+          "trajectorySha256": "8c46df206ea442c50f0e592f5c6b6423132ab33ff789f52a22e8ccfa1b73291d",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "MAGNETIZE_MINION",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 10,
+          "actualChanges": 6,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            5,
+            5,
+            8,
+            4,
+            3,
+            7,
+            1,
+            2
+          ],
+          "steps": 36,
+          "trajectorySha256": "7b7b9293294f9cfe7d99bfe2fb651db2d3fedeabacde3f39f51739e6097e7718",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 17,
+              "actions": [
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 18,
+              "actions": [
+                "BUY_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            }
+          ],
+          "failure": null,
+          "prefixActions": 19,
+          "actualChanges": 7,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            5,
+            2,
+            8,
+            2,
+            5,
+            5,
+            4,
+            1
+          ],
+          "steps": 32,
+          "trajectorySha256": "d15f0154d1047cbf016ec2ef073aae3d60fdcb3e17df4fdc12ad0d245ef5ad5d",
+          "traces": [
+            {
+              "round": 8,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 9,
+              "actions": [
+                "CAST_SPELLCRAFT",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 10,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 11,
+              "actions": [
+                "CAST_BLOOD_GEM",
+                "CAST_SPELLCRAFT"
+              ],
+              "choices": 0,
+              "actualDivergence": false
+            },
+            {
+              "round": 12,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_MINION"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 13,
+              "actions": [
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 14,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 15,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "BUY_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            },
+            {
+              "round": 16,
+              "actions": [
+                "CAST_TAVERN_SPELL",
+                "CAST_TAVERN_SPELL"
+              ],
+              "choices": 0,
+              "actualDivergence": true
+            }
+          ],
+          "failure": null,
+          "prefixActions": 17,
+          "actualChanges": 7,
+          "identicalNoChangeProven": false
+        }
+      ]
+    }
+  ],
+  "result": {
+    "protocol": "competition-rank-slot-bounds-v1",
+    "method": "seven-same-seat-substitutions",
+    "games": {
+      "finished": 64,
+      "truncated": 0,
+      "tiedFinished": 57,
+      "top4CutoffTies": 10,
+      "actualChanges": 261
+    },
+    "validSeeds": 8,
+    "unresolvedSeeds": 0,
+    "metrics": {
+      "rank": {
+        "seeds": 8,
+        "lower": -0.10714285714285736,
+        "midrank": 0.05357142857142845,
+        "upper": 0.21428571428571436,
+        "approximateSampling95": [
+          -0.4531197349829812,
+          0.599512919970879
+        ]
+      },
+      "top4": {
+        "seeds": 8,
+        "lower": -0.08928571428571427,
+        "midrank": -0.06845238095238095,
+        "upper": -0.03571428571428571,
+        "approximateSampling95": [
+          -0.17997750002179952,
+          0.010111471235272687
+        ]
+      },
+      "win": {
+        "seeds": 8,
+        "lower": 0.05357142857142857,
+        "midrank": 0.05357142857142857,
+        "upper": 0.05357142857142857,
+        "approximateSampling95": [
+          -0.037120357164656705,
+          0.14426321430751385
+        ]
+      }
+    },
+    "bySeat": {
+      "1": {
+        "validSeeds": 8,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 8,
+            "lower": -0.375,
+            "midrank": -0.125,
+            "upper": 0.125,
+            "approximateSampling95": [
+              -1.1980583211413394,
+              0.9052723883362783
+            ]
+          },
+          "top4": {
+            "seeds": 8,
+            "lower": -0.125,
+            "midrank": -0.0625,
+            "upper": 0,
+            "approximateSampling95": [
+              -0.37,
+              0.37040518354904267
+            ]
+          },
+          "win": {
+            "seeds": 8,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 36
+      },
+      "2": {
+        "validSeeds": 8,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 8,
+            "lower": 0,
+            "midrank": 0.25,
+            "upper": 0.5,
+            "approximateSampling95": [
+              -0.37040518354904267,
+              1.2408103670980855
+            ]
+          },
+          "top4": {
+            "seeds": 8,
+            "lower": -0.125,
+            "midrank": -0.125,
+            "upper": -0.125,
+            "approximateSampling95": [
+              -0.37,
+              0.12
+            ]
+          },
+          "win": {
+            "seeds": 8,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 33
+      },
+      "3": {
+        "validSeeds": 8,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 8,
+            "lower": 0.25,
+            "midrank": 0.6875,
+            "upper": 1.125,
+            "approximateSampling95": [
+              -0.7811643903859364,
+              2.200929830425758
+            ]
+          },
+          "top4": {
+            "seeds": 8,
+            "lower": -0.25,
+            "midrank": -0.1875,
+            "upper": -0.125,
+            "approximateSampling95": [
+              -0.5707802986469088,
+              0.12
+            ]
+          },
+          "win": {
+            "seeds": 8,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 30
+      },
+      "4": {
+        "validSeeds": 8,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 8,
+            "lower": 0.375,
+            "midrank": 0.8125,
+            "upper": 1.25,
+            "approximateSampling95": [
+              -1.0078322385596887,
+              2.519685000305194
+            ]
+          },
+          "top4": {
+            "seeds": 8,
+            "lower": -0.25,
+            "midrank": -0.1875,
+            "upper": -0.125,
+            "approximateSampling95": [
+              -0.5707802986469088,
+              0.31910021391573323
+            ]
+          },
+          "win": {
+            "seeds": 8,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 39
+      },
+      "5": {
+        "validSeeds": 8,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 8,
+            "lower": -1.375,
+            "midrank": -1.0625,
+            "upper": -0.75,
+            "approximateSampling95": [
+              -2.9869010515537235,
+              0.9372759110471529
+            ]
+          },
+          "top4": {
+            "seeds": 8,
+            "lower": 0.125,
+            "midrank": 0.16666666666666666,
+            "upper": 0.25,
+            "approximateSampling95": [
+              -0.31910021391573323,
+              0.5707802986469088
+            ]
+          },
+          "win": {
+            "seeds": 8,
+            "lower": 0.25,
+            "midrank": 0.25,
+            "upper": 0.25,
+            "approximateSampling95": [
+              -0.07078029864690877,
+              0.5707802986469088
+            ]
+          }
+        },
+        "actualChanges": 32
+      },
+      "6": {
+        "validSeeds": 8,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 8,
+            "lower": -0.25,
+            "midrank": 0.0625,
+            "upper": 0.375,
+            "approximateSampling95": [
+              -1.1382004278314666,
+              1.009842500152597
+            ]
+          },
+          "top4": {
+            "seeds": 8,
+            "lower": -0.125,
+            "midrank": -0.08333333333333334,
+            "upper": 0,
+            "approximateSampling95": [
+              -0.37,
+              0.37040518354904267
+            ]
+          },
+          "win": {
+            "seeds": 8,
+            "lower": -0.125,
+            "midrank": -0.125,
+            "upper": -0.125,
+            "approximateSampling95": [
+              -0.37,
+              0.12
+            ]
+          }
+        },
+        "actualChanges": 54
+      },
+      "7": {
+        "validSeeds": 8,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 8,
+            "lower": -0.375,
+            "midrank": -0.25,
+            "upper": -0.125,
+            "approximateSampling95": [
+              -1.1980583211413394,
+              0.6552723883362783
+            ]
+          },
+          "top4": {
+            "seeds": 8,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 8,
+            "lower": 0.25,
+            "midrank": 0.25,
+            "upper": 0.25,
+            "approximateSampling95": [
+              -0.07078029864690877,
+              0.5707802986469088
+            ]
+          }
+        },
+        "actualChanges": 37
+      }
+    },
+    "mathematicalGatePass": false,
+    "reasons": [
+      "fewer-than-100-independent-seeds",
+      "conservative-rank-gate",
+      "conservative-top4-gate",
+      "conservative-win-gate",
+      "seat-regression-1",
+      "seat-regression-2",
+      "seat-regression-3",
+      "seat-regression-4",
+      "seat-regression-5",
+      "seat-regression-6",
+      "seat-regression-7"
+    ],
+    "liveApproval": false
+  },
+  "diagnostics": {
+    "traces": 402,
+    "prefixActions": 639,
+    "choices": 33,
+    "actionCounts": {
+      "BUY_MINION": 52,
+      "MAGNETIZE_MINION": 79,
+      "BUY_TAVERN_SPELL": 84,
+      "CAST_TAVERN_SPELL": 276,
+      "PLAY_HAND_CARD": 19,
+      "CAST_BLOOD_GEM": 50,
+      "CAST_SPELLCRAFT": 79
+    },
+    "failures": []
+  },
+  "devGatePass": false,
+  "devReasons": [
+    "rank",
+    "top4",
+    "seat-regression-1",
+    "seat-regression-2",
+    "seat-regression-3",
+    "seat-regression-4",
+    "seat-regression-6"
+  ],
+  "liveApproval": false
+}
