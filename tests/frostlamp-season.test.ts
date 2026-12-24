@@ -1,4 +1,4 @@
-import {S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V92_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V93_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -2727,4 +2727,71 @@ test("v92 Moonbeast grants permanent Beast army stats on each actual targeted ca
     const future=state.players[0].hand.find(c=>c.definitionId==="s15-BG37_327")!;assert.ok(future.kind==="minion");
     assert.deepEqual([future.attack,future.health],[6+2+2*amount,6+2+2*amount]);
   }
+});
+
+test("v93 Gorloc Gardener enters the tier-five pool, triples, and leaves v92 saves intact",()=>{
+  const id="s15-BG37_022";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(2,undefined,season,S15_V92_ROSTER_VERSION),current=createGame(2,undefined,season,S15_V93_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(old.pool,id)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(current.pool,id)),[]);
+    assert.deepEqual(old.spellPool,current.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(current).pool,current.pool);
+    const invalid=structuredClone(old);invalid.pool[id]=1;assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  for(const n of [1,3]){
+    let state=eligibleRotationState(id);
+    state=refreshOnly(state,id,n,4);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,n);state=playMinion(state,id);
+    const actual=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([actual.attack,actual.health,actual.golden,actual.tier],[n===3?8:4,n===3?12:6,n===3,5]);
+    assert.equal(actual.effectCounters?.cardPlayedProgress??0,0);
+  }
+});
+
+test("v93 Gardener counts other actual minion plays across a reload, not purchase or spell, and repeats",()=>{
+  const id="s15-BG37_022";
+  for(const n of [1,3]){
+    let state=eligibleRotationState(id);
+    state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;
+    state=buyCopies(state,id,n);state=playMinion(state,id);
+    const gardener=()=>state.players[0].board.find(c=>c.definitionId===id)!;
+    const count=()=>state.players[0].hand.filter(c=>c.kind==="tavernSpell"&&c.tier===3).length;
+    const first=state.players[0].board.find(c=>c.definitionId===id)!;
+    const spell="tavern-spell-fortify";state=spellOnly(state,spell,6);
+    const offer=state.players[0].spellShop!;state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+    const handSpell=state.players[0].hand.find(c=>c.definitionId===spell)!;
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:handSpell.instanceId,targetInstanceId:first.instanceId});
+    assert.equal(gardener().effectCounters?.cardPlayedProgress??0,0);
+    // Always use distinct physical, non-generating minions; sell them after play.
+    for(let i=0;i<6;i++){
+      const body="BG35_801", before=count();
+      state=buyCopies(state,body);
+      assert.equal(gardener().effectCounters?.cardPlayedProgress??0,i%3);
+      state=playMinion(state,body);
+      assert.equal(gardener().effectCounters?.cardPlayedProgress,(i+1)%3);
+      assert.equal(count()-before,i%3===2?(n===3?2:1):0);
+      assert.ok(gardener().description.includes(`还剩${3-(i+1)%3}张`));
+      const boardIndex=state.players[0].board.findIndex(c=>c.definitionId===body);assert.ok(boardIndex>=0);
+      state=gameReducer(state,{type:"SELL_MINION",boardIndex});
+      if(i===1)state=restoreSave(state);
+    }
+  }
+});
+
+test("v93 Gardener retains partial progress across a new recruit and a triple",()=>{
+  const id="s15-BG37_022",body="BG35_801";
+  let state=eligibleRotationState(id);
+  state.lobbySystemsEnabled=false;state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,id);state=playMinion(state,id);
+  state=buyCopies(state,body);state=playMinion(state,body);
+  state=beforeRecruit(state,8);
+  state=gameReducer(state,{type:"CONTINUE"});
+  assert.equal(state.phase,"recruit");
+  assert.equal(state.players[0].board.find(c=>c.definitionId===id)?.effectCounters?.cardPlayedProgress,1);
+  state=buyCopies(state,id,2);
+  state=playMinion(state,id);
+  const gold=state.players[0].board.find(c=>c.definitionId===id)!;
+  assert.equal(gold.golden,true);assert.equal(gold.effectCounters?.cardPlayedProgress,1);
+  const saved=restoreSave(state);assert.equal(saved.players[0].board.find(c=>c.definitionId===id)?.effectCounters?.cardPlayedProgress,1);
 });

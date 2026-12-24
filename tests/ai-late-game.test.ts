@@ -1165,3 +1165,21 @@ test("v92 baseline AI optionally buys the Moonbeast then uses a legal targeted b
   const buffed=recruitWith(next.state,"late-game-v6");
   assert.equal(buffed.beastArmyAttackBonus,3);
 });
+
+test("v93 baseline AI legally recruits Gorloc Gardener and plays three minions for a tier-three reward",()=>{
+  const id="s15-BG37_022";
+  const {state,player}=lateRecruit(0x914,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,1);
+  player.shop=[minion(id,"gardener")];
+  const recruited=recruitWith(state,"late-game-v6");
+  assert.ok(recruited.board.some(c=>c.instanceId==="gardener"));
+  const next=lateRecruit(0x914,LIVE_ROSTER_VERSION);
+  next.player.heroPowerId=null;next.player.trinketIds=[];next.player.gold=0;
+  next.player.board=[minion(id,"gardener")];
+  next.player.hand=plainBodies(3,8).map((c,i)=>({...c,instanceId:`cycle-${i}`}));
+  const result=recruitWith(next.state,"late-game-v6");
+  assert.equal(result.board.filter(c=>c.instanceId.startsWith("cycle-")).length,3);
+  const watcher=result.board.find(c=>c.instanceId==="gardener")!;
+  assert.equal(watcher.effectCounters?.cardPlayedProgress,0);
+  assert.ok(result.hand.some(c=>c.kind==="tavernSpell"&&c.tier===3)||result.tavernSpellsCast>0);
+});

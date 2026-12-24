@@ -773,6 +773,7 @@ export interface AvengeTrigger {
 }
 
 export interface CardPlayedFilter {
+  cardKind?: "minion" | "tavernSpell" | "other";
   tribe?: Tribe;
   tierParity?: TierParity;
   maximumTier?: TavernTier;
@@ -780,6 +781,8 @@ export interface CardPlayedFilter {
 }
 
 export interface CardPlayedTrigger {
+  /** Repeat after this many matching plays, tracking progress on the board watcher. */
+  threshold?: number;
   filter: CardPlayedFilter;
   effects: readonly MinionEffect[];
   /** Some after-play observers, unlike ordinary board watchers, see themselves. */

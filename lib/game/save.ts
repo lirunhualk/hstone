@@ -2587,6 +2587,15 @@ function repairTimewarpMetadata(value: Record<string, unknown>): boolean {
         }
       }
     }
+    if (card.definitionId === "s15-BG37_022") {
+      const definition = getMinionDefinition(card.definitionId);
+      const threshold = definition.afterCardPlayed?.threshold ?? 3;
+      const raw = isRecord(card.effectCounters) ? card.effectCounters.cardPlayedProgress : undefined;
+      const progress = typeof raw === "number" && Number.isSafeInteger(raw) && raw >= 0 ? raw % threshold : 0;
+      card.effectCounters = { ...(isRecord(card.effectCounters) ? card.effectCounters : {}), cardPlayedProgress: progress };
+      const printed = card.golden === true ? definition.goldenDescription ?? definition.description : definition.description;
+      card.description = printed.replace(/（还剩\d+张！）/u, `（还剩${threshold-progress}张！）`);
+    }
     if (typeof card.definitionId !== "string" || !TIMEWARP_RUNTIME_IDS.has(card.definitionId)) return;
     const definition = getMinionDefinition(card.definitionId);
     card.effectSupport = definition.effectSupport ?? "complete";
