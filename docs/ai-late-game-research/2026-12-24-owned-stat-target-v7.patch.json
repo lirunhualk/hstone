@@ -1,0 +1,32 @@
+{
+  "protocol": "owned-stat-target-v7",
+  "baseCommit": "994a55e3b625e32e83e3dc8bad5a0faa0642530a",
+  "baseTree": "e8d05a43a59906d4641eb36a3bf3be41bd199796",
+  "manifestSha256": "8cfc1088370235c32fd7376998a9ae093ea86307b1e1b659ecc4061748795193",
+  "candidateSourceSha256": {
+    "lib/game/ai.ts": "8f93130785432c242c7597f7cf9339a980916044fc3d809ef0f44e97513e30cc",
+    "lib/game/engine.ts": "ba439d03488e209574e423210062ba26ed62ee781d0b800de8f6d70cea7356ce",
+    "scripts/benchmark-ai-seven-seat.ts": "72c10f6f0861c19bfed9c0575e3e149e296fc230e103651761c3c1c9ccf8ec3c"
+  },
+  "patchSha256": "b92270944ac418297ab9c63ea3831a3928371e7a847b0c8e81268e58d30a2747",
+  "patch": "--- a/lib/game/ai.ts\n+++ b/lib/game/ai.ts\n@@ -21,7 +21,7 @@\n  * previous generation stays reachable only through scoped headless overrides\n  * so mixed-lobby benchmarks can compare both under identical rules.\n  */\n-export type AiPolicyGeneration = \"composition-v5\" | \"late-game-v6\";\n+export type AiPolicyGeneration = \"composition-v5\" | \"late-game-v6\" | \"owned-stat-target-v7\";\n \n export const AI_LIVE_POLICY_GENERATION: AiPolicyGeneration = \"late-game-v6\";\n \n@@ -324,7 +324,7 @@\n     if (!/^player-[0-7]$/.test(playerId)) {\n       throw new Error(`AI policy generation override has unknown seat ${playerId}`);\n     }\n-    if (generation !== \"composition-v5\" && generation !== \"late-game-v6\") {\n+    if (generation !== \"composition-v5\" && generation !== \"late-game-v6\" && generation !== \"owned-stat-target-v7\") {\n       throw new Error(\n         `${playerId} has unknown AI policy generation ${String(generation)}`,\n       );\n@@ -358,7 +358,7 @@\n \n /** True when the seat runs the late-game slot and curve logic. */\n export function usesLateGameAiPolicy(playerId: PlayerId): boolean {\n-  return getAiPolicyGeneration(playerId) === \"late-game-v6\";\n+  return getAiPolicyGeneration(playerId) !== \"composition-v5\";\n }\n \n /**\n--- a/lib/game/engine.ts\n+++ b/lib/game/engine.ts\n@@ -4255,6 +4255,7 @@\n   switch(generation){\n     case \"composition-v5\":\n     case \"late-game-v6\":\n+    case \"owned-stat-target-v7\":\n       return getTrinketAiScore(state,player,definition);\n   }\n }\n@@ -22601,7 +22602,7 @@\n       const ritualTarget=definition.effect===\"unholyRitual\"?[...targets].sort((a,b)=>\n         Number(b.taunt)-Number(a.taunt)||a.health-b.health||a.attack-b.attack||a.instanceId.localeCompare(b.instanceId))[0]:undefined;\n       const repairTarget=definition.effect===\"repairJob\"&&player.board.length>0?bestMinionByScore(player,player.board):undefined;\n-      const target =\n+      const baselineTarget =\n         repairTarget ?? ritualTarget ?? hamuulTarget ??\n         (definition.effect === \"stackedAvalanche\" ||\n         definition.effect === \"carefulMutation\" ||\n@@ -22618,6 +22619,18 @@\n                   );\n             })[0]\n           : bestMinionByScore(player, targets));\n+      // A stat buff on an unowned offer is not yet warband power. For\n+      // deterministic direct stat spells, redirect an actually chosen shop\n+      // target to the best legal owned body; leave multi-effect spells alone.\n+      const ownedStatEffect = definition.effect===\"pointyArrow\" ||\n+        definition.effect===\"tavernDishBanana\" || definition.effect===\"frostlampKindling\" ||\n+        definition.effect===\"backToBack\" || definition.effect===\"blazingInferno\" ||\n+        definition.effect===\"deepwaterClan\" || definition.effect===\"shiftingTide\";\n+      const ownedTargets=ownedStatEffect&&getAiPolicyGeneration(player.id)===\"owned-stat-target-v7\"&&\n+        state.round>=6&&player.tavernTier>=3&&player.shop.includes(baselineTarget)\n+        ?targets.filter(t=>player.board.includes(t)&&\n+           (definition.effect!==\"shiftingTide\"||!minionHasTribe(baselineTarget,\"naga\")||minionHasTribe(t,\"naga\"))):[];\n+      const target=ownedTargets.length?bestMinionByScore(player,ownedTargets):baselineTarget;\n       let observation:AiBlessingTargetDiagnostic|undefined;\n       if(observeBlessing&&definition.id===S15_NATURAL_BLESSING_ID){\n         const chosen=naturalBlessingOwnedCounts(player,target);\n--- a/scripts/benchmark-ai-seven-seat.ts\n+++ b/scripts/benchmark-ai-seven-seat.ts\n@@ -71,7 +71,7 @@\n   const args=process.argv.slice(2);\n   const read=(key:string)=>{const i=args.indexOf(key);if(i<0||i===args.length-1)throw Error(\"required \"+key);return args[i+1];};\n   const candidate=read(\"--candidate\");\n-  if(candidate!==\"late-game-v6\"&&candidate!==\"composition-v5\")throw Error(\"known generation required\");\n+  if(candidate!==\"late-game-v6\"&&candidate!==\"composition-v5\"&&candidate!==\"owned-stat-target-v7\")throw Error(\"known generation required\");\n   let schedule:number[],manifestSha256:string|undefined;\n   if(args.includes(\"--seed-manifest\")||args.includes(\"--manifest-sha256\")){\n     if(args.includes(\"--start-seed\")||args.includes(\"--seeds\"))throw Error(\"choose either locked manifest or contiguous interval\");\n",
+  "fixedDevelopmentGate": {
+    "independentInitializationEnvelope": [
+      100530001,
+      100540000
+    ],
+    "seeds": 24,
+    "completeGames": 192,
+    "minChangedPerSeat": 1,
+    "rankUpperMax": -0.05,
+    "top4LowerMin": 0,
+    "winLowerMin": 0,
+    "eachSeatRankUpperMax": 0.1
+  },
+  "holdoutOnlyIfDevelopmentPasses": {
+    "startSeed": 100550001,
+    "seeds": 100,
+    "gate": "assessTieAwareDeployment exact conservative sampling limits"
+  },
+  "candidate": "R6+ tier3+, redirect a baseline selected shop target of the explicit deterministic stat spells pointyArrow, tavernDishBanana, frostlampKindling, backToBack, blazingInferno, deepwaterClan, shiftingTide to best legal owned board using existing score; shiftingTide never decreases printed pulse count. All other decisions v6. No future offers, hidden RNG or opponent info."
+}
