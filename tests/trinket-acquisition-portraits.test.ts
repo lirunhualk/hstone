@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  S15_V105_ROSTER_VERSION, S15_V106_ROSTER_VERSION,
   LIVE_MINION_DEFINITIONS,
   getMinionDefinition,
 } from "../lib/game/content.ts";
@@ -242,4 +243,31 @@ test("Grifter Portrait makes only the first Pirate each turn free and restores t
     getTrinketProgressText(player, trinket.id) ?? "",
     /第一张海盗免费/,
   );
+});
+
+test("v106 and v105 Balladist Portrait each grant their own print and grant matching Attack and Health",()=>{
+  for(const [roster,id,base,health] of [
+    [S15_V105_ROSTER_VERSION,"BG26_814",1,2],
+    [S15_V106_ROSTER_VERSION,"s15-BG26_814",2,4],
+  ] as const){
+    let state=acquireTrinket(createGame(123,undefined,undefined,roster),"BG30_MagicItem_987");
+    const card=minionInHand(humanPlayer(state),id);
+    assert.equal(card.health,health);
+    humanPlayer(state).heroPowerId=null;
+    humanPlayer(state).goldSpentThisTurn=7;
+    state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:card.instanceId});
+    const pending=state.pendingInteraction;
+    assert.ok(pending?.kind==="target");
+    assert.equal(pending.attack,base+7);
+    assert.equal(pending.health,base+7);
+    state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:card.instanceId});
+    const board=humanPlayer(state).board.find(c=>c.instanceId===card.instanceId)!;
+    assert.deepEqual([board.attack,board.health],[3+base+7,health+base+7]);
+    keepOnlyTwoPlayers(state);
+    state.lobbySystemsEnabled=false;
+    state=gameReducer(state,{type:"END_TURN"});
+    state=gameReducer(state,{type:"CONTINUE"});
+    // Actual begin-round hook keeps the old or current print, never mixes them.
+    assert.ok(humanPlayer(state).hand.some(c=>c.definitionId===id));
+  }
 });

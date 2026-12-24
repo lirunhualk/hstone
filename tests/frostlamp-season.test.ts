@@ -1,4 +1,4 @@
-import {S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V105_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V106_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3645,4 +3645,46 @@ test("v105 Batty does not consume shop on ordinary Spellcraft or Blood Gem",()=>
   assert.deepEqual(s.players[0].shop,shop);
   s=gameReducer(s,{type:"CAST_BLOOD_GEM",cardInstanceId:gem.instanceId,targetInstanceId:target});
   assert.deepEqual(s.players[0].shop,shop);assert.equal(s.players[0].tavernSpellsCast,before);
+});
+
+test("v106 Balladist replaces only the old Pirate print and preserves saved rosters and spell pools",()=>{
+  const id="s15-BG26_814", oldId="BG26_814";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    let seen=false;
+    for(let seed=0x62200;seed<0x62220;seed++){
+      const old=createGame(seed,undefined,season,S15_V105_ROSTER_VERSION);
+      if(!Object.hasOwn(old.pool,oldId))continue;
+      const current=createGame(seed,undefined,season,S15_V106_ROSTER_VERSION);
+      assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+      assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(current.pool,k)),[oldId]);
+      assert.deepEqual(current.spellPool,old.spellPool);
+      assert.deepEqual(restoreSave(old).pool,old.pool);
+      assert.deepEqual(restoreSave(current).pool,current.pool);
+      const future=structuredClone(old);future.pool[id]=1;
+      assert.equal(normalizePersistedGameState(future),null);
+      const retired=structuredClone(current);retired.pool[oldId]=1;
+      assert.equal(normalizePersistedGameState(retired),null);
+      seen=true;break;
+    }
+    assert.ok(seen,"Pirates available");
+  }
+  for(const copies of [1,3]){
+    let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V106_ROSTER_VERSION);
+    assert.ok(state.pool[id]>0);
+    state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+    state=buyCopies(state,id,copies);
+    const spent=state.players[0].goldSpentThisTurn;
+    state=playMinion(state,id);
+    const c=state.players[0].board.find(m=>m.definitionId===id)!;
+    assert.deepEqual([c.cardId,c.tier,c.tribes,c.attack,c.health,c.golden],
+      [copies===3?"BG26_814_G":"BG26_814",4,["pirate"],copies===3?6:3,copies===3?8:4,copies===3]);
+    const pending=state.pendingInteraction;
+    assert.ok(pending?.kind==="target");
+    assert.equal(pending.health,spent+2);
+    assert.equal(pending.attack,0);
+    assert.equal(pending.repetitions,copies===3?2:1);
+    assert.deepEqual(pending.optionInstanceIds,[c.instanceId]);
+    state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:c.instanceId});
+    assert.equal(restoreSave(state).players[0].board[0].health,c.health+(spent+2)*(copies===3?2:1));
+  }
 });

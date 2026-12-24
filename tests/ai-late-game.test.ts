@@ -1528,3 +1528,15 @@ test("v105 baseline AI recruits Batty Terrorguard with a visible Demon and spend
   const after=recruited.board.find(c=>c.instanceId==="recipient")!;
   assert.deepEqual([after.attack,after.health],[before.attack+9,before.health+12]);
 });
+
+test("v106 baseline AI plays the updated Balladist and assigns its actual spent-gold health buff",()=>{
+  const fixture=lateRecruit(0x62231,LIVE_ROSTER_VERSION);
+  fixture.player.heroPowerId=null;fixture.player.trinketIds=[];fixture.player.gold=0;
+  fixture.player.goldSpentThisTurn=8;
+  fixture.player.board=[minion("BG26_135","target",{attack:100,health:100})];
+  fixture.player.shop=[];
+  fixture.player.hand=[minion("s15-BG26_814","balladist")];
+  const recruited=recruitWith(fixture.state,"late-game-v6");
+  assert.ok(recruited.board.some(c=>c.instanceId==="balladist"));
+  assert.equal(recruited.board.find(c=>c.instanceId==="target")?.health,110);
+});
