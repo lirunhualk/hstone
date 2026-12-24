@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, sep } from "node:path";
 import test from "node:test";
-import { pathToFileURL } from "node:url";
+import { pathToFileURL,fileURLToPath } from "node:url";
+import {verifySevenSeatArchive} from "../scripts/verify-ai-seven-seat-archive.ts";
 
 import {
   AI_STRATEGY_PROFILES,
@@ -847,6 +848,7 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 100_670_001, 100_680_000],
       ["consumed", 100_690_001, 100_700_000],
       ["consumed", 100_730_001, 100_740_000],
+      ["consumed", 100_750_001, 100_760_000],
     ],
   );
   assert.deepEqual(
@@ -3556,4 +3558,30 @@ test("AI positioning scouts only its own previous matchup snapshot", () => {
   );
   const tauntIndex = plannedOrder.indexOf("scouted-taunt");
   assert.equal(plannedOrder[tauntIndex - 1], "scouted-buffer");
+});
+
+
+test("archived seven-seat development bounds and provenance can be checked without replaying a consumed seed",()=>{
+  const prefix=fileURLToPath(new URL("../docs/ai-late-game-research/2026-12-24-three-gold-stop-v7",import.meta.url));
+  const [patch,manifest,report]=[prefix+".patch.json",prefix+"-seeds.json",prefix+"-dev.json"];
+  const checked=verifySevenSeatArchive(patch,manifest,report);
+  assert.equal(checked.games.finished,192);assert.equal(checked.games.actualChanges,128);
+  assert.equal(checked.devGatePass,false);assert.equal(checked.liveApproval,false);
+  const currentPrefix=fileURLToPath(new URL("../docs/ai-late-game-research/2026-12-24-full-hand-unlock-v7",import.meta.url));
+  const current=verifySevenSeatArchive(currentPrefix+".patch.json",currentPrefix+"-seeds.json",currentPrefix+"-dev.json");
+  assert.equal(current.games.finished,192);assert.equal(current.games.actualChanges,0);
+  assert.equal(current.devGatePass,false);assert.equal(current.liveApproval,false);
+  const dir=mkdtempSync(join(tmpdir(),"hstone-archive-verify-"));
+  try{
+    const broken=join(dir,"tampered.json");
+    const p=JSON.parse(readFileSync(patch,"utf8"));p.patch+="modified";
+    writeFileSync(broken,JSON.stringify(p));
+    assert.throws(()=>verifySevenSeatArchive(broken,manifest,report),/candidate patch digest mismatch/);
+    const r=JSON.parse(readFileSync(report,"utf8"));r.result.metrics.rank.upper=-9;
+    writeFileSync(broken,JSON.stringify(r));
+    assert.throws(()=>verifySevenSeatArchive(patch,manifest,broken),/recomputed tie-aware bounds disagree/);
+    const a=JSON.parse(readFileSync(report,"utf8"));a.rows[0].substitutions[0].identicalNoChangeProven=!a.rows[0].substitutions[0].identicalNoChangeProven;
+    writeFileSync(broken,JSON.stringify(a));
+    assert.throws(()=>verifySevenSeatArchive(patch,manifest,broken),/Expected values to be strictly equal/);
+  }finally{rmSync(dir,{recursive:true,force:true});}
 });
