@@ -1,4 +1,4 @@
-import {S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V108_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V109_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3737,4 +3737,48 @@ test("v108 Traverser is recruitable and Chromadrakes are generated-only, preserv
     assert.deepEqual([c.cardId,c.tier,c.tribes,c.attack,c.health,c.golden],
       [copies===3?"BG37_012_G":"BG37_012",4,["dragon"],copies===3?6:3,copies===3?10:5,copies===3]);
   }
+});
+
+test("v109 retires exactly four verified neutral cards and preserves v108 and Chromadrakes",()=>{
+  const retired=["BG29_840","BG29_841","BG29_862","BG32_341"];
+  const tokens=["BG34_634t","BG34_635t","BG34_636t","BG34_637t","BG34_638t"];
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V108_ROSTER_VERSION),current=createGame(123,undefined,season,S15_V109_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(old.pool,k)),[]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(current.pool,k)).sort(),retired);
+    assert.deepEqual(current.spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);
+    assert.deepEqual(restoreSave(current).pool,current.pool);
+    const oldEligibility=rosterRotationEligibility(S15_V108_ROSTER_VERSION),nextEligibility=rosterRotationEligibility(S15_V109_ROSTER_VERSION);
+    assert.deepEqual(nextEligibility.required,oldEligibility.required);
+    assert.deepEqual(nextEligibility.excluded.filter(id=>!oldEligibility.excluded.includes(id)).sort(),retired);
+    for(const id of retired){
+      assert.ok(old.pool[id]>0);assert.ok(getMinionDefinition(id).collectible);
+      const polluted=structuredClone(current);polluted.pool[id]=1;
+      assert.equal(normalizePersistedGameState(polluted),null);
+    }
+    for(const token of tokens){
+      assert.ok(nextEligibility.poolExcluded.includes(token));assert.ok(!nextEligibility.excluded.includes(token));
+      assert.ok(!Object.hasOwn(current.pool,token));
+      const polluted=structuredClone(current);polluted.pool[token]=1;
+      assert.equal(normalizePersistedGameState(polluted),null);
+    }
+  }
+});
+
+test("v108 historical golden champion and frozen retired offer genuinely save, recruit and sell",()=>{
+  let state=eligibleRotationState("BG29_840",S15_V108_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,"BG29_840",3);state=playMinion(state,"BG29_840");
+  assert.equal(state.players[0].board[0].cardId,"BG29_840_G");
+  state=refreshOnly(state,"BG29_841",1,6);
+  state.players[0].frozen=true;
+  state=restoreSave(state);
+  assert.equal(state.contentVersion,S15_V108_ROSTER_VERSION);
+  assert.equal(state.players[0].board[0].golden,true);
+  assert.equal(state.players[0].shop[0].definitionId,"BG29_841");
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});state=playMinion(state,"BG29_841");
+  assert.ok(state.players[0].board.some(c=>c.definitionId==="BG29_841"));
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:0});
+  assert.equal(restoreSave(state).pool.BG29_840,3);
 });
