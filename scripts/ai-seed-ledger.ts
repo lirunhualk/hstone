@@ -1010,6 +1010,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 99630006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v80-opening-pressure-99640001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 99640001,
+      endSeed: 99640024,
+      retirementReason: "actual-opening-pressure-coverage-diagnostic-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

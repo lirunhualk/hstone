@@ -1,3 +1,4 @@
+import { summarizeOpeningBattleSide } from "../scripts/diagnose-ai-opening-pressure.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
@@ -439,4 +440,20 @@ test("v80 ghost Razorfen can fire permanent Gem Rally in combat but cannot write
   const buffs=result?.events.filter(e=>e.type==="buff"&&e.actorInstanceId==="ghost-vine");
   assert.equal(buffs?.length,4);assert.ok(buffs?.every(e=>e.retained===false));
   assert.deepEqual(next.players[3].board,before);
+});
+
+test("opening-pressure diagnostic attributes only actual pre-attack unretained own opening stat events",()=>{
+  const state=setup(0x8033,S15_V80_ROSTER_VERSION);
+  human(state).board=[minion("BG21_014","opening",{tribe:"dragon",tribes:["dragon"],attack:2,health:3}),
+    minion("harvest-golem","dragon-target",{tribe:"dragon",tribes:["dragon"],attack:1,health:4}),
+    wall("neutral",{tribe:"neutral",tribes:[]})];
+  state.players[1].board=[wall("enemy",{attack:1000,health:1})];
+  const next=gameReducer(state,{type:"END_TURN"});
+  const row=summarizeOpeningBattleSide(battle(next),human(state).id,4);
+  assert.deepEqual([row.eligibleSources,row.openedSources,row.events,row.attackGain,row.healthGain],[1,1,2,8,8]);
+  // Adversarial mutations of recorded events: retained and unrelated/non-opening events never count.
+  const source=battle(next),changed=structuredClone(source);
+  const first=changed.events.find(e=>e.type==="buff"&&e.actorInstanceId==="opening")!;
+  first.retained=true;
+  assert.equal(summarizeOpeningBattleSide(changed,human(state).id,4).statGain,8);
 });
