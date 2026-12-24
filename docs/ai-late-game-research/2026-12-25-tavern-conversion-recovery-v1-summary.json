@@ -1,0 +1,44 @@
+{
+  "protocol": "actual-tavern-conversion-recovery-v1",
+  "protocolFile": "2026-12-25-tavern-conversion-recovery-v1-protocol.json",
+  "protocolSha256": "95bb0534ba9503fac6254d22297849031c37367a653e4f30edcc9efd20ea145f",
+  "manifestFile": "2026-12-25-tavern-conversion-recovery-v1-seeds.json",
+  "manifestSha256": "1ad4e6815c263ab8ca5f57b2b66218c100ba585079f1242c641e8f6796446f4f",
+  "archiveFile": "2026-12-25-tavern-conversion-recovery-v1-full.json.gz",
+  "archiveSha256": "a141cd2b6058ed1eacdeb9eb7a818707c532f390d8c90839bbac7f06acb8af34",
+  "rawSha256": "24a7f38bb450f6280fa8f1ea15eb182e5149c8434da0cceef01877bf3c1368cd",
+  "summary": {
+    "casts": 2087,
+    "positive": 67,
+    "windows": 43,
+    "seats": [
+      "player-1",
+      "player-2",
+      "player-3",
+      "player-4",
+      "player-5",
+      "player-6",
+      "player-7"
+    ],
+    "gate": true,
+    "totalGap": 1284,
+    "positiveByEffect": {
+      "backToBack": 6,
+      "deepwaterClan": 5,
+      "frostlampKindling": 14,
+      "pointyArrow": 4,
+      "repairJob": 1,
+      "shiftingTide": 4,
+      "tavernDishBanana": 33
+    },
+    "windowsBySeat": {
+      "player-1": 6,
+      "player-2": 10,
+      "player-3": 6,
+      "player-4": 3,
+      "player-5": 4,
+      "player-6": 8,
+      "player-7": 6
+    }
+  }
+}

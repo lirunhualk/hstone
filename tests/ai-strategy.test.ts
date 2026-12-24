@@ -5,6 +5,7 @@ import { join, sep } from "node:path";
 import test from "node:test";
 import { pathToFileURL,fileURLToPath } from "node:url";
 import {verifySevenSeatArchive} from "../scripts/verify-ai-seven-seat-archive.ts";
+import {verifyTavernConversionArchive} from "../scripts/verify-ai-tavern-conversion-archive.ts";
 import {verifyConsumedBaselineReplay} from "../scripts/verify-ai-consumed-baseline-replay.ts";
 
 import {
@@ -857,6 +858,8 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 100_890_001, 100_892_000],
       ["consumed", 100_910_001, 100_910_006],
       ["consumed", 100_920_001, 100_920_006],
+      ["consumed", 100_930_001, 100_932_000],
+      ["consumed", 100_940_001, 100_942_000],
     ],
   );
   assert.deepEqual(
@@ -3615,4 +3618,21 @@ test("baller opportunity diagnostics reproduce every consumed baseline identity 
     const altered=join(temp,"altered.json");writeFileSync(altered,JSON.stringify(result));
     assert.throws(()=>verifyConsumedBaselineReplay(source,altered,prefix+".patch.json"),/baseline trajectory digest or phase mismatch/);
   }finally{rmSync(temp,{recursive:true,force:true});}
+});
+
+test("Tavern conversion recovery archive recomputes coverage and rejects tampering without running retired seeds",()=>{
+  const path=fileURLToPath(new URL("../docs/ai-late-game-research/2026-12-25-tavern-conversion-recovery-v1-summary.json",import.meta.url));
+  const original=JSON.parse(readFileSync(path,"utf8"));
+  const report=verifyTavernConversionArchive(path);
+  assert.equal(report.completed,24);assert.equal(report.casts,original.summary.casts);
+  const dir=mkdtempSync(join(tmpdir(),"hstone-conversion-archive-"));
+  try{
+    for(const file of [original.protocolFile,original.manifestFile,original.archiveFile])
+      writeFileSync(join(dir,file),readFileSync(join(path,"..",file)));
+    const altered=join(dir,"altered.json");
+    writeFileSync(altered,JSON.stringify({...original,summary:{...original.summary,positive:original.summary.positive+1}}));
+    assert.throws(()=>verifyTavernConversionArchive(altered),/recomputed summary/);
+    writeFileSync(altered,JSON.stringify({...original,rawSha256:"0".repeat(64)}));
+    assert.throws(()=>verifyTavernConversionArchive(altered),/raw checksum/);
+  }finally{rmSync(dir,{recursive:true,force:true});}
 });

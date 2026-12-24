@@ -1,0 +1,24 @@
+{
+  "protocol": "actual-tavern-conversion-recovery-v1",
+  "baseCommit": "a36a2e24abb0bb417aa1a469824bb6ef78831760",
+  "baseTree": "2ff9f8e10ca4b4fb9522a032e9c23b7ba3879bc6",
+  "source": {
+    "../lib/game/engine.ts": "a0b599533624adbea64142f5efaabc1cfbfb5514267dc241ded46dcad5097723",
+    "./diagnose-ai-tavern-conversion.ts": "958e556adba6567777f4ea9b70f08cd13b7d735550c52e293824337eeff71796"
+  },
+  "seedEnvelope": {
+    "start": 100940001,
+    "end": 100942000,
+    "candidateCount": 256,
+    "selectCount": 24,
+    "salt": "hstone-r60-tavern-conversion-recovery-v1"
+  },
+  "scope": "R6+ tier3+ physical seats 1..7 actual selected held friendly Tavern spell casts, strict known printed-stat effects only; first printed pulse/direct repetition floor plus deterministic board Beast army/Tea Set cardinality, no hidden RNG; actual board displayed non-temporary stat proxy, conservative unchanged structure/no known protected target effects; no alternative execution or policy intervention; no strength inference.",
+  "minWindows": 20,
+  "minSeats": 7,
+  "capPhases": 80,
+  "retiredLostEnvelope": [
+    100930001,
+    100932000
+  ]
+}

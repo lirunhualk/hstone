@@ -28,6 +28,7 @@ import {
   createAiFreezeSettlementSession,
   advanceHeadlessGameWithSpellcraftTargetDiagnostics,
   advanceHeadlessGameWithBlessingTargetDiagnostics,
+  advanceHeadlessGameWithTavernConversionDiagnostics,
   advanceHeadlessGameWithAssemblerDiagnostics,
   advanceHeadlessGameWithOpenSlotGrowthDiagnostics,
   advanceHeadlessGameWithGrowthReplacementDiagnostics,
@@ -1414,4 +1415,26 @@ test("v102 baseline AI recruits Gatekeeper and uses held targeted spell on a leg
   assert.equal(recruited.hand.filter(c=>c.instanceId==="fortify").length,0);
   const gate=recruited.board.find(c=>c.instanceId==="gatekeeper")!;
   assert.deepEqual([gate.attack,gate.health],[9,12]);
+});
+
+test("actual Tavern conversion observer counts printed Tea Set recipients without changing any game state",()=>{
+  for(const golden of [false,true]){
+    const {state,player}=lateRecruit(0x10260,LIVE_ROSTER_VERSION);
+    for(const p of state.players)p.isHuman=false;
+    player.gold=0;player.heroPowerId=null;player.trinketIds=[];
+    player.board=[minion("BG24_715","strong",{attack:1000,health:1000}),
+      minion("s15-BG36_640","gate",{golden}),minion("s15-BG34_175","mech"),minion("s15-BG33_809","mech2")];
+    const d=getTavernSpellDefinition("tavern-spell-pointy-arrow");
+    player.hand=[{kind:"tavernSpell",instanceId:"arrow",definitionId:d.id,cardId:d.cardId,name:d.name,
+      description:d.description,tier:d.tier,cost:d.cost,target:d.target,spellFamily:"tavern"}];
+    const input=JSON.stringify(state),rows:import("../lib/game/engine.ts").AiTavernConversionDiagnostic[]=[];
+    const observed=advanceHeadlessGameWithTavernConversionDiagnostics(state,row=>rows.push(row));
+    assert.deepEqual(observed,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),input);
+    const row=rows.find(x=>x.seat===player.id&&x.effect==="pointyArrow")!;
+    assert.ok(row);assert.equal(row.chosen.instanceId,"strong");assert.equal(row.chosen.floor,4);
+    const gate=row.options.find(c=>c.instanceId==="gate")!;
+    assert.equal(gate.floor,4+12*(golden?2:1));assert.equal(row.actualBoardDelta,4);
+    assert.equal(row.structuralWindow,true);assert.equal(row.gap,gate.floor-4);
+    gate.floor=99999;assert.deepEqual(observed,advanceHeadlessGame(state));
+  }
 });

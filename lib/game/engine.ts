@@ -22655,6 +22655,79 @@ function bestNaturalBlessingTarget(player:PlayerState,targets:readonly BoardMini
   return bestMinionByScore(player,boardBest.filter(row=>row.hand===bestHand).map(row=>row.target));
 }
 
+/** Offline observation of an actual held Tavern spell, never read by policy.
+ * Printed first-cast stats are a deliberately conservative proxy, not utility. */
+interface TavernConversionTarget {
+  instanceId:string; definitionId:string; floor:number; army:number; tea:number; protectedEffect:boolean;
+}
+export interface AiTavernConversionDiagnostic {
+  seat:PlayerId; profile:string; round:number; tier:number; effect:TavernSpellEffect;
+  chosen:TavernConversionTarget; options:TavernConversionTarget[];
+  actualBoardDelta:number; structuralWindow:boolean; gap:number;
+}
+const aiTavernConversionTrackers=new WeakMap<GameState,(row:AiTavernConversionDiagnostic)=>void>();
+function tavernConversionPrintedFloor(player:PlayerState,effect:TavernSpellEffect,target:BoardMinionInstance):number|null{
+  switch(effect){
+    case "pointyArrow":return 4;
+    case "tavernDishBanana":case "frostlampKindling":return 4;
+    case "repairJob":return 12;
+    case "seafoodStew":return 2*(1+countS15DistinctBonusKeywords(player.board));
+    case "shiftingTide":return minionHasTribe(target,"naga")?8:4;
+    case "backToBack":return 8*(1+Math.floor(player.backToBackBonus/4));
+    case "deepwaterClan":return 4+4*player.board.filter(c=>minionHasTribe(c,"murloc")).length;
+    default:return null;
+  }
+}
+function tavernConversionTarget(player:PlayerState,effect:TavernSpellEffect,target:BoardMinionInstance):TavernConversionTarget|null{
+  if(target.health<=0||!player.board.includes(target))return null;
+  const base=tavernConversionPrintedFloor(player,effect,target);if(base===null)return null;
+  const army=targetedBeastArmyAmount(target);
+  let tea=0,protectedEffect=false;
+  for(const component of minionEffectSources(target)){
+    const d=getMinionDefinition(component.definitionId);
+    if(d.afterTargetedSpellCastTavernSpell?.definitionId===S15_MISPLACED_TEA_SET_ID)
+      tea+=component.golden&&d.afterTargetedSpellCastTavernSpell.goldenMode==="repeat"?2:1;
+    else if(d.afterTargetedSpellCastTavernSpell)protectedEffect=true;
+    if(d.afterTargetedSpellCast||d.afterTargetedSpellCastTavernBuff||d.afterBloodGemCastOnSelf||
+      d.conditionalKeyword||d.afterSelfGainsAttack||d.timewarp)protectedEffect=true;
+  }
+  const beasts=player.board.filter(c=>minionHasTribe(c,"beast")).length;
+  // Cardinality of maximum matching is independent of shuffled order.
+  const distinct=selectDistinctMinionsByTribe(undefined,player.board,false).length;
+  return {instanceId:target.instanceId,definitionId:target.definitionId,
+    floor:base+2*army*beasts+6*tea*distinct,army,tea,protectedEffect};
+}
+function tavernConversionSnapshot(player:PlayerState){
+  const board=player.board.map(c=>[c.instanceId,c.definitionId,c.taunt,c.divineShield,c.reborn,c.venomous,c.poisonous,c.windfury,c.cleave,c.stealth,c.resilient]);
+  return {board:JSON.stringify(board),stats:player.board.reduce((sum,c)=>sum+flowStats(c),0),
+    shop:JSON.stringify(player.shop.map(c=>[c.instanceId,c.definitionId,c.attack,c.health])),
+    hand:player.hand.map(c=>c.instanceId),gold:player.gold,health:player.health,armor:player.armor,
+    tavernAttack:player.tavernMinionAttackBonus,tavernHealth:player.tavernMinionHealthBonus};
+}
+function castWithTavernConversionObservation(state:GameState,player:PlayerState,spell:TavernSpellInstance,
+  definition:TavernSpellDefinition,target:BoardMinionInstance,targets:readonly BoardMinionInstance[]):boolean{
+  const observe=aiTavernConversionTrackers.get(state);
+  if(!observe||state.round<6||player.tavernTier<3||isSystemTavernSpellDefinitionId(definition.id))
+    return castTavernSpell(state,player,spell.instanceId,target.instanceId);
+  const chosen=tavernConversionTarget(player,definition.effect,target);
+  if(!chosen)return castTavernSpell(state,player,spell.instanceId,target.instanceId);
+  const options=targets.map(c=>tavernConversionTarget(player,definition.effect,c)).filter((c):c is TavernConversionTarget=>c!==null);
+  const before=tavernConversionSnapshot(player);
+  const cast=castTavernSpell(state,player,spell.instanceId,target.instanceId);
+  if(cast){
+    const after=tavernConversionSnapshot(player),actualBoardDelta=after.stats-before.stats;
+    const structuralWindow=!chosen.protectedEffect&&before.board===after.board&&before.shop===after.shop&&
+      JSON.stringify(before.hand.filter(id=>id!==spell.instanceId))===JSON.stringify(after.hand)&&
+      before.gold===after.gold&&before.health===after.health&&before.armor===after.armor&&
+      before.tavernAttack===after.tavernAttack&&before.tavernHealth===after.tavernHealth;
+    const best=Math.max(chosen.floor,...options.filter(c=>!c.protectedEffect&&c.army>=chosen.army&&c.tea>=chosen.tea).map(c=>c.floor));
+    observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,
+      effect:definition.effect,chosen,options,actualBoardDelta,structuralWindow,
+      gap:structuralWindow?Math.max(0,best-Math.max(chosen.floor,actualBoardDelta)):0});
+  }
+  return cast;
+}
+
 function playBestAiTavernSpell(
   state: GameState,
   player: PlayerState,
@@ -22748,7 +22821,7 @@ function playBestAiTavernSpell(
           chosenShop:chosen.shop,chosenNeutral:target.tribes.length===0||target.tribes.every(tribe=>tribe==="neutral"),
         });
       }
-      const cast=castTavernSpell(state,player,spell.instanceId,target.instanceId);
+      const cast=castWithTavernConversionObservation(state,player,spell,definition,target,targets);
       if(cast&&observation)observeBlessing?.(observation);
       return cast;
     }
@@ -41077,6 +41150,21 @@ export function advanceHeadlessGameWithSpellcraftTargetDiagnostics(
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
+}
+
+/** Actual selected friendly Tavern spell targets; no alternative is executed. */
+export function advanceHeadlessGameWithTavernConversionDiagnostics(
+  state:GameState,observe:(row:AiTavernConversionDiagnostic)=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      aiTavernConversionTrackers.set(current,observe);
+      try{runAiRecruit(current,player);}finally{aiTavernConversionTrackers.delete(current);}
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");return next;
 }
 
 /** Actual Natural Blessing casts, not trial decisions. */
