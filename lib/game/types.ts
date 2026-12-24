@@ -404,6 +404,7 @@ export interface RallyPlayBloodGemsEffect {
 }
 
 export type RallyEffect =
+  | GainTavernSpellEffect
   | RallyPlayBloodGemsEffect
   | ImproveTavernSpellBuffsEffect
   | GainBloodGemsEffect

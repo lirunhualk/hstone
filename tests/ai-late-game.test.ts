@@ -1143,3 +1143,11 @@ test("offline prefix no action never invents an outcome or decision exposure",as
   assert.equal(row.status,"no-action");
   assert.equal("steps" in row,false);
 });
+
+test("v91 baseline AI buys the visible Rally wolf for its Beast warband",()=>{
+  const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=[minion("s15-BG37_322","cub"),...plainBodies(2,1)];
+  player.shop=[minion("s15-BG37_327","direwolf")];
+  const result=recruitWith(state,"late-game-v6");
+  assert.ok(result.board.some(c=>c.instanceId==="direwolf"));
+});

@@ -1,4 +1,4 @@
-import {S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V90_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V91_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -2655,4 +2655,23 @@ test("v90 Goldrinn's Blessing applies existing spell stat bonuses to its permane
   state=buyCopies(restoreSave(state),cub);
   const future=state.players[0].hand.find(c=>c.definitionId===cub);assert.ok(future?.kind==="minion");
   assert.deepEqual([future.attack,future.health],[9,11]);
+});
+
+test("v91 Great Direwolf enters tier four and combines, with v90 preserved",()=>{
+  const id="s15-BG37_327";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(2,undefined,season,S15_V90_ROSTER_VERSION),current=createGame(2,undefined,season,S15_V91_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(old.pool,id)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(current.pool,id)),[]);
+    assert.deepEqual(old.spellPool,current.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(current).pool,current.pool);
+    const invalid=structuredClone(old);invalid.pool[id]=1;assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  for(const count of [1,3]){
+    let state=eligibleRotationState(id,S15_V91_ROSTER_VERSION);
+    state=refreshOnly(state,id,count,3);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,count);state=playMinion(state,id);
+    const actual=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([actual.attack,actual.health,actual.golden,actual.tier],[count===3?12:6,count===3?12:6,count===3,4]);
+  }
 });

@@ -2463,3 +2463,45 @@ test("v70 Sanguine Refiner permanently improves Gems +1/+1 with normal, Golden a
     );
   }
 });
+
+test("v91 Great Direwolf generates one or two real blessings per Rally, independent of shop stock and hand cap",()=>{
+  for(const golden of [false,true])for(const full of [false,true]){
+    const state=createGame(5311,undefined,FROSTLAMP_SEASON_ID,"battlegrounds-36.0.3-247416-s15-mix-v91");
+    state.activeTribes=["beast","undead","mech","dragon","naga"];
+    const human=humanPlayer(state),id="s15-BG37_327";
+    human.board=[definitionMinion(id,"wolf",{golden,attack:1,health:1}),definitionMinion("BG29_611","wall",{attack:2,health:10})];
+    keepOnlyOneOpponent(state,[definitionMinion("BG29_611","enemy",{attack:100,health:1000,taunt:true,reborn:false})]);
+    if(full)human.hand=Array.from({length:10},(_,i)=>definitionMinion("BG29_611","full-"+i));
+    // Rally generation is not a draw from shop inventory.
+    state.spellPool["s15-BG37_320"]=0;
+    const next=gameReducer(state,{type:"END_TURN"});
+    const gains=next.lastBattle?.events.filter(e=>e.actorInstanceId==="wolf"&&e.type==="cardGain")??[];
+    assert.equal(gains.length,golden?2:1);
+    assert.ok(gains.every(e=>e.cardGainResult===(full?"handFull":"added")));
+    const owner=humanPlayer(next);
+    const cards=owner.hand.filter(c=>c.definitionId==="s15-BG37_320");
+    assert.equal(cards.length,full?0:golden?2:1);
+    assert.equal(next.spellPool["s15-BG37_320"],0);
+    if(!full){
+      const restored=normalizePersistedGameState(JSON.parse(JSON.stringify(next)));
+      assert.ok(restored);
+      assert.equal(humanPlayer(restored as GameState).hand.filter(c=>c.definitionId==="s15-BG37_320").length,cards.length);
+    }
+  }
+});
+
+test("v91 ghost Direwolf Rally cannot grant spells to any persistent hand",()=>{
+  const state=createGame(5270,undefined,FROSTLAMP_SEASON_ID,"battlegrounds-36.0.3-247416-s15-mix-v91");
+  state.activeTribes=["beast","undead","mech","dragon","naga"];
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?100:0;p.gold=0;p.hand=[];p.board=i<3?[definitionMinion("BG29_611","wall-"+i,{attack:0,health:10000,reborn:false})]:[];
+    p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.frozen=false;p.eliminatedRound=undefined;
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=1;
+  ghost.board=[definitionMinion("s15-BG37_327","ghost-wolf",{attack:10,health:1000}),definitionMinion("BG29_611","ghost-body",{attack:10,health:1000})];
+  assert.equal(getScheduledPairings(state).find(p=>p.isGhost)?.playerBId,ghost.id);
+  const next=gameReducer(state,{type:"END_TURN"}),battle=next.lastRoundBattles.find(b=>b.isGhost)!;
+  assert.ok(battle.events.some(e=>e.type==="attack"&&e.actorInstanceId==="ghost-wolf"));
+  assert.ok(!battle.events.some(e=>e.type==="cardGain"&&e.actorInstanceId==="ghost-wolf"));
+  assert.ok(next.players.every(p=>!p.hand.some(c=>c.definitionId==="s15-BG37_320")));
+});
