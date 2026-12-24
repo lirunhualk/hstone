@@ -1183,3 +1183,17 @@ test("v93 baseline AI legally recruits Gorloc Gardener and plays three minions f
   assert.equal(watcher.effectCounters?.cardPlayedProgress,0);
   assert.ok(result.hand.some(c=>c.kind==="tavernSpell"&&c.tier===3)||result.tavernSpellsCast>0);
 });
+
+test("v94 baseline AI recruits Haggler and uses a discounted actual minion quote with only one gold",()=>{
+  const {state,player}=lateRecruit(0x941,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,1);
+  player.shop=[minion("s15-BG37_031","haggler")];
+  const recruited=recruitWith(state,"late-game-v6");
+  assert.ok(recruited.board.some(c=>c.instanceId==="haggler"));
+  const next=lateRecruit(0x941,LIVE_ROSTER_VERSION);
+  next.player.heroPowerId=null;next.player.trinketIds=[];next.player.gold=1;next.player.board=plainBodies(2,1);
+  next.player.shop=[minion("s15-BG37_031","discounted",{shopPriceReduction:2})];
+  const result=recruitWith(next.state,"late-game-v6");
+  const bought=result.board.find(c=>c.instanceId==="discounted");
+  assert.ok(bought);assert.equal(bought.shopPriceReduction,undefined);
+});

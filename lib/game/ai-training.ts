@@ -66,6 +66,7 @@ export interface AiTrainingLearnedDeathrattleObservation {
  * runtime instance IDs or shared-pool ownership accounting used by the engine.
  */
 export interface AiTrainingMinionObservation {
+  shopPriceReduction?: number;
   kind: MinionInstance["kind"];
   definitionId: string;
   cardId: string;
@@ -152,6 +153,7 @@ export interface AiTrainingSpellcraftObservation {
 }
 
 export interface AiTrainingTavernSpellObservation {
+  shopPriceReduction?: number;
   kind: "tavernSpell";
   definitionId: string;
   cardId: string;
@@ -510,6 +512,7 @@ function observeMinion(
 ): AiTrainingMinionObservation {
   return {
     kind: minion.kind,
+    ...(minion.shopPriceReduction===undefined?{}:{shopPriceReduction:minion.shopPriceReduction}),
     definitionId: minion.definitionId,
     cardId: minion.cardId,
     name: minion.name,
@@ -568,6 +571,7 @@ function observeTavernSpell(
 ): AiTrainingTavernSpellObservation {
   return {
     kind: spell.kind,
+    ...(spell.shopPriceReduction===undefined?{}:{shopPriceReduction:spell.shopPriceReduction}),
     definitionId: spell.definitionId,
     cardId: spell.cardId,
     name: spell.name,

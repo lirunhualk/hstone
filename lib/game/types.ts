@@ -1316,6 +1316,8 @@ export interface MinionDefinition {
   afterSelfDamaged?: readonly MinionEffect[];
   afterTavernSpellCast?: readonly AfterTavernSpellCastEffect[];
   startOfTurn?: readonly MinionEffect[];
+  /** After the new-turn shop is filled, discount randomly selected distinct offers. */
+  startOfTurnShopDiscount?: {count:number;amount:number};
   startOfCombat?: readonly StartOfCombatEffect[];
   combatEnchantmentRetention?: CombatEnchantmentRetentionEffect;
   inHandStartOfCombat?: InHandStartOfCombatEffect;
@@ -1411,6 +1413,8 @@ export interface MinionDefinition {
  * become a serializable union.
  */
 export interface MinionInstance {
+  /** Shop-instance price reduction; never retained in hand/on board. */
+  shopPriceReduction?: number;
   kind: "minion" | "tripleReward";
   instanceId: string;
   definitionId: string;
@@ -1748,6 +1752,8 @@ export interface TavernSpellDefinition {
 }
 
 export interface TavernSpellInstance {
+  /** Shop-instance price reduction; printed spell cost remains unchanged. */
+  shopPriceReduction?: number;
   kind: "tavernSpell";
   instanceId: string;
   definitionId: string;

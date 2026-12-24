@@ -1,4 +1,4 @@
-import {S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V93_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V94_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -2794,4 +2794,112 @@ test("v93 Gardener retains partial progress across a new recruit and a triple",(
   const gold=state.players[0].board.find(c=>c.definitionId===id)!;
   assert.equal(gold.golden,true);assert.equal(gold.effectCounters?.cardPlayedProgress,1);
   const saved=restoreSave(state);assert.equal(saved.players[0].board.find(c=>c.definitionId===id)?.effectCounters?.cardPlayedProgress,1);
+});
+
+test("v94 Hostile Haggler joins tier two and triples without changing v93",()=>{
+  const id="s15-BG37_031";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const previous=createGame(2,undefined,season,S15_V93_ROSTER_VERSION),current=createGame(2,undefined,season,S15_V94_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(key=>!Object.hasOwn(previous.pool,key)),[id]);
+    assert.deepEqual(Object.keys(previous.pool).filter(key=>!Object.hasOwn(current.pool,key)),[]);
+    assert.deepEqual(current.spellPool,previous.spellPool);
+    assert.deepEqual(restoreSave(previous).pool,previous.pool);assert.deepEqual(restoreSave(current).pool,current.pool);
+    const invalid=structuredClone(previous);invalid.pool[id]=1;assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  for(const n of [1,3]){
+    let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V94_ROSTER_VERSION);assert.ok(state.pool[id]>0);
+    state=refreshOnly(state,id,n,1);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,n);state=playMinion(state,id);
+    const actual=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([actual.attack,actual.health,actual.golden,actual.tier],[n===3?6:3,n===3?8:4,n===3,2]);
+  }
+});
+
+test("v94 Haggler discounts exactly two actual shop cards at turn start, freeze/save retains, buying clears",()=>{
+  const id="s15-BG37_031",body="BG35_801",spell="tavern-spell-fortify";
+  for(const copies of [1,3]){
+    let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V94_ROSTER_VERSION);assert.ok(state.pool[id]>0);
+    state.lobbySystemsEnabled=false;state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+    state=buyCopies(state,id,copies);state=playMinion(state,id);
+    const p=state.players[0];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.gold=30;
+    for(const key of Object.keys(state.pool))state.pool[key]=0;
+    for(const key of Object.keys(state.spellPool))state.spellPool[key]=0;
+    state.pool[body]=1;state.spellPool[spell]=1;
+    state=gameReducer(state,{type:"REFRESH_SHOP"});
+    const old=state.players[0],oldBody=old.shop[0].instanceId,oldSpell=old.spellShop!.instanceId;
+    assert.equal(old.shop.length,1);assert.equal(old.spellShop?.definitionId,spell);
+    assert.equal(getMinionPurchaseQuote(state,old.id,0)?.cost,3);
+    assert.equal(getTavernSpellPurchaseQuote(state,old.id,oldSpell)?.cost,getTavernSpellDefinition(spell).cost);
+    // The final-turn freeze keeps the same two physical offers, including its discount next turn.
+    state=gameReducer(state,{type:"TOGGLE_FREEZE"});
+    state=beforeRecruit(state,8);state=gameReducer(state,{type:"CONTINUE"});
+    let player=state.players[0];const amount=copies===3?2:1;
+    assert.equal(player.shop[0].instanceId,oldBody);assert.equal(player.spellShop?.instanceId,oldSpell);
+    assert.deepEqual([player.shop[0].shopPriceReduction,player.spellShop?.shopPriceReduction],[amount,amount]);
+    assert.equal(player.spellShop?.cost,getTavernSpellDefinition(spell).cost);
+    assert.equal(getMinionPurchaseQuote(state,player.id,0)?.cost,Math.max(0,3-amount));
+    assert.equal(getTavernSpellPurchaseQuote(state,player.id,oldSpell)?.cost,Math.max(0,getTavernSpellDefinition(spell).cost-amount));
+    const restored=restoreSave(state);state=restored;
+    const invalid=structuredClone(state);invalid.players[0].shop[0].shopPriceReduction=-1;
+    assert.equal(normalizePersistedGameState(invalid),null);
+    player=state.players[0];assert.equal(player.shop[0].shopPriceReduction,amount);
+    const beforeGold=player.gold;
+    const minionCost=getMinionPurchaseQuote(state,player.id,0)!.cost;
+    const spellCost=getTavernSpellPurchaseQuote(state,player.id,oldSpell)!.cost;
+    state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:oldSpell});
+    player=state.players[0];
+    assert.equal(player.gold,beforeGold-minionCost-spellCost);
+    const minion=player.hand.find(c=>c.instanceId===oldBody),bought=player.hand.find(c=>c.instanceId===oldSpell);
+    assert.ok(minion?.kind==="minion"&&bought?.kind==="tavernSpell");
+    assert.equal(minion.shopPriceReduction,undefined);assert.equal(bought.shopPriceReduction,undefined);
+    assert.equal(bought.cost,getTavernSpellDefinition(spell).cost);
+  }
+});
+
+test("v94 Haggler selects two distinct new offers, reroll loses the enchantment, frozen discounts can stack to zero",()=>{
+  const id="s15-BG37_031",body="BG35_801",spell="tavern-spell-fortify";
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V94_ROSTER_VERSION);assert.ok(state.pool[id]>0);
+  state.lobbySystemsEnabled=false;state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,id,3);state=playMinion(state,id);
+  state=refreshOnly(state,body,3,2);
+  state.players[0].spellShop=null;
+  for(const key of Object.keys(state.spellPool))state.spellPool[key]=0;
+  state.spellPool[spell]=1;
+  state=beforeRecruit(state,8);state=gameReducer(state,{type:"CONTINUE"});
+  let p=state.players[0],offers=[...p.shop,...(p.spellShop?[p.spellShop]:[]),...p.additionalSpellShop];
+  assert.ok(offers.length>=3);
+  assert.equal(offers.filter(c=>c.shopPriceReduction===2).length,2);
+  assert.equal(offers.filter(c=>c.shopPriceReduction!==undefined).length,2);
+  const oldIds=new Set(offers.map(c=>c.instanceId));
+  state=gameReducer(state,{type:"REFRESH_SHOP"});
+  p=state.players[0];offers=[...p.shop,...(p.spellShop?[p.spellShop]:[]),...p.additionalSpellShop];
+  assert.ok(offers.every(c=>!oldIds.has(c.instanceId)&&c.shopPriceReduction===undefined));
+  // Limit to one minion and a spell, then two frozen starts stack both discounts.
+  p.shop=p.shop.slice(0,1);p.additionalSpellShop=[];
+  for(const key of Object.keys(state.pool))state.pool[key]=0;
+  for(const key of Object.keys(state.spellPool))state.spellPool[key]=0;
+  for(const round of [9,10]){
+    state=gameReducer(state,{type:"TOGGLE_FREEZE"});state=beforeRecruit(state,round);state=gameReducer(state,{type:"CONTINUE"});
+  }
+  p=state.players[0];assert.equal(p.shop[0].shopPriceReduction,4);
+  assert.equal(getMinionPurchaseQuote(state,p.id,0)?.cost,0);
+  assert.equal(p.spellShop?.shopPriceReduction,4);
+  assert.equal(getTavernSpellPurchaseQuote(state,p.id,p.spellShop?.instanceId)?.cost,0);
+});
+
+test("v94 quote discounts remain public, including health-price spells, and old save rejects new enchantments",()=>{
+  const state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V94_ROSTER_VERSION);
+  const p=state.players[0];p.heroPowerId=null;p.trinketIds=[];p.gold=0;
+  const offer=p.shop[0];offer.shopPriceReduction=3;
+  const d=getTavernSpellDefinition("tavern-spell-hasty-excavation");
+  p.spellShop={kind:"tavernSpell",instanceId:"hasty",definitionId:d.id,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target,shopPriceReduction:1};
+  assert.deepEqual(getMinionPurchaseQuote(state,p.id,0),{currency:"gold",cost:0,affordable:true});
+  assert.deepEqual(getTavernSpellPurchaseQuote(state,p.id,"hasty"),{currency:"health",cost:Math.max(0,d.cost-1),affordable:true});
+  const observation=createAiTrainingObservation(state,0);
+  assert.equal(observation.own.shop[0].shopPriceReduction,3);
+  assert.equal(observation.own.spellShop?.shopPriceReduction,1);
+  const old=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V93_ROSTER_VERSION);
+  old.players[0].shop[0].shopPriceReduction=1;
+  assert.equal(normalizePersistedGameState(old),null);
 });

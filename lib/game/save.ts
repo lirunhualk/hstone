@@ -1,5 +1,6 @@
 import {
   CURRENT_ROSTER_VERSION,
+  S15_V94_ROSTER_VERSION,
   isS15RotationRosterVersion,
   rosterRotationEligibility,
   isPlayableRosterVersion,
@@ -2652,6 +2653,14 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
       if (typeof count !== "number" || !Number.isSafeInteger(count) || count < 0) return false;
     }
   }
+  const invalidShopDiscount = (card: unknown, shop: boolean): boolean => isRecord(card) &&
+    card.shopPriceReduction !== undefined &&
+    (!shop || value.contentVersion !== S15_V94_ROSTER_VERSION ||
+      (card.kind !== "minion" && card.kind !== "tavernSpell") ||
+      typeof card.shopPriceReduction !== "number" || !Number.isSafeInteger(card.shopPriceReduction) || card.shopPriceReduction < 0);
+  if (Array.isArray(value.players) && value.players.some(player => isRecord(player) &&
+    (invalidShopDiscount(player.spellShop,true) || ["shop","additionalSpellShop","board","hand","ghostHand"].some(field =>
+      Array.isArray(player[field]) && player[field].some(card=>invalidShopDiscount(card,field==="shop"||field==="additionalSpellShop")))))) return false;
   // Existing pieces and pending Discover options must belong to this match,
   // even though historical definitions remain available for old saves.
   const invalidCard = (card: unknown): boolean => isRecord(card) && (
