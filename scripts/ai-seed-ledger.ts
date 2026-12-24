@@ -1311,6 +1311,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 100280006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v92-personal-shield-scout-100290001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100290001,
+      endSeed: 100290012,
+      retirementReason: "seven-seat-scout-development-rejected",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

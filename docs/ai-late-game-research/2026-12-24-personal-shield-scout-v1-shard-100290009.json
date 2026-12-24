@@ -1,0 +1,1034 @@
+{
+  "method": "personal-shield-scout-v1",
+  "policy": "late-game-v6-slot-tier",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v92",
+    "poolHash": "3515a20c482d5cd716d9c706647d7676e8a1141425e19677a5bf55483a9f5e5b",
+    "initialHealth": 40
+  },
+  "sourceSha256": "dfbffb4e82c0cd4759a0e3c86f6c56fec6257306979f363e0860e3e472667feb",
+  "profiles": [
+    {
+      "seat": 0,
+      "profile": "balanced"
+    },
+    {
+      "seat": 1,
+      "profile": "balanced"
+    },
+    {
+      "seat": 2,
+      "profile": "magnetic"
+    },
+    {
+      "seat": 3,
+      "profile": "tempo"
+    },
+    {
+      "seat": 4,
+      "profile": "triple"
+    },
+    {
+      "seat": 5,
+      "profile": "powerLevel"
+    },
+    {
+      "seat": 6,
+      "profile": "economy"
+    },
+    {
+      "seat": 7,
+      "profile": "deathrattle"
+    }
+  ],
+  "schedule": [
+    100290009,
+    100290010,
+    100290011,
+    100290012
+  ],
+  "rows": [
+    {
+      "seed": 100290009,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          2,
+          8,
+          5,
+          1,
+          3,
+          4,
+          6,
+          6
+        ],
+        "steps": 32,
+        "trajectorySha256": "bd8307729b166dbc8eca37e2f4a9528ac1801385d83899ba7d3d72435e91eb49",
+        "actualChanges": 0,
+        "trace": [],
+        "failure": null
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            2,
+            8,
+            5,
+            1,
+            3,
+            4,
+            6,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "bd8307729b166dbc8eca37e2f4a9528ac1801385d83899ba7d3d72435e91eb49",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            2,
+            8,
+            5,
+            1,
+            3,
+            4,
+            6,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "bd8307729b166dbc8eca37e2f4a9528ac1801385d83899ba7d3d72435e91eb49",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            2,
+            8,
+            5,
+            1,
+            3,
+            4,
+            6,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "bd8307729b166dbc8eca37e2f4a9528ac1801385d83899ba7d3d72435e91eb49",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            2,
+            8,
+            5,
+            1,
+            3,
+            4,
+            6,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "bd8307729b166dbc8eca37e2f4a9528ac1801385d83899ba7d3d72435e91eb49",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            2,
+            8,
+            5,
+            1,
+            3,
+            4,
+            6,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "bd8307729b166dbc8eca37e2f4a9528ac1801385d83899ba7d3d72435e91eb49",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            2,
+            8,
+            5,
+            1,
+            3,
+            4,
+            6,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "bd8307729b166dbc8eca37e2f4a9528ac1801385d83899ba7d3d72435e91eb49",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            2,
+            8,
+            5,
+            1,
+            3,
+            4,
+            6,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "bd8307729b166dbc8eca37e2f4a9528ac1801385d83899ba7d3d72435e91eb49",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100290010,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          7,
+          2,
+          6,
+          3,
+          5,
+          4,
+          1,
+          7
+        ],
+        "steps": 34,
+        "trajectorySha256": "8ea13aed7686dfb74f061c59b3e15448b46e3ea3b456e1f5ddf4ee61e0d40bb1",
+        "actualChanges": 0,
+        "trace": [],
+        "failure": null
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            7,
+            2,
+            6,
+            3,
+            5,
+            4,
+            1,
+            7
+          ],
+          "steps": 34,
+          "trajectorySha256": "8ea13aed7686dfb74f061c59b3e15448b46e3ea3b456e1f5ddf4ee61e0d40bb1",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            7,
+            2,
+            6,
+            3,
+            5,
+            4,
+            1,
+            7
+          ],
+          "steps": 34,
+          "trajectorySha256": "8ea13aed7686dfb74f061c59b3e15448b46e3ea3b456e1f5ddf4ee61e0d40bb1",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            7,
+            2,
+            6,
+            3,
+            5,
+            4,
+            1,
+            7
+          ],
+          "steps": 34,
+          "trajectorySha256": "8ea13aed7686dfb74f061c59b3e15448b46e3ea3b456e1f5ddf4ee61e0d40bb1",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            7,
+            2,
+            6,
+            3,
+            5,
+            4,
+            1,
+            7
+          ],
+          "steps": 34,
+          "trajectorySha256": "8ea13aed7686dfb74f061c59b3e15448b46e3ea3b456e1f5ddf4ee61e0d40bb1",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            7,
+            2,
+            6,
+            3,
+            5,
+            4,
+            1,
+            7
+          ],
+          "steps": 34,
+          "trajectorySha256": "8ea13aed7686dfb74f061c59b3e15448b46e3ea3b456e1f5ddf4ee61e0d40bb1",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            7,
+            2,
+            6,
+            3,
+            5,
+            4,
+            1,
+            7
+          ],
+          "steps": 34,
+          "trajectorySha256": "8ea13aed7686dfb74f061c59b3e15448b46e3ea3b456e1f5ddf4ee61e0d40bb1",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            7,
+            2,
+            6,
+            3,
+            5,
+            4,
+            1,
+            7
+          ],
+          "steps": 34,
+          "trajectorySha256": "8ea13aed7686dfb74f061c59b3e15448b46e3ea3b456e1f5ddf4ee61e0d40bb1",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100290011,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          2,
+          6,
+          5,
+          3,
+          6,
+          6,
+          4,
+          1
+        ],
+        "steps": 34,
+        "trajectorySha256": "0bf12b4ded26b3517715d378ea0550f5a0cf8c99ff80573a48ce174eff492615",
+        "actualChanges": 0,
+        "trace": [],
+        "failure": null
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            2,
+            6,
+            5,
+            3,
+            6,
+            6,
+            4,
+            1
+          ],
+          "steps": 34,
+          "trajectorySha256": "0bf12b4ded26b3517715d378ea0550f5a0cf8c99ff80573a48ce174eff492615",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            2,
+            6,
+            5,
+            3,
+            6,
+            6,
+            4,
+            1
+          ],
+          "steps": 34,
+          "trajectorySha256": "0bf12b4ded26b3517715d378ea0550f5a0cf8c99ff80573a48ce174eff492615",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            3,
+            6,
+            8,
+            6,
+            2,
+            5,
+            4,
+            1
+          ],
+          "steps": 40,
+          "trajectorySha256": "2f4adf4040ddbefb23b7d550c37c5ef4025da53e928122eff6a8f6d0d809b3d5",
+          "actualChanges": 1,
+          "trace": [
+            {
+              "playerId": "player-3",
+              "round": 8,
+              "fromIndex": 3,
+              "age": 4,
+              "definitionId": "BG34_781"
+            }
+          ],
+          "failure": null,
+          "identicalNoChangeProven": false
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            2,
+            6,
+            5,
+            3,
+            6,
+            6,
+            4,
+            1
+          ],
+          "steps": 34,
+          "trajectorySha256": "0bf12b4ded26b3517715d378ea0550f5a0cf8c99ff80573a48ce174eff492615",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            2,
+            6,
+            5,
+            3,
+            6,
+            6,
+            4,
+            1
+          ],
+          "steps": 34,
+          "trajectorySha256": "0bf12b4ded26b3517715d378ea0550f5a0cf8c99ff80573a48ce174eff492615",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            2,
+            6,
+            5,
+            3,
+            6,
+            6,
+            4,
+            1
+          ],
+          "steps": 34,
+          "trajectorySha256": "0bf12b4ded26b3517715d378ea0550f5a0cf8c99ff80573a48ce174eff492615",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            2,
+            6,
+            5,
+            3,
+            6,
+            6,
+            4,
+            1
+          ],
+          "steps": 34,
+          "trajectorySha256": "0bf12b4ded26b3517715d378ea0550f5a0cf8c99ff80573a48ce174eff492615",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100290012,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          6,
+          5,
+          3,
+          7,
+          4,
+          2,
+          1,
+          8
+        ],
+        "steps": 40,
+        "trajectorySha256": "6195f3c932bab001d361c21b95d5b2566db506e67984d4998cbc91b806f6036f",
+        "actualChanges": 0,
+        "trace": [],
+        "failure": null
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            6,
+            5,
+            3,
+            7,
+            4,
+            2,
+            1,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "6195f3c932bab001d361c21b95d5b2566db506e67984d4998cbc91b806f6036f",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            6,
+            5,
+            3,
+            7,
+            4,
+            2,
+            1,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "6195f3c932bab001d361c21b95d5b2566db506e67984d4998cbc91b806f6036f",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            6,
+            5,
+            3,
+            7,
+            4,
+            2,
+            1,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "6195f3c932bab001d361c21b95d5b2566db506e67984d4998cbc91b806f6036f",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            6,
+            5,
+            3,
+            7,
+            4,
+            2,
+            1,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "6195f3c932bab001d361c21b95d5b2566db506e67984d4998cbc91b806f6036f",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            6,
+            5,
+            3,
+            7,
+            4,
+            2,
+            1,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "6195f3c932bab001d361c21b95d5b2566db506e67984d4998cbc91b806f6036f",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            6,
+            5,
+            3,
+            7,
+            4,
+            2,
+            1,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "6195f3c932bab001d361c21b95d5b2566db506e67984d4998cbc91b806f6036f",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            6,
+            5,
+            3,
+            7,
+            4,
+            2,
+            1,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "6195f3c932bab001d361c21b95d5b2566db506e67984d4998cbc91b806f6036f",
+          "actualChanges": 0,
+          "trace": [],
+          "failure": null,
+          "identicalNoChangeProven": true
+        }
+      ]
+    }
+  ],
+  "result": {
+    "protocol": "competition-rank-slot-bounds-v1",
+    "method": "seven-same-seat-substitutions",
+    "games": {
+      "finished": 32,
+      "truncated": 0,
+      "tiedFinished": 24,
+      "top4CutoffTies": 0,
+      "actualChanges": 1
+    },
+    "validSeeds": 4,
+    "unresolvedSeeds": 0,
+    "metrics": {
+      "rank": {
+        "seeds": 4,
+        "lower": 0.10714285714285714,
+        "midrank": 0.12499999999999999,
+        "upper": 0.14285714285714285,
+        "approximateSampling95": [
+          -0.10285714285714286,
+          0.4228571428571428
+        ]
+      },
+      "top4": {
+        "seeds": 4,
+        "lower": -0.03571428571428571,
+        "midrank": -0.03571428571428571,
+        "upper": -0.03571428571428571,
+        "approximateSampling95": [
+          -0.1057142857142857,
+          0.03428571428571428
+        ]
+      },
+      "win": {
+        "seeds": 4,
+        "lower": 0,
+        "midrank": 0,
+        "upper": 0,
+        "approximateSampling95": [
+          0,
+          0
+        ]
+      }
+    },
+    "bySeat": {
+      "1": {
+        "validSeeds": 4,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "2": {
+        "validSeeds": 4,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "3": {
+        "validSeeds": 4,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 4,
+            "lower": 0.75,
+            "midrank": 0.875,
+            "upper": 1,
+            "approximateSampling95": [
+              -0.72,
+              2.96
+            ]
+          },
+          "top4": {
+            "seeds": 4,
+            "lower": -0.25,
+            "midrank": -0.25,
+            "upper": -0.25,
+            "approximateSampling95": [
+              -0.74,
+              0.24
+            ]
+          },
+          "win": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 1
+      },
+      "4": {
+        "validSeeds": 4,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "5": {
+        "validSeeds": 4,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "6": {
+        "validSeeds": 4,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "7": {
+        "validSeeds": 4,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 4,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      }
+    },
+    "mathematicalGatePass": false,
+    "reasons": [
+      "fewer-than-100-independent-seeds",
+      "conservative-rank-gate",
+      "conservative-top4-gate",
+      "unexposed-seat-1",
+      "unexposed-seat-2",
+      "seat-regression-3",
+      "unexposed-seat-4",
+      "unexposed-seat-5",
+      "unexposed-seat-6",
+      "unexposed-seat-7"
+    ],
+    "liveApproval": false
+  }
+}
