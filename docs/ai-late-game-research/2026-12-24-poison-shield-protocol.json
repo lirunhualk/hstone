@@ -1,0 +1,14 @@
+{
+  "protocol": "actual-first-lethal-shield-loss-v1",
+  "baseTree": "23929e184bfe90aada71d5290da221e722aac5fe",
+  "seedRange": [
+    100250001,
+    100250024
+  ],
+  "gate": "only design separate candidate if at least 20 actual prior-visible opportunities and all seven profiles represented; no model/parameter search; even pass does not establish benefit",
+  "scope": "Real baseline Frostlamp v91, R8+ T3+ seven physical AI seats, first actual lethal-keyword attack breaks primary target shield then dies before next attack, own initial ordinary alternative, observed previous non-ghost same opponent shield taunt. No causal outcome or policy change.",
+  "files": {
+    "scripts/diagnose-ai-poison-shield.ts": "05735c5ccd56ad50c1510f23baefb5bab43c340ff6549d10a0fbe438f31e40d5",
+    "tests/rally.test.ts": "e2811424b73721a309fc37b3afa4e67aa4829a41f88c411672bc859c9b8acc93"
+  }
+}

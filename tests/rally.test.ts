@@ -2505,3 +2505,44 @@ test("v91 ghost Direwolf Rally cannot grant spells to any persistent hand",()=>{
   assert.ok(!battle.events.some(e=>e.type==="cardGain"&&e.actorInstanceId==="ghost-wolf"));
   assert.ok(next.players.every(p=>!p.hand.some(c=>c.definitionId==="s15-BG37_320")));
 });
+
+test("poison-shield diagnostic distinguishes actual blocked lethal attack, death, and prior-only visibility",async()=>{
+  const {summarizePoisonShieldSide}=await import("../scripts/diagnose-ai-poison-shield.ts");
+  const original=createGame(5323,undefined,FROSTLAMP_SEASON_ID,"battlegrounds-36.0.3-247416-s15-mix-v91");
+  const p=humanPlayer(original);
+  p.board=[definitionMinion("tabbycat-token","venom",{venomous:true,attack:1,health:1}),definitionMinion("tabbycat-token","ordinary",{attack:1,health:2})];
+  const opponent=keepOnlyOneOpponent(original,[definitionMinion("tabbycat-token","shield",{attack:100,health:1000,taunt:true,divineShield:true})]);
+  const before=JSON.stringify(original);
+  const combat=gameReducer(original,{type:"END_TURN"});
+  const battle=combat.lastBattle!;
+  assert.ok(battle);
+  // Same snapshot is a controlled prior-fixture only; production CLI uses actual preceding round.
+  const visible=summarizePoisonShieldSide(battle,[battle],p.id,opponent.id,4);
+  assert.equal(visible.firstIsLethal,true);
+  assert.equal(visible.shieldBroken,true);
+  assert.equal(visible.diedInAttackSegment,true);
+  assert.equal(visible.opportunity,true);
+  assert.equal(visible.priorVisibleOpportunity,true);
+  const unknown=summarizePoisonShieldSide(battle,[],p.id,undefined,4);
+  assert.equal(unknown.opportunity,true);
+  assert.equal(unknown.priorVisibleOpportunity,false);
+  assert.equal(JSON.stringify(original),before);
+});
+
+test("scouting history never shares another seat's report or a ghost, and expires old observations",async()=>{
+  const {rememberOwnEncounter,previousOwnEncounter}=await import("../scripts/diagnose-ai-scouting-history.ts");
+  const state=createGame(5324),p=humanPlayer(state);
+  p.board=[definitionMinion("tabbycat-token","own",{attack:1,health:1})];
+  const rival=keepOnlyOneOpponent(state,[definitionMinion("tabbycat-token","rival",{attack:2,health:3,taunt:true,divineShield:true})]);
+  const next=gameReducer(state,{type:"END_TURN"}),battle=next.lastBattle!;
+  const history=new Map();
+  assert.equal(previousOwnEncounter(history,p.id,rival.id,battle.round+1),null);
+  rememberOwnEncounter(history,battle);
+  assert.equal(previousOwnEncounter(history,p.id,rival.id,battle.round),null);
+  assert.ok(previousOwnEncounter(history,p.id,rival.id,battle.round+4)?.shieldTaunt);
+  assert.equal(previousOwnEncounter(history,"player-2",rival.id,battle.round+1),null);
+  assert.equal(previousOwnEncounter(history,p.id,rival.id,battle.round+5),null);
+  const ghost=new Map();
+  rememberOwnEncounter(ghost,{...battle,isGhost:true});
+  assert.equal(ghost.size,0);
+});

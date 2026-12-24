@@ -1,0 +1,15 @@
+{
+  "protocol": "personal-scouting-history-v1",
+  "baseTree": "23929e184bfe90aada71d5290da221e722aac5fe",
+  "seedRange": [
+    100260001,
+    100260024
+  ],
+  "motivation": "First diagnostic prior personal immediate rematch only29/1205; 0 qualifying poison-shield opportunities. Different question, no old seed reuse.",
+  "scope": "Real baseline v91 R8+ T3+ physical AI seats, non-ghost personally observed previous board snapshot <=4 rounds old, no cross-seat sharing; labels actual board after fight; no policy changes.",
+  "gate": "At least 100 extra age2\u20134 opportunities, all seven profiles; >=30 predicted positive both shieldTaunt and cleave; precision>=0.65 each and accuracy above always false each; no full-game or causal improvement implied; no tuning on result.",
+  "files": {
+    "scripts/diagnose-ai-scouting-history.ts": "8617e30674709b80dff679fc6256cee1e33795f9e7157a44de0c0a9a7b92c553",
+    "tests/rally.test.ts": "98e845628f0787dc341b45bb365c9594908a6f915d0b8aa75c889ebe45114e4a"
+  }
+}
