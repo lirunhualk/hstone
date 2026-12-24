@@ -4560,32 +4560,35 @@ function applyEndOfTurnTrinkets(
 ): void {
   const triggerCount = endOfTurnTriggerCount(player);
   for (const definition of playerTrinkets(player)) {
-    if (definition.effect === "growMaxGold") {
-      player.maxGold += (definition.count ?? 0) * triggerCount;
-      continue;
-    }
-    if (definition.effect === "officialTrinket") {
-      applyOfficialTrinketAtEndOfTurn(
-        state,
-        player,
-        definition,
-        triggerCount,
-      );
-      continue;
-    }
-    if (definition.effect !== "goldenizerSupply") {
-      continue;
-    }
-    const requiredTurns = Math.max(1, definition.count ?? 3);
-    for (let trigger = 0; trigger < triggerCount; trigger += 1) {
-      const progress = (player.trinketCounters[definition.id] ?? 0) + 1;
-      if (progress >= requiredTurns) {
-        player.trinketCounters[definition.id] = 0;
-        grantSystemSpell(state, player, "system-spell-goldenizer");
-      } else {
-        player.trinketCounters[definition.id] = progress;
+    const record=beginEndTurnSource(state,player,"trinket",definition.id,null,null,false,triggerCount,definition.effect);
+    try {
+      if (definition.effect === "growMaxGold") {
+        player.maxGold += (definition.count ?? 0) * triggerCount;
+        continue;
       }
-    }
+      if (definition.effect === "officialTrinket") {
+        applyOfficialTrinketAtEndOfTurn(
+          state,
+          player,
+          definition,
+          triggerCount,
+        );
+        continue;
+      }
+      if (definition.effect !== "goldenizerSupply") {
+        continue;
+      }
+      const requiredTurns = Math.max(1, definition.count ?? 3);
+      for (let trigger = 0; trigger < triggerCount; trigger += 1) {
+        const progress = (player.trinketCounters[definition.id] ?? 0) + 1;
+        if (progress >= requiredTurns) {
+          player.trinketCounters[definition.id] = 0;
+          grantSystemSpell(state, player, "system-spell-goldenizer");
+        } else {
+          player.trinketCounters[definition.id] = progress;
+        }
+      }
+    } finally { record?.(); }
   }
 }
 
@@ -11926,71 +11929,76 @@ function applyEndOfTurnEffects(
   for (const source of [...player.board]) {
     for (const component of minionEffectSources(source)) {
       const definition = getMinionDefinition(component.definitionId);
-      applyTimewarpEndOfTurn(state, player, source, component, triggerCount);
-      if (definition.sellDiscover) {
-        setEffectCounter(
-          source,
-          PATIENT_SCOUT_TIER_COUNTER,
-          Math.min(
-            definition.sellDiscover.maximumTier,
-            effectCounter(
-              source,
-              PATIENT_SCOUT_TIER_COUNTER,
-              definition.sellDiscover.initialTier,
-            ) + triggerCount,
-          ),
-        );
-        refreshDynamicMinionDescription(source, player);
-      }
-      const evolvingRewardTier =
-        definition.spellcraft?.evolvingRewardTier;
-      if (evolvingRewardTier) {
-        setEffectCounter(
-          source,
-          EVOLVING_SPELLCRAFT_TIER_COUNTER,
-          Math.min(
-            evolvingRewardTier.maximumTier,
-            effectCounter(
-              source,
-              EVOLVING_SPELLCRAFT_TIER_COUNTER,
-              evolvingRewardTier.initialTier,
-            ) + triggerCount,
-          ),
-        );
-        refreshDynamicMinionDescription(source, player);
-      }
-      const effect = definition.endOfTurn;
-      if (!effect) {
-        continue;
-      }
-      const scale = component.golden ? 2 : 1;
-      if (
-        effect.kind === "periodicGainRandomMinion" ||
-        effect.kind === "copyLeftOriginal"
-      ) {
-        applyOneEndOfTurnEffect(
-          state,
-          player,
-          source,
-          effect,
-          scale,
-          triggerCount,
-        );
-        continue;
-      }
-      for (
-        let repetition = 0;
-        repetition < triggerCount;
-        repetition += 1
-      ) {
-        applyOneEndOfTurnEffect(
-          state,
-          player,
-          source,
-          effect,
-          scale,
-        );
-      }
+      const record = beginEndTurnSource(state,player,"minion",component.definitionId,
+        source.instanceId,component.sourceInstanceId,component.golden,triggerCount,
+        definition.endOfTurn?.kind ?? definition.timewarp ?? (definition.sellDiscover ? "sellDiscover" : definition.spellcraft?.evolvingRewardTier ? "evolvingSpellcraft" : "none"));
+      try {
+        applyTimewarpEndOfTurn(state, player, source, component, triggerCount);
+        if (definition.sellDiscover) {
+          setEffectCounter(
+            source,
+            PATIENT_SCOUT_TIER_COUNTER,
+            Math.min(
+              definition.sellDiscover.maximumTier,
+              effectCounter(
+                source,
+                PATIENT_SCOUT_TIER_COUNTER,
+                definition.sellDiscover.initialTier,
+              ) + triggerCount,
+            ),
+          );
+          refreshDynamicMinionDescription(source, player);
+        }
+        const evolvingRewardTier =
+          definition.spellcraft?.evolvingRewardTier;
+        if (evolvingRewardTier) {
+          setEffectCounter(
+            source,
+            EVOLVING_SPELLCRAFT_TIER_COUNTER,
+            Math.min(
+              evolvingRewardTier.maximumTier,
+              effectCounter(
+                source,
+                EVOLVING_SPELLCRAFT_TIER_COUNTER,
+                evolvingRewardTier.initialTier,
+              ) + triggerCount,
+            ),
+          );
+          refreshDynamicMinionDescription(source, player);
+        }
+        const effect = definition.endOfTurn;
+        if (!effect) {
+          continue;
+        }
+        const scale = component.golden ? 2 : 1;
+        if (
+          effect.kind === "periodicGainRandomMinion" ||
+          effect.kind === "copyLeftOriginal"
+        ) {
+          applyOneEndOfTurnEffect(
+            state,
+            player,
+            source,
+            effect,
+            scale,
+            triggerCount,
+          );
+          continue;
+        }
+        for (
+          let repetition = 0;
+          repetition < triggerCount;
+          repetition += 1
+        ) {
+          applyOneEndOfTurnEffect(
+            state,
+            player,
+            source,
+            effect,
+            scale,
+          );
+        }
+      } finally { record?.(); }
     }
   }
 }
@@ -39616,17 +39624,23 @@ function arrangeAiMurkEyeRecruitBoard(player: PlayerState): void {
 }
 
 function finishPlayerRecruit(state: GameState, player: PlayerState): void {
+  const prep=beginEndTurnSource(state,player,"stage","preparation",null,null,false,1,"preparation");
   if (!player.isHuman) arrangeAiMurkEyeRecruitBoard(player);
   deferTriplesUntilNextRecruit(state, player);
+  prep?.();
   applyEndOfTurnEffects(state, player);
   applyEndOfTurnTrinkets(state, player);
+  const hero=beginEndTurnSource(state,player,"hero",player.heroPowerId??"none",null,null,false,1,"hero");
   applyEndOfTurnHeroPower(state, player);
+  hero?.();
+  const cleanup=beginEndTurnSource(state,player,"stage","cleanup",null,null,false,1,"cleanup");
   reconcileConditionalMinions(player);
   player.hand = player.hand.filter(
     (card) => card.kind !== "spellcraft" || card.spellFamily !== "spellcraft",
   );
   player.pendingSpellcraft = [];
   flushPendingSystemSpells(state, player);
+  cleanup?.();
 }
 
 function endTurn(
@@ -40762,6 +40776,80 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
           goldSpend:{...tracked.gold},purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible});
       }finally{aiRecruitFlowTrackers.delete(current);}
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Partition one real end-turn into ordered outer-source events.
+ * Child triggers belong to the triggering outer event; nothing is double-counted.
+ * Non-temporary displayed board stats are a proxy, not future/combat value. */
+type EndTurnSourceKind="minion"|"trinket"|"hero"|"stage";
+type EndTurnSnapshot={
+  board:Array<{id:string;definitionId:string;stats:number}>;
+  hand:Array<{id:string;definitionId:string;kind:string}>;
+  gold:number;maxGold:number;pendingGold:number;hp:number;tavernStats:number;queued:number;
+};
+export interface AiEndTurnSourceEvent {
+  kind:EndTurnSourceKind;definitionId:string;hostId:string|null;sourceId:string|null;
+  golden:boolean;triggerCount:number;mechanic:string;
+  retained:Array<{id:string;definitionId:string;delta:number}>;
+  added:EndTurnSnapshot["board"];removed:EndTurnSnapshot["board"];
+  handAdded:EndTurnSnapshot["hand"];handRemoved:EndTurnSnapshot["hand"];
+  stats:number;gold:number;maxGold:number;pendingGold:number;hp:number;tavernStats:number;queued:number;
+}
+export interface AiEndTurnSourceRow {
+  seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];round:number;
+  before:EndTurnSnapshot;after:EndTurnSnapshot;events:AiEndTurnSourceEvent[];
+}
+const aiEndTurnSourceTrackers=new WeakMap<GameState,{player:PlayerState;events:AiEndTurnSourceEvent[]}>();
+function endTurnSnapshot(player:PlayerState):EndTurnSnapshot {
+  return {
+    board:player.board.map(c=>({id:c.instanceId,definitionId:c.definitionId,stats:flowStats(c)})),
+    hand:player.hand.map(c=>({id:c.instanceId,definitionId:c.definitionId,kind:c.kind})),
+    gold:player.gold,maxGold:player.maxGold,pendingGold:player.pendingNextTurnGold,hp:player.health+player.armor,
+    tavernStats:player.tavernMinionAttackBonus+player.tavernMinionHealthBonus,queued:player.pendingSystemSpellIds.length,
+  };
+}
+function endTurnStats(snapshot:EndTurnSnapshot):number{return snapshot.board.reduce((sum,c)=>sum+c.stats,0);}
+function beginEndTurnSource(state:GameState,player:PlayerState,kind:EndTurnSourceKind,definitionId:string,
+  hostId:string|null,sourceId:string|null,golden:boolean,triggerCount:number,mechanic:string):(()=>void)|undefined {
+  const tracker=aiEndTurnSourceTrackers.get(state);
+  if(tracker?.player!==player)return;
+  const before=endTurnSnapshot(player);
+  return ()=>{
+    const after=endTurnSnapshot(player),prior=new Map(before.board.map(c=>[c.id,c])),now=new Set(after.board.map(c=>c.id));
+    const beforeHand=new Set(before.hand.map(c=>c.id)),afterHand=new Set(after.hand.map(c=>c.id));
+    const retained=after.board.flatMap(c=>{const p=prior.get(c.id);return p&&c.stats!==p.stats?[{id:c.id,definitionId:c.definitionId,delta:c.stats-p.stats}]:[];});
+    const added=after.board.filter(c=>!prior.has(c.id)),removed=before.board.filter(c=>!now.has(c.id));
+    const stats=endTurnStats(after)-endTurnStats(before);
+    if(stats!==retained.reduce((sum,c)=>sum+c.delta,0)+added.reduce((sum,c)=>sum+c.stats,0)-removed.reduce((sum,c)=>sum+c.stats,0))
+      throw Error("end-turn board identity mismatch");
+    const event:AiEndTurnSourceEvent={kind,definitionId,hostId,sourceId,golden,triggerCount,mechanic,retained,added,removed,
+      handAdded:after.hand.filter(c=>!beforeHand.has(c.id)),handRemoved:before.hand.filter(c=>!afterHand.has(c.id)),
+      stats,gold:after.gold-before.gold,maxGold:after.maxGold-before.maxGold,pendingGold:after.pendingGold-before.pendingGold,
+      hp:after.hp-before.hp,tavernStats:after.tavernStats-before.tavernStats,queued:after.queued-before.queued};
+    if(mechanic!=="none"||Object.values(event).some(x=>Array.isArray(x)&&x.length>0)||
+      [event.stats,event.gold,event.maxGold,event.pendingGold,event.hp,event.tavernStats,event.queued].some(x=>x!==0))tracker.events.push(event);
+  };
+}
+export function advanceHeadlessGameWithEndTurnSourceDiagnostics(state:GameState,observe:(row:AiEndTurnSourceRow)=>void):GameState {
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      runAiRecruit(current,player);
+      const before=endTurnSnapshot(player),events:AiEndTurnSourceEvent[]=[];
+      aiEndTurnSourceTrackers.set(current,{player,events});
+      try{finishPlayerRecruit(current,player);}finally{aiEndTurnSourceTrackers.delete(current);}
+      const after=endTurnSnapshot(player);
+      const sum=(f:(e:AiEndTurnSourceEvent)=>number)=>events.reduce((n,e)=>n+f(e),0);
+      if(sum(e=>e.stats)!==endTurnStats(after)-endTurnStats(before)||
+        sum(e=>e.handAdded.length-e.handRemoved.length)!==after.hand.length-before.hand.length||
+        (["gold","maxGold","pendingGold","hp","tavernStats","queued"] as const).some(k=>sum(e=>e[k])!==after[k]-before[k]))
+        throw Error("unattributed end-turn delta");
+      observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,after,events});
     });
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");

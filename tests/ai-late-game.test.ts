@@ -21,6 +21,7 @@ import {
   createGame,
   advanceHeadlessGame,
   advanceHeadlessGameWithRecruitFlowDiagnostics,
+  advanceHeadlessGameWithEndTurnSourceDiagnostics,
   advanceHeadlessGameWithRecruitStopDiagnostics,
   advanceHeadlessGameWithHandSaleSettlementDiagnostics,
   createAiFreezeSettlementSession,
@@ -1277,6 +1278,7 @@ test("v98 baseline AI buys and plays a real Imp-lusionist offer when developing 
 
 test("v99 baseline AI buys Devilish Distractor and casts a real targeted spell to improve the Tavern",()=>{
   const {state,player}=lateRecruit(0x991,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
   player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,1);
   player.shop=[minion("s15-BG36_762","distractor")];
   assert.ok(recruitWith(state,"late-game-v6").board.some(c=>c.instanceId==="distractor"));
@@ -1287,4 +1289,25 @@ test("v99 baseline AI buys Devilish Distractor and casts a real targeted spell t
   next.player.hand=[{kind:"tavernSpell",definitionId:d.id,instanceId:"buff",cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target}];
   const out=recruitWith(next.state,"late-game-v6");
   assert.equal(out.tavernMinionAttackBonus,1);assert.equal(out.tavernMinionHealthBonus,2);
+});
+
+
+test("real end-turn source observer attributes self growth separately and cannot change gameplay",()=>{
+  const {state,player}=lateRecruit(0x991,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+  player.board=[minion("s15-BG28_590","whelp"),minion("s15-BG28_590","gold-whelp",{golden:true,health:6})];
+  const input=JSON.stringify(state),rows:import("../lib/game/engine.ts").AiEndTurnSourceRow[]=[];
+  const observed=advanceHeadlessGameWithEndTurnSourceDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),input);
+  const own=rows.find(r=>r.seat===player.id)!;
+  const ordinary=own.events.find(e=>e.hostId==="whelp"&&e.mechanic==="buff")!;
+  const golden=own.events.find(e=>e.hostId==="gold-whelp"&&e.mechanic==="buff")!;
+  assert.equal(ordinary.stats,2);assert.equal(golden.stats,4);
+  assert.deepEqual(ordinary.retained,[{id:"whelp",definitionId:"s15-BG28_590",delta:2}]);
+  assert.deepEqual(golden.retained,[{id:"gold-whelp",definitionId:"s15-BG28_590",delta:4}]);
+  assert.equal(own.events.reduce((sum,e)=>sum+e.stats,0),6);
+  ordinary.retained[0].delta=999999;own.before.board[0].stats=999999;
+  assert.deepEqual(observed,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),input);
+  assert.deepEqual(advanceHeadlessGameWithEndTurnSourceDiagnostics(observed,()=>assert.fail("combat emitted recruit")),advanceHeadlessGame(observed));
 });
