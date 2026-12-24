@@ -1115,3 +1115,31 @@ test("v90 baseline AI recruits the cub and actually casts its generated blessing
   assert.equal(purchased.beastArmyAttackBonus,2);
   assert.equal(purchased.beastArmyHealthBonus,2);
 });
+
+test("offline prefix label records only actual public decisions and same-state baseline outcomes",async()=>{
+  const {measurePrefixLabel}=await import("../scripts/diagnose-ai-prefix-labels.ts");
+  const {state,player}=lateRecruit(0x8941,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=5;player.board=plainBodies(3,2);
+  player.shop=[minion("BG26_805","prefix-buy",{attack:2,health:2})];
+  const d=getTavernSpellDefinition("tavern-spell-might-of-stormwind");
+  player.spellShop={kind:"tavernSpell",definitionId:d.id,instanceId:"spell",cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target};
+  const before=JSON.stringify(state),base=advanceHeadlessGame(state);
+  const row=measurePrefixLabel(state,1,base,0x8941);
+  assert.equal(row.status,"complete");
+  assert.ok("baseline" in row&&"steps" in row);
+  assert.deepEqual(row.steps.map(s=>s.chosen.type),["BUY_MINION","PLAY_HAND_CARD"]);
+  assert.ok(row.changed&&row.baseline.snapshots.length<=3&&row.candidate.snapshots.length<=3);
+  assert.ok(row.steps[0].features.every(Number.isFinite));
+  for(const s of row.steps)assert.equal("token" in s.chosen,false);
+  assert.equal(JSON.stringify(state),before);
+});
+test("offline prefix no action never invents an outcome or decision exposure",async()=>{
+  const {measurePrefixLabel}=await import("../scripts/diagnose-ai-prefix-labels.ts");
+  const {state,player}=lateRecruit(0x8942,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;player.board=plainBodies(7,30);
+  const row=measurePrefixLabel(state,1,advanceHeadlessGame(state),0x8942);
+  assert.equal(row.status,"no-action");
+  assert.equal("steps" in row,false);
+});

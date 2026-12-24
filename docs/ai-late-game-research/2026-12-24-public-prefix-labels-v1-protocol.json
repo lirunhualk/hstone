@@ -1,0 +1,45 @@
+{
+  "protocol": "public-prefix-labels-v1",
+  "baseTree": "4bae7d934f2bc12a8f4ff25508a5a04b4b3619cd",
+  "scope": "Real canonical Frostlamp v90 states at R8/R11; physical seats 1-7 only; two legal prefix actions and real choices at most 4 per action, exact v6 remainder; same-state v6 baseline parity; training features solely initial publicly visible projected observation and selected legal descriptor, no token; second step logged, not features; no-action and ineligible included as zero in policy evaluation; outcomes three combat horizon; full-game deployment not authorized by this dataset.",
+  "train": {
+    "start": 100210001,
+    "end": 100210024
+  },
+  "development": {
+    "start": 100210025,
+    "end": 100210036
+  },
+  "validation": {
+    "start": 100220001,
+    "end": 100220024,
+    "condition": "Only frozen dev gate passes; otherwise sealed."
+  },
+  "model": {
+    "ridgeAlpha": 40,
+    "utility": "alive ? max(0, health+armor)+10 :0; candidate minus baseline",
+    "threshold": 2,
+    "fit": "standardize training rows only; single ridge fit; do not retune",
+    "seedWeight": "per seed mean over all considered states, no prefix/ineligible/no selected zero; then equal seed, normal approximation"
+  },
+  "gate": {
+    "allGamesComplete": true,
+    "failureRows": 0,
+    "selectedMinimum": 30,
+    "sevenProfiles": true,
+    "selectedMeanUtilityMin": 1,
+    "seedUtilityLowerBoundStrictPositive": true,
+    "aliveDeltaMin": 0,
+    "allSelectedProfileMeanMin": 0,
+    "mseBelowBothBaselines": true
+  },
+  "files": {
+    "scripts/diagnose-ai-prefix-labels.ts": "6cff3f626acee1a19e9218b93805d5db625376480a89160cb8a1f4f92094124d",
+    "scripts/train-prefix-labels.py": "33feed9e5264b45000e06411f4b83fa73d91db98157091469f8a5c39af4d17a3",
+    "tests/ai-late-game.test.ts": "4aead86eeda815d39aca1f3f0d70c204bd8c8f26e1ea2edd5a98100d22476b28"
+  },
+  "supersededBeforeTraining": {
+    "protocolSha256": "5e99f96310760fe0471dff4ff4ddaa019d0e80dd2741ec03f59c3fc523efb6d0",
+    "reason": "card pre-review found missing existing stat bonuses on Goldrinn's Blessing; cancelled old source after two completed seeds, no exported rows or model, retired entire scheduled group; no reuse or retune"
+  }
+}

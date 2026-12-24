@@ -1,0 +1,41 @@
+{
+  "protocol": "public-prefix-labels-v1",
+  "baseTree": "04917573006e8bc1aaaf377c739e2ae307b7f20b",
+  "scope": "Real canonical Frostlamp v90 states at R8/R11; physical seats 1-7 only; two legal prefix actions and real choices at most 4 per action, exact v6 remainder; same-state v6 baseline parity; training features solely initial publicly visible projected observation and selected legal descriptor, no token; second step logged, not features; no-action and ineligible included as zero in policy evaluation; outcomes three combat horizon; full-game deployment not authorized by this dataset.",
+  "train": {
+    "start": 100140001,
+    "end": 100140024
+  },
+  "development": {
+    "start": 100140025,
+    "end": 100140036
+  },
+  "validation": {
+    "start": 100150001,
+    "end": 100150024,
+    "condition": "Only frozen dev gate passes; otherwise sealed."
+  },
+  "model": {
+    "ridgeAlpha": 40,
+    "utility": "alive ? max(0, health+armor)+10 :0; candidate minus baseline",
+    "threshold": 2,
+    "fit": "standardize training rows only; single ridge fit; do not retune",
+    "seedWeight": "per seed mean over all considered states, no prefix/ineligible/no selected zero; then equal seed, normal approximation"
+  },
+  "gate": {
+    "allGamesComplete": true,
+    "failureRows": 0,
+    "selectedMinimum": 30,
+    "sevenProfiles": true,
+    "selectedMeanUtilityMin": 1,
+    "seedUtilityLowerBoundStrictPositive": true,
+    "aliveDeltaMin": 0,
+    "allSelectedProfileMeanMin": 0,
+    "mseBelowBothBaselines": true
+  },
+  "files": {
+    "scripts/diagnose-ai-prefix-labels.ts": "6cff3f626acee1a19e9218b93805d5db625376480a89160cb8a1f4f92094124d",
+    "scripts/train-prefix-labels.py": "61a1f12c53dfa9c5bb32d312833dd8503cc2a2c0920d9d9d4ee75b2363244287",
+    "tests/ai-late-game.test.ts": "4aead86eeda815d39aca1f3f0d70c204bd8c8f26e1ea2edd5a98100d22476b28"
+  }
+}
