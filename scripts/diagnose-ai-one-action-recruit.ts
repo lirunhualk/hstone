@@ -4,7 +4,7 @@ import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {pathToFileURL} from "node:url";
 import {getAiStrategyProfile} from "../lib/game/ai.ts";
-import {getMinionDefinition,S15_V83_ROSTER_VERSION} from "../lib/game/content.ts";
+import {getMinionDefinition,S15_V84_ROSTER_VERSION} from "../lib/game/content.ts";
 import {advanceHeadlessGame} from "../lib/game/engine.ts";
 import {AiTrainingEnvironment,type AiTrainingLegalAction} from "../lib/game/ai-training-environment.ts";
 import type {AiTrainingObservation,DeepReadonly} from "../lib/game/ai-training.ts";
@@ -118,7 +118,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]??"").href){
   const rows:NonNullable<ReturnType<typeof measureOneAction>>[]=[];
   let completed=0,truncated=0,considered=0;
   for(let seed=startSeed;seed<startSeed+seeds;seed++){
-    let state=createAiLateGameBenchmarkGame("frostlamp",seed,S15_V83_ROSTER_VERSION);
+    let state=createAiLateGameBenchmarkGame("frostlamp",seed,S15_V84_ROSTER_VERSION);
     for(let i=0;i<80&&state.phase!=="gameOver";i++){
       const next=advanceHeadlessGame(state);
       if(state.phase==="recruit"&&(state.round===8||state.round===11)){
@@ -137,7 +137,7 @@ if(import.meta.url===pathToFileURL(process.argv[1]??"").href){
     if((seed-startSeed+1)%4===0)console.error(`one-action diagnostic: ${seed-startSeed+1}/${seeds}`);
   }
   const counts=rows.reduce<Record<string,number>>((acc,row)=>({...acc,[row.status]:(acc[row.status]??0)+1}),{});
-  console.log(JSON.stringify({rules:aiLateGamePoolIdentity("frostlamp",S15_V83_ROSTER_VERSION),startSeed,seeds,completed,truncated,considered,counts,rows,
+  console.log(JSON.stringify({rules:aiLateGamePoolIdentity("frostlamp",S15_V84_ROSTER_VERSION),startSeed,seeds,completed,truncated,considered,counts,rows,
     scope:"Offline one preselected public affordable gold buy on rounds 8/11, then actual legacy remainder and at most three fights. No online lookahead, no counterfactual RNG at selection; no policy improvement claimed. Distinguish pending/rejected and no action. No full-game candidate placement estimate.",
     scriptSha256:createHash("sha256").update(readFileSync(new URL(import.meta.url))).digest("hex")},null,2));
   if(truncated)process.exitCode=1;

@@ -334,3 +334,25 @@ Hearthstone 研究已表明，竞争式进化可以直接优化数据驱动代�
 - 只有留出集改善且关键安全指标不退化时，才更新默认权重。
 
 对受控 planner 的首个可辩护评测采用“部署席位成对替换”，而不是伪装成现有 benchmark 的 profile rotation：每个 seed 先跑一场未轮换的 8 bot 基线，再分别让 `player-1` 至 `player-7` 使用其原 profile 的候选 planner；同 seed、同物理席位配对，先把七席差值在 seed 内等权聚合，再对至少 24 个独立留出 seed 做置信区间。任何 incomplete plan、动作拒绝、超时或缺失席位都令整次门禁失败。当前 API 不能把同一个候选 profile 公平轮换到八个物理席位，因此不得把 `controlledSeat=s` 与 `rotation=s` 直接比较。
+
+### 2026-12-24：v84 单次购牌残差，按 seed 分组的固定开发检验（未通过）
+
+本轮固定 v84 池（tree `53c84bae0fc3d3c01560294d4f6090df8fbf3e8c`），在第 8、11 回合从公开合法动作中预选一次金币购买，随后交给真实的 legacy 招募与战斗引擎。两份相互独立采集分片各 24 seed：48/48 完整基线、0 截断，630 个存活决策点中 310 个可执行且有完整配对轨迹，222 个改变实际 action/trajectory。另 320 个决策点未命中预选条件。7 个 profile 全部有配对。标签是至多三场战斗后的剩余生命+护甲、存活奖励 10 的效用差；不等同完整最终名次。只用行动前公开局面与合法报价的 12 个特征，未读取未知对手手牌、共享牌库或 RNG；均值方差、ridge alpha=20、阈值=2 事先固定。
+
+seed 99840001–99840032 为训练集（203 对）；99840033–99840048 为内部开发集（107 对）。固定模型在训练集选中 18 对，均值 +3.44；在开发集仅选中 9 对（6/16 个 seed、6/7 profile），均值 −2.56，seed 等权效用 −0.72，预设正态近似 95% 区间 [−2.13, +0.69]，存活数净变化 0。开发集 MSE 70.57 高于零预测 68.65 与训练均值预测 69.60，健康升本 profile 样本均值 −11.5。预设门槛失败；不事后调整特征、阈值或参数，不启动独立 seed 99850001–99850024，不把结果称作 AI 提升，不将权重接入游戏。现有 AI 策略保持原样。48 个训练/开发 seed 永久消耗。
+
+冻结协议、实际权重和全量配对公开观察见 `docs/ai-late-game-research/2026-12-24-one-action-residual-v2-{plan,result}.json` 和两个连续 gzip 分块（无删行）：
+
+```sh
+cat docs/ai-late-game-research/2026-12-24-one-action-residual-v2-data.json.gz.part{00,01} > /tmp/recruit-v84.json.gz
+python scripts/train-one-action-residual.py /tmp/recruit-v84.json.gz --output /tmp/recruit-v84-result.json
+```
+
+- 原始合并 JSON SHA-256：`9bbf6c96099677703c188960326d23f1300870415e38126b4afc6d9f5f806981`
+- 合并 gzip SHA-256：`8a0de7a884bdcab333c808a4e554f2a08e41948e7b58f4ffe9012058d95b39f5`
+- part00（420000 字节）SHA-256：`52b2e5c8cfdd509cc9306b7b579315ca9afe4b4a28c8a56cdf268f33f366e3ed`
+- part01 SHA-256：`560108faa2e69a7458216e390712e286d3b1eae3ddd94d5ec16a2e37fb78c462`
+- 分片原始 SHA-256（A/B）：`bac80a483ee9c57293a6e87ef74caed49104443b04f6f5f0c36eef15710497c7` / `07822746cc36fbcbeb2905f8c785100ce454e5e4c07956e639638bf72824e019`
+- 冻结结果 SHA-256：`e4b8b4b6d4e083b298529bb8fbd188acad328baa9779f954a782d942405f44a9`
+
+本次负结果支持优先提升可解释的经济/成长发动机决策和数据覆盖，而非把单次强身材提前购买直接部署。后续任何新实验需隔离全新 seed，不能利用本开发集作为独立验证集。

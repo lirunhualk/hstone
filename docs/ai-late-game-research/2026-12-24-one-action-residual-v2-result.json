@@ -1,0 +1,141 @@
+{
+  "protocol": "fixed-ridge-public-one-action-v1",
+  "numpy_version": "2.3.5",
+  "source_sha256": "9bbf6c96099677703c188960326d23f1300870415e38126b4afc6d9f5f806981",
+  "model": {
+    "features": [
+      "round",
+      "own_runway",
+      "tier",
+      "board_count",
+      "hand_count",
+      "gold",
+      "offer_tier_minus_tavern",
+      "offer_margin_over_weakest_relative",
+      "gold_quote",
+      "log_average_board_stats",
+      "shielded_fraction",
+      "unique_represented_types"
+    ],
+    "center": [
+      8.975369458128078,
+      33.27093596059113,
+      4.261083743842365,
+      6.945812807881773,
+      2.3448275862068964,
+      10.541871921182265,
+      -0.41379310344827586,
+      0.4667333252308674,
+      2.9211822660098523,
+      3.171027222309689,
+      0.21538822425521942,
+      3.2807881773399017
+    ],
+    "scale": [
+      1.405262535804316,
+      14.240734352115576,
+      0.647703641926841,
+      0.24719052788757392,
+      1.8056589602187652,
+      1.220502377122362,
+      0.7402615012269261,
+      0.3968273548792576,
+      0.2694540754911791,
+      0.5613556351278176,
+      0.20424330243470706,
+      1.14253860007796
+    ],
+    "weights": [
+      0.5126964550398805,
+      -0.254949727687938,
+      -0.5101219427503182,
+      0.0666994564898226,
+      -0.6199060920115523,
+      -0.441885939925242,
+      0.45521709936596455,
+      0.4866062730046069,
+      0.5250405538281713,
+      0.4048574047590859,
+      0.034076740492154686,
+      -0.4299064515301124
+    ],
+    "intercept": 0.43349753694581283,
+    "alpha": 20,
+    "threshold": 2.0
+  },
+  "train_range": [
+    99840001,
+    99840032
+  ],
+  "dev_range": [
+    99840033,
+    99840048
+  ],
+  "train": {
+    "pairs": 203,
+    "seed_clusters": 32,
+    "selected": 18,
+    "selected_clusters": 13,
+    "mse_model": 75.98953173535659,
+    "mse_zero": 78.1871921182266,
+    "mse_train_constant": 77.99927200368852,
+    "selected_utility_mean": 3.4444444444444446,
+    "equal_seed_utility_mean": 1.375,
+    "equal_seed_utility_ci95": [
+      -0.24656783948884353,
+      2.9965678394888435
+    ],
+    "selected_alive_delta": 0,
+    "selected_by_profile": {
+      "tempo": 3,
+      "economy": 4,
+      "magnetic": 2,
+      "powerLevel": 2,
+      "balanced": 1,
+      "triple": 6
+    },
+    "selected_profile_utility": {
+      "tempo": 0.0,
+      "economy": 2.5,
+      "magnetic": 11.5,
+      "powerLevel": 0.0,
+      "balanced": 0.0,
+      "triple": 4.833333333333333
+    },
+    "gate_pass": false
+  },
+  "dev": {
+    "pairs": 107,
+    "seed_clusters": 16,
+    "selected": 9,
+    "selected_clusters": 6,
+    "mse_model": 70.57346988704778,
+    "mse_zero": 68.65420560747664,
+    "mse_train_constant": 69.60378494580736,
+    "selected_utility_mean": -2.5555555555555554,
+    "equal_seed_utility_mean": -0.71875,
+    "equal_seed_utility_ci95": [
+      -2.1275,
+      0.69
+    ],
+    "selected_alive_delta": 0,
+    "selected_by_profile": {
+      "economy": 2,
+      "tempo": 2,
+      "powerLevel": 2,
+      "deathrattle": 1,
+      "balanced": 1,
+      "magnetic": 1
+    },
+    "selected_profile_utility": {
+      "economy": 0.0,
+      "tempo": 0.0,
+      "powerLevel": -11.5,
+      "deathrattle": 0.0,
+      "balanced": 0.0,
+      "magnetic": 0.0
+    },
+    "gate_pass": false
+  },
+  "caveat": "Survival and remaining Health+Armor utility (10 bonus if alive), at most three combats, not final rank. Dev grouped by seed; no parameter selection or deployment. Independent validation only if fixed dev gate passes."
+}
