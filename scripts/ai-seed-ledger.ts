@@ -1549,6 +1549,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 100860006,
       retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v101-macaw-full-board-diagnostic-100870001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100870001,
+      endSeed: 100872000,
+      retirementReason: "whole-initialization-envelope-retired-24-real-combat-diagnostic-games-not-holdout",
+    }),
+    Object.freeze({
+      id: "frostlamp-v101-resource-avenge-diagnostic-100890001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100890001,
+      endSeed: 100892000,
+      retirementReason: "whole-initialization-envelope-retired-24-real-combat-diagnostic-games-not-holdout",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

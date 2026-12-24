@@ -39,3 +39,12 @@ test("locked manifest must match exact content, actual initial public seeds and 
   const protectedJson=JSON.stringify(protectedBlock);
   assert.throws(()=>verifyBalancedSeedManifest(protectedJson,sha(protectedJson)),/ledger rejected/);
 });
+
+test("round 58 retires both complete diagnostic initialization envelopes",()=>{
+  for(const blockStart of [100870001,100890001]){
+    for(const start of [blockStart,blockStart+1999]){
+      assert.throws(()=>hashedCandidateSeeds({blockStart:start,blockSize:1,salt:"retirement-control",candidateCount:1}),/ledger rejected/);
+    }
+    assert.throws(()=>hashedCandidateSeeds({blockStart:blockStart-1,blockSize:2,salt:"boundary-control",candidateCount:1}),/ledger rejected/);
+  }
+});

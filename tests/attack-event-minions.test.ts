@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   CURRENT_ROSTER_VERSION,
+  LIVE_ROSTER_VERSION,
   S15_V87_ROSTER_VERSION,
   type PlayableRosterVersion,
   getMinionDefinition,
@@ -21,6 +22,8 @@ import {
   normalizePersistedGameState,
 } from "../lib/game/save.ts";
 import type { BattleEvent, BattleSummary } from "../lib/game/types.ts";
+import { summarizeMacawFullBoard } from "../scripts/diagnose-ai-macaw-full-board.ts";
+import { summarizeAvengeSurvival } from "../scripts/diagnose-ai-avenge-survival.ts";
 
 function humanPlayer(state: GameState): PlayerState {
   const player = state.players.find(
@@ -1123,4 +1126,57 @@ test("v87 Napper attacking a passive target does not generate a spell",()=>{
   const napper=definitionMinion("s15-BG37_006","napper",{resilient:true});
   const result=runCombat(0x8773,[napper,inertMinion("aux")],[inertMinion("wall",{attack:0,health:1})],undefined,S15_V87_ROSTER_VERSION);
   assert.equal(result.battle.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId==="napper").length,0);
+});
+
+test("Macaw full-board diagnostic distinguishes blocked pure summons from a fixed-buff alternate", () => {
+  const board = () => [
+    definitionMinion("s15-BGS_078","diag-macaw",{attack:10}),
+    definitionMinion("harvest-golem","diag-harvest"),
+    definitionMinion("spawn-of-nzoth","diag-buff"),
+    ...Array.from({length:4},(_,i)=>inertMinion("diag-inert-"+i)),
+  ];
+  const full = runCombat(0x8352,board(),[wall("diag-wall",6)],undefined,LIVE_ROSTER_VERSION);
+  const row = summarizeMacawFullBoard(full.battle,full.humanId);
+  assert.equal(row.triggers.length,1);
+  assert.equal(row.triggers[0].fullUnchanged,true);
+  assert.equal(row.triggers[0].targetPure,true);
+  assert.equal(row.triggers[0].summons,0);
+  assert.equal(row.triggers[0].structuralWindow,true);
+  assert.deepEqual(row.triggers[0].alternatives,["spawn-of-nzoth"]);
+
+  const opened = runCombat(0x8352,board().slice(0,6),[wall("diag-wall",6)],undefined,LIVE_ROSTER_VERSION);
+  const open = summarizeMacawFullBoard(opened.battle,opened.humanId).triggers[0];
+  assert.equal(open.fullUnchanged,false);
+  assert.equal(open.summons,1);
+  assert.equal(open.structuralWindow,false);
+
+  const reordered = board();
+  [reordered[1],reordered[2]]=[reordered[2],reordered[1]];
+  const alternate=runCombat(0x8352,reordered,[wall("diag-wall",6)],undefined,LIVE_ROSTER_VERSION);
+  const actual = summarizeMacawFullBoard(alternate.battle,alternate.humanId).triggers[0];
+  assert.equal(actual.target,"spawn-of-nzoth");
+  assert.equal(actual.targetPure,false);
+  assert.ok(alternate.battle.events.some(e=>e.type==="buff"&&e.actorInstanceId==="diag-buff"&&(e.attackDelta??0)>0));
+  const without = board();
+  without[2]=inertMinion("diag-no-alt");
+  const noAlt = runCombat(0x8352,without,[wall("diag-wall",6)],undefined,LIVE_ROSTER_VERSION);
+  assert.equal(summarizeMacawFullBoard(noAlt.battle,noAlt.humanId).triggers[0].structuralWindow,false);
+});
+
+test("resource Avenge diagnostic observes actual early attack death without fabricating production", () => {
+  const watcher=()=>definitionMinion("BG34_632","diag-avenge",{attack:7,health:1,taunt:false});
+  const ordinary=()=>Array.from({length:4},(_,i)=>inertMinion("diag-body-"+i,{attack:1,health:1}));
+  const first=runCombat(0x8353,[watcher(),...ordinary()],[wall("diag-avenge-wall",1000,10)],undefined,LIVE_ROSTER_VERSION);
+  const row=summarizeAvengeSurvival(first.battle,first.humanId).rows.find(r=>r.instanceId==="diag-avenge");
+  assert.ok(row);
+  assert.equal(row.resource,true);
+  assert.equal(row.ownAttackDeath,true);
+  assert.equal(row.triggerCount,0);
+  assert.equal(row.deathsBeforeDeath,0);
+  assert.equal(row.structuralWindow,true);
+  const last=runCombat(0x8353,[...ordinary(),watcher()],[wall("diag-avenge-wall",1000,10)],undefined,LIVE_ROSTER_VERSION);
+  const negative=summarizeAvengeSurvival(last.battle,last.humanId).rows.find(r=>r.instanceId==="diag-avenge");
+  assert.ok(negative);
+  assert.equal(negative.ordinaryBehind.length,0);
+  assert.equal(negative.structuralWindow,false);
 });

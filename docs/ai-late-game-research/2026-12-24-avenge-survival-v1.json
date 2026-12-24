@@ -1,0 +1,2377 @@
+{
+  "protocol": "actual-resource-avenge-survival-v1",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v101",
+    "poolHash": "1dc645fa8c3b1ee08813fe24b568a2519cb0b85dd89395695e73bc50560a8812",
+    "initialHealth": 40
+  },
+  "manifestSha256": "dcf27996635face5804f0d766c262455ada7f651287de4a07d1e0665cc459905",
+  "source": {
+    "script": "3b43740d06829b29c0561986213e861b6001912169f6d5ac9a50b56b3d0d1135",
+    "engine": "04f68b393cc80ba7a85848bb7dda0a46268cb40525c84316bf08d29b78b4474f"
+  },
+  "scope": "Actual R6+ non-ghost own physical seats. Printed resource-only Avenge with no strong order conflicts; actual source death in first own attack segment before any Avenge. A later ordinary initial card is visible but its later counterfactual attack result is not proven. Not causal.",
+  "candidateGate": "Consider bounded resource Avenge positioning candidate only with at least 20 distinct actual sides and all seven seat exposure; no strength inference.",
+  "completed": 24,
+  "games": [
+    {
+      "seed": 100891415,
+      "steps": 40,
+      "trajectorySha256": "566744c8b41d041a2645adaf6c186e513d34ee5e5e9a209550439006db1e9ef0"
+    },
+    {
+      "seed": 100890883,
+      "steps": 40,
+      "trajectorySha256": "571e3580635d8d1561fd4a4749f25db44689726bf3016d2c813f2ade8b05e173"
+    },
+    {
+      "seed": 100891844,
+      "steps": 28,
+      "trajectorySha256": "d454ad5162139f620b1e5c5c0e6bc6a122c37ef8aac7ef6c4b74145175ee402f"
+    },
+    {
+      "seed": 100891772,
+      "steps": 42,
+      "trajectorySha256": "2a73a34b197eafa6c76441b1b275c3332535eb2d775c066d4e136851aec4c415"
+    },
+    {
+      "seed": 100891640,
+      "steps": 32,
+      "trajectorySha256": "5a82c079eb72500771367036a0392a336c04ab6beb65b57f7d52df87460fec12"
+    },
+    {
+      "seed": 100890538,
+      "steps": 36,
+      "trajectorySha256": "70dd8334124615d8a4f07c04996f6dc587141bfb780bdee1f08588bdd37788fb"
+    },
+    {
+      "seed": 100891236,
+      "steps": 40,
+      "trajectorySha256": "75c6da2902bacee8c14876bdc2a94b5834fab8f2a2fa8182d94fe754cd2444fc"
+    },
+    {
+      "seed": 100891825,
+      "steps": 30,
+      "trajectorySha256": "088fcc0bee7eb76248a0cb6fbab0072f9d9173e11726577611a01203f9650ec5"
+    },
+    {
+      "seed": 100891974,
+      "steps": 42,
+      "trajectorySha256": "de42408919838a7e52b1f62c921727e1e978a836743a6d661684eb553b6bcd05"
+    },
+    {
+      "seed": 100891729,
+      "steps": 34,
+      "trajectorySha256": "e17d33f233e5c24098925d30481118b75aaae139def537efdf864448aab140be"
+    },
+    {
+      "seed": 100891251,
+      "steps": 38,
+      "trajectorySha256": "10e7ebe570290d0288b968ce1e63a3769f55e0750be66efb6e27f8292eb9ef10"
+    },
+    {
+      "seed": 100890221,
+      "steps": 38,
+      "trajectorySha256": "8aba3ce5569d410198e00cdf0b6bd031975c02c400906515f707055857f8e7e2"
+    },
+    {
+      "seed": 100890250,
+      "steps": 34,
+      "trajectorySha256": "14024bad94220b2aef6c48c02def142ed4e26a6bde21e43d1b751b23e852d666"
+    },
+    {
+      "seed": 100891821,
+      "steps": 32,
+      "trajectorySha256": "d622e537112f385d6a7f714cad83a93cec80c5f90a93e43e383c6fece7cb1661"
+    },
+    {
+      "seed": 100890374,
+      "steps": 42,
+      "trajectorySha256": "0efb11bcc426c14d6a4679074347eb96b3ba8b3da798f360f3a2d3c45f980fba"
+    },
+    {
+      "seed": 100891558,
+      "steps": 34,
+      "trajectorySha256": "89025b51930486fca00ad4e219d98a5648b6ab8af21d87d35c36bc48e628c6b5"
+    },
+    {
+      "seed": 100891678,
+      "steps": 42,
+      "trajectorySha256": "48356e3bd543c9457ded2dc94042a78f8ddd018c616f6da5fbf4028af045d11f"
+    },
+    {
+      "seed": 100890717,
+      "steps": 34,
+      "trajectorySha256": "2963c964180c41a8b05f4de2e64677f428e9ef907d9a9f0a5b2aa58d7530be76"
+    },
+    {
+      "seed": 100890554,
+      "steps": 30,
+      "trajectorySha256": "173fbcf596ce0eab713c70cebcc354d118de69b1250051893dc448e81e80ad44"
+    },
+    {
+      "seed": 100891818,
+      "steps": 38,
+      "trajectorySha256": "3ed387e10223eedc2494c97360c25854365eddf77eee2886add4d35d4bb5a0c1"
+    },
+    {
+      "seed": 100890801,
+      "steps": 38,
+      "trajectorySha256": "9b11742ffa4768c93de8c81cc9b1740fb394ecfd6bfb774954f3b43500453251"
+    },
+    {
+      "seed": 100891098,
+      "steps": 28,
+      "trajectorySha256": "1ce21659109dd7739893c9d70ee581cde1eb6a879dab9034ad0e6e2720cab186"
+    },
+    {
+      "seed": 100890289,
+      "steps": 42,
+      "trajectorySha256": "e3984055bdeb8cb8792ec82638e236ddcd70e87de4d7371163cadd5b83812af4"
+    },
+    {
+      "seed": 100890123,
+      "steps": 34,
+      "trajectorySha256": "4bb7da6ff9fd5709e2c61cd2020add7ebb5bd04359eca016ee80c7564ca0129f"
+    }
+  ],
+  "total": {
+    "sides": 1521,
+    "avengeSides": 69,
+    "sourceRows": 74,
+    "resourceRows": 42,
+    "resourceEarlyAttack": 6,
+    "resourceNoTrigger": 7,
+    "sourceOwnAttackDeath": 32,
+    "structuralWindows": 2,
+    "windowSeeds": 1,
+    "windowSeats": 1,
+    "windowLosses": 0
+  },
+  "bySeat": {
+    "1": {
+      "sides": 190,
+      "avengeSides": 4,
+      "sourceRows": 4,
+      "resourceRows": 0,
+      "resourceEarlyAttack": 0,
+      "resourceNoTrigger": 0,
+      "sourceOwnAttackDeath": 1,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "2": {
+      "sides": 221,
+      "avengeSides": 16,
+      "sourceRows": 18,
+      "resourceRows": 6,
+      "resourceEarlyAttack": 0,
+      "resourceNoTrigger": 2,
+      "sourceOwnAttackDeath": 11,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "3": {
+      "sides": 245,
+      "avengeSides": 8,
+      "sourceRows": 8,
+      "resourceRows": 2,
+      "resourceEarlyAttack": 0,
+      "resourceNoTrigger": 0,
+      "sourceOwnAttackDeath": 3,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "4": {
+      "sides": 234,
+      "avengeSides": 14,
+      "sourceRows": 15,
+      "resourceRows": 13,
+      "resourceEarlyAttack": 4,
+      "resourceNoTrigger": 3,
+      "sourceOwnAttackDeath": 8,
+      "structuralWindows": 2,
+      "windowSeeds": 1,
+      "windowSeats": 1,
+      "windowLosses": 0
+    },
+    "5": {
+      "sides": 232,
+      "avengeSides": 17,
+      "sourceRows": 17,
+      "resourceRows": 17,
+      "resourceEarlyAttack": 0,
+      "resourceNoTrigger": 1,
+      "sourceOwnAttackDeath": 7,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "6": {
+      "sides": 198,
+      "avengeSides": 2,
+      "sourceRows": 2,
+      "resourceRows": 0,
+      "resourceEarlyAttack": 0,
+      "resourceNoTrigger": 0,
+      "sourceOwnAttackDeath": 1,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "7": {
+      "sides": 201,
+      "avengeSides": 8,
+      "sourceRows": 10,
+      "resourceRows": 4,
+      "resourceEarlyAttack": 2,
+      "resourceNoTrigger": 1,
+      "sourceOwnAttackDeath": 1,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    }
+  },
+  "sides": [
+    {
+      "seed": 100891844,
+      "seat": 1,
+      "round": 10,
+      "profile": "balanced",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-909",
+          "index": 3,
+          "threshold": 5,
+          "attack": 18,
+          "health": 12,
+          "resource": false,
+          "ordinaryBehind": [
+            "BG34_500"
+          ],
+          "firstAttack": 63,
+          "firstDeath": 107,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 1,
+          "deathsBeforeDeath": 4,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891844,
+      "seat": 7,
+      "round": 11,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-1104",
+          "index": 5,
+          "threshold": 5,
+          "attack": 31,
+          "health": 8,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 39,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891844,
+      "seat": 1,
+      "round": 11,
+      "profile": "balanced",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-909",
+          "index": 4,
+          "threshold": 5,
+          "attack": 22,
+          "health": 12,
+          "resource": false,
+          "ordinaryBehind": [
+            "BG34_500"
+          ],
+          "firstAttack": -1,
+          "firstDeath": 123,
+          "firstAvenge": 111,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 6,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 15
+    },
+    {
+      "seed": 100891844,
+      "seat": 7,
+      "round": 12,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-1104",
+          "index": 5,
+          "threshold": 5,
+          "attack": 37,
+          "health": 10,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 39,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891844,
+      "seat": 1,
+      "round": 12,
+      "profile": "balanced",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-909",
+          "index": 5,
+          "threshold": 5,
+          "attack": 26,
+          "health": 12,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891844,
+      "seat": 7,
+      "round": 13,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-1104",
+          "index": 5,
+          "threshold": 5,
+          "attack": 39,
+          "health": 10,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 87,
+          "firstAvenge": 66,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 7,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891844,
+      "seat": 1,
+      "round": 13,
+      "profile": "balanced",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-909",
+          "index": 5,
+          "threshold": 5,
+          "attack": 31,
+          "health": 13,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 119,
+          "firstDeath": 123,
+          "firstAvenge": 96,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 8,
+          "deathsBeforeDeath": 8,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 25
+    },
+    {
+      "seed": 100891844,
+      "seat": 7,
+      "round": 14,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-1242",
+          "index": 1,
+          "threshold": 4,
+          "attack": 48,
+          "health": 11,
+          "resource": false,
+          "ordinaryBehind": [
+            "BG28_308"
+          ],
+          "firstAttack": -1,
+          "firstDeath": 64,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 1,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        },
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-1104",
+          "index": 5,
+          "threshold": 5,
+          "attack": 45,
+          "health": 10,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 111,
+          "firstAvenge": 98,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 7,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        },
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-1239",
+          "index": 6,
+          "threshold": 5,
+          "attack": 44,
+          "health": 11,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 75,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 31
+    },
+    {
+      "seed": 100891772,
+      "seat": 2,
+      "round": 12,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1191",
+          "index": 5,
+          "threshold": 3,
+          "attack": 2,
+          "health": 7,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 40,
+          "firstAvenge": 18,
+          "triggerCount": 2,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 6,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 15
+    },
+    {
+      "seed": 100891772,
+      "seat": 5,
+      "round": 16,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_632",
+          "instanceId": "minion-1864",
+          "index": 5,
+          "threshold": 3,
+          "attack": 2,
+          "health": 8,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 54,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 2,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891772,
+      "seat": 6,
+      "round": 20,
+      "profile": "economy",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-2323",
+          "index": 3,
+          "threshold": 4,
+          "attack": 209,
+          "health": 8,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 68,
+          "firstAvenge": 44,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 6,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891772,
+      "seat": 6,
+      "round": 21,
+      "profile": "economy",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-2378",
+          "index": 3,
+          "threshold": 4,
+          "attack": 232,
+          "health": 8,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 85,
+          "firstDeath": 88,
+          "firstAvenge": 42,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 10,
+          "deathsBeforeDeath": 10,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 11
+    },
+    {
+      "seed": 100890538,
+      "seat": 2,
+      "round": 10,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-974",
+          "index": 5,
+          "threshold": 3,
+          "attack": 30,
+          "health": 29,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 99,
+          "firstDeath": 104,
+          "firstAvenge": 81,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 4,
+          "deathsBeforeDeath": 4,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 9
+    },
+    {
+      "seed": 100890538,
+      "seat": 2,
+      "round": 11,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-974",
+          "index": 5,
+          "threshold": 3,
+          "attack": 34,
+          "health": 34,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 44,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 2,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890538,
+      "seat": 4,
+      "round": 11,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1098",
+          "index": 2,
+          "threshold": 3,
+          "attack": 3,
+          "health": 9,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 55,
+          "firstDeath": 58,
+          "firstAvenge": 34,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890538,
+      "seat": 2,
+      "round": 12,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-974",
+          "index": 5,
+          "threshold": 3,
+          "attack": 34,
+          "health": 34,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 22,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890538,
+      "seat": 2,
+      "round": 13,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-974",
+          "index": 5,
+          "threshold": 3,
+          "attack": 45,
+          "health": 43,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 102,
+          "firstAvenge": 70,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 4,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 19
+    },
+    {
+      "seed": 100890538,
+      "seat": 2,
+      "round": 14,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-974",
+          "index": 5,
+          "threshold": 3,
+          "attack": 49,
+          "health": 48,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 16,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 2,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 25
+    },
+    {
+      "seed": 100891236,
+      "seat": 7,
+      "round": 9,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-653",
+          "index": 3,
+          "threshold": 3,
+          "attack": 5,
+          "health": 11,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 90,
+          "firstAvenge": 56,
+          "triggerCount": 2,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 6,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 14
+    },
+    {
+      "seed": 100891236,
+      "seat": 7,
+      "round": 10,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-653",
+          "index": 3,
+          "threshold": 3,
+          "attack": 7,
+          "health": 11,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 81,
+          "firstDeath": -1,
+          "firstAvenge": 62,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 5,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891236,
+      "seat": 7,
+      "round": 11,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-653",
+          "index": 0,
+          "threshold": 3,
+          "attack": 9,
+          "health": 11,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 16,
+          "firstDeath": 22,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 0,
+          "deathsBeforeDeath": 0,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 15
+    },
+    {
+      "seed": 100891236,
+      "seat": 7,
+      "round": 12,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-653",
+          "index": 1,
+          "threshold": 3,
+          "attack": 21,
+          "health": 17,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 26,
+          "firstDeath": -1,
+          "firstAvenge": 106,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 0,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891729,
+      "seat": 4,
+      "round": 11,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_632",
+          "instanceId": "minion-914",
+          "index": 5,
+          "threshold": 3,
+          "attack": 15,
+          "health": 23,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 209,
+          "firstAvenge": 177,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 4,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 13
+    },
+    {
+      "seed": 100891729,
+      "seat": 4,
+      "round": 12,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_632",
+          "instanceId": "minion-914",
+          "index": 5,
+          "threshold": 3,
+          "attack": 17,
+          "health": 23,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891729,
+      "seat": 3,
+      "round": 14,
+      "profile": "tempo",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1312",
+          "index": 4,
+          "threshold": 3,
+          "attack": 38,
+          "health": 41,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 157,
+          "firstDeath": 160,
+          "firstAvenge": 58,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 7,
+          "deathsBeforeDeath": 7,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "draw",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891729,
+      "seat": 3,
+      "round": 15,
+      "profile": "tempo",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1312",
+          "index": 4,
+          "threshold": 3,
+          "attack": 44,
+          "health": 47,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 85,
+          "firstDeath": 88,
+          "firstAvenge": 55,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 6,
+          "deathsBeforeDeath": 6,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 14
+    },
+    {
+      "seed": 100891729,
+      "seat": 5,
+      "round": 16,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1462",
+          "index": 2,
+          "threshold": 3,
+          "attack": 23,
+          "health": 33,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 65,
+          "firstDeath": 69,
+          "firstAvenge": 60,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 20
+    },
+    {
+      "seed": 100891251,
+      "seat": 3,
+      "round": 13,
+      "profile": "tempo",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-1110",
+          "index": 3,
+          "threshold": 5,
+          "attack": 17,
+          "health": 22,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 45,
+          "firstDeath": 48,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 1,
+          "deathsBeforeDeath": 1,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890221,
+      "seat": 3,
+      "round": 15,
+      "profile": "tempo",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG26_157",
+          "instanceId": "minion-1632",
+          "index": 3,
+          "threshold": 2,
+          "attack": 19,
+          "health": 42,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 38,
+          "triggerCount": 2,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890221,
+      "seat": 3,
+      "round": 16,
+      "profile": "tempo",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG26_157",
+          "instanceId": "minion-1632",
+          "index": 3,
+          "threshold": 2,
+          "attack": 19,
+          "health": 42,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 72,
+          "firstDeath": -1,
+          "firstAvenge": 88,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 1,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890221,
+      "seat": 3,
+      "round": 17,
+      "profile": "tempo",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG26_157",
+          "instanceId": "minion-1632",
+          "index": 2,
+          "threshold": 2,
+          "attack": 27,
+          "health": 60,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 74,
+          "firstDeath": -1,
+          "firstAvenge": 51,
+          "triggerCount": 3,
+          "deathsBeforeAttack": 2,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890221,
+      "seat": 3,
+      "round": 18,
+      "profile": "tempo",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG26_157",
+          "instanceId": "minion-1632",
+          "index": 6,
+          "threshold": 2,
+          "attack": 37,
+          "health": 84,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890221,
+      "seat": 3,
+      "round": 19,
+      "profile": "tempo",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG26_157",
+          "instanceId": "minion-1632",
+          "index": 5,
+          "threshold": 2,
+          "attack": 37,
+          "health": 84,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 180,
+          "firstAvenge": 70,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 2,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890250,
+      "seat": 4,
+      "round": 16,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-1752",
+          "index": 5,
+          "threshold": 5,
+          "attack": 81,
+          "health": 14,
+          "resource": false,
+          "ordinaryBehind": [
+            "live-skeleton-token"
+          ],
+          "firstAttack": 30,
+          "firstDeath": 34,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 30
+    },
+    {
+      "seed": 100891821,
+      "seat": 5,
+      "round": 7,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_632",
+          "instanceId": "minion-437",
+          "index": 4,
+          "threshold": 3,
+          "attack": 2,
+          "health": 8,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 36,
+          "firstDeath": 39,
+          "firstAvenge": 31,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 7
+    },
+    {
+      "seed": 100891821,
+      "seat": 5,
+      "round": 8,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_632",
+          "instanceId": "minion-437",
+          "index": 5,
+          "threshold": 3,
+          "attack": 5,
+          "health": 9,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 61,
+          "firstDeath": 64,
+          "firstAvenge": 59,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891821,
+      "seat": 5,
+      "round": 11,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_632",
+          "instanceId": "minion-848",
+          "index": 5,
+          "threshold": 3,
+          "attack": 6,
+          "health": 10,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 76,
+          "firstDeath": -1,
+          "firstAvenge": 70,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 4,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891821,
+      "seat": 5,
+      "round": 12,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG34_632",
+          "instanceId": "minion-848",
+          "index": 6,
+          "threshold": 3,
+          "attack": 8,
+          "health": 10,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 44,
+          "firstDeath": 60,
+          "firstAvenge": 24,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 4,
+          "deathsBeforeDeath": 5,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 15
+    },
+    {
+      "seed": 100890374,
+      "seat": 4,
+      "round": 10,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1050",
+          "index": 3,
+          "threshold": 3,
+          "attack": 29,
+          "health": 17,
+          "resource": true,
+          "ordinaryBehind": [
+            "s15-BG26_174"
+          ],
+          "firstAttack": 37,
+          "firstDeath": 77,
+          "firstAvenge": 49,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 2,
+          "deathsBeforeDeath": 7,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        },
+        {
+          "definition": "BG34_403",
+          "instanceId": "minion-1150",
+          "index": 4,
+          "threshold": 5,
+          "attack": 25,
+          "health": 10,
+          "resource": false,
+          "ordinaryBehind": [
+            "s15-BG26_174"
+          ],
+          "firstAttack": 45,
+          "firstDeath": 48,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 2,
+          "deathsBeforeDeath": 2,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890374,
+      "seat": 4,
+      "round": 11,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1050",
+          "index": 3,
+          "threshold": 3,
+          "attack": 48,
+          "health": 29,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 39,
+          "firstDeath": -1,
+          "firstAvenge": 32,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890374,
+      "seat": 4,
+      "round": 12,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1050",
+          "index": 2,
+          "threshold": 3,
+          "attack": 58,
+          "health": 31,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 42,
+          "firstDeath": -1,
+          "firstAvenge": 77,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 1,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890374,
+      "seat": 4,
+      "round": 13,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1050",
+          "index": 4,
+          "threshold": 3,
+          "attack": 79,
+          "health": 41,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 29,
+          "triggerCount": 2,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890374,
+      "seat": 4,
+      "round": 14,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1050",
+          "index": 3,
+          "threshold": 3,
+          "attack": 97,
+          "health": 45,
+          "resource": true,
+          "ordinaryBehind": [
+            "live-helping-hand-token"
+          ],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 53,
+          "triggerCount": 2,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890374,
+      "seat": 4,
+      "round": 15,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1050",
+          "index": 3,
+          "threshold": 3,
+          "attack": 121,
+          "health": 57,
+          "resource": true,
+          "ordinaryBehind": [
+            "s15-BG37_039"
+          ],
+          "firstAttack": 68,
+          "firstDeath": 71,
+          "firstAvenge": 33,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 8,
+          "deathsBeforeDeath": 8,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890374,
+      "seat": 4,
+      "round": 16,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1050",
+          "index": 2,
+          "threshold": 3,
+          "attack": 139,
+          "health": 61,
+          "resource": true,
+          "ordinaryBehind": [
+            "BG25_008",
+            "s15-BG37_039"
+          ],
+          "firstAttack": 30,
+          "firstDeath": 33,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 2,
+          "deathsBeforeDeath": 2,
+          "ownAttackDeath": true,
+          "structuralWindow": true
+        }
+      ],
+      "outcome": "draw",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890374,
+      "seat": 4,
+      "round": 17,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1050",
+          "index": 3,
+          "threshold": 3,
+          "attack": 153,
+          "health": 61,
+          "resource": true,
+          "ordinaryBehind": [
+            "s15-BG37_039"
+          ],
+          "firstAttack": 25,
+          "firstDeath": 28,
+          "firstAvenge": 16,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 15
+    },
+    {
+      "seed": 100890374,
+      "seat": 4,
+      "round": 18,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1050",
+          "index": 3,
+          "threshold": 3,
+          "attack": 169,
+          "health": 67,
+          "resource": true,
+          "ordinaryBehind": [
+            "BG25_011"
+          ],
+          "firstAttack": 26,
+          "firstDeath": 29,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 2,
+          "deathsBeforeDeath": 2,
+          "ownAttackDeath": true,
+          "structuralWindow": true
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890374,
+      "seat": 4,
+      "round": 19,
+      "profile": "triple",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG32_324",
+          "instanceId": "minion-1050",
+          "index": 2,
+          "threshold": 3,
+          "attack": 177,
+          "health": 67,
+          "resource": true,
+          "ordinaryBehind": [
+            "BG25_011"
+          ],
+          "firstAttack": 29,
+          "firstDeath": 32,
+          "firstAvenge": 18,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 5,
+          "deathsBeforeDeath": 5,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 28
+    },
+    {
+      "seed": 100891818,
+      "seat": 2,
+      "round": 10,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-991",
+          "index": 1,
+          "threshold": 4,
+          "attack": 33,
+          "health": 8,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 40,
+          "firstDeath": 44,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891818,
+      "seat": 2,
+      "round": 11,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-991",
+          "index": 1,
+          "threshold": 4,
+          "attack": 47,
+          "health": 18,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 45,
+          "firstDeath": 48,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 2,
+          "deathsBeforeDeath": 2,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891818,
+      "seat": 2,
+      "round": 12,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-991",
+          "index": 1,
+          "threshold": 4,
+          "attack": 49,
+          "health": 18,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 25,
+          "firstDeath": 29,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 2,
+          "deathsBeforeDeath": 2,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891818,
+      "seat": 5,
+      "round": 12,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1182",
+          "index": 5,
+          "threshold": 3,
+          "attack": 36,
+          "health": 47,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 81,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891818,
+      "seat": 5,
+      "round": 13,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1182",
+          "index": 5,
+          "threshold": 3,
+          "attack": 46,
+          "health": 53,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 104,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891818,
+      "seat": 2,
+      "round": 13,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-991",
+          "index": 1,
+          "threshold": 4,
+          "attack": 51,
+          "health": 18,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 66,
+          "firstDeath": 70,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891818,
+      "seat": 5,
+      "round": 14,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1182",
+          "index": 4,
+          "threshold": 3,
+          "attack": 60,
+          "health": 61,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 81,
+          "firstDeath": 84,
+          "firstAvenge": 54,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 6,
+          "deathsBeforeDeath": 6,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 16
+    },
+    {
+      "seed": 100891818,
+      "seat": 2,
+      "round": 14,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-991",
+          "index": 1,
+          "threshold": 4,
+          "attack": 92,
+          "health": 42,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 56,
+          "firstDeath": 61,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891818,
+      "seat": 2,
+      "round": 15,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-991",
+          "index": 1,
+          "threshold": 4,
+          "attack": 108,
+          "health": 42,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 55,
+          "firstDeath": 58,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 3,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100891818,
+      "seat": 2,
+      "round": 16,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-991",
+          "index": 1,
+          "threshold": 4,
+          "attack": 125,
+          "health": 42,
+          "resource": false,
+          "ordinaryBehind": [
+            "BG28_308",
+            "live-skeleton-token"
+          ],
+          "firstAttack": 40,
+          "firstDeath": 43,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 2,
+          "deathsBeforeDeath": 2,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 22
+    },
+    {
+      "seed": 100891818,
+      "seat": 2,
+      "round": 17,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-991",
+          "index": 2,
+          "threshold": 4,
+          "attack": 127,
+          "health": 42,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 66,
+          "firstAvenge": 49,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 5,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 9
+    },
+    {
+      "seed": 100891818,
+      "seat": 2,
+      "round": 18,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-1644",
+          "index": 0,
+          "threshold": 4,
+          "attack": 91,
+          "health": 8,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 20,
+          "firstDeath": 23,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 0,
+          "deathsBeforeDeath": 0,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        },
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-991",
+          "index": 3,
+          "threshold": 4,
+          "attack": 129,
+          "health": 42,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 100,
+          "firstDeath": 103,
+          "firstAvenge": 42,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 10,
+          "deathsBeforeDeath": 10,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 12
+    },
+    {
+      "seed": 100891818,
+      "seat": 2,
+      "round": 19,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-1644",
+          "index": 0,
+          "threshold": 4,
+          "attack": 93,
+          "health": 8,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": 19,
+          "firstDeath": 22,
+          "firstAvenge": -1,
+          "triggerCount": 0,
+          "deathsBeforeAttack": 0,
+          "deathsBeforeDeath": 0,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        },
+        {
+          "definition": "BG31_835",
+          "instanceId": "minion-991",
+          "index": 3,
+          "threshold": 4,
+          "attack": 131,
+          "health": 42,
+          "resource": false,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 48,
+          "firstAvenge": 41,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 4,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 21
+    },
+    {
+      "seed": 100890289,
+      "seat": 5,
+      "round": 13,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1282",
+          "index": 4,
+          "threshold": 3,
+          "attack": 20,
+          "health": 26,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 44,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890289,
+      "seat": 5,
+      "round": 14,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1282",
+          "index": 4,
+          "threshold": 3,
+          "attack": 23,
+          "health": 28,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": 63,
+          "firstDeath": 75,
+          "firstAvenge": 32,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 6,
+          "deathsBeforeDeath": 6,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890289,
+      "seat": 5,
+      "round": 15,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1282",
+          "index": 4,
+          "threshold": 3,
+          "attack": 29,
+          "health": 32,
+          "resource": true,
+          "ordinaryBehind": [],
+          "firstAttack": -1,
+          "firstDeath": 63,
+          "firstAvenge": 38,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": 3,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890289,
+      "seat": 5,
+      "round": 16,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1282",
+          "index": 3,
+          "threshold": 3,
+          "attack": 32,
+          "health": 34,
+          "resource": true,
+          "ordinaryBehind": [
+            "BG34_321"
+          ],
+          "firstAttack": 66,
+          "firstDeath": 73,
+          "firstAvenge": 57,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 4,
+          "deathsBeforeDeath": 4,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 15
+    },
+    {
+      "seed": 100890289,
+      "seat": 5,
+      "round": 17,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1282",
+          "index": 3,
+          "threshold": 3,
+          "attack": 38,
+          "health": 38,
+          "resource": true,
+          "ordinaryBehind": [
+            "BG34_321"
+          ],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 47,
+          "triggerCount": 2,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890289,
+      "seat": 5,
+      "round": 18,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1282",
+          "index": 3,
+          "threshold": 3,
+          "attack": 63,
+          "health": 53,
+          "resource": true,
+          "ordinaryBehind": [
+            "BG34_321"
+          ],
+          "firstAttack": 66,
+          "firstDeath": 72,
+          "firstAvenge": 35,
+          "triggerCount": 1,
+          "deathsBeforeAttack": 5,
+          "deathsBeforeDeath": 5,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 21
+    },
+    {
+      "seed": 100890289,
+      "seat": 5,
+      "round": 19,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1282",
+          "index": 3,
+          "threshold": 3,
+          "attack": 69,
+          "health": 57,
+          "resource": true,
+          "ordinaryBehind": [
+            "BG34_321"
+          ],
+          "firstAttack": -1,
+          "firstDeath": -1,
+          "firstAvenge": 50,
+          "triggerCount": 1,
+          "deathsBeforeAttack": null,
+          "deathsBeforeDeath": null,
+          "ownAttackDeath": false,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100890289,
+      "seat": 5,
+      "round": 20,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "rows": [
+        {
+          "definition": "s15-BG37_323",
+          "instanceId": "minion-1282",
+          "index": 3,
+          "threshold": 3,
+          "attack": 78,
+          "health": 63,
+          "resource": true,
+          "ordinaryBehind": [
+            "BG34_321"
+          ],
+          "firstAttack": 69,
+          "firstDeath": 75,
+          "firstAvenge": 31,
+          "triggerCount": 2,
+          "deathsBeforeAttack": 6,
+          "deathsBeforeDeath": 6,
+          "ownAttackDeath": true,
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 18
+    }
+  ]
+}

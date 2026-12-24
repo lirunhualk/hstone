@@ -1,0 +1,3535 @@
+{
+  "protocol": "actual-macaw-full-board-v1",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v101",
+    "poolHash": "1dc645fa8c3b1ee08813fe24b568a2519cb0b85dd89395695e73bc50560a8812",
+    "initialHealth": 40
+  },
+  "manifestSha256": "427d4acbe0ee2afd16fe5e07074782a928dc2be2f3b8ac6ed0e1d020ea3d21ba",
+  "source": {
+    "script": "ab75be0c3c61bec3d79a663647786822116f37a7e1bc7c498eb12cf81882393f",
+    "engine": "04f68b393cc80ba7a85848bb7dda0a46268cb40525c84316bf08d29b78b4474f"
+  },
+  "scope": "Real R6+ seven physical seats; ghost opponent excluded. Full initial board with no logged own death/summon before trigger is conservative event proxy, not internal capacity instrumentation. Fixed-buff alternative is visible initial card, not proof of counterfactual result. A zero summon count is not zero total value.",
+  "candidateGate": "At least 20 distinct recruit/combat sides with structural windows spanning all seven physical seats before considering separate frozen candidate; no rank inference.",
+  "completed": 24,
+  "sides": 1521,
+  "games": [
+    {
+      "seed": 100870695,
+      "steps": 42,
+      "trajectorySha256": "f2068270b9031aee3be1f822bb26dc790a8160c42edcc6a9efbaa4f5a48d13d7"
+    },
+    {
+      "seed": 100870556,
+      "steps": 44,
+      "trajectorySha256": "5a060f93165c20f5e8699719e7c959e46a96fa42ab37e6769aed6eda481c06d5"
+    },
+    {
+      "seed": 100870087,
+      "steps": 30,
+      "trajectorySha256": "3f0b4d5237b5bdb0fd4d25340269fb0be7c47ee51e92e65c36f7de6aa1f12bce"
+    },
+    {
+      "seed": 100871795,
+      "steps": 38,
+      "trajectorySha256": "dd8c08dc5a6bc8be6cb352664e5ab5c80fe43d92235f63af8078206826eb59aa"
+    },
+    {
+      "seed": 100870161,
+      "steps": 30,
+      "trajectorySha256": "4324714b19d6230bfd7122e2f262e3f3486efce5909696e24b764ea87840bbbe"
+    },
+    {
+      "seed": 100870115,
+      "steps": 36,
+      "trajectorySha256": "412ba9b7715f16a7d6dfe3c847fbc154abf870050d975d8ca8fabf7ddd4e932a"
+    },
+    {
+      "seed": 100870071,
+      "steps": 38,
+      "trajectorySha256": "b1df11c9efd60263a6cb0eda4187780b790374991563066adbd7db0471360d29"
+    },
+    {
+      "seed": 100871389,
+      "steps": 32,
+      "trajectorySha256": "4b7d330342ad6cc57d35db9fc89ff4590cc9b2f5e37623ad74cf448af6f77f41"
+    },
+    {
+      "seed": 100871158,
+      "steps": 34,
+      "trajectorySha256": "6f55cccc7c25092127a888c8e0d0f3801e9ee05aa6da128a7391809ddddc496a"
+    },
+    {
+      "seed": 100871129,
+      "steps": 38,
+      "trajectorySha256": "db6d89003114afd1e13086652f147219ad78fae497b1008df555279cd8aafce1"
+    },
+    {
+      "seed": 100871683,
+      "steps": 38,
+      "trajectorySha256": "04d03245de972e9d85f549007ba26378d567ecb0b8a2b8f83de8e9ac7f6a5e0e"
+    },
+    {
+      "seed": 100870920,
+      "steps": 36,
+      "trajectorySha256": "aee48c7bf259155fe4ae0d73c7bed2762014b219be82939a9161905d8e48883f"
+    },
+    {
+      "seed": 100870088,
+      "steps": 34,
+      "trajectorySha256": "1f56b15dfc3ad9f9285b2123143ef7a7274219b2c0551c07671f095f44f68b2c"
+    },
+    {
+      "seed": 100870577,
+      "steps": 32,
+      "trajectorySha256": "7497c3e56207e8841e772a613b874de6192931ce5c0803c4480d04451ad1bf7c"
+    },
+    {
+      "seed": 100871705,
+      "steps": 34,
+      "trajectorySha256": "fe062f3d86db01e5178609182f56df2d96c6b0e084101669ce41fa180df7a5a4"
+    },
+    {
+      "seed": 100871560,
+      "steps": 34,
+      "trajectorySha256": "04ed864bbe3c39610f0d94a61e29a1487ad58a0554dddb326deac3fd3c14b40e"
+    },
+    {
+      "seed": 100871784,
+      "steps": 34,
+      "trajectorySha256": "ed6d795bb3fbd4a84242ac2005b0bfbd36cdadf0e934dde47c9151d2f39e3bc7"
+    },
+    {
+      "seed": 100871176,
+      "steps": 38,
+      "trajectorySha256": "6a17f7af3aa1ed58617a56b206aa7212dcc7976e3e94ab2447772efd12f81941"
+    },
+    {
+      "seed": 100871960,
+      "steps": 34,
+      "trajectorySha256": "15363a17d17482e024187e6f4d92311512dd8350c0f20d63211812ef1d2d9edc"
+    },
+    {
+      "seed": 100870624,
+      "steps": 46,
+      "trajectorySha256": "789f05a68c19ac98f7290293f12db11f6a833a798ba00125627d878571a4b017"
+    },
+    {
+      "seed": 100871773,
+      "steps": 38,
+      "trajectorySha256": "cf239f7b53623ab2302237eb19403c9f50f8de4eef3ec4e5a2a00a5e265acde8"
+    },
+    {
+      "seed": 100871376,
+      "steps": 32,
+      "trajectorySha256": "71916a20615490aff2f6627c24b13e6b613f2b91a631c44419f09fd6abba8260"
+    },
+    {
+      "seed": 100871961,
+      "steps": 30,
+      "trajectorySha256": "1af9629502c564a32f22a31dbe2a25c0e1ff319a975050b06257f246f32ae263"
+    },
+    {
+      "seed": 100870045,
+      "steps": 32,
+      "trajectorySha256": "a87f25d2e833994d29b935fc022604d85e2a320ad2f5c0c22a842122f761a448"
+    }
+  ],
+  "total": {
+    "sides": 1521,
+    "withMacaw": 39,
+    "macawFullBoard": 39,
+    "macawActualTriggers": 34,
+    "fullUnchangedTriggers": 28,
+    "pureSummonFullTriggers": 7,
+    "zeroSummonFullTriggers": 7,
+    "structuralWindows": 0,
+    "windowSeeds": 0,
+    "windowSeats": 0,
+    "windowLosses": 0
+  },
+  "bySeat": {
+    "1": {
+      "sides": 220,
+      "withMacaw": 8,
+      "macawFullBoard": 8,
+      "macawActualTriggers": 8,
+      "fullUnchangedTriggers": 8,
+      "pureSummonFullTriggers": 7,
+      "zeroSummonFullTriggers": 7,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "2": {
+      "sides": 225,
+      "withMacaw": 4,
+      "macawFullBoard": 4,
+      "macawActualTriggers": 4,
+      "fullUnchangedTriggers": 2,
+      "pureSummonFullTriggers": 0,
+      "zeroSummonFullTriggers": 0,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "3": {
+      "sides": 191,
+      "withMacaw": 4,
+      "macawFullBoard": 4,
+      "macawActualTriggers": 3,
+      "fullUnchangedTriggers": 3,
+      "pureSummonFullTriggers": 0,
+      "zeroSummonFullTriggers": 0,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "4": {
+      "sides": 230,
+      "withMacaw": 6,
+      "macawFullBoard": 6,
+      "macawActualTriggers": 6,
+      "fullUnchangedTriggers": 4,
+      "pureSummonFullTriggers": 0,
+      "zeroSummonFullTriggers": 0,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "5": {
+      "sides": 236,
+      "withMacaw": 4,
+      "macawFullBoard": 4,
+      "macawActualTriggers": 0,
+      "fullUnchangedTriggers": 0,
+      "pureSummonFullTriggers": 0,
+      "zeroSummonFullTriggers": 0,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "6": {
+      "sides": 217,
+      "withMacaw": 2,
+      "macawFullBoard": 2,
+      "macawActualTriggers": 2,
+      "fullUnchangedTriggers": 2,
+      "pureSummonFullTriggers": 0,
+      "zeroSummonFullTriggers": 0,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    },
+    "7": {
+      "sides": 202,
+      "withMacaw": 11,
+      "macawFullBoard": 11,
+      "macawActualTriggers": 11,
+      "fullUnchangedTriggers": 9,
+      "pureSummonFullTriggers": 0,
+      "zeroSummonFullTriggers": 0,
+      "structuralWindows": 0,
+      "windowSeeds": 0,
+      "windowSeats": 0,
+      "windowLosses": 0
+    }
+  },
+  "rows": [
+    {
+      "seed": 100871795,
+      "seat": 4,
+      "round": 8,
+      "profile": "triple",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-430",
+          "definition": "s15-BGS_078",
+          "attack": 12,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-349",
+          "definition": "s15-BG37_326",
+          "attack": 17,
+          "health": 17,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-241",
+          "definition": "s15-BG26_800",
+          "attack": 8,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-51",
+          "definition": "s15-BG26_800",
+          "attack": 8,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-427",
+          "definition": "s15-BG32_873",
+          "attack": 14,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-298",
+          "definition": "BG31_816",
+          "attack": 13,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-350",
+          "definition": "BG34_781",
+          "attack": 8,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 2,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 2,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG37_326",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 7
+    },
+    {
+      "seed": 100871795,
+      "seat": 3,
+      "round": 9,
+      "profile": "tempo",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-220",
+          "definition": "BG35_801",
+          "attack": 30,
+          "health": 34,
+          "taunt": false,
+          "golden": true
+        },
+        {
+          "id": "minion-486",
+          "definition": "BG34_500",
+          "attack": 26,
+          "health": 31,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-345",
+          "definition": "s15-BG26_174",
+          "attack": 11,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-222",
+          "definition": "s15-BG26_524",
+          "attack": 9,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-142",
+          "definition": "BG35_801",
+          "attack": 6,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-535",
+          "definition": "s15-BGS_078",
+          "attack": 6,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-615",
+          "definition": "BG35_601",
+          "attack": 4,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [],
+      "outcome": "loss",
+      "damageTaken": 10
+    },
+    {
+      "seed": 100871795,
+      "seat": 4,
+      "round": 9,
+      "profile": "triple",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-430",
+          "definition": "s15-BGS_078",
+          "attack": 13,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-349",
+          "definition": "s15-BG37_326",
+          "attack": 30,
+          "health": 25,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-241",
+          "definition": "s15-BG26_800",
+          "attack": 9,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-51",
+          "definition": "s15-BG26_800",
+          "attack": 9,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-427",
+          "definition": "s15-BG32_873",
+          "attack": 15,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-350",
+          "definition": "BG34_781",
+          "attack": 9,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-558",
+          "definition": "BG27_084",
+          "attack": 7,
+          "health": 4,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 2,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 11,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG37_326",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871795,
+      "seat": 4,
+      "round": 10,
+      "profile": "triple",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-430",
+          "definition": "s15-BGS_078",
+          "attack": 13,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-349",
+          "definition": "s15-BG37_326",
+          "attack": 38,
+          "health": 33,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-241",
+          "definition": "s15-BG26_800",
+          "attack": 9,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-51",
+          "definition": "s15-BG26_800",
+          "attack": 9,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-427",
+          "definition": "s15-BG32_873",
+          "attack": 15,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-350",
+          "definition": "BG34_781",
+          "attack": 9,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-558",
+          "definition": "BG27_084",
+          "attack": 7,
+          "health": 4,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 2,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 18,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG26_800",
+          "macawPosition": 0,
+          "targetPosition": 2,
+          "ownAttacks": 1,
+          "fullUnchanged": false,
+          "targetPure": true,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 15
+    },
+    {
+      "seed": 100871795,
+      "seat": 4,
+      "round": 11,
+      "profile": "triple",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-430",
+          "definition": "s15-BGS_078",
+          "attack": 13,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-349",
+          "definition": "s15-BG37_326",
+          "attack": 44,
+          "health": 39,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-51",
+          "definition": "s15-BG26_800",
+          "attack": 11,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-427",
+          "definition": "s15-BG32_873",
+          "attack": 17,
+          "health": 15,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-912",
+          "definition": "BG35_123",
+          "attack": 11,
+          "health": 14,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-813",
+          "definition": "BG35_601",
+          "attack": 7,
+          "health": 12,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-816",
+          "definition": "s15-BG37_006",
+          "attack": 11,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 5,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG37_326",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 11
+    },
+    {
+      "seed": 100871795,
+      "seat": 4,
+      "round": 12,
+      "profile": "triple",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-430",
+          "definition": "s15-BGS_078",
+          "attack": 13,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-349",
+          "definition": "s15-BG37_326",
+          "attack": 58,
+          "health": 49,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-1047",
+          "definition": "BG35_881",
+          "attack": 31,
+          "health": 28,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1052",
+          "definition": "s15-BG37_883",
+          "attack": 27,
+          "health": 27,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-877",
+          "definition": "BGS_115",
+          "attack": 22,
+          "health": 18,
+          "taunt": false,
+          "golden": true
+        },
+        {
+          "id": "minion-427",
+          "definition": "s15-BG32_873",
+          "attack": 17,
+          "health": 15,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-816",
+          "definition": "s15-BG37_006",
+          "attack": 11,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 17,
+          "macaw": "s15-BGS_078",
+          "target": "BG35_881",
+          "macawPosition": 0,
+          "targetPosition": 2,
+          "ownAttacks": 1,
+          "fullUnchanged": false,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 14
+    },
+    {
+      "seed": 100870071,
+      "seat": 4,
+      "round": 11,
+      "profile": "triple",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-907",
+          "definition": "s15-BGS_078",
+          "attack": 8,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-349",
+          "definition": "TB_BaconShop_HP_105t",
+          "attack": 18,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-282",
+          "definition": "BG35_342",
+          "attack": 219,
+          "health": 157,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-695",
+          "definition": "BG31_171",
+          "attack": 24,
+          "health": 28,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-667",
+          "definition": "s15-BG36_204",
+          "attack": 23,
+          "health": 29,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-843",
+          "definition": "s15-BG37_327",
+          "attack": 18,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-942",
+          "definition": "s15-BG37_327",
+          "attack": 10,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 2,
+          "macaw": "s15-BGS_078",
+          "target": "TB_BaconShop_HP_105t",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871683,
+      "seat": 2,
+      "round": 8,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-629",
+          "definition": "s15-BGS_078",
+          "attack": 4,
+          "health": 3,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-131",
+          "definition": "BG25_022",
+          "attack": 26,
+          "health": 21,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-316",
+          "definition": "BG28_309",
+          "attack": 5,
+          "health": 2,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-234",
+          "definition": "BG25_008",
+          "attack": 26,
+          "health": 12,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-42",
+          "definition": "BG25_001",
+          "attack": 6,
+          "health": 1,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-253",
+          "definition": "frostlamp-lodge-warden",
+          "attack": 5,
+          "health": 5,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-630",
+          "definition": "s15-BG32_891",
+          "attack": 4,
+          "health": 3,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 1,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 10,
+          "macaw": "s15-BGS_078",
+          "target": "BG25_022",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": false,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [
+            "frostlamp-lodge-warden"
+          ],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 6
+    },
+    {
+      "seed": 100871683,
+      "seat": 2,
+      "round": 9,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-629",
+          "definition": "s15-BGS_078",
+          "attack": 8,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-131",
+          "definition": "BG25_022",
+          "attack": 35,
+          "health": 35,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-234",
+          "definition": "BG25_008",
+          "attack": 40,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-769",
+          "definition": "BG25_008",
+          "attack": 32,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-691",
+          "definition": "s15-BG37_039",
+          "attack": 6,
+          "health": 12,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-42",
+          "definition": "BG25_001",
+          "attack": 14,
+          "health": 9,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-630",
+          "definition": "s15-BG32_891",
+          "attack": 8,
+          "health": 7,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 7,
+          "macaw": "s15-BGS_078",
+          "target": "BG25_022",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871683,
+      "seat": 2,
+      "round": 10,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-629",
+          "definition": "s15-BGS_078",
+          "attack": 8,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-131",
+          "definition": "BG25_022",
+          "attack": 41,
+          "health": 47,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-926",
+          "definition": "BG25_022",
+          "attack": 6,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-234",
+          "definition": "BG25_008",
+          "attack": 48,
+          "health": 34,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-769",
+          "definition": "BG25_008",
+          "attack": 41,
+          "health": 30,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-42",
+          "definition": "BG25_001",
+          "attack": 19,
+          "health": 21,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-630",
+          "definition": "s15-BG32_891",
+          "attack": 8,
+          "health": 7,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 7,
+          "macaw": "s15-BGS_078",
+          "target": "BG25_022",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": false,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871683,
+      "seat": 2,
+      "round": 11,
+      "profile": "magnetic",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-629",
+          "definition": "s15-BGS_078",
+          "attack": 10,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-131",
+          "definition": "BG25_022",
+          "attack": 43,
+          "health": 47,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-234",
+          "definition": "BG25_008",
+          "attack": 63,
+          "health": 40,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-769",
+          "definition": "BG25_008",
+          "attack": 55,
+          "health": 36,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-845",
+          "definition": "s15-BG37_322",
+          "attack": 12,
+          "health": 29,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-844",
+          "definition": "BG33_323",
+          "attack": 11,
+          "health": 36,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-42",
+          "definition": "BG25_001",
+          "attack": 20,
+          "health": 23,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 2,
+          "macaw": "s15-BGS_078",
+          "target": "BG25_022",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 15
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 6,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 6,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 19,
+          "health": 18,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-340",
+          "definition": "BG25_022",
+          "attack": 2,
+          "health": 1,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-260",
+          "definition": "s15-BG37_322",
+          "attack": 6,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-255",
+          "definition": "BG27_004",
+          "attack": 4,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-341",
+          "definition": "s15-BG_CFM_315",
+          "attack": 3,
+          "health": 3,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-264",
+          "definition": "BG25_001",
+          "attack": 2,
+          "health": 1,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 7,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG35_432",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": false,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 7,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 8,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 28,
+          "health": 27,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-260",
+          "definition": "s15-BG37_322",
+          "attack": 8,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-255",
+          "definition": "BG27_004",
+          "attack": 6,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-341",
+          "definition": "s15-BG_CFM_315",
+          "attack": 5,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-483",
+          "definition": "s15-BG32_336",
+          "attack": 3,
+          "health": 3,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-264",
+          "definition": "BG25_001",
+          "attack": 2,
+          "health": 1,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 11,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG32_336",
+          "macawPosition": 0,
+          "targetPosition": 5,
+          "ownAttacks": 1,
+          "fullUnchanged": false,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 7
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 8,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 10,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 42,
+          "health": 45,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-590",
+          "definition": "BG35_881",
+          "attack": 4,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-260",
+          "definition": "s15-BG37_322",
+          "attack": 10,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-255",
+          "definition": "BG27_004",
+          "attack": 8,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-341",
+          "definition": "s15-BG_CFM_315",
+          "attack": 7,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-264",
+          "definition": "BG25_001",
+          "attack": 2,
+          "health": 1,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 7,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG35_432",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871705,
+      "seat": 6,
+      "round": 8,
+      "profile": "economy",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-492",
+          "definition": "s15-BGS_078",
+          "attack": 12,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-415",
+          "definition": "BG35_143",
+          "attack": 18,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-153",
+          "definition": "frostlamp-snow-courier",
+          "attack": 30,
+          "health": 37,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-417",
+          "definition": "s15-BG37_039",
+          "attack": 12,
+          "health": 12,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-419",
+          "definition": "BGS_030",
+          "attack": 11,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-489",
+          "definition": "BG28_583",
+          "attack": 8,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-607",
+          "definition": "BG29_807",
+          "attack": 17,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 5,
+          "macaw": "s15-BGS_078",
+          "target": "BG35_143",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871705,
+      "seat": 6,
+      "round": 9,
+      "profile": "economy",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-492",
+          "definition": "s15-BGS_078",
+          "attack": 12,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-415",
+          "definition": "BG35_143",
+          "attack": 28,
+          "health": 30,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-604",
+          "definition": "s15-BG34_856",
+          "attack": 11,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-153",
+          "definition": "frostlamp-snow-courier",
+          "attack": 48,
+          "health": 61,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-419",
+          "definition": "BGS_030",
+          "attack": 21,
+          "health": 24,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-605",
+          "definition": "s15-BG32_332",
+          "attack": 14,
+          "health": 12,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-607",
+          "definition": "BG29_807",
+          "attack": 17,
+          "health": 12,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 7,
+          "macaw": "s15-BGS_078",
+          "target": "BG35_143",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 9,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 10,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 44,
+          "health": 47,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-774",
+          "definition": "s15-BG37_326",
+          "attack": 10,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-724",
+          "definition": "s15-BG19_010",
+          "attack": 9,
+          "health": 8,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-260",
+          "definition": "s15-BG37_322",
+          "attack": 10,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-723",
+          "definition": "s15-BG36_204",
+          "attack": 9,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-255",
+          "definition": "BG27_004",
+          "attack": 8,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 3,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG35_432",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 7
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 10,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 12,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 56,
+          "health": 59,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-774",
+          "definition": "s15-BG37_326",
+          "attack": 12,
+          "health": 12,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-724",
+          "definition": "s15-BG19_010",
+          "attack": 11,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-260",
+          "definition": "s15-BG37_322",
+          "attack": 12,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-723",
+          "definition": "s15-BG36_204",
+          "attack": 11,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-255",
+          "definition": "BG27_004",
+          "attack": 10,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 8,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG35_432",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 13
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 11,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 15,
+          "health": 14,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 73,
+          "health": 72,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-724",
+          "definition": "s15-BG19_010",
+          "attack": 16,
+          "health": 15,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-857",
+          "definition": "BG32_111",
+          "attack": 16,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-774",
+          "definition": "s15-BG37_326",
+          "attack": 15,
+          "health": 15,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-723",
+          "definition": "s15-BG36_204",
+          "attack": 14,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-950",
+          "definition": "s15-BG37_323",
+          "attack": 14,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 8,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG35_432",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "draw",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 12,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 19,
+          "health": 17,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 92,
+          "health": 87,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-724",
+          "definition": "s15-BG19_010",
+          "attack": 24,
+          "health": 21,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-774",
+          "definition": "s15-BG37_326",
+          "attack": 19,
+          "health": 18,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-723",
+          "definition": "s15-BG36_204",
+          "attack": 22,
+          "health": 22,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-950",
+          "definition": "s15-BG37_323",
+          "attack": 18,
+          "health": 23,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-857",
+          "definition": "BG32_111",
+          "attack": 32,
+          "health": 27,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 12,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG35_432",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 13,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 25,
+          "health": 21,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 120,
+          "health": 107,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-724",
+          "definition": "s15-BG19_010",
+          "attack": 41,
+          "health": 33,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1106",
+          "definition": "BG31_809",
+          "attack": 36,
+          "health": 30,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-723",
+          "definition": "s15-BG36_204",
+          "attack": 39,
+          "health": 34,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-950",
+          "definition": "s15-BG37_323",
+          "attack": 29,
+          "health": 31,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-857",
+          "definition": "BG32_111",
+          "attack": 56,
+          "health": 43,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 12,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG35_432",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 14,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 35,
+          "health": 27,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 144,
+          "health": 123,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-724",
+          "definition": "s15-BG19_010",
+          "attack": 71,
+          "health": 51,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1106",
+          "definition": "BG31_809",
+          "attack": 46,
+          "health": 36,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-723",
+          "definition": "s15-BG36_204",
+          "attack": 49,
+          "health": 40,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-950",
+          "definition": "s15-BG37_323",
+          "attack": 39,
+          "health": 37,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-857",
+          "definition": "BG32_111",
+          "attack": 86,
+          "health": 61,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 11,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG35_432",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 15,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 49,
+          "health": 35,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 176,
+          "health": 143,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-724",
+          "definition": "s15-BG19_010",
+          "attack": 85,
+          "health": 59,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1106",
+          "definition": "BG31_809",
+          "attack": 46,
+          "health": 36,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1183",
+          "definition": "s15-BG37_326",
+          "attack": 28,
+          "health": 23,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-723",
+          "definition": "s15-BG36_204",
+          "attack": 100,
+          "health": 83,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-857",
+          "definition": "BG32_111",
+          "attack": 114,
+          "health": 77,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 3,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG35_432",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 10
+    },
+    {
+      "seed": 100871705,
+      "seat": 7,
+      "round": 16,
+      "profile": "deathrattle",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-389",
+          "definition": "s15-BGS_078",
+          "attack": 77,
+          "health": 51,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-257",
+          "definition": "s15-BG35_432",
+          "attack": 222,
+          "health": 171,
+          "taunt": true,
+          "golden": true
+        },
+        {
+          "id": "minion-724",
+          "definition": "s15-BG19_010",
+          "attack": 85,
+          "health": 59,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1106",
+          "definition": "BG31_809",
+          "attack": 46,
+          "health": 36,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-723",
+          "definition": "s15-BG36_204",
+          "attack": 100,
+          "health": 83,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1348",
+          "definition": "s15-BG37_327",
+          "attack": 48,
+          "health": 37,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-857",
+          "definition": "BG32_111",
+          "attack": 145,
+          "health": 94,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 12,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG35_432",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 7
+    },
+    {
+      "seed": 100871960,
+      "seat": 1,
+      "round": 7,
+      "profile": "balanced",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-626",
+          "definition": "s15-BGS_078",
+          "attack": 6,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-39",
+          "definition": "s15-BG26_800",
+          "attack": 23,
+          "health": 17,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-514",
+          "definition": "s15-BG26_800",
+          "attack": 6,
+          "health": 3,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-352",
+          "definition": "s15-BG19_010",
+          "attack": 5,
+          "health": 4,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-516",
+          "definition": "BG34_500",
+          "attack": 8,
+          "health": 8,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-349",
+          "definition": "s15-BG37_322",
+          "attack": 6,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-627",
+          "definition": "BG29_807",
+          "attack": 11,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 2,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 9,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG26_800",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 10
+    },
+    {
+      "seed": 100871960,
+      "seat": 1,
+      "round": 8,
+      "profile": "balanced",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-626",
+          "definition": "s15-BGS_078",
+          "attack": 10,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-39",
+          "definition": "s15-BG26_800",
+          "attack": 19,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-514",
+          "definition": "s15-BG26_800",
+          "attack": 10,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-516",
+          "definition": "BG34_500",
+          "attack": 18,
+          "health": 19,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-349",
+          "definition": "s15-BG37_322",
+          "attack": 10,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-739",
+          "definition": "BG26_802",
+          "attack": 8,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-627",
+          "definition": "BG29_807",
+          "attack": 18,
+          "health": 37,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 2,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 9,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG26_800",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": true,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 15
+    },
+    {
+      "seed": 100871960,
+      "seat": 1,
+      "round": 9,
+      "profile": "balanced",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-626",
+          "definition": "s15-BGS_078",
+          "attack": 12,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-39",
+          "definition": "s15-BG26_800",
+          "attack": 21,
+          "health": 15,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-516",
+          "definition": "BG34_500",
+          "attack": 24,
+          "health": 27,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-349",
+          "definition": "s15-BG37_322",
+          "attack": 12,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-858",
+          "definition": "BG35_601",
+          "attack": 9,
+          "health": 15,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-739",
+          "definition": "BG26_802",
+          "attack": 10,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-627",
+          "definition": "BG29_807",
+          "attack": 20,
+          "health": 41,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 3,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG26_800",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": true,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871960,
+      "seat": 1,
+      "round": 10,
+      "profile": "balanced",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-626",
+          "definition": "s15-BGS_078",
+          "attack": 14,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-39",
+          "definition": "s15-BG26_800",
+          "attack": 23,
+          "health": 17,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-516",
+          "definition": "BG34_500",
+          "attack": 27,
+          "health": 32,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-349",
+          "definition": "s15-BG37_322",
+          "attack": 14,
+          "health": 15,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-858",
+          "definition": "BG35_601",
+          "attack": 11,
+          "health": 17,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-627",
+          "definition": "BG29_807",
+          "attack": 23,
+          "health": 53,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-739",
+          "definition": "BG26_802",
+          "attack": 12,
+          "health": 15,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 46,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG26_800",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": true,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871960,
+      "seat": 1,
+      "round": 11,
+      "profile": "balanced",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-626",
+          "definition": "s15-BGS_078",
+          "attack": 17,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-39",
+          "definition": "s15-BG26_800",
+          "attack": 26,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-516",
+          "definition": "BG34_500",
+          "attack": 35,
+          "health": 40,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-858",
+          "definition": "BG35_601",
+          "attack": 14,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-627",
+          "definition": "BG29_807",
+          "attack": 26,
+          "health": 76,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-739",
+          "definition": "BG26_802",
+          "attack": 15,
+          "health": 18,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1100",
+          "definition": "BG26_802",
+          "attack": 13,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 24,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG26_800",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": true,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871960,
+      "seat": 1,
+      "round": 12,
+      "profile": "balanced",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-626",
+          "definition": "s15-BGS_078",
+          "attack": 17,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-39",
+          "definition": "s15-BG26_800",
+          "attack": 26,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-516",
+          "definition": "BG34_500",
+          "attack": 44,
+          "health": 54,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-858",
+          "definition": "BG35_601",
+          "attack": 14,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-739",
+          "definition": "BG26_802",
+          "attack": 15,
+          "health": 18,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1271",
+          "definition": "BG34_921",
+          "attack": 10,
+          "health": 15,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-627",
+          "definition": "BG29_807",
+          "attack": 51,
+          "health": 117,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 11,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG26_800",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": true,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871960,
+      "seat": 1,
+      "round": 13,
+      "profile": "balanced",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-626",
+          "definition": "s15-BGS_078",
+          "attack": 17,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-39",
+          "definition": "s15-BG26_800",
+          "attack": 26,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-516",
+          "definition": "BG34_500",
+          "attack": 98,
+          "health": 113,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1330",
+          "definition": "s15-BG37_323",
+          "attack": 18,
+          "health": 24,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1339",
+          "definition": "BG31_035",
+          "attack": 18,
+          "health": 17,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-627",
+          "definition": "BG29_807",
+          "attack": 49,
+          "health": 115,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1271",
+          "definition": "BG34_921",
+          "attack": 15,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 12,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG26_800",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": true,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871960,
+      "seat": 1,
+      "round": 14,
+      "profile": "balanced",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-626",
+          "definition": "s15-BGS_078",
+          "attack": 17,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-39",
+          "definition": "s15-BG26_800",
+          "attack": 26,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1330",
+          "definition": "s15-BG37_323",
+          "attack": 18,
+          "health": 24,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1339",
+          "definition": "BG31_035",
+          "attack": 18,
+          "health": 17,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-627",
+          "definition": "BG29_807",
+          "attack": 49,
+          "health": 129,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1271",
+          "definition": "BG34_921",
+          "attack": 15,
+          "health": 20,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-516",
+          "definition": "BG34_500",
+          "attack": 117,
+          "health": 139,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 1,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [
+        {
+          "eventIndex": 16,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG26_800",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": true,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871961,
+      "seat": 5,
+      "round": 9,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-287",
+          "definition": "BG25_039",
+          "attack": 47,
+          "health": 46,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-679",
+          "definition": "s15-BGS_078",
+          "attack": 16,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-683",
+          "definition": "s15-BG37_322",
+          "attack": 16,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-456",
+          "definition": "s15-BG36_204",
+          "attack": 15,
+          "health": 13,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-519",
+          "definition": "BG35_601",
+          "attack": 14,
+          "health": 16,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-60",
+          "definition": "BG21_015",
+          "attack": 13,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-670",
+          "definition": "BG34_312",
+          "attack": 9,
+          "health": 11,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [],
+      "outcome": "draw",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871961,
+      "seat": 5,
+      "round": 10,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-287",
+          "definition": "BG25_039",
+          "attack": 55,
+          "health": 59,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-679",
+          "definition": "s15-BGS_078",
+          "attack": 34,
+          "health": 30,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-456",
+          "definition": "s15-BG36_204",
+          "attack": 29,
+          "health": 27,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-683",
+          "definition": "s15-BG37_322",
+          "attack": 26,
+          "health": 22,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-519",
+          "definition": "BG35_601",
+          "attack": 24,
+          "health": 25,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-60",
+          "definition": "BG21_015",
+          "attack": 20,
+          "health": 21,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-670",
+          "definition": "BG34_312",
+          "attack": 19,
+          "health": 20,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [],
+      "outcome": "loss",
+      "damageTaken": 9
+    },
+    {
+      "seed": 100871961,
+      "seat": 5,
+      "round": 11,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-287",
+          "definition": "BG25_039",
+          "attack": 65,
+          "health": 73,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-679",
+          "definition": "s15-BGS_078",
+          "attack": 34,
+          "health": 30,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-456",
+          "definition": "s15-BG36_204",
+          "attack": 33,
+          "health": 32,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-519",
+          "definition": "BG35_601",
+          "attack": 28,
+          "health": 30,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-683",
+          "definition": "s15-BG37_322",
+          "attack": 26,
+          "health": 22,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-60",
+          "definition": "BG21_015",
+          "attack": 25,
+          "health": 27,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-670",
+          "definition": "BG34_312",
+          "attack": 19,
+          "health": 20,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100871961,
+      "seat": 5,
+      "round": 12,
+      "profile": "powerLevel",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-456",
+          "definition": "s15-BG36_204",
+          "attack": 44,
+          "health": 41,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-679",
+          "definition": "s15-BGS_078",
+          "attack": 41,
+          "health": 34,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-60",
+          "definition": "BG21_015",
+          "attack": 37,
+          "health": 37,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-519",
+          "definition": "BG35_601",
+          "attack": 35,
+          "health": 34,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-995",
+          "definition": "BG29_807",
+          "attack": 44,
+          "health": 25,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-1030",
+          "definition": "BG29_806",
+          "attack": 38,
+          "health": 30,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-287",
+          "definition": "BG25_039",
+          "attack": 120,
+          "health": 116,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": false,
+      "triggers": [],
+      "outcome": "win",
+      "damageTaken": 0
+    },
+    {
+      "seed": 100870045,
+      "seat": 3,
+      "round": 7,
+      "profile": "tempo",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-499",
+          "definition": "s15-BGS_078",
+          "attack": 6,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-47",
+          "definition": "BG25_001",
+          "attack": 5,
+          "health": 5,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-478",
+          "definition": "s15-BG34_690",
+          "attack": 6,
+          "health": 3,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-367",
+          "definition": "BG28_309",
+          "attack": 5,
+          "health": 2,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-88",
+          "definition": "BG35_801",
+          "attack": 23,
+          "health": 29,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-199",
+          "definition": "BG35_801",
+          "attack": 6,
+          "health": 7,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-501",
+          "definition": "BG26_801",
+          "attack": 7,
+          "health": 5,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 17,
+          "macaw": "s15-BGS_078",
+          "target": "BG25_001",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 5
+    },
+    {
+      "seed": 100870045,
+      "seat": 3,
+      "round": 8,
+      "profile": "tempo",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-499",
+          "definition": "s15-BGS_078",
+          "attack": 12,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-501",
+          "definition": "BG26_801",
+          "attack": 13,
+          "health": 9,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-478",
+          "definition": "s15-BG34_690",
+          "attack": 11,
+          "health": 3,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-617",
+          "definition": "s15-BG34_690",
+          "attack": 11,
+          "health": 5,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-616",
+          "definition": "s15-BG37_322",
+          "attack": 10,
+          "health": 11,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-88",
+          "definition": "BG35_801",
+          "attack": 33,
+          "health": 37,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-47",
+          "definition": "BG25_001",
+          "attack": 10,
+          "health": 5,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 4,
+          "macaw": "s15-BGS_078",
+          "target": "BG26_801",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "loss",
+      "damageTaken": 14
+    },
+    {
+      "seed": 100870045,
+      "seat": 3,
+      "round": 9,
+      "profile": "tempo",
+      "boardSize": 7,
+      "initial": [
+        {
+          "id": "minion-499",
+          "definition": "s15-BGS_078",
+          "attack": 12,
+          "health": 9,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-849",
+          "definition": "s15-BG34_690",
+          "attack": 42,
+          "health": 10,
+          "taunt": false,
+          "golden": true
+        },
+        {
+          "id": "minion-852",
+          "definition": "s15-BG30_129",
+          "attack": 28,
+          "health": 10,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-772",
+          "definition": "BG25_013",
+          "attack": 27,
+          "health": 6,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-774",
+          "definition": "BG33_323",
+          "attack": 27,
+          "health": 8,
+          "taunt": false,
+          "golden": false
+        },
+        {
+          "id": "minion-88",
+          "definition": "BG35_801",
+          "attack": 33,
+          "health": 37,
+          "taunt": true,
+          "golden": false
+        },
+        {
+          "id": "minion-47",
+          "definition": "BG25_001",
+          "attack": 31,
+          "health": 5,
+          "taunt": true,
+          "golden": false
+        }
+      ],
+      "macaws": 1,
+      "pureSummons": 0,
+      "fixedBuffs": 0,
+      "knownOverflowObserver": true,
+      "triggers": [
+        {
+          "eventIndex": 3,
+          "macaw": "s15-BGS_078",
+          "target": "s15-BG34_690",
+          "macawPosition": 0,
+          "targetPosition": 1,
+          "ownAttacks": 1,
+          "fullUnchanged": true,
+          "targetPure": false,
+          "summons": 0,
+          "alternatives": [],
+          "structuralWindow": false
+        }
+      ],
+      "outcome": "draw",
+      "damageTaken": 0
+    }
+  ]
+}
