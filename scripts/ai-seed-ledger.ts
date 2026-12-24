@@ -1724,6 +1724,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 101152000,
       retirementReason: "actual-recruit-diagnostic-not-independent-promotion",
     }),
+    Object.freeze({
+      id: "visible-recurring-growth-v7-initialization-envelope-consumed",
+      disposition: "consumed",
+      startSeed: 101190001,
+      endSeed: 101192000,
+      retirementReason: "rejected-seven-seat-development-not-independent-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

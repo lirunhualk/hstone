@@ -1,0 +1,44 @@
+{
+  "protocol": "seven-seat-worker-journal-v1",
+  "candidate": "visible-recurring-growth-v7",
+  "reportFile": "2026-12-25-visible-recurring-growth-v7-dev.json",
+  "reportSha256": "4466dce57293883a354d26770b776d3468fe7d43a8f4e03db76de9c6fb43afa8",
+  "manifestFile": "2026-12-25-visible-recurring-growth-v7-seeds.json",
+  "manifestSha256": "e48357699b57bc1b6ec1296f8226fca84f29bc11a5e52bb2f2cd03e046d47dbc",
+  "patchFile": "2026-12-25-visible-recurring-growth-v7.patch.json",
+  "patchFileSha256": "08dcde77f0ddacb5e2da8d38127c08a30c96739dbc5dff6310358c2a4ae6a453",
+  "preInitFile": "2026-12-25-visible-recurring-growth-v7-pre-init.json",
+  "preInitFileSha256": "dde435ee374b622f5aa5f8ef584d404e8408467f54174011df6d40edd5562e1e",
+  "gzipFile": "2026-12-25-visible-recurring-growth-v7-journal.jsonl.gz",
+  "gzipSha256": "5da62b747e9199bbd2ad1645128ff89a04816c312fbf29a4e60662ece2adc261",
+  "rawSha256": "fa6710843c15d26c0ba1cbb52bf2fdd9c45431c4e5e6af2e862bb69700286eb4",
+  "shards": [
+    {
+      "worker": 0,
+      "bytes": 15540,
+      "sha256": "bf6a1bf4130eb09088837c625bd246a2f08ba70a69d852ccc9df824e9b4e1c3c",
+      "lines": 12
+    },
+    {
+      "worker": 1,
+      "bytes": 15559,
+      "sha256": "4f52d1cdc16d4970f9d5dd28a1be14d186fc9d65a670812cf8983fdd749e2d75",
+      "lines": 12
+    },
+    {
+      "worker": 2,
+      "bytes": 15544,
+      "sha256": "07fb95c6f1dae786c47b62715dbcf84eb87f69dc0cceb10b1060e347117abc14",
+      "lines": 12
+    },
+    {
+      "worker": 3,
+      "bytes": 15551,
+      "sha256": "f0412420f950acdc913ef17b6f3e637698f692e9605f00dcd7f0de8960be8b60",
+      "lines": 12
+    }
+  ],
+  "recordedOutcome": "workers wrote all 24 complete seed rows; parent did not return after teardown. Reconstructed offline from complete disjoint fsynced journal, then terminated hung parent; no replay.",
+  "reconstructSource": "import fs from 'node:fs';\nimport path from 'node:path';\nimport {createHash} from 'node:crypto';\nimport {assessTieAwareDeployment} from './round70-checkout/scripts/ai-tie-rank-bounds.ts';\nimport {AI_POLICY_VERSION,getAiStrategyProfile} from './round70-checkout/lib/game/ai.ts';\nimport {aiLateGamePoolIdentity} from './round70-checkout/scripts/benchmark-ai-late-game.ts';\nconst sha=b=>createHash('sha256').update(b).digest('hex');\nconst protocol=JSON.parse(fs.readFileSync('r70-protocol.json','utf8')),manifestText=fs.readFileSync('r70-manifest.json','utf8'),manifest=JSON.parse(manifestText);\nif(protocol.manifestSha256!==sha(manifestText)||sha(fs.readFileSync('r70-run.mjs'))!==protocol.runnerSha256)throw Error('provenance mismatch');\nfor(const [f,digest] of Object.entries(protocol.candidateSourceSha256))if(sha(fs.readFileSync(path.join('round70-checkout',f)))!==digest)throw Error('source drift '+f);\nconst root='round70-checkout/lib/game',h=createHash('sha256');\nfor(const f of fs.readdirSync(root,{recursive:true,encoding:'utf8'}).filter(f=>/\\.(ts|json)$/.test(f)).sort())h.update(f).update('\\0').update(fs.readFileSync(path.join(root,f)));\nfor(const f of ['benchmark-ai-seven-seat.ts','benchmark-ai-late-game.ts','ai-tie-rank-bounds.ts','ai-seed-ledger.ts','select-balanced-tribe-seeds.ts','verify-balanced-seed-manifest.ts'])h.update(f).update('\\0').update(fs.readFileSync(path.join('round70-checkout/scripts',f)));\nconst sourceSha256=h.digest('hex');\nconst schedule=manifest.selected.map(r=>r.seed),all=[];\nfor(let i=0;i<4;i++){\n const rows=fs.readFileSync('r70-journal-'+i+'.jsonl','utf8').trim().split('\\n').map(JSON.parse);\n const expected=schedule.filter((_,j)=>j%4===i);\n if(rows.length!==2*expected.length)throw Error(\"journal incomplete\");\n expected.forEach((seed,j)=>{const a=rows[2*j],b=rows[2*j+1];if(a.stage!=='started'||b.stage!=='completed'||a.seed!==seed||b.seed!==seed||b.row.seed!==seed)throw Error('journal order');all.push(b.row)});\n}\nconst rows=schedule.map(seed=>all.find(r=>r.seed===seed));\nconst result=assessTieAwareDeployment(rows,schedule);\nconst rules=aiLateGamePoolIdentity('frostlamp');\nif(JSON.stringify(rules)!==JSON.stringify(manifest.rules))throw Error('roster mismatch');\nconst report={method:'actual-seven-seat-substitution-v1',policy:AI_POLICY_VERSION,baseline:'late-game-v6',candidate:protocol.protocol,placebo:false,rules,sourceSha256,manifestSha256:sha(manifestText),profiles:Array.from({length:8},(_,i)=>({id:'player-'+i,profile:getAiStrategyProfile('player-'+i).id})),schedule,rows,result};\nfs.writeFileSync('r70-reconstructed.json',JSON.stringify(report,null,2)+'\\n',{flag:'wx'});\n",
+  "reconstructSha256": "b41890797e8fd3c19e8827751760f8c5f53eaf711b39cc44785611043eb438dd"
+}
