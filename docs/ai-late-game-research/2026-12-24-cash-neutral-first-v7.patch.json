@@ -1,0 +1,32 @@
+{
+  "protocol": "cash-neutral-first-v7",
+  "baseCommit": "95736e8af67cc032d7c52862d0802fd90a299bd4",
+  "baseTree": "d9652c1bfdcbeeacbf11a5eb0bc99923ccc863ad",
+  "manifestSha256": "1913431289b00e8e323c2558b12a9f4f8ec1639bbe163f6b1736361474fcf2b0",
+  "candidateSourceSha256": {
+    "lib/game/ai.ts": "b761bf2077d096108a98373f88afcd0078ad9cc44e1aae6606fc720d7a5f14b6",
+    "lib/game/engine.ts": "271daf11c654e4159b35c854f1df504ccd021ba55a359854dc4dfbf3199083f7",
+    "scripts/benchmark-ai-seven-seat.ts": "4773abd4e17bdbfe7a624c1222120987a0bf0cd07ca25235c1a4c1cb68c40720"
+  },
+  "patchSha256": "d9b32816179b35c939c072a290318d2b78f283a1528a29672e56d9cb210529e3",
+  "patch": "--- a/lib/game/ai.ts\n+++ b/lib/game/ai.ts\n@@ -21,7 +21,7 @@\n  * previous generation stays reachable only through scoped headless overrides\n  * so mixed-lobby benchmarks can compare both under identical rules.\n  */\n-export type AiPolicyGeneration = \"composition-v5\" | \"late-game-v6\";\n+export type AiPolicyGeneration = \"composition-v5\" | \"late-game-v6\" | \"cash-neutral-first-v7\";\n \n export const AI_LIVE_POLICY_GENERATION: AiPolicyGeneration = \"late-game-v6\";\n \n@@ -324,7 +324,7 @@\n     if (!/^player-[0-7]$/.test(playerId)) {\n       throw new Error(`AI policy generation override has unknown seat ${playerId}`);\n     }\n-    if (generation !== \"composition-v5\" && generation !== \"late-game-v6\") {\n+    if (generation !== \"composition-v5\" && generation !== \"late-game-v6\" && generation !== \"cash-neutral-first-v7\") {\n       throw new Error(\n         `${playerId} has unknown AI policy generation ${String(generation)}`,\n       );\n@@ -358,7 +358,7 @@\n \n /** True when the seat runs the late-game slot and curve logic. */\n export function usesLateGameAiPolicy(playerId: PlayerId): boolean {\n-  return getAiPolicyGeneration(playerId) === \"late-game-v6\";\n+  return getAiPolicyGeneration(playerId) !== \"composition-v5\";\n }\n \n /**\n--- a/lib/game/engine.ts\n+++ b/lib/game/engine.ts\n@@ -4254,6 +4254,7 @@\n   switch(generation){\n     case \"composition-v5\":\n     case \"late-game-v6\":\n+    case \"cash-neutral-first-v7\":\n       return getTrinketAiScore(state,player,definition);\n   }\n }\n@@ -25436,11 +25437,34 @@\n   };\n   const snapshotUnbought=(outcome:AiRefreshConversionDiagnostic[\"outcome\"])=>tracked?\n     [...tracked].map(([id,pulse])=>describeRefreshConversion(state,player,id,pulse,outcome)):[];\n+  let resourceFirstUsed = false;\n+  const tryCashNeutralFirst = ():boolean => {\n+    if(resourceFirstUsed || getAiPolicyGeneration(player.id)!==\"cash-neutral-first-v7\" ||\n+       state.round<6 || player.tavernTier<3 || player.hand.length>=MAX_HAND_SIZE ||\n+       player.freeTavernSpellPurchases>0 || usesTaeThelanFreeTavernSpell(player) ||\n+       (player.nextTavernSpellDiscount??0)>0 ||\n+       player.board.some(source=>timewarpSources(source,\"discountSpells\").length>0))return false;\n+    const eligible=tavernSpellShopOffers(player).flatMap(offer=>{\n+      const effect=getTavernSpellDefinition(offer.definitionId).effect;\n+      const guaranteed=effect===\"gainOneGold\"?1:effect===\"gainTwoGold\"?2:0;\n+      const quote=getTavernSpellPurchaseQuote(state,player.id,offer.instanceId);\n+      if(guaranteed===0||!quote?.affordable||quote.currency!==\"gold\"||quote.cost>guaranteed||\n+         quote.cost!==Math.max(0,offer.cost-(offer.shopPriceReduction??0)))return [];\n+      return [{offer,net:guaranteed-quote.cost}];\n+    }).sort((a,b)=>b.net-a.net||a.offer.instanceId.localeCompare(b.offer.instanceId));\n+    const selected=eligible[0]?.offer;\n+    if(!selected||!buyTrackedSpell(selected.instanceId))return false;\n+    resourceFirstUsed=true;\n+    // Real purchase and cast, never inspect future offers or RNG.\n+    if(!castTavernSpell(state,player,selected.instanceId))throw new Error(\"cash-neutral resource spell failed to cast\");\n+    return true;\n+  };\n   let actions = 0;\n   let upgradedThisTurn = false;\n   playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);\n   actions += sellAiMaturePatientScouts(state, player);\n   actions += sellAiLossBonusMinions(state, player);\n+  if(tryCashNeutralFirst())actions+=1;\n \n   const deferGeorgePowerForOpeningUpgrade =\n     player.heroPowerId !== null &&\n@@ -25492,6 +25516,7 @@\n       break;\n     }\n     observeVisibleOpportunities();\n+    if(tryCashNeutralFirst()){actions+=1;continue;}\n     if (\n       !upgradedThisTurn &&\n       shouldUpgradeAiTavernWithResidual(\n--- a/scripts/benchmark-ai-seven-seat.ts\n+++ b/scripts/benchmark-ai-seven-seat.ts\n@@ -71,7 +71,7 @@\n   const args=process.argv.slice(2);\n   const read=(key:string)=>{const i=args.indexOf(key);if(i<0||i===args.length-1)throw Error(\"required \"+key);return args[i+1];};\n   const candidate=read(\"--candidate\");\n-  if(candidate!==\"late-game-v6\"&&candidate!==\"composition-v5\")throw Error(\"known generation required\");\n+  if(candidate!==\"late-game-v6\"&&candidate!==\"composition-v5\"&&candidate!==\"cash-neutral-first-v7\")throw Error(\"known generation required\");\n   let schedule:number[],manifestSha256:string|undefined;\n   if(args.includes(\"--seed-manifest\")||args.includes(\"--manifest-sha256\")){\n     if(args.includes(\"--start-seed\")||args.includes(\"--seeds\"))throw Error(\"choose either locked manifest or contiguous interval\");\n",
+  "fixedDevelopmentGate": {
+    "independentInitializationEnvelope": [
+      100480001,
+      100490000
+    ],
+    "seeds": 24,
+    "completeGames": 192,
+    "minChangedPerSeat": 1,
+    "rankUpperMax": -0.05,
+    "top4LowerMin": 0,
+    "winLowerMin": 0,
+    "eachSeatRankUpperMax": 0.1
+  },
+  "holdoutOnlyIfDevelopmentPasses": {
+    "startSeed": 100500001,
+    "seeds": 100,
+    "gate": "assessTieAwareDeployment exact conservative sampling limits"
+  },
+  "candidate": "R6+ tier3+, once per recruit before hero/upgrade or subsequent recruit choices, actually buy then cast visible targeted-none gainOneGold/gainTwoGold at affordable nonnegative net Gold; excludes free purchase and one-shot discounts, requires quote equals offer-specific reduced cost. Otherwise v6. No hidden information."
+}
