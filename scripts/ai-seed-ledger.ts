@@ -1333,6 +1333,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       retirementReason: "aborted-on-gold-spend-reference-error-no-report",
     }),
     Object.freeze({
+      id: "frostlamp-v93-cleave-opportunity-100330001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100330001,
+      endSeed: 100330024,
+      retirementReason: "actual-cleave-opportunity-diagnostic-not-independent-promotion",
+    }),
+    Object.freeze({
       id: "frostlamp-v93-rotation-smoke-100350001-consumed-v1",
       disposition: "consumed",
       startSeed: 100350001,

@@ -1,0 +1,142 @@
+{
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v93",
+    "poolHash": "04ba08b8cb1dd816324cf3af1a7a43708f2048b5e383e3058a616d2c62d2cb98",
+    "initialHealth": 40
+  },
+  "scope": "R8+ seven physical AI seats; each visible offer distinguished by seed/seat/round/instance. Gold quote and canAiPurchaseMinion at actual best-shop decision; other currencies separately observed but not counted safe. Per-stage baseline state equality; post-recruit location and actual battle boards retrospective only.",
+  "gate": "At least 30 truly legally affordable distinct offers, all seven profiles, at least 15 unbought legal offers with attack >= half max current board attack; only then consider separate fresh causal candidate. Otherwise no candidate. This is not a rank/strength estimate.",
+  "protocolSha256": "c2d4c1ae73c69ab7e0f23a744a1229f0c7f4d99db9571c451ba53f2afa195e51",
+  "sourceSha256": "a56b123a6f166ce832cb320b6dc52918528faa965c31c3b2887d9e8c37a56622",
+  "scriptSha256": "3bf638ddc8cb6d5dadf5048fbb6975a198201e368c5ac2ce2e0992ac3e808a38",
+  "shardSha256": {
+    "100330001": "003d1cb9cfdd942d6fb92353d4d0b75bc63f6b2959c284e9dd98b06a7804d5e2",
+    "100330009": "0c68f67938b27789d8a0efb81a033a068eaf9cd54f6061a5434c7ed51186e750",
+    "100330017": "98f4681928be3b92264f1ea44eb3e258d5bd3a425afc2de5275de2dad7c5e5f2"
+  },
+  "startSeed": 100330001,
+  "seeds": 24,
+  "completed": 24,
+  "truncated": 0,
+  "steps": 892,
+  "pirateLobbies": 10,
+  "activeCleavePoolLobbies": 10,
+  "lateBattles": 1204,
+  "cleaveBoards": 10,
+  "bladeBoards": 10,
+  "registry": [
+    {
+      "id": "cave-hydra",
+      "tier": 4,
+      "tribe": "beast",
+      "collectible": false
+    },
+    {
+      "id": "foe-reaper-4000",
+      "tier": 6,
+      "tribe": "mech",
+      "collectible": false
+    },
+    {
+      "id": "BG26_817",
+      "tier": 4,
+      "tribe": "pirate",
+      "collectible": true
+    }
+  ],
+  "totals": {
+    "offers": 43,
+    "legal": 40,
+    "bought": 2,
+    "legalBought": 2,
+    "combatRelevant": 0,
+    "relevantUnbought": 0,
+    "best": 2,
+    "board": 1,
+    "hand": 0
+  },
+  "profiles": {
+    "balanced": {
+      "offers": 9,
+      "legal": 7,
+      "bought": 0,
+      "legalBought": 0,
+      "combatRelevant": 0,
+      "relevantUnbought": 0,
+      "best": 0,
+      "board": 0,
+      "hand": 0
+    },
+    "magnetic": {
+      "offers": 7,
+      "legal": 6,
+      "bought": 0,
+      "legalBought": 0,
+      "combatRelevant": 0,
+      "relevantUnbought": 0,
+      "best": 0,
+      "board": 0,
+      "hand": 0
+    },
+    "tempo": {
+      "offers": 6,
+      "legal": 6,
+      "bought": 2,
+      "legalBought": 2,
+      "combatRelevant": 0,
+      "relevantUnbought": 0,
+      "best": 2,
+      "board": 1,
+      "hand": 0
+    },
+    "triple": {
+      "offers": 4,
+      "legal": 4,
+      "bought": 0,
+      "legalBought": 0,
+      "combatRelevant": 0,
+      "relevantUnbought": 0,
+      "best": 0,
+      "board": 0,
+      "hand": 0
+    },
+    "powerLevel": {
+      "offers": 8,
+      "legal": 8,
+      "bought": 0,
+      "legalBought": 0,
+      "combatRelevant": 0,
+      "relevantUnbought": 0,
+      "best": 0,
+      "board": 0,
+      "hand": 0
+    },
+    "economy": {
+      "offers": 5,
+      "legal": 5,
+      "bought": 0,
+      "legalBought": 0,
+      "combatRelevant": 0,
+      "relevantUnbought": 0,
+      "best": 0,
+      "board": 0,
+      "hand": 0
+    },
+    "deathrattle": {
+      "offers": 4,
+      "legal": 4,
+      "bought": 0,
+      "legalBought": 0,
+      "combatRelevant": 0,
+      "relevantUnbought": 0,
+      "best": 0,
+      "board": 0,
+      "hand": 0
+    }
+  },
+  "legalOfferAttackBodyMedian": 4.0,
+  "legalOwnBoardMaxAttackMedian": 111.5,
+  "gatePass": false
+}
