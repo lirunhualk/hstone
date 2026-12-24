@@ -1008,3 +1008,14 @@ test("v82 AI avoids setting up an automatic hero-damage Battlecry when safe alte
   assert.equal(next.freeRefreshes,2);
   assert.equal(next.hand.filter(c=>c.kind==="bloodGem").length,2);
 });
+
+test("v83 actual AI buys both mechanical observers on a suitable board",()=>{
+  for(const id of ["s15-BG31_177","s15-BG37_182"]){
+    const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+    player.board=plainBodies(3,1);
+    player.shop=[minion(id,"v83-offer")];
+    const next=recruitWith(state,"late-game-v6");
+    assert.ok(next.board.some(c=>c.instanceId==="v83-offer"&&c.definitionId===id));
+  }
+});

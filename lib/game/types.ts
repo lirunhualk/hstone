@@ -1274,6 +1274,10 @@ export interface MinionDefinition {
   interactiveBattlecry?: InteractiveBattlecry;
   deathrattle?: readonly MinionEffect[];
   afterFriendlyPlayed?: FriendlyTribeTrigger;
+  /** Buff the actual played or Magnetized friendly Mech, not the observer. */
+  afterMechPlayedOrMagnetized?: { attack: number; health: number };
+  /** When this body is the chosen defender, shield distinct other allies before damage. */
+  whenAttackedGrantOtherShield?: number;
   afterCardPlayed?: CardPlayedTrigger;
   inHandAfterCardPlayed?: CardPlayedTrigger;
   /** Fires once after a card successfully enters this player's hand. */

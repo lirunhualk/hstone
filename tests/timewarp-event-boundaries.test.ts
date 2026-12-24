@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
 
-import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
 import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { BattleSummary, BoardMinionInstance, GameState, MinionInstance, PlayerState, TavernSpellInstance } from "../lib/game/types.ts";
@@ -240,7 +240,7 @@ test("ghost Timewarp active Deathrattles and damage observers cannot write any p
   assert.deepEqual(next.players[3].board, ghostBoard);
   assert.deepEqual(next.pool, pool);
 });
-for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION] as const) {
+for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION] as const) {
 for (const golden of [false, true]) {
   test(`${version} Goldrinn carries its Beast bonus through hand, purchase, generation and reload (${golden ? "golden" : "normal"})`, () => {
     let state = setup(0x34e0,version);
@@ -542,4 +542,88 @@ test("v82 edge Murk-Eye triggers one physical neighbor, and no missing neighbor 
   const next=gameReducer(state,{type:"END_TURN"});
   assert.equal(human(next).freeRefreshes,2);
   assert.equal(human(next).battlecriesTriggered,1);
+});
+
+test("v83 Interpreter buffs the actual played Mech or host once, with normal/golden values",()=>{
+  for(const golden of [false,true]){
+    let state=setup(0x8311,S15_V83_ROSTER_VERSION);
+    const source=minion("s15-BG31_177","interpreter",{golden});
+    const played=minion("BG29_611","new-mech");
+    const other=minion("BG20_100","boar");
+    human(state).board=[source];
+    human(state).hand=[played,other];
+    state=gameReducer(state,{type:"PLAY_MINION",handIndex:0});
+    const scale=golden?2:1;
+    assert.deepEqual([owned(state,"new-mech").attack,owned(state,"new-mech").health],[played.attack+3*scale,played.health+scale]);
+    assert.deepEqual([owned(state,"interpreter").attack,owned(state,"interpreter").health],[source.attack,source.health]);
+    state=gameReducer(state,{type:"PLAY_MINION",handIndex:0});
+    assert.deepEqual([owned(state,"boar").attack,owned(state,"boar").health],[other.attack,other.health]);
+    const magnetic=minion("BG26_146","magnetic-part");
+    human(state).hand=[magnetic];
+    state=gameReducer(state,{type:"MAGNETIZE_MINION",cardInstanceId:magnetic.instanceId,targetInstanceId:"new-mech"});
+    assert.deepEqual([owned(state,"new-mech").attack,owned(state,"new-mech").health],
+      [played.attack+magnetic.attack+6*scale,played.health+magnetic.health+2*scale]);
+    assert.equal(owned(restored(state),"new-mech").attachments.length,1);
+    human(state).hand=[minion("BG26_146","self-magnetic")];
+    state=gameReducer(state,{type:"MAGNETIZE_MINION",cardInstanceId:"self-magnetic",targetInstanceId:"interpreter"});
+    assert.deepEqual([owned(state,"interpreter").attack,owned(state,"interpreter").health],[source.attack+magnetic.attack+3*scale,source.health+magnetic.health+scale]);
+  }
+});
+
+test("v83 a first Interpreter does not buff itself on play; Elemental-only host is not a Magnetized Mech",()=>{
+  let state=setup(0x8312,S15_V83_ROSTER_VERSION);
+  const source=minion("s15-BG31_177","interpreter"),host=minion("BGS_119","elemental");
+  human(state).board=[host];human(state).hand=[source];
+  state=gameReducer(state,{type:"PLAY_MINION",handIndex:0});
+  assert.deepEqual([owned(state,"interpreter").attack,owned(state,"interpreter").health],[3,1]);
+  const attachment=minion("BG31_859","dual");
+  human(state).hand=[attachment];
+  state=gameReducer(state,{type:"MAGNETIZE_MINION",cardInstanceId:"dual",targetInstanceId:"elemental"});
+  assert.deepEqual([owned(state,"elemental").attack,owned(state,"elemental").health],
+    [host.attack+attachment.attack,host.health+attachment.health]);
+});
+
+test("v83 Defense Mechanism shields distinct allies before the same real incoming cleave, no self or writeback",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x8313,S15_V83_ROSTER_VERSION);
+    const source=minion("s15-BG37_182","defense",{golden});
+    human(state).board=[wall("left"),source,wall("right")];
+    state.players[1].board=[wall("cleave",{attack:100,health:10000,cleave:true}),
+      wall("filler-1"),wall("filler-2"),wall("filler-3")];
+    const next=gameReducer(state,{type:"END_TURN"}),events=battle(next).events;
+    const hit=events.findIndex(e=>e.type==="attack"&&e.targetInstanceId==="defense");
+    assert.ok(hit>=0);
+    const damage=events.findIndex((e,i)=>i>hit&&e.type==="damage"&&e.targetInstanceId==="defense");
+    assert.ok(damage>hit);
+    const shields=events.slice(hit,damage).filter(e=>e.type==="buff"&&e.actorInstanceId==="defense");
+    assert.equal(shields.length,golden?2:1);
+    assert.equal(new Set(shields.map(e=>e.targetInstanceId)).size,shields.length);
+    assert.ok(shields.every(e=>["left","right"].includes(e.targetInstanceId!)&&e.minion?.divineShield===true&&e.retained===false));
+    assert.equal(events.filter(e=>e.type==="shieldBroken"&&["left","right"].includes(e.targetInstanceId!)).length,golden?2:1);
+    assert.equal(owned(next,"left").divineShield,false);assert.equal(owned(next,"right").divineShield,false);
+  }
+});
+
+test("v83 a Beatboxer copy is not a second physical Magnetization for Interpreter",()=>{
+  let state=setup(0x8314,S15_V83_ROSTER_VERSION);
+  const source=minion("s15-BG31_177","interpreter");
+  const host=minion("BG29_611","host"),copy=minion("BG26_149","beatboxer");
+  const part=minion("BG26_146","part");
+  human(state).board=[source,host,copy];human(state).hand=[part];
+  state=gameReducer(state,{type:"MAGNETIZE_MINION",cardInstanceId:"part",targetInstanceId:"host"});
+  assert.deepEqual([owned(state,"host").attack,owned(state,"host").health],[host.attack+part.attack+3,host.health+part.health+1]);
+  assert.deepEqual([owned(state,"beatboxer").attack,owned(state,"beatboxer").health],[copy.attack+part.attack,copy.health+part.health]);
+  assert.equal(owned(state,"beatboxer").attachments.length,1);
+});
+
+test("v83 Defense Mechanism can shield a different eligible ally on each real Windfury attack",()=>{
+  const state=setup(0x8315,S15_V83_ROSTER_VERSION);
+  human(state).board=[wall("left"),minion("s15-BG37_182","defense",{health:100,attack:0}),wall("right")];
+  state.players[1].board=[wall("windfury",{attack:1,health:100,windfury:true}),wall("f1"),wall("f2"),wall("f3")];
+  const next=gameReducer(state,{type:"END_TURN"}),events=battle(next).events;
+  const firstTwo=events.filter(e=>e.type==="attack"&&e.actorInstanceId==="windfury").slice(0,2);
+  assert.equal(firstTwo.length,2);assert.ok(firstTwo.every(e=>e.targetInstanceId==="defense"));
+  const shields=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="defense");
+  assert.equal(shields.length,2);assert.equal(new Set(shields.map(e=>e.targetInstanceId)).size,2);
+  assert.ok(shields.every(e=>e.targetInstanceId!=="defense"));
 });

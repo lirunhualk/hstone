@@ -11,7 +11,7 @@ import {
   type GameState,
   type PlayerState,
 } from "../lib/game/engine.ts";
-import { getMinionDefinition } from "../lib/game/content.ts";
+import { getMinionDefinition, S15_V83_ROSTER_VERSION, type PlayableRosterVersion } from "../lib/game/content.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 
 function humanPlayer(state: GameState): PlayerState {
@@ -113,8 +113,8 @@ function continueThroughCombat(state: GameState): GameState {
   return recruit;
 }
 
-function gameWithTrinket(cardId: string, seed: number) {
-  const state = createGame(seed);
+function gameWithTrinket(cardId: string, seed: number, version?:PlayableRosterVersion) {
+  const state = createGame(seed,undefined,undefined,version);
   const player = humanPlayer(state);
   const template = player.shop[0];
   assert.ok(template);
@@ -285,4 +285,19 @@ test("Accord-o-Tron Portrait does not double-attach when one Mech is both edges"
   assert.ok(target);
   assert.equal(target.attachments.length, 1);
   assert.equal(target.attachments[0]?.definitionId, "BG26_147");
+});
+
+test("v83 Interpreter observes real automatic edge Magnetizations from Accord-o-Tron Portrait",()=>{
+  const {state,player,template}=gameWithTrinket("BG35_MagicItem_742",0xe505,S15_V83_ROSTER_VERSION);
+  const left=definitionMinion(template,"BG29_611","left-mech"),right=definitionMinion(template,"BG29_611","right-mech");
+  const watcher=definitionMinion(template,"s15-BG31_177","interpreter");
+  player.board=[left,watcher,right];
+  const next=humanPlayer(continueThroughCombat(state));
+  for(const original of [left,right]){
+    const actual=next.board.find(c=>c.instanceId===original.instanceId)!;
+    assert.deepEqual([actual.attack,actual.health],[original.attack+6,original.health+4]);
+    assert.deepEqual(actual.attachments.map(a=>a.definitionId),["BG26_147"]);
+  }
+  const actual=next.board.find(c=>c.instanceId===watcher.instanceId)!;
+  assert.deepEqual([actual.attack,actual.health],[watcher.attack,watcher.health]);
 });
