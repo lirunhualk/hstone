@@ -23,6 +23,7 @@ test("verified normal/golden pairs use normal art only, never a normal full rend
   const normal=normalArtCardId(golden);
   assert.equal(normal,"BG27_514t");
   assert.equal(normalArtCardId("BG36_730_G"),"BG36_730");
+  assert.equal(normalArtCardId("BG37_173_G"),"BG37_173");
   assert.equal(normalArtCardId("BG30_123_Gt2"),"BG30_123t2");
   assert.equal(normalArtCardId("nonexistent_G"),undefined);
   for(const kind of ["portrait","detail"] as const){
@@ -59,7 +60,7 @@ test("error advances once per source, exhausted loader retries once and new card
 test("cache catalog covers current and historical registered real minion and spell art, including the user's examples",()=>{
   const ids=registeredGameplayArtCardIds(),catalog=new Set(ids);
   assert.equal(catalog.size,ids.length);
-  for(const id of ["BG36_730","BG36_730_G","BG36_880","BG36_731","BG37_320","BG37_900","BG36_624","BG32_337","BG20_GEM","TB_BaconShop_Triples_01","BG30_123_Gt2"])assert.ok(catalog.has(id),id);
+  for(const id of ["BG36_730","BG36_730_G","BG37_173","BG37_173_G","BG36_880","BG36_731","BG37_320","BG37_900","BG36_624","BG32_337","BG20_GEM","TB_BaconShop_Triples_01","BG30_123_Gt2"])assert.ok(catalog.has(id),id);
   for(const d of [...minionDefinitionsForSeason(undefined,LIVE_ROSTER_VERSION),...minionDefinitionsForSeason("frostlamp-v2",LIVE_ROSTER_VERSION)]){
     for(const id of [d.cardId,d.goldenCardId])if(id&&/^[A-Za-z0-9_]+$/.test(id))assert.ok(catalog.has(id),id);
   }

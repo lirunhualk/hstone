@@ -1438,3 +1438,18 @@ test("actual Tavern conversion observer counts printed Tea Set recipients withou
     gate.floor=99999;assert.deepEqual(observed,advanceHeadlessGame(state));
   }
 });
+
+test("v103 baseline AI legally recruits Sanctifier and uses a held target spell",()=>{
+  const {state,player}=lateRecruit(0x62105,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=[minion("s15-BG33_809","shield")];
+  player.shop=[minion("s15-BG37_173","sanctifier")];
+  assert.ok(recruitWith(state,"late-game-v6").board.some(c=>c.instanceId==="sanctifier"));
+  const next=lateRecruit(0x62106,LIVE_ROSTER_VERSION);next.player.heroPowerId=null;next.player.trinketIds=[];next.player.gold=0;
+  next.player.board=[minion("s15-BG33_809","shield"),minion("s15-BG37_173","sanctifier")];
+  const d=getTavernSpellDefinition("tavern-spell-pointy-arrow");
+  next.player.hand=[{kind:"tavernSpell",instanceId:"arrow",definitionId:d.id,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target}];
+  const recruited=recruitWith(next.state,"late-game-v6");
+  assert.equal(recruited.tavernSpellsCast,2);assert.equal(recruited.hand.some(c=>c.instanceId==="arrow"),false);
+  const after=recruited.board.find(c=>c.instanceId==="sanctifier")!;
+  assert.deepEqual([after.attack,after.health],[12,10]);
+});

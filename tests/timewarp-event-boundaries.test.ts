@@ -936,3 +936,59 @@ test("v102 Gatekeeper ghost response casts local Tea Set without writing back to
   assert.equal(log.events.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="ghost-gatekeeper").length,3);
   assert.deepEqual(next.players[3].board,before);assert.equal(next.players[3].tavernSpellsCast,prior);
 });
+
+test("v103 combat Gems trigger Sanctify once/twice on living shield allies without recruit stat leak",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x62103,"battlegrounds-36.0.3-247416-s15-mix-v103");
+    const p=human(state);
+    p.board=[minion("s15-BG33_886","rally",{attack:2,health:100}),minion("s15-BG33_884","warlord",{attack:0,health:100}),
+      minion("s15-BG37_173","sanctifier",{golden,attack:0,health:100}),minion("BG35_801","shield",{attack:0,health:100,divineShield:true}),
+      minion("BG27_002","plain",{attack:0,health:100})];
+    p.bloodGemAttack=1;p.bloodGemHealth=1;
+    state.players[1].board=[wall("enemy",{attack:0,health:3})];
+    const original=structuredClone(p.board),next=gameReducer(state,{type:"END_TURN"}),events=battle(next).events;
+    const gems=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="warlord"&&e.targetInstanceId==="sanctifier");
+    assert.equal(gems.length,3);
+    const sanctify=events.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="sanctifier");
+    assert.equal(sanctify.length,3*(golden?2:1));
+    const buffs=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="sanctifier");
+    assert.equal(buffs.length,2*sanctify.length);
+    assert.ok(buffs.every(e=>e.attackDelta===4&&e.healthDelta===2&&!e.retained&&["sanctifier","shield"].includes(e.targetInstanceId!)));
+    assert.deepEqual(human(next).board.map(c=>[c.attack,c.health]),original.map(c=>[c.attack,c.health]));
+    assert.equal(human(next).tavernSpellsCast,p.tavernSpellsCast+sanctify.length);
+  }
+});
+
+test("v103 combat Sanctifier still triggers after a real shield break but does not buff itself without shield",()=>{
+  const state=setup(0x62104,"battlegrounds-36.0.3-247416-s15-mix-v103");
+  const p=human(state);
+  p.board=[minion("s15-BG33_886","rally",{attack:2,health:100}),minion("s15-BG33_884","warlord",{attack:0,health:100}),
+    minion("s15-BG37_173","sanctifier",{taunt:true,attack:0,health:100}),minion("BG35_801","shield",{attack:0,health:100,divineShield:true})];
+  p.bloodGemAttack=1;p.bloodGemHealth=1;
+  state.players[1].board=Array.from({length:5},(_,i)=>wall("enemy-"+i,{attack:1,health:1}));
+  const next=gameReducer(state,{type:"END_TURN"}),events=battle(next).events;
+  const broken=events.findIndex(e=>e.type==="shieldBroken"&&e.targetInstanceId==="sanctifier");
+  assert.ok(broken>=0);
+  const first=events.findIndex(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="sanctifier");
+  assert.ok(first>broken);
+  const buffs=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="sanctifier");
+  assert.ok(buffs.some(e=>e.targetInstanceId==="shield"&&e.attackDelta===4&&e.healthDelta===2));
+  assert.ok(buffs.every(e=>e.targetInstanceId!=="sanctifier"));
+});
+
+test("v103 ghost Sanctifier triggers local Sanctify without mutating eliminated owner",()=>{
+  const state=setup(0x62107,"battlegrounds-36.0.3-247416-s15-mix-v103");
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?10000:0;p.board=i<3?[wall("alive-"+i,{attack:0,health:1})]:[];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;
+  ghost.board=[minion("s15-BG33_886","ghost-rally",{attack:2,health:100}),minion("s15-BG33_884","ghost-warlord",{attack:0,health:100}),
+    minion("s15-BG37_173","ghost-sanctifier",{attack:0,health:100})];
+  ghost.bloodGemAttack=1;ghost.bloodGemHealth=1;
+  const before=structuredClone(ghost.board),prior=ghost.tavernSpellsCast;
+  const next=gameReducer(state,{type:"END_TURN"});
+  const log=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id)!;
+  assert.equal(log.events.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="ghost-sanctifier").length,3);
+  assert.ok(log.events.some(e=>e.type==="buff"&&e.actorInstanceId==="ghost-sanctifier"&&e.attackDelta===4&&e.healthDelta===2&&!e.retained));
+  assert.deepEqual(next.players[3].board,before);assert.equal(next.players[3].tavernSpellsCast,prior);
+});

@@ -1598,6 +1598,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 100952000,
       retirementReason: "whole-initialization-envelope-retired-192-game-seven-seat-development-rejected",
     }),
+    Object.freeze({
+      id: "frostlamp-v103-rotation-smoke-100970001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100970001,
+      endSeed: 100970006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v103-rotation-smoke-100980001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100980001,
+      endSeed: 100980006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
