@@ -1355,6 +1355,8 @@ export interface MinionDefinition {
   afterBloodGemCastOnSelf?: AfterBloodGemCastOnSelfEffect;
   /** Observer invoked after each real targeted spell cast resolves on this minion. */
   afterTargetedSpellCast?: AfterTargetedSpellCastEffect;
+  /** Permanent Beast army stats per targeted spell cast, doubled when golden. */
+  afterTargetedSpellCastBeastArmy?: number;
   /** Live aura added to every stat grant made by a Tavern Spell. */
   tavernSpellBuffAura?: TavernSpellBuffAura;
   /** Dynamic stats per Tavern Spell actually cast during this game. */

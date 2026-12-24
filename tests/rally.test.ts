@@ -2546,3 +2546,40 @@ test("scouting history never shares another seat's report or a ghost, and expire
   rememberOwnEncounter(ghost,{...battle,isGhost:true});
   assert.equal(ghost.size,0);
 });
+
+test("v92 Moonbeast actual combat targeted Blood Gem grows living, owned and future Beasts once",()=>{
+  for(const golden of [false,true]){
+    const state=createGame(5330,undefined,FROSTLAMP_SEASON_ID,"battlegrounds-36.0.3-247416-s15-mix-v92");
+    state.activeTribes=["beast","quilboar","undead","mech","dragon"];
+    const p=humanPlayer(state);
+    p.board=[definitionMinion("s15-BG20_104","bonker",{attack:1,health:1}),definitionMinion("s15-BG37_328","moon",{golden,attack:1,health:100}),definitionMinion("tabbycat-token","cat",{attack:1,health:100})];
+    keepOnlyOneOpponent(state,[definitionMinion("BG29_611","enemy",{attack:1000,health:1000,taunt:true,reborn:false})]);
+    p.hand=[definitionMinion("tabbycat-token","held")];
+    const next=gameReducer(state,{type:"END_TURN"}),b=next.lastBattle!;
+    const amount=golden?6:3;
+    assert.ok(b.events.some(e=>e.type==="buff"&&e.actorInstanceId==="bonker"&&e.targetInstanceId==="moon"));
+    assert.equal(humanPlayer(next).beastArmyAttackBonus,amount);
+    assert.equal(humanPlayer(next).beastArmyHealthBonus,amount);
+    assert.equal(humanPlayer(next).hand.find(c=>c.instanceId==="held"&&c.kind==="minion")?.kind,"minion");
+    const held=humanPlayer(next).hand.find(c=>c.instanceId==="held");assert.ok(held?.kind==="minion");
+    assert.deepEqual([held.attack,held.health],[1+amount,1+amount]);
+    assert.ok(b.events.some(e=>e.type==="buff"&&e.actorInstanceId==="moon"&&e.targetInstanceId==="cat"&&e.attackDelta===amount&&e.retained));
+  }
+});
+
+test("v92 ghost Moonbeast's real targeted combat Gem changes only ghost combat copies",()=>{
+  const state=createGame(5270,undefined,FROSTLAMP_SEASON_ID,"battlegrounds-36.0.3-247416-s15-mix-v92");
+  state.activeTribes=["beast","quilboar","undead","mech","dragon"];
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?100:0;p.gold=0;p.hand=[];p.board=i<3?[definitionMinion("BG29_611","wall-"+i,{attack:0,health:10000,reborn:false})]:[];
+    p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.frozen=false;p.eliminatedRound=undefined;
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=1;
+  ghost.board=[definitionMinion("s15-BG20_104","ghost-bonker",{attack:10,health:1000}),definitionMinion("s15-BG37_328","ghost-moon",{attack:10,health:1000})];
+  const previous=structuredClone(ghost.board);
+  const next=gameReducer(state,{type:"END_TURN"}),battle=next.lastRoundBattles.find(b=>b.isGhost)!;
+  assert.ok(battle.events.some(e=>e.type==="buff"&&e.actorInstanceId==="ghost-bonker"&&e.targetInstanceId==="ghost-moon"));
+  assert.ok(battle.events.some(e=>e.type==="buff"&&e.actorInstanceId==="ghost-moon"&&e.attackDelta===3&&!e.retained));
+  assert.deepEqual(next.players[3].board,previous);
+  assert.ok(next.players.every(p=>(p.beastArmyAttackBonus??0)===0));
+});

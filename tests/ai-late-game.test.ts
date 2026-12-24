@@ -1151,3 +1151,17 @@ test("v91 baseline AI buys the visible Rally wolf for its Beast warband",()=>{
   const result=recruitWith(state,"late-game-v6");
   assert.ok(result.board.some(c=>c.instanceId==="direwolf"));
 });
+
+test("v92 baseline AI optionally buys the Moonbeast then uses a legal targeted buff to grow army",()=>{
+  const {state,player}=lateRecruit(0x29,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=[minion("s15-BG37_327","wolf"),...plainBodies(2,1)];
+  player.shop=[minion("s15-BG37_328","moonbeast")];
+  const recruited=recruitWith(state,"late-game-v6");
+  assert.ok(recruited.board.some(c=>c.instanceId==="moonbeast"));
+  const next=lateRecruit(0x29,LIVE_ROSTER_VERSION);next.player.heroPowerId=null;next.player.trinketIds=[];next.player.gold=0;
+  next.player.board=[minion("s15-BG37_328","moonbeast"),minion("s15-BG37_327","wolf")];
+  const d=getTavernSpellDefinition("tavern-spell-fortify");
+  next.player.hand=[{kind:"tavernSpell",definitionId:d.id,instanceId:"buff",cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target}];
+  const buffed=recruitWith(next.state,"late-game-v6");
+  assert.equal(buffed.beastArmyAttackBonus,3);
+});

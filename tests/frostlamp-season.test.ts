@@ -1,4 +1,4 @@
-import {S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V91_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V92_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -2673,5 +2673,58 @@ test("v91 Great Direwolf enters tier four and combines, with v90 preserved",()=>
     state=buyCopies(state,id,count);state=playMinion(state,id);
     const actual=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
     assert.deepEqual([actual.attack,actual.health,actual.golden,actual.tier],[count===3?12:6,count===3?12:6,count===3,4]);
+  }
+});
+
+test("v92 Elder Moonbeast actual tier six shop, triple and v91 save isolation",()=>{
+  const id="s15-BG37_328";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(2,undefined,season,S15_V91_ROSTER_VERSION),current=createGame(2,undefined,season,S15_V92_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(old.pool,id)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(current.pool,id)),[]);
+    assert.deepEqual(old.spellPool,current.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(current).pool,current.pool);
+    const invalid=structuredClone(old);invalid.pool[id]=1;assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  for(const n of [1,3]){
+    let state=eligibleRotationState(id,S15_V92_ROSTER_VERSION);
+    state=refreshOnly(state,id,n,5);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,n);state=playMinion(state,id);
+    const actual=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([actual.attack,actual.health,actual.golden,actual.tier],[n===3?24:12,n===3?16:8,n===3,6]);
+  }
+});
+
+test("v92 Moonbeast grants permanent Beast army stats on each actual targeted cast, not other or untargeted spells",()=>{
+  for(const copies of [1,3]){
+    const id="s15-BG37_328",blessing="s15-BG37_320";
+    let state=eligibleRotationState(id,S15_V92_ROSTER_VERSION);
+    state=buyCopies(state,id,copies);state=playMinion(state,id);
+    const body=state.players[0].board.find(c=>c.definitionId===id)!;
+    const amount=copies===3?6:3;
+    state=buyCopies(state,"s15-BG37_327");state=playMinion(state,"s15-BG37_327");
+    state=buyCopies(state,"s15-BG37_322");
+    const otherId=state.players[0].board.find(c=>c.definitionId==="s15-BG37_327")!.instanceId;
+    function purchaseAndCast(spell:string,target?:string){
+      state=spellOnly(state,spell,6);const offer=state.players[0].spellShop;assert.ok(offer);
+      state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+      const card=state.players[0].hand.find(c=>c.definitionId===spell)!;assert.ok(card);
+      state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,...(target?{targetInstanceId:target}:{})});
+    }
+    purchaseAndCast("tavern-spell-fortify",otherId);
+    assert.equal(state.players[0].beastArmyAttackBonus??0,0);
+    purchaseAndCast(blessing);
+    assert.equal(state.players[0].beastArmyAttackBonus,2);
+    purchaseAndCast("tavern-spell-fortify",body.instanceId);
+    purchaseAndCast("tavern-spell-fortify",body.instanceId);
+    state=restoreSave(state);
+    assert.equal(state.players[0].beastArmyAttackBonus,2+2*amount);
+    assert.equal(state.players[0].beastArmyHealthBonus,2+2*amount);
+    const hand=state.players[0].hand.find(c=>c.definitionId==="s15-BG37_322");assert.ok(hand?.kind==="minion");
+    assert.equal(hand.attack,4+2+2*amount);
+    assert.equal(hand.health,5+2+2*amount);
+    state=buyCopies(state,"s15-BG37_327");
+    const future=state.players[0].hand.find(c=>c.definitionId==="s15-BG37_327")!;assert.ok(future.kind==="minion");
+    assert.deepEqual([future.attack,future.health],[6+2+2*amount,6+2+2*amount]);
   }
 });
