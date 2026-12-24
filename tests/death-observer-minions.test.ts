@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   CURRENT_ROSTER_VERSION,
+  S15_V88_ROSTER_VERSION,
   MINION_DEFINITIONS,
   getMinionDefinition,
 } from "../lib/game/content.ts";
@@ -951,5 +952,47 @@ test("v32 saves migrate to v33 and refresh the six complete card definitions", (
       getMinionDefinition(definitionId).effectSupport,
       "complete",
     );
+  }
+});
+
+test("v88 Shade grows owned Undead anywhere once per friendly death, independent of repeated Deathrattle",()=>{
+  for(const golden of [false,true]){
+    const state=createGame(0x8831,undefined,undefined,S15_V88_ROSTER_VERSION);
+    const shade=(golden?goldenMinion:definitionMinion)("s15-BG37_876","shade",{attack:0,health:1_000_000});
+    const victim=definitionMinion("BG29_611","victim",{attack:0,health:1,taunt:true});
+    const control=definitionMinion("BG24_009","control",{attack:0,health:1,taunt:true});
+    const titus=definitionMinion("BG25_354","titus",{attack:0,health:1_000_000});
+    const undead=definitionMinion("BG25_001","undead",{attack:0,health:1_000_000});
+    isolateCombat(state,[victim,control,shade,titus,undead],[enemyWall("wall")]);
+    humanPlayer(state).hand=[definitionMinion("BG25_001","held",{attack:5,health:5})];
+    const combat=gameReducer(state,{type:"END_TURN"}),human=humanPlayer(combat);
+    const amount=golden?6:3;
+    assert.equal(human.undeadArmyAttackBonus,amount);
+    assert.equal(human.undeadArmyHealthBonus,0);
+    assert.equal(human.board.find(c=>c.instanceId==="shade")?.attack,amount);
+    assert.equal(human.board.find(c=>c.instanceId==="undead")?.attack,amount);
+    assert.equal(human.board.find(c=>c.instanceId==="control")?.attack,0);
+    assert.equal(human.hand.filter(c=>c.kind==="minion").find(c=>c.instanceId==="held")?.attack,5+amount);
+    assert.ok(combat.lastBattle?.events.some(e=>e.type==="buff"&&e.actorInstanceId==="shade"&&e.attackDelta===amount));
+  }
+});
+
+test("v88 Shade handles true Recruit death, no trigger on sale, and future bought Undead",()=>{
+  for(const golden of [false,true]){
+    let state=createGame(0x8832,undefined,undefined,S15_V88_ROSTER_VERSION),human=humanPlayer(state);
+    const shade=(golden?goldenMinion:definitionMinion)("s15-BG37_876","shade"),amount=golden?6:3;
+    human.heroPowerId=null;human.trinketIds=[];human.gold=10;human.tavernTier=5;
+    const victim=definitionMinion("BG25_806","victim",{destroyAfterPlayThroughRound:state.round});
+    human.board=[shade,definitionMinion("BG26_360","sale")];
+    human.hand=[victim,definitionMinion("BG25_001","held",{attack:5,health:5})];
+    state=gameReducer(state,{type:"SELL_MINION",boardIndex:1});human=humanPlayer(state);
+    assert.equal(human.undeadArmyAttackBonus,0);
+    state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:victim.instanceId});human=humanPlayer(state);
+    assert.equal(human.undeadArmyAttackBonus,amount);
+    assert.equal(human.board.find(c=>c.instanceId==="shade")?.attack,shade.attack+amount);
+    assert.equal(human.hand.filter(c=>c.kind==="minion").find(c=>c.instanceId==="held")?.attack,5+amount);
+    human.shop=[definitionMinion("BG25_001","future",{attack:2,health:5})];
+    state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});human=humanPlayer(state);
+    assert.equal(human.hand.filter(c=>c.kind==="minion").find(c=>c.instanceId==="future")?.attack,2+amount);
   }
 });

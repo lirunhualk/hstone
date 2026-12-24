@@ -1089,3 +1089,11 @@ test("v87 AI recruits Napper from a legal visible five-star offer",()=>{
   const purchased=recruitWith(state,"late-game-v6");
   assert.ok(purchased.board.some(c=>c.instanceId==="v87-offer"));
 });
+
+test("v88 baseline AI recruits Shackled Shade from legal visible five-star offer",()=>{
+  const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=[minion("BG25_001","undead"),minion("BG26_360","deathrattle"),...plainBodies(2,1)];
+  player.shop=[minion("s15-BG37_876","v88-offer")];
+  const purchased=recruitWith(state,"late-game-v6");
+  assert.ok(purchased.board.some(c=>c.instanceId==="v88-offer"));
+});
