@@ -239,3 +239,28 @@ test("external minion and Hero Power actions reuse the production recruit-health
   const withRewinder = AiTrainingEnvironment.fromHeadlessState(state, 1);
   assert.equal(withRewinder.legalActions().some((action) => action.type === "PLAY_HAND_CARD"), true);
 });
+
+test("offline one-action diagnostic selects from visible legal mask and preserves exact canonical baseline",async()=>{
+  const {chooseVisibleOrdinaryBuy,measureOneAction}=await import("../scripts/diagnose-ai-one-action-recruit.ts");
+  const state=quietScenario(80_059);
+  const template=createHeadlessGame(80_059).players[1].shop[0];
+  state.round=8;
+  const p=state.players[1];
+  p.tavernTier=4;p.gold=3;
+  p.board=Array.from({length:5},(_,i)=>minion(template,`body-${i}`,{definitionId:"BG35_801",cardId:"BG35_801",attack:1,health:1}));
+  p.shop=[minion(template,"offer",{definitionId:"BG29_611",cardId:"BG29_611",attack:20,health:20,tier:1})];
+  const old=structuredClone(state);
+  const environment=AiTrainingEnvironment.fromHeadlessState(state,1);
+  const selected=chooseVisibleOrdinaryBuy(environment.observe(),environment.plannerLegalActions());
+  assert.ok(selected);assert.equal(selected.type,"BUY_MINION");
+  assert.equal(selected.source?.index,0);
+  const canonical=advanceHeadlessGame(state);
+  const row=measureOneAction(state,1,canonical,80_059);
+  assert.ok(row&&row.status==="complete");
+  assert.equal(row.action.definitionId,"BG29_611");
+  assert.equal(row.seed,80_059);
+  assert.equal(row.decisionFeatures.observation.own.shop[0].definitionId,"BG29_611");
+  assert.ok(row.decisionFeatures.alternatives.some(a=>a.type==="BUY_MINION"&&a.source?.index===0));
+  assert.ok(row.decisionFeatures.alternatives.every(a=>!("token" in a)));
+  assert.deepEqual(state,old);
+});
