@@ -1396,3 +1396,22 @@ test("v101 baseline AI uses visible Rally composition to buy Bloodsnout",()=>{
   const next=recruitWith(state,"late-game-v6");
   assert.ok(next.board.some(c=>c.instanceId==="bloodsnout"));
 });
+
+test("v102 baseline AI recruits Gatekeeper and uses held targeted spell on a legal Gatekeeper target",()=>{
+  const {state,player}=lateRecruit(0x59103,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.tavernTier=6;
+  player.board=[minion("BG24_009","demon"),minion("BG32_330","murloc")];
+  player.shop=[minion("s15-BG36_640","gatekeeper")];
+  let recruited=recruitWith(state,"late-game-v6");
+  assert.ok(recruited.board.some(c=>c.instanceId==="gatekeeper"));
+  const next=lateRecruit(0x59104,LIVE_ROSTER_VERSION);
+  next.player.heroPowerId=null;next.player.trinketIds=[];next.player.gold=0;
+  next.player.board=[minion("BG24_009","demon"),minion("BG32_330","murloc"),minion("s15-BG36_640","gatekeeper")];
+  const d=getTavernSpellDefinition("tavern-spell-fortify");
+  next.player.hand=[{kind:"tavernSpell",instanceId:"fortify",definitionId:d.id,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target}];
+  recruited=recruitWith(next.state,"late-game-v6");
+  assert.equal(recruited.tavernSpellsCast,2);
+  assert.equal(recruited.hand.filter(c=>c.instanceId==="fortify").length,0);
+  const gate=recruited.board.find(c=>c.instanceId==="gatekeeper")!;
+  assert.deepEqual([gate.attack,gate.health],[9,12]);
+});

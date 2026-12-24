@@ -1563,6 +1563,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 100892000,
       retirementReason: "whole-initialization-envelope-retired-24-real-combat-diagnostic-games-not-holdout",
     }),
+    Object.freeze({
+      id: "frostlamp-v102-rotation-smoke-100910001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100910001,
+      endSeed: 100910006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v102-rotation-smoke-100920001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 100920001,
+      endSeed: 100920006,
+      retirementReason: "live-rotation-compatibility-smoke-not-independent-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

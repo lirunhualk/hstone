@@ -898,3 +898,41 @@ test("v101 enemy Rally attacks do not trigger a friendly Bloodsnout, and ghost p
   assert.equal(pulses.length,6);assert.ok(pulses.every(e=>!e.retained));
   assert.deepEqual(ghostNext.players[3].board,before);
 });
+
+test("v102 actual combat targeted Gem pulses on Gatekeeper trigger normal/golden Tea Set, no neutral buff or recruit stat leak",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x59102,"battlegrounds-36.0.3-247416-s15-mix-v102");
+    const p=human(state);
+    p.board=[minion("s15-BG33_886","rally",{attack:2,health:100}),minion("s15-BG33_884","warlord",{attack:0,health:100}),minion("s15-BG36_640","gatekeeper",{golden,attack:0,health:100}),minion("BG35_801","neutral",{attack:0,health:100})];
+    p.bloodGemAttack=1;p.bloodGemHealth=1;
+    state.players[1].board=[wall("enemy",{attack:0,health:3})];
+    const original=structuredClone(p.board);
+    const next=gameReducer(state,{type:"END_TURN"});
+    const events=battle(next).events;
+    const gems=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="warlord"&&e.targetInstanceId==="gatekeeper");
+    assert.equal(gems.length,3);
+    const tea=events.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="gatekeeper");
+    assert.equal(tea.length,3*(golden?2:1));
+    const buffs=events.filter(e=>e.type==="buff"&&e.actorInstanceId==="gatekeeper");
+    // Two Quilboars compete for one type; the All minion can represent a second.
+    assert.equal(buffs.length,2*tea.length);
+    assert.ok(buffs.every(e=>e.attackDelta===3&&e.healthDelta===3&&!e.retained&&e.targetInstanceId!=="neutral"));
+    assert.deepEqual(human(next).board.map(c=>[c.attack,c.health]),original.map(c=>[c.attack,c.health]));
+    assert.equal(human(next).tavernSpellsCast,p.tavernSpellsCast+tea.length);
+  }
+});
+
+test("v102 Gatekeeper ghost response casts local Tea Set without writing back to eliminated owner",()=>{
+  const state=setup(0x59105,"battlegrounds-36.0.3-247416-s15-mix-v102");
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?10000:0;p.board=i<3?[wall("alive-"+i,{attack:0,health:1})]:[];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;
+  ghost.board=[minion("s15-BG33_886","ghost-rally",{attack:2,health:100}),minion("s15-BG33_884","ghost-warlord",{attack:0,health:100}),minion("s15-BG36_640","ghost-gatekeeper",{attack:0,health:100})];
+  ghost.bloodGemAttack=1;ghost.bloodGemHealth=1;
+  const before=structuredClone(ghost.board),prior=ghost.tavernSpellsCast;
+  const next=gameReducer(state,{type:"END_TURN"});
+  const log=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id)!;
+  assert.equal(log.events.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="ghost-gatekeeper").length,3);
+  assert.deepEqual(next.players[3].board,before);assert.equal(next.players[3].tavernSpellsCast,prior);
+});

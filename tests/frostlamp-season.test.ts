@@ -1,4 +1,4 @@
-import {S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V101_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V102_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3272,4 +3272,110 @@ test("v101 Bloodsnout is an additive six-star Quilboar with golden and historica
     const body=restoreSave(s).players[0].board.find(c=>c.definitionId===id)!;
     assert.deepEqual([body.tier,body.attack,body.health,body.golden],[6,n===3?10:5,n===3?10:5,n===3]);
   }
+});
+
+test("v102 Gatekeeper and refreshed Tea Set are the exact additive and replacement pools with historical save isolation",()=>{
+  const id="s15-BG36_640",oldSpell="tavern-spell-misplaced-tea-set",newSpell="s15-tavern-spell-misplaced-tea-set";
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V101_ROSTER_VERSION),current=createGame(123,undefined,season,S15_V102_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(current.pool,k)),[]);
+    assert.deepEqual(Object.keys(old.spellPool).filter(k=>!Object.hasOwn(current.spellPool,k)),[oldSpell]);
+    assert.deepEqual(Object.keys(current.spellPool).filter(k=>!Object.hasOwn(old.spellPool,k)),[newSpell]);
+    assert.deepEqual(restoreSave(old).spellPool,old.spellPool);assert.deepEqual(restoreSave(current).spellPool,current.spellPool);
+    const future=structuredClone(old);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);
+    const futureSpell=structuredClone(old);futureSpell.spellPool[newSpell]=1;assert.equal(normalizePersistedGameState(futureSpell),null);
+    const retired=structuredClone(current);retired.spellPool[oldSpell]=1;assert.equal(normalizePersistedGameState(retired),null);
+  }
+  const d=getTavernSpellDefinition(newSpell);
+  assert.deepEqual([d.cardId,d.tier,d.cost,d.description],["BG28_888",4,2,"使每个类型的各一个友方随从获得+3/+3。"]);
+  for(const n of [1,3]){
+    let s=eligibleRotationState(id,S15_V102_ROSTER_VERSION);
+    s=refreshOnly(s,id,n,5);assert.equal(s.players[0].shop.length,0);
+    s=buyCopies(s,id,n);s=playMinion(s,id);
+    const body=restoreSave(s).players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([body.tier,body.tribes,body.attack,body.health,body.golden],[6,["all"],n===3?12:6,n===3?12:6,n===3]);
+  }
+});
+
+test("v102 actual targeted spells on Gatekeeper cast Tea Set once/twice, not on allies, shop or untargeted casts",()=>{
+  const id="s15-BG36_640",tea="s15-tavern-spell-misplaced-tea-set",fortify="tavern-spell-fortify",others=["BG24_009","BG32_330","BG27_002"];
+  for(const n of [1,3]){
+    let s=createGame(0x54a0d,undefined,FROSTLAMP_SEASON_ID,S15_V102_ROSTER_VERSION);
+    s.players[0].heroPowerId=null;s.players[0].trinketIds=[];
+    s=buyCopies(s,id,n);s=playMinion(s,id);
+    for(const other of others){s=buyCopies(s,other);s=playMinion(s,other);}
+    const gatekeeper=s.players[0].board.find(c=>c.definitionId===id)!.instanceId;
+    const neutral=s.players[0].board.find(c=>c.definitionId==="BG27_002")!.instanceId;
+    function purchaseCast(defId:string,targetId?:string,shopGatekeeper=false){
+      s=spellOnly(s,defId,6);
+      const offer=s.players[0].spellShop!;assert.equal(offer.definitionId,defId);
+      s=gameReducer(s,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+      if(shopGatekeeper){s=refreshOnly(s,id,1,6);targetId=s.players[0].shop[0].instanceId;}
+      const hand=s.players[0].hand.find(c=>c.definitionId===defId)!;
+      s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:hand.instanceId,...(targetId?{targetInstanceId:targetId}:{})});
+      assert.ok(!s.players[0].hand.some(c=>c.instanceId===hand.instanceId));
+    }
+    const stats=()=>Object.fromEntries(s.players[0].board.map(c=>[c.instanceId,[c.attack,c.health]]));
+    let before=stats(),count=s.players[0].tavernSpellsCast;
+    purchaseCast(fortify,neutral);
+    assert.equal(s.players[0].tavernSpellsCast,count+1);
+    assert.deepEqual(stats()[gatekeeper],before[gatekeeper]);
+    before=stats();count=s.players[0].tavernSpellsCast;
+    purchaseCast(fortify,undefined,true);
+    assert.deepEqual(stats(),before);assert.equal(s.players[0].tavernSpellsCast,count+1);
+    purchaseCast("tavern-spell-tavern-coin");
+    assert.deepEqual(stats(),before);
+    before=stats();count=s.players[0].tavernSpellsCast;
+    purchaseCast(fortify,gatekeeper);
+    const after=stats(),repetitions=n===3?2:1;
+    assert.equal(s.players[0].tavernSpellsCast,count+1+repetitions);
+    for(const c of s.players[0].board){
+      const amount=c.instanceId===neutral?0:3*repetitions;
+      assert.equal(after[c.instanceId][0],before[c.instanceId][0]+amount);
+      assert.equal(after[c.instanceId][1],before[c.instanceId][1]+amount+(c.instanceId===gatekeeper?3:0));
+    }
+    before=stats();count=s.players[0].tavernSpellsCast;
+    purchaseCast(tea);
+    assert.equal(s.players[0].tavernSpellsCast,count+1);
+    for(const c of s.players[0].board){
+      const amount=c.instanceId===neutral?0:3;
+      assert.deepEqual(stats()[c.instanceId],[before[c.instanceId][0]+amount,before[c.instanceId][1]+amount]);
+    }
+    const restored=restoreSave(s);
+    assert.deepEqual(restored.players[0].board.map(c=>[c.instanceId,c.definitionId,c.cardId,c.attack,c.health,c.golden,c.taunt]),s.players[0].board.map(c=>[c.instanceId,c.definitionId,c.cardId,c.attack,c.health,c.golden,c.taunt]));
+    assert.equal(restored.players[0].tavernSpellsCast,s.players[0].tavernSpellsCast);
+  }
+});
+
+test("actual generated Tea Set and paid casts retain the correct print in v101 and v102",()=>{
+  for(const version of [S15_V101_ROSTER_VERSION,S15_V102_ROSTER_VERSION] as const){
+    let s=eligibleRotationState("BG32_111",version);
+    s.players[0].heroPowerId=null;s.players[0].trinketIds=[];
+    s=buyCopies(s,"BG32_111");s=playMinion(s,"BG32_111");
+    const print=version===S15_V102_ROSTER_VERSION?"s15-tavern-spell-misplaced-tea-set":"tavern-spell-misplaced-tea-set";
+    const card=s.players[0].hand.find(c=>c.definitionId===print)!;
+    assert.ok(card);assert.equal(card.cardId,"BG28_888");
+    const before=s.players[0].board[0];
+    s=gameReducer(restoreSave(s),{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId});
+    const after=s.players[0].board[0],amount=version===S15_V102_ROSTER_VERSION?3:2;
+    assert.deepEqual([after.attack,after.health],[before.attack+amount,before.health+amount]);
+  }
+});
+
+test("v102 Gatekeeper responds to genuine generated hand spell and does not consume extra hand cards",()=>{
+  const id="s15-BG36_640";
+  let s=eligibleRotationState(id,S15_V102_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];
+  s=buyCopies(s,id);s=playMinion(s,id);
+  s=buyCopies(s,"BG27_002");s=playMinion(s,"BG27_002");
+  const gate=s.players[0].board.find(c=>c.definitionId===id)!;
+  const spell=s.players[0].hand.find(c=>c.definitionId==="generated-slimy-shield")!;
+  assert.ok(spell);
+  const prior=s.players[0].tavernSpellsCast,hand=s.players[0].hand.length;
+  s=gameReducer(s,{type:"CAST_SPELLCRAFT",cardInstanceId:spell.instanceId,targetInstanceId:gate.instanceId});
+  const after=s.players[0].board.find(c=>c.instanceId===gate.instanceId)!;
+  assert.deepEqual([after.attack,after.health,after.taunt],[gate.attack+4,gate.health+4,true]);
+  assert.equal(s.players[0].tavernSpellsCast,prior+1);
+  assert.equal(s.players[0].hand.length,hand-1);
 });

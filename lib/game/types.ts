@@ -1366,6 +1366,8 @@ export interface MinionDefinition {
   afterBloodGemCastOnSelf?: AfterBloodGemCastOnSelfEffect;
   /** Observer invoked after each real targeted spell cast resolves on this minion. */
   afterTargetedSpellCast?: AfterTargetedSpellCastEffect;
+  /** Each completed targeted spell cast on this board entity triggers the printed spell. */
+  afterTargetedSpellCastTavernSpell?: CastTavernSpellEffect;
   /** Permanent Beast army stats per targeted spell cast, doubled when golden. */
   afterTargetedSpellCastBeastArmy?: number;
   afterTargetedSpellCastTavernBuff?: { attack:number; health:number };
