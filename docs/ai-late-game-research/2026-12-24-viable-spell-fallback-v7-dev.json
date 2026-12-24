@@ -1,0 +1,2562 @@
+{
+  "method": "actual-seven-seat-substitution-v1",
+  "policy": "late-game-v6-slot-tier",
+  "baseline": "late-game-v6",
+  "candidate": "viable-spell-fallback-v7",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v88",
+    "poolHash": "beb67b11d6c9c4c4e85ae76ed1fc582594dedf2103d70f8d0b892fb444bb003e",
+    "initialHealth": 40
+  },
+  "sourceSha256": "2ffe6082f1fcb76d663f4a68807696f050d9dbf5ec7e23a2ed03806f87080372",
+  "profiles": [
+    {
+      "id": "player-0",
+      "profile": "balanced"
+    },
+    {
+      "id": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "id": "player-2",
+      "profile": "magnetic"
+    },
+    {
+      "id": "player-3",
+      "profile": "tempo"
+    },
+    {
+      "id": "player-4",
+      "profile": "triple"
+    },
+    {
+      "id": "player-5",
+      "profile": "powerLevel"
+    },
+    {
+      "id": "player-6",
+      "profile": "economy"
+    },
+    {
+      "id": "player-7",
+      "profile": "deathrattle"
+    }
+  ],
+  "shards": [
+    {
+      "startSeed": 100060001,
+      "seeds": 4,
+      "sha256": "631c42bd12fa9260bb25c11d790b9ef574b5529313707f111934c331fca7a398"
+    },
+    {
+      "startSeed": 100060005,
+      "seeds": 4,
+      "sha256": "2e98351d4f805644ed53f8ea12a95047fc39901c4b00fb88353ad75a2449f12b"
+    },
+    {
+      "startSeed": 100060009,
+      "seeds": 4,
+      "sha256": "c5d23a370004417c73d2ef8eb2c573c07f92c9b9a7d27226698e524c2264163b"
+    }
+  ],
+  "schedule": [
+    100060001,
+    100060002,
+    100060003,
+    100060004,
+    100060005,
+    100060006,
+    100060007,
+    100060008,
+    100060009,
+    100060010,
+    100060011,
+    100060012
+  ],
+  "rows": [
+    {
+      "seed": 100060001,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          1,
+          4,
+          8
+        ],
+        "steps": 40,
+        "trajectorySha256": "22adb9641862f84def37929fa338129f3180569fb240efc49e7576d857a1ddf9",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            1,
+            4,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "22adb9641862f84def37929fa338129f3180569fb240efc49e7576d857a1ddf9",
+          "comparedRecruitTurns": 13,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            1,
+            4,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "22adb9641862f84def37929fa338129f3180569fb240efc49e7576d857a1ddf9",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            1,
+            4,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "22adb9641862f84def37929fa338129f3180569fb240efc49e7576d857a1ddf9",
+          "comparedRecruitTurns": 10,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            1,
+            4,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "22adb9641862f84def37929fa338129f3180569fb240efc49e7576d857a1ddf9",
+          "comparedRecruitTurns": 8,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            1,
+            4,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "22adb9641862f84def37929fa338129f3180569fb240efc49e7576d857a1ddf9",
+          "comparedRecruitTurns": 17,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            1,
+            4,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "22adb9641862f84def37929fa338129f3180569fb240efc49e7576d857a1ddf9",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            2,
+            3,
+            4,
+            6,
+            7,
+            1,
+            4,
+            8
+          ],
+          "steps": 40,
+          "trajectorySha256": "22adb9641862f84def37929fa338129f3180569fb240efc49e7576d857a1ddf9",
+          "comparedRecruitTurns": 6,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100060002,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          1,
+          6,
+          8,
+          3,
+          5,
+          6,
+          3,
+          2
+        ],
+        "steps": 32,
+        "trajectorySha256": "fa6501c3750494ed6d62179b547487dcc37be23697b7d736c8dd0b81cad967c5",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            1,
+            6,
+            8,
+            3,
+            5,
+            6,
+            3,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "fa6501c3750494ed6d62179b547487dcc37be23697b7d736c8dd0b81cad967c5",
+          "comparedRecruitTurns": 8,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            1,
+            6,
+            8,
+            3,
+            5,
+            6,
+            3,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "fa6501c3750494ed6d62179b547487dcc37be23697b7d736c8dd0b81cad967c5",
+          "comparedRecruitTurns": 6,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            1,
+            6,
+            8,
+            3,
+            5,
+            6,
+            3,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "fa6501c3750494ed6d62179b547487dcc37be23697b7d736c8dd0b81cad967c5",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            1,
+            6,
+            8,
+            3,
+            5,
+            6,
+            3,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "fa6501c3750494ed6d62179b547487dcc37be23697b7d736c8dd0b81cad967c5",
+          "comparedRecruitTurns": 10,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            1,
+            6,
+            8,
+            3,
+            5,
+            6,
+            3,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "fa6501c3750494ed6d62179b547487dcc37be23697b7d736c8dd0b81cad967c5",
+          "comparedRecruitTurns": 8,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            1,
+            6,
+            8,
+            3,
+            5,
+            6,
+            3,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "fa6501c3750494ed6d62179b547487dcc37be23697b7d736c8dd0b81cad967c5",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            1,
+            6,
+            8,
+            3,
+            5,
+            6,
+            3,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "fa6501c3750494ed6d62179b547487dcc37be23697b7d736c8dd0b81cad967c5",
+          "comparedRecruitTurns": 13,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100060003,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          1,
+          3,
+          8,
+          4,
+          6,
+          7,
+          2,
+          4
+        ],
+        "steps": 38,
+        "trajectorySha256": "df7d7c89e1a8eb8099a6a59b32e33c7e0e2d5ac140f1e2a14c837fdb69ae19c6",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            1,
+            3,
+            8,
+            4,
+            6,
+            7,
+            2,
+            4
+          ],
+          "steps": 38,
+          "trajectorySha256": "df7d7c89e1a8eb8099a6a59b32e33c7e0e2d5ac140f1e2a14c837fdb69ae19c6",
+          "comparedRecruitTurns": 15,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            1,
+            3,
+            8,
+            4,
+            6,
+            7,
+            2,
+            4
+          ],
+          "steps": 38,
+          "trajectorySha256": "df7d7c89e1a8eb8099a6a59b32e33c7e0e2d5ac140f1e2a14c837fdb69ae19c6",
+          "comparedRecruitTurns": 6,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            1,
+            3,
+            8,
+            4,
+            6,
+            7,
+            2,
+            4
+          ],
+          "steps": 38,
+          "trajectorySha256": "df7d7c89e1a8eb8099a6a59b32e33c7e0e2d5ac140f1e2a14c837fdb69ae19c6",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            1,
+            3,
+            8,
+            4,
+            6,
+            7,
+            2,
+            4
+          ],
+          "steps": 38,
+          "trajectorySha256": "df7d7c89e1a8eb8099a6a59b32e33c7e0e2d5ac140f1e2a14c837fdb69ae19c6",
+          "comparedRecruitTurns": 10,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            1,
+            3,
+            8,
+            4,
+            6,
+            7,
+            2,
+            4
+          ],
+          "steps": 38,
+          "trajectorySha256": "df7d7c89e1a8eb8099a6a59b32e33c7e0e2d5ac140f1e2a14c837fdb69ae19c6",
+          "comparedRecruitTurns": 7,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            1,
+            3,
+            8,
+            4,
+            6,
+            7,
+            2,
+            4
+          ],
+          "steps": 38,
+          "trajectorySha256": "df7d7c89e1a8eb8099a6a59b32e33c7e0e2d5ac140f1e2a14c837fdb69ae19c6",
+          "comparedRecruitTurns": 16,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            1,
+            3,
+            8,
+            4,
+            6,
+            7,
+            2,
+            4
+          ],
+          "steps": 38,
+          "trajectorySha256": "df7d7c89e1a8eb8099a6a59b32e33c7e0e2d5ac140f1e2a14c837fdb69ae19c6",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100060004,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          4,
+          4,
+          1,
+          3,
+          6,
+          7,
+          2,
+          8
+        ],
+        "steps": 36,
+        "trajectorySha256": "4c616d7f65ba2d7528aee4ebf3276c70d341d7757be944fe096b1f991ead0d7b",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            4,
+            4,
+            1,
+            3,
+            6,
+            7,
+            2,
+            8
+          ],
+          "steps": 36,
+          "trajectorySha256": "4c616d7f65ba2d7528aee4ebf3276c70d341d7757be944fe096b1f991ead0d7b",
+          "comparedRecruitTurns": 10,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            4,
+            4,
+            1,
+            3,
+            6,
+            7,
+            2,
+            8
+          ],
+          "steps": 36,
+          "trajectorySha256": "4c616d7f65ba2d7528aee4ebf3276c70d341d7757be944fe096b1f991ead0d7b",
+          "comparedRecruitTurns": 15,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            4,
+            4,
+            1,
+            3,
+            6,
+            7,
+            2,
+            8
+          ],
+          "steps": 36,
+          "trajectorySha256": "4c616d7f65ba2d7528aee4ebf3276c70d341d7757be944fe096b1f991ead0d7b",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            4,
+            4,
+            1,
+            3,
+            6,
+            7,
+            2,
+            8
+          ],
+          "steps": 36,
+          "trajectorySha256": "4c616d7f65ba2d7528aee4ebf3276c70d341d7757be944fe096b1f991ead0d7b",
+          "comparedRecruitTurns": 9,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            4,
+            4,
+            1,
+            3,
+            6,
+            7,
+            2,
+            8
+          ],
+          "steps": 36,
+          "trajectorySha256": "4c616d7f65ba2d7528aee4ebf3276c70d341d7757be944fe096b1f991ead0d7b",
+          "comparedRecruitTurns": 8,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            4,
+            4,
+            1,
+            3,
+            6,
+            7,
+            2,
+            8
+          ],
+          "steps": 36,
+          "trajectorySha256": "4c616d7f65ba2d7528aee4ebf3276c70d341d7757be944fe096b1f991ead0d7b",
+          "comparedRecruitTurns": 15,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            4,
+            4,
+            1,
+            3,
+            6,
+            7,
+            2,
+            8
+          ],
+          "steps": 36,
+          "trajectorySha256": "4c616d7f65ba2d7528aee4ebf3276c70d341d7757be944fe096b1f991ead0d7b",
+          "comparedRecruitTurns": 7,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100060005,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          7,
+          4,
+          8,
+          1,
+          3,
+          4,
+          2,
+          6
+        ],
+        "steps": 32,
+        "trajectorySha256": "9ab34434ab09559007c916d52dc4622ec22d291f760a05500ac984722faa8944",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            8,
+            1,
+            3,
+            4,
+            2,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "9ab34434ab09559007c916d52dc4622ec22d291f760a05500ac984722faa8944",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            8,
+            1,
+            3,
+            4,
+            2,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "9ab34434ab09559007c916d52dc4622ec22d291f760a05500ac984722faa8944",
+          "comparedRecruitTurns": 5,
+          "comparedTrinketOffers": 1,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            8,
+            1,
+            3,
+            4,
+            2,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "9ab34434ab09559007c916d52dc4622ec22d291f760a05500ac984722faa8944",
+          "comparedRecruitTurns": 13,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            8,
+            1,
+            3,
+            4,
+            2,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "9ab34434ab09559007c916d52dc4622ec22d291f760a05500ac984722faa8944",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            8,
+            1,
+            3,
+            4,
+            2,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "9ab34434ab09559007c916d52dc4622ec22d291f760a05500ac984722faa8944",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            8,
+            1,
+            3,
+            4,
+            2,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "9ab34434ab09559007c916d52dc4622ec22d291f760a05500ac984722faa8944",
+          "comparedRecruitTurns": 13,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            8,
+            1,
+            3,
+            4,
+            2,
+            6
+          ],
+          "steps": 32,
+          "trajectorySha256": "9ab34434ab09559007c916d52dc4622ec22d291f760a05500ac984722faa8944",
+          "comparedRecruitTurns": 9,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100060006,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          7,
+          5,
+          8,
+          5,
+          3,
+          1,
+          2,
+          4
+        ],
+        "steps": 36,
+        "trajectorySha256": "e1c5cea4196a305afe706874e8828d39f6fc2c10bdee9f5795bcaaf49f684495",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            7,
+            5,
+            8,
+            5,
+            3,
+            1,
+            2,
+            4
+          ],
+          "steps": 36,
+          "trajectorySha256": "e1c5cea4196a305afe706874e8828d39f6fc2c10bdee9f5795bcaaf49f684495",
+          "comparedRecruitTurns": 10,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            7,
+            5,
+            8,
+            5,
+            3,
+            1,
+            2,
+            4
+          ],
+          "steps": 36,
+          "trajectorySha256": "e1c5cea4196a305afe706874e8828d39f6fc2c10bdee9f5795bcaaf49f684495",
+          "comparedRecruitTurns": 7,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            7,
+            5,
+            8,
+            5,
+            3,
+            1,
+            2,
+            4
+          ],
+          "steps": 36,
+          "trajectorySha256": "e1c5cea4196a305afe706874e8828d39f6fc2c10bdee9f5795bcaaf49f684495",
+          "comparedRecruitTurns": 10,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            7,
+            5,
+            8,
+            5,
+            3,
+            1,
+            2,
+            4
+          ],
+          "steps": 36,
+          "trajectorySha256": "e1c5cea4196a305afe706874e8828d39f6fc2c10bdee9f5795bcaaf49f684495",
+          "comparedRecruitTurns": 13,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            7,
+            5,
+            8,
+            5,
+            3,
+            1,
+            2,
+            4
+          ],
+          "steps": 36,
+          "trajectorySha256": "e1c5cea4196a305afe706874e8828d39f6fc2c10bdee9f5795bcaaf49f684495",
+          "comparedRecruitTurns": 15,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            7,
+            5,
+            8,
+            5,
+            3,
+            1,
+            2,
+            4
+          ],
+          "steps": 36,
+          "trajectorySha256": "e1c5cea4196a305afe706874e8828d39f6fc2c10bdee9f5795bcaaf49f684495",
+          "comparedRecruitTurns": 15,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            7,
+            5,
+            8,
+            5,
+            3,
+            1,
+            2,
+            4
+          ],
+          "steps": 36,
+          "trajectorySha256": "e1c5cea4196a305afe706874e8828d39f6fc2c10bdee9f5795bcaaf49f684495",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100060007,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          7,
+          4,
+          3,
+          8,
+          4,
+          2,
+          6,
+          1
+        ],
+        "steps": 42,
+        "trajectorySha256": "851859b5478eb03afbad4d9d950a2f862d848a45a58227959e60fa4a8bda6888",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            3,
+            8,
+            4,
+            2,
+            6,
+            1
+          ],
+          "steps": 42,
+          "trajectorySha256": "851859b5478eb03afbad4d9d950a2f862d848a45a58227959e60fa4a8bda6888",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            3,
+            8,
+            4,
+            2,
+            6,
+            1
+          ],
+          "steps": 42,
+          "trajectorySha256": "851859b5478eb03afbad4d9d950a2f862d848a45a58227959e60fa4a8bda6888",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            3,
+            8,
+            4,
+            2,
+            6,
+            1
+          ],
+          "steps": 42,
+          "trajectorySha256": "851859b5478eb03afbad4d9d950a2f862d848a45a58227959e60fa4a8bda6888",
+          "comparedRecruitTurns": 7,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            3,
+            8,
+            4,
+            2,
+            6,
+            1
+          ],
+          "steps": 42,
+          "trajectorySha256": "851859b5478eb03afbad4d9d950a2f862d848a45a58227959e60fa4a8bda6888",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            3,
+            8,
+            4,
+            2,
+            6,
+            1
+          ],
+          "steps": 42,
+          "trajectorySha256": "851859b5478eb03afbad4d9d950a2f862d848a45a58227959e60fa4a8bda6888",
+          "comparedRecruitTurns": 18,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            3,
+            8,
+            4,
+            2,
+            6,
+            1
+          ],
+          "steps": 42,
+          "trajectorySha256": "851859b5478eb03afbad4d9d950a2f862d848a45a58227959e60fa4a8bda6888",
+          "comparedRecruitTurns": 10,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            7,
+            4,
+            3,
+            8,
+            4,
+            2,
+            6,
+            1
+          ],
+          "steps": 42,
+          "trajectorySha256": "851859b5478eb03afbad4d9d950a2f862d848a45a58227959e60fa4a8bda6888",
+          "comparedRecruitTurns": 18,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100060008,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          3,
+          2,
+          5,
+          1,
+          7,
+          3,
+          8,
+          5
+        ],
+        "steps": 30,
+        "trajectorySha256": "1bb2acf6e55eadd675e1b4a2f6c1b447d72165e557f59673f08c4b6138ddf11c",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            1,
+            7,
+            3,
+            8,
+            5
+          ],
+          "steps": 30,
+          "trajectorySha256": "1bb2acf6e55eadd675e1b4a2f6c1b447d72165e557f59673f08c4b6138ddf11c",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            1,
+            7,
+            3,
+            8,
+            5
+          ],
+          "steps": 30,
+          "trajectorySha256": "1bb2acf6e55eadd675e1b4a2f6c1b447d72165e557f59673f08c4b6138ddf11c",
+          "comparedRecruitTurns": 10,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            1,
+            7,
+            3,
+            8,
+            5
+          ],
+          "steps": 30,
+          "trajectorySha256": "1bb2acf6e55eadd675e1b4a2f6c1b447d72165e557f59673f08c4b6138ddf11c",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            1,
+            7,
+            3,
+            8,
+            5
+          ],
+          "steps": 30,
+          "trajectorySha256": "1bb2acf6e55eadd675e1b4a2f6c1b447d72165e557f59673f08c4b6138ddf11c",
+          "comparedRecruitTurns": 8,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            1,
+            7,
+            3,
+            8,
+            5
+          ],
+          "steps": 30,
+          "trajectorySha256": "1bb2acf6e55eadd675e1b4a2f6c1b447d72165e557f59673f08c4b6138ddf11c",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            1,
+            7,
+            3,
+            8,
+            5
+          ],
+          "steps": 30,
+          "trajectorySha256": "1bb2acf6e55eadd675e1b4a2f6c1b447d72165e557f59673f08c4b6138ddf11c",
+          "comparedRecruitTurns": 7,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            3,
+            2,
+            5,
+            1,
+            7,
+            3,
+            8,
+            5
+          ],
+          "steps": 30,
+          "trajectorySha256": "1bb2acf6e55eadd675e1b4a2f6c1b447d72165e557f59673f08c4b6138ddf11c",
+          "comparedRecruitTurns": 10,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100060009,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          5,
+          3,
+          7,
+          5,
+          1,
+          3,
+          8,
+          2
+        ],
+        "steps": 36,
+        "trajectorySha256": "711e4ba7efe219a5bac79db9ef9ecc0e2cc1ede3276823b7c3116c8a436b3770",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            7,
+            5,
+            1,
+            3,
+            8,
+            2
+          ],
+          "steps": 36,
+          "trajectorySha256": "711e4ba7efe219a5bac79db9ef9ecc0e2cc1ede3276823b7c3116c8a436b3770",
+          "comparedRecruitTurns": 14,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            7,
+            5,
+            1,
+            3,
+            8,
+            2
+          ],
+          "steps": 36,
+          "trajectorySha256": "711e4ba7efe219a5bac79db9ef9ecc0e2cc1ede3276823b7c3116c8a436b3770",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            7,
+            5,
+            1,
+            3,
+            8,
+            2
+          ],
+          "steps": 36,
+          "trajectorySha256": "711e4ba7efe219a5bac79db9ef9ecc0e2cc1ede3276823b7c3116c8a436b3770",
+          "comparedRecruitTurns": 13,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            7,
+            5,
+            1,
+            3,
+            8,
+            2
+          ],
+          "steps": 36,
+          "trajectorySha256": "711e4ba7efe219a5bac79db9ef9ecc0e2cc1ede3276823b7c3116c8a436b3770",
+          "comparedRecruitTurns": 15,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            7,
+            5,
+            1,
+            3,
+            8,
+            2
+          ],
+          "steps": 36,
+          "trajectorySha256": "711e4ba7efe219a5bac79db9ef9ecc0e2cc1ede3276823b7c3116c8a436b3770",
+          "comparedRecruitTurns": 14,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            7,
+            5,
+            1,
+            3,
+            8,
+            2
+          ],
+          "steps": 36,
+          "trajectorySha256": "711e4ba7efe219a5bac79db9ef9ecc0e2cc1ede3276823b7c3116c8a436b3770",
+          "comparedRecruitTurns": 7,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            4,
+            2,
+            7,
+            5,
+            1,
+            3,
+            8,
+            5
+          ],
+          "steps": 36,
+          "trajectorySha256": "f887af5ce904b8d08d0b3423666d6f4f932fcbaf3ef34dcfc03eac07697fe73b",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 1,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 1,
+          "identicalNoChangeProven": false
+        }
+      ]
+    },
+    {
+      "seed": 100060010,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          6,
+          8,
+          1,
+          4,
+          4,
+          3,
+          2,
+          7
+        ],
+        "steps": 42,
+        "trajectorySha256": "fbaea675cc70f1db6712d2fc783a0dfd924898ba643fbe6c0b291edfab1ab195",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            6,
+            8,
+            1,
+            4,
+            4,
+            3,
+            2,
+            7
+          ],
+          "steps": 42,
+          "trajectorySha256": "fbaea675cc70f1db6712d2fc783a0dfd924898ba643fbe6c0b291edfab1ab195",
+          "comparedRecruitTurns": 6,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            6,
+            8,
+            1,
+            4,
+            4,
+            3,
+            2,
+            7
+          ],
+          "steps": 42,
+          "trajectorySha256": "fbaea675cc70f1db6712d2fc783a0dfd924898ba643fbe6c0b291edfab1ab195",
+          "comparedRecruitTurns": 18,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            6,
+            8,
+            1,
+            4,
+            4,
+            3,
+            2,
+            7
+          ],
+          "steps": 42,
+          "trajectorySha256": "fbaea675cc70f1db6712d2fc783a0dfd924898ba643fbe6c0b291edfab1ab195",
+          "comparedRecruitTurns": 9,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            6,
+            8,
+            1,
+            4,
+            4,
+            3,
+            2,
+            7
+          ],
+          "steps": 42,
+          "trajectorySha256": "fbaea675cc70f1db6712d2fc783a0dfd924898ba643fbe6c0b291edfab1ab195",
+          "comparedRecruitTurns": 9,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            6,
+            8,
+            1,
+            4,
+            4,
+            3,
+            2,
+            7
+          ],
+          "steps": 42,
+          "trajectorySha256": "fbaea675cc70f1db6712d2fc783a0dfd924898ba643fbe6c0b291edfab1ab195",
+          "comparedRecruitTurns": 16,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            6,
+            8,
+            1,
+            4,
+            4,
+            3,
+            2,
+            7
+          ],
+          "steps": 42,
+          "trajectorySha256": "fbaea675cc70f1db6712d2fc783a0dfd924898ba643fbe6c0b291edfab1ab195",
+          "comparedRecruitTurns": 18,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            6,
+            8,
+            1,
+            4,
+            4,
+            3,
+            2,
+            7
+          ],
+          "steps": 42,
+          "trajectorySha256": "fbaea675cc70f1db6712d2fc783a0dfd924898ba643fbe6c0b291edfab1ab195",
+          "comparedRecruitTurns": 7,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100060011,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          5,
+          3,
+          1,
+          4,
+          8,
+          6,
+          6,
+          2
+        ],
+        "steps": 32,
+        "trajectorySha256": "718af76050132aebf876151865572b0c45bb6f03ca3ee5da52603edfa6e790e4",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            1,
+            4,
+            8,
+            6,
+            6,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "718af76050132aebf876151865572b0c45bb6f03ca3ee5da52603edfa6e790e4",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            1,
+            4,
+            8,
+            6,
+            6,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "718af76050132aebf876151865572b0c45bb6f03ca3ee5da52603edfa6e790e4",
+          "comparedRecruitTurns": 13,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            1,
+            4,
+            8,
+            6,
+            6,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "718af76050132aebf876151865572b0c45bb6f03ca3ee5da52603edfa6e790e4",
+          "comparedRecruitTurns": 10,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            1,
+            4,
+            8,
+            6,
+            6,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "718af76050132aebf876151865572b0c45bb6f03ca3ee5da52603edfa6e790e4",
+          "comparedRecruitTurns": 7,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            1,
+            4,
+            8,
+            6,
+            6,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "718af76050132aebf876151865572b0c45bb6f03ca3ee5da52603edfa6e790e4",
+          "comparedRecruitTurns": 8,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            1,
+            4,
+            8,
+            6,
+            6,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "718af76050132aebf876151865572b0c45bb6f03ca3ee5da52603edfa6e790e4",
+          "comparedRecruitTurns": 8,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            5,
+            3,
+            1,
+            4,
+            8,
+            6,
+            6,
+            2
+          ],
+          "steps": 32,
+          "trajectorySha256": "718af76050132aebf876151865572b0c45bb6f03ca3ee5da52603edfa6e790e4",
+          "comparedRecruitTurns": 13,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    },
+    {
+      "seed": 100060012,
+      "baseline": {
+        "status": "finished",
+        "placements": [
+          1,
+          5,
+          7,
+          4,
+          8,
+          3,
+          2,
+          5
+        ],
+        "steps": 38,
+        "trajectorySha256": "3bfe22fc0df148fc4799bc514b8ce01ea288986f37defb1e1f639b9611c0171f",
+        "comparedRecruitTurns": 0,
+        "comparedTrinketOffers": 0,
+        "divergentRecruitTurns": 0,
+        "divergentTrinketOffers": 0,
+        "actualChanges": 0
+      },
+      "substitutions": [
+        {
+          "seat": 1,
+          "status": "finished",
+          "placements": [
+            1,
+            5,
+            7,
+            4,
+            8,
+            3,
+            2,
+            5
+          ],
+          "steps": 38,
+          "trajectorySha256": "3bfe22fc0df148fc4799bc514b8ce01ea288986f37defb1e1f639b9611c0171f",
+          "comparedRecruitTurns": 9,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 2,
+          "status": "finished",
+          "placements": [
+            1,
+            5,
+            7,
+            4,
+            8,
+            3,
+            2,
+            5
+          ],
+          "steps": 38,
+          "trajectorySha256": "3bfe22fc0df148fc4799bc514b8ce01ea288986f37defb1e1f639b9611c0171f",
+          "comparedRecruitTurns": 8,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 3,
+          "status": "finished",
+          "placements": [
+            1,
+            5,
+            7,
+            4,
+            8,
+            3,
+            2,
+            5
+          ],
+          "steps": 38,
+          "trajectorySha256": "3bfe22fc0df148fc4799bc514b8ce01ea288986f37defb1e1f639b9611c0171f",
+          "comparedRecruitTurns": 11,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 4,
+          "status": "finished",
+          "placements": [
+            1,
+            5,
+            7,
+            4,
+            8,
+            3,
+            2,
+            5
+          ],
+          "steps": 38,
+          "trajectorySha256": "3bfe22fc0df148fc4799bc514b8ce01ea288986f37defb1e1f639b9611c0171f",
+          "comparedRecruitTurns": 7,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 5,
+          "status": "finished",
+          "placements": [
+            1,
+            5,
+            7,
+            4,
+            8,
+            3,
+            2,
+            5
+          ],
+          "steps": 38,
+          "trajectorySha256": "3bfe22fc0df148fc4799bc514b8ce01ea288986f37defb1e1f639b9611c0171f",
+          "comparedRecruitTurns": 12,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 6,
+          "status": "finished",
+          "placements": [
+            1,
+            5,
+            7,
+            4,
+            8,
+            3,
+            2,
+            5
+          ],
+          "steps": 38,
+          "trajectorySha256": "3bfe22fc0df148fc4799bc514b8ce01ea288986f37defb1e1f639b9611c0171f",
+          "comparedRecruitTurns": 16,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        },
+        {
+          "seat": 7,
+          "status": "finished",
+          "placements": [
+            1,
+            5,
+            7,
+            4,
+            8,
+            3,
+            2,
+            5
+          ],
+          "steps": 38,
+          "trajectorySha256": "3bfe22fc0df148fc4799bc514b8ce01ea288986f37defb1e1f639b9611c0171f",
+          "comparedRecruitTurns": 9,
+          "comparedTrinketOffers": 2,
+          "divergentRecruitTurns": 0,
+          "divergentTrinketOffers": 0,
+          "actualChanges": 0,
+          "identicalNoChangeProven": true
+        }
+      ]
+    }
+  ],
+  "result": {
+    "protocol": "competition-rank-slot-bounds-v1",
+    "method": "seven-same-seat-substitutions",
+    "games": {
+      "finished": 96,
+      "truncated": 0,
+      "tiedFinished": 96,
+      "top4CutoffTies": 48,
+      "actualChanges": 1
+    },
+    "validSeeds": 12,
+    "unresolvedSeeds": 0,
+    "metrics": {
+      "rank": {
+        "seeds": 12,
+        "lower": 0.035714285714285705,
+        "midrank": 0.041666666666666664,
+        "upper": 0.047619047619047616,
+        "approximateSampling95": [
+          -0.034285714285714274,
+          0.14095238095238094
+        ]
+      },
+      "top4": {
+        "seeds": 12,
+        "lower": -0.011904761904761904,
+        "midrank": -0.011904761904761904,
+        "upper": -0.011904761904761904,
+        "approximateSampling95": [
+          -0.035238095238095235,
+          0.011428571428571423
+        ]
+      },
+      "win": {
+        "seeds": 12,
+        "lower": 0,
+        "midrank": 0,
+        "upper": 0,
+        "approximateSampling95": [
+          0,
+          0
+        ]
+      }
+    },
+    "bySeat": {
+      "1": {
+        "validSeeds": 12,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "2": {
+        "validSeeds": 12,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "3": {
+        "validSeeds": 12,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "4": {
+        "validSeeds": 12,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "5": {
+        "validSeeds": 12,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "6": {
+        "validSeeds": 12,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "7": {
+        "validSeeds": 12,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 12,
+            "lower": 0.25,
+            "midrank": 0.2916666666666667,
+            "upper": 0.3333333333333333,
+            "approximateSampling95": [
+              -0.24,
+              0.9866666666666666
+            ]
+          },
+          "top4": {
+            "seeds": 12,
+            "lower": -0.08333333333333333,
+            "midrank": -0.08333333333333333,
+            "upper": -0.08333333333333333,
+            "approximateSampling95": [
+              -0.24666666666666665,
+              0.08
+            ]
+          },
+          "win": {
+            "seeds": 12,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 1
+      }
+    },
+    "mathematicalGatePass": false,
+    "reasons": [
+      "fewer-than-100-independent-seeds",
+      "conservative-rank-gate",
+      "conservative-top4-gate",
+      "unexposed-seat-1",
+      "unexposed-seat-2",
+      "unexposed-seat-3",
+      "unexposed-seat-4",
+      "unexposed-seat-5",
+      "unexposed-seat-6",
+      "seat-regression-7"
+    ],
+    "liveApproval": false
+  },
+  "devGatePass": false,
+  "devReasons": [
+    "rank",
+    "top4",
+    "unexposed-seat-1",
+    "unexposed-seat-2",
+    "unexposed-seat-3",
+    "unexposed-seat-4",
+    "unexposed-seat-5",
+    "unexposed-seat-6",
+    "seat-regression-7"
+  ],
+  "liveApproval": false
+}
