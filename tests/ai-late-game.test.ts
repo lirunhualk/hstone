@@ -1030,3 +1030,13 @@ test("v84 baseline AI buys each Tavern spell growth engine on a viable board",()
     assert.ok(next.board.some(c=>c.instanceId==="v84-offer"&&c.definitionId===id));
   }
 });
+
+test("v85 AI recruits the new Elemental and Beast economy engines on a viable board",()=>{
+  for(const id of ["s15-BG28_707","s15-BG36_204"]){
+    const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+    player.board=plainBodies(3,1);player.shop=[minion(id,"v85-offer")];
+    const next=recruitWith(state,"late-game-v6");
+    assert.ok(next.board.some(c=>c.instanceId==="v85-offer"&&c.definitionId===id));
+  }
+});

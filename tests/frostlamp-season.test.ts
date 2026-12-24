@@ -1,4 +1,4 @@
-import {S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -585,7 +585,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V84_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V85_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -1438,7 +1438,7 @@ test("v62 rotates only two more spells and preserves v61, minion pools and spell
 });
 
 test("v62 Natural Blessing costs two and gives only matching tribe +2/+2, v61 still four and +3/+3",()=>{
-  for(const [version,id,cost,amount] of [[S15_V61_ROSTER_VERSION,OLD_BLESSING,4,3],[S15_V62_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V77_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V78_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V79_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V80_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V81_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V82_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V83_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V84_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2]] as const){
+  for(const [version,id,cost,amount] of [[S15_V61_ROSTER_VERSION,OLD_BLESSING,4,3],[S15_V62_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V77_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V78_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V79_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V80_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V81_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V82_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V83_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V84_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2],[S15_V85_ROSTER_VERSION,S15_NATURAL_BLESSING_ID,2,2]] as const){
     let state=eligibleRotationState("s15-BG33_809",version);
     for(const minion of ["s15-BG33_809","s15-BG34_175","BG24_715"]){
       state=buyCopies(state,minion);state=playMinion(state,minion);
@@ -1464,7 +1464,7 @@ test("v62 Natural Blessing costs two and gives only matching tribe +2/+2, v61 st
 });
 
 test("v62 Perfect Vision costs a single Gold at six stars and really sets stats, including downward for human choice",()=>{
-  for(const [version,id,cost] of [[S15_V61_ROSTER_VERSION,OLD_VISION,2],[S15_V62_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V77_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V78_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V79_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V80_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V81_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V82_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V83_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V84_ROSTER_VERSION,S15_PERFECT_VISION_ID,1]] as const){
+  for(const [version,id,cost] of [[S15_V61_ROSTER_VERSION,OLD_VISION,2],[S15_V62_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V77_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V78_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V79_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V80_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V81_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V82_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V83_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V84_ROSTER_VERSION,S15_PERFECT_VISION_ID,1],[S15_V85_ROSTER_VERSION,S15_PERFECT_VISION_ID,1]] as const){
     let state=eligibleRotationState("s15-BG33_809",version);
     state=buyCopies(state,"s15-BG33_809");state=playMinion(state,"s15-BG33_809");
     state=spellOnly(state,id,5);assert.equal(state.players[0].spellShop,null);
@@ -2464,6 +2464,27 @@ test("v84 three spell growth recruits enter correct tiers, combine golden, prese
     let state=eligibleRotationState(id,S15_V84_ROSTER_VERSION);
     assert.ok(state.pool[id]>0);
     const d=getMinionDefinition(id);state=refreshOnly(state,id,n,d.tier-1);assert.equal(state.players[0].shop.length,0);
+    state=buyCopies(state,id,n);state=playMinion(state,id);
+    const actual=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([actual.attack,actual.health,actual.golden,actual.tier],[d.attack*(n===3?2:1),d.health*(n===3?2:1),n===3,d.tier]);
+  }
+});
+
+test("v85 economy and growth recruits enter correct tiers and combine without altering v84",()=>{
+  const ids=["s15-BG28_707","s15-BG36_204"];
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const prior=createGame(2,undefined,season,S15_V84_ROSTER_VERSION),current=createGame(2,undefined,season,S15_V85_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(prior.pool).filter(id=>!Object.hasOwn(current.pool,id)),[]);
+    assert.deepEqual(Object.keys(current.pool).filter(id=>!Object.hasOwn(prior.pool,id)).sort(),ids.sort());
+    assert.deepEqual(prior.spellPool,current.spellPool);
+    assert.deepEqual(restoreSave(prior).pool,prior.pool);assert.deepEqual(restoreSave(current).pool,current.pool);
+    for(const id of ids){const future=structuredClone(prior);future.pool[id]=1;assert.equal(normalizePersistedGameState(future),null);}
+  }
+  for(const id of ids)for(const n of [1,3]){
+    let state=eligibleRotationState(id,S15_V85_ROSTER_VERSION);
+    assert.ok(state.pool[id]>0);
+    const d=getMinionDefinition(id);
+    state=refreshOnly(state,id,n,d.tier-1);assert.equal(state.players[0].shop.length,0);
     state=buyCopies(state,id,n);state=playMinion(state,id);
     const actual=restoreSave(state).players[0].board.find(c=>c.definitionId===id)!;
     assert.deepEqual([actual.attack,actual.health,actual.golden,actual.tier],[d.attack*(n===3?2:1),d.health*(n===3?2:1),n===3,d.tier]);

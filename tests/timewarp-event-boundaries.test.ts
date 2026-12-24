@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
 
-import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
 import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { BattleSummary, BoardMinionInstance, GameState, MinionInstance, PlayerState, TavernSpellInstance } from "../lib/game/types.ts";
@@ -705,4 +705,74 @@ test("v84 a ghost Blue Whelp attacks without changing its spell ledger",()=>{
   const report=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);
   assert.ok(report?.events.some(e=>e.type==="attack"&&e.actorInstanceId==="ghost-blue"));
   assert.deepEqual([next.players[3].tavernSpellAttackBonus,next.players[3].tavernSpellHealthBonus],[3,4]);
+});
+
+test("v85 Azerite grows only the Elemental shop and durable tribe ledger for each real Tavern spell",()=>{
+  for(const golden of [false,true]){
+    let state=setup(0x8511,S15_V85_ROSTER_VERSION);
+    state.activeTribes=["elemental","beast","undead","mech","dragon"];
+    const source=minion("s15-BG28_707","azerite",{golden}),elemental=minion("BGS_119","elemental");
+    const beast=minion("BG24_009","beast");
+    human(state).board=[source];human(state).shop=[elemental,beast];human(state).hand=[coin("coin-1"),coin("coin-2")];
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:"coin-1"});
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:"coin-2"});
+    const amount=6*(golden?2:1);
+    assert.deepEqual(human(state).tavernTypeBuffs,[{tribes:["elemental"],attack:amount,health:amount}]);
+    assert.deepEqual(human(state).shop.map(c=>[c.attack,c.health]),
+      [[elemental.attack+amount,elemental.health+amount],[beast.attack,beast.health]]);
+    assert.deepEqual([owned(state,"azerite").attack,owned(state,"azerite").health],[source.attack,source.health]);
+    const next=restored(state);
+    assert.deepEqual(human(next).tavernTypeBuffs,human(state).tavernTypeBuffs);
+  }
+});
+
+test("v85 combat Rune Arcanist casts actually grow Azerite's persistent shop, not its warband",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x8512,S15_V85_ROSTER_VERSION);
+    const source=minion("s15-BG28_707","azerite",{golden,attack:1,health:50});
+    human(state).board=[minion("s15-BG36_245","rune",{attack:1,health:50}),source];
+    state.players[1].board=[wall("enemy",{attack:0,health:1})];
+    const next=gameReducer(state,{type:"END_TURN"});
+    const amount=6*(golden?2:1);
+    assert.deepEqual(human(next).tavernTypeBuffs,[{tribes:["elemental"],attack:amount,health:amount}]);
+  }
+});
+
+test("v85 Head Hunter Griffon gains one or two legal shared-pool Beasts per real attack, respecting hand capacity",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x8513,S15_V85_ROSTER_VERSION);
+    const player=human(state);
+    player.tavernTier=4;
+    state.pool=Object.fromEntries(Object.keys(state.pool).map(id=>[id,id==="BG26_805"?7:0]));
+    player.board=[minion("s15-BG36_204","gryphon",{golden,attack:1,health:40,windfury:true}),wall("ally")];
+    // Golden has only two remaining hand slots. Second attack must burn no shared pool card.
+    if(golden)player.hand=Array.from({length:8},(_,i)=>coin("existing-"+i));
+    state.players[1].board=[wall("enemy",{attack:0,health:2})];
+    const next=gameReducer(state,{type:"END_TURN"});
+    const report=battle(next);
+    assert.equal(report.events.filter(e=>e.type==="attack"&&e.actorInstanceId==="gryphon").length,2);
+    const gains=report.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId==="gryphon");
+    assert.equal(gains.filter(e=>e.cardGainResult==="added").length,2);
+    assert.equal(gains.filter(e=>e.cardGainResult==="handFull").length,golden?2:0);
+    assert.equal(next.pool["BG26_805"],7-(2));
+    assert.ok(human(next).hand.filter(c=>c.kind==="minion").every(c=>c.definitionId==="BG26_805"));
+  }
+});
+
+test("v85 ghost Azerite and Griffon do not mutate the eliminated owner's shop ledger or resources",()=>{
+  const state=setup(0x8514,S15_V85_ROSTER_VERSION);
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?10000:0;p.board=i<3?[wall("alive-"+i,{attack:0,health:10})]:[];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;
+  ghost.board=[minion("s15-BG36_204","ghost-gryphon",{attack:3,health:50}),
+    minion("s15-BG36_245","ghost-rune",{attack:0,health:50}),
+    minion("s15-BG28_707","ghost-azerite",{attack:0,health:50})];
+  ghost.tavernTypeBuffs=[{tribes:["elemental"],attack:2,health:3}];
+  assert.equal(getScheduledPairings(state).find(p=>p.isGhost)?.playerBId,ghost.id);
+  const next=gameReducer(state,{type:"END_TURN"});
+  const report=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);
+  assert.ok(report?.events.some(e=>e.type==="attack"&&e.actorInstanceId==="ghost-gryphon"));
+  assert.deepEqual(next.players[3].tavernTypeBuffs,[{tribes:["elemental"],attack:2,health:3}]);
+  assert.deepEqual(next.players[3].hand,[]);
 });

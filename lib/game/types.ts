@@ -846,7 +846,8 @@ export type AfterTavernSpellCastEffect =
   | MenagerieEndOfTurnEffect
   | BuffKeywordEffect
   | ImproveUndeadArmyEffect
-  | ImproveStartOfCombatBuffEffect;
+  | ImproveStartOfCombatBuffEffect
+  | BuffTavernTypeEffect;
 
 export interface BuffEndOfTurnEffect {
   kind: "buff";
