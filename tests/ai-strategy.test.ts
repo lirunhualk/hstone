@@ -5,6 +5,7 @@ import { join, sep } from "node:path";
 import test from "node:test";
 import { pathToFileURL,fileURLToPath } from "node:url";
 import {verifySevenSeatArchive} from "../scripts/verify-ai-seven-seat-archive.ts";
+import {verifyConsumedBaselineReplay} from "../scripts/verify-ai-consumed-baseline-replay.ts";
 
 import {
   AI_STRATEGY_PROFILES,
@@ -849,6 +850,7 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 100_690_001, 100_700_000],
       ["consumed", 100_730_001, 100_740_000],
       ["consumed", 100_750_001, 100_760_000],
+      ["consumed", 100_810_001, 100_820_000],
     ],
   );
   assert.deepEqual(
@@ -3571,6 +3573,10 @@ test("archived seven-seat development bounds and provenance can be checked witho
   const current=verifySevenSeatArchive(currentPrefix+".patch.json",currentPrefix+"-seeds.json",currentPrefix+"-dev.json");
   assert.equal(current.games.finished,192);assert.equal(current.games.actualChanges,0);
   assert.equal(current.devGatePass,false);assert.equal(current.liveApproval,false);
+  const ballerPrefix=fileURLToPath(new URL("../docs/ai-late-game-research/2026-12-24-baller-sale-value-v7",import.meta.url));
+  const baller=verifySevenSeatArchive(ballerPrefix+".patch.json",ballerPrefix+"-seeds.json",ballerPrefix+"-dev.json");
+  assert.equal(baller.games.finished,192);assert.equal(baller.games.actualChanges,16);
+  assert.equal(baller.devGatePass,false);assert.equal(baller.liveApproval,false);
   const dir=mkdtempSync(join(tmpdir(),"hstone-archive-verify-"));
   try{
     const broken=join(dir,"tampered.json");
@@ -3584,4 +3590,23 @@ test("archived seven-seat development bounds and provenance can be checked witho
     writeFileSync(broken,JSON.stringify(a));
     assert.throws(()=>verifySevenSeatArchive(patch,manifest,broken),/Expected values to be strictly equal/);
   }finally{rmSync(dir,{recursive:true,force:true});}
+});
+
+
+test("baller opportunity diagnostics reproduce every consumed baseline identity without running games",()=>{
+  const dir=fileURLToPath(new URL("../docs/ai-late-game-research/",import.meta.url));
+  const source=join(dir,"2026-12-24-full-hand-unlock-v7-dev.json");
+  for(const [name,n] of [["baller-settlement-v7",55],["baller-opportunity-v7",205],["baller-sale-value-v7",225]] as const){
+    const prefix=join(dir,"2026-12-24-"+name);
+    const checked=verifyConsumedBaselineReplay(source,prefix+"-posthoc.json",prefix+".patch.json");
+    assert.equal(checked.verifiedSeeds,24);assert.equal(checked.verifiedPhases,850);assert.equal(checked.rows,n);
+  }
+  const temp=mkdtempSync(join(tmpdir(),"hstone-replay-tamper-"));
+  try{
+    const prefix=join(dir,"2026-12-24-baller-opportunity-v7");
+    const result=JSON.parse(readFileSync(prefix+"-posthoc.json","utf8"));
+    result.verified[0].digest="0".repeat(64);
+    const altered=join(temp,"altered.json");writeFileSync(altered,JSON.stringify(result));
+    assert.throws(()=>verifyConsumedBaselineReplay(source,altered,prefix+".patch.json"),/baseline trajectory digest or phase mismatch/);
+  }finally{rmSync(temp,{recursive:true,force:true});}
 });

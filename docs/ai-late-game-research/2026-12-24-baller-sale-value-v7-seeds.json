@@ -1,0 +1,3025 @@
+{
+  "protocol": "hstone-initial-tribe-v1",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v100",
+    "poolHash": "1550f5612faedf43bd0c18b8d29cdfd359e3161cc2e8c0112ad91ae6504c8a1a",
+    "initialHealth": 40
+  },
+  "request": {
+    "blockStart": 100810001,
+    "blockSize": 10000,
+    "salt": "v100-baller-sale-value-v7",
+    "candidateCount": 256,
+    "selectCount": 24
+  },
+  "onlyInitialPublicTribes": true,
+  "playedGames": 0,
+  "excludedNonFive": 12,
+  "candidateSummary": {
+    "size": 244,
+    "marginal": {
+      "beast": 129,
+      "mech": 132,
+      "demon": 132,
+      "murloc": 128,
+      "dragon": 134,
+      "pirate": 111,
+      "elemental": 119,
+      "naga": 99,
+      "quilboar": 114,
+      "undead": 122
+    },
+    "pairs": {
+      "beast|mech": 67,
+      "beast|demon": 61,
+      "beast|murloc": 54,
+      "beast|dragon": 64,
+      "beast|pirate": 52,
+      "beast|elemental": 56,
+      "beast|naga": 49,
+      "beast|quilboar": 61,
+      "beast|undead": 52,
+      "mech|demon": 66,
+      "mech|murloc": 57,
+      "mech|dragon": 65,
+      "mech|pirate": 49,
+      "mech|elemental": 58,
+      "mech|naga": 52,
+      "mech|quilboar": 59,
+      "mech|undead": 55,
+      "demon|murloc": 59,
+      "demon|dragon": 61,
+      "demon|pirate": 60,
+      "demon|elemental": 63,
+      "demon|naga": 42,
+      "demon|quilboar": 55,
+      "demon|undead": 61,
+      "murloc|dragon": 67,
+      "murloc|pirate": 52,
+      "murloc|elemental": 62,
+      "murloc|naga": 46,
+      "murloc|quilboar": 49,
+      "murloc|undead": 66,
+      "dragon|pirate": 60,
+      "dragon|elemental": 56,
+      "dragon|naga": 49,
+      "dragon|quilboar": 54,
+      "dragon|undead": 60,
+      "pirate|elemental": 44,
+      "pirate|naga": 35,
+      "pirate|quilboar": 45,
+      "pirate|undead": 47,
+      "elemental|naga": 35,
+      "elemental|quilboar": 48,
+      "elemental|undead": 54,
+      "naga|quilboar": 40,
+      "naga|undead": 48,
+      "quilboar|undead": 45
+    },
+    "marginalRange": [
+      99,
+      134
+    ],
+    "pairRange": [
+      35,
+      67
+    ]
+  },
+  "selectedSummary": {
+    "size": 24,
+    "marginal": {
+      "beast": 12,
+      "mech": 12,
+      "demon": 12,
+      "murloc": 11,
+      "dragon": 12,
+      "pirate": 12,
+      "elemental": 13,
+      "naga": 12,
+      "quilboar": 12,
+      "undead": 12
+    },
+    "pairs": {
+      "beast|mech": 6,
+      "beast|demon": 5,
+      "beast|murloc": 4,
+      "beast|dragon": 6,
+      "beast|pirate": 4,
+      "beast|elemental": 6,
+      "beast|naga": 5,
+      "beast|quilboar": 7,
+      "beast|undead": 5,
+      "mech|demon": 6,
+      "mech|murloc": 5,
+      "mech|dragon": 4,
+      "mech|pirate": 5,
+      "mech|elemental": 6,
+      "mech|naga": 5,
+      "mech|quilboar": 6,
+      "mech|undead": 5,
+      "demon|murloc": 5,
+      "demon|dragon": 6,
+      "demon|pirate": 6,
+      "demon|elemental": 6,
+      "demon|naga": 5,
+      "demon|quilboar": 4,
+      "demon|undead": 5,
+      "murloc|dragon": 4,
+      "murloc|pirate": 6,
+      "murloc|elemental": 6,
+      "murloc|naga": 5,
+      "murloc|quilboar": 5,
+      "murloc|undead": 4,
+      "dragon|pirate": 5,
+      "dragon|elemental": 5,
+      "dragon|naga": 6,
+      "dragon|quilboar": 5,
+      "dragon|undead": 7,
+      "pirate|elemental": 6,
+      "pirate|naga": 5,
+      "pirate|quilboar": 5,
+      "pirate|undead": 6,
+      "elemental|naga": 6,
+      "elemental|quilboar": 6,
+      "elemental|undead": 5,
+      "naga|quilboar": 5,
+      "naga|undead": 6,
+      "quilboar|undead": 5
+    },
+    "marginalRange": [
+      11,
+      13
+    ],
+    "pairRange": [
+      4,
+      7
+    ]
+  },
+  "selected": [
+    {
+      "seed": 100814768,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810556,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100814356,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816886,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100813240,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818734,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100812883,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814001,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100819604,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100819089,
+      "activeTribes": [
+        "demon",
+        "dragon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100811305,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "elemental",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100813794,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100813605,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100814933,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814684,
+      "activeTribes": [
+        "demon",
+        "pirate",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817296,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100812869,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100815201,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817071,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100816134,
+      "activeTribes": [
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810832,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817111,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100816570,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818135,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "elemental",
+        "naga",
+        "quilboar"
+      ]
+    }
+  ],
+  "candidateRows": [
+    {
+      "seed": 100814768,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814356,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100813240,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812883,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818487,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "dragon",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100817280,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100818288,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814526,
+      "activeTribes": [
+        "demon",
+        "dragon",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810625,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100817884,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812869,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100810335,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814001,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100812049,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "pirate",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100815403,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100816778,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810832,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811597,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100818924,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100816965,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100819089,
+      "activeTribes": [
+        "demon",
+        "dragon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100815361,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "dragon",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100811536,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817923,
+      "activeTribes": [
+        "beast",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100818135,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "elemental",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100812122,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810049,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816344,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100811113,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100813605,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100819709,
+      "activeTribes": [
+        "dragon",
+        "pirate",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814684,
+      "activeTribes": [
+        "demon",
+        "pirate",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814428,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100819604,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814190,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100819063,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818880,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100813577,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815316,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814303,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100815731,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100815943,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818734,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100812513,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810715,
+      "activeTribes": [
+        "mech",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810302,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100811971,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100813794,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100819038,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815193,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100810843,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100813757,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815752,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100812404,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817954,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100812668,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811693,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816431,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811191,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817071,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100812636,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100819823,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100819843,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817638,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100818166,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "pirate",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100811248,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815344,
+      "activeTribes": [
+        "demon",
+        "dragon",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811305,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "elemental",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100815444,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814819,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100814591,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100814099,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815761,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100811193,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100810556,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100812759,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815201,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810225,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811932,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810079,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816097,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814054,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812615,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810312,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100816134,
+      "activeTribes": [
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811541,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100813849,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818845,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100814872,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100816755,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100814668,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "pirate",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100814900,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100812643,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100819616,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100813938,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812353,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812431,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816263,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815166,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811252,
+      "activeTribes": [
+        "murloc",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100819647,
+      "activeTribes": [
+        "dragon",
+        "pirate",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815529,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818320,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100817296,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100817255,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100819121,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100810537,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816311,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817523,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814085,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812635,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100813615,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100814667,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100816759,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "pirate",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100813264,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815737,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100818698,
+      "activeTribes": [
+        "mech",
+        "dragon",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100810577,
+      "activeTribes": [
+        "murloc",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100813980,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100811083,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100810248,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817240,
+      "activeTribes": [
+        "demon",
+        "dragon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100811171,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100817352,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100810123,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "pirate",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100811316,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810285,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814941,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814929,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814531,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100813986,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100814630,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100811183,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810313,
+      "activeTribes": [
+        "mech",
+        "pirate",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812775,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100815912,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818131,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100818635,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100814252,
+      "activeTribes": [
+        "mech",
+        "dragon",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812222,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818423,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100818236,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "elemental",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100814505,
+      "activeTribes": [
+        "demon",
+        "dragon",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815823,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100813410,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811435,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817809,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811261,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818035,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100810806,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100811674,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100817213,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818600,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100810714,
+      "activeTribes": [
+        "demon",
+        "pirate",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815320,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818807,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100814454,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817258,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100818281,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100816136,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814105,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100819336,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100818039,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100810694,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818571,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100811850,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100811504,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815308,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100814766,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100813578,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100812217,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811245,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810367,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "elemental",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100811593,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100816274,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818589,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100816186,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814710,
+      "activeTribes": [
+        "murloc",
+        "pirate",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810406,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100814933,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811054,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100818038,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100819532,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100817363,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100817078,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100812369,
+      "activeTribes": [
+        "mech",
+        "dragon",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815236,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100817537,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "elemental",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100812004,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815742,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814088,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812720,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816819,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100816894,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816886,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100812856,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "pirate",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100814599,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100812981,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "pirate",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100818386,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100816570,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815262,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817764,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810327,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812040,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818189,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100811373,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100812960,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100819246,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812628,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100819267,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "elemental",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100816342,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100811747,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818794,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100816839,
+      "activeTribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810011,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817696,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811687,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818502,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100817762,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100811661,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon"
+      ]
+    },
+    {
+      "seed": 100813379,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818482,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100810208,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100813806,
+      "activeTribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812117,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815491,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100813109,
+      "activeTribes": [
+        "mech",
+        "dragon",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814798,
+      "activeTribes": [
+        "beast",
+        "demon",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811246,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816279,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816722,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100810981,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100818906,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100813922,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100818349,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100815102,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100812100,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100810429,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100813866,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812928,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "pirate"
+      ]
+    },
+    {
+      "seed": 100815834,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100811013,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100810893,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100814774,
+      "activeTribes": [
+        "murloc",
+        "dragon",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812387,
+      "activeTribes": [
+        "demon",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100817314,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "pirate",
+        "elemental"
+      ]
+    },
+    {
+      "seed": 100810971,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818344,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100817111,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 100815208,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100812849,
+      "activeTribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "pirate",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818206,
+      "activeTribes": [
+        "mech",
+        "dragon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100813457,
+      "activeTribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100816103,
+      "activeTribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 100818354,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 100818862,
+      "activeTribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "elemental"
+      ]
+    }
+  ],
+  "scriptSha256": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+}
