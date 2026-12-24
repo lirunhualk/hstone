@@ -1701,6 +1701,7 @@ export type TavernSpellEffect =
   | "misplacedTeaSet"
   | "goldrinnBlessing"
   | "unholyRitual"
+  | "repairJob"
   | "naturalBlessing"
   | "shiftingTide"
   | "temperatureShift"

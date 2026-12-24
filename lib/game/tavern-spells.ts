@@ -1,3 +1,4 @@
+import { S15_V96_ROSTER_VERSION, S15_REPAIR_JOB, S15_REPAIR_JOB_ID } from "./s15-rotation-v96.ts";
 import pinnedSnapshot from "./generated/battlegrounds-36.0.3-247416.zhCN.json" with {
   type: "json",
 };
@@ -503,6 +504,7 @@ export const RIME_OR_REASON_STAT_GRANTING_CARD_IDS = [
 const STAT_GRANTING_TAVERN_SPELL_CARD_IDS = new Set<string>([
   ...RIME_OR_REASON_STAT_GRANTING_CARD_IDS,
   FROSTLAMP_KINDLING_SPELL_ID,
+  "BG36_624",
 ]);
 
 export function tavernSpellGrantsStats(
@@ -671,13 +673,17 @@ const V90_FROSTLAMP_TAVERN_SPELLS=Object.freeze([...V62_FROSTLAMP_TAVERN_SPELLS,
 const V95_CLASSIC_TAVERN_SPELLS=Object.freeze([...V90_CLASSIC_TAVERN_SPELLS,S15_UNHOLY_RITUAL]);
 const V95_FROSTLAMP_TAVERN_SPELLS=Object.freeze([...V90_FROSTLAMP_TAVERN_SPELLS,S15_UNHOLY_RITUAL]);
 
+const V96_CLASSIC_TAVERN_SPELLS=Object.freeze([...V95_CLASSIC_TAVERN_SPELLS,S15_REPAIR_JOB]);
+const V96_FROSTLAMP_TAVERN_SPELLS=Object.freeze([...V95_FROSTLAMP_TAVERN_SPELLS,S15_REPAIR_JOB]);
+
 export function tavernSpellDefinitionsForSeason(
   season?: FrostlampSeasonId,
   rosterVersion?: string,
 ): readonly TavernSpellDefinition[] {
+  if(rosterVersion===S15_V96_ROSTER_VERSION)return season===FROSTLAMP_SEASON_ID?V96_FROSTLAMP_TAVERN_SPELLS:V96_CLASSIC_TAVERN_SPELLS;
   if(rosterVersion===S15_V95_ROSTER_VERSION)return season===FROSTLAMP_SEASON_ID?V95_FROSTLAMP_TAVERN_SPELLS:V95_CLASSIC_TAVERN_SPELLS;
-  if(rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||rosterVersion===S15_V95_ROSTER_VERSION)return season===FROSTLAMP_SEASON_ID?V90_FROSTLAMP_TAVERN_SPELLS:V90_CLASSIC_TAVERN_SPELLS;
-  if(rosterVersion===S15_V62_ROSTER_VERSION||rosterVersion===S15_V63_ROSTER_VERSION||rosterVersion===S15_V64_ROSTER_VERSION||rosterVersion===S15_V65_ROSTER_VERSION||rosterVersion===S15_V66_ROSTER_VERSION||rosterVersion===S15_V67_ROSTER_VERSION||rosterVersion===S15_V68_ROSTER_VERSION||rosterVersion===S15_V69_ROSTER_VERSION||rosterVersion===S15_V70_ROSTER_VERSION||rosterVersion===S15_V71_ROSTER_VERSION||rosterVersion===S15_V72_ROSTER_VERSION||(rosterVersion===S15_V73_ROSTER_VERSION||(rosterVersion===S15_V74_ROSTER_VERSION||(rosterVersion===S15_V75_ROSTER_VERSION||(rosterVersion===S15_V76_ROSTER_VERSION||rosterVersion===S15_V77_ROSTER_VERSION||rosterVersion===S15_V78_ROSTER_VERSION||rosterVersion===S15_V79_ROSTER_VERSION||rosterVersion===S15_V80_ROSTER_VERSION||(rosterVersion===S15_V81_ROSTER_VERSION||(rosterVersion===S15_V82_ROSTER_VERSION||(rosterVersion===S15_V83_ROSTER_VERSION||rosterVersion===S15_V84_ROSTER_VERSION||rosterVersion===S15_V85_ROSTER_VERSION||(rosterVersion===S15_V86_ROSTER_VERSION||rosterVersion===S15_V87_ROSTER_VERSION||rosterVersion===S15_V88_ROSTER_VERSION||rosterVersion===S15_V89_ROSTER_VERSION||rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||rosterVersion===S15_V95_ROSTER_VERSION)))))))))return season===FROSTLAMP_SEASON_ID
+  if(rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||(rosterVersion===S15_V95_ROSTER_VERSION||rosterVersion===S15_V96_ROSTER_VERSION))return season===FROSTLAMP_SEASON_ID?V90_FROSTLAMP_TAVERN_SPELLS:V90_CLASSIC_TAVERN_SPELLS;
+  if(rosterVersion===S15_V62_ROSTER_VERSION||rosterVersion===S15_V63_ROSTER_VERSION||rosterVersion===S15_V64_ROSTER_VERSION||rosterVersion===S15_V65_ROSTER_VERSION||rosterVersion===S15_V66_ROSTER_VERSION||rosterVersion===S15_V67_ROSTER_VERSION||rosterVersion===S15_V68_ROSTER_VERSION||rosterVersion===S15_V69_ROSTER_VERSION||rosterVersion===S15_V70_ROSTER_VERSION||rosterVersion===S15_V71_ROSTER_VERSION||rosterVersion===S15_V72_ROSTER_VERSION||(rosterVersion===S15_V73_ROSTER_VERSION||(rosterVersion===S15_V74_ROSTER_VERSION||(rosterVersion===S15_V75_ROSTER_VERSION||(rosterVersion===S15_V76_ROSTER_VERSION||rosterVersion===S15_V77_ROSTER_VERSION||rosterVersion===S15_V78_ROSTER_VERSION||rosterVersion===S15_V79_ROSTER_VERSION||rosterVersion===S15_V80_ROSTER_VERSION||(rosterVersion===S15_V81_ROSTER_VERSION||(rosterVersion===S15_V82_ROSTER_VERSION||(rosterVersion===S15_V83_ROSTER_VERSION||rosterVersion===S15_V84_ROSTER_VERSION||rosterVersion===S15_V85_ROSTER_VERSION||(rosterVersion===S15_V86_ROSTER_VERSION||rosterVersion===S15_V87_ROSTER_VERSION||rosterVersion===S15_V88_ROSTER_VERSION||rosterVersion===S15_V89_ROSTER_VERSION||rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||(rosterVersion===S15_V95_ROSTER_VERSION||rosterVersion===S15_V96_ROSTER_VERSION))))))))))return season===FROSTLAMP_SEASON_ID
     ? V62_FROSTLAMP_TAVERN_SPELLS:V62_CLASSIC_TAVERN_SPELLS;
   if(rosterVersion===S15_V61_ROSTER_VERSION)return season===FROSTLAMP_SEASON_ID
     ? V61_FROSTLAMP_TAVERN_SPELLS:V61_CLASSIC_TAVERN_SPELLS;
@@ -687,7 +693,7 @@ export function tavernSpellDefinitionsForSeason(
 }
 
 function spellReplacementIsActive(row:SpellReplacement,rosterVersion:unknown):boolean{
-  return rosterVersion===S15_V62_ROSTER_VERSION || rosterVersion===S15_V63_ROSTER_VERSION || rosterVersion===S15_V64_ROSTER_VERSION || rosterVersion===S15_V65_ROSTER_VERSION || rosterVersion===S15_V66_ROSTER_VERSION || rosterVersion===S15_V67_ROSTER_VERSION || rosterVersion===S15_V68_ROSTER_VERSION || rosterVersion===S15_V69_ROSTER_VERSION || rosterVersion===S15_V70_ROSTER_VERSION || rosterVersion===S15_V71_ROSTER_VERSION || rosterVersion===S15_V72_ROSTER_VERSION || (rosterVersion===S15_V73_ROSTER_VERSION||(rosterVersion===S15_V74_ROSTER_VERSION||(rosterVersion===S15_V75_ROSTER_VERSION||(rosterVersion===S15_V76_ROSTER_VERSION||rosterVersion===S15_V77_ROSTER_VERSION||rosterVersion===S15_V78_ROSTER_VERSION||rosterVersion===S15_V79_ROSTER_VERSION||rosterVersion===S15_V80_ROSTER_VERSION||(rosterVersion===S15_V81_ROSTER_VERSION||(rosterVersion===S15_V82_ROSTER_VERSION||(rosterVersion===S15_V83_ROSTER_VERSION||rosterVersion===S15_V84_ROSTER_VERSION||rosterVersion===S15_V85_ROSTER_VERSION||(rosterVersion===S15_V86_ROSTER_VERSION||rosterVersion===S15_V87_ROSTER_VERSION||rosterVersion===S15_V88_ROSTER_VERSION||rosterVersion===S15_V89_ROSTER_VERSION||rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||rosterVersion===S15_V95_ROSTER_VERSION)))))))) ||
+  return rosterVersion===S15_V62_ROSTER_VERSION || rosterVersion===S15_V63_ROSTER_VERSION || rosterVersion===S15_V64_ROSTER_VERSION || rosterVersion===S15_V65_ROSTER_VERSION || rosterVersion===S15_V66_ROSTER_VERSION || rosterVersion===S15_V67_ROSTER_VERSION || rosterVersion===S15_V68_ROSTER_VERSION || rosterVersion===S15_V69_ROSTER_VERSION || rosterVersion===S15_V70_ROSTER_VERSION || rosterVersion===S15_V71_ROSTER_VERSION || rosterVersion===S15_V72_ROSTER_VERSION || (rosterVersion===S15_V73_ROSTER_VERSION||(rosterVersion===S15_V74_ROSTER_VERSION||(rosterVersion===S15_V75_ROSTER_VERSION||(rosterVersion===S15_V76_ROSTER_VERSION||rosterVersion===S15_V77_ROSTER_VERSION||rosterVersion===S15_V78_ROSTER_VERSION||rosterVersion===S15_V79_ROSTER_VERSION||rosterVersion===S15_V80_ROSTER_VERSION||(rosterVersion===S15_V81_ROSTER_VERSION||(rosterVersion===S15_V82_ROSTER_VERSION||(rosterVersion===S15_V83_ROSTER_VERSION||rosterVersion===S15_V84_ROSTER_VERSION||rosterVersion===S15_V85_ROSTER_VERSION||(rosterVersion===S15_V86_ROSTER_VERSION||rosterVersion===S15_V87_ROSTER_VERSION||rosterVersion===S15_V88_ROSTER_VERSION||rosterVersion===S15_V89_ROSTER_VERSION||rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||(rosterVersion===S15_V95_ROSTER_VERSION||rosterVersion===S15_V96_ROSTER_VERSION))))))))) ||
     (rosterVersion===S15_V61_ROSTER_VERSION && S15_SPELL_REPLACEMENTS_V61.some(old=>old.newId===row.newId));
 }
 /** Static registry includes both prints, but a match may use exactly one. */
@@ -695,8 +701,8 @@ export function tavernSpellRotationEligibility(rosterVersion:unknown): {
   required: readonly string[]; excluded: readonly string[];
 }{
   return {
-    required:[...S15_SPELL_REPLACEMENTS.filter(row=>spellReplacementIsActive(row,rosterVersion)).map(row=>row.newId),...(rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||rosterVersion===S15_V95_ROSTER_VERSION?[S15_GOLDRINN_BLESSING_ID]:[]),...(rosterVersion===S15_V95_ROSTER_VERSION?[S15_UNHOLY_RITUAL_ID]:[])],
-    excluded:[...S15_SPELL_REPLACEMENTS.map(row=>spellReplacementIsActive(row,rosterVersion)?row.oldId:row.newId),...(rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||rosterVersion===S15_V95_ROSTER_VERSION?[]:[S15_GOLDRINN_BLESSING_ID]),...(rosterVersion===S15_V95_ROSTER_VERSION?[]:[S15_UNHOLY_RITUAL_ID])],
+    required:[...S15_SPELL_REPLACEMENTS.filter(row=>spellReplacementIsActive(row,rosterVersion)).map(row=>row.newId),...(rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||(rosterVersion===S15_V95_ROSTER_VERSION||rosterVersion===S15_V96_ROSTER_VERSION)?[S15_GOLDRINN_BLESSING_ID]:[]),...((rosterVersion===S15_V95_ROSTER_VERSION||rosterVersion===S15_V96_ROSTER_VERSION)?[S15_UNHOLY_RITUAL_ID]:[]),...(rosterVersion===S15_V96_ROSTER_VERSION?[S15_REPAIR_JOB_ID]:[])],
+    excluded:[...S15_SPELL_REPLACEMENTS.map(row=>spellReplacementIsActive(row,rosterVersion)?row.oldId:row.newId),...(rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||(rosterVersion===S15_V95_ROSTER_VERSION||rosterVersion===S15_V96_ROSTER_VERSION)?[]:[S15_GOLDRINN_BLESSING_ID]),...((rosterVersion===S15_V95_ROSTER_VERSION||rosterVersion===S15_V96_ROSTER_VERSION)?[]:[S15_UNHOLY_RITUAL_ID]),...(rosterVersion===S15_V96_ROSTER_VERSION?[]:[S15_REPAIR_JOB_ID])],
   };
 }
 
@@ -712,6 +718,7 @@ const TAVERN_SPELL_BY_ID = new Map<string, TavernSpellDefinition>(
     ...S15_V62_TAVERN_SPELL_DEFINITIONS,
     S15_GOLDRINN_BLESSING,
     S15_UNHOLY_RITUAL,
+    S15_REPAIR_JOB,
     ...SYSTEM_TAVERN_SPELL_DEFINITIONS,
   ].map((definition) => [definition.id, definition]),
 );
