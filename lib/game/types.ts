@@ -1314,6 +1314,8 @@ export interface MinionDefinition {
   rally?: readonly RallyEffect[];
   endOfTurn?: EndOfTurnEffect;
   afterCardPurchased?: CardPurchaseMilestoneEffect;
+  /** Successful shop purchase at the actual Gold quote, not health or a generated card. */
+  afterCheapGoldPurchase?: { maximumCost:number; tribe:Tribe; attack:number; health:number };
   /** Applies directly to the bought minion before any resulting Triple is formed. */
   afterMinionPurchased?: MinionPurchaseStatsEffect;
   /** Fires only after a Tavern Spell is successfully bought from the shop. */

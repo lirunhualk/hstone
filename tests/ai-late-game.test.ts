@@ -1065,3 +1065,19 @@ test("offline resource Rally lead with empty candidate seats exactly matches nor
     assert.deepEqual(actual,expected);state=expected;
   }
 });
+
+test("v86 AI recruits Freebooter and converts actual low-price spell into Pirate stats",()=>{
+  const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(3,1);
+  player.shop=[minion("s15-BG37_033","v86-offer")];
+  const purchased=recruitWith(state,"late-game-v6");
+  assert.ok(purchased.board.some(c=>c.instanceId==="v86-offer"));
+  const other=lateRecruit(2,LIVE_ROSTER_VERSION);
+  other.player.heroPowerId=null;other.player.trinketIds=[];other.player.gold=1;other.player.shop=[];
+  other.player.board=[minion("s15-BG37_033","freebooter"),minion("scallywag","pirate"),...plainBodies(3,1)];
+  const d=getTavernSpellDefinition("tavern-spell-tavern-coin");
+  other.player.spellShop={kind:"tavernSpell",definitionId:d.id,instanceId:"cheap-coin",cardId:d.cardId,
+    name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target};
+  const next=recruitWith(other.state,"late-game-v6");
+  assert.ok((next.board.find(c=>c.instanceId==="freebooter")?.attack??0)>=11);
+});

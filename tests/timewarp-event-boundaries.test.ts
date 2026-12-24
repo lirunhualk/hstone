@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
 
-import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
-import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
+import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition, getMinionPurchaseQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { BattleSummary, BoardMinionInstance, GameState, MinionInstance, PlayerState, TavernSpellInstance } from "../lib/game/types.ts";
 
@@ -775,4 +775,47 @@ test("v85 ghost Azerite and Griffon do not mutate the eliminated owner's shop le
   assert.ok(report?.events.some(e=>e.type==="attack"&&e.actorInstanceId==="ghost-gryphon"));
   assert.deepEqual(next.players[3].tavernTypeBuffs,[{tribes:["elemental"],attack:2,health:3}]);
   assert.deepEqual(next.players[3].hand,[]);
+});
+
+test("v86 Freebooter uses actual successful <=2-Gold purchases, not Health or generated cards",()=>{
+  for(const golden of [false,true]){
+    let state=setup(0x8611,S15_V86_ROSTER_VERSION);
+    const source=minion("s15-BG37_033","freebooter",{golden});
+    const pirate=minion("scallywag","pirate");
+    const beast=minion("BG26_805","beast");
+    human(state).board=[source,pirate,beast];human(state).gold=20;
+    const assertBuff=(pulses:number)=>{
+      const amount=pulses*5*(golden?2:1);
+      assert.deepEqual([owned(state,"freebooter").attack,owned(state,"freebooter").health],[source.attack+amount,source.health+amount]);
+      assert.deepEqual([owned(state,"pirate").attack,owned(state,"pirate").health],[pirate.attack+amount,pirate.health+amount]);
+      assert.deepEqual([owned(state,"beast").attack,owned(state,"beast").health],[beast.attack,beast.health]);
+    };
+    const cheap=minion("s15-BG37_238","cheap");human(state).shop=[cheap,minion("BG26_805","costly")];
+    assert.equal(getMinionPurchaseQuote(state,human(state).id,0)?.cost,2);
+    state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});assertBuff(1);
+    assert.deepEqual(human(state).hand.filter(c=>c.kind==="minion").map(c=>[c.attack,c.health]),[[cheap.attack,cheap.health]]);
+    assert.equal(getMinionPurchaseQuote(state,human(state).id,0)?.cost,3);
+    state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});assertBuff(1);
+    const spell=(id:string,instanceId:string):TavernSpellInstance=>{
+      const d=getTavernSpellDefinition(id);return {kind:"tavernSpell",definitionId:d.id,instanceId,cardId:d.cardId,
+        name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target};
+    };
+    human(state).spellShop=coin("buy-coin");
+    const coinQuote=getTavernSpellPurchaseQuote(state,human(state).id);
+    assert.ok(coinQuote && coinQuote.cost<=2);
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL"});assertBuff(2);
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:"buy-coin"});assertBuff(2);
+    human(state).spellShop=spell("tavern-spell-strike-oil","discounted");
+    human(state).nextTavernSpellDiscount=3;
+    assert.equal(getTavernSpellPurchaseQuote(state,human(state).id)?.cost,0);
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL"});assertBuff(3);
+    human(state).spellShop=spell("tavern-spell-hasty-excavation","health-quote");
+    assert.equal(getTavernSpellPurchaseQuote(state,human(state).id)?.currency,"health");
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL"});assertBuff(3);
+    human(state).gold=0;human(state).spellShop=coin("not-bought");
+    const before=structuredClone(state);
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL"});assertBuff(3);
+    assert.equal(state.players[0].hand.length,before.players[0].hand.length);
+    assertBuff(3);
+  }
 });
