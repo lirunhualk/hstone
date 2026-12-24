@@ -31,6 +31,7 @@ import { S15_V76_ROSTER_VERSION } from "./s15-rotation-v76.ts";
 import { countS15DistinctBonusKeywords, S15_RANDOM_BONUS_KEYWORDS } from "./s15-bonus-keywords.ts";
 import { S15_V80_ROSTER_VERSION } from "./s15-rotation-v80.ts";
 import { S15_V81_ROSTER_VERSION } from "./s15-rotation-v81.ts";
+import { S15_V82_ROSTER_VERSION } from "./s15-rotation-v82.ts";
 import { S15_V79_ROSTER_VERSION } from "./s15-rotation-v79.ts";
 import { S15_V78_ROSTER_VERSION } from "./s15-rotation-v78.ts";
 import { S15_V77_ROSTER_VERSION } from "./s15-rotation-v77.ts";
@@ -3301,7 +3302,7 @@ function applyOfficialTrinketOnAcquire(
       addGeneratedMinionCopyToHand(
         state,
         player,
-        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||state.contentVersion===S15_V81_ROSTER_VERSION)))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
+        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||state.contentVersion===S15_V82_ROSTER_VERSION))))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
       );
       addGeneratedMinionCopyToHand(state, player, "BGS_004");
       break;
@@ -10872,7 +10873,7 @@ function resolveTimewarpRecruitDeathrattle(state: GameState, player: PlayerState
     player.beastArmyAttackBonus = (player.beastArmyAttackBonus ?? 0) + amount;
     player.beastArmyHealthBonus = (player.beastArmyHealthBonus ?? 0) + amount;
     // New-version army bonus is applied on acquisition, not to unowned shop cards.
-    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||state.contentVersion===S15_V81_ROSTER_VERSION))))
+    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||state.contentVersion===S15_V82_ROSTER_VERSION)))))
       ? [...player.board,...player.hand.filter((card):card is BoardMinionInstance=>card.kind==="minion")]
       : ownedMinionCards(player);
     buffMinions(targets.filter((m) => minionHasTribe(m, "beast")), amount, amount, player.board, player);
@@ -11432,6 +11433,21 @@ function applyOneEndOfTurnEffect(
   payoffRepetitions = 1,
 ): void {
   const trace = currentGameActionTrace();
+  if (effect.kind === "triggerBothAdjacentBattlecries") {
+    for (let pulse = 0; pulse < scale; pulse += 1) {
+      const index = player.board.findIndex(card => card.instanceId === source.instanceId);
+      if (index < 0) break;
+      // Each printed pulse targets its current two physical neighbors. If a
+      // preceding Battlecry removes a neighbor, don't trigger its stale copy.
+      const neighborIds = [player.board[index - 1], player.board[index + 1]]
+        .flatMap(card => card ? [card.instanceId] : []);
+      for (const id of neighborIds) {
+        const target = player.board.find(card => card.instanceId === id);
+        if (target) triggerRecruitBattlecryFromTrinket(state, player, target);
+      }
+    }
+    return;
+  }
   if (
     effect.kind === "buffPerDistinctBonusKeyword" ||
     effect.kind === "gainRandomBonusKeywords" ||
@@ -12063,9 +12079,9 @@ function resolveTriples(
         definitionHasTribe(definition, "undead")
           ? player.undeadArmyHealthBonus
           : 0;
-      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||state.contentVersion===S15_V81_ROSTER_VERSION)))) && definitionHasTribe(definition,"beast")
+      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||state.contentVersion===S15_V82_ROSTER_VERSION))))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyAttackBonus??0:0;
-      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||state.contentVersion===S15_V81_ROSTER_VERSION)))) && definitionHasTribe(definition,"beast")
+      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||state.contentVersion===S15_V82_ROSTER_VERSION))))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyHealthBonus??0:0;
       const beetleAttack =
         definitionId === BEETLE_TOKEN_DEFINITION_ID
@@ -19550,6 +19566,11 @@ function baseMinionScore(
             repetitions;
         }
       }
+    }
+    if (definition.endOfTurn?.kind === "triggerBothAdjacentBattlecries") {
+      const eligible = projectedBoard.filter(card =>
+        card.instanceId !== minion.instanceId && aiMurkEyeTargetValue(card) > 0);
+      score += Math.min(2, eligible.length) * 4 * (minion.golden ? 2 : 1);
     }
     if (
       definition.endOfTurn?.kind ===
@@ -28230,7 +28251,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||context.state.contentVersion===S15_V81_ROSTER_VERSION)))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
+    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||context.state.contentVersion===S15_V82_ROSTER_VERSION))))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {
@@ -29063,7 +29084,7 @@ function resolveTimewarpDeathrattle(context: CombatContext, death: DeadMinion, c
       observeDirectCombatStatGain(context, ownerId, target, amount, amount);
       pushBattleEvent(context.events, { type: "buff", actorPlayerId: ownerId, actorInstanceId: source.instanceId,
         targetPlayerId: ownerId, targetInstanceId: target.instanceId, attackDelta: amount, healthDelta: amount,
-        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||context.state.contentVersion===S15_V81_ROSTER_VERSION)))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
+        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||context.state.contentVersion===S15_V82_ROSTER_VERSION))))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
     }
     const owner = persistentCombatOwner(context, ownerId);
     if (owner) {
@@ -29111,7 +29132,7 @@ function applyStartOfCombatEffects(
   for (const source of openingSources ?? [...board]) {
     for (const component of minionEffectSources(source)) {
       // A preceding opening damage pulse may have removed an initial source.
-      if (context.state.contentVersion === S15_V81_ROSTER_VERSION &&
+      if ((context.state.contentVersion === S15_V81_ROSTER_VERSION||context.state.contentVersion === S15_V82_ROSTER_VERSION) &&
           !board.some(card => card.instanceId === source.instanceId && card.health > 0)) break;
       resolveTimewarpCombatStart(context, ownerId, source, component);
       const effects =
@@ -38673,7 +38694,7 @@ function simulateBattle(
   applyStartOfCombatTrinkets(context, playerB.id);
   // Freeze both sides' physical opening sources before the first side acts.
   // Fresh summons from opening damage are not themselves opening sources.
-  const openingSourcesB = state.contentVersion === S15_V81_ROSTER_VERSION
+  const openingSourcesB = (state.contentVersion === S15_V81_ROSTER_VERSION||state.contentVersion === S15_V82_ROSTER_VERSION)
     ? [...boardB] : undefined;
   applyStartOfCombatEffects(context, playerA.id);
   applyStartOfCombatEffects(context, playerB.id, openingSourcesB);
@@ -39095,7 +39116,54 @@ function deferTriplesUntilNextRecruit(
   }
 }
 
+/** Only the new printed effect alters pre-end-of-turn placement. */
+function aiMurkEyeTargetValue(card: BoardMinionInstance): number {
+  if (!minionHasPrintedBattlecry(card)) return 0;
+  for (const component of minionEffectSources(card)) {
+    const def = getMinionDefinition(component.definitionId);
+    // Never intentionally set up an automatic hero-damage or sacrifice loop.
+    if (def.battlecry?.some(effect => effect.kind === "damageHero") ||
+        def.interactiveBattlecry?.kind === "destroyFriendlyAndCopy" ||
+        (def.interactiveBattlecry?.kind === "discoverMinion" && def.interactiveBattlecry.damageHeroByDiscoveredTier)) return -100;
+  }
+  return card.golden ? 2 : 1;
+}
+
+function arrangeAiMurkEyeRecruitBoard(player: PlayerState): void {
+  const isMurk = (card: BoardMinionInstance) => minionEffectSources(card).some(component=>
+    getMinionDefinition(component.definitionId).endOfTurn?.kind === "triggerBothAdjacentBattlecries");
+  const sources = player.board.filter(isMurk);
+  if (!sources.length) return;
+  const value = (board: readonly BoardMinionInstance[]) => board.reduce((total, card, index) => {
+    if (!isMurk(card)) return total;
+    const left = board[index - 1], right = board[index + 1];
+    return total + (card.golden ? 2 : 1) *
+      ((left ? aiMurkEyeTargetValue(left) : 0) + (right ? aiMurkEyeTargetValue(right) : 0));
+  }, 0);
+  for (const source of sources) {
+    let best = player.board;
+    let bestValue = value(best);
+    const rest = player.board.filter(card => card.instanceId !== source.instanceId);
+    const targets = rest.filter(card => !isMurk(card) && aiMurkEyeTargetValue(card) > 0);
+    const blocks = [[source], ...targets.map(target=>[target,source]),
+      ...targets.map(target=>[source,target]),
+      ...targets.flatMap(left=>targets.filter(right=>right.instanceId!==left.instanceId)
+        .map(right=>[left,source,right]))];
+    for (const block of blocks) {
+      const ids = new Set(block.map(card=>card.instanceId));
+      const remaining = rest.filter(card=>!ids.has(card.instanceId));
+      for (let gap = 0; gap <= remaining.length; gap += 1) {
+        const projected = [...remaining.slice(0, gap), ...block, ...remaining.slice(gap)];
+        const score = value(projected);
+        if (score > bestValue) { bestValue = score; best = projected; }
+      }
+    }
+    player.board = best;
+  }
+}
+
 function finishPlayerRecruit(state: GameState, player: PlayerState): void {
+  if (!player.isHuman) arrangeAiMurkEyeRecruitBoard(player);
   deferTriplesUntilNextRecruit(state, player);
   applyEndOfTurnEffects(state, player);
   applyEndOfTurnTrinkets(state, player);

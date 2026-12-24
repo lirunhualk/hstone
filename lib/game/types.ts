@@ -963,7 +963,8 @@ export type EndOfTurnEffect =
   | LeftmostTribeRepeatPerCardPlayedEffect
   | ApplyBloodGemToAllPerBonusKeywordEffect
   | GainUpgradingMagneticSatellitesEffect
-  | GiveStatsToLeftmostHandMinionEffect;
+  | GiveStatsToLeftmostHandMinionEffect
+  | { kind: "triggerBothAdjacentBattlecries" };
 
 export interface CardPurchaseMilestoneEffect {
   purchases: number;

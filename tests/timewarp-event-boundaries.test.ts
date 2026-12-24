@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_GOLDRINN_ID} from "../lib/game/s15-rotation-v73.ts";
 
-import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
+import { S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, type PlayableRosterVersion, getMinionDefinition } from "../lib/game/content.ts";
 import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { BattleSummary, BoardMinionInstance, GameState, MinionInstance, PlayerState, TavernSpellInstance } from "../lib/game/types.ts";
@@ -240,7 +240,7 @@ test("ghost Timewarp active Deathrattles and damage observers cannot write any p
   assert.deepEqual(next.players[3].board, ghostBoard);
   assert.deepEqual(next.pool, pool);
 });
-for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION] as const) {
+for (const version of [S15_V73_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION] as const) {
 for (const golden of [false, true]) {
   test(`${version} Goldrinn carries its Beast bonus through hand, purchase, generation and reload (${golden ? "golden" : "normal"})`, () => {
     let state = setup(0x34e0,version);
@@ -514,4 +514,32 @@ test("v81 golden Boom resolves a real deathrattle summon between separate openin
   assert.ok(death>=0&&summon>death);
   const generated=opening[summon].minion!.instanceId;
   assert.ok(opening.slice(summon+1).some(e=>e.type==="damage"&&e.actorInstanceId==="boom"&&e.targetInstanceId===generated&&e.amount===3));
+});
+
+test("v82 Murk-Eye retriggers actual neighboring Battlecries with separate golden, Brann and Drakkari pulses",()=>{
+  for(const golden of [false,true])for(const multipliers of [false,true]){
+    const state=setup(0x8211,S15_V82_ROSTER_VERSION);
+    state.activeTribes=["murloc","quilboar","elemental","dragon","beast"];
+    const source=minion("s15-BG22_403","murk",{golden});
+    const right=minion("BG20_100","gems");
+    const left=minion("BGS_116","refresh");
+    human(state).board=[minion("BGS_116","outside"),left,source,right];
+    if(multipliers)human(state).board.push(minion("BG_LOE_077","brann"),minion("BG26_ICC_901","drakkari"));
+    human(state).freeRefreshes=0;
+    state.players[1].board=[wall("enemy",{attack:0,health:1})];
+    const next=gameReducer(state,{type:"END_TURN"});
+    const perTarget=(golden?2:1)*(multipliers?4:1);
+    assert.equal(human(next).freeRefreshes,2*perTarget);
+    assert.equal(human(next).hand.filter(c=>c.kind==="bloodGem").length,Math.min(10,2*perTarget));
+    assert.equal(human(next).battlecriesTriggered,2*perTarget);
+  }
+});
+
+test("v82 edge Murk-Eye triggers one physical neighbor, and no missing neighbor or non-Battlecry",()=>{
+  const state=setup(0x8212,S15_V82_ROSTER_VERSION);
+  human(state).board=[minion("s15-BG22_403","murk"),minion("BGS_116","refresh"),minion("BGS_116","outside")];
+  human(state).freeRefreshes=0;
+  const next=gameReducer(state,{type:"END_TURN"});
+  assert.equal(human(next).freeRefreshes,2);
+  assert.equal(human(next).battlecriesTriggered,1);
 });

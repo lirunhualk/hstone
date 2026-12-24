@@ -986,3 +986,25 @@ test("v81 both opening cards are legally bought by baseline AI on a survivable b
     assert.ok(next.board.some(c=>c.instanceId==="v81-offer"&&c.definitionId===id));
   }
 });
+
+test("v82 actual AI recruits Murk-Eye and sets up both adjacent Battlecries before end turn",()=>{
+  const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+  player.board=[minion("BGS_116","refresh"), minion("BG20_100","gems"),minion("BG35_801","filler")];
+  player.shop=[minion("s15-BG22_403","murk-offer")];
+  const next=recruitWith(state,"late-game-v6");
+  assert.ok(next.board.some(c=>c.instanceId==="murk-offer"));
+  assert.equal(next.battlecriesTriggered,2);
+});
+
+test("v82 AI avoids setting up an automatic hero-damage Battlecry when safe alternatives are present",()=>{
+  const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;player.health=3;
+  player.board=[minion("vulgar-homunculus","harm"),minion("s15-BG22_403","murk"),
+    minion("BGS_116","refresh"),minion("BG20_100","gems")];
+  const next=recruitWith(state,"late-game-v6");
+  assert.equal(next.health,3);
+  assert.equal(next.battlecriesTriggered,2);
+  assert.equal(next.freeRefreshes,2);
+  assert.equal(next.hand.filter(c=>c.kind==="bloodGem").length,2);
+});
