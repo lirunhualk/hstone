@@ -8188,6 +8188,59 @@ type AiRecruitFlowTracker = {
   refreshes:Array<{currency:"gold"|"health";cost:number}>;
 };
 const aiRecruitFlowTrackers=new WeakMap<GameState,AiRecruitFlowTracker>();
+
+/** Optional, transaction-local observation; no policy work or retained state. */
+type CycleCard = {id:string;definitionId:string;kind:HandCardInstance["kind"];stats:number;
+  keywords:string;golden:boolean;attachments:number;counterState:string};
+type CycleSnapshot = {gold:number;maxGold:number;nextGold:number;freeRefreshes:number;health:number;armor:number;
+  battlecries:number;pending:boolean;board:CycleCard[];hand:CycleCard[];persistent:Record<string,number>};
+export interface AiPaidCycleTransaction {
+  index:number;parent:number|null;kind:"buy"|"play"|"sell";id:string;definitionId:string;tier:number;
+  origin:"direct"|"spell";currency:"gold"|"health"|null;cost:number;refund:number;
+  before:CycleSnapshot;after:CycleSnapshot;
+  visibleQuotes:Array<{id:string;definitionId:string;currency:"gold"|"health";cost:number;affordable:boolean}>;
+}
+type PaidCycleTracker={player:PlayerState;nextIndex:number;stack:number[];rows:AiPaidCycleTransaction[]};
+const aiPaidCycleTrackers=new WeakMap<GameState,PaidCycleTracker>();
+function cycleCard(card:HandCardInstance):CycleCard{
+  const basic={id:card.instanceId,definitionId:card.definitionId,kind:card.kind};
+  if(card.kind!=="minion")return {...basic,stats:0,keywords:"",golden:false,attachments:0,counterState:""};
+  return {...basic,stats:flowStats(card),keywords:["taunt","divineShield","reborn","windfury","stealth","resilient","poisonous","venomous","cleave"].filter(k=>card[k as keyof BoardMinionInstance]===true).join(","),
+    golden:card.golden,attachments:card.attachments.length,counterState:JSON.stringify(Object.entries(card.effectCounters??{}).sort(([a],[b])=>a<b?-1:a>b?1:0))};
+}
+function cycleSnapshot(state:GameState,player:PlayerState):CycleSnapshot{
+  return {gold:player.gold,maxGold:player.maxGold,nextGold:player.pendingNextTurnGold,freeRefreshes:player.freeRefreshes,
+    health:player.health,armor:player.armor,battlecries:player.battlecriesTriggered??0,pending:state.pendingInteraction!==null,
+    board:player.board.map(cycleCard),hand:player.hand.map(cycleCard),
+    persistent:{tavernAttack:player.tavernMinionAttackBonus,tavernHealth:player.tavernMinionHealthBonus,
+      spellAttack:player.tavernSpellAttackBonus,spellHealth:player.tavernSpellHealthBonus,
+      beetleAttack:player.beetleAttackBonus,beetleHealth:player.beetleHealthBonus,
+      elementalAttack:player.elementalGrantAttackBonus,elementalHealth:player.elementalGrantHealthBonus,
+      undeadAttack:player.undeadArmyAttackBonus,undeadHealth:player.undeadArmyHealthBonus,
+      beastAttack:player.beastArmyAttackBonus??0,beastHealth:player.beastArmyHealthBonus??0,
+      gemAttack:player.bloodGemAttack,gemHealth:player.bloodGemHealth,ballerAttack:player.ballerAttackBonus,
+      ballerHealth:player.ballerHealthBonus,backToBack:player.backToBackBonus,
+      nextBoardAttack:player.nextTurnBoardAttackBonus,nextBoardHealth:player.nextTurnBoardHealthBonus,
+      nextCombatAttack:player.nextCombatAttackBonus,nextCombatHealth:player.nextCombatHealthBonus,
+      nextCombatWinGold:player.nextCombatWinGold,nextCombatTieGold:player.nextCombatTieGold}};
+}
+function beginPaidCycleTransaction(state:GameState,player:PlayerState,kind:AiPaidCycleTransaction["kind"],
+ card:BoardMinionInstance,quote?:{currency:"gold"|"health";cost:number},origin:AiPaidCycleTransaction["origin"]="direct"){
+  const tracker=aiPaidCycleTrackers.get(state);
+  if(tracker?.player!==player)return undefined;
+  const index=tracker.nextIndex++,parent=tracker.stack.at(-1)??null,tier=player.tavernTier;
+  const before=cycleSnapshot(state,player);
+  const visibleQuotes=kind==="buy"?player.shop.flatMap((offer,i)=>{
+    const q=getMinionPurchaseQuote(state,player.id,i);
+    return q?[{id:offer.instanceId,definitionId:offer.definitionId,currency:q.currency,cost:q.cost,affordable:q.affordable}]:[];
+  }):[];
+  tracker.stack.push(index);
+  return (refund=0)=>{
+    if(tracker.stack.pop()!==index)throw Error("cycle transaction scope mismatch");
+    tracker.rows.push({index,parent,kind,id:card.instanceId,definitionId:card.definitionId,tier,
+      origin,currency:quote?.currency??null,cost:quote?.cost??0,refund,before,after:cycleSnapshot(state,player),visibleQuotes});
+  };
+}
 function flowRecurringSource(card:BoardMinionInstance):boolean{
   return minionEffectSources(card).some(component=>{
     const d=getMinionDefinition(component.definitionId);
@@ -13193,6 +13246,7 @@ function buyMinion(
   if (!quote?.affordable) {
     return false;
   }
+  const recordCycle=beginPaidCycleTransaction(state,player,"buy",player.shop[shopIndex],quote);
   const [minion] = player.shop.splice(shopIndex, 1);
   if (minion.effectCounters) {
     delete minion.effectCounters[DEMONIC_TAPESTRY_HEALTH_PRICE_COUNTER];
@@ -13286,6 +13340,7 @@ function buyMinion(
     releaseShop(state, player);
     fillShop(state, player, false);
   }
+  recordCycle?.();
   return true;
 }
 
@@ -13511,10 +13566,12 @@ function sellMinionTransaction(
   state: GameState,
   player: PlayerState,
   boardIndex: number,
+  cycleOrigin:AiPaidCycleTransaction["origin"]="direct",
 ): BoardMinionInstance | null {
   if (boardIndex < 0 || boardIndex >= player.board.length) {
     return null;
   }
+  const recordCycle=beginPaidCycleTransaction(state,player,"sell",player.board[boardIndex],undefined,cycleOrigin);
   const [minion] = player.board.splice(boardIndex, 1);
   const tracked=trackedAiMinionResource(state,player,minion.instanceId);
   if(tracked)tracked.sold=true;
@@ -13618,6 +13675,7 @@ function sellMinionTransaction(
     // TODO: active UI - swap a non-golden friendly with random tavern minion
   }
   applyAfterMinionSoldTrinkets(state, player);
+  if(recordCycle){const blocked=state.lobbySystemsEnabled&&state.systemEventId&&getSystemEventDefinition(state.systemEventId).effect==="refundTrick";recordCycle(blocked?0:sellValue);}
   return minion;
 }
 
@@ -14302,6 +14360,7 @@ function playMinion(
   ) {
     return false;
   }
+  const recordCycle=beginPaidCycleTransaction(state,player,"play",card);
   const [removed] = player.hand.splice(handIndex, 1);
   if (removed.kind !== "minion") {
     throw new Error("PLAY_MINION removed a non-minion hand card");
@@ -14381,6 +14440,7 @@ function playMinion(
     reconcileConditionalMinion(minion);
     refreshDynamicMinionDescription(minion, player);
   }
+  recordCycle?.();
   return true;
 }
 
@@ -17965,7 +18025,7 @@ function applyTavernSpellEffect(
       const boardIndex = player.board.findIndex(
         (minion) => minion.instanceId === target.instanceId,
       );
-      const sold = sellMinionTransaction(state, player, boardIndex);
+      const sold = sellMinionTransaction(state, player, boardIndex,"spell");
       const leftmostElemental = player.board.find((minion) =>
         minionHasTribe(minion, "elemental"),
       );
@@ -18391,7 +18451,7 @@ function applyTavernSpellEffect(
         const sold = sellMinionTransaction(
           state,
           player,
-          boardIndex,
+          boardIndex,"spell",
         );
         if (sold && player.board.length > 0) {
           const recipient =
@@ -41469,6 +41529,8 @@ export interface AiRecruitFlowRow {
   goldSpend:Record<AiRecruitGoldCategory,number>;
   purchases:RecruitCardPurchase[]; sales:AiRecruitFlowTracker["sales"]; refreshes:AiRecruitFlowTracker["refreshes"];
   stop:AiRecruitStopDiagnostic;
+  cycleTransactions?:AiPaidCycleTransaction[];
+  cycleEndHandIds?:string[];
   visible:{goldMinions:number;certifiedMinions:number;goldSpells:number;upgradeGoldAndTier:boolean};
 }
 function flowSnapshot(player:PlayerState):AiRecruitFlowSnapshot{
@@ -41480,7 +41542,7 @@ function flowSnapshot(player:PlayerState):AiRecruitFlowSnapshot{
  * Stat proxy subtracts explicit temporary stats, not every dynamic aura.
  * Category spend is charged Gold; purchase/refresh quotes are separate.
  * No clone probes, hidden RNG, next combat, or policy callbacks are used. */
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void):GameState{
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(next.phase==="recruit"){
@@ -41489,6 +41551,8 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
       const before=flowSnapshot(player);
       let stop:AiRecruitStopDiagnostic|undefined;
       aiRecruitFlowTrackers.set(current,tracked);
+      const cycle:PaidCycleTracker={player,nextIndex:0,stack:[],rows:[]};
+      if(trackPaidCycle)aiPaidCycleTrackers.set(current,cycle);
       try{
         runAiRecruit(current,player,row=>{stop=row;});
         const afterActions=flowSnapshot(player);
@@ -41507,8 +41571,9 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
           goldSpend:{...tracked.gold},purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
-          refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible});
-      }finally{aiRecruitFlowTrackers.delete(current);}
+          refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{})});
+        if(cycle.stack.length)throw Error("unclosed paid cycle transaction");
+      }finally{aiRecruitFlowTrackers.delete(current);aiPaidCycleTrackers.delete(current);}
     });
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");

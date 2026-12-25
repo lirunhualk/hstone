@@ -1,0 +1,275 @@
+{
+  "protocol": "paid-cycle-value-v1-gap-posthoc",
+  "sourceRawSha256": "b751b9d23bc2658428616efd98823fb17338c9c369e4dd29aa49df1f33eda150",
+  "scope": "Posthoc descriptive, only preregistered 15 no-tracked-signal negative-gold windows. Compare actual hand physical IDs present at sale-before but absent play-after, identify minions, join actual combat initial IDs and original buy-time other gold affordable quote IDs. No hidden info, no replay, no policy/counterfactual conclusion; new hand IDs may come from generation, refresh, purchase or return. Index gap counts only tracked transaction kinds.",
+  "counts": {
+    "newHandMinion": 15,
+    "newHandMinionSameIdInNextCombat": 14,
+    "newHandMinionWasVisibleAffordableAtBuy": 1,
+    "visibleAffordableAndNextCombat": 1,
+    "buyBoardFull": 14,
+    "netLocalGold": -29,
+    "sourceStatsChangedBetween": 2,
+    "trackedActionGap2": 12,
+    "trackedActionGap8": 2,
+    "trackedActionGap1": 1
+  },
+  "rows": [
+    {
+      "seed": 101431256,
+      "seat": "player-3",
+      "round": 19,
+      "id": "minion-1596",
+      "definitionId": "frostlamp-ember-mechanic",
+      "buyBoardSize": 6,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1616"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-1616"
+      ]
+    },
+    {
+      "seed": 101430344,
+      "seat": "player-4",
+      "round": 11,
+      "id": "minion-873",
+      "definitionId": "s15-BG35_602",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-900"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-900"
+      ]
+    },
+    {
+      "seed": 101430344,
+      "seat": "player-1",
+      "round": 17,
+      "id": "minion-1309",
+      "definitionId": "s15-BG31_871",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1370"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-1370"
+      ]
+    },
+    {
+      "seed": 101431315,
+      "seat": "player-4",
+      "round": 13,
+      "id": "minion-1289",
+      "definitionId": "frostlamp-night-navigator",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1288"
+      ],
+      "sameIdVisibleAffordableAtBuy": [
+        "minion-1288"
+      ],
+      "sameIdCombatInitial": [
+        "minion-1288"
+      ]
+    },
+    {
+      "seed": 101430910,
+      "seat": "player-1",
+      "round": 13,
+      "id": "minion-1050",
+      "definitionId": "s15-BGS_121",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1210"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-1210"
+      ]
+    },
+    {
+      "seed": 101430547,
+      "seat": "player-4",
+      "round": 12,
+      "id": "minion-1261",
+      "definitionId": "BG_DAL_775",
+      "buyBoardSize": 7,
+      "netLocalGold": -1,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1267"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-1267"
+      ]
+    },
+    {
+      "seed": 101431451,
+      "seat": "player-3",
+      "round": 11,
+      "id": "minion-1103",
+      "definitionId": "s15-BG37_182",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1109"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-1109"
+      ]
+    },
+    {
+      "seed": 101431451,
+      "seat": "player-2",
+      "round": 12,
+      "id": "minion-1141",
+      "definitionId": "BG35_342",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1191"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-1191"
+      ]
+    },
+    {
+      "seed": 101430725,
+      "seat": "player-3",
+      "round": 11,
+      "id": "minion-1071",
+      "definitionId": "BG34_694",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1076"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-1076"
+      ]
+    },
+    {
+      "seed": 101431048,
+      "seat": "player-5",
+      "round": 15,
+      "id": "minion-1208",
+      "definitionId": "s15-BG36_762",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1221"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": []
+    },
+    {
+      "seed": 101431909,
+      "seat": "player-5",
+      "round": 10,
+      "id": "minion-701",
+      "definitionId": "BG35_814",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 8,
+      "newOtherHandMinionIds": [
+        "minion-818"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-818"
+      ]
+    },
+    {
+      "seed": 101431118,
+      "seat": "player-4",
+      "round": 14,
+      "id": "minion-1367",
+      "definitionId": "s15-BG35_431",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1379"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-1379"
+      ]
+    },
+    {
+      "seed": 101431849,
+      "seat": "player-7",
+      "round": 9,
+      "id": "minion-901",
+      "definitionId": "s15-BG37_012",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 8,
+      "newOtherHandMinionIds": [
+        "minion-941"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-941"
+      ]
+    },
+    {
+      "seed": 101430257,
+      "seat": "player-2",
+      "round": 9,
+      "id": "minion-576",
+      "definitionId": "BGS_126",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 1,
+      "newOtherHandMinionIds": [
+        "minion-642"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-642"
+      ]
+    },
+    {
+      "seed": 101430257,
+      "seat": "player-5",
+      "round": 18,
+      "id": "minion-1340",
+      "definitionId": "BG25_010",
+      "buyBoardSize": 7,
+      "netLocalGold": -2,
+      "trackedIndexGap": 2,
+      "newOtherHandMinionIds": [
+        "minion-1349",
+        "minion-1352"
+      ],
+      "sameIdVisibleAffordableAtBuy": [],
+      "sameIdCombatInitial": [
+        "minion-1352"
+      ]
+    }
+  ]
+}

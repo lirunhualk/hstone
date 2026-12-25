@@ -1,0 +1,19 @@
+{
+  "protocol": "actual-paid-cycle-value-v1",
+  "parentCommit": "24a5a81858582e1a0866d154c3b1a7de60f83593",
+  "parentTree": "9eea41c301550b6fdb9e49f59af9987845f10dbb",
+  "roster": "battlegrounds-36.0.3-247416-s15-mix-v114",
+  "formalAI": "late-game-v6-slot-tier",
+  "engineSha256": "3e0307583a6a883e9423202b0affc42c186cb8003b7c0a89fe2e0abc2b8abf34",
+  "scriptSha256": "060e954a548bfc934925cbf235fc9035823a51da26a16389a38b40f701726dc3",
+  "initialization": {
+    "start": 101430001,
+    "size": 2000,
+    "candidates": 256,
+    "select": 24,
+    "salt": "paid-cycle-value-v1-v114"
+  },
+  "scope": "seven physical AI seats, actual natural games; positive gold purchase from round>=9 tier>=4 with paired non-ghost next battle, original physical ID sold in same recruit; direct ordered buy/play/sale only, spell/nested/pending/missing play separately. Actual buy and sale identities/quote/refund cross-checked from independent existing recruit-flow entries. Full phase state independently same as uninstrumented recruit-flow, first game also plain production. End-of-recruit physical board/hand and combat initial identities recorded.",
+  "metrics": "Sum local gold deltas across three real transaction boundaries, separately actual refund and net beyond purchase/refund; selected persistent counters, hand/board new IDs and same-ID displayed stat changes minus explicit temporary stats, keyword/attachments/counter changes, battlecry count. Exclude unrelated between-action changes; normal sale ends before outer gold-threshold hook and spells transfer effects after low-level sale, so mark spell sales separate. New IDs observed immediately / end / fight; not descendants or cash equivalents. Other affordable visible quotes not proof of legal or better alternative; no unobserved future or simulated oracle. Raw capture archives actual cycles and per-recruit independently verified full action counts plus transaction hashes; does not retain every noncycle snapshot.",
+  "gate": "Potential follow-up diagnostic if negative local gold, no positive tracked signal, no unvalued counter or battlecry signal, another visible affordable gold quote, >=20 distinct seed/seat/round windows across all 7 seats; no claim of waste or causal gain even if all conditions met. No AI candidate or promotion. Seed envelope retired after first execution, no reruns."
+}
