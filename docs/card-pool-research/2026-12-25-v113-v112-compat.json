@@ -1,0 +1,77 @@
+{
+  "baseCommit": "a2d464eb6db85abe94512bcb9f6c2ee953963d8b",
+  "seedStart": 101340001,
+  "seedEnd": 101340006,
+  "before": {
+    "sha256": "87de928c729b8b09d83958813a8196744fdd073b4ce55611e51cb0b9519bad0d",
+    "games": [
+      {
+        "seed": 101340001,
+        "phases": 38,
+        "sha256": "a0e9f0b85be0db1a1e65461e5fd506c636d6d5a2a4ee58df260e615082fed4d1"
+      },
+      {
+        "seed": 101340002,
+        "phases": 34,
+        "sha256": "47b5fe0440d153f4fd5b8b677a7f788458c49c6bb5dab6cc1a48f4fa37c601c3"
+      },
+      {
+        "seed": 101340003,
+        "phases": 42,
+        "sha256": "fa7950b93092bed782093c01b6ba2d13344d7c084d17b96430a1864bc0d95003"
+      },
+      {
+        "seed": 101340004,
+        "phases": 36,
+        "sha256": "d0e9706ddbe2fa2cec9cad9d17654a10328f7f3cbe3b5027e1565c99271b41eb"
+      },
+      {
+        "seed": 101340005,
+        "phases": 30,
+        "sha256": "f3db6521a5d12a749a80f38aa0e0c92d039cbb9687bc4a62743ca68e56821059"
+      },
+      {
+        "seed": 101340006,
+        "phases": 36,
+        "sha256": "c8e6d804a7e7e2c75e24851df957e50889916da63ccc6036db106c0c631f421c"
+      }
+    ]
+  },
+  "after": {
+    "sha256": "87de928c729b8b09d83958813a8196744fdd073b4ce55611e51cb0b9519bad0d",
+    "games": [
+      {
+        "seed": 101340001,
+        "phases": 38,
+        "sha256": "a0e9f0b85be0db1a1e65461e5fd506c636d6d5a2a4ee58df260e615082fed4d1"
+      },
+      {
+        "seed": 101340002,
+        "phases": 34,
+        "sha256": "47b5fe0440d153f4fd5b8b677a7f788458c49c6bb5dab6cc1a48f4fa37c601c3"
+      },
+      {
+        "seed": 101340003,
+        "phases": 42,
+        "sha256": "fa7950b93092bed782093c01b6ba2d13344d7c084d17b96430a1864bc0d95003"
+      },
+      {
+        "seed": 101340004,
+        "phases": 36,
+        "sha256": "d0e9706ddbe2fa2cec9cad9d17654a10328f7f3cbe3b5027e1565c99271b41eb"
+      },
+      {
+        "seed": 101340005,
+        "phases": 30,
+        "sha256": "f3db6521a5d12a749a80f38aa0e0c92d039cbb9687bc4a62743ca68e56821059"
+      },
+      {
+        "seed": 101340006,
+        "phases": 36,
+        "sha256": "c8e6d804a7e7e2c75e24851df957e50889916da63ccc6036db106c0c631f421c"
+      }
+    ]
+  },
+  "byteIdenticalPhaseSequences": true,
+  "purpose": "Historical v112 compatibility only, not an AI strength evaluation."
+}

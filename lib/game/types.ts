@@ -1683,6 +1683,8 @@ export type TavernSpellEffect =
   | "fortify"
   | "pointyArrow"
   | "weaponsForge"
+  | "invocationEarth"
+  | "invocationWater"
   | "recruitTrainee"
   | "gainOneGold"
   | "tavernDishBanana"
