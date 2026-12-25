@@ -7,7 +7,7 @@ import test from "node:test";
 
 import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, S15_V75_ROSTER_VERSION, S15_V76_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
-import { createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
+import { advanceHeadlessGame,advanceHeadlessGameWithMissionEconomyDiagnostics,type AiMissionEconomyRow,createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
 import {
   FROSTLAMP_MINION_DEFINITIONS,
   FROSTLAMP_KINDLING_SPELL_ID,
@@ -31,6 +31,7 @@ import { S15_LEVIATHAN_ID, S15_EVOKER_ID } from "../lib/game/s15-rotation-v68.ts
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import { recruitGoldCapacity } from "../lib/game/gold.ts";
 import type { GameState } from "../lib/game/types.ts";
+import { summarizeMissionEconomy,type MissionGameRecord } from "../scripts/diagnose-ai-mission-economy.ts";
 
 const PASS_QUARTERMASTER_ID = "frostlamp-pass-quartermaster";
 const EMBER_MECHANIC_ID = "frostlamp-ember-mechanic";
@@ -3938,4 +3939,41 @@ test("v110 AI buys a visible Cannoneer before spending the exact held Attack buf
     assert.equal(after.players[1].maxGold,max,guard+JSON.stringify(after.players[1].board.map(c=>[c.definitionId,c.attack,c.effectCounters])));
     assert.ok(!after.players[1].board.some(c=>c.definitionId===V110_CANNONEER&&c.effectCounters?.missionCompleted===1));
   }
+});
+
+test("mission economy observer separates actual reward, immediate elimination and next surviving allocation",()=>{
+  function fixture(lethal:boolean):MissionGameRecord{
+    let state=missionState();const missionId=missionSource(state).instanceId;
+    state=castMissionSpell(state,"tavern-spell-pointy-arrow",missionId);
+    state=castMissionSpell(state,"tavern-spell-tavern-dish-banana",missionId);
+    isolateMissionFight(state);const p0=state.players[0],p1=state.players[1];
+    // Transfer the actual purchased, buffed body into the focal AI test seat;
+    // other seat is the standard controlled large opponent from isolate.
+    [p0.board,p1.board]=[p1.board,p0.board];
+    for(const p of state.players){p.isHuman=false;p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.heroPowerId=null;p.trinketIds=[];}
+    p1.health=lethal?1:40;p1.armor=0;state.round=5;state.pendingInteraction=null;
+    const rows:AiMissionEconomyRow[]=[],eliminations:MissionGameRecord["eliminations"]=[];
+    function step(){
+      const before=state,observed=advanceHeadlessGameWithMissionEconomyDiagnostics(state,r=>rows.push(r));
+      assert.deepEqual(observed,advanceHeadlessGame(state));
+      for(const p of before.players)if(p.alive&&!observed.players.find(q=>q.id===p.id)?.alive)eliminations.push({seat:p.id,round:before.round});
+      state=observed;
+    }
+    step();assert.ok(rows.some(r=>r.kind==="recruit"&&r.seat==="player-1"&&r.rewards.some(a=>a.id===missionId&&a.maxGold===1&&a.gold===0)));
+    assert.equal(state.players[1].alive,!lethal);
+    if(state.phase==="combat")step();
+    if(!lethal){assert.ok(rows.some(r=>r.kind==="allocation"&&r.seat==="player-1"&&r.capacity===9&&r.baseGold===8&&r.maxGold===11));assert.equal(state.phase,"recruit");step();}
+    else assert.ok(!rows.some(r=>r.kind==="allocation"&&r.seat==="player-1"));
+    return {seed:lethal?1:2,phaseCount:lethal?2:3,trajectorySha256:"a".repeat(64),rows:rows.filter(r=>r.seat!=="player-0"),eliminations,placements:state.players.map(p=>p.placement??null)};
+  }
+  const lethal=fixture(true),survivor=fixture(false);
+  const report=summarizeMissionEconomy([lethal,survivor]);
+  assert.equal(report.total.uniqueRewards,2);assert.equal(report.total.rewardCap,2);
+  assert.equal(report.total.immediateEliminatedRewards,1);assert.equal(report.total.unallocatedRewards,1);
+  assert.equal(report.total.capacityOpportunity,1);assert.equal(report.total.laterRecruitCount,1);
+  assert.ok(report.total.laterRecruitGoldSpent>=0);assert.equal(report.candidateScreenEligible,false);
+  const broken=structuredClone(survivor);const allocation=broken.rows.find(row=>row.kind==="allocation");assert.ok(allocation?.kind==="allocation");allocation.allocated+=1;
+  assert.throws(()=>summarizeMissionEconomy([broken]),/allocation identity mismatch/);
+  const duplicate=structuredClone(lethal),rewardRow=duplicate.rows.find(r=>r.kind==="recruit"&&r.rewards.length>0);assert.ok(rewardRow?.kind==="recruit");rewardRow.rewards.push({...rewardRow.rewards[0]});
+  assert.throws(()=>summarizeMissionEconomy([duplicate]),/duplicate or invalid physical reward/);
 });

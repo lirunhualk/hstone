@@ -154,7 +154,7 @@ import {
   hasAiResidualPolicyOverride,
   resolveAiResidualMacroChoice,
 } from "./ai-residual-policy.ts";
-import { recruitGoldCapacity } from "./gold.ts";
+import { baseRecruitGoldForRound, recruitGoldCapacity } from "./gold.ts";
 import {
   aiCompositionMarginalValue,
   aiCompositionOnPlayValue,
@@ -22787,12 +22787,10 @@ function playBestAiBloodGem(
     ?bestAiFriendlyTribeSpellTarget(player,originalTarget,candidates):originalTarget;
   const target=keywordTargets.length===0&&usefulRoogugs.length===0&&!gem.bonusKeyword
     ?bestAiMissionBuffTarget(player,regularTarget,candidates,Math.max(0,player.bloodGemAttack)):regularTarget;
-  return castBloodGem(
-    state,
-    player,
-    gem.instanceId,
-    target.instanceId,
-  );
+  const missionObservation=beginMissionBuffObservation(state,player,gem.instanceId,gem.definitionId,regularTarget,target);
+  const cast=castBloodGem(state,player,gem.instanceId,target.instanceId);
+  missionObservation?.(cast);
+  return cast;
 }
 
 /** Own-seat spellcraft targeting observation after a successful real cast.
@@ -23078,7 +23076,9 @@ function playBestAiTavernSpell(
           chosenShop:chosen.shop,chosenNeutral:target.tribes.length===0||target.tribes.every(tribe=>tribe==="neutral"),
         });
       }
+      const missionObservation=beginMissionBuffObservation(state,player,spell.instanceId,spell.definitionId,regularTarget,target);
       const cast=castWithTavernConversionObservation(state,player,spell,definition,target,targets);
+      missionObservation?.(cast);
       if(cast&&observation)observeBlessing?.(observation);
       return cast;
     }
@@ -25916,7 +25916,12 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   let actions = 0;
   let upgradedThisTurn = false;
   const missionOffer=findAiMissionBeforeHeldBuffs(state,player);
-  if(missionOffer>=0&&buyTracked(missionOffer))actions+=1;
+  if(missionOffer>=0){
+    const observeMission=beginMissionCommitmentObservation(state,player,missionOffer);
+    const bought=buyTracked(missionOffer);
+    observeMission?.(bought);
+    if(bought)actions+=1;
+  }
   playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
   actions += sellAiMaturePatientScouts(state, player);
   actions += sellAiLossBonusMinions(state, player);
@@ -40328,6 +40333,10 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
     if (carryoverActive && carriedGold >= 5) {
       player.gold += 1;
     }
+    const missionAllocation=aiMissionAllocationObservers.get(state);
+    if(missionAllocation)missionAllocation({kind:"allocation",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,
+      maxGold:player.maxGold,baseGold:baseRecruitGoldForRound(state),capacity:recruitGoldCapacity(state,player),
+      pendingGold:player.pendingNextTurnGold,carriedGold, carryoverBonus:carryoverActive&&carriedGold>=5?1:0,allocated:player.gold});
     player.systemEventCounters.savedGold = carriedGold;
     player.pendingNextTurnGold = 0;
     if (grantKindling) {
@@ -41431,6 +41440,100 @@ export function advanceHeadlessGameWithEndTurnSourceDiagnostics(state:GameState,
  * rejections and enqueues are separate; a queued card may later be added.
  * Does not count unobserved effects or invent a random reward. */
 type HandCapacityGrant={stage:string;path:string;result:"added"|"blocked"|"queued";kind:string;definitionId:string;count:number;handSize:number;sourceId?:string};
+
+/** Observational economy ledger for the existing Attack Mission, not a policy.
+ * Distinguishes real physical acquisitions, buff casts, reward settlement,
+ * start-turn allocation, and actual category spend. All records are detached. */
+export interface AiMissionEntitySnapshot {
+  id:string;zone:"shop"|"board"|"hand";attack:number;golden:boolean;completed:boolean;
+}
+export interface AiMissionCommitment {
+  id:string;attack:number;golden:boolean;heldAttackBudget:number;cost:number;goldBefore:number;
+  healthWithArmor:number;boardSize:number;committed:boolean;
+}
+export interface AiMissionBuff {
+  spellId:string;definitionId:string;targetId:string;regularTargetId:string;redirected:boolean;
+  attackBefore:number;attackAfter:number|null;zoneBefore:"board"|"shop";
+}
+export interface AiMissionRecruitRow {
+  kind:"recruit";seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];round:number;
+  before:AiMissionEntitySnapshot[];afterActions:AiMissionEntitySnapshot[];afterEndTurn:AiMissionEntitySnapshot[];
+  beforeGold:number;afterActionsGold:number;afterEndGold:number;beforeMaxGold:number;afterMaxGold:number;
+  beforeGoldSpent:number;afterGoldSpent:number;goldSpend:Record<AiRecruitGoldCategory,number>;
+  purchases:RecruitCardPurchase[];commitments:AiMissionCommitment[];buffs:AiMissionBuff[];
+  rewards:Array<{id:string;golden:boolean;maxGold:number;gold:number;triggerCount:number}>;
+}
+export interface AiMissionAllocationRow {
+  kind:"allocation";seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];round:number;
+  maxGold:number;baseGold:number;capacity:number;pendingGold:number;carriedGold:number;carryoverBonus:number;allocated:number;
+}
+export type AiMissionEconomyRow=AiMissionRecruitRow|AiMissionAllocationRow;
+const aiMissionRecruitTrackers=new WeakMap<GameState,{player:PlayerState;commitments:AiMissionCommitment[];buffs:AiMissionBuff[]}>();
+const aiMissionAllocationObservers=new WeakMap<GameState,(row:AiMissionAllocationRow)=>void>();
+function missionEntitySnapshot(player:PlayerState):AiMissionEntitySnapshot[]{
+  return (["shop","board","hand"] as const).flatMap(zone=>player[zone].flatMap(card=>{
+    if(card.kind!=="minion"||!getMinionDefinition(card.definitionId).mission)return [];
+    return [{id:card.instanceId,zone,attack:card.attack,golden:card.golden,completed:effectCounter(card,MISSION_COMPLETED_COUNTER,0)===1}];
+  }));
+}
+function beginMissionCommitmentObservation(state:GameState,player:PlayerState,index:number):((bought:boolean)=>void)|undefined {
+  const tracker=aiMissionRecruitTrackers.get(state);
+  if(tracker?.player!==player)return undefined;
+  const offer=player.shop[index],quote=getMinionPurchaseQuote(state,player.id,index);
+  if(!offer||!quote||quote.currency!=="gold")throw Error("mission commitment lacks a real gold quote");
+  const record={id:offer.instanceId,attack:offer.attack,golden:offer.golden,heldAttackBudget:heldMissionAttackBudget(player),
+    cost:quote.cost,goldBefore:player.gold,healthWithArmor:player.health+player.armor,boardSize:player.board.length};
+  return bought=>tracker.commitments.push({...record,committed:bought});
+}
+function beginMissionBuffObservation(state:GameState,player:PlayerState,spellId:string,definitionId:string,
+  regular:BoardMinionInstance,target:BoardMinionInstance):((cast:boolean)=>void)|undefined {
+  const tracker=aiMissionRecruitTrackers.get(state);
+  if(tracker?.player!==player||!getMinionDefinition(target.definitionId).mission)return undefined;
+  const record={spellId,definitionId,targetId:target.instanceId,regularTargetId:regular.instanceId,
+    redirected:target.instanceId!==regular.instanceId,attackBefore:target.attack,
+    zoneBefore:player.board.includes(target)?"board" as const:"shop" as const};
+  return cast=>{
+    if(!cast)return;
+    const after=[...player.board,...player.shop].find(c=>c.instanceId===record.targetId);
+    tracker.buffs.push({...record,attackAfter:after?.attack??null});
+  };
+}
+export function advanceHeadlessGameWithMissionEconomyDiagnostics(state:GameState,observe:(row:AiMissionEconomyRow)=>void):GameState {
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      const tracked:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[]};
+      const missionTracker={player,commitments:[] as AiMissionCommitment[],buffs:[] as AiMissionBuff[]};
+      const before=missionEntitySnapshot(player),beforeGold=player.gold,beforeMaxGold=player.maxGold,beforeGoldSpent=player.goldSpentThisTurn;
+      aiRecruitFlowTrackers.set(current,tracked);aiMissionRecruitTrackers.set(current,missionTracker);
+      try{
+        runAiRecruit(current,player);
+        const afterActions=missionEntitySnapshot(player),afterActionsGold=player.gold;
+        const beforeEnd=endTurnSnapshot(player),events:AiEndTurnSourceEvent[]=[];
+        aiEndTurnSourceTrackers.set(current,{player,events,captureVisibleGrowth:false});
+        try{finishPlayerRecruit(current,player);}finally{aiEndTurnSourceTrackers.delete(current);}
+        const afterEnd=endTurnSnapshot(player),sum=(f:(e:AiEndTurnSourceEvent)=>number)=>events.reduce((n,e)=>n+f(e),0);
+        if(sum(e=>e.maxGold)!==afterEnd.maxGold-beforeEnd.maxGold||sum(e=>e.gold)!==afterEnd.gold-beforeEnd.gold)
+          throw Error("unattributed mission economy end-turn delta");
+        const rewards=events.filter(e=>e.mechanic==="mission").map(e=>{
+          if(!e.hostId||e.hostId!==e.sourceId||e.maxGold!==(e.golden?2:1)||e.gold!==0||e.triggerCount!==1)throw Error("invalid physical mission reward");
+          return {id:e.hostId,golden:e.golden,maxGold:e.maxGold,gold:e.gold,triggerCount:e.triggerCount};
+        });
+        observe({kind:"recruit",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,
+          afterEndTurn:missionEntitySnapshot(player),beforeGold,afterActionsGold,afterEndGold:player.gold,beforeMaxGold,afterMaxGold:player.maxGold,
+          beforeGoldSpent,afterGoldSpent:player.goldSpentThisTurn,goldSpend:{...tracked.gold},
+          purchases:tracked.freshPurchases.filter(p=>p.kind==="minion"&&getMinionDefinition(p.definitionId).mission).map(p=>({...p})),
+          commitments:missionTracker.commitments.map(c=>({...c})),buffs:missionTracker.buffs.map(b=>({...b})),rewards});
+      }finally{aiMissionRecruitTrackers.delete(current);aiRecruitFlowTrackers.delete(current);}
+    });
+  }else if(next.phase==="combat"){
+    aiMissionAllocationObservers.set(next,observe);
+    try{beginNextRecruit(next);}finally{aiMissionAllocationObservers.delete(next);}
+  }
+  assertHeadlessInvariant(next,"output");return next;
+}
+
 type HandCapacityChoice={action:string;sourceId:string|null;definitionId:string|null;handSize:number;boardSize:number;gold:number;heldRepairJobTargets:number;sourceGolden:boolean};
 type HandCapacitySnapshot={
   gold:number;boardSize:number;hand:Array<{id:string;definitionId:string;kind:string;state:string;golden:boolean}>;

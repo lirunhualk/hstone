@@ -1,0 +1,337 @@
+{
+  "protocol": "mission-economy-v1-archive-index",
+  "baseCommit": "9d88922b057394632be235f5958ac0d5581b3912",
+  "baseTree": "f00a34c8d3164008a9a9b178f5a8b8400bbb2312",
+  "protocolSha256": "c7fb1fcf3ec6c64aab2ddabe0dbb63354bbb542fb48c4e3ec519b7db0a6e4952",
+  "manifestSha256": "be27107ed4f414d55a79a2c91c4c3c2e8db08df6666b364c6a2f58ce0b3047e3",
+  "rawSha256": "8d9e07860922be6d51fe61d673a7bdacb60aeb76845b20be6f31170105d40830",
+  "gzipSha256": "95a15f85163d3a87365139108a5a166e26a2c1be48da41a182bb2b5da49d479e",
+  "rawBytes": 1363019,
+  "archive": "2026-12-25-mission-economy-v1-raw.json.gz",
+  "source": {
+    "../lib/game/engine.ts": "ecc19a6ca00c6b2e001a40c0791ca93e965aa2c79ae2c1b4a83e16cb4b619073",
+    "../lib/game/gold.ts": "f920053778b7ecbc9bb158c5988471f134115da3f9919823e22c4243da8e18e7",
+    "./diagnose-ai-mission-economy.ts": "53c75bb60c909a4b79ff695a04634374cb79604bb31ef49ad5317d6c693295bf",
+    "./verify-balanced-seed-manifest.ts": "c81f7077ebfc18df2cd5ec627ac6fcd73fbd5647af1c9d1c1f4104fe37ce8b7b"
+  },
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v110",
+    "poolHash": "c259b07c6b4173e8d8d263cb8bcf192f679647c519febb1ec799e209bcfb33a6",
+    "initialHealth": 40
+  },
+  "completeGames": 24,
+  "phases": 882,
+  "phaseDigests": [
+    {
+      "seed": 101280350,
+      "phaseCount": 34,
+      "trajectorySha256": "598ffc50d5e59ca82e41a6bb4ae97e325e0b07b2089eb6b0660ce66f62a8a7a6"
+    },
+    {
+      "seed": 101280002,
+      "phaseCount": 38,
+      "trajectorySha256": "4b3234cce4e6ff8fc7cf4c63a37356ac94091ba947e3a6b491d2a1102fdfa16a"
+    },
+    {
+      "seed": 101280864,
+      "phaseCount": 34,
+      "trajectorySha256": "dd5fd3adb09273687ea09886089184191c42c2e1c83ff8df42cd17f489e9d6f1"
+    },
+    {
+      "seed": 101280259,
+      "phaseCount": 36,
+      "trajectorySha256": "7222e37401a8e15d59600407d38584d955c3ec38cec9af95bc336d1f80e964c3"
+    },
+    {
+      "seed": 101281021,
+      "phaseCount": 32,
+      "trajectorySha256": "66041c11e3540f29a4372714242914e337bd9f7383e194257f87a51c46a6843e"
+    },
+    {
+      "seed": 101280574,
+      "phaseCount": 36,
+      "trajectorySha256": "803ecf7a3c40416f5f076f2c7bca1e3e4519db49ffe53a899fbd0034a47990b1"
+    },
+    {
+      "seed": 101280840,
+      "phaseCount": 40,
+      "trajectorySha256": "ace0cfdb657859401317672329f3d3d43732a7c01e7f897bd485f3f689d128b8"
+    },
+    {
+      "seed": 101280912,
+      "phaseCount": 34,
+      "trajectorySha256": "a5a974d717499c7f1295c5aa05e50e5df928c89acc94a231146723a23cebc45c"
+    },
+    {
+      "seed": 101280630,
+      "phaseCount": 38,
+      "trajectorySha256": "8db036927e5c66c1b53c88c010450542c7b3d2763d73becc2da1e1f09ff06597"
+    },
+    {
+      "seed": 101281821,
+      "phaseCount": 38,
+      "trajectorySha256": "6f423f9a188029dcb1b8b9196f1ef42c1a00432544c8a4908e2ae5332fa68270"
+    },
+    {
+      "seed": 101280647,
+      "phaseCount": 34,
+      "trajectorySha256": "d9949cd50aa8a50cd8151c30b2efdc445553c89019236aec24c6d40953d99619"
+    },
+    {
+      "seed": 101281942,
+      "phaseCount": 34,
+      "trajectorySha256": "d41609df1d5ce117dc8c0658472c1e70f56c3cf164fbbe6f8a784a92ebdc4383"
+    },
+    {
+      "seed": 101281373,
+      "phaseCount": 40,
+      "trajectorySha256": "e14a20a46a5343e477798ed93074e9b92db5afa5ea4caaf222d1684e9ad7bf8b"
+    },
+    {
+      "seed": 101281858,
+      "phaseCount": 38,
+      "trajectorySha256": "707672391010b7da3be22b35d44b10f1d43ca0b004ca197aaf6688d0eb26c223"
+    },
+    {
+      "seed": 101280125,
+      "phaseCount": 32,
+      "trajectorySha256": "23778f25c7c068f41e62bc644f3f90d30ca7eb41193d8eadc34a9fd093f0dfd4"
+    },
+    {
+      "seed": 101281267,
+      "phaseCount": 36,
+      "trajectorySha256": "c772a67f22b38adfd737d810a0f37d111e17d970c5690124d500ff8aa715a8ca"
+    },
+    {
+      "seed": 101281895,
+      "phaseCount": 48,
+      "trajectorySha256": "ca437d39aa748bcfe7a436165aee7e2c5d7e9ceb76def73fe369dd719f630715"
+    },
+    {
+      "seed": 101281893,
+      "phaseCount": 42,
+      "trajectorySha256": "1a0292c821f21a1f25482be7ed0dd8a25b45c961460536d77b78536a43f82579"
+    },
+    {
+      "seed": 101280577,
+      "phaseCount": 32,
+      "trajectorySha256": "c1cd10ec1d96c13be9b57510fb36ab63cab3dc8fc2be5a85bd88a3f9fb004420"
+    },
+    {
+      "seed": 101280255,
+      "phaseCount": 36,
+      "trajectorySha256": "02e101a9cc338b06dc2421a70c1fd115ccf6668bd0e38783879b58bbea472d88"
+    },
+    {
+      "seed": 101280779,
+      "phaseCount": 30,
+      "trajectorySha256": "e2de1823a38d1269fcbbc86959a030e543cfe168d1d2fac21d6d66ef89017326"
+    },
+    {
+      "seed": 101280354,
+      "phaseCount": 44,
+      "trajectorySha256": "d0add0e55419d70c352c84f88989cce68b10487d22992e76445724ba4296f37e"
+    },
+    {
+      "seed": 101280798,
+      "phaseCount": 38,
+      "trajectorySha256": "3183822eaec7e7edee7302efaad41271f8ef7f9d105a2b7010470ddc8070e573"
+    },
+    {
+      "seed": 101280624,
+      "phaseCount": 38,
+      "trajectorySha256": "8f7685f71e3a1c2aac27f726e4bd73395079690fd2f5d6b1e7bc3debc43a1052"
+    }
+  ],
+  "summary": {
+    "games": 24,
+    "seedsWithPurchases": 9,
+    "seedsWithRewards": 4,
+    "total": {
+      "recruits": 2406,
+      "allocations": 2238,
+      "purchaseCount": 19,
+      "purchaseGold": 38,
+      "prebuyAttempts": 2,
+      "prebuyCommitted": 2,
+      "prebuyGold": 6,
+      "matchedPrebuyRewards": 2,
+      "buffCasts": 84,
+      "redirectedBuffs": 7,
+      "uniqueRewards": 9,
+      "rewardCap": 11,
+      "unallocatedRewards": 0,
+      "immediateEliminatedRewards": 0,
+      "rewardsWithThreeAllocations": 8,
+      "capacityOpportunity": 72,
+      "laterRecruitGoldSpent": 490,
+      "laterRecruitAfterActionsGold": 74,
+      "laterRecruitCount": 45,
+      "unmatchedRewardIds": 2
+    },
+    "profiles": {
+      "balanced": {
+        "recruits": 342,
+        "allocations": 318,
+        "purchaseCount": 2,
+        "purchaseGold": 6,
+        "prebuyAttempts": 0,
+        "prebuyCommitted": 0,
+        "prebuyGold": 0,
+        "matchedPrebuyRewards": 0,
+        "buffCasts": 2,
+        "redirectedBuffs": 0,
+        "uniqueRewards": 1,
+        "rewardCap": 1,
+        "unallocatedRewards": 0,
+        "immediateEliminatedRewards": 0,
+        "rewardsWithThreeAllocations": 1,
+        "capacityOpportunity": 10,
+        "laterRecruitGoldSpent": 110,
+        "laterRecruitAfterActionsGold": 12,
+        "laterRecruitCount": 10,
+        "unmatchedRewardIds": 0
+      },
+      "magnetic": {
+        "recruits": 351,
+        "allocations": 327,
+        "purchaseCount": 5,
+        "purchaseGold": 9,
+        "prebuyAttempts": 0,
+        "prebuyCommitted": 0,
+        "prebuyGold": 0,
+        "matchedPrebuyRewards": 0,
+        "buffCasts": 77,
+        "redirectedBuffs": 2,
+        "uniqueRewards": 2,
+        "rewardCap": 3,
+        "unallocatedRewards": 0,
+        "immediateEliminatedRewards": 0,
+        "rewardsWithThreeAllocations": 2,
+        "capacityOpportunity": 33,
+        "laterRecruitGoldSpent": 143,
+        "laterRecruitAfterActionsGold": 30,
+        "laterRecruitCount": 13,
+        "unmatchedRewardIds": 1
+      },
+      "tempo": {
+        "recruits": 366,
+        "allocations": 342,
+        "purchaseCount": 3,
+        "purchaseGold": 9,
+        "prebuyAttempts": 2,
+        "prebuyCommitted": 2,
+        "prebuyGold": 6,
+        "matchedPrebuyRewards": 2,
+        "buffCasts": 5,
+        "redirectedBuffs": 5,
+        "uniqueRewards": 2,
+        "rewardCap": 2,
+        "unallocatedRewards": 0,
+        "immediateEliminatedRewards": 0,
+        "rewardsWithThreeAllocations": 2,
+        "capacityOpportunity": 11,
+        "laterRecruitGoldSpent": 113,
+        "laterRecruitAfterActionsGold": 10,
+        "laterRecruitCount": 11,
+        "unmatchedRewardIds": 0
+      },
+      "triple": {
+        "recruits": 344,
+        "allocations": 320,
+        "purchaseCount": 1,
+        "purchaseGold": 0,
+        "prebuyAttempts": 0,
+        "prebuyCommitted": 0,
+        "prebuyGold": 0,
+        "matchedPrebuyRewards": 0,
+        "buffCasts": 0,
+        "redirectedBuffs": 0,
+        "uniqueRewards": 0,
+        "rewardCap": 0,
+        "unallocatedRewards": 0,
+        "immediateEliminatedRewards": 0,
+        "rewardsWithThreeAllocations": 0,
+        "capacityOpportunity": 0,
+        "laterRecruitGoldSpent": 0,
+        "laterRecruitAfterActionsGold": 0,
+        "laterRecruitCount": 0,
+        "unmatchedRewardIds": 0
+      },
+      "powerLevel": {
+        "recruits": 340,
+        "allocations": 316,
+        "purchaseCount": 1,
+        "purchaseGold": 0,
+        "prebuyAttempts": 0,
+        "prebuyCommitted": 0,
+        "prebuyGold": 0,
+        "matchedPrebuyRewards": 0,
+        "buffCasts": 0,
+        "redirectedBuffs": 0,
+        "uniqueRewards": 0,
+        "rewardCap": 0,
+        "unallocatedRewards": 0,
+        "immediateEliminatedRewards": 0,
+        "rewardsWithThreeAllocations": 0,
+        "capacityOpportunity": 0,
+        "laterRecruitGoldSpent": 0,
+        "laterRecruitAfterActionsGold": 0,
+        "laterRecruitCount": 0,
+        "unmatchedRewardIds": 0
+      },
+      "economy": {
+        "recruits": 338,
+        "allocations": 314,
+        "purchaseCount": 4,
+        "purchaseGold": 8,
+        "prebuyAttempts": 0,
+        "prebuyCommitted": 0,
+        "prebuyGold": 0,
+        "matchedPrebuyRewards": 0,
+        "buffCasts": 0,
+        "redirectedBuffs": 0,
+        "uniqueRewards": 1,
+        "rewardCap": 1,
+        "unallocatedRewards": 0,
+        "immediateEliminatedRewards": 0,
+        "rewardsWithThreeAllocations": 1,
+        "capacityOpportunity": 6,
+        "laterRecruitGoldSpent": 63,
+        "laterRecruitAfterActionsGold": 12,
+        "laterRecruitCount": 6,
+        "unmatchedRewardIds": 0
+      },
+      "deathrattle": {
+        "recruits": 325,
+        "allocations": 301,
+        "purchaseCount": 3,
+        "purchaseGold": 6,
+        "prebuyAttempts": 0,
+        "prebuyCommitted": 0,
+        "prebuyGold": 0,
+        "matchedPrebuyRewards": 0,
+        "buffCasts": 0,
+        "redirectedBuffs": 0,
+        "uniqueRewards": 3,
+        "rewardCap": 4,
+        "unallocatedRewards": 0,
+        "immediateEliminatedRewards": 0,
+        "rewardsWithThreeAllocations": 2,
+        "capacityOpportunity": 12,
+        "laterRecruitGoldSpent": 61,
+        "laterRecruitAfterActionsGold": 10,
+        "laterRecruitCount": 5,
+        "unmatchedRewardIds": 1
+      }
+    },
+    "distinctCommitmentContexts": 2,
+    "committingProfiles": [
+      "tempo"
+    ],
+    "candidateScreenEligible": false,
+    "interpretation": "Descriptive only. Capacity opportunity holds other observed cap components fixed; later paid gold is total observed spend, never incremental mission spend. Direct purchase and rewards match only identical physical IDs; no triple ancestry inference or strength claim."
+  }
+}
