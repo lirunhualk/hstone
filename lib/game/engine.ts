@@ -21600,6 +21600,66 @@ function beginTimewarpCandlestickDiscover(
   return true;
 }
 
+/** Offline development only: a full-board late Recruit Discover should not
+ * pick a card with no presently realizable route over a safe native upgrade.
+ * No production invocation installs this selector; actual game RNG is neither
+ * sampled nor examined by the route screening. */
+export interface AiDiscoverRouteDevelopmentRow {
+  seat:PlayerId; round:number; tier:number; sourceDefinitionId:string|null;
+  baselineId:string; baselineDefinitionId:string; alternativeId:string; alternativeDefinitionId:string;
+  baselineReason:"unsafe"|"no-route"; alternativeGain:number; changed:boolean;
+  offerCount:number;
+}
+type DiscoverRouteDevelopment={seat:PlayerId;enabled:boolean;observe:(row:AiDiscoverRouteDevelopmentRow)=>void};
+const aiDiscoverRouteDevelopment=new WeakMap<GameState,DiscoverRouteDevelopment>();
+function discoverRouteHandView(player:PlayerState,card:BoardMinionInstance){
+  const acquired=aiAcquisitionView(player,card);
+  return {acquired,projected:{...player,hand:[...player.hand,acquired]} as PlayerState};
+}
+function discoverChoiceHandInvestment(state:GameState,player:PlayerState,card:BoardMinionInstance):boolean{
+  const d=getMinionDefinition(card.definitionId);
+  if(d.inHandStartOfCombat||d.inHandAfterCardPlayed||d.tripleWildcardFor||card.definitionId===ANCIENT_SOUL_DEFINITION_ID||
+    (card.playableFromRound??0)>state.round||(card.destroyAfterPlayThroughRound??-1)>=state.round||
+    tripleProgressForCandidate(player,card)>=1)return true;
+  const {acquired,projected}=discoverRouteHandView(player,card);
+  return aiReservedCombatHandMinionIds(state,projected).has(acquired.instanceId) ||
+    player.board.some(source=>minionEffectSources(source).some(component=>{
+      const definition=getMinionDefinition(component.definitionId);
+      return definition.endOfTurn?.kind==="giveStatsToLeftmostHandMinion" ||
+        (definition.battlecry??[]).some(e=>e.kind==="buffRandomHandMinion") ||
+        (definition.deathrattle??[]).some(e=>e.kind==="summonLinkedHandMinions");
+    }));
+}
+function discoverRouteGain(state:GameState,player:PlayerState,card:BoardMinionInstance,margin:number):number|null{
+  const {acquired,projected}=discoverRouteHandView(player,card);
+  if(aiReservedCombatHandMinionIds(state,projected).has(acquired.instanceId))return null;
+  return aiReplacementPlan(projected,acquired,margin)?.gain??null;
+}
+/** Return a visible alternative only for a baseline unsafe/unplayable now,
+ * no reserved hand-combat, pair, wildcard, or explicit delayed card value.
+ * Alternative must have a certified native full-board replacement with zero
+ * projected self damage at the stricter actual purchase margin. */
+export function selectAiDiscoverRouteAlternative(
+  state:GameState,player:PlayerState,options:readonly BoardMinionInstance[],baseline:BoardMinionInstance,
+):{card:BoardMinionInstance;gain:number;baselineReason:"unsafe"|"no-route"}|null{
+  if(state.phase!=="recruit"||state.round<9||player.tavernTier<4||!player.alive||
+    player.board.length!==MAX_BOARD_SIZE||player.hand.length>7||options.length<2||
+    discoverChoiceHandInvestment(state,player,baseline))return null;
+  const dmg=projectedAiMinionPlayDamage(state,player,baseline);
+  const unsafe=dmg.effectiveDamage>0&&player.health+player.armor-dmg.effectiveDamage<getAiStrategyProfile(player.id).healthSpendFloor;
+  if(!unsafe&&(player.board.some(target=>canMagnetize(baseline,target))||discoverRouteGain(state,player,baseline,0)!==null))return null;
+  // Candidate's own unknown interaction or self-damage is never justified by a substitute body.
+  const choices=options.flatMap(card=>{
+    if(card.instanceId===baseline.instanceId||discoverChoiceHandInvestment(state,player,card)||
+      getMinionDefinition(card.definitionId).interactiveBattlecry||
+      projectedAiMinionPlayDamage(state,player,card).rawDamage!==0)return [];
+    const gain=discoverRouteGain(state,player,card,Math.max(1,getAiStrategyProfile(player.id).replacementMargin));
+    return gain===null?[]:[{card,gain,baselineReason:unsafe?"unsafe" as const:"no-route" as const}];
+  });
+  return choices.sort((a,b)=>b.gain-a.gain||minionScore(player,b.card)-minionScore(player,a.card)||
+    a.card.instanceId.localeCompare(b.card.instanceId))[0]??null;
+}
+
 function beginDiscoverInteraction(
   state: GameState,
   player: PlayerState,
@@ -21658,7 +21718,7 @@ function beginDiscoverInteraction(
     return false;
   }
   if (!player.isHuman) {
-    const selected =
+    let selected =
       nonHumanSelectionMode === "random"
         ? options[randomIndex(state, options.length)]
         : bestMinionByScore(
@@ -21666,6 +21726,19 @@ function beginDiscoverInteraction(
             options,
             destination.kind === "magnetize" ? "magneticAttachment" : "card",
           );
+    const development=aiDiscoverRouteDevelopment.get(state);
+    if(development?.seat===player.id&&nonHumanSelectionMode==="best"&&destination.kind==="hand"&&
+      destination.playableFromRound===undefined&&destination.destroyAfterPlayThroughRound===undefined&&
+      selectionEffect===undefined){
+      const route=selectAiDiscoverRouteAlternative(state,player,options,selected);
+      if(route){
+        development.observe({seat:player.id,round:state.round,tier:player.tavernTier,sourceDefinitionId:sourceDefinitionId??null,
+          baselineId:selected.instanceId,baselineDefinitionId:selected.definitionId,alternativeId:route.card.instanceId,
+          alternativeDefinitionId:route.card.definitionId,baselineReason:route.baselineReason,alternativeGain:route.gain,
+          changed:development.enabled,offerCount:options.length});
+        if(development.enabled)selected=route.card;
+      }
+    }
     const gainsSelected =
       destination.kind !== "hand" ||
       player.hand.length < MAX_HAND_SIZE;
@@ -42364,6 +42437,18 @@ export function advanceHeadlessGame(state: GameState): GameState {
   assertHeadlessInvariant(next, "output");
   return next;
 }
+/** One physical-seat opt-in, offline only. No override state is persisted. */
+export function advanceHeadlessGameWithDiscoverRouteDevelopment(
+  state:GameState,seat:PlayerId,enabled:boolean,observe:(row:AiDiscoverRouteDevelopmentRow)=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(!next.players.some(p=>p.id===seat))throw Error("unknown development seat");
+  aiDiscoverRouteDevelopment.set(next,{seat,enabled,observe});
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
+  finally{aiDiscoverRouteDevelopment.delete(next);}
+}
+
 
 export type AiCombatGeneratedLocation = Readonly<{
   location: "hand" | "board" | "attachment" | "absent";

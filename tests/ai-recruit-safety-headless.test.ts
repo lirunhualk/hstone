@@ -2,10 +2,17 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { getAiStrategyProfile } from "../lib/game/ai.ts";
+import { getMinionDefinition } from "../lib/game/content.ts";
+import { FROSTLAMP_SEASON_ID } from "../lib/game/frostlamp-season.ts";
+import { S15_V132_ROSTER_VERSION } from "../lib/game/s15-rotation-v132.ts";
 import {
   advanceHeadlessGame,
+  advanceHeadlessGameWithDiscoverRouteDevelopment,
+  selectAiDiscoverRouteAlternative,
   advanceHeadlessGameWithAiRecruitSafetyModes,
   createHeadlessGame,
+  createHeadlessLobbyGame,
+  type AiDiscoverRouteDevelopmentRow,
   createLobbyGame,
   type AiRecruitSafetyMode,
   type AiRecruitSafetyPlayerDiagnostics,
@@ -465,4 +472,77 @@ test("production headless advancement remains safe-v4 without a game-state switc
     playerById(next, playerId).health,
     getAiStrategyProfile(playerId).healthSpendFloor + 1,
   );
+});
+
+
+test("late Discover route screen chooses safe native formation upgrade over dangerous stat leader",()=>{
+  const state=createHeadlessGame(901031),player=state.players[1],template=player.shop[0]!;
+  state.phase="recruit";state.round=10;player.tavernTier=5;
+  player.health=getAiStrategyProfile(player.id).healthSpendFloor;player.armor=0;
+  player.board=Array.from({length:7},(_,i)=>clonedMinion(template,"route-filler-"+i,{
+    definitionId:"dragonspawn-lieutenant",tribe:"dragon",tribes:["dragon"],attack:1,health:1}));
+  player.hand=[];player.trinketIds=[];
+  const unsafe=clonedMinion(template,"route-unsafe",{definitionId:"vulgar-homunculus",tribe:"demon",tribes:["demon"],attack:100,health:100});
+  const safe=clonedMinion(template,"route-safe",{definitionId:"alleycat",tribe:"beast",tribes:["beast"],attack:40,health:40});
+  const before=JSON.stringify(state);
+  const result=selectAiDiscoverRouteAlternative(state,player,[unsafe,safe],unsafe);
+  assert.equal(result?.card.instanceId,safe.instanceId);assert.equal(result?.baselineReason,"unsafe");
+  assert.ok(result.gain>=Math.max(1,getAiStrategyProfile(player.id).replacementMargin));
+  assert.equal(JSON.stringify(state),before);
+  player.hand=[clonedMinion(unsafe,"route-owned")];
+  assert.equal(selectAiDiscoverRouteAlternative(state,player,[unsafe,safe],unsafe),null,"protect actual pair");
+  player.hand=[];player.health=40;
+  assert.equal(selectAiDiscoverRouteAlternative(state,player,[unsafe,safe],unsafe),null,"protect realizable high-value baseline");
+  player.health=1;state.round=8;
+  assert.equal(selectAiDiscoverRouteAlternative(state,player,[unsafe,safe],unsafe),null,"not an early-game rewrite");
+});
+test("late Discover route screen rejects an unsafe alternative and preserves ordinary headless baseline",()=>{
+  const state=createHeadlessGame(901032),player=state.players[1],template=player.shop[0]!;
+  state.round=12;player.tavernTier=5;player.health=1;player.armor=0;
+  player.board=Array.from({length:7},(_,i)=>clonedMinion(template,"route-no-fit-"+i,{
+    definitionId:"dragonspawn-lieutenant",tribe:"dragon",tribes:["dragon"],attack:40,health:40}));
+  player.hand=[];
+  const poor=clonedMinion(template,"route-poor",{definitionId:"alleycat",tribe:"beast",tribes:["beast"],attack:1,health:1});
+  const dangerous=clonedMinion(template,"route-danger",{definitionId:"vulgar-homunculus",tribe:"demon",tribes:["demon"],attack:100,health:100});
+  assert.equal(selectAiDiscoverRouteAlternative(state,player,[poor,dangerous],poor),null);
+  const ordinary=createHeadlessGame(901033),before=JSON.stringify(ordinary),rows:unknown[]=[];
+  assert.deepEqual(advanceHeadlessGameWithDiscoverRouteDevelopment(ordinary,"player-1",false,row=>rows.push(row)),advanceHeadlessGame(ordinary));
+  assert.equal(JSON.stringify(ordinary),before);
+  assert.equal(rows.length,0);
+});
+
+test("native triple reward visibly switches an unsafe Demon to a safe physical board replacement only in the opted-in seat",()=>{
+  // A controlled rules fixture, not a sample of benchmark performance.
+  const state=createHeadlessLobbyGame(1,40,FROSTLAMP_SEASON_ID,S15_V132_ROSTER_VERSION);
+  const focal=state.players[1],template=focal.shop[0]!;
+  state.round=12;state.phase="recruit";state.pendingInteraction=null;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  for(const p of state.players){
+    p.health=40;p.armor=0;p.gold=0;p.heroPowerId=null;p.trinketIds=[];p.board=[];p.hand=[];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];
+  }
+  focal.health=2;focal.tavernTier=4;
+  focal.board=["BGS_004","BG24_009","BG31_330","BG35_150","BG34_781","s15-BG37_005","s15-BG36_730"].map((definitionId,i)=>{
+    const d=getMinionDefinition(definitionId);
+    return clonedMinion(template,"route-physical-"+i,{definitionId,cardId:d.cardId,name:d.name,tier:d.tier,
+      tribe:d.tribe,tribes:[...(d.tribes??[d.tribe])],attack:d.attack,health:d.health,taunt:!!d.taunt,
+      divineShield:!!d.divineShield,reborn:!!d.reborn,windfury:!!d.windfury,cleave:!!d.cleave});
+  });
+  focal.hand=[{...template,kind:"tripleReward",instanceId:"route-fixture-reward",definitionId:"triple-reward",
+    cardId:"TB_BaconShop_Triples_01",name:"三连奖励",tier:5,tribe:"neutral",tribes:[],attack:0,health:0,
+    poolCopies:0,golden:false,grantsTripleReward:false,attachments:[]}];
+  for(const id of Object.keys(state.pool))state.pool[id]=0;
+  state.pool.BG21_005=1;state.pool.BG26_148=1;
+  const before=JSON.stringify(state),observed:AiDiscoverRouteDevelopmentRow[]=[],changed:AiDiscoverRouteDevelopmentRow[]=[];
+  const baseline=advanceHeadlessGameWithDiscoverRouteDevelopment(state,focal.id,false,r=>observed.push(r));
+  const candidate=advanceHeadlessGameWithDiscoverRouteDevelopment(state,focal.id,true,r=>changed.push(r));
+  assert.deepEqual(baseline,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),before);
+  assert.equal(observed.length,1);assert.equal(changed.length,1);
+  assert.deepEqual(changed[0],{...observed[0],changed:true});
+  const row=changed[0];assert.equal(row.baselineDefinitionId,"BG21_005");assert.equal(row.alternativeDefinitionId,"BG26_148");
+  assert.equal(row.baselineReason,"unsafe");assert.equal(row.seat,focal.id);
+  assert.ok(baseline.players[1].hand.some(c=>c.instanceId===row.baselineId));
+  assert.ok(candidate.players[1].board.some(c=>c.instanceId===row.alternativeId));
+  assert.equal(candidate.players[1].board.length,7);assert.equal(candidate.players[1].health,2);
+  const untouched:AiDiscoverRouteDevelopmentRow[]=[];
+  assert.deepEqual(advanceHeadlessGameWithDiscoverRouteDevelopment(state,"player-2",true,r=>untouched.push(r)),baseline);
+  assert.equal(untouched.length,0);
 });

@@ -1,0 +1,23 @@
+{
+  "parent": "47fbbb7facb7b40a2575be12ec120026c12b7c47",
+  "protocol": {
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v132",
+    "startSeed": 102210001,
+    "seeds": 28,
+    "seatRule": "1+(seed-startSeed)%7",
+    "maxRounds": 40,
+    "minInterventionSeatRounds": 12,
+    "minProfiles": 7,
+    "meanWorstRankMax": -0.05,
+    "meanWorstTop4Min": 0,
+    "meanWorstWinMin": 0,
+    "profileWorstRankMax": 0.1
+  },
+  "sources": {
+    "./diagnose-ai-discover-route-v1.ts": "85e4ce5f57a2c46b26abe87b555f7e1a6616509de00bcfbe7999afb926a3911d",
+    "./ai-tie-rank-bounds.ts": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "../lib/game/engine.ts": "c0f6b4a4ddf4dcca16786344130697ad0ae5c464f4699933e8c16132a4403e1c",
+    "../lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002"
+  },
+  "scope": "Single physical seat, one frozen late full-board Discover candidate; actual visible offers only. A passing screen warrants a fresh seven-seat evaluation, never deployment."
+}

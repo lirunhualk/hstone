@@ -2361,6 +2361,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102200006,
       retirementReason: "v132-rotation-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "discover-route-v1-102210001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102210001,
+      endSeed: 102210028,
+      retirementReason: "single-seat-development-screen-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

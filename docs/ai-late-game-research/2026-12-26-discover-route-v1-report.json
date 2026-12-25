@@ -1,0 +1,226 @@
+{
+  "protocolSha256": "db87154b603b482e107e3514a8065f4329366aa7d8913d9587a98748da15c3a3",
+  "sources": {
+    "./diagnose-ai-discover-route-v1.ts": "85e4ce5f57a2c46b26abe87b555f7e1a6616509de00bcfbe7999afb926a3911d",
+    "./ai-tie-rank-bounds.ts": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "../lib/game/engine.ts": "c0f6b4a4ddf4dcca16786344130697ad0ae5c464f4699933e8c16132a4403e1c",
+    "../lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002"
+  },
+  "rawSha256": "c39706dcf63f22f8bddf397430a89230f64f16a85e2e3341e15c2e40c2654459",
+  "gzipSha256": "13f1f8a17cca3319ccca2e92375c3a46d26300a9bedb9d5fb7c71affe61efb1f",
+  "summary": {
+    "protocol": {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v132",
+      "startSeed": 102210001,
+      "seeds": 28,
+      "seatRule": "1+(seed-startSeed)%7",
+      "maxRounds": 40,
+      "minInterventionSeatRounds": 12,
+      "minProfiles": 7,
+      "meanWorstRankMax": -0.05,
+      "meanWorstTop4Min": 0,
+      "meanWorstWinMin": 0,
+      "profileWorstRankMax": 0.1
+    },
+    "policy": "late-game-v6-slot-tier",
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v132",
+      "poolHash": "49270df39d9735f1e884603583cec03505a74ee3c97ea2ee75211afb7fe7fbfc",
+      "initialHealth": 40
+    },
+    "games": 56,
+    "completed": 56,
+    "baselineParityChecks": 1024,
+    "exactNoChangePairs": 28,
+    "baselineOpportunities": 0,
+    "actualChanges": 0,
+    "interventionSeatRounds": 0,
+    "interventionProfiles": 0,
+    "selectedOnBoardAtPhaseEnd": 0,
+    "selectedInHandAtPhaseEnd": 0,
+    "aggregate": {
+      "rank": {
+        "lower": 0,
+        "midrank": 0,
+        "upper": 0
+      },
+      "top4": {
+        "lower": 0,
+        "midrank": 0,
+        "upper": 0
+      },
+      "win": {
+        "lower": 0,
+        "midrank": 0,
+        "upper": 0
+      }
+    },
+    "byProfile": [
+      {
+        "seat": 1,
+        "profile": "balanced",
+        "games": 4,
+        "changedRows": 0,
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 2,
+        "profile": "magnetic",
+        "games": 4,
+        "changedRows": 0,
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 3,
+        "profile": "tempo",
+        "games": 4,
+        "changedRows": 0,
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 4,
+        "profile": "triple",
+        "games": 4,
+        "changedRows": 0,
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 5,
+        "profile": "powerLevel",
+        "games": 4,
+        "changedRows": 0,
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 6,
+        "profile": "economy",
+        "games": 4,
+        "changedRows": 0,
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 7,
+        "profile": "deathrattle",
+        "games": 4,
+        "changedRows": 0,
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      }
+    ],
+    "developmentGate": false,
+    "formalPromotion": false
+  }
+}
