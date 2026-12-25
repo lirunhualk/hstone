@@ -1,5 +1,5 @@
 import { S15_V129_ROSTER_VERSION, S15_GREYMIST_ID, GREYMIST_DAMAGE_COUNTER, S15_BIG_BRANN_PLAY_ID } from "../lib/game/s15-rotation-v129.ts";
-import {advanceHeadlessGameWithRecruitFlowDiagnostics,type AiGoldenTouchObservation} from "../lib/game/engine.ts";
+import {advanceHeadlessGameWithRecruitFlowDiagnostics,type AiGoldenTouchObservation,type AiGoldenTouchTimingObservation} from "../lib/game/engine.ts";
 import {S15_V128_ROSTER_VERSION,S15_TREASURE_PARROT_ID,PARROT_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v128.ts";
 import {S15_V127_ROSTER_VERSION,S15_LOTI_ID,LOTI_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v127.ts";
 import {S15_V126_ROSTER_VERSION,S15_RUTHLESS_PURSUER_ID} from "../lib/game/s15-rotation-v126.ts";
@@ -6649,7 +6649,7 @@ test("v128 Treasure Parrot is bought by baseline AI and actual generated Golden 
   assert.ok(!settled.players[1].hand.some(c=>c.instanceId===reward.instanceId));
   assert.ok(settled.players[1].board.some(c=>c.instanceId===offer.instanceId&&c.golden));
   for(const pl of state.players)pl.isHuman=false;
-  const casts:AiGoldenTouchObservation[]=[];
+  const casts:AiGoldenTouchObservation[]=[],timing:AiGoldenTouchTimingObservation[]=[];
   let matchedPurchase=false,matchedBoard=false;
   const tracked=advanceHeadlessGameWithRecruitFlowDiagnostics(state,row=>{
     if(row.seat!==ai.id)return;
@@ -6664,9 +6664,19 @@ test("v128 Treasure Parrot is bought by baseline AI and actual generated Golden 
     assert.ok(!row.goldenTouchZones.afterActions.shopIds.includes(offer.instanceId));
     matchedPurchase=row.purchases.slice(cast.purchasesBefore).some(p=>p.instanceId===offer.instanceId);
     matchedBoard=row.afterEndTurn.board.some(c=>c.instanceId===offer.instanceId&&c.golden);
-  },false,false,row=>casts.push(row));
+  },false,false,row=>casts.push(row),row=>timing.push(row));
   assert.deepEqual(tracked,advanceHeadlessGame(state));
   assert.ok(matchedPurchase&&matchedBoard);
+  const decision=timing.find(r=>r.spellId===reward.instanceId);assert.ok(decision);
+  assert.equal(decision.projectedOffers.length,1);
+  assert.equal(decision.projectedOffers[0].instanceId,offer.instanceId);
+  assert.equal(decision.projectedOffers[0].route,"open-slot");
+  assert.equal(decision.chosenShopMatchId,offer.instanceId);
+  assert.equal(decision.shopExactlyExpected,true);
+  assert.equal(decision.handBefore,1);assert.equal(decision.handAfter,0);
+  assert.deepEqual(decision.sideEffectFields,[]);
+  assert.equal(state.players[1].shop[0].golden,false);
+
 });
 
 
@@ -6867,4 +6877,30 @@ test("v129 native AI acquires Greymist and actually casts the generated prize be
   assert.equal(after.extraBattlecriesThisTurn,1);assert.equal((after.battlecriesTriggered??0)-before,2);
   assert.equal(after.tavernSpellsCast??0,tavernBefore);assert.ok(after.board.some(c=>c.instanceId===bc.instanceId));
   assert.ok(!after.hand.some(c=>c.instanceId===reward.instanceId));
+});
+
+test("Golden Touch timing projects every visible offer without RNG and flags real spell-trigger value",()=>{
+  let state=parrotState();parrot(state).effectCounters={[PARROT_DAMAGE_COUNTER]:29};parrot(state).attack=1;parrot(state).health=1;
+  prepareTravelFight(state,100,1);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  const reward=parrotRewards(state)[0];assert.ok(reward);
+  state=gameReducer(state,{type:"CONTINUE"});
+  state=buyCopies(state,"BG28_551");state=playMinion(state,"BG28_551");
+  state=refreshOnly(state,"BG35_801",2,5);
+  const human=state.players[0],ai=state.players[1],offerIds=human.shop.map(c=>c.instanceId);
+  assert.equal(offerIds.length,2);
+  ai.board=human.board;human.board=[];ai.shop=human.shop;human.shop=[];ai.hand=[reward];human.hand=[];
+  ai.gold=0;ai.tavernTier=5;ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  state.round=9;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  for(const p of state.players)p.isHuman=false;
+  const timing:AiGoldenTouchTimingObservation[]=[];
+  const before=JSON.stringify(state);
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(state,()=>{},false,false,undefined,r=>timing.push(r));
+  assert.equal(JSON.stringify(state),before);
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const decision=timing.find(r=>r.spellId===reward.instanceId);assert.ok(decision);
+  assert.deepEqual(decision.projectedOffers.map(x=>x.instanceId),offerIds);
+  assert.ok(decision.projectedOffers.every(x=>!x.canBuy&&x.quote?.cost===3));
+  assert.equal(decision.castCount,1);assert.ok(offerIds.includes(decision.chosenShopMatchId!));
+  assert.ok(decision.sideEffectFields.includes("board")); // Nala's actual buff matters even if the target is never bought.
+  assert.ok(state.players[1].shop.every(c=>!c.golden));
 });

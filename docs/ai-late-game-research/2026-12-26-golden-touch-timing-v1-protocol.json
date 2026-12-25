@@ -1,0 +1,21 @@
+{
+  "baseCommit": "d9d62ac45ce47bd5cdc6d1657a7c19508b7b6cc0",
+  "protocol": {
+    "startSeed": 102100001,
+    "seeds": 24,
+    "maxRounds": 40,
+    "minRound": 9,
+    "minTier": 4,
+    "boardSize": 7,
+    "minHealthWithArmor": 12,
+    "maxHandSnapshots": 8,
+    "minWindows": 12,
+    "minProfiles": 4,
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v129"
+  },
+  "sources": {
+    "./diagnose-ai-golden-touch-timing.ts": "60a43a3e0c10de699dc56943f8591ec72cdab315b35e4ab138fd18c0cf384077",
+    "../lib/game/engine.ts": "0b6894cfc4580868baa1cdf6471d213790625a5d011507b9653b03e6be73c878"
+  },
+  "hypothesis": "A direct held Golden Touch might be more useful deferred when every currently visible nongolden offer lacks a native direct conversion route even if gilded. Screen actual single pulses at R9+, tier4+, full board, health+armor>=12, hand snapshots<=8, all projected routes none (not merely unaffordable), exact expected realized shop and no observed immediate own direct side effect, then no actual purchase or direct retained hand/board and absent from shop at EOT. Stage only after >=12 distinct actual seat-rounds across 4+ profiles. Generic cast counters, possible future uses, intermediate hand capacity and later consumption remain caveats. No policy change or rank inference."
+}

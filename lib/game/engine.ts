@@ -19036,6 +19036,8 @@ function castTavernSpell(
       castCount:0,attackBonusBefore:player.beastArmyAttackBonus??0,healthBonusBefore:player.beastArmyHealthBonus??0,
       attackBonusAfter:0,healthBonusAfter:0,
     }:undefined;
+  const timingObserver=definition.effect==="goldenTouch"?aiGoldenTouchTimingObservers.get(state):undefined;
+  const timingBefore=timingObserver?structuredClone(player):undefined;
   const observeSequence=prepareSpellEngineCastObservation(state,player,card,definition,target);
   const tracker=aiResourceSpellTrackers.get(state);
   const observed=tracker?.player===player?tracker.purchases.get(card.instanceId):undefined;
@@ -19068,6 +19070,10 @@ function castTavernSpell(
   const bonusAtCast = isSystemSpell
     ? { attack: 0, health: 0 }
     : recruitTavernSpellBuffBonus(player);
+  // The held card has already been committed, but the real random target
+  // has not been drawn. Project only each currently visible outcome in a
+  // detached own-shop view; never advance the live RNG or choose a target.
+  const timingProjections=timingBefore?projectGoldenTouchOffers(state,player):undefined;
   for (let cast = 0; cast < castCount; cast += 1) {
     const minionTracker=aiMinionResourceTrackers.get(state);
     const previousPaid=minionTracker?.activePaidSpell??null;
@@ -19114,6 +19120,8 @@ function castTavernSpell(
     beastCast.healthBonusAfter=player.beastArmyHealthBonus??0;
     beastTracker.row.casts.push(beastCast);
   }
+  if(timingObserver&&timingBefore&&timingProjections)
+    timingObserver(settleGoldenTouchTiming(timingBefore,player,state.round,card.instanceId,castCount,timingProjections));
   if(observed&&tracker){
     observed.cast=true;
     observed.primaryGoldGranted=immediateAiSpellGoldGain(definition.effect)*castCount;
@@ -32879,6 +32887,52 @@ function goldenTouchOpportunity(state:GameState,player:PlayerState,card:BoardMin
 }
 const aiGoldenTouchObservers=new WeakMap<GameState,(row:AiGoldenTouchObservation)=>void>();
 
+/** Research-only analysis of a committed held-card cast. The projection is
+ * based on the visible nongolden offers, before any actual RNG selection.
+ * Native route is a local heuristic, not a proof of future utility. */
+export interface AiGoldenTouchTimingObservation {
+  seat:PlayerId; round:number; tier:number; spellId:string; gold:number; healthWithArmor:number;
+  boardSize:number; handBefore:number; handAfter:number; castCount:number;
+  projectedOffers:Array<AiGoldenTouchOpportunity&{definitionId:string}>;
+  chosenShopMatchId:string|null; shopExactlyExpected:boolean;
+  sideEffectFields:string[];
+}
+type GoldenTouchProjection={opportunity:AiGoldenTouchOpportunity&{definitionId:string};expectedShop:string};
+const aiGoldenTouchTimingObservers=new WeakMap<GameState,(row:AiGoldenTouchTimingObservation)=>void>();
+function projectGoldenTouchOffers(state:GameState,player:PlayerState):GoldenTouchProjection[]{
+  return player.shop.flatMap((offer,index)=>{
+    if(offer.golden)return [];
+    const golden=structuredClone(offer);
+    makeMinionGoldenPreservingEnchantments(golden);
+    reconcileWhereverMinion(golden,player.astralAutomatonsSummoned??0,player.eternalKnightsDied??0,
+      player.tavernSpellsCast??0,player.deathrattlesTriggered??0,player.magnetizationsThisGame??0);
+    const shop=player.shop.map((card,i)=>i===index?golden:card);
+    const own={...player,shop};
+    const projection={...state,players:state.players.map(p=>p===player?own:p)};
+    return [{opportunity:{...goldenTouchOpportunity(projection,own,golden),definitionId:golden.definitionId},
+      expectedShop:JSON.stringify(shop)}];
+  });
+}
+function settleGoldenTouchTiming(before:PlayerState,after:PlayerState,round:number,spellId:string,castCount:number,
+  projections:GoldenTouchProjection[]):AiGoldenTouchTimingObservation{
+  const afterShop=JSON.stringify(after.shop);
+  const matching=castCount===1?projections.find(x=>x.expectedShop===afterShop):undefined;
+  const expectedShop=castCount===1&&(projections.length?!!matching:JSON.stringify(before.shop)===afterShop);
+  // Only these routine counters are excluded from immediate side-effect
+  // comparison; they may still have later strategic value.
+  const bookkeeping=new Set<keyof PlayerState>(["shop","hand","cardsPlayedThisTurn","pendingCardPlayed",
+    "lastTavernSpellDefinitionId","pendingTavernSpellDefinitionId","tavernSpellsCastThisTurn","tavernSpellsCast","playerSpellsCast"]);
+  const fields=[...new Set([...Object.keys(before),...Object.keys(after)])] as Array<keyof PlayerState>;
+  const sideEffectFields=fields.filter(k=>!bookkeeping.has(k)&&JSON.stringify(before[k])!==JSON.stringify(after[k])).map(String);
+  if(JSON.stringify(before.hand.filter(c=>c.instanceId!==spellId))!==JSON.stringify(after.hand))sideEffectFields.push("hand");
+  if(!expectedShop)sideEffectFields.push("shop");
+  return {seat:before.id,round,tier:before.tavernTier,spellId,gold:before.gold,healthWithArmor:before.health+before.armor,
+    boardSize:before.board.length,handBefore:before.hand.length,handAfter:after.hand.length,castCount,
+    projectedOffers:projections.map(p=>p.opportunity),chosenShopMatchId:matching?.opportunity.instanceId??null,
+    shopExactlyExpected:expectedShop,sideEffectFields:sideEffectFields.sort()};
+}
+
+
 function resolveCombatGainTavernSpell(
   context: CombatContext,
   ownerId: PlayerId,
@@ -42329,10 +42383,11 @@ function flowSnapshot(player:PlayerState):AiRecruitFlowSnapshot{
  * Stat proxy subtracts explicit temporary stats, not every dynamic aura.
  * Category spend is charged Gold; purchase/refresh quotes are separate.
  * No clone probes, hidden RNG, next combat, or policy callbacks are used. */
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void):GameState{
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(observeGoldenTouch)aiGoldenTouchObservers.set(next,observeGoldenTouch);
+  if(observeGoldenTiming)aiGoldenTouchTimingObservers.set(next,observeGoldenTiming);
   try{
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
@@ -42371,7 +42426,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
-  }finally{aiGoldenTouchObservers.delete(next);}
+  }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);}
 }
 
 /** Run the genuine recruit with a detached discount trace. The ordinary

@@ -1,0 +1,472 @@
+{
+  "protocolSha256": "13c9ad8cbc8903db6c2605e604160187affbfbf3266e1802411986d6eef5a4c9",
+  "sources": {
+    "./diagnose-ai-golden-touch-timing.ts": "60a43a3e0c10de699dc56943f8591ec72cdab315b35e4ab138fd18c0cf384077",
+    "../lib/game/engine.ts": "0b6894cfc4580868baa1cdf6471d213790625a5d011507b9653b03e6be73c878"
+  },
+  "rawSha256": "2df9ca99ea3f7bdd69b8dc2f5dd11ba3175766fc4357cc515c9913423be2dc6a",
+  "gzipSha256": "bd49c03a4f3a21d3dc253739478b8241743dc6decfcf189b9260dfa81f6a13a3",
+  "summary": {
+    "protocol": {
+      "startSeed": 102100001,
+      "seeds": 24,
+      "maxRounds": 40,
+      "minRound": 9,
+      "minTier": 4,
+      "boardSize": 7,
+      "minHealthWithArmor": 12,
+      "maxHandSnapshots": 8,
+      "minWindows": 12,
+      "minProfiles": 4,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v129"
+    },
+    "policy": "late-game-v6-slot-tier",
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v129",
+      "poolHash": "2467287681fd795a6432afcbb248def7814b82c52cbc71910470b69269c1148c",
+      "initialHealth": 40
+    },
+    "completed": 24,
+    "phases": 830,
+    "parity": 830,
+    "lateSeats": 951,
+    "actualNonHeldCastPulses": 0,
+    "all": {
+      "casts": 19,
+      "sourceCounts": {
+        "parrot": 0,
+        "same-turn-purchase": 16,
+        "held-at-start": 0,
+        "other": 3
+      },
+      "noOffer": 0,
+      "totalProjectedOffers": 88,
+      "allNoNativeRoute": {
+        "casts": 8,
+        "seatRounds": 8,
+        "profiles": 6,
+        "games": 6
+      },
+      "noCurrentlyAffordableSafeNativeRoute": {
+        "casts": 11,
+        "seatRounds": 11,
+        "profiles": 7,
+        "games": 8
+      },
+      "allNoRouteNoObservedDirectSideEffect": {
+        "casts": 7,
+        "seatRounds": 7,
+        "profiles": 5,
+        "games": 6
+      },
+      "sideEffects": {
+        "board": 5,
+        "shop": 2
+      },
+      "multiPulseCasts": 0,
+      "exactExpectedShop": 17,
+      "targetBought": 3,
+      "targetAtEnd": 7,
+      "candidateWindows": {
+        "casts": 3,
+        "seatRounds": 3,
+        "profiles": 3,
+        "games": 3
+      },
+      "candidateSourceCounts": {
+        "parrot": 0,
+        "same-turn-purchase": 2,
+        "held-at-start": 0,
+        "other": 1
+      }
+    },
+    "late": {
+      "casts": 18,
+      "sourceCounts": {
+        "parrot": 0,
+        "same-turn-purchase": 16,
+        "held-at-start": 0,
+        "other": 2
+      },
+      "noOffer": 0,
+      "totalProjectedOffers": 85,
+      "allNoNativeRoute": {
+        "casts": 8,
+        "seatRounds": 8,
+        "profiles": 6,
+        "games": 6
+      },
+      "noCurrentlyAffordableSafeNativeRoute": {
+        "casts": 11,
+        "seatRounds": 11,
+        "profiles": 7,
+        "games": 8
+      },
+      "allNoRouteNoObservedDirectSideEffect": {
+        "casts": 7,
+        "seatRounds": 7,
+        "profiles": 5,
+        "games": 6
+      },
+      "sideEffects": {
+        "board": 5,
+        "shop": 2
+      },
+      "multiPulseCasts": 0,
+      "exactExpectedShop": 16,
+      "targetBought": 2,
+      "targetAtEnd": 7,
+      "candidateWindows": {
+        "casts": 3,
+        "seatRounds": 3,
+        "profiles": 3,
+        "games": 3
+      },
+      "candidateSourceCounts": {
+        "parrot": 0,
+        "same-turn-purchase": 2,
+        "held-at-start": 0,
+        "other": 1
+      }
+    },
+    "byProfile": {
+      "balanced": {
+        "casts": 2,
+        "sourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 2,
+          "held-at-start": 0,
+          "other": 0
+        },
+        "noOffer": 0,
+        "totalProjectedOffers": 8,
+        "allNoNativeRoute": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "noCurrentlyAffordableSafeNativeRoute": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "allNoRouteNoObservedDirectSideEffect": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "sideEffects": {
+          "board": 1,
+          "shop": 1
+        },
+        "multiPulseCasts": 0,
+        "exactExpectedShop": 1,
+        "targetBought": 1,
+        "targetAtEnd": 0,
+        "candidateWindows": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "candidateSourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 0,
+          "held-at-start": 0,
+          "other": 0
+        }
+      },
+      "magnetic": {
+        "casts": 4,
+        "sourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 4,
+          "held-at-start": 0,
+          "other": 0
+        },
+        "noOffer": 0,
+        "totalProjectedOffers": 21,
+        "allNoNativeRoute": {
+          "casts": 2,
+          "seatRounds": 2,
+          "profiles": 1,
+          "games": 2
+        },
+        "noCurrentlyAffordableSafeNativeRoute": {
+          "casts": 3,
+          "seatRounds": 3,
+          "profiles": 1,
+          "games": 3
+        },
+        "allNoRouteNoObservedDirectSideEffect": {
+          "casts": 2,
+          "seatRounds": 2,
+          "profiles": 1,
+          "games": 2
+        },
+        "sideEffects": {
+          "board": 1
+        },
+        "multiPulseCasts": 0,
+        "exactExpectedShop": 4,
+        "targetBought": 0,
+        "targetAtEnd": 2,
+        "candidateWindows": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "candidateSourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 1,
+          "held-at-start": 0,
+          "other": 0
+        }
+      },
+      "tempo": {
+        "casts": 4,
+        "sourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 2,
+          "held-at-start": 0,
+          "other": 2
+        },
+        "noOffer": 0,
+        "totalProjectedOffers": 18,
+        "allNoNativeRoute": {
+          "casts": 2,
+          "seatRounds": 2,
+          "profiles": 1,
+          "games": 2
+        },
+        "noCurrentlyAffordableSafeNativeRoute": {
+          "casts": 2,
+          "seatRounds": 2,
+          "profiles": 1,
+          "games": 2
+        },
+        "allNoRouteNoObservedDirectSideEffect": {
+          "casts": 2,
+          "seatRounds": 2,
+          "profiles": 1,
+          "games": 2
+        },
+        "sideEffects": {
+          "board": 1,
+          "shop": 1
+        },
+        "multiPulseCasts": 0,
+        "exactExpectedShop": 3,
+        "targetBought": 0,
+        "targetAtEnd": 2,
+        "candidateWindows": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "candidateSourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 0,
+          "held-at-start": 0,
+          "other": 1
+        }
+      },
+      "triple": {
+        "casts": 3,
+        "sourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 3,
+          "held-at-start": 0,
+          "other": 0
+        },
+        "noOffer": 0,
+        "totalProjectedOffers": 15,
+        "allNoNativeRoute": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "noCurrentlyAffordableSafeNativeRoute": {
+          "casts": 2,
+          "seatRounds": 2,
+          "profiles": 1,
+          "games": 2
+        },
+        "allNoRouteNoObservedDirectSideEffect": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "sideEffects": {},
+        "multiPulseCasts": 0,
+        "exactExpectedShop": 3,
+        "targetBought": 0,
+        "targetAtEnd": 2,
+        "candidateWindows": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "candidateSourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 0,
+          "held-at-start": 0,
+          "other": 0
+        }
+      },
+      "powerLevel": {
+        "casts": 3,
+        "sourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 3,
+          "held-at-start": 0,
+          "other": 0
+        },
+        "noOffer": 0,
+        "totalProjectedOffers": 15,
+        "allNoNativeRoute": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "noCurrentlyAffordableSafeNativeRoute": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "allNoRouteNoObservedDirectSideEffect": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "sideEffects": {
+          "board": 2
+        },
+        "multiPulseCasts": 0,
+        "exactExpectedShop": 3,
+        "targetBought": 1,
+        "targetAtEnd": 0,
+        "candidateWindows": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "candidateSourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 1,
+          "held-at-start": 0,
+          "other": 0
+        }
+      },
+      "economy": {
+        "casts": 1,
+        "sourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 1,
+          "held-at-start": 0,
+          "other": 0
+        },
+        "noOffer": 0,
+        "totalProjectedOffers": 3,
+        "allNoNativeRoute": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "noCurrentlyAffordableSafeNativeRoute": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "allNoRouteNoObservedDirectSideEffect": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "sideEffects": {},
+        "multiPulseCasts": 0,
+        "exactExpectedShop": 1,
+        "targetBought": 0,
+        "targetAtEnd": 1,
+        "candidateWindows": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "candidateSourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 0,
+          "held-at-start": 0,
+          "other": 0
+        }
+      },
+      "deathrattle": {
+        "casts": 1,
+        "sourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 1,
+          "held-at-start": 0,
+          "other": 0
+        },
+        "noOffer": 0,
+        "totalProjectedOffers": 5,
+        "allNoNativeRoute": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "noCurrentlyAffordableSafeNativeRoute": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "allNoRouteNoObservedDirectSideEffect": {
+          "casts": 1,
+          "seatRounds": 1,
+          "profiles": 1,
+          "games": 1
+        },
+        "sideEffects": {},
+        "multiPulseCasts": 0,
+        "exactExpectedShop": 1,
+        "targetBought": 0,
+        "targetAtEnd": 0,
+        "candidateWindows": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "candidateSourceCounts": {
+          "parrot": 0,
+          "same-turn-purchase": 0,
+          "held-at-start": 0,
+          "other": 0
+        }
+      }
+    },
+    "candidateEvidenceSufficient": false,
+    "promotion": false,
+    "scope": "Exact direct held cast, before RNG all currently visible projected golden outcomes. Full-board no-route/side-effect/hand-snapshot screening only. Generic spell counters may have future value, intermediate hand pressure and later shop consumption aren't excluded; no counterfactual, placement, or waste claim."
+  }
+}
