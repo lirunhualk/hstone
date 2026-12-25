@@ -1,4 +1,4 @@
-import {S15_V114_ROSTER_VERSION,S15_V113_ROSTER_VERSION,S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V115_ROSTER_VERSION,S15_V114_ROSTER_VERSION,S15_V113_ROSTER_VERSION,S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -587,7 +587,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V114_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V115_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -4263,7 +4263,7 @@ test("v112 AI protects pending survival Mission behind a stronger ordinary ally 
 
 const V113_EARTH="s15-BG37_891",V113_WATER="s15-BG37_890";
 const V113_ELEMENTAL="BGS_126";
-function invocationState(version: typeof S15_V113_ROSTER_VERSION | typeof S15_V114_ROSTER_VERSION=S15_V113_ROSTER_VERSION):GameState{
+function invocationState(version: typeof S15_V113_ROSTER_VERSION | typeof S15_V114_ROSTER_VERSION | typeof S15_V115_ROSTER_VERSION=S15_V113_ROSTER_VERSION):GameState{
   let state=createGame(124,undefined,FROSTLAMP_SEASON_ID,version);
   assert.ok(state.activeTribes.includes("elemental"));
   state.lobbySystemsEnabled=false;state.systemEventId=null;
@@ -4612,4 +4612,215 @@ test("v114 real dual Elemental/Mech magnetic source preserves expiry on the host
     assert.equal(after[keyword],false);assert.equal(after[temp],undefined);
     assert.equal(after.attack,attached.attack);assert.equal(after.health,attached.health);
   }
+});
+
+const V115_COMMAND="s15-BG37_894",V115_KNIGHT="s15-BG37_013",V115_SURFER="s15-BG37_015",V115_DANCER="s15-BG37_016";
+const V115_INVOCATIONS=[V113_EARTH,V114_FIRE,V114_AIR,V113_WATER];
+const invocationsInHand=(state:GameState,seat=0)=>state.players[seat].hand.filter(c=>V115_INVOCATIONS.includes(c.definitionId));
+function commandOffer(state=invocationState(S15_V115_ROSTER_VERSION)){return spellOnly(state,V115_COMMAND,5);}
+test("v115 adds exact Elemental pool and Command to all modes, preserves v114 and temporary keyword saves",()=>{
+  const d=getTavernSpellDefinition(V115_COMMAND);
+  assert.deepEqual([d.cardId,d.name,d.tier,d.cost,d.target,d.associatedTribes,d.effectSupport],["BG37_894","号令元素",5,3,"none",["elemental"],"complete"]);
+  assert.ok(!tavernSpellGrantsStats(d));assert.ok(tavernSpellIsAvailable(d,["elemental"]));assert.ok(!tavernSpellIsAvailable(d,["undead"]));
+  for(const [id,cardId,name,tier,attack,health] of [[V115_KNIGHT,"BG37_013","雷霆骑士",5,5,5],[V115_SURFER,"BG37_015","海啸冲浪者",3,3,3],[V115_DANCER,"BG37_016","热火舞者",4,4,4]] as const){
+    const m=getMinionDefinition(id);
+    assert.deepEqual([m.cardId,m.goldenCardId,m.name,m.tier,m.attack,m.health,m.tribes,m.collectible,m.effectSupport],[cardId,cardId+"_G",name,tier,attack,health,["elemental"],true,"complete"]);
+  }
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(124,undefined,season,S15_V114_ROSTER_VERSION),now=createGame(124,undefined,season,S15_V115_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)).sort(),[V115_KNIGHT,V115_SURFER,V115_DANCER].sort());
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(Object.keys(now.spellPool).filter(k=>!Object.hasOwn(old.spellPool,k)),[V115_COMMAND]);
+    assert.deepEqual(Object.keys(old.spellPool).filter(k=>!Object.hasOwn(now.spellPool,k)),[]);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(now).pool,now.pool);assert.deepEqual(restoreSave(now).spellPool,now.spellPool);
+    const future=structuredClone(old);future.spellPool[V115_COMMAND]=1;assert.equal(normalizePersistedGameState(future),null);
+    for(const id of [V115_KNIGHT,V115_SURFER,V115_DANCER]){
+      const invalid=structuredClone(old);invalid.pool[id]=1;assert.equal(normalizePersistedGameState(invalid),null);
+      const missing=structuredClone(now);delete missing.pool[id];assert.equal(normalizePersistedGameState(missing),null);
+    }
+    const missing=structuredClone(now);delete missing.spellPool[V115_COMMAND];assert.equal(normalizePersistedGameState(missing),null);
+  }
+  for(const id of [V115_KNIGHT,V115_SURFER,V115_DANCER]){
+    const tier=getMinionDefinition(id).tier;
+    assert.equal(refreshOnly(createGame(124,undefined,FROSTLAMP_SEASON_ID,S15_V115_ROSTER_VERSION),id,1,tier-1).players[0].shop.length,0);
+    assert.equal(refreshOnly(createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V115_ROSTER_VERSION),id,1,tier).players[0].shop.length,0);
+  }
+  assert.equal(spellOnly(createGame(124,undefined,FROSTLAMP_SEASON_ID,S15_V115_ROSTER_VERSION),V115_COMMAND,4).players[0].spellShop,null);
+  assert.equal(spellOnly(createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V115_ROSTER_VERSION),V115_COMMAND,5).players[0].spellShop,null);
+  const old=invocationState(S15_V114_ROSTER_VERSION);old.players[0].spellShop=commandOffer().players[0].spellShop;
+  assert.equal(normalizePersistedGameState(old),null);
+  // A v115 game must still accept and expire the v114 temporary flags.
+  for(const id of [V114_FIRE,V114_AIR]){
+    let now=invocationState(S15_V115_ROSTER_VERSION);
+    const bought=buyInvocation(now,id);const target=now.players[0].board.find(c=>c.definitionId===V113_ELEMENTAL)!;
+    now=restoreSave(gameReducer(bought.state,{type:"CAST_TAVERN_SPELL",cardInstanceId:bought.cardId,targetInstanceId:target.instanceId}));
+    const affected=now.players[0].board.find(c=>c.instanceId===target.instanceId)!;
+    const marker=id===V114_FIRE?"temporaryReborn":"temporaryWindfury";assert.equal(affected[marker],true);
+    now=gameReducer(beforeRecruit(now,8),{type:"CONTINUE"});assert.equal(now.players[0].board.find(c=>c.instanceId===target.instanceId)![marker],undefined);
+  }
+});
+
+test("v115 actual Command purchase and no-target cast grant four distinct spells, do not draw from the shared pools, and each cast uses real rules",()=>{
+  let state=commandOffer();const player=state.players[0],offer=player.spellShop!,target=player.board.find(c=>c.definitionId===V113_ELEMENTAL)!;
+  const a=target.attack,h=target.health,gold=player.gold,count=player.tavernSpellsCast;
+  assert.equal(getTavernSpellPurchaseQuote(state,player.id,offer.instanceId)?.cost,3);
+  state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});assert.equal(state.players[0].gold,gold-3);
+  const pool=structuredClone(state.spellPool);
+  assert.deepEqual(gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:offer.instanceId,targetInstanceId:target.instanceId}),state);
+  state=restoreSave(gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:offer.instanceId}));
+  const inv=invocationsInHand(state);assert.deepEqual(inv.map(c=>c.definitionId),V115_INVOCATIONS);
+  assert.equal(new Set(inv.map(c=>c.instanceId)).size,4);assert.equal(state.players[0].tavernSpellsCast,count+1);assert.deepEqual(state.spellPool,pool);
+  for(const card of inv)state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,targetInstanceId:target.instanceId});
+  const end=state.players[0].board.find(c=>c.instanceId===target.instanceId)!;
+  assert.deepEqual([end.attack,end.health,end.taunt,end.reborn,end.windfury,end.divineShield],[a+18,h+18,true,true,true,true]);
+  assert.equal(state.players[0].tavernSpellsCast,count+5);assert.equal(state.players[0].gold,gold-3);assert.deepEqual(state.spellPool,pool);
+});
+
+test("v115 Command counts its freed hand slot and grants only the available room in fixed tier order",()=>{
+  for(const fill of [6,7,8,9]){
+    let state=commandOffer();const offer=state.players[0].spellShop!;
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+    const p=state.players[0],filler=state.players[1].shop[0];assert.ok(filler);
+    const originals=Array.from({length:fill},(_,i)=>({...structuredClone(filler),poolCopies:0,instanceId:"command-fill-"+i}));
+    p.hand.push(...originals);const pool=structuredClone(state.spellPool);
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:offer.instanceId});
+    assert.deepEqual(state.players[0].hand.slice(0,fill),originals);
+    assert.deepEqual(invocationsInHand(state).map(c=>c.definitionId),V115_INVOCATIONS.slice(0,10-fill));
+    assert.equal(state.players[0].hand.length,10);assert.deepEqual(state.spellPool,pool);
+  }
+});
+
+test("v115 real AI buys Command and casts all four generated Invocations on owned Elemental",()=>{
+  const state=commandOffer(),human=state.players[0],ai=state.players[1];
+  const e=human.board.find(c=>c.definitionId===V113_ELEMENTAL)!;e.attack=20;e.health=30;e.taunt=false;e.divineShield=false;e.reborn=false;e.windfury=false;
+  ai.board=[e];human.board=[];ai.shop=[];ai.hand=[];ai.spellShop=human.spellShop;human.spellShop=null;
+  ai.additionalSpellShop=[];ai.heroPowerId=null;ai.trinketIds=[];ai.gold=3;ai.health=40;ai.armor=0;ai.tavernTier=5;
+  state.round=9;const count=ai.tavernSpellsCast,prior=JSON.stringify(state);
+  const next=gameReducer(state,{type:"END_TURN"}),p=next.players[1],end=p.board.find(c=>c.instanceId===e.instanceId)!;
+  assert.equal(JSON.stringify(state),prior);assert.equal(p.gold,0);assert.equal(p.tavernSpellsCast,count+5);
+  assert.deepEqual([end.attack,end.health,end.temporaryTaunt,end.temporaryReborn,end.temporaryWindfury,end.temporaryDivineShield],[38,48,true,true,true,true]);
+  assert.equal(p.hand.filter(c=>c.definitionId===V115_COMMAND||V115_INVOCATIONS.includes(c.definitionId)).length,0);
+});
+
+test("v115 actual ordinary and golden Thunder Knight sale grants one/two Commands, not a shared-pool draw",()=>{
+  for(const n of [1,3]){
+    let state=invocationState(S15_V115_ROSTER_VERSION);
+    state=buyCopies(state,V115_KNIGHT,n);state=playMinion(state,V115_KNIGHT);
+    const p=state.players[0],index=p.board.findIndex(c=>c.definitionId===V115_KNIGHT),body=p.board[index];assert.ok(body);
+    assert.deepEqual([body.attack,body.health,body.golden],[n===3?10:5,n===3?10:5,n===3]);
+    assert.equal(p.hand.filter(c=>c.definitionId===V115_COMMAND).length,0);
+    const pool=state.spellPool[V115_COMMAND],g=p.gold;
+    state=restoreSave(gameReducer(state,{type:"SELL_MINION",boardIndex:index}));
+    const after=state.players[0],spells=after.hand.filter(c=>c.definitionId===V115_COMMAND);
+    assert.equal(spells.length,n===3?2:1);assert.equal(new Set(spells.map(c=>c.instanceId)).size,spells.length);
+    assert.equal(state.spellPool[V115_COMMAND],pool);assert.equal(after.gold,g+1);assert.ok(!after.board.some(c=>c.instanceId===body.instanceId));
+  }
+});
+
+test("v115 real Surfer end of turn generates one/two random Invocations only; full hand does not overfill",()=>{
+  for(const n of [1,3])for(const full of [false,true]){
+    let state=invocationState(S15_V115_ROSTER_VERSION);
+    state=buyCopies(state,V115_SURFER,n);state=playMinion(state,V115_SURFER);
+    const human=state.players[0];human.hand=[];
+    const foe=human.board.find(c=>c.definitionId==="BG35_801")!;
+    state.players[1].board=[{...structuredClone(foe),instanceId:"invocation-surfer-enemy",poolCopies:0}];
+    prepareTravelFight(state,1,1);
+    if(full)human.hand=Array.from({length:10},(_,i)=>({...structuredClone(foe),instanceId:"surfer-fill-"+i,poolCopies:0}));
+    const pool=structuredClone(state.spellPool);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    const gained=invocationsInHand(state);assert.equal(gained.length,full?0:n===3?2:1);
+    assert.equal(new Set(gained.map(c=>c.instanceId)).size,gained.length);
+    assert.deepEqual(state.spellPool,pool);
+  }
+});
+
+test("v115 Dancer real battlecry and combat deathrattle each grant one/two random Invocations",()=>{
+  for(const n of [1,3]){
+    let state=invocationState(S15_V115_ROSTER_VERSION);state=buyCopies(state,V115_DANCER,n);
+    const pool=structuredClone(state.spellPool);
+    state=playMinion(state,V115_DANCER);
+    assert.equal(invocationsInHand(state).length,n===3?2:1);
+    const body=state.players[0].board.find(c=>c.definitionId===V115_DANCER)!;
+    const enemy=state.players[0].board.find(c=>c.definitionId==="BG35_801")!;
+    state.players[0].board=[body];state.players[1].board=[{...structuredClone(enemy),instanceId:"invocation-dancer-enemy",poolCopies:0}];
+    prepareTravelFight(state,200,200);
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    assert.equal(invocationsInHand(state).length,n===3?4:2);
+    assert.ok(state.lastBattle?.events.some(e=>e.type==="cardGain"&&e.actorInstanceId===body.instanceId&&e.cardKind==="tavernSpell"));
+    assert.equal(new Set(invocationsInHand(state).map(c=>c.instanceId)).size,n===3?4:2);
+    assert.deepEqual(state.spellPool,pool);
+  }
+});
+
+test("v115 AI buys and uses each random Invocation generator through actual recruit and end-turn paths",()=>{
+  for(const id of [V115_SURFER,V115_DANCER]){
+    let state=invocationState(S15_V115_ROSTER_VERSION);
+    state=refreshOnly(state,id,1,6);
+    const human=state.players[0],ai=state.players[1];const offer=human.shop[0];assert.equal(offer.definitionId,id);
+    ai.board=[human.board.find(c=>c.definitionId===V113_ELEMENTAL)!];human.board=[];
+    ai.shop=[offer];human.shop=[];human.spellShop=null;
+    ai.hand=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.heroPowerId=null;ai.trinketIds=[];ai.gold=3;ai.health=40;ai.armor=0;ai.tavernTier=6;
+    state.round=9;const count=ai.tavernSpellsCast;
+    state=gameReducer(state,{type:"END_TURN"});const after=state.players[1];
+    assert.ok(after.board.some(c=>c.instanceId===offer.instanceId));
+    if(id===V115_SURFER)assert.equal(invocationsInHand(state,1).length,1);
+    else assert.ok(after.tavernSpellsCast>count);
+  }
+});
+test("v115 AI actual replacement sale of Thunder Knight converts the generated Command to four real spells",()=>{
+  let state=invocationState(S15_V115_ROSTER_VERSION);
+  state=buyCopies(state,V115_KNIGHT);state=playMinion(state,V115_KNIGHT);
+  const human=state.players[0],ai=state.players[1],knight=human.board.find(c=>c.definitionId===V115_KNIGHT)!,element=human.board.find(c=>c.definitionId===V113_ELEMENTAL)!;
+  knight.attack=1;knight.health=1;element.attack=50;element.health=50;
+  const filler=human.board.find(c=>c.definitionId==="BG35_801")!;
+  ai.board=[knight,element,...Array.from({length:5},(_,i)=>({...structuredClone(filler),instanceId:"command-ai-filler-"+i,attack:100,health:100,poolCopies:0}))];
+  human.board=[];const replacement={...structuredClone(element),instanceId:"command-ai-replacement",attack:300,health:300,poolCopies:0};
+  ai.hand=[replacement];ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.heroPowerId=null;ai.trinketIds=[];ai.gold=0;ai.health=40;ai.armor=0;ai.tavernTier=6;
+  state.round=9;const count=ai.tavernSpellsCast;
+  const after=gameReducer(state,{type:"END_TURN"}).players[1];
+  assert.ok(!after.board.some(c=>c.instanceId===knight.instanceId));
+  assert.ok(after.board.some(c=>c.instanceId===replacement.instanceId));
+  assert.equal(after.tavernSpellsCast,count+5);
+  assert.ok(!after.hand.some(c=>c.definitionId===V115_COMMAND||V115_INVOCATIONS.includes(c.definitionId)));
+});
+
+test("v115 generated Commands respect full hand and Surfer participates in actual doubled end-turn triggers",()=>{
+  let state=invocationState(S15_V115_ROSTER_VERSION);
+  state=buyCopies(state,V115_KNIGHT,3);state=playMinion(state,V115_KNIGHT);
+  const p=state.players[0],body=p.board.find(c=>c.definitionId===V115_KNIGHT)!,filler=p.board.find(c=>c.definitionId==="BG35_801")!;
+  p.hand=Array.from({length:9},(_,i)=>({...structuredClone(filler),instanceId:"knight-fill-"+i,poolCopies:0}));
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:p.board.indexOf(body)});
+  assert.equal(state.players[0].hand.length,10);
+  assert.equal(state.players[0].hand.filter(c=>c.definitionId===V115_COMMAND).length,1);
+  for(const n of [1,3]){
+    let next=invocationState(S15_V115_ROSTER_VERSION);
+    next=buyCopies(next,V115_SURFER,n);next=playMinion(next,V115_SURFER);
+    next=buyCopies(next,"BG26_ICC_901");next=playMinion(next,"BG26_ICC_901");
+    const human=next.players[0];human.hand=[];
+    next.players[1].board=[{...structuredClone(human.board.find(c=>c.definitionId==="BG35_801")!),instanceId:"surfer-drakkari-enemy",poolCopies:0}];
+    prepareTravelFight(next,1,1);
+    next=gameReducer(next,{type:"END_TURN"});
+    assert.equal(invocationsInHand(next).length,n===3?4:2);
+  }
+});
+test("v115 actual Dancer combat grants are blocked by full hand and ghost ownership",()=>{
+  let state=invocationState(S15_V115_ROSTER_VERSION);state=buyCopies(state,V115_DANCER);state=playMinion(state,V115_DANCER);
+  const human=state.players[0],dancer=human.board.find(c=>c.definitionId===V115_DANCER)!,enemy=human.board.find(c=>c.definitionId==="BG35_801")!;
+  human.board=[dancer];state.players[1].board=[{...structuredClone(enemy),instanceId:"dancer-full-enemy",poolCopies:0}];
+  prepareTravelFight(state,200,200);
+  human.hand=Array.from({length:10},(_,i)=>({...structuredClone(enemy),instanceId:"dancer-full-"+i,poolCopies:0}));
+  const full=gameReducer(state,{type:"END_TURN"});
+  assert.equal(full.players[0].hand.length,10);
+  assert.ok(full.lastBattle?.events.some(e=>e.actorInstanceId===dancer.instanceId&&e.cardGainResult==="handFull"));
+  human.hand=[];
+  const ghost=state.players[3];ghost.board=[{...structuredClone(dancer),instanceId:"dancer-ghost",attack:1,health:1,poolCopies:0}];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  for(const p of state.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;p.hand=[];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];
+    p.board=[{...structuredClone(enemy),instanceId:"ghost-opponent-"+p.id,attack:100,health:100,poolCopies:0}];
+  }
+  const before=JSON.stringify(ghost.board),fight=gameReducer(state,{type:"END_TURN"});
+  const battle=fight.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id)!;assert.ok(battle);
+  assert.ok(battle.events.some(e=>e.type==="death"&&e.targetInstanceId==="dancer-ghost")||battle.events.some(e=>e.type==="death"&&e.actorInstanceId==="dancer-ghost"));
+  assert.ok(!battle.events.some(e=>e.actorInstanceId==="dancer-ghost"&&e.type==="cardGain"));
+  assert.equal(JSON.stringify(fight.players[3].board),before);assert.equal(fight.players[3].hand.length,0);
 });

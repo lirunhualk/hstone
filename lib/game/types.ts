@@ -1686,6 +1686,7 @@ export type TavernSpellEffect =
   | "fortify"
   | "pointyArrow"
   | "weaponsForge"
+  | "commandTheElements"
   | "invocationEarth"
   | "invocationWater"
   | "invocationFire"
