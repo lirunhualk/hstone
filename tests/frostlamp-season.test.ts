@@ -1,3 +1,4 @@
+import { S15_V120_ROSTER_VERSION, S15_OBSESSIVE_ARTISAN_ID, ARTISAN_PURCHASES_COUNTER } from "../lib/game/s15-rotation-v120.ts";
 import { S15_V119_ROSTER_VERSION, S15_SANGUINE_CHAMPION_ID } from "../lib/game/s15-rotation-v119.ts";
 import { tierSevenDefinitionsForRosterVersion } from "../lib/game/content.ts";
 import { S15_V118_ROSTER_VERSION, S15_GHASTCOILER_ID } from "../lib/game/s15-rotation-v118.ts";
@@ -591,7 +592,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V119_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V120_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -5252,4 +5253,153 @@ test("v119 Norgannon's Tier 7 discovery uses only current Tier 7 pool; v118 can 
     }
     assert.ok(restoreSave(state));
   }
+});
+
+test("v120 adds only Obsessive Artisan and preserves historical pools including Tier 7 exclusion",()=>{
+  const id=S15_OBSESSIVE_ARTISAN_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.collectible,d.effectSupport],
+    ["BG37_001","BG37_001_G","着魔的工匠",2,3,3,[],true,"complete"]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V119_ROSTER_VERSION),now=createGame(123,undefined,season,S15_V120_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.equal(restoreSave(now).contentVersion,S15_V120_ROSTER_VERSION);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V120_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V119_ROSTER_VERSION));
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  const start=eligibleRotationState(id);
+  assert.equal(refreshOnly(structuredClone(start),id,1,1).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(start),id,1,2).players[0].shop[0]?.definitionId,id);
+});
+
+function artisanFixture(copies=1):GameState{
+  let state=eligibleRotationState(S15_OBSESSIVE_ARTISAN_ID,S15_V120_ROSTER_VERSION);
+  const human=state.players[0]; human.heroPowerId=null;human.trinketIds=[];
+  state=buyCopies(state,S15_OBSESSIVE_ARTISAN_ID,copies);
+  state=playMinion(state,S15_OBSESSIVE_ARTISAN_ID);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  return state;
+}
+function artisanRewardPool(state:GameState):void{
+  const pool=eligibleRotationState(S15_OBSESSIVE_ARTISAN_ID,S15_V120_ROSTER_VERSION).pool;
+  const ids=minionDefinitionsForSeason(FROSTLAMP_SEASON_ID,S15_V120_ROSTER_VERSION)
+    .filter(d=>d.tier===4&&pool[d.id]>0&&Object.hasOwn(state.pool,d.id)).map(d=>d.id);
+  assert.ok(ids.length>=3);
+  for(const id of ids) state.pool[id]=5;
+}
+function buyArtisanCoin(state:GameState):GameState{
+  state=spellOnly(state,"tavern-spell-tavern-coin",2);
+  const spell=state.players[0].spellShop!;
+  assert.equal(spell.definitionId,"tavern-spell-tavern-coin");
+  return gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:spell.instanceId});
+}
+function consumeArtisanRewards(state:GameState,count:number):GameState{
+  for(let i=0;i<count;i++){
+    const pending=state.pendingInteraction;
+    assert.ok(pending?.kind==="discover");
+    assert.equal(pending.sourceDefinitionId,S15_OBSESSIVE_ARTISAN_ID);
+    assert.equal(pending.filter.exactTier,4);
+    assert.equal(pending.remainingDiscoveries,count-i);
+    assert.ok(pending.options.length>0&&pending.options.every(c=>c.tier===4));
+    state=restoreSave(state);
+    state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:pending.options[0].instanceId});
+  }
+  assert.equal(state.pendingInteraction,null);
+  return state;
+}
+test("v120 normal and golden mission counts successful minion and spell purchases only, then discovers once",()=>{
+  for(const copies of [1,3]){
+    let state=artisanFixture(copies);
+    const source=()=>state.players[0].board.find(c=>c.definitionId===S15_OBSESSIVE_ARTISAN_ID)!;
+    assert.deepEqual([source().attack,source().health,source().golden],[copies===3?6:3,copies===3?6:3,copies===3]);
+    assert.equal(source().effectCounters?.[ARTISAN_PURCHASES_COUNTER]??0,0);
+    state=refreshOnly(state,"BG35_801",1,2);
+    assert.equal(source().effectCounters?.[ARTISAN_PURCHASES_COUNTER]??0,0);
+    state.players[0].gold=0;
+    state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    assert.equal(source().effectCounters?.[ARTISAN_PURCHASES_COUNTER]??0,0);
+    state.players[0].gold=3;
+    state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    assert.equal(source().effectCounters?.[ARTISAN_PURCHASES_COUNTER],1);
+    for(let i=2;i<=4;i++){
+      state=buyArtisanCoin(state);
+      assert.equal(source().effectCounters?.[ARTISAN_PURCHASES_COUNTER],i);
+      assert.match(source().description,new RegExp(`还剩${5-i}张`));
+      assert.equal(state.pendingInteraction,null);
+    }
+    state=restoreSave(state);
+    artisanRewardPool(state);
+    state=buyArtisanCoin(state);
+    assert.equal(source().effectCounters?.[ARTISAN_PURCHASES_COUNTER],5);
+    assert.equal(source().effectCounters?.missionCompleted,1);
+    assert.match(source().description,/使命已完成/);
+    assert.doesNotMatch(source().description,/还剩/);
+    const count=copies===3?2:1;
+    state=consumeArtisanRewards(state,count);
+    assert.equal(state.players[0].hand.filter(c=>c.kind==="minion"&&c.tier===4).length,count);
+    state=buyArtisanCoin(state);
+    assert.equal(state.pendingInteraction,null);
+    assert.equal(source().effectCounters?.[ARTISAN_PURCHASES_COUNTER],5);
+    assert.ok(restoreSave(state));
+  }
+});
+
+test("v120 two physical Artisans complete independently; a real triple starts a fresh mission",()=>{
+  const id=S15_OBSESSIVE_ARTISAN_ID;
+  let state=artisanFixture();
+  state=buyCopies(state,id);
+  state=playMinion(state,id);
+  // First source saw the second Artisan purchase, then catches up at different time.
+  assert.deepEqual(state.players[0].board.map(c=>c.effectCounters?.[ARTISAN_PURCHASES_COUNTER]??0),[1,0]);
+  for(let i=0;i<3;i++)state=buyArtisanCoin(state);
+  artisanRewardPool(state);
+  state=buyArtisanCoin(state);
+  state=consumeArtisanRewards(state,1);
+  assert.deepEqual(state.players[0].board.map(c=>c.effectCounters?.[ARTISAN_PURCHASES_COUNTER]),[5,4]);
+  state=buyArtisanCoin(state);
+  state=consumeArtisanRewards(state,1);
+  state=buyCopies(state,id);
+  const golden=state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===id);
+  assert.ok(golden?.kind==="minion"&&golden.golden);
+  assert.equal(golden.effectCounters?.[ARTISAN_PURCHASES_COUNTER]??0,0);
+  assert.equal(golden.effectCounters?.missionCompleted??0,0);
+  assert.ok(restoreSave(state));
+});
+
+test("v120 simultaneous missions settle both discoveries and reject corrupted progress",()=>{
+  const id=S15_OBSESSIVE_ARTISAN_ID;
+  let state=eligibleRotationState(id,S15_V120_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,id,2);
+  state=playMinion(state,id);state=playMinion(state,id);
+  for(let i=0;i<4;i++)state=buyArtisanCoin(state);
+  const invalid=structuredClone(state);
+  invalid.players[0].board[0].effectCounters![ARTISAN_PURCHASES_COUNTER]=6;
+  assert.equal(normalizePersistedGameState(invalid),null);
+  const inconsistent=structuredClone(state);
+  inconsistent.players[0].board[0].effectCounters!.missionCompleted=1;
+  assert.equal(normalizePersistedGameState(inconsistent),null);
+  artisanRewardPool(state);state=buyArtisanCoin(state);
+  assert.deepEqual(state.players[0].board.map(c=>c.effectCounters?.missionCompleted),[1,1]);
+  state=consumeArtisanRewards(state,2);
+  assert.equal(state.players[0].hand.filter(c=>c.kind==="minion"&&c.tier===4).length,2);
+});
+
+test("v120 actual AI purchase completes mission with a real Tier 4 shared-pool discovery",()=>{
+  let state=artisanFixture();
+  for(let i=0;i<4;i++)state=buyArtisanCoin(state);
+  state=refreshOnly(state,"BG35_801",1,2);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0],source=human.board.pop()!;
+  human.shop=[]; ai.board=[source]; ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=2;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;ai.freeRefreshes=0;
+  state.round=6;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  artisanRewardPool(state);
+  state=gameReducer(state,{type:"END_TURN"});
+  const settled=state.players[1];
+  assert.ok(settled.board.some(c=>c.instanceId===offer.instanceId));
+  assert.ok(settled.board.some(c=>c.instanceId===source.instanceId&&c.effectCounters?.missionCompleted===1));
+  assert.ok([...settled.board,...settled.hand].some(c=>c.kind==="minion"&&c.tier===4));
+  assert.equal(settled.systemEventCounters.artisanPendingDiscovers,undefined);
+  assert.ok(restoreSave(state));
 });
