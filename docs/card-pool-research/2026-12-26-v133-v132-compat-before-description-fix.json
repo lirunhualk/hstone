@@ -1,0 +1,20 @@
+{
+  "sha256": "a754bad51b5325752f7f8bb17c5fef2894ea8bdff82a3151054b80648690601a",
+  "games": [
+    {
+      "seed": 102310001,
+      "phases": 32,
+      "sha256": "708f26998af9d5db2cc2d891710ddd94060e2bfbee308673056e9b073b1f36e1"
+    },
+    {
+      "seed": 102310002,
+      "phases": 34,
+      "sha256": "9b9fc9467de1e34afe9a6dbe83392211125cd4dc9eaef13cd8604c95e1b1104c"
+    },
+    {
+      "seed": 102310003,
+      "phases": 36,
+      "sha256": "0452773d586d3af00c743474b0947c08cd996da28919ca2e962416efe2536392"
+    }
+  ]
+}

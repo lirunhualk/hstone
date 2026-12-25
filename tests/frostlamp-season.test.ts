@@ -1,3 +1,6 @@
+import { ACTIVE_TRINKET_DEFINITIONS } from "../lib/game/engine.ts";
+import { S15_V133_ROSTER_VERSION,S15_TIMELESS_MOUNT_ID,S15_ECHOING_ROAR_ID,S15_DRAGONSTORM_ID } from "../lib/game/s15-rotation-v133.ts";
+import { recurringGrowthStats, RECURRING_GROWTH_ATTACK_COUNTER, RECURRING_GROWTH_HEALTH_COUNTER } from "../lib/game/recurring-growth.ts";
 import { S15_V132_ROSTER_VERSION,S15_AUREATE_LAUREATE_ID } from "../lib/game/s15-rotation-v132.ts";
 import { S15_V131_ROSTER_VERSION, S15_BLOODFIN_SCHOLAR_ID } from "../lib/game/s15-rotation-v131.ts";
 import { S15_V130_ROSTER_VERSION, S15_FUTUREFIN_ID } from "../lib/game/s15-rotation-v130.ts";
@@ -605,7 +608,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V132_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V133_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -7315,4 +7318,209 @@ test("v132 ordinary discover draws a genuinely Golden-only entity, buys no fake 
   const chosen=state.players[0].hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.instanceId===card.instanceId)!;
   assert.ok(chosen);assertPrintedLaureate(chosen,1);assert.equal(state.pool[LAUREATE],0);
   state=playMinion(state,LAUREATE);assert.ok(!state.players[0].hand.some(c=>c.kind==="tripleReward"));
+});
+
+function v133GrowthFixture(count=1,drakkari=false,extraTribe?:"undead"|"pirate"){
+  let state=eligibleRotationState(S15_TIMELESS_MOUNT_ID,S15_V133_ROSTER_VERSION);
+  if(extraTribe){const fixture=Array.from({length:30},(_,i)=>createGame(i+1,undefined,FROSTLAMP_SEASON_ID,S15_V133_ROSTER_VERSION)).find(s=>s.activeTribes.includes("dragon")&&s.activeTribes.includes(extraTribe));assert.ok(fixture);state=fixture;}
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;
+  state=buyCopies(state,S15_TIMELESS_MOUNT_ID,count);state=playMinion(state,S15_TIMELESS_MOUNT_ID);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  if(drakkari){state=buyCopies(state,"BG26_ICC_901");state=playMinion(state,"BG26_ICC_901");}
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state.players[1].board=[state.players[0].board.pop()!];prepareTravelFight(state,100,100);
+  return state;
+}
+function mount133(state:GameState){return state.players[0].board.find(c=>c.definitionId===S15_TIMELESS_MOUNT_ID)!;}
+test("v133 active Dragon growth spells and mount replace only the intended pool",()=>{
+  const d=getMinionDefinition(S15_TIMELESS_MOUNT_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes],["BG37_304","BG37_304_G","越时坐骑",4,4,6,["dragon"]]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const seed=eligibleRotationState(S15_TIMELESS_MOUNT_ID).seed;
+    const old=createGame(seed,undefined,season,S15_V132_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V133_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_TIMELESS_MOUNT_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),["BG34_632"]);
+    assert.deepEqual(Object.keys(now.spellPool).filter(k=>!Object.hasOwn(old.spellPool,k)),[S15_ECHOING_ROAR_ID,S15_DRAGONSTORM_ID]);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V133_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V132_ROSTER_VERSION));
+    assert.ok(now.pool[S15_TIMELESS_MOUNT_ID]>0&&now.spellPool[S15_DRAGONSTORM_ID]>0&&now.spellPool[S15_ECHOING_ROAR_ID]>0);
+    assert.ok(restoreSave(old));assert.ok(restoreSave(now));old.spellPool[S15_ECHOING_ROAR_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  const closed=createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V133_ROSTER_VERSION);
+  assert.equal(closed.pool[S15_TIMELESS_MOUNT_ID],0);assert.equal(closed.spellPool[S15_DRAGONSTORM_ID],0);assert.ok(closed.spellPool[S15_ECHOING_ROAR_ID]>0);
+  for(const id of [S15_ECHOING_ROAR_ID,S15_DRAGONSTORM_ID])assert.ok(tavernSpellGrantsStats(getTavernSpellDefinition(id)));
+});
+test("v133 real Echoing Roar and Dragonstorm accumulate separate attack-health bonuses at cast",()=>{
+  let state=v133GrowthFixture();
+  const id=mount133(state).instanceId,stats=[mount133(state).attack,mount133(state).health];
+  state.players[0].tavernSpellAttackBonus=2;state.players[0].tavernSpellHealthBonus=1;
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,id);
+  assert.deepEqual(recurringGrowthStats(mount133(state)),{attack:5,health:4});
+  state.players[0].tavernSpellAttackBonus=0;state.players[0].tavernSpellHealthBonus=3;
+  state=buyMissionSpell(state,S15_DRAGONSTORM_ID);
+  const storm=state.players[0].hand.find(c=>c.definitionId===S15_DRAGONSTORM_ID)!;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:storm.instanceId});
+  assert.deepEqual(recurringGrowthStats(mount133(state)),{attack:7,health:9});
+  assert.deepEqual([mount133(state).attack,mount133(state).health],stats);
+  assert.ok(restoreSave(state));assert.match(mount133(state).description,/附魔.*\+7\/\+9/);
+  state.players[0].tavernSpellAttackBonus=20;state.players[0].tavernSpellHealthBonus=20;
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.deepEqual([mount133(state).attack,mount133(state).health],[stats[0]+7,stats[1]+9]);
+  assert.deepEqual(recurringGrowthStats(mount133(state)),{attack:7,health:9});
+});
+test("v133 golden mount gets the same enchantment pulse, Drakkari repeats it",()=>{
+  let state=v133GrowthFixture(3,true);
+  const before=[mount133(state).attack,mount133(state).health];
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,mount133(state).instanceId);
+  assert.deepEqual(recurringGrowthStats(mount133(state)),{attack:3,health:3});assert.ok(mount133(state).golden);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.deepEqual([mount133(state).attack,mount133(state).health],[before[0]+6,before[1]+6]);
+});
+test("v133 normal and Golden Timeless Mount generate actual Roars through Rally and Deathrattle",()=>{
+  for(const copies of [1,3]){
+    let state=v133GrowthFixture(copies);const source=mount133(state);
+    state=gameReducer(state,{type:"END_TURN"});
+    const spells=state.players[0].hand.filter(c=>c.kind==="tavernSpell"&&c.definitionId===S15_ECHOING_ROAR_ID);
+    assert.equal(spells.length,copies===3?4:2);assert.equal(new Set(spells.map(s=>s.instanceId)).size,spells.length);
+    assert.ok(state.players[0].board.some(c=>c.instanceId===source.instanceId));
+  }
+});
+test("v133 normal triple preserves physically granted recurring effects exactly once",()=>{
+  let state=v133GrowthFixture();
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,mount133(state).instanceId);
+  state=buyCopies(state,S15_TIMELESS_MOUNT_ID,2);
+  const golden=state.players[0].hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.definitionId===S15_TIMELESS_MOUNT_ID)!;
+  assert.ok(golden.golden);assert.deepEqual(recurringGrowthStats(golden),{attack:3,health:3});
+  assert.ok(restoreSave(state));
+});
+test("v133 save rejects unpaired or invalid recurring effect values",()=>{
+  let state=v133GrowthFixture();
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,mount133(state).instanceId);
+  for(const bad of [0,-1,1.5,Number.MAX_SAFE_INTEGER+1]){
+    const copy=structuredClone(state);mount133(copy).effectCounters![RECURRING_GROWTH_ATTACK_COUNTER]=bad;assert.equal(normalizePersistedGameState(copy),null);
+  }
+  delete mount133(state).effectCounters![RECURRING_GROWTH_HEALTH_COUNTER];assert.equal(normalizePersistedGameState(state),null);
+});
+
+test("v133 Echoing Roar rejects an unowned shop offer and AI buys and casts on a real ally",()=>{
+  let state=v133GrowthFixture();
+  state=buyMissionSpell(state,S15_ECHOING_ROAR_ID);
+  state=refreshOnly(state,S15_TIMELESS_MOUNT_ID,1,6);
+  const p=state.players[0],roar=p.hand.find(c=>c.definitionId===S15_ECHOING_ROAR_ID)!;
+  const unchanged=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:roar.instanceId,targetInstanceId:p.shop[0].instanceId});
+  assert.equal(unchanged,state);
+  // Reuse the actual shop spell purchase quote, no invented generated card.
+  state=spellOnly(state,S15_ECHOING_ROAR_ID,4);
+  const human=state.players[0],ai=state.players[1],spell=human.spellShop!,ally=ai.board[0];
+  human.spellShop=null;ai.spellShop=spell;ai.shop=[];ai.hand=[];ai.gold=2;ai.tavernTier=4;ai.heroPowerId=null;ai.trinketIds=[];ai.freeRefreshes=0;
+  const before=[ally.attack,ally.health];state=gameReducer(state,{type:"END_TURN"});
+  const result=state.players[1].board.find(c=>c.instanceId===ally.instanceId)!;
+  assert.ok(result);assert.equal(state.players[1].gold,0);
+  assert.deepEqual(recurringGrowthStats(result),{attack:3,health:3});
+  assert.deepEqual([result.attack,result.health],[before[0]+3,before[1]+3]);
+});
+test("v133 held Dragonstorm is not cast by AI when no Dragon is owned",()=>{
+  let state=v133GrowthFixture();
+  state=buyMissionSpell(state,S15_DRAGONSTORM_ID);
+  const p=state.players[0],ai=state.players[1],storm=p.hand.find(c=>c.definitionId===S15_DRAGONSTORM_ID)!;
+  p.hand=p.hand.filter(c=>c.instanceId!==storm.instanceId);ai.hand=[storm];ai.gold=0;ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];
+  assert.ok(!ai.board.some(c=>c.tribes.includes("dragon")||c.tribes.includes("all")));
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.ok(state.players[1].hand.some(c=>c.instanceId===storm.instanceId));
+});
+test("v133 Assembly Line plain copy has no recurring counter or stale enchantment label",()=>{
+  let state=v133GrowthFixture();const id=mount133(state).instanceId;
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,id);
+  state=gameReducer(state,{type:"END_TURN"});
+  state.lobbySystemsEnabled=true;state.systemEventId="system-event-assembly-line";
+  state.players[0].systemEventCounters.assemblyLineTurns=2;
+  state=gameReducer(state,{type:"CONTINUE"});
+  const copied=state.players[0].hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.definitionId===S15_TIMELESS_MOUNT_ID&&c.instanceId!==id);
+  assert.ok(copied);assert.deepEqual(recurringGrowthStats(copied),{attack:0,health:0});assert.doesNotMatch(copied.description,/附魔/);
+  assert.deepEqual(recurringGrowthStats(mount133(state)),{attack:3,health:3});
+});
+test("v133 physical Double Stitch return and Magnetic transfer preserve recurring enchantment",()=>{
+  let state=createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V133_ROSTER_VERSION);
+  const sourceId="s15-BG_BOT_911",hostId="s15-BG32_172";
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,hostId);state=playMinion(state,hostId);
+  state=buyCopies(state,sourceId);state=playMinion(state,sourceId);
+  const source=state.players[0].board.find(c=>c.definitionId===sourceId)!;
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,source.instanceId);
+  const trinket=ACTIVE_TRINKET_DEFINITIONS.find(c=>c.cardId==="BG35_MagicItem_838")!;
+  state.round=9;state.players[0].gold=100;state.players[0].maxGold=100;
+  state.pendingInteraction={kind:"trinketChoice",interactionId:"v133-stitch",playerId:state.players[0].id,sourceInstanceId:"v133-stitch-offer",trinketTier:trinket.tier,optionIds:[trinket.id]};
+  state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:"v133-stitch",optionInstanceId:trinket.id});
+  const stitch=state.players[0].hand.find(c=>c.kind==="spellcraft"&&c.cardId==="BG35_MagicItem_838t")!;
+  assert.ok(stitch);
+  state=gameReducer(state,{type:"CAST_SPELLCRAFT",cardInstanceId:stitch.instanceId,targetInstanceId:source.instanceId});
+  const returned=state.players[0].hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.instanceId===source.instanceId)!;
+  assert.deepEqual(recurringGrowthStats(returned),{attack:3,health:3});
+  assert.ok(restoreSave(state));state.round=10;
+  const host=state.players[0].board.find(c=>c.definitionId===hostId)!;
+  state=gameReducer(state,{type:"MAGNETIZE_MINION",cardInstanceId:returned.instanceId,targetInstanceId:host.instanceId});
+  const after=state.players[0].board.find(c=>c.instanceId===host.instanceId)!;
+  assert.deepEqual(recurringGrowthStats(after),{attack:3,health:3});assert.match(after.description,/附魔.*\+3\/\+3/);
+  assert.ok(!state.players[0].hand.some(c=>c.instanceId===source.instanceId));assert.ok(restoreSave(state));
+});
+test("v133 combat Roar generation obeys physical hand capacity",()=>{
+  let state=v133GrowthFixture(3);
+  state.players[0].hand=Array.from({length:9},(_,i)=>({kind:"bloodGem",instanceId:"v133-existing-"+i,definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"}));
+  state=gameReducer(state,{type:"END_TURN"});
+  const p=state.players[0];assert.equal(p.hand.length,10);
+  const roars=p.hand.filter(c=>c.kind==="tavernSpell"&&c.definitionId===S15_ECHOING_ROAR_ID);
+  assert.equal(roars.length,1);assert.equal(p.hand.filter(c=>c.kind==="bloodGem").length,9);
+});
+test("v133 granted growth survives Ancient Soul hand death mission and golden text refresh",()=>{
+  let state=v133GrowthFixture(1,false,"undead");
+  const id="BG34_231";
+  state=buyCopies(state,id);state=playMinion(state,id);
+  const soul=state.players[0].board.find(c=>c.definitionId===id)!;
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,soul.instanceId);
+  const trinket=ACTIVE_TRINKET_DEFINITIONS.find(c=>c.cardId==="BG35_MagicItem_838")!;
+  state.round=9;state.players[0].gold=100;state.players[0].maxGold=100;
+  state.pendingInteraction={kind:"trinketChoice",interactionId:"v133-soul-stitch",playerId:state.players[0].id,sourceInstanceId:"v133-soul-stitch-offer",trinketTier:trinket.tier,optionIds:[trinket.id]};
+  state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:"v133-soul-stitch",optionInstanceId:trinket.id});
+  const stitch=state.players[0].hand.find(c=>c.kind==="spellcraft"&&c.cardId==="BG35_MagicItem_838t")!;
+  state=gameReducer(state,{type:"CAST_SPELLCRAFT",cardInstanceId:stitch.instanceId,targetInstanceId:soul.instanceId});
+  const returned=state.players[0].hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.instanceId===soul.instanceId)!;
+  assert.ok(returned);returned.ancientSoulFriendlyDeaths=14;
+  state=gameReducer(state,{type:"END_TURN"});
+  const golden=state.players[0].hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.instanceId===soul.instanceId)!;
+  assert.ok(golden.golden);assert.deepEqual(recurringGrowthStats(golden),{attack:3,health:3});
+  assert.match(golden.description,/附魔.*\+3\/\+3/);assert.ok(restoreSave(state));
+});
+test("v133 Bob raw opponent copy excludes enchanted recurring growth even on an always-golden print",()=>{
+  let state=v133GrowthFixture(1,false,"pirate");
+  state=buyCopies(state,LAUREATE);state=playMinion(state,LAUREATE);
+  const actual=state.players[0].board.find(c=>c.definitionId===LAUREATE)!;
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,actual.instanceId);
+  const human=state.players[0],enemy=state.players[1];
+  enemy.board=[human.board.find(c=>c.instanceId===actual.instanceId)!];human.board=human.board.filter(c=>c.instanceId!==actual.instanceId);
+  human.heroPowerId="hero-power-tb_baconshop_hp_077";human.gold=10;human.lastOpponentId=enemy.id;
+  state=gameReducer(state,{type:"ACTIVATE_HERO_POWER"});
+  const copy=state.players[0].shop.find(c=>c.definitionId===LAUREATE)!;
+  assert.ok(copy);assert.notEqual(copy.instanceId,actual.instanceId);assert.ok(copy.golden);assert.deepEqual(recurringGrowthStats(copy),{attack:0,health:0});assert.doesNotMatch(copy.description,/附魔/);
+  assert.deepEqual(recurringGrowthStats(state.players[1].board[0]),{attack:3,health:3});
+});
+test("v133 native AI purchases and casts Dragonstorm when three Dragons can realize its payout",()=>{
+  let state=v133GrowthFixture();
+  for(const definitionId of ["s15-BG37_009","s15-BG28_595"]){
+    state=buyCopies(state,definitionId);state=playMinion(state,definitionId);
+  }
+  const ids=state.players[0].board.map(c=>c.instanceId);
+  const mount=mount133(state),before=[mount.attack,mount.health];
+  state=spellOnly(state,S15_DRAGONSTORM_ID,6);
+  const human=state.players[0],ai=state.players[1],storm=human.spellShop!;
+  assert.equal(storm.definitionId,S15_DRAGONSTORM_ID);
+  ai.board=human.board;human.board=[];human.spellShop=null;
+  ai.hand=[];ai.shop=[];ai.spellShop=storm;ai.additionalSpellShop=[];ai.gold=3;ai.tavernTier=6;ai.heroPowerId=null;ai.trinketIds=[];ai.freeRefreshes=0;
+  state.round=9;
+  state=gameReducer(state,{type:"END_TURN"});
+  const after=state.players[1];
+  assert.equal(after.gold,0);assert.ok(!after.hand.some(c=>c.instanceId===storm.instanceId));assert.notEqual(after.spellShop?.instanceId,storm.instanceId);
+  for(const id of ids){
+    const host=after.board.find(c=>c.instanceId===id)!;assert.ok(host);assert.deepEqual(recurringGrowthStats(host),{attack:2,health:2});
+  }
+  const retained=after.board.find(c=>c.instanceId===mount.instanceId)!;
+  assert.deepEqual([retained.attack,retained.health],[before[0]+2,before[1]+2]);
 });

@@ -1,0 +1,615 @@
+{
+  "build": 260747,
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167",
+  "officialPreview": "https://hs.blizzard.cn/news/24316976/index.html",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG28_814": {
+      "enUS": {
+        "id": "BG28_814",
+        "dbfId": 104440,
+        "name": "Echoing Roar",
+        "techLevel": 3,
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "races": null,
+        "mechanics": null,
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": "TAVERN",
+        "cardTextSha256": "73f23c2aacf459df5059ffc23aedfd069d904e9bf0e5e80f23295e4df233e089"
+      },
+      "zhCN": {
+        "id": "BG28_814",
+        "dbfId": 104440,
+        "name": "回响咆哮",
+        "techLevel": 3,
+        "cost": 2,
+        "attack": null,
+        "health": null,
+        "races": null,
+        "mechanics": null,
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": "TAVERN",
+        "cardTextSha256": "601015765fb86052f5d267af32c4cb8c67fa7179125788a08c9dc94e2db2e513"
+      },
+      "numericClientTags": {
+        "2": {
+          "name": "TAG_SCRIPT_DATA_NUM_1",
+          "value": "3"
+        },
+        "3": {
+          "name": "TAG_SCRIPT_DATA_NUM_2",
+          "value": "3"
+        },
+        "48": {
+          "name": "COST",
+          "value": "2"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "12"
+        },
+        "201": {
+          "name": "FACTION",
+          "value": "3"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "42"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "3"
+        },
+        "1635": {
+          "name": "SPELL_SCHOOL",
+          "value": "9"
+        },
+        "1724": {
+          "name": "1",
+          "value": "1"
+        },
+        "3081": {
+          "name": "IS_BACON_POOL_SPELL",
+          "value": "1"
+        },
+        "4254": {
+          "name": "1",
+          "value": "1"
+        }
+      }
+    },
+    "BG37_311": {
+      "enUS": {
+        "id": "BG37_311",
+        "dbfId": 136015,
+        "name": "Dragonstorm",
+        "techLevel": 6,
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "races": null,
+        "mechanics": null,
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": "TAVERN",
+        "cardTextSha256": "15c6b454c8ac5af40b68478cfca729f2d3c5aab7aeb30eeaf0ee4e122daab5b3"
+      },
+      "zhCN": {
+        "id": "BG37_311",
+        "dbfId": 136015,
+        "name": "巨龙风暴",
+        "techLevel": 6,
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "races": null,
+        "mechanics": null,
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": "TAVERN",
+        "cardTextSha256": "58c825d5ee7ce109f87002dcfb50e2b06d37a3f63b098a2b4cf4887f8db08420"
+      },
+      "numericClientTags": {
+        "2": {
+          "name": "TAG_SCRIPT_DATA_NUM_1",
+          "value": "2"
+        },
+        "3": {
+          "name": "TAG_SCRIPT_DATA_NUM_2",
+          "value": "2"
+        },
+        "48": {
+          "name": "COST",
+          "value": "3"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "12"
+        },
+        "201": {
+          "name": "FACTION",
+          "value": "3"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "42"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "6"
+        },
+        "1591": {
+          "name": "BACON_SUBSET_DRAGON",
+          "value": "1"
+        },
+        "1635": {
+          "name": "SPELL_SCHOOL",
+          "value": "9"
+        },
+        "1724": {
+          "name": "1",
+          "value": "1"
+        },
+        "3081": {
+          "name": "IS_BACON_POOL_SPELL",
+          "value": "1"
+        },
+        "3391": {
+          "name": "1",
+          "value": "1"
+        },
+        "4254": {
+          "name": "1",
+          "value": "1"
+        }
+      }
+    },
+    "BG37_304": {
+      "enUS": {
+        "id": "BG37_304",
+        "dbfId": 135611,
+        "name": "Timeless Mount",
+        "techLevel": 4,
+        "cost": 0,
+        "attack": 4,
+        "health": 6,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "BACON_RALLY",
+          "DEATHRATTLE"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 135612,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "9d307822595bfee0b17d8a804b38b751953111321e7b1a722d2f302603c91092"
+      },
+      "zhCN": {
+        "id": "BG37_304",
+        "dbfId": 135611,
+        "name": "越时坐骑",
+        "techLevel": 4,
+        "cost": 0,
+        "attack": 4,
+        "health": 6,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "BACON_RALLY",
+          "DEATHRATTLE"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 135612,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "a7c7565ddec8dca7048d2075a49432d34315b32420968268984bc7db05e000cc"
+      },
+      "numericClientTags": {
+        "45": {
+          "name": "HEALTH",
+          "value": "6"
+        },
+        "47": {
+          "name": "ATK",
+          "value": "4"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "10"
+        },
+        "200": {
+          "name": "CARDRACE",
+          "value": "24"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "4"
+        },
+        "217": {
+          "name": "DEATHRATTLE",
+          "value": "1"
+        },
+        "1429": {
+          "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+          "value": "135612"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "4"
+        },
+        "1456": {
+          "name": "IS_BACON_POOL_MINION",
+          "value": "1"
+        },
+        "1591": {
+          "name": "BACON_SUBSET_DRAGON",
+          "value": "1"
+        },
+        "2519": {
+          "name": "BACON_EVOLUTION_CARD_ID",
+          "value": "104440"
+        },
+        "4204": {
+          "name": "BACON_RALLY",
+          "value": "1"
+        }
+      }
+    },
+    "BG37_304_G": {
+      "enUS": {
+        "id": "BG37_304_G",
+        "dbfId": 135612,
+        "name": "Timeless Mount",
+        "techLevel": 4,
+        "cost": 0,
+        "attack": 8,
+        "health": 12,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "BACON_RALLY",
+          "DEATHRATTLE"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": 135611,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "37376823070050d22df0aab5a813fe4f7711294d01909a1dd76fd9d09cc94ba8"
+      },
+      "zhCN": {
+        "id": "BG37_304_G",
+        "dbfId": 135612,
+        "name": "越时坐骑",
+        "techLevel": 4,
+        "cost": 0,
+        "attack": 8,
+        "health": 12,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "BACON_RALLY",
+          "DEATHRATTLE"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": 135611,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "e2536671c858a716f3f7fd23a1b2e60c2f79cb57f048dabb34a6e330b79270ae"
+      },
+      "numericClientTags": {
+        "12": {
+          "name": "PREMIUM",
+          "value": "1"
+        },
+        "45": {
+          "name": "HEALTH",
+          "value": "12"
+        },
+        "47": {
+          "name": "ATK",
+          "value": "8"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "10"
+        },
+        "200": {
+          "name": "CARDRACE",
+          "value": "24"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "4"
+        },
+        "217": {
+          "name": "DEATHRATTLE",
+          "value": "1"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "4"
+        },
+        "1471": {
+          "name": "BACON_TRIPLED_BASE_MINION_ID",
+          "value": "135611"
+        },
+        "2519": {
+          "name": "BACON_EVOLUTION_CARD_ID",
+          "value": "104440"
+        },
+        "4204": {
+          "name": "BACON_RALLY",
+          "value": "1"
+        }
+      }
+    },
+    "BG34_632": {
+      "enUS": {
+        "id": "BG34_632",
+        "dbfId": 126745,
+        "name": "Incubation Researcher",
+        "techLevel": 4,
+        "cost": 0,
+        "attack": 2,
+        "health": 8,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "AVENGE"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 126746,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "3af9ccb354a75342b72ac3011e0c6db6ecd396a76ec4f1765b42a0ddaba18b6e"
+      },
+      "zhCN": {
+        "id": "BG34_632",
+        "dbfId": 126745,
+        "name": "孵化研究员",
+        "techLevel": 4,
+        "cost": 0,
+        "attack": 2,
+        "health": 8,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "AVENGE"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 126746,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "da94c1ef4ddc42f63f2a0161490f3004f95c1a709c67b3bae95b819766c13305"
+      },
+      "numericClientTags": {
+        "2": {
+          "name": "TAG_SCRIPT_DATA_NUM_1",
+          "value": "3"
+        },
+        "45": {
+          "name": "HEALTH",
+          "value": "8"
+        },
+        "47": {
+          "name": "ATK",
+          "value": "2"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "10"
+        },
+        "200": {
+          "name": "CARDRACE",
+          "value": "24"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "4"
+        },
+        "451": {
+          "name": "SCORE_VALUE_1",
+          "value": "3"
+        },
+        "1429": {
+          "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+          "value": "126746"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "4"
+        },
+        "1591": {
+          "name": "BACON_SUBSET_DRAGON",
+          "value": "1"
+        },
+        "2129": {
+          "name": "AVENGE",
+          "value": "1"
+        },
+        "4689": {
+          "name": "BACON_CHROMADRAKE",
+          "value": "1"
+        }
+      }
+    },
+    "BG28_503": {
+      "numericClientTags": {
+        "3": {
+          "name": "TAG_SCRIPT_DATA_NUM_2",
+          "value": "3"
+        },
+        "48": {
+          "name": "COST",
+          "value": "1"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "12"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "42"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "1"
+        },
+        "1635": {
+          "name": "SPELL_SCHOOL",
+          "value": "9"
+        },
+        "1724": {
+          "name": "1",
+          "value": "1"
+        },
+        "3081": {
+          "name": "IS_BACON_POOL_SPELL",
+          "value": "1"
+        },
+        "4254": {
+          "name": "1",
+          "value": "1"
+        },
+        "4811": {
+          "name": "1",
+          "value": "1"
+        },
+        "190": {
+          "name": "TAUNT",
+          "value": "1"
+        }
+      }
+    }
+  },
+  "art": {
+    "BG28_814": {
+      "256": {
+        "url": "https://art.hearthstonejson.com/v1/256x/BG28_814.webp",
+        "bytes": 9028,
+        "sha256": "8ce2dada6421595f29e6c370c02486ea8fd3d2c46220e44234b6f6bccea6e599"
+      },
+      "512": {
+        "url": "https://art.hearthstonejson.com/v1/512x/BG28_814.webp",
+        "bytes": 25292,
+        "sha256": "105354b1d6dcc6c04bef4966174ad88bf392118fd85d62c95d5a8b1f2ddb5f90"
+      }
+    },
+    "BG37_311": {
+      "256": {
+        "url": "https://art.hearthstonejson.com/v1/256x/BG37_311.webp",
+        "bytes": 8352,
+        "sha256": "9c4d71c38b0ba7f43e1b3f7f19187ef87a323f1ca0d0bd992eeec8b65cc37a9c"
+      },
+      "512": {
+        "url": "https://art.hearthstonejson.com/v1/512x/BG37_311.webp",
+        "bytes": 23066,
+        "sha256": "dec40a01bbc853e4a8b5fe26bab0839c1715134f3617d49c2f09cd8d06303742"
+      }
+    },
+    "BG37_304": {
+      "256": {
+        "url": "https://art.hearthstonejson.com/v1/256x/BG37_304.webp",
+        "bytes": 7684,
+        "sha256": "ab46a1d0ca6a5a5088dac3c5b1315fbe0c16f7529d33a4d53997516813b878ed"
+      },
+      "512": {
+        "url": "https://art.hearthstonejson.com/v1/512x/BG37_304.webp",
+        "bytes": 19734,
+        "sha256": "88a22f96eb1c71a986b521812e17797e7cdaf0726ac201c4e21bfc6c60beacb1"
+      }
+    },
+    "BG37_304_G": {
+      "256": {
+        "url": "https://art.hearthstonejson.com/v1/256x/BG37_304_G.webp",
+        "bytes": 7684,
+        "sha256": "ab46a1d0ca6a5a5088dac3c5b1315fbe0c16f7529d33a4d53997516813b878ed"
+      },
+      "512": {
+        "url": "https://art.hearthstonejson.com/v1/512x/BG37_304_G.webp",
+        "bytes": 19734,
+        "sha256": "88a22f96eb1c71a986b521812e17797e7cdaf0726ac201c4e21bfc6c60beacb1"
+      }
+    }
+  },
+  "interpretation": {
+    "spellPower": "Shared client tag 4254=1 on both spells and existing direct stat spell BG28_503, script tags 2/3=3/3 or 2/2, plus public guide supports snapshot of additive spell bonuses when granting. This is an implementation inference, not independently observed official live gameplay for each interaction.",
+    "strategyGuide": "https://note.com/itosaki/n/n651e3936f656?hl=en",
+    "dragonstorm": "Client tag 1591=1 is Dragon subset, so the shop spawn is Dragon-lobby-dependent; only Dragons on board at each actual cast gain the recurring effect.",
+    "retired": "BG34_632 pool minion flag absent; historical print retained."
+  }
+}

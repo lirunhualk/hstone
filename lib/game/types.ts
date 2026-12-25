@@ -1702,6 +1702,8 @@ export interface SpellcraftSpellInstance {
 }
 
 export type TavernSpellEffect =
+  | "echoingRoar"
+  | "dragonstorm"
   | "discoverTierOne"
   | "stealRandomShopMinion"
   | "fortify"

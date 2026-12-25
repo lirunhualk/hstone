@@ -1,0 +1,319 @@
+{
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v133",
+  "poolHash": "165db7e2e390630ec795c4b7701d85491e53293c706dcc343b6bcfa689e5127f",
+  "seedRanges": [
+    {
+      "startSeed": 102320001,
+      "seeds": 6
+    },
+    {
+      "startSeed": 102330001,
+      "seeds": 6
+    }
+  ],
+  "completed": 12,
+  "truncated": 0,
+  "phases": 430,
+  "parity": 430,
+  "dragonLobbies": 7,
+  "total": {
+    "s15-BG37_304": {
+      "purchases": 13,
+      "latePurchases": 8,
+      "shopObservations": 28,
+      "handObservations": 20,
+      "boardObservations": 164,
+      "growthEvents": 0,
+      "lateGrowthEvents": 0,
+      "hostStatDelta": 0
+    },
+    "s15-BG28_814": {
+      "purchases": 31,
+      "latePurchases": 23,
+      "shopObservations": 21,
+      "handObservations": 223,
+      "boardObservations": 0,
+      "growthEvents": 0,
+      "lateGrowthEvents": 0,
+      "hostStatDelta": 0
+    },
+    "s15-BG37_311": {
+      "purchases": 3,
+      "latePurchases": 3,
+      "shopObservations": 2,
+      "handObservations": 0,
+      "boardObservations": 0,
+      "growthEvents": 0,
+      "lateGrowthEvents": 0,
+      "hostStatDelta": 0
+    },
+    "enchantment": {
+      "purchases": 0,
+      "latePurchases": 0,
+      "shopObservations": 0,
+      "handObservations": 0,
+      "boardObservations": 0,
+      "growthEvents": 246,
+      "lateGrowthEvents": 227,
+      "hostStatDelta": 8475
+    }
+  },
+  "perProfile": {
+    "balanced": {
+      "s15-BG28_814": {
+        "purchases": 10,
+        "latePurchases": 6,
+        "shopObservations": 3,
+        "handObservations": 109,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "enchantment": {
+        "purchases": 0,
+        "latePurchases": 0,
+        "shopObservations": 0,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 94,
+        "lateGrowthEvents": 87,
+        "hostStatDelta": 6207
+      },
+      "s15-BG37_304": {
+        "purchases": 4,
+        "latePurchases": 4,
+        "shopObservations": 5,
+        "handObservations": 0,
+        "boardObservations": 56,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "s15-BG37_311": {
+        "purchases": 2,
+        "latePurchases": 2,
+        "shopObservations": 1,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      }
+    },
+    "economy": {
+      "s15-BG37_304": {
+        "purchases": 4,
+        "latePurchases": 1,
+        "shopObservations": 6,
+        "handObservations": 2,
+        "boardObservations": 55,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "s15-BG28_814": {
+        "purchases": 3,
+        "latePurchases": 3,
+        "shopObservations": 4,
+        "handObservations": 52,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "enchantment": {
+        "purchases": 0,
+        "latePurchases": 0,
+        "shopObservations": 0,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 24,
+        "lateGrowthEvents": 23,
+        "hostStatDelta": 542
+      }
+    },
+    "deathrattle": {
+      "s15-BG28_814": {
+        "purchases": 5,
+        "latePurchases": 5,
+        "shopObservations": 5,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "enchantment": {
+        "purchases": 0,
+        "latePurchases": 0,
+        "shopObservations": 0,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 24,
+        "lateGrowthEvents": 22,
+        "hostStatDelta": 164
+      },
+      "s15-BG37_311": {
+        "purchases": 0,
+        "latePurchases": 0,
+        "shopObservations": 1,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "s15-BG37_304": {
+        "purchases": 0,
+        "latePurchases": 0,
+        "shopObservations": 1,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      }
+    },
+    "tempo": {
+      "s15-BG28_814": {
+        "purchases": 5,
+        "latePurchases": 3,
+        "shopObservations": 2,
+        "handObservations": 38,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "enchantment": {
+        "purchases": 0,
+        "latePurchases": 0,
+        "shopObservations": 0,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 47,
+        "lateGrowthEvents": 42,
+        "hostStatDelta": 1046
+      },
+      "s15-BG37_304": {
+        "purchases": 1,
+        "latePurchases": 0,
+        "shopObservations": 4,
+        "handObservations": 13,
+        "boardObservations": 25,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "s15-BG37_311": {
+        "purchases": 1,
+        "latePurchases": 1,
+        "shopObservations": 0,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      }
+    },
+    "powerLevel": {
+      "s15-BG37_304": {
+        "purchases": 1,
+        "latePurchases": 1,
+        "shopObservations": 1,
+        "handObservations": 0,
+        "boardObservations": 4,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "s15-BG28_814": {
+        "purchases": 4,
+        "latePurchases": 3,
+        "shopObservations": 1,
+        "handObservations": 6,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "enchantment": {
+        "purchases": 0,
+        "latePurchases": 0,
+        "shopObservations": 0,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 30,
+        "lateGrowthEvents": 29,
+        "hostStatDelta": 222
+      }
+    },
+    "triple": {
+      "s15-BG28_814": {
+        "purchases": 2,
+        "latePurchases": 2,
+        "shopObservations": 5,
+        "handObservations": 8,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "enchantment": {
+        "purchases": 0,
+        "latePurchases": 0,
+        "shopObservations": 0,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 14,
+        "lateGrowthEvents": 14,
+        "hostStatDelta": 142
+      },
+      "s15-BG37_304": {
+        "purchases": 1,
+        "latePurchases": 1,
+        "shopObservations": 3,
+        "handObservations": 0,
+        "boardObservations": 13,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      }
+    },
+    "magnetic": {
+      "s15-BG37_304": {
+        "purchases": 2,
+        "latePurchases": 1,
+        "shopObservations": 8,
+        "handObservations": 5,
+        "boardObservations": 11,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "s15-BG28_814": {
+        "purchases": 2,
+        "latePurchases": 1,
+        "shopObservations": 1,
+        "handObservations": 10,
+        "boardObservations": 0,
+        "growthEvents": 0,
+        "lateGrowthEvents": 0,
+        "hostStatDelta": 0
+      },
+      "enchantment": {
+        "purchases": 0,
+        "latePurchases": 0,
+        "shopObservations": 0,
+        "handObservations": 0,
+        "boardObservations": 0,
+        "growthEvents": 13,
+        "lateGrowthEvents": 10,
+        "hostStatDelta": 152
+      }
+    }
+  },
+  "distinctObservedEnchantedHosts": 40,
+  "scope": "Actual purchases/zone sightings and end-turn observer host-stat delta; delta may include triggered bonuses. Not policy strength."
+}
