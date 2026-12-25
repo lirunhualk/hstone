@@ -1,0 +1,18 @@
+{
+  "baseCommit": "43e0870481be2af03dbde7a56d1986653e78b7e1",
+  "protocol": {
+    "startSeed": 102170001,
+    "seeds": 48,
+    "maxRounds": 40,
+    "minRound": 9,
+    "minTier": 4,
+    "minWindows": 12,
+    "minProfiles": 4,
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v131"
+  },
+  "sources": {
+    "./diagnose-ai-bloodfin-timing.ts": "a44275d3260d15e1bcd5f960864621b205876ae80cae2b6434f11c54c6e7c6d0",
+    "../lib/game/engine.ts": "de67dacdf5f5645ff434a8469a85f3bc8b0442917c8cef8ae0d2ea6b208c706c"
+  },
+  "hypothesis": "Before ordinary casting of the physical leftmost eligible permanent stat spell, record visible native Bloodfin purchases. Stage pre-purchase candidate only with at least 12 distinct R9+ high-tier seat-rounds across 4 profiles where hand has <=8 cards, no current Scholar, gold quote affordable, open slot or native replacement, zero projected damage, and that same physical minion is later bought and remains on board at end. No outcome-selected rerun."
+}

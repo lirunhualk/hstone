@@ -2333,6 +2333,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102160006,
       retirementReason: "v131-rotation-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "bloodfin-timing-v1-102170001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102170001,
+      endSeed: 102170048,
+      retirementReason: "actual-cast-timing-diagnostic-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

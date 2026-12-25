@@ -7178,3 +7178,23 @@ test("v131 native AI actually purchases and plays Bloodfin Scholar when a legal 
   const end=gameReducer(state,{type:"END_TURN"}).players[1];
   assert.ok(end.board.some(c=>c.instanceId===offer.instanceId));assert.equal(end.gold,0);
 });
+
+test("v131 Bloodfin timing observer captures a physical pre-purchase spell and actual receipt without changing the turn",()=>{
+  let state=bloodfinState();
+  state=buyMissionSpell(state,SCHOLAR_BANANA);
+  state=refreshOnly(state,S15_BLOODFIN_SCHOLAR_ID,1,5);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0],held=human.hand.find(c=>c.definitionId===SCHOLAR_BANANA)!;
+  assert.ok(offer?.definitionId===S15_BLOODFIN_SCHOLAR_ID&&held.kind==="tavernSpell");
+  human.shop=[];human.hand=[];human.gold=0;
+  ai.hand=[held];ai.shop=[offer];ai.spellShop=null;ai.additionalSpellShop=[];ai.gold=3;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.tavernTier=5;ai.freeRefreshes=0;state.round=10;
+  for(const p of state.players)p.isHuman=false;
+  const timing:import("../lib/game/engine.ts").AiBloodfinTiming[]=[],flows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const original=structuredClone(state);
+  const result=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>flows.push(r),false,false,undefined,undefined,undefined,undefined,r=>timing.push(r));
+  assert.deepEqual(result,advanceHeadlessGame(state));assert.deepEqual(state,original);
+  const row=timing.find(r=>r.seat===ai.id&&r.spellId===held.instanceId),flow=flows.find(r=>r.seat===ai.id);
+  assert.ok(row&&flow);assert.equal(row.handSize,1);assert.deepEqual(row.boardSources,[]);assert.deepEqual(row.heldSources,[]);
+  assert.deepEqual(row.offers,[{instanceId:offer.instanceId,gold:3,quote:{currency:"gold",cost:3,affordable:true},canBuy:true,openSlot:true,canReplace:false,rawPlayDamage:0}]);
+  assert.ok(flow.purchases.slice(row.purchasesBefore).some(p=>p.instanceId===offer.instanceId));assert.ok(flow.afterEndTurn.board.some(c=>c.instanceId===offer.instanceId));
+});

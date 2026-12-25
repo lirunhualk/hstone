@@ -1,0 +1,76 @@
+{
+  "protocolSha256": "30f7c78cc98c3cd8f8a6dc35dbd814a278a02dda8b86adae0ca68dcd3f97fdab",
+  "sources": {
+    "./diagnose-ai-bloodfin-timing.ts": "a44275d3260d15e1bcd5f960864621b205876ae80cae2b6434f11c54c6e7c6d0",
+    "../lib/game/engine.ts": "de67dacdf5f5645ff434a8469a85f3bc8b0442917c8cef8ae0d2ea6b208c706c"
+  },
+  "rawSha256": "b71116c305eea141c8deb9600c6cea477cb44a0f055e21ca9cc02f7af8082d60",
+  "gzipSha256": "aa5b8bef5edf5cab32a7bf08ef3723f5100dfd82c51ca6796699ad1c31b861f6",
+  "summary": {
+    "protocol": {
+      "startSeed": 102170001,
+      "seeds": 48,
+      "maxRounds": 40,
+      "minRound": 9,
+      "minTier": 4,
+      "minWindows": 12,
+      "minProfiles": 4,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v131"
+    },
+    "policy": "late-game-v6-slot-tier",
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v131",
+      "poolHash": "32df62a8fc6f2f63078344d7ed57c84e12698d7758c57a90ced5f584de482036",
+      "initialHealth": 40
+    },
+    "completed": 48,
+    "phases": 1740,
+    "parity": 1740,
+    "lateSeats": 2043,
+    "murlocLobbies": 27,
+    "purchaseCount": 1,
+    "copyPulses": 11,
+    "copyCasts": 11,
+    "all": {
+      "casts": 29,
+      "seatRounds": 18,
+      "profiles": 5,
+      "games": 9
+    },
+    "late": {
+      "casts": 29,
+      "seatRounds": 18,
+      "profiles": 5,
+      "games": 9
+    },
+    "lateHeldSource": {
+      "casts": 6,
+      "seatRounds": 4,
+      "profiles": 2,
+      "games": 2
+    },
+    "lateBoardSource": {
+      "casts": 0,
+      "seatRounds": 0,
+      "profiles": 0,
+      "games": 0
+    },
+    "lateAffordableDirectOfferBeforeCast": {
+      "casts": 1,
+      "seatRounds": 1,
+      "profiles": 1,
+      "games": 1
+    },
+    "lateLaterPurchasedAndOnBoardAtEnd": {
+      "casts": 0,
+      "seatRounds": 0,
+      "profiles": 0,
+      "games": 0
+    },
+    "candidateEvidenceSufficient": false,
+    "promotion": false,
+    "scope": "Actual leftmost deterministic spell committed, visible same physical Scholar, subsequent real purchase and final board. Direct route is only a screening proxy. No projected stat credit or causal rank inference."
+  }
+}

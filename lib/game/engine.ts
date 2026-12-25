@@ -19079,6 +19079,23 @@ function castTavernSpell(
   ) {
     return false;
   }
+  const scholarTiming=aiBloodfinTimingObservers.get(state);
+  if(scholarTiming&&state.contentVersion===S15_V131_ROSTER_VERSION&&
+    card===leftmostCopyableTavernSpell(player)&&bloodfinReservableSpell(card)){
+    const offers=player.shop.flatMap((offer,index)=>{
+      if(offer.definitionId!==S15_BLOODFIN_SCHOLAR_ID)return [];
+      const quote=getMinionPurchaseQuote(state,player.id,index);
+      return [{instanceId:offer.instanceId,gold:player.gold,quote:quote?{currency:quote.currency,cost:quote.cost,affordable:quote.affordable}:null,
+        canBuy:canAiPurchaseMinion(state,player,index),openSlot:player.board.length<aiTargetBoardSize(state.round),
+        canReplace:aiReplacementPlan(player,offer)!==null,
+        rawPlayDamage:projectedAiMinionPlayDamage(state,player,offer).rawDamage}];
+    });
+    const heldSources=player.hand.filter(c=>c.kind==="minion"&&c.definitionId===S15_BLOODFIN_SCHOLAR_ID).map(c=>c.instanceId);
+    const boardSources=player.board.filter(c=>c.definitionId===S15_BLOODFIN_SCHOLAR_ID&&c.health>0).map(c=>c.instanceId);
+    if(offers.length||heldSources.length||boardSources.length)scholarTiming({seat:player.id,round:state.round,tier:player.tavernTier,
+      spellId:card.instanceId,spellDefinitionId:card.definitionId,handSize:player.hand.length,offers,heldSources,boardSources,
+      purchasesBefore:aiRecruitFlowTrackers.get(state)?.freshPurchases.length??0});
+  }
   const beastTracker=aiBeastSpellTrackers.get(state);
   const beastCast:AiBeastSpellCast|undefined=beastTracker?.player===player&&target&&player.board.includes(target)&&
     (definition.effect==="tavernDishBanana"||definition.effect==="pointyArrow")?{
@@ -42458,13 +42475,22 @@ export interface AiBloodfinCopy {
   sourceAttackDelta:number;sourceHealthDelta:number;
 }
 const aiBloodfinObservers=new WeakMap<GameState,(row:AiBloodfinCopy)=>void>();
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void):GameState{
+export interface AiBloodfinTiming {
+  seat:PlayerId;round:number;tier:number;spellId:string;spellDefinitionId:string;handSize:number;
+  offers:Array<{instanceId:string;gold:number;quote:{currency:"gold"|"health";cost:number;affordable:boolean}|null;
+    canBuy:boolean;openSlot:boolean;canReplace:boolean;rawPlayDamage:number}>;
+  heldSources:string[];boardSources:string[];purchasesBefore:number;
+}
+const aiBloodfinTimingObservers=new WeakMap<GameState,(row:AiBloodfinTiming)=>void>();
+
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(observeGoldenTouch)aiGoldenTouchObservers.set(next,observeGoldenTouch);
   if(observeGoldenTiming)aiGoldenTouchTimingObservers.set(next,observeGoldenTiming);
   if(observeFuturefin)aiFuturefinObservers.set(next,observeFuturefin);
   if(observeBloodfin)aiBloodfinObservers.set(next,observeBloodfin);
+  if(observeBloodfinTiming)aiBloodfinTimingObservers.set(next,observeBloodfinTiming);
   try{
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
@@ -42503,7 +42529,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
-  }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);aiFuturefinObservers.delete(next);aiBloodfinObservers.delete(next);}
+  }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);aiFuturefinObservers.delete(next);aiBloodfinObservers.delete(next);aiBloodfinTimingObservers.delete(next);}
 }
 
 /** Run the genuine recruit with a detached discount trace. The ordinary
