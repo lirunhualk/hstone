@@ -2214,6 +2214,27 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 101990024,
       retirementReason: "natural-chromadrake-stop-diagnostic-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-historical-v126-102000001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102000001,
+      endSeed: 102000006,
+      retirementReason: "historical-v126-compatibility-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v127-102010001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102010001,
+      endSeed: 102010006,
+      retirementReason: "v127-rotation-smoke-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v127-102020001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102020001,
+      endSeed: 102020006,
+      retirementReason: "v127-rotation-smoke-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

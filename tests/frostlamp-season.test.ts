@@ -1,3 +1,4 @@
+import {S15_V127_ROSTER_VERSION,S15_LOTI_ID,LOTI_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v127.ts";
 import {S15_V126_ROSTER_VERSION,S15_RUTHLESS_PURSUER_ID} from "../lib/game/s15-rotation-v126.ts";
 import {S15_V125_ROSTER_VERSION,S15_BOT_LAUNCHER_ID,BOT_LAUNCHER_SHIELD_LOSSES_COUNTER} from "../lib/game/s15-rotation-v125.ts";
 import {S15_V124_ROSTER_VERSION,S15_THORN_WITCH_ID,THORN_WITCH_SPELLS_COUNTER} from "../lib/game/s15-rotation-v124.ts";
@@ -598,7 +599,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V126_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V127_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -6326,6 +6327,148 @@ test("v126 Ruthless Pursuer is bought legally by baseline AI",()=>{
   human.shop=[];ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=3;
   ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
   ai.health=40;ai.armor=0;state.round=8;
+  const result=gameReducer(state,{type:"END_TURN"});
+  assert.ok(result.players[1].board.some(c=>c.instanceId===offer.instanceId));
+});
+
+// v127 Loti: actual damage dealt (including excess and retaliation), not
+// attack attempts, shield breaks, or Poisonous/Venomous lethal status.
+function lotiState(copies=1):GameState{
+  let state=eligibleRotationState(S15_LOTI_ID,S15_V127_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,S15_LOTI_ID,copies);state=playMinion(state,S15_LOTI_ID);
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state.players[1].board=[state.players[0].board.pop()!];
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  return state;
+}
+function loti(state:GameState){
+  const card=state.players[0].board.find(c=>c.definitionId===S15_LOTI_ID);assert.ok(card);return card;
+}
+function lotiProgress(state:GameState){return loti(state).effectCounters?.[LOTI_DAMAGE_COUNTER]??0;}
+function lotiGains(state:GameState,id=loti(state).instanceId){
+  return state.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId===id)??[];
+}
+test("v127 Loti exact active Beast print, normal/golden, old pools and spells unchanged",()=>{
+  const id=S15_LOTI_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.effectSupport,d.collectible],
+    ["BG37_324","BG37_324_G","罗缇，魔暴龙形态",5,10,10,["beast"],"complete",true]);
+  const initial=eligibleRotationState(id,S15_V127_ROSTER_VERSION);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(initial.seed,undefined,season,S15_V126_ROSTER_VERSION),now=createGame(initial.seed,undefined,season,S15_V127_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V127_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V126_ROSTER_VERSION));
+    assert.equal(restoreSave(now).contentVersion,S15_V127_ROSTER_VERSION);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(refreshOnly(structuredClone(initial),id,1,4).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(initial),id,1,5).players[0].shop[0]?.definitionId,id);
+  const golden=loti(lotiState(3));
+  assert.deepEqual([golden.golden,golden.attack,golden.health],[true,20,20]);
+  assert.match(golden.description,/两张等级7.*还剩40点/);
+});
+test("v127 Loti counts numeric excess damage and simultaneous lethal retaliation, persists and pays once",()=>{
+  for(const copies of [1,3]){
+    let state=lotiState(copies);const id=loti(state).instanceId;
+    loti(state).effectCounters={[LOTI_DAMAGE_COUNTER]:20};
+    for(let expected=30;expected<=50;expected+=10){
+      const card=loti(state);card.attack=10;card.health=1;
+      prepareTravelFight(state,100,1);
+      state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+      const events=state.lastBattle?.events??[];
+      assert.equal(events.filter(e=>e.type==="damage"&&e.actorInstanceId===id).reduce((sum,e)=>sum+(e.amount??0),0),10);
+      assert.ok(events.some(e=>e.type==="death"&&e.actorInstanceId===id));
+      assert.equal(lotiProgress(state),Math.min(expected,40));
+      assert.equal(loti(state).effectCounters?.missionCompleted??0,expected>=40?1:0);
+      assert.match(loti(state).description,expected>=40?/使命已完成/:/还剩10点/);
+      const gains=lotiGains(state,id);
+      assert.equal(gains.length,expected===40?(copies===3?2:1):0);
+      if(expected===40){
+        for(const gain of gains){
+          assert.equal(gain.cardGainResult,"added");assert.ok(gain.minion);
+          assert.equal(getMinionDefinition(gain.minion!.definitionId).tier,7);
+          assert.ok(!gain.minion!.golden&&gain.minion!.poolCopies===0&&!gain.minion!.grantsTripleReward);
+          assert.ok(tierSevenDefinitionsForRosterVersion(state.contentVersion).some(d=>d.id===gain.minion!.definitionId));
+        }
+        assert.equal(state.players[0].hand.filter(c=>c.kind==="minion"&&c.tier===7).length,copies===3?2:1);
+      }
+      if(expected<50)state=gameReducer(state,{type:"CONTINUE"});
+    }
+  }
+});
+test("v127 Loti excludes shield and zero attack; counts Resilient post-mitigation, not poison health removal",()=>{
+  let state=lotiState();loti(state).effectCounters={[LOTI_DAMAGE_COUNTER]:30};
+  loti(state).attack=100;loti(state).health=1;
+  prepareTravelFight(state,100,1);state.players[1].board[0].divineShield=true;
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(lotiProgress(state),30);assert.equal(lotiGains(state).length,0);
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="shieldBroken"&&e.actorInstanceId===loti(state).instanceId));
+  state=lotiState();loti(state).attack=0;loti(state).health=1;
+  prepareTravelFight(state,100,1);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(lotiProgress(state),0);
+  state=lotiState();loti(state).attack=11;loti(state).health=1;loti(state).poisonous=true;
+  const human=state.players[0];human.board.push({...structuredClone(human.board[0]),definitionId:"BG35_801",cardId:"BG35_801",instanceId:"loti-test-extra",poolCopies:0,attack:0,health:1,effectCounters:{}});
+  prepareTravelFight(state,100,150);state.players[1].board[0].resilient=true;
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="damage"&&e.actorInstanceId===loti(state).instanceId&&e.amount===6));
+  assert.equal(lotiProgress(state),6);
+});
+test("v127 Loti full hand burns reward once, Golden partial capacity consumes the mission",()=>{
+  for(const copies of [1,3]){
+    let state=lotiState(copies);const p=state.players[0],card=loti(state);
+    card.effectCounters={[LOTI_DAMAGE_COUNTER]:39};card.attack=1;card.health=1;
+    p.hand=Array.from({length:copies===3?9:10},(_,i)=>({kind:"bloodGem",instanceId:"loti-gem-"+i,definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"}));
+    prepareTravelFight(state,100,1);
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    assert.equal(lotiProgress(state),40);assert.equal(loti(state).effectCounters?.missionCompleted,1);
+    assert.deepEqual(lotiGains(state).map(e=>e.cardGainResult),copies===3?["added","handFull"]:["handFull"]);
+    assert.equal(state.players[0].hand.length,10);
+    state=gameReducer(state,{type:"CONTINUE"});prepareTravelFight(state,100,1);
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));assert.equal(lotiGains(state).length,0);
+  }
+});
+test("v127 Loti fresh natural Triple and malformed progress validation",()=>{
+  let state=lotiState();loti(state).effectCounters={[LOTI_DAMAGE_COUNTER]:39};
+  state=buyCopies(state,S15_LOTI_ID,2);state=playMinion(state,S15_LOTI_ID);
+  assert.ok(loti(state).golden);assert.equal(lotiProgress(state),0);
+  assert.match(loti(state).description,/还剩40点/);
+  const invalidCounters:Record<string,number>[]=[{[LOTI_DAMAGE_COUNTER]:-1},{[LOTI_DAMAGE_COUNTER]:1.5},{[LOTI_DAMAGE_COUNTER]:41},{[LOTI_DAMAGE_COUNTER]:40},{[LOTI_DAMAGE_COUNTER]:39,missionCompleted:1},{missionCompleted:1}];
+  for(const counters of invalidCounters){
+    const invalid=structuredClone(state);loti(invalid).effectCounters=counters;
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  const invalid=structuredClone(state);invalid.players[1].board[0].effectCounters={[LOTI_DAMAGE_COUNTER]:1};
+  assert.equal(normalizePersistedGameState(invalid),null);
+  loti(state).effectCounters={[LOTI_DAMAGE_COUNTER]:40,missionCompleted:1};
+  assert.equal(lotiProgress(restoreSave(state)),40);
+});
+test("v127 Loti ghost damage does not mutate saved eliminated owner or grant cards",()=>{
+  const state=lotiState();const human=state.players[0],ghost=state.players[3];
+  ghost.board=[{...structuredClone(loti(state)),instanceId:"loti-ghost-source",poolCopies:0,attack:10,health:1,effectCounters:{[LOTI_DAMAGE_COUNTER]:39}}];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  const foe=state.players[1].board[0];
+  for(const p of state.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+    p.board=[{...structuredClone(foe),instanceId:"loti-fighter-"+p.id,attack:100,health:100,taunt:false,divineShield:false,poolCopies:0}];
+  }
+  for(const p of state.players.slice(4)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=8;
+  const before=JSON.stringify(ghost.board);
+  const result=gameReducer(state,{type:"END_TURN"});
+  const battle=result.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);assert.ok(battle);
+  assert.ok(battle.events.some(e=>e.type==="damage"&&e.actorInstanceId==="loti-ghost-source"));
+  assert.ok(!battle.events.some(e=>e.type==="cardGain"&&e.actorInstanceId==="loti-ghost-source"));
+  assert.equal(JSON.stringify(result.players[3].board),before);
+  assert.equal(result.players[3].hand.length,0);assert.equal(human.id,"player-0");
+});
+test("v127 Loti is bought and played by baseline AI",()=>{
+  let state=lotiState();state=refreshOnly(state,S15_LOTI_ID,1,5);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];assert.ok(offer);
+  human.shop=[];ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=5;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  ai.health=40;ai.armor=0;state.round=8;state.lobbySystemsEnabled=false;state.systemEventId=null;
   const result=gameReducer(state,{type:"END_TURN"});
   assert.ok(result.players[1].board.some(c=>c.instanceId===offer.instanceId));
 });
