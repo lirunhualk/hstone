@@ -8206,8 +8206,21 @@ function finishCardPlayed(
 }
 
 type AiRecruitGoldCategory="minion"|"spell"|"refresh"|"upgrade"|"trinket";
+/** Actual chosen AI hand cast against a board entity, with its legal visible
+ * alternative board targets. The ledger never changes any decision. */
+export interface AiTargetedBuffCast {
+  spellId:string;definitionId:string;family:"bloodGem"|"tavernSpell"|"spellcraft";
+  effect:string;targetId:string;targetDefinitionId:string;
+  boardBefore:Array<{id:string;definitionId:string;stats:number}>;
+  legalBoardTargetIds:string[];
+  targetBefore:{attack:number;health:number;stats:number};
+  targetAfter:{attack:number;health:number;stats:number}|null;
+  salesBefore:number;salesAfter:number;purchaseCount:number;
+  trackedOtherChange:boolean;targetStructureChanged:boolean;
+}
 type AiRecruitFlowTracker = {
   player:PlayerState;
+  targetedBuffs?:AiTargetedBuffCast[];
   gold:Record<AiRecruitGoldCategory,number>;
   freshPurchases:RecruitCardPurchase[];
   sales:Array<{definitionId:string;instanceId:string;stats:number;recurring:boolean;refund:number}>;
@@ -8298,6 +8311,35 @@ function flowRecurringSource(card:BoardMinionInstance):boolean{
 }
 function flowStats(card:BoardMinionInstance):number{
   return card.attack+card.health-(card.temporaryAttack??0)-(card.temporaryHealth??0);
+}
+function beginAiTargetedBuffObservation(state:GameState,player:PlayerState,
+  spell:Extract<HandCardInstance,{kind:"bloodGem"}>|SpellcraftSpellInstance|TavernSpellInstance, effect:string,
+  target:BoardMinionInstance, legalTargets:readonly BoardMinionInstance[]){
+  const tracker=aiRecruitFlowTrackers.get(state);
+  if(tracker?.player!==player||!tracker.targetedBuffs||state.round<9||player.tavernTier<4||
+    !player.board.some(c=>c.instanceId===target.instanceId))return undefined;
+  const id=target.instanceId;
+  const stats=(card:BoardMinionInstance)=>({attack:card.attack,health:card.health,stats:flowStats(card)});
+  const before=cycleSnapshot(state,player);
+  const structural=(card:CycleCard)=>JSON.stringify([card.definitionId,card.golden,card.keywords,card.attachments,card.counterState]);
+  const chosen=before.board.find(c=>c.id===id)!;
+  const rest=(snapshot:CycleSnapshot)=>JSON.stringify({
+    ...snapshot,board:snapshot.board.filter(c=>c.id!==id),
+    hand:snapshot.hand.filter(c=>c.id!==spell.instanceId),
+  });
+  const start={spellId:spell.instanceId,definitionId:spell.definitionId,family:spell.kind,effect,
+    targetId:id,targetDefinitionId:target.definitionId,boardBefore:before.board.map(c=>({id:c.id,definitionId:c.definitionId,stats:c.stats})),
+    legalBoardTargetIds:legalTargets.filter(c=>player.board.includes(c)).map(c=>c.instanceId),
+    targetBefore:stats(target),salesBefore:tracker.sales.length,purchaseCount:tracker.freshPurchases.length};
+  return (cast:boolean)=>{
+    if(!cast)return;
+    const after=cycleSnapshot(state,player);
+    const current=player.board.find(c=>c.instanceId===id);
+    const currentCard=after.board.find(c=>c.id===id);
+    tracker.targetedBuffs!.push({...start,targetAfter:current?stats(current):null,salesAfter:tracker.sales.length,
+      trackedOtherChange:rest(before)!==rest(after),
+      targetStructureChanged:!currentCard||structural(chosen)!==structural(currentCard)});
+  };
 }
 function spendGold(
   state: GameState,
@@ -23172,7 +23214,9 @@ function playBestAiBloodGem(
   const target=keywordTargets.length===0&&usefulRoogugs.length===0&&!gem.bonusKeyword
     ?bestAiMissionBuffTarget(player,regularTarget,candidates,Math.max(0,player.bloodGemAttack)):regularTarget;
   const missionObservation=beginMissionBuffObservation(state,player,gem.instanceId,gem.definitionId,regularTarget,target);
+  const targetedObservation=beginAiTargetedBuffObservation(state,player,gem,gem.bonusKeyword??"plainBloodGem",target,player.board);
   const cast=castBloodGem(state,player,gem.instanceId,target.instanceId);
+  targetedObservation?.(cast);
   missionObservation?.(cast);
   return cast;
 }
@@ -23234,7 +23278,9 @@ function playBestAiSpellcraft(
           readyCopies:targets.filter(aiReadySpellcraftCopy).length,
           chosenPermanent:aiReadySpellcraftPermanent(target),chosenCopy:aiReadySpellcraftCopy(target),
         }) : undefined;
+      const targetedObservation=beginAiTargetedBuffObservation(state,player,spell,definition.effect,target,targets);
       const cast=castSpellcraft(state,player,spell.instanceId,target.instanceId);
+      targetedObservation?.(cast);
       if(cast&&observation)observe?.(observation);
       return cast;
     }
@@ -23478,7 +23524,9 @@ function playBestAiTavernSpell(
         });
       }
       const missionObservation=beginMissionBuffObservation(state,player,spell.instanceId,spell.definitionId,regularTarget,target);
+      const targetedObservation=beginAiTargetedBuffObservation(state,player,spell,definition.effect,target,targets);
       const cast=castWithTavernConversionObservation(state,player,spell,definition,target,targets);
+      targetedObservation?.(cast);
       missionObservation?.(cast);
       if(cast&&observation)observeBlessing?.(observation);
       return cast;
@@ -41773,6 +41821,8 @@ export interface AiRecruitFlowRow {
   stop:AiRecruitStopDiagnostic;
   cycleTransactions?:AiPaidCycleTransaction[];
   cycleEndHandIds?:string[];
+  targetedBuffs?:AiTargetedBuffCast[];
+  targetedBuffEndHandIds?:string[];
   visible:{goldMinions:number;certifiedMinions:number;goldSpells:number;upgradeGoldAndTier:boolean};
 }
 function flowSnapshot(player:PlayerState):AiRecruitFlowSnapshot{
@@ -41784,12 +41834,13 @@ function flowSnapshot(player:PlayerState):AiRecruitFlowSnapshot{
  * Stat proxy subtracts explicit temporary stats, not every dynamic aura.
  * Category spend is charged Gold; purchase/refresh quotes are separate.
  * No clone probes, hidden RNG, next combat, or policy callbacks are used. */
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false):GameState{
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
-      const tracked:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[]};
+      const tracked:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[],
+        ...(trackTargetedBuffs?{targetedBuffs:[]}:{})};
       const before=flowSnapshot(player);
       let stop:AiRecruitStopDiagnostic|undefined;
       aiRecruitFlowTrackers.set(current,tracked);
@@ -41813,7 +41864,8 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
           goldSpend:{...tracked.gold},purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
-          refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{})});
+          refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
+          ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{})});
         if(cycle.stack.length)throw Error("unclosed paid cycle transaction");
       }finally{aiRecruitFlowTrackers.delete(current);aiPaidCycleTrackers.delete(current);}
     });

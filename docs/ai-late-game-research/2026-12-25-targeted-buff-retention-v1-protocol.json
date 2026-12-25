@@ -1,0 +1,21 @@
+{
+  "protocol": "targeted-buff-retention-v1",
+  "baseline": "5724de03b310952d621ca13d4515c71aa6e5521e",
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v122",
+  "poolHash": "70deae315bb18468a33626b9152376e699e4caea0160d45b372e7dcc5534d6b7",
+  "engineSha256": "35d2218e522cb2d4ca5e84c4d95acd0596f0185051c14ec3a1c8257e971e3aab",
+  "scriptSha256": "8b67dea39d4457c4b9868a7e83b88fd5573dcf346afbc3d2a54a28e8e8dff0f2",
+  "startSeed": 101830001,
+  "count": 24,
+  "scope": "Actual AI direct hand cast on own board R9+ T4+, seven formal physical seats, full natural Frostlamp game, observation and baseline entire states identical per phase. No action changed.",
+  "gate": "At least 20 distinct recruit turns and all seven profiles with positive printed single-target cast, actual same-ID target sold strictly after cast, other equally legal-at-cast physical minion retained in next actual combat initial board, and no tracked other changes or target structure changes. This is feasibility/coverage only, not waste, causal value, or promotion. Failures/truncation reject; independent future ranges withheld. No rescans or post-hoc thresholds.",
+  "fixedSimpleEffects": [
+    "plainBloodGem",
+    "pointyArrow",
+    "tavernDishBanana",
+    "frostlampKindling",
+    "repairJob",
+    "seafoodStew"
+  ],
+  "excludedEffects": "No other family effect qualifies for clean gate; all actual targeted casts still descriptively counted. Stat proxy subtracts explicit temporary stats and can include indirect effects. Sale and end/combat exact IDs, later vs during. Paid quote same actual cast ID already purchased in same recruit, not inferred cost."
+}

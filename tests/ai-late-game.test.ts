@@ -1,3 +1,4 @@
+import * as targetedBuffClassifier from "../scripts/diagnose-ai-targeted-buff-retention.ts";
 import {classifyPaidCycle,extractPaidCycles} from "../scripts/diagnose-ai-paid-cycle-value.ts";
 import {summarizePaidMinionJourney,verifyPaidMinionJourneyArchive} from "../scripts/diagnose-ai-paid-minion-journey.ts";
 import assert from "node:assert/strict";
@@ -1889,4 +1890,50 @@ test("beast spell diagnostic records actual late friendly target and doubled arm
   assert.equal(cast.balindaMultiplier,2);assert.equal(cast.castCount,2);
   assert.equal(cast.attackBonusAfter-cast.attackBonusBefore,6);assert.equal(cast.healthBonusAfter-cast.healthBonusBefore,6);
   cast.moonkinTargets[0].amount=999;assert.deepEqual(next,advanceHeadlessGame(state));
+});
+
+test("targeted buff observer records the same actual cast and its owned combat entity without changing the game",()=>{
+  const {state,player}=lateRecruit(0x97001,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=2;player.board=plainBodies(2,20);
+  const definition=getTavernSpellDefinition("tavern-spell-pointy-arrow");
+  player.spellShop={kind:"tavernSpell",instanceId:"buff-paid-arrow",definitionId:definition.id,cardId:definition.cardId,
+    name:definition.name,description:definition.description,tier:definition.tier,cost:definition.cost,target:definition.target,spellFamily:"tavern"};
+  player.hand=[{kind:"bloodGem",instanceId:"buff-held-gem",definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"鲜血宝石",spellFamily:"bloodGem"}];
+  const input=JSON.stringify(state),rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const measured=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>rows.push(r),false,true);
+  assert.equal(JSON.stringify(state),input);assert.deepEqual(measured,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.seat===player.id)!;
+  const arrow=row.targetedBuffs!.find(c=>c.spellId==="buff-paid-arrow");
+  const gem=row.targetedBuffs!.find(c=>c.spellId==="buff-held-gem");
+  assert.ok(arrow&&gem);assert.equal(arrow.effect,"pointyArrow");assert.equal(gem.effect,"plainBloodGem");
+  assert.equal(arrow.targetAfter!.stats-arrow.targetBefore.stats,4);
+  assert.ok(arrow.legalBoardTargetIds.includes(arrow.targetId));
+  assert.equal(row.purchases.slice(0,arrow.purchaseCount).find(p=>p.instanceId===arrow.spellId)?.cost,definition.cost);
+  const combat=measured.lastRoundBattles.find(b=>b.playerAId===player.id||b.playerBId===player.id)!;
+  assert.ok(combat.initialBoards[player.id].some(c=>c.instanceId===arrow.targetId));
+  const untracked:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>untracked.push(r));
+  assert.equal(untracked.find(r=>r.seat===player.id)?.targetedBuffs,undefined);
+});
+
+test("targeted cast classifier requires real later sale, exact eligible alternative and same-phase actual purchase",()=>{
+  const {classifyCast}=targetedBuffClassifier;
+  type Cast=import("../lib/game/engine.ts").AiTargetedBuffCast;
+  const cast:Cast={spellId:"spell",definitionId:"tavern-spell-pointy-arrow",family:"tavernSpell",effect:"pointyArrow",
+    targetId:"sold",targetDefinitionId:"a",boardBefore:[{id:"sold",definitionId:"a",stats:20},{id:"ally",definitionId:"b",stats:15}],
+    legalBoardTargetIds:["sold","ally"],targetBefore:{attack:10,health:10,stats:20},targetAfter:{attack:14,health:10,stats:24},
+    salesBefore:0,salesAfter:0,purchaseCount:1,trackedOtherChange:false,targetStructureChanged:false};
+  const turn:import("../scripts/diagnose-ai-targeted-buff-retention.ts").Turn={seat:"player-1",profile:"balanced",round:12,casts:[cast],
+    sales:[{definitionId:"a",instanceId:"sold",stats:24,recurring:false,refund:1}],
+    purchases:[{kind:"tavernSpell",definitionId:cast.definitionId,instanceId:"spell",currency:"gold",cost:1}],
+    endBoard:[{id:"ally",definitionId:"b"}],endHand:[],combatBoard:[{id:"ally",definitionId:"b"}],ghost:false};
+  const yes=classifyCast(turn,cast);
+  assert.deepEqual(yes,{delta:4,destination:"soldLater",paidCurrency:"gold",paidCost:1,survivingAlternative:true,cleanWindow:true});
+  assert.equal(classifyCast({...turn,sales:[]},cast).destination,"other");
+  assert.equal(classifyCast(turn,{...cast,purchaseCount:0}).paidCurrency,null);
+  assert.equal(classifyCast(turn,{...cast,salesAfter:1}).destination,"soldDuring");
+  assert.equal(classifyCast(turn,{...cast,trackedOtherChange:true}).cleanWindow,false);
+  assert.equal(classifyCast({...turn,combatBoard:[{id:"ally",definitionId:"other"}]},cast).cleanWindow,false);
+  assert.throws(()=>classifyCast(turn,{...cast,legalBoardTargetIds:["ally"]}),/illegal recorded target/);
 });
