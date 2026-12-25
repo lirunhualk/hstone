@@ -1,4 +1,4 @@
-import {S15_V113_ROSTER_VERSION,S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V114_ROSTER_VERSION,S15_V113_ROSTER_VERSION,S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -587,7 +587,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V113_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V114_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -4263,8 +4263,8 @@ test("v112 AI protects pending survival Mission behind a stronger ordinary ally 
 
 const V113_EARTH="s15-BG37_891",V113_WATER="s15-BG37_890";
 const V113_ELEMENTAL="BGS_126";
-function invocationState():GameState{
-  let state=createGame(124,undefined,FROSTLAMP_SEASON_ID,S15_V113_ROSTER_VERSION);
+function invocationState(version: typeof S15_V113_ROSTER_VERSION | typeof S15_V114_ROSTER_VERSION=S15_V113_ROSTER_VERSION):GameState{
+  let state=createGame(124,undefined,FROSTLAMP_SEASON_ID,version);
   assert.ok(state.activeTribes.includes("elemental"));
   state.lobbySystemsEnabled=false;state.systemEventId=null;
   state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
@@ -4399,5 +4399,217 @@ test("v113 temporary keyword survives a real triple without leaking permanently;
     state=restoreSave(beforeRecruit(state,8));state=gameReducer(state,{type:"CONTINUE"});
     const after=state.players[0].hand.find(c=>c.instanceId===gid)!;assert.ok(after.kind==="minion");
     assert.deepEqual([after.attack,after.health,after[keyword],after[temp]],[ga,gh,false,false]);
+  }
+});
+
+const V114_FIRE="s15-BG37_892",V114_AIR="s15-BG37_893";
+test("v114 adds only two Elemental Invocation Tavern spells, old pool and minion identities preserved",()=>{
+  for(const [id,cardId,name,tier] of [[V114_FIRE,"BG37_892","火之祈咒",3],[V114_AIR,"BG37_893","气之祈咒",4]] as const){
+    const d=getTavernSpellDefinition(id);
+    assert.deepEqual([d.cardId,d.name,d.tier,d.cost,d.target,d.associatedTribes,d.effectSupport],[cardId,name,tier,1,"anyMinion",["elemental"],"complete"]);
+    assert.ok(tavernSpellGrantsStats(d));assert.ok(tavernSpellIsAvailable(d,["elemental"]));assert.ok(!tavernSpellIsAvailable(d,["mech","pirate"]));
+    const below=spellOnly(createGame(124,undefined,FROSTLAMP_SEASON_ID,S15_V114_ROSTER_VERSION),id,tier-1);
+    assert.equal(below.players[0].spellShop,null);
+    const forbidden=spellOnly(createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V114_ROSTER_VERSION),id,tier);
+    assert.equal(forbidden.players[0].spellShop,null);
+  }
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(124,undefined,season,S15_V113_ROSTER_VERSION),current=createGame(124,undefined,season,S15_V114_ROSTER_VERSION);
+    assert.deepEqual(minionDefinitionsForSeason(season,S15_V114_ROSTER_VERSION),minionDefinitionsForSeason(season,S15_V113_ROSTER_VERSION));
+    assert.deepEqual(current.pool,old.pool);
+    assert.deepEqual(Object.keys(current.spellPool).filter(k=>!Object.hasOwn(old.spellPool,k)).sort(),[V114_FIRE,V114_AIR].sort());
+    assert.deepEqual(Object.keys(old.spellPool).filter(k=>!Object.hasOwn(current.spellPool,k)),[]);
+    assert.deepEqual(restoreSave(old).spellPool,old.spellPool);assert.deepEqual(restoreSave(current).spellPool,current.spellPool);
+    const future=structuredClone(old);future.spellPool[V114_AIR]=1;assert.equal(normalizePersistedGameState(future),null);
+    const missing=structuredClone(current);delete missing.spellPool[V114_FIRE];assert.equal(normalizePersistedGameState(missing),null);
+  }
+  const future=buyInvocation(invocationState(S15_V114_ROSTER_VERSION),V114_AIR).state.players[0].hand.find(c=>c.definitionId===V114_AIR)!;assert.ok(future);
+  const historical=createGame(124,undefined,FROSTLAMP_SEASON_ID,S15_V113_ROSTER_VERSION);
+  historical.players[0].hand=[future];assert.equal(normalizePersistedGameState(historical),null);
+});
+
+test("v114 real Fire and Air purchases buff any minion but only an Elemental gets the temporary keyword",()=>{
+  for(const [id,amount,keyword,temp] of [[V114_FIRE,4,"reborn","temporaryReborn"],[V114_AIR,5,"windfury","temporaryWindfury"]] as const){
+    for(const elemental of [true,false]){
+      let state=invocationState(S15_V114_ROSTER_VERSION);
+      const original=state.players[0].board.find(c=>c.definitionId===(elemental?V113_ELEMENTAL:"BG35_801"))!;
+      // Normalize fixture-specific static printed keyword, not the spell.
+      original[keyword]=false;delete original[temp];
+      const {state:bought,cardId}=buyInvocation(state,id);
+      const previous=bought.players[0].board.find(c=>c.instanceId===original.instanceId)!;
+      const a=previous.attack,h=previous.health,count=bought.players[0].tavernSpellsCast;
+      const bad=gameReducer(bought,{type:"CAST_TAVERN_SPELL",cardInstanceId:cardId,targetInstanceId:"not-a-minion"});assert.deepEqual(bad,bought);
+      state=restoreSave(gameReducer(bought,{type:"CAST_TAVERN_SPELL",cardInstanceId:cardId,targetInstanceId:original.instanceId}));
+      const result=state.players[0].board.find(c=>c.instanceId===original.instanceId)!;
+      assert.deepEqual([result.attack,result.health,result[keyword],result[temp]],[a+amount,h+amount,elemental,elemental?true:undefined]);
+      assert.equal(result.temporaryAttack,0);assert.equal(result.temporaryHealth,0);
+      assert.equal(state.players[0].tavernSpellsCast,count+1);
+      assert.ok(!state.players[0].hand.some(c=>c.instanceId===cardId));
+      // Recruit-only stats persist; actual battle sees the keyword and next recruit clears it.
+      state.players[1].board=[{...structuredClone(state.players[0].board[1]),instanceId:"invocation-enemy",attack:1,health:1,poolCopies:0}];
+      prepareTravelFight(state,1,1);
+      const fight=gameReducer(state,{type:"END_TURN"});
+      assert.ok(fight.lastBattle?.initialBoards[state.humanPlayerId].some(c=>c.instanceId===original.instanceId&&c[keyword]===elemental));
+      state=restoreSave(gameReducer(fight,{type:"CONTINUE"}));
+      const next=state.players[0].board.find(c=>c.instanceId===original.instanceId)!;assert.ok(next);
+      assert.deepEqual([next.attack,next.health,next[keyword],next[temp]],[a+amount,h+amount,false,undefined]);
+    }
+  }
+});
+
+test("v114 existing permanent Reborn or Windfury is never converted to temporary",()=>{
+  for(const [id,keyword,temp] of [[V114_FIRE,"reborn","temporaryReborn"],[V114_AIR,"windfury","temporaryWindfury"]] as const){
+    let state=invocationState(S15_V114_ROSTER_VERSION);const c=state.players[0].board.find(m=>m.definitionId===V113_ELEMENTAL)!;
+    c[keyword]=true;delete c[temp];
+    for(let i=0;i<2;i++){
+      const bought=buyInvocation(state,id);
+      state=restoreSave(gameReducer(bought.state,{type:"CAST_TAVERN_SPELL",cardInstanceId:bought.cardId,targetInstanceId:c.instanceId}));
+      const result=state.players[0].board.find(m=>m.instanceId===c.instanceId)!;assert.equal(result[keyword],true);assert.equal(result[temp],undefined);
+    }
+    state=beforeRecruit(state,8);state=gameReducer(state,{type:"CONTINUE"});
+    const after=state.players[0].board.find(m=>m.instanceId===c.instanceId)!;assert.equal(after[keyword],true);assert.equal(after[temp],undefined);
+  }
+});
+
+test("v114 temporary shop Windfury follows the same physical purchased minion, permanent stats survive the next recruit",()=>{
+  let state=invocationState(S15_V114_ROSTER_VERSION);const bought=buyInvocation(state,V114_AIR);state=bought.state;
+  state=refreshOnly(state,V113_ELEMENTAL,1,4);
+  const offer=state.players[0].shop[0];assert.ok(offer);
+  const a=offer.attack,h=offer.health;offer.windfury=false;delete offer.temporaryWindfury;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:bought.cardId,targetInstanceId:offer.instanceId});
+  assert.deepEqual([state.players[0].shop[0].attack,state.players[0].shop[0].health,state.players[0].shop[0].temporaryWindfury],[a+5,h+5,true]);
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  const held=state.players[0].hand.find(c=>c.instanceId===offer.instanceId);assert.ok(held?.kind==="minion");
+  assert.deepEqual([held.attack,held.health,held.windfury,held.temporaryWindfury],[a+5,h+5,true,true]);
+  state=restoreSave(beforeRecruit(state,8));state=gameReducer(state,{type:"CONTINUE"});
+  const after=state.players[0].hand.find(c=>c.instanceId===offer.instanceId);assert.ok(after?.kind==="minion");
+  assert.deepEqual([after.attack,after.health,after.windfury,after.temporaryWindfury],[a+5,h+5,false,undefined]);
+});
+
+test("v114 AI actually buys and casts both Invocations on an owned Elemental",()=>{
+  for(const [id,tier,amount,keyword,temp] of [[V114_FIRE,3,4,"reborn","temporaryReborn"],[V114_AIR,4,5,"windfury","temporaryWindfury"]] as const){
+    const state=spellOnly(invocationState(S15_V114_ROSTER_VERSION),id,tier),human=state.players[0],ai=state.players[1];
+    ai.board=human.board;human.board=[];ai.shop=[];ai.hand=[];ai.spellShop=human.spellShop;human.spellShop=null;
+    ai.additionalSpellShop=[];ai.heroPowerId=null;ai.trinketIds=[];ai.gold=1;ai.health=40;ai.armor=0;ai.tavernTier=tier;
+    const elemental=ai.board.find(c=>c.definitionId===V113_ELEMENTAL)!;elemental.attack=5;elemental.health=8;elemental[keyword]=false;delete elemental[temp];
+    const neutral=ai.board.find(c=>c.definitionId==="BG35_801")!;neutral.attack=40;neutral.health=40;
+    state.round=9;const before=JSON.stringify(state),count=ai.tavernSpellsCast;
+    const next=gameReducer(state,{type:"END_TURN"}),p=next.players[1];
+    assert.equal(JSON.stringify(state),before);
+    const c=p.board.find(m=>m.instanceId===elemental.instanceId)!;
+    assert.equal(p.gold,0);assert.equal(p.tavernSpellsCast,count+1);
+    assert.deepEqual([c.attack,c.health,c[keyword],c[temp]],[5+amount,8+amount,true,true]);
+    assert.ok(!p.hand.some(card=>card.definitionId===id));
+  }
+});
+
+test("v114 temporary keyword survives a real triple without leaking permanently; stats and spell bonuses do",()=>{
+  for(const [id,amount,keyword,temp] of [[V114_FIRE,4,"reborn","temporaryReborn"],[V114_AIR,5,"windfury","temporaryWindfury"]] as const){
+    let state=invocationState(S15_V114_ROSTER_VERSION);const player=state.players[0],id0=player.board.find(c=>c.definitionId===V113_ELEMENTAL)!.instanceId;
+    player.tavernSpellAttackBonus=2;player.tavernSpellHealthBonus=1;
+    const old=player.board.find(c=>c.instanceId===id0)!;old[keyword]=false;delete old[temp];const a=old.attack,h=old.health;
+    const bought=buyInvocation(state,id);
+    state=gameReducer(bought.state,{type:"CAST_TAVERN_SPELL",cardInstanceId:bought.cardId,targetInstanceId:id0});
+    const source=state.players[0].board.find(c=>c.instanceId===id0)!;
+    assert.deepEqual([source.attack,source.health,source[keyword],source[temp]],[a+amount+2,h+amount+1,true,true]);
+    state=buyCopies(state,V113_ELEMENTAL,2);
+    const golden=state.players[0].hand.find(c=>c.definitionId===V113_ELEMENTAL)!;assert.ok(golden.kind==="minion"&&golden.golden);
+    assert.notEqual(golden.instanceId,id0);assert.equal(golden[keyword],true);assert.equal(golden[temp],true);
+    const ga=golden.attack,gh=golden.health,gid=golden.instanceId;
+    state=restoreSave(beforeRecruit(state,8));state=gameReducer(state,{type:"CONTINUE"});
+    const after=state.players[0].hand.find(c=>c.instanceId===gid)!;assert.ok(after.kind==="minion");
+    assert.deepEqual([after.attack,after.health,after[keyword],after[temp]],[ga,gh,false,undefined]);
+  }
+});
+
+test("v114 expiry markers reject invalid and historical save data",()=>{
+  const old=invocationState(),current=invocationState(S15_V114_ROSTER_VERSION);
+  for (const [keyword,temp] of [["reborn","temporaryReborn"],["windfury","temporaryWindfury"]] as const) {
+    const historical=structuredClone(old);
+    historical.players[0].board[0][keyword]=true;
+    historical.players[0].board[0][temp]=true;
+    assert.equal(normalizePersistedGameState(historical),null);
+    for(const malformed of [false,1,"true",null]) {
+      const corrupted=structuredClone(current);
+      corrupted.players[0].board[0][keyword]=true;
+      Object.assign(corrupted.players[0].board[0],{[temp]:malformed});
+      assert.equal(normalizePersistedGameState(corrupted),null);
+    }
+    const mismatched=structuredClone(current);
+    mismatched.players[0].board[0][keyword]=false;
+    mismatched.players[0].board[0][temp]=true;
+    assert.equal(normalizePersistedGameState(mismatched),null);
+  }
+});
+test("v114 permanent and temporary sources in the actual triple keep the permanent keyword",()=>{
+  for(const [id,keyword,temp] of [[V114_FIRE,"reborn","temporaryReborn"],[V114_AIR,"windfury","temporaryWindfury"]] as const){
+    let state=invocationState(S15_V114_ROSTER_VERSION);
+    const a=state.players[0].board.find(c=>c.definitionId===V113_ELEMENTAL)!;
+    a[keyword]=false;delete a[temp];
+    const bought=buyInvocation(state,id);
+    state=gameReducer(bought.state,{type:"CAST_TAVERN_SPELL",cardInstanceId:bought.cardId,targetInstanceId:a.instanceId});
+    state=buyCopies(state,V113_ELEMENTAL,1);
+    const permanent=state.players[0].hand.find(c=>c.definitionId===V113_ELEMENTAL)!;
+    assert.ok(permanent.kind==="minion");permanent[keyword]=true;delete permanent[temp];
+    state=buyCopies(state,V113_ELEMENTAL,1);
+    const golden=state.players[0].hand.find(c=>c.definitionId===V113_ELEMENTAL)!;
+    assert.ok(golden.kind==="minion"&&golden.golden);
+    assert.equal(golden[keyword],true);assert.equal(golden[temp],undefined);
+    state=restoreSave(gameReducer(beforeRecruit(state,8),{type:"CONTINUE"}));
+    const after=state.players[0].hand.find(c=>c.instanceId===golden.instanceId)!;
+    assert.ok(after.kind==="minion");assert.equal(after[keyword],true);assert.equal(after[temp],undefined);
+  }
+});
+
+test("v114 combat consumes temporary Reborn once and Windfury enables consecutive swings, then clears the recruit grant",()=>{
+  for(const [id,keyword,temp] of [[V114_FIRE,"reborn","temporaryReborn"],[V114_AIR,"windfury","temporaryWindfury"]] as const){
+    let state=invocationState(S15_V114_ROSTER_VERSION);
+    const original=state.players[0].board.find(c=>c.definitionId===V113_ELEMENTAL)!;
+    original[keyword]=false;delete original[temp];
+    original.attack=1;original.health=id===V114_FIRE?1:30;
+    const enemy=state.players[0].board.find(c=>c.definitionId==="BG35_801")!;
+    state.players[0].board=[original];
+    state.players[1].board=[{...structuredClone(enemy),instanceId:"v114-combat-enemy",poolCopies:0}];
+    const bought=buyInvocation(state,id);
+    state=gameReducer(bought.state,{type:"CAST_TAVERN_SPELL",cardInstanceId:bought.cardId,targetInstanceId:original.instanceId});
+    const observation=createAiTrainingObservation(state,0);
+    const observed=observation.own.board[0];
+    assert.equal(observed[temp],true);
+    prepareTravelFight(state,id===V114_FIRE?20:1,100);
+    const fight=gameReducer(state,{type:"END_TURN"}),battle=fight.lastBattle!;
+    assert.ok(battle);
+    if(id===V114_FIRE){
+      const events=battle.events.filter(e=>e.type==="summon"&&e.summonReason==="reborn"&&e.actorInstanceId===original.instanceId);
+      assert.equal(events.length,1);
+      assert.equal(events[0].minion?.reborn,false);
+      assert.equal(events[0].minion?.temporaryReborn,undefined);
+    }else{
+      const swings=battle.events.filter(e=>e.type==="attack");
+      assert.ok(swings.some((e,i)=>e.actorInstanceId===original.instanceId&&swings[i+1]?.actorInstanceId===original.instanceId));
+    }
+    const after=restoreSave(gameReducer(fight,{type:"CONTINUE"})).players[0].board.find(c=>c.instanceId===original.instanceId)!;
+    assert.equal(after[keyword],false);assert.equal(after[temp],undefined);
+    assert.equal(after.attack,id===V114_FIRE?5:6);
+  }
+});
+test("v114 real dual Elemental/Mech magnetic source preserves expiry on the host and permanent attachment stats",()=>{
+  for(const [id,amount,keyword,temp] of [[V114_FIRE,4,"reborn","temporaryReborn"],[V114_AIR,5,"windfury","temporaryWindfury"]] as const){
+    let state=invocationState(S15_V114_ROSTER_VERSION);
+    state=buyCopies(state,"s15-BG32_172");state=playMinion(state,"s15-BG32_172");
+    const host=state.players[0].board.find(c=>c.definitionId==="s15-BG32_172")!;
+    host[keyword]=false;delete host[temp];const a=host.attack,h=host.health;
+    const bought=buyInvocation(state,id);
+    state=refreshOnly(bought.state,"BG31_859",1,6);
+    const offer=state.players[0].shop[0];assert.equal(offer.definitionId,"BG31_859");const ma=offer.attack,mh=offer.health;
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:bought.cardId,targetInstanceId:offer.instanceId});
+    state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    state=gameReducer(state,{type:"MAGNETIZE_MINION",cardInstanceId:offer.instanceId,targetInstanceId:host.instanceId});
+    const attached=state.players[0].board.find(c=>c.instanceId===host.instanceId)!;
+    assert.equal(attached[keyword],true);assert.equal(attached[temp],true);
+    assert.equal(attached.attack,a+ma+amount);assert.equal(attached.health,h+mh+amount);
+    assert.ok(attached.attachments.some(m=>m.sourceInstanceId===offer.instanceId));
+    const after=restoreSave(gameReducer(beforeRecruit(state,8),{type:"CONTINUE"})).players[0].board.find(c=>c.instanceId===host.instanceId)!;
+    assert.equal(after[keyword],false);assert.equal(after[temp],undefined);
+    assert.equal(after.attack,attached.attack);assert.equal(after.health,attached.health);
   }
 });

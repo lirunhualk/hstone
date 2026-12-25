@@ -1491,6 +1491,9 @@ export interface MinionInstance {
   temporaryDivineShield: boolean;
   /** Venomous granted only through the next combat, cleared next Recruit. */
   temporaryVenomous?: boolean;
+  /** Present only for a newly supplied keyword until the next recruit. */
+  temporaryReborn?: true;
+  temporaryWindfury?: true;
   /** Temporary "Deathrattle: summon a 3/2 Crab" effects from Crab Rider. */
   temporaryCrabDeathrattles: number;
   /** Temporary Golden Crab Rider deathrattles that summon one 6/4 Crab. */
@@ -1685,6 +1688,8 @@ export type TavernSpellEffect =
   | "weaponsForge"
   | "invocationEarth"
   | "invocationWater"
+  | "invocationFire"
+  | "invocationAir"
   | "recruitTrainee"
   | "gainOneGold"
   | "tavernDishBanana"

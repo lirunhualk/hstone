@@ -104,6 +104,8 @@ export interface AiTrainingMinionObservation {
   temporaryTaunt: boolean;
   temporaryDivineShield: boolean;
   temporaryVenomous: boolean;
+  temporaryReborn?: true;
+  temporaryWindfury?: true;
   temporaryCrabDeathrattles: number;
   temporaryGoldenCrabDeathrattles: number;
   crabDeathrattles: number;
@@ -548,6 +550,8 @@ function observeMinion(
     temporaryTaunt: minion.temporaryTaunt,
     temporaryDivineShield: minion.temporaryDivineShield,
     temporaryVenomous: minion.temporaryVenomous ?? false,
+    ...(minion.temporaryReborn ? {temporaryReborn:true as const} : {}),
+    ...(minion.temporaryWindfury ? {temporaryWindfury:true as const} : {}),
     temporaryCrabDeathrattles: minion.temporaryCrabDeathrattles,
     temporaryGoldenCrabDeathrattles:
       minion.temporaryGoldenCrabDeathrattles ?? 0,
