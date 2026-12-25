@@ -10,7 +10,7 @@ import { S15_AUTO_ASSEMBLER_ID, S15_AUTOMATON_ID } from "../lib/game/s15-rotatio
 import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
 import {S15_GOLDRINN_ID,S15_V73_ROSTER_VERSION} from "../lib/game/s15-rotation-v73.ts";
 import { S15_BOTANIST_ID } from "../lib/game/s15-rotation-v71.ts";
-import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION, S15_V98_ROSTER_VERSION, S15_V99_ROSTER_VERSION } from "../lib/game/content.ts";
+import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION, S15_V98_ROSTER_VERSION, S15_V99_ROSTER_VERSION, S15_V111_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
   getAiPolicyGeneration,
@@ -1638,7 +1638,7 @@ test("recruit-combat lineage joins a real paid physical card to that recruit's a
 });
 
 test("lineage separates shield breaks and retaliation from a genuine no-observed-event fragile paid replacement",()=>{
-  const {state,player}=lateRecruit(0x1761,LIVE_ROSTER_VERSION);
+  const {state,player}=lateRecruit(0x1761,S15_V111_ROSTER_VERSION);
   for(const p of state.players)p.isHuman=false;
   const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
   const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(state,row=>rows.push(row));
@@ -1676,7 +1676,7 @@ test("lineage separates shield breaks and retaliation from a genuine no-observed
   const altered=structuredClone(game);altered.sides[0].bodies[1].origin="retained";
   assert.throws(()=>summarizeCombatLineage([altered]),/invalid body lineage/);
   const duplicates=structuredClone(game);duplicates.sides.push(duplicates.sides[0]);assert.throws(()=>summarizeCombatLineage([duplicates]),/duplicate same-seat-round/);
-  const rules={rosterVersion:LIVE_ROSTER_VERSION};
+  const rules={rosterVersion:S15_V111_ROSTER_VERSION};
   const manifest=JSON.stringify({protocol:"hstone-initial-tribe-v1",playedGames:0,onlyInitialPublicTribes:true,rules,selected:[{seed:1}]});
   const manifestSha=createHash("sha256").update(manifest).digest("hex");
   const report={kind:"summary",protocol:"actual-recruit-combat-lineage-v1",rules,manifestSha256:manifestSha,summary:sum};

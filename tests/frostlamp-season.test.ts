@@ -1,4 +1,4 @@
-import {S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -7,7 +7,7 @@ import test from "node:test";
 
 import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, S15_V75_ROSTER_VERSION, S15_V76_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
-import { advanceHeadlessGame,advanceHeadlessGameWithMissionEconomyDiagnostics,type AiMissionEconomyRow,createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote } from "../lib/game/engine.ts";
+import { advanceHeadlessGame,advanceHeadlessGameWithMissionEconomyDiagnostics,type AiMissionEconomyRow,createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote,planAiBoardOrder } from "../lib/game/engine.ts";
 import {
   FROSTLAMP_MINION_DEFINITIONS,
   FROSTLAMP_KINDLING_SPELL_ID,
@@ -587,7 +587,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V111_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V112_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -4097,4 +4097,166 @@ test("v111 Forge Arrows complete a Cannoneer Mission through actual casting and 
   state=restoreSave(gameReducer(state,{type:"END_TURN"}));
   assert.equal(missionSource(state).effectCounters?.missionCompleted,1);
   assert.equal(state.players[0].maxGold,goldLimit+1);
+});
+
+const V112_WINNER="s15-BG30_103";
+function travelSource(state:GameState){const c=state.players[0].board.find(m=>m.definitionId===V112_WINNER);assert.ok(c);return c;}
+function travelRewards(state:GameState){return state.players[0].hand.filter(c=>c.kind==="tripleReward");}
+function prepareTravelFight(state:GameState,enemyAttack:number,enemyHealth:number):void{
+  const human=state.players[0],enemy=state.players[1];
+  human.heroPowerId=null;human.trinketIds=[];human.health=40;human.armor=0;
+  enemy.alive=true;enemy.health=40;enemy.armor=0;enemy.gold=0;enemy.heroPowerId=null;enemy.trinketIds=[];
+  assert.ok(enemy.board[0]);enemy.board[0].attack=enemyAttack;enemy.board[0].health=enemyHealth;
+  enemy.board[0].taunt=false;enemy.board[0].divineShield=false;enemy.board[0].reborn=false;
+  enemy.shop=[];enemy.hand=[];enemy.spellShop=null;enemy.additionalSpellShop=[];
+  for(const p of state.players.slice(2)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=8;
+}
+function travelState(copies=1,play=true):GameState{
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V112_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,V112_WINNER,copies);
+  if(play)state=playMinion(state,V112_WINNER);
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  const human=state.players[0],enemy=state.players[1];
+  enemy.board=[human.board.pop()!];human.tavernTier=3;
+  // The natural Triple token is not the separate Mission reward.
+  human.hand=human.hand.filter(c=>c.kind!=="tripleReward");
+  prepareTravelFight(state,1,1);
+  return state;
+}
+
+test("v112 Free Travel Winner is the single new normal recruit print, with v111 Forge and historical saves preserved",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V111_ROSTER_VERSION),current=createGame(123,undefined,season,S15_V112_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(old.pool,k)),[V112_WINNER]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(current.pool,k)),[]);
+    assert.deepEqual(current.spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(current).pool,current.pool);
+    assert.ok(rosterRotationEligibility(S15_V112_ROSTER_VERSION).required.includes(V112_WINNER));
+    const future=structuredClone(old);future.pool[V112_WINNER]=1;assert.equal(normalizePersistedGameState(future),null);
+    const missing=structuredClone(current);delete missing.pool[V112_WINNER];assert.equal(normalizePersistedGameState(missing),null);
+  }
+  for(const copies of [1,3]){
+    const state=travelState(copies),c=travelSource(state);
+    assert.deepEqual([c.cardId,c.tier,c.attack,c.health,c.golden,c.tribes],[copies===3?"BG30_103_G":"BG30_103",2,copies===3?4:2,copies===3?4:2,copies===3,[]]);
+    assert.equal(c.effectCounters?.missionCompleted??0,0);
+    const invalid=structuredClone(state);travelSource(invalid).effectCounters={missionCompleted:2};assert.equal(normalizePersistedGameState(invalid),null);
+    const old=structuredClone(state);old.contentVersion=S15_V111_ROSTER_VERSION;assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+
+test("v112 actual ordinary and Golden survivors retain the minion, earn exact Triple Rewards once and save the completed Mission",()=>{
+  for(const copies of [1,3]){
+    let state=travelState(copies);const id=travelSource(state).instanceId;
+    assert.equal(travelRewards(state).length,0);
+    const result=gameReducer(state,{type:"END_TURN"});
+    assert.equal(result.lastBattle?.resultForHuman,"win");
+    assert.ok(result.lastBattle?.finalBoards[result.humanPlayerId].some(c=>c.instanceId===id&&c.health>0));
+    state=restoreSave(result);
+    assert.equal(travelSource(state).instanceId,id);assert.equal(travelSource(state).effectCounters?.missionCompleted,1);
+    assert.ok(travelSource(state).description.includes("使命已完成"));
+    const count=copies===3?2:1;
+    assert.equal(travelRewards(state).length,count);assert.ok(travelRewards(state).every(c=>c.tier===4));
+    assert.equal(new Set(travelRewards(state).map(c=>c.instanceId)).size,count);
+    const events=result.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId===id);
+    assert.deepEqual(events?.map(e=>e.cardGainResult),Array.from({length:count},()=>"added"));
+    assert.equal(travelSource(result).attack,copies===3?4:2);assert.equal(travelSource(result).health,copies===3?4:2);
+    state=gameReducer(state,{type:"CONTINUE"});assert.equal(state.phase,"recruit");
+    prepareTravelFight(state,1,1);
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    assert.equal(travelRewards(state).length,count);assert.equal(travelSource(state).effectCounters?.missionCompleted,1);
+  }
+});
+
+test("v112 death and Reborn replacement survival cannot complete the original Mission, nor can a held card",()=>{
+  let state=travelState();const orig=travelSource(state);orig.reborn=true;
+  prepareTravelFight(state,2,1);
+  const dead=gameReducer(state,{type:"END_TURN"});
+  assert.ok(dead.lastBattle?.events.some(e=>e.type==="death"&&e.actorInstanceId===orig.instanceId));
+  assert.ok(dead.lastBattle?.finalBoards[dead.humanPlayerId].some(c=>c.definitionId===V112_WINNER&&c.instanceId!==orig.instanceId&&c.health>0));
+  assert.equal(travelSource(dead).effectCounters?.missionCompleted??0,0);assert.equal(travelRewards(dead).length,0);
+  state=travelState(1,false);
+  const held=state.players[0].hand.find(c=>c.definitionId===V112_WINNER)!;
+  assert.ok(held.kind==="minion");
+  state.players[0].board=[{...structuredClone(state.players[1].board[0]),instanceId:"travel-held-control",attack:20,health:20,poolCopies:0}];
+  prepareTravelFight(state,1,1);
+  const win=gameReducer(state,{type:"END_TURN"});assert.equal(win.lastBattle?.resultForHuman,"win");
+  const retained=win.players[0].hand.find(c=>c.instanceId===held.instanceId);assert.ok(retained?.kind==="minion");
+  assert.equal(retained.effectCounters?.missionCompleted??0,0);
+  assert.equal(travelRewards(win).length,0);
+});
+
+test("v112 Golden survival attempts both rewards but consumes Mission if the hand has one or zero free slots",()=>{
+  for(const filled of [9,10]){
+    const state=travelState(3),human=state.players[0],id=travelSource(state).instanceId,template=state.players[1].board[0];
+    human.hand=Array.from({length:filled},(_,i)=>({...structuredClone(template),instanceId:"travel-fill-"+i,poolCopies:0}));
+    const after=gameReducer(state,{type:"END_TURN"});
+    assert.equal(travelSource(after).effectCounters?.missionCompleted,1);
+    assert.equal(after.players[0].hand.length,10);assert.equal(travelRewards(after).length,10-filled);
+    assert.deepEqual(after.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId===id).map(e=>e.cardGainResult),
+      filled===9?["added","handFull"]:["handFull","handFull"]);
+  }
+});
+
+test("v112 real Triple resets completed Mission, while a direct Golden conversion does not",()=>{
+  let state=travelState();
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));assert.equal(travelSource(state).effectCounters?.missionCompleted,1);
+  state=gameReducer(state,{type:"CONTINUE"});assert.equal(state.phase,"recruit");
+  const id=travelSource(state).instanceId;
+  // Direct Golden spell keeps the original one-time Mission's state.
+  let transformed=castMissionSpell(structuredClone(state),S15_EYES_OF_EARTH_MOTHER_ID,id);
+  assert.equal(travelSource(transformed).golden,true);assert.equal(travelSource(transformed).effectCounters?.missionCompleted,1);
+  const savedCount=travelRewards(transformed).length;
+  prepareTravelFight(transformed,1,1);
+  transformed=gameReducer(transformed,{type:"END_TURN"});assert.equal(travelRewards(transformed).length,savedCount);
+  // Actual three purchased copies create a different, fresh Golden minion.
+  state=buyCopies(state,V112_WINNER,2);
+  const golden=state.players[0].hand.find(c=>c.definitionId===V112_WINNER)!;assert.ok(golden.kind==="minion"&&golden.golden);
+  assert.notEqual(golden.instanceId,id);assert.equal(golden.effectCounters?.missionCompleted??0,0);
+  state=playMinion(state,V112_WINNER);const before=travelRewards(state).length;
+  prepareTravelFight(state,1,1);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(travelRewards(state).length,before+2);assert.equal(travelSource(state).effectCounters?.missionCompleted,1);
+});
+
+test("v112 ghost survives combat but cannot complete a persistent Mission or receive rewards",()=>{
+  const state=travelState();const ghost=state.players[3];
+  const original=travelSource(state);
+  ghost.board=[{...structuredClone(original),instanceId:"travel-ghost",attack:100,health:100,poolCopies:0}];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  // Exactly three living participants, with a real ghost pairing.
+  for(const p of state.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;
+    p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+  }
+  state.players[2].board=[{...structuredClone(state.players[1].board[0]),instanceId:"travel-third",attack:1,health:1,poolCopies:0}];
+  const before=JSON.stringify(ghost.board);
+  const next=gameReducer(state,{type:"END_TURN"});
+  const battle=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id)!;assert.ok(battle);
+  assert.ok(battle.finalBoards[ghost.id].some(c=>c.instanceId==="travel-ghost"&&c.health>0));
+  assert.ok(!battle.events.some(e=>e.actorInstanceId==="travel-ghost"&&e.type==="cardGain"));
+  assert.equal(JSON.stringify(next.players[3].board),before);assert.equal(next.players[3].hand.length,0);
+});
+
+test("v112 AI protects pending survival Mission behind a stronger ordinary ally and uses actual earned reward",()=>{
+  let state=travelState();const human=state.players[0],ai=state.players[1];
+  const winner=travelSource(state),other=ai.board[0];
+  ai.board=[winner,other];human.board=[{...structuredClone(other),instanceId:"travel-ai-opponent",attack:1,health:1,poolCopies:0}];
+  other.attack=25;other.health=25;ai.tavernTier=3;
+  assert.deepEqual(planAiBoardOrder(ai),[other.instanceId,winner.instanceId]);
+  assert.deepEqual(ai.board.map(c=>c.instanceId),[winner.instanceId,other.instanceId]);
+  const first=gameReducer(state,{type:"END_TURN"}),a=first.players[1];
+  assert.equal(a.board.find(c=>c.instanceId===winner.instanceId)?.effectCounters?.missionCompleted,1);
+  assert.equal(a.hand.filter(c=>c.kind==="tripleReward").length,1);
+  const battle=first.lastRoundBattles.find(b=>b.playerAId===ai.id||b.playerBId===ai.id)!;
+  assert.equal(battle.initialBoards[ai.id].map(c=>c.instanceId)[0],other.instanceId);
+  assert.ok(battle.events.some(e=>e.type==="cardGain"&&e.actorInstanceId===winner.instanceId&&e.cardName===undefined));
+  state=gameReducer(first,{type:"CONTINUE"});
+  // AI must consume the actual earned reward during subsequent recruit.
+  const p=state.players[1];p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];
+  const d=minionDefinitionsForSeason(state.season,S15_V112_ROSTER_VERSION).find(m=>m.tier===4&&Object.hasOwn(state.pool,m.id))!;
+  assert.ok(d);state.pool[d.id]=3;
+  const resolved=gameReducer(state,{type:"END_TURN"});
+  assert.equal(resolved.players[1].hand.filter(c=>c.kind==="tripleReward").length,0);
 });
