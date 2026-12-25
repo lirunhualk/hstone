@@ -1826,3 +1826,45 @@ test("paid cycle classification keeps three action deltas separate from interlea
   assert.equal(classifyPaidCycle({...c,play:null}).status,"no-play");
   assert.throws(()=>classifyPaidCycle({...c,combatInitialIds:[src.id]}),/invalid physical cycle/);
 });
+
+test("battlecry discount observer reconciles actual buys, grant and charge without changing state",async()=>{
+  const {advanceHeadlessGameWithBattlecryDiscountDiagnostics}=await import("../lib/game/engine.ts");
+  const {verifyDiscountRow}=await import("../scripts/diagnose-ai-battlecry-discounts.ts");
+  const {state,player}=lateRecruit(0x18401,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=2;
+  player.board=[minion("s15-BG37_009","discount-source")];
+  player.nextBattlecryMinionDiscounts=1;
+  player.shop=[minion("s15-BG37_041","discount-recruit",{attack:75,health:75})];
+  const original=JSON.stringify(state);
+  const rows:import("../lib/game/engine.ts").AiBattlecryDiscountRow[]=[];
+  const next=advanceHeadlessGameWithBattlecryDiscountDiagnostics(state,r=>rows.push(r));
+  assert.equal(JSON.stringify(state),original);
+  assert.deepEqual(next,advanceHeadlessGame(state));
+  const r=rows.find(r=>r.seat===player.id)!;
+  assert.equal(r.start,1);assert.equal(r.afterActions,0);assert.equal(r.end,1);
+  const buy=r.events.find(e=>e.kind==="buy");
+  assert.ok(buy?.kind==="buy");assert.deepEqual([buy.id,buy.cost,buy.withoutCost,buy.withoutAffordable,buy.chargedGold,buy.before,buy.after],["discount-recruit",2,3,false,2,1,0]);
+  assert.deepEqual(verifyDiscountRow(r),{earned:1,spent:1,quotedSaving:1,actualSaving:1,unpriced:0,unlocked:1});
+  const broken=structuredClone(r);broken.events[0].after+=1;assert.throws(()=>verifyDiscountRow(broken),/debit mismatch/);
+});
+test("battlecry discount diagnostic distinguishes zero-price debit and actual one-Gold saving, rejects fabricated continuity",async()=>{
+  const {verifyDiscountRow,summarizeDiscountGames}=await import("../scripts/diagnose-ai-battlecry-discounts.ts");
+  const {state,player}=lateRecruit(0x18402,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=1;player.board=[minion("s15-BG37_009","discount-source")];
+  player.nextBattlecryMinionDiscounts=2;
+  player.shop=[minion("s15-BG37_041","zero-discount",{attack:75,health:75,shopPriceReduction:3})];
+  const {advanceHeadlessGameWithBattlecryDiscountDiagnostics}=await import("../lib/game/engine.ts");
+  const rows:import("../lib/game/engine.ts").AiBattlecryDiscountRow[]=[];
+  const next=advanceHeadlessGameWithBattlecryDiscountDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(state));
+  const r=rows.find(x=>x.seat===player.id)!;
+  assert.ok(r.events.some(e=>e.kind==="buy"&&e.id==="zero-discount"&&e.cost===0&&e.withoutCost===0));
+  const totals=verifyDiscountRow(r);assert.equal(totals.spent,1);assert.equal(totals.actualSaving,0);
+  const bad=structuredClone(r);bad.start++ ;assert.throws(()=>verifyDiscountRow(bad),/continuity mismatch/);
+  // The observation's actual game began from a hand-crafted nonzero balance;
+  // the complete-game aggregator must reject it as a natural trajectory.
+  assert.throws(()=>summarizeDiscountGames([{seed:1,phases:1,trajectorySha256:"a".repeat(64),rounds:[r],
+    final:next.players.map(p=>({seat:p.id,credit:p.nextBattlecryMinionDiscounts??0,alive:p.alive}))}]),/cross-turn credit mismatch/);
+});

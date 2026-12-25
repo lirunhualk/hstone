@@ -8191,6 +8191,27 @@ type AiRecruitFlowTracker = {
 };
 const aiRecruitFlowTrackers=new WeakMap<GameState,AiRecruitFlowTracker>();
 
+// Observation-only ledger for v116's actual earned and spent Battlecry credits.
+export type AiBattlecryDiscountGrant={kind:"grant";hostId:string;definitionId:string;before:number;after:number;amount:number};
+export type AiBattlecryDiscountBuy={kind:"buy";id:string;definitionId:string;tier:number;goldBefore:number;before:number;after:number;
+  eligible:boolean;currency:"gold"|"health";cost:number;withoutCost:number;withoutAffordable:boolean;chargedGold:number|null};
+export type AiBattlecryDiscountEvent=AiBattlecryDiscountGrant|AiBattlecryDiscountBuy;
+export interface AiBattlecryDiscountRow {
+  seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];round:number;
+  start:number;afterActions:number;end:number;eventCountAfterActions:number;events:AiBattlecryDiscountEvent[];
+  fighterBought:number;stop:AiRecruitStopDiagnostic;baseGoldCost:number;
+  offers:Array<{id:string;definitionId:string;cost:number;withoutCost:number;affordable:boolean;withoutAffordable:boolean;certified:boolean}>;
+}
+type DiscountTracker={player:PlayerState;events:AiBattlecryDiscountEvent[]};
+const aiBattlecryDiscountTrackers=new WeakMap<GameState,DiscountTracker>();
+/** Same public quote, with only this credit removed. No state mutation or RNG. */
+function quoteWithoutBattlecryDiscount(state:GameState,player:PlayerState,shopIndex:number):MinionPurchaseQuote|null{
+  if(!(player.nextBattlecryMinionDiscounts??0))return getMinionPurchaseQuote(state,player.id,shopIndex);
+  const copy={...player};delete copy.nextBattlecryMinionDiscounts;
+  return getMinionPurchaseQuote({...state,players:state.players.map(p=>p===player?copy:p)},player.id,shopIndex);
+}
+
+
 /** Optional, transaction-local observation; no policy work or retained state. */
 type CycleCard = {id:string;definitionId:string;kind:HandCardInstance["kind"];stats:number;
   keywords:string;golden:boolean;attachments:number;counterState:string};
@@ -11792,7 +11813,11 @@ function applyOneEndOfTurnEffect(
 ): void {
   const trace = currentGameActionTrace();
   if (effect.kind === "discountNextBattlecryMinions") {
-    player.nextBattlecryMinionDiscounts = (player.nextBattlecryMinionDiscounts ?? 0) + effect.count * scale * payoffRepetitions;
+    const before=player.nextBattlecryMinionDiscounts??0;
+    player.nextBattlecryMinionDiscounts = before + effect.count * scale * payoffRepetitions;
+    const tracker=aiBattlecryDiscountTrackers.get(state);
+    if(tracker?.player===player)tracker.events.push({kind:"grant",hostId:source.instanceId,definitionId:source.definitionId,
+      before,after:player.nextBattlecryMinionDiscounts,amount:effect.count*scale*payoffRepetitions});
     return;
   }
   if (effect.kind === "triggerBothAdjacentBattlecries") {
@@ -13254,12 +13279,25 @@ function buyMinion(
     return false;
   }
   const recordCycle=beginPaidCycleTransaction(state,player,"buy",player.shop[shopIndex],quote);
+  const discountTracker=aiBattlecryDiscountTrackers.get(state);
+  const creditBefore=player.nextBattlecryMinionDiscounts??0;
+  let discountEvent:AiBattlecryDiscountBuy|undefined;
+  if(discountTracker?.player===player&&(creditBefore>0||player.shop[shopIndex].definitionId==="s15-BG37_009")){
+    const without=quoteWithoutBattlecryDiscount(state,player,shopIndex);
+    if(!without||without.currency!==quote.currency)throw Error("discount quote changed currency");
+    const offered=player.shop[shopIndex];
+    discountEvent={kind:"buy",id:offered.instanceId,definitionId:offered.definitionId,tier:player.tavernTier,goldBefore:player.gold,
+      before:creditBefore,after:creditBefore,eligible:minionHasPrintedBattlecry(offered),currency:quote.currency,cost:quote.cost,
+      withoutCost:without.cost,withoutAffordable:without.affordable,chargedGold:null};
+    discountTracker.events.push(discountEvent);
+  }
   const [minion] = player.shop.splice(shopIndex, 1);
   if (quote.currency === "gold" && (player.nextBattlecryMinionDiscounts ?? 0) > 0 && minionHasPrintedBattlecry(minion)) {
     const remaining = player.nextBattlecryMinionDiscounts! - 1;
     if (remaining === 0) delete player.nextBattlecryMinionDiscounts;
     else player.nextBattlecryMinionDiscounts = remaining;
   }
+  if(discountEvent)discountEvent.after=player.nextBattlecryMinionDiscounts??0;
   if (minion.effectCounters) {
     delete minion.effectCounters[DEMONIC_TAPESTRY_HEALTH_PRICE_COUNTER];
     delete minion.effectCounters[CHILLMERE_MOSAIC_COST_COUNTER];
@@ -13302,8 +13340,10 @@ function buyMinion(
   } else {
     const freeFirst = firstMinionPurchaseIsFree(state, player);
     if (!freeFirst) {
-      spendGold(state, player, quote.cost, "minion");
+      const charged=spendGold(state, player, quote.cost, "minion");
+      if(discountEvent)discountEvent.chargedGold=charged?quote.cost:0;
     } else {
+      if(discountEvent)discountEvent.chargedGold=0;
       if (state.systemEventId &&
         getSystemEventDefinition(state.systemEventId).effect === "titanGrip") {
         player.systemEventCounters.titanGripFreeUsedRound = state.round;
@@ -41599,6 +41639,53 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{})});
         if(cycle.stack.length)throw Error("unclosed paid cycle transaction");
       }finally{aiRecruitFlowTrackers.delete(current);aiPaidCycleTrackers.delete(current);}
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Run the genuine recruit with a detached discount trace. The ordinary
+ * engine path never creates a tracker. All successful buys are independently
+ * cross-checked with the existing purchase observer while tracing. */
+export function advanceHeadlessGameWithBattlecryDiscountDiagnostics(state:GameState,observe:(row:AiBattlecryDiscountRow)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      const tracker:DiscountTracker={player,events:[]};
+      const flow:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[]};
+      const start=player.nextBattlecryMinionDiscounts??0;
+      let stop:AiRecruitStopDiagnostic|undefined;
+      aiBattlecryDiscountTrackers.set(current,tracker);aiRecruitFlowTrackers.set(current,flow);
+      try{
+        runAiRecruit(current,player,row=>{stop=row;});
+        if(!stop)throw Error("missing recruit stop");
+        const afterActions=player.nextBattlecryMinionDiscounts??0,eventCountAfterActions=tracker.events.length;
+        const baseGoldCost=getMinionPurchaseCost(current,player.id);
+        const offers:AiBattlecryDiscountRow["offers"]=[];
+        if(afterActions>0){
+          for(const [index,card] of player.shop.entries()){
+            const q=getMinionPurchaseQuote(current,player.id,index),without=quoteWithoutBattlecryDiscount(current,player,index);
+            if(!q||!without||q.currency!=="gold"||without.cost<=q.cost)continue;
+            const certified=q.affordable&&canAiPurchaseMinion(current,player,index)&&projectedAiMinionPlayDamage(current,player,card).rawDamage===0&&
+              (tripleProgressForCandidate(player,card)>=2||player.board.length<aiTargetBoardSize(current.round)||
+                player.board.some(target=>canMagnetize(card,target))||aiReplacementPlan(player,card)!==null);
+            offers.push({id:card.instanceId,definitionId:card.definitionId,cost:q.cost,withoutCost:without.cost,
+              affordable:q.affordable,withoutAffordable:without.affordable,certified});
+          }
+        }
+        finishPlayerRecruit(current,player);
+        const end=player.nextBattlecryMinionDiscounts??0;
+        const buys=tracker.events.filter((e):e is AiBattlecryDiscountBuy=>e.kind==="buy");
+        const purchases=flow.freshPurchases.filter(p=>p.kind==="minion");
+        const fighterBought=purchases.filter(p=>p.definitionId==="s15-BG37_009").length;
+        if(buys.filter(b=>b.definitionId==="s15-BG37_009").length!==fighterBought||
+          buys.some(b=>!purchases.some(p=>p.instanceId===b.id&&p.definitionId===b.definitionId&&p.currency===b.currency&&p.cost===b.cost)))
+          throw Error("discount event does not match real purchase");
+        observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,
+          start,afterActions,end,eventCountAfterActions,events:tracker.events,offers,fighterBought,baseGoldCost,stop:{...stop}});
+      }finally{aiBattlecryDiscountTrackers.delete(current);aiRecruitFlowTrackers.delete(current);}
     });
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");

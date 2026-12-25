@@ -1,0 +1,305 @@
+{
+  "kind": "summary",
+  "protocol": "actual-battlecry-discounts-v1",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v116",
+    "poolHash": "448761c6388e661b5d7136df898d4570c4a1a0c829bccac24247f08229b0a420",
+    "initialHealth": 40
+  },
+  "manifestSha256": "9e82dac9e7e5f9e5108396ea73b1a50596b77cb2bebfaa4ad992b4cae18caf1b",
+  "summary": {
+    "games": 48,
+    "phases": 1726,
+    "totals": {
+      "turns": 4672,
+      "earned": 74,
+      "spent": 31,
+      "quotedSaving": 31,
+      "actualSaving": 31,
+      "unpriced": 0,
+      "unlocked": 4,
+      "fighterBought": 18,
+      "withCreditAtStop": 115,
+      "lateWithCreditAtStop": 74,
+      "unusedAtElimination": 41,
+      "unusedAtWin": 2
+    },
+    "bySeat": {
+      "player-1": {
+        "turns": 690,
+        "earned": 0,
+        "spent": 0,
+        "quotedSaving": 0,
+        "actualSaving": 0,
+        "unpriced": 0,
+        "unlocked": 0,
+        "fighterBought": 0,
+        "withCreditAtStop": 0,
+        "lateWithCreditAtStop": 0,
+        "unusedAtElimination": 0,
+        "unusedAtWin": 0
+      },
+      "player-3": {
+        "turns": 675,
+        "earned": 26,
+        "spent": 10,
+        "quotedSaving": 10,
+        "actualSaving": 10,
+        "unpriced": 0,
+        "unlocked": 1,
+        "fighterBought": 4,
+        "withCreditAtStop": 13,
+        "lateWithCreditAtStop": 4,
+        "unusedAtElimination": 16,
+        "unusedAtWin": 0
+      },
+      "player-7": {
+        "turns": 661,
+        "earned": 11,
+        "spent": 7,
+        "quotedSaving": 7,
+        "actualSaving": 7,
+        "unpriced": 0,
+        "unlocked": 1,
+        "fighterBought": 4,
+        "withCreditAtStop": 38,
+        "lateWithCreditAtStop": 27,
+        "unusedAtElimination": 2,
+        "unusedAtWin": 2
+      },
+      "player-5": {
+        "turns": 657,
+        "earned": 6,
+        "spent": 2,
+        "quotedSaving": 2,
+        "actualSaving": 2,
+        "unpriced": 0,
+        "unlocked": 0,
+        "fighterBought": 2,
+        "withCreditAtStop": 21,
+        "lateWithCreditAtStop": 15,
+        "unusedAtElimination": 4,
+        "unusedAtWin": 0
+      },
+      "player-2": {
+        "turns": 667,
+        "earned": 10,
+        "spent": 5,
+        "quotedSaving": 5,
+        "actualSaving": 5,
+        "unpriced": 0,
+        "unlocked": 0,
+        "fighterBought": 2,
+        "withCreditAtStop": 15,
+        "lateWithCreditAtStop": 10,
+        "unusedAtElimination": 5,
+        "unusedAtWin": 0
+      },
+      "player-4": {
+        "turns": 668,
+        "earned": 11,
+        "spent": 4,
+        "quotedSaving": 4,
+        "actualSaving": 4,
+        "unpriced": 0,
+        "unlocked": 1,
+        "fighterBought": 2,
+        "withCreditAtStop": 17,
+        "lateWithCreditAtStop": 12,
+        "unusedAtElimination": 7,
+        "unusedAtWin": 0
+      },
+      "player-6": {
+        "turns": 654,
+        "earned": 10,
+        "spent": 3,
+        "quotedSaving": 3,
+        "actualSaving": 3,
+        "unpriced": 0,
+        "unlocked": 1,
+        "fighterBought": 4,
+        "withCreditAtStop": 11,
+        "lateWithCreditAtStop": 6,
+        "unusedAtElimination": 7,
+        "unusedAtWin": 0
+      }
+    },
+    "byDefinition": {
+      "s15-BG26_963": {
+        "uses": 5,
+        "saving": 5,
+        "unlocked": 2
+      },
+      "BG35_150": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 0
+      },
+      "s15-BG32_336": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 0
+      },
+      "BG27_002": {
+        "uses": 2,
+        "saving": 2,
+        "unlocked": 0
+      },
+      "BGS_116": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 0
+      },
+      "s15-BG31_148": {
+        "uses": 2,
+        "saving": 2,
+        "unlocked": 0
+      },
+      "s15-BG36_854": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 0
+      },
+      "BG29_503": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 0
+      },
+      "frostlamp-pass-quartermaster": {
+        "uses": 4,
+        "saving": 4,
+        "unlocked": 0
+      },
+      "s15-BG37_016": {
+        "uses": 3,
+        "saving": 3,
+        "unlocked": 1
+      },
+      "s15-BG37_322": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 0
+      },
+      "BG26_162": {
+        "uses": 2,
+        "saving": 2,
+        "unlocked": 0
+      },
+      "BG34_633": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 0
+      },
+      "BG35_141": {
+        "uses": 2,
+        "saving": 2,
+        "unlocked": 0
+      },
+      "s15-BG26_814": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 0
+      },
+      "s15-BG31_149": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 0
+      },
+      "BG26_525": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 0
+      },
+      "BG34_781": {
+        "uses": 1,
+        "saving": 1,
+        "unlocked": 1
+      }
+    },
+    "stopWindows": {
+      "direct": [],
+      "refresh": [
+        {
+          "seed": 101471263,
+          "seat": "player-6",
+          "round": 11,
+          "gold": 3,
+          "credit": 6
+        },
+        {
+          "seed": 101471412,
+          "seat": "player-7",
+          "round": 9,
+          "gold": 3,
+          "credit": 1
+        },
+        {
+          "seed": 101471411,
+          "seat": "player-7",
+          "round": 9,
+          "gold": 3,
+          "credit": 1
+        },
+        {
+          "seed": 101471440,
+          "seat": "player-7",
+          "round": 19,
+          "gold": 3,
+          "credit": 2
+        },
+        {
+          "seed": 101470602,
+          "seat": "player-3",
+          "round": 11,
+          "gold": 3,
+          "credit": 11
+        },
+        {
+          "seed": 101471435,
+          "seat": "player-2",
+          "round": 10,
+          "gold": 3,
+          "credit": 3
+        },
+        {
+          "seed": 101471435,
+          "seat": "player-2",
+          "round": 11,
+          "gold": 3,
+          "credit": 3
+        },
+        {
+          "seed": 101471435,
+          "seat": "player-4",
+          "round": 14,
+          "gold": 3,
+          "credit": 7
+        },
+        {
+          "seed": 101471435,
+          "seat": "player-4",
+          "round": 15,
+          "gold": 3,
+          "credit": 7
+        }
+      ]
+    },
+    "gates": {
+      "direct": {
+        "requiredWindows": 20,
+        "requiredSeats": 7,
+        "observedWindows": 0,
+        "observedSeats": 0
+      },
+      "creditRefresh": {
+        "requiredWindows": 20,
+        "requiredSeats": 7,
+        "observedWindows": 9,
+        "observedSeats": 5
+      }
+    },
+    "interpretation": "Actual Gold quote savings (when actual charged Gold equals quote), not causal EV or whole-game improvement. Unlocked means the exact same visible purchase was unaffordable without the discount at that moment; no later alternatives inferred. Stop windows are opportunity diagnostics, not proven missed value."
+  }
+}

@@ -955,3 +955,31 @@ node --experimental-strip-types scripts/diagnose-ai-paid-cycle-value.ts --verify
 卡池来源复查 [37.2.2](https://hearthstone.blizzard.com/en-us/news/24323167) 和 HearthstoneJSON latest EN SHA256 `25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba` 与固定260747一致。B站索引仍返回 BV1gZkxzmEEx 及赛季卡牌分档，未核验动作时点，不据标题训练。
 
 发布门槛：全量 2,969 项测试、22 组全部通过，0失败/取消/跳过；lint 零错误、5条既有警告，typecheck、常规生产构建和 `/hstone` Pages 静态构建通过。仅发布观察器、证据与种子退役，正式 v6/v114 不变。
+
+### 2026-12-25 第八十四轮：实际战吼购牌折扣兑现与后期刷新窗口（v116，不改策略）
+
+v116「未来的斗士」产生未来1金减费次数，不是立即获得金币。新的只读招募观察器记录实际成功购入的物理实体、已获及已扣次数、真实实际Gold报价和同一可见报价仅移除折扣的价格、是否仍可支付、实际扣金；记录实际结束回合来源给出的增量，而不猜测战斗价值或换将反事实。每笔观察到的购买与已有独立购牌记录核对；全游戏每阶段与正式无观察引擎完整状态一致，不增加随机数或给 AI 新信息。初始公开种族均衡48局、Dragon 24局，共1,726个阶段、0截断，七正式席4,672个真实招募回合；锚点席也验证完整次数链，但不算进七档统计。
+
+[事前冻结协议](ai-late-game-research/2026-12-25-battlecry-discounts-v1-protocol.json) SHA256 `54c82eff3e4dacd73a784590340d4b557bf30c56fa03587a95d16ae547f7d10f`，基提交 `1803e50daa32dd16353bb1e572df4c3689b900e1`、树 `6ef78946f84f0ca04d0a9f2631b6c04fedf47e9c`，poolHash `448761c6388e661b5d7136df898d4570c4a1a0c829bccac24247f08229b0a420`；[初始化清单](ai-late-game-research/2026-12-25-battlecry-discounts-v1-seeds.json) SHA256 `9e82dac9e7e5f9e5108396ea73b1a50596b77cb2bebfaa4ad992b4cae18caf1b`，101470001–101472000 全区永久退役。新观察引擎 SHA256 `8c8ec21cc4db8931dbd16cc9425ef71362c51fe10a0c9812fdff8af6efccbac6`、脚本 SHA256 `777a24f0aadc9711216d86c3f2688436b3a7203728a41fcee770a9eed36d607c`。
+
+| 七正式席真实结果 | 数量 |
+|---|---:|
+| 买入未来的斗士 | 18 |
+| 实际生成折扣次数 | 74 |
+| 实际消耗次数（每次均兑现一枚金币折扣） | 31 |
+| 同一报价较无折扣实际少付金币 | 31 |
+| 该次报价若无折扣当时不可支付 | 4 |
+| 最终出局仍有未用次数 / 游戏结束存活未用次数 | 41 / 2 |
+| 招募结束仍有次数的回合 / 后期 R9+ 四本+ | 115 / 74 |
+
+实际兑换率31/74=41.9%。这揭示不能按1金币给所有印刷未来次数估值，但并不说明应立即出售该随从（每个真实阵容的未来机会、战斗属性与提前购买收益不同）。固定候选门槛：R9+四本+满场且手有空间的真实预算停止，直接可兑现且无折扣不够买的报价 **0窗**；或者实际3金币、普通3金币价格、可1金币刷新、无冻结、尚有折扣且没有已认证可兑现的折扣报价，**9窗/5席/6局**（20窗且七席全覆盖才考虑候选）。不能确认刷新后必然有好牌，**不启动候选、不晋级、不调整权重**。正式AI v6/v116不变。四个不可支付→支付的实际例子也不是反事实策略收益。两项定向测试验证真实折扣消费/生成、0金币消费区别、状态完全相同和伪造余额拒绝。
+
+[完整汇总](ai-late-game-research/2026-12-25-battlecry-discounts-v1-summary.json) SHA256 `c17835fe8023011ec887dcfc2fb132b048fa44f66cf05538576105394803525a`，[原始 gzip](ai-late-game-research/2026-12-25-battlecry-discounts-v1-raw.jsonl.gz) SHA256 `a7de258e428ce0d2ad688c61f61151aa4bfd6c5f8c27f5245589bad87608840d`、解压 SHA256 `8f5fb33865a0c1fa4cb795f09c2ad169192572ae87760d0e01d7c45f18325793`；离线复核不初始化已用种子，输出与原汇总逐字节一致：
+
+```bash
+node --experimental-strip-types scripts/diagnose-ai-battlecry-discounts.ts --verify-gzip docs/ai-late-game-research/2026-12-25-battlecry-discounts-v1-raw.jsonl.gz --gzip-sha256 a7de258e428ce0d2ad688c61f61151aa4bfd6c5f8c27f5245589bad87608840d --raw-sha256 8f5fb33865a0c1fa4cb795f09c2ad169192572ae87760d0e01d7c45f18325793 --seed-manifest docs/ai-late-game-research/2026-12-25-battlecry-discounts-v1-seeds.json --manifest-sha256 9e82dac9e7e5f9e5108396ea73b1a50596b77cb2bebfaa4ad992b4cae18caf1b
+```
+
+官方仍为 [37.2.2](https://hearthstone.blizzard.com/en-us/news/24323167)，HearthstoneJSON latest EN 与固定260747 SHA256 `25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba` 一致。近期B站龙族教学与「酒馆手记」索引未获可核验动作时间点，不能用标题当策略证据。另找到作者公开发布的 AutoTavern/TavernBench 原始研究、源码及固定数据；详见[独立决策基准下一阶段设计](ai-late-game-research/2026-12-25-external-benchmark-next.md)。先用盲标签兼容性清单研究合法的外部独立评测，再考虑从零碎反复调权重转向更广的候选。实验结果不得混淆不同规则版本、对手强度或作者成绩。
+
+发布门槛：全量2,989项测试、22组全部通过，0失败/取消/跳过；lint零错误、5条既有警告，typecheck、常规生产和真实 `/hstone` Pages 静态构建通过。

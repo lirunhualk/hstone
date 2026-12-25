@@ -1,0 +1,18 @@
+{
+  "protocol": "actual-battlecry-discounts-v1",
+  "parentCommit": "1803e50daa32dd16353bb1e572df4c3689b900e1",
+  "parentTree": "6ef78946f84f0ca04d0a9f2631b6c04fedf47e9c",
+  "roster": "battlegrounds-36.0.3-247416-s15-mix-v116",
+  "formalAI": "late-game-v6-slot-tier",
+  "engineSha256": "8c8ec21cc4db8931dbd16cc9425ef71362c51fe10a0c9812fdff8af6efccbac6",
+  "scriptSha256": "777a24f0aadc9711216d86c3f2688436b3a7203728a41fcee770a9eed36d607c",
+  "initialization": {
+    "start": 101470001,
+    "size": 2000,
+    "candidates": 256,
+    "select": 48,
+    "salt": "battlecry-discount-v1-v116"
+  },
+  "scope": "Actual successful purchase and actual grant events only. Seven formal profiles, all eight physical seats for continuity and phase equality. Before and after charge count, exact actual quote with public one-field removed quote for same card, affordability, and actual charge to Gold. Cross-check actual purchased IDs with independent existing recruit-flow observer and exact complete phase states vs ordinary advancement. No hidden shop/pool, trial RNG, policy or retrospective inference. Counterfactual is the same visible quote only, not alternate game. Track final credits at elimination or win.",
+  "gate": "Direct: R9+ T4+, actual budget stop, full board and hand not full, positive remaining credit and certified legally affordable discount quote unaffordable without credit. Refresh: same actual budget stop with exactly 3 Gold, base minion cost 3, legal Gold refresh costing 1, no freeze, no certified current discount offer, and positive charge. A new follow-up candidate justified only if at least 20 distinct windows and all seven seats for its own gate. Neither gate establishes optimality; full seven-seat independent A/B and no harm checks necessary. Retire whole envelope after execution; no rerun of consumed seeds."
+}
