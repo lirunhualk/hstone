@@ -1,0 +1,225 @@
+{
+  "protocol": {
+    "id": "frostlamp-v117-local-prefix-v1",
+    "baselineCommit": "d2417a851cd435744cade4a4287eed72502fa76d",
+    "protocolSha256": "70f955580b88875118ff062c419fc26c2999b32a1a228188b70030084db82060",
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v117",
+    "startSeed": 101530001,
+    "seeds": 12,
+    "maxRounds": 40,
+    "seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "minRound": 9,
+    "minTier": 4,
+    "minBoard": 6,
+    "lowEffectiveHealth": 12,
+    "beamWidth": 2,
+    "maxActions": 3
+  },
+  "poolIdentity": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v117",
+    "poolHash": "d0250f2f115803ab2b15fe935f98c68539269eded7e72134d41e93ca568074d7",
+    "initialHealth": 40
+  },
+  "policyVersion": "late-game-v6-slot-tier",
+  "scheduledSeats": 84,
+  "completedBaselineGames": 12,
+  "eligibleCases": 79,
+  "notExposedSeats": 5,
+  "fullBoardCases": 78,
+  "lowHealthCases": 7,
+  "parityPass": 79,
+  "failures": 0,
+  "failureReasons": {},
+  "casesWithExecutedActions": 79,
+  "actualRandomActions": 7,
+  "rawPaired": {
+    "paired": 79,
+    "divergences": 46,
+    "meanRankDelta": -0.05063291139240506,
+    "topFourDelta": 0.06329113924050633,
+    "winDelta": 0.02531645569620253
+  },
+  "byProfile": {
+    "balanced": {
+      "eligible": 12,
+      "failures": 0,
+      "paired": 12,
+      "divergences": 6,
+      "meanRankDelta": -0.5,
+      "topFourDelta": 0.16666666666666666,
+      "winDelta": 0.08333333333333333
+    },
+    "magnetic": {
+      "eligible": 11,
+      "failures": 0,
+      "paired": 11,
+      "divergences": 5,
+      "meanRankDelta": 0,
+      "topFourDelta": 0,
+      "winDelta": 0
+    },
+    "tempo": {
+      "eligible": 11,
+      "failures": 0,
+      "paired": 11,
+      "divergences": 8,
+      "meanRankDelta": 0,
+      "topFourDelta": 0,
+      "winDelta": 0.09090909090909091
+    },
+    "triple": {
+      "eligible": 11,
+      "failures": 0,
+      "paired": 11,
+      "divergences": 6,
+      "meanRankDelta": 0.09090909090909091,
+      "topFourDelta": 0.09090909090909091,
+      "winDelta": 0
+    },
+    "powerLevel": {
+      "eligible": 12,
+      "failures": 0,
+      "paired": 12,
+      "divergences": 10,
+      "meanRankDelta": 0,
+      "topFourDelta": 0.08333333333333333,
+      "winDelta": 0.08333333333333333
+    },
+    "economy": {
+      "eligible": 11,
+      "failures": 0,
+      "paired": 11,
+      "divergences": 6,
+      "meanRankDelta": -0.09090909090909091,
+      "topFourDelta": 0.18181818181818182,
+      "winDelta": -0.09090909090909091
+    },
+    "deathrattle": {
+      "eligible": 11,
+      "failures": 0,
+      "paired": 11,
+      "divergences": 5,
+      "meanRankDelta": 0.18181818181818182,
+      "topFourDelta": -0.09090909090909091,
+      "winDelta": 0
+    }
+  },
+  "seedClusters": [
+    {
+      "seed": 101530001,
+      "paired": 5,
+      "divergences": 4,
+      "meanRankDelta": 0.8,
+      "topFourDelta": -0.2,
+      "winDelta": 0
+    },
+    {
+      "seed": 101530002,
+      "paired": 7,
+      "divergences": 5,
+      "meanRankDelta": 0.5714285714285714,
+      "topFourDelta": 0,
+      "winDelta": -0.14285714285714285
+    },
+    {
+      "seed": 101530003,
+      "paired": 6,
+      "divergences": 4,
+      "meanRankDelta": -0.16666666666666666,
+      "topFourDelta": 0.16666666666666666,
+      "winDelta": 0
+    },
+    {
+      "seed": 101530004,
+      "paired": 6,
+      "divergences": 1,
+      "meanRankDelta": 0,
+      "topFourDelta": 0,
+      "winDelta": 0
+    },
+    {
+      "seed": 101530005,
+      "paired": 7,
+      "divergences": 6,
+      "meanRankDelta": -0.14285714285714285,
+      "topFourDelta": 0.14285714285714285,
+      "winDelta": -0.14285714285714285
+    },
+    {
+      "seed": 101530006,
+      "paired": 7,
+      "divergences": 3,
+      "meanRankDelta": -0.5714285714285714,
+      "topFourDelta": 0.14285714285714285,
+      "winDelta": 0.14285714285714285
+    },
+    {
+      "seed": 101530007,
+      "paired": 7,
+      "divergences": 3,
+      "meanRankDelta": -0.14285714285714285,
+      "topFourDelta": 0.14285714285714285,
+      "winDelta": 0
+    },
+    {
+      "seed": 101530008,
+      "paired": 7,
+      "divergences": 4,
+      "meanRankDelta": -0.42857142857142855,
+      "topFourDelta": 0.14285714285714285,
+      "winDelta": 0.14285714285714285
+    },
+    {
+      "seed": 101530009,
+      "paired": 7,
+      "divergences": 4,
+      "meanRankDelta": 0,
+      "topFourDelta": 0,
+      "winDelta": 0
+    },
+    {
+      "seed": 101530010,
+      "paired": 7,
+      "divergences": 6,
+      "meanRankDelta": 0,
+      "topFourDelta": 0,
+      "winDelta": 0.14285714285714285
+    },
+    {
+      "seed": 101530011,
+      "paired": 7,
+      "divergences": 1,
+      "meanRankDelta": 0.14285714285714285,
+      "topFourDelta": 0,
+      "winDelta": 0
+    },
+    {
+      "seed": 101530012,
+      "paired": 6,
+      "divergences": 5,
+      "meanRankDelta": -0.5,
+      "topFourDelta": 0.16666666666666666,
+      "winDelta": 0.16666666666666666
+    }
+  ],
+  "clusterMean": {
+    "meanRankDelta": -0.0365079365079365,
+    "topFourDelta": 0.05873015873015872,
+    "winDelta": 0.025793650793650796
+  },
+  "eligibleDevelopmentGate": false,
+  "formalPromotion": false,
+  "warning": "Single-prefix development test; no formal AI score or promotion.",
+  "rawSha256": "b6971d510639efc4398e2f11ce90428c71eaee2620e9f9da8a4bde24700beada",
+  "gzipSha256": "e652a283ba3c76e2ecb1e481f906b8a35419bb2ca938e99a2eb16ffd2ca3ac1f"
+}

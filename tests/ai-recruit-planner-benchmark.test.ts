@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { assertPublicCorpusValue, eligiblePublicStart, validatePlannerPrefix, summarizeLocalPrefix, LOCAL_PREFIX_PROTOCOL } from "../scripts/diagnose-ai-local-planner-prefix-v1.ts";
+import type { AiTrainingLegalAction } from "../lib/game/ai-training-environment.ts";
 
 import {
   AI_RECRUIT_PLANNER_CONTROLLED_SEATS,
@@ -165,4 +167,34 @@ test("pure clustered fixture passes the strict statistical gate and runner failu
   });
   assert.equal(failed.accepted, false);
   assert.ok(failed.reasons.some((reason) => reason.includes("runner failures")));
+});
+
+
+function prefixAction(type:AiTrainingLegalAction["type"],plannerDisposition:AiTrainingLegalAction["plannerDisposition"]):AiTrainingLegalAction{
+  return {token:"0:planner:0",type,plannerDisposition,source:null,target:null,boardIndex:null,choiceIndex:null,cost:null};
+}
+test("v117 local prefix diagnostic permits only public observation, full denominator and authentic late-game selection",()=>{
+  assert.doesNotThrow(()=>assertPublicCorpusValue({own:{board:[{definitionId:"test"}]},public:{players:[{seat:1,alive:true}]}}));
+  for(const field of ["seed","pool","rngState","instanceId","poolCopies","spellPool","sourceInstanceId"]){
+    assert.throws(()=>assertPublicCorpusValue({own:{board:[{[field]:123}]}}),/forbidden raw engine field/);
+  }
+  const player={alive:true,tavernTier:4,board:Array(6).fill(null)};
+  assert.equal(eligiblePublicStart(9,player),true);
+  assert.equal(eligiblePublicStart(8,player),false);
+  assert.equal(eligiblePublicStart(9,{...player,tavernTier:3}),false);
+  assert.equal(eligiblePublicStart(9,{...player,board:[]}),false);
+  assert.equal(eligiblePublicStart(9,{...player,alive:false}),false);
+  const empty=summarizeLocalPrefix([]);
+  assert.equal(empty.scheduledSeats,LOCAL_PREFIX_PROTOCOL.seeds*7);
+  assert.equal(empty.eligibleDevelopmentGate,false);
+  assert.equal(empty.formalPromotion,false);
+});
+test("v117 frozen planner prefix skips END_TURN, never speculates after random boundary",()=>{
+  const end=prefixAction("END_TURN","terminal"),freeze=prefixAction("TOGGLE_FREEZE","deterministic"),buy=prefixAction("BUY_MINION","replan");
+  assert.deepEqual(validatePlannerPrefix({termination:"endTurn",complete:true,actions:[end]}),[]);
+  assert.deepEqual(validatePlannerPrefix({termination:"endTurn",complete:true,actions:[freeze,end]}),[freeze]);
+  assert.deepEqual(validatePlannerPrefix({termination:"replanAfterAction",complete:false,actions:[freeze,buy]}),[freeze,buy]);
+  assert.throws(()=>validatePlannerPrefix({termination:"endTurn",complete:true,actions:[buy,end]}),/invalid deterministic prefix/);
+  assert.throws(()=>validatePlannerPrefix({termination:"replanAfterAction",complete:false,actions:[buy,buy]}),/invalid pre-boundary prefix/);
+  assert.throws(()=>validatePlannerPrefix({termination:"searchExhausted",complete:false,actions:[freeze]}),/incomplete\/invalid/);
 });
