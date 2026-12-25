@@ -1,3 +1,4 @@
+import {S15_V125_ROSTER_VERSION,S15_BOT_LAUNCHER_ID,BOT_LAUNCHER_SHIELD_LOSSES_COUNTER} from "../lib/game/s15-rotation-v125.ts";
 import {S15_V124_ROSTER_VERSION,S15_THORN_WITCH_ID,THORN_WITCH_SPELLS_COUNTER} from "../lib/game/s15-rotation-v124.ts";
 import {S15_V123_ROSTER_VERSION,S15_IMPERIAL_ID,IMPERIAL_ATTACKS_COUNTER} from "../lib/game/s15-rotation-v123.ts";
 import {S15_V122_ROSTER_VERSION,S15_CRYPT_CRAWLER_ID,CRAWLER_DEATHS_COUNTER} from "../lib/game/s15-rotation-v122.ts";
@@ -596,7 +597,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V124_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V125_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -5996,4 +5997,175 @@ test("v124 Thorn-witch actual AI buys and finishes a known available two-Gem mis
   assert.equal(completed.effectCounters?.missionCompleted,1);
   assert.deepEqual([result.players[1].bloodGemAttack,result.players[1].bloodGemHealth],[a+2,h+2]);
   assert.equal(result.players[1].hand.filter(c=>c.kind==="bloodGem").length,0);
+});
+
+// v125 Bot Launcher: real friendly shield-loss pulses, never enemy or merely
+// having a shield. Recruitment damage and combat share the same mission.
+function launcherState(copies=1):GameState{
+  let state=eligibleRotationState(S15_BOT_LAUNCHER_ID,S15_V125_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,S15_BOT_LAUNCHER_ID,copies);state=playMinion(state,S15_BOT_LAUNCHER_ID);
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state.players[1].board=[state.players[0].board.pop()!];
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  return state;
+}
+function launcher(state:GameState){
+  const card=state.players[0].board.find(c=>c.definitionId===S15_BOT_LAUNCHER_ID);assert.ok(card);return card;
+}
+function launcherProgress(state:GameState){return launcher(state).effectCounters?.[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]??0;}
+
+test("v125 Bot Launcher activates exact normal/golden print with old pools unchanged",()=>{
+  const id=S15_BOT_LAUNCHER_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.divineShield,d.effectSupport,d.collectible],
+    ["BG37_180","BG37_180_G","机器人发射机",3,3,1,["mech"],true,"complete",true]);
+  const initial=eligibleRotationState(id,S15_V125_ROSTER_VERSION);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(initial.seed,undefined,season,S15_V124_ROSTER_VERSION);
+    const now=createGame(initial.seed,undefined,season,S15_V125_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V125_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V124_ROSTER_VERSION));
+    assert.equal(restoreSave(now).contentVersion,S15_V125_ROSTER_VERSION);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(refreshOnly(structuredClone(initial),id,1,2).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(initial),id,1,3).players[0].shop[0]?.definitionId,id);
+  const golden=launcher(launcherState(3));assert.deepEqual([golden.golden,golden.attack,golden.health,golden.divineShield],[true,6,2,true]);
+});
+
+test("v125 Bot Launcher tracks own real shield each combat, fifth gives normal Magnetic Mechs once",()=>{
+  for(const copies of [1,3]){
+    let state=launcherState(copies);const id=launcher(state).instanceId;
+    launcher(state).effectCounters={[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:2};
+    for(let expected=3;expected<=6;expected++){
+      const card=launcher(state);card.attack=0;card.health=1;card.divineShield=true;
+      prepareTravelFight(state,10,100);
+      state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+      assert.equal(launcherProgress(state),Math.min(expected,5));
+      const events=state.lastBattle?.events??[];
+      assert.equal(events.filter(e=>e.type==="shieldBroken"&&e.targetInstanceId===id).length,1);
+      const gains=events.filter(e=>e.type==="cardGain"&&e.actorInstanceId===id);
+      assert.equal(gains.length,expected===5?(copies===3?4:2):0);
+      if(expected===5){
+        for(const event of gains){
+          assert.equal(event.cardGainResult,"added");assert.ok(event.minion);
+          const m=event.minion!;
+          assert.ok(!m.golden&&m.poolCopies===0&&!m.grantsTripleReward);
+          const def=getMinionDefinition(m.definitionId);
+          assert.ok(def.magnetic&&def.collectible!==false&&def.tier<=6);
+          assert.ok(def.tribes?.includes("mech")||def.tribe==="mech"||def.tribe==="all");
+        }
+        assert.match(launcher(state).description,/使命已完成/);
+      }
+      if(expected<6)state=gameReducer(state,{type:"CONTINUE"});
+    }
+  }
+});
+
+test("v125 Bot Launcher counts friendly shield once, not opposing shield break, and respects full-hand burn",()=>{
+  let state=launcherState();
+  let card=launcher(state);card.divineShield=false;card.attack=100;card.health=100;
+  prepareTravelFight(state,10,1);
+  state.players[1].board[0].divineShield=true;
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="shieldBroken"&&e.targetPlayerId===state.players[1].id));
+  assert.equal(launcherProgress(state),0);
+  state=launcherState(3);card=launcher(state);card.effectCounters={[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:4};
+  card.attack=0;card.health=1;card.divineShield=true;
+  const filler=state.players[1].board[0];
+  state.players[0].hand=Array.from({length:10},(_,i)=>({...structuredClone(filler),instanceId:`launcher-full-${i}`,poolCopies:0}));
+  prepareTravelFight(state,10,100);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(launcherProgress(state),5);assert.equal(state.players[0].hand.length,10);
+  assert.equal(state.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.cardGainResult==="handFull"&&e.actorInstanceId===card.instanceId).length,4);
+});
+
+test("v125 Bot Launcher natural Triple resets mission and malformed saves are rejected",()=>{
+  let state=launcherState();launcher(state).effectCounters={[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:4};
+  state=buyCopies(state,S15_BOT_LAUNCHER_ID,2);state=playMinion(state,S15_BOT_LAUNCHER_ID);
+  assert.ok(launcher(state).golden);assert.equal(launcherProgress(state),0);
+  const invalids:Record<string,number>[]=[{[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:-1},
+    {[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:6},{[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:2.5},
+    {[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:5},{missionCompleted:1}];
+  for(const counters of invalids){
+    const invalid=structuredClone(state);launcher(invalid).effectCounters=counters;
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  const invalid=structuredClone(state);
+  Object.assign(invalid.players[1].board[0],{effectCounters:{[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:1}});
+  assert.equal(normalizePersistedGameState(invalid),null);
+});
+
+test("v125 Bot Launcher real recruit damage to a friendly shielded Beast advances once",()=>{
+  // Find both tribes naturally; e.g. the existing dual Demon/Beast battlecry.
+  let initial:GameState|undefined;
+  for(let seed=0x54a00;seed<0x54b00;seed++){
+    const s=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V125_ROSTER_VERSION);
+    if(s.pool[S15_BOT_LAUNCHER_ID]>0&&s.pool.BG34_781>0){initial=s;break;}
+  }
+  assert.ok(initial);
+  let state=initial;
+  state=buyCopies(state,S15_BOT_LAUNCHER_ID);state=playMinion(state,S15_BOT_LAUNCHER_ID);
+  const source=launcher(state);source.effectCounters={[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:4};
+  // The existing real spell/battlecry damage targets only a Demon/Beast.
+  // Use the printed Battlecry body as a synthetic shielded target, then
+  // actually play a second copy. Two damage pulses break only one shield.
+  state=buyCopies(state,"BG34_781");state=playMinion(state,"BG34_781");
+  const ally=state.players[0].board.find(c=>c.definitionId==="BG34_781");assert.ok(ally);
+  ally.divineShield=true;
+  state=buyCopies(state,"BG34_781");state=playMinion(state,"BG34_781");
+  assert.equal(launcherProgress(state),5);
+  assert.ok(launcher(state).divineShield,"the Mech itself was not a target");
+  assert.equal(state.players[0].hand.filter(c=>c.kind==="minion").length,2);
+  assert.match(launcher(state).description,/使命已完成/);
+});
+
+test("v125 Bot Launcher ghost shield losses do not write back or give rewards",()=>{
+  const state=launcherState();const source=launcher(state),enemy=state.players[1].board[0],ghost=state.players[3];
+  ghost.board=[{...structuredClone(source),instanceId:"launcher-ghost-source",poolCopies:0,attack:1,health:30,divineShield:true,
+    effectCounters:{[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:4}}];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  for(const p of state.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;
+    p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+    p.board=[{...structuredClone(enemy),instanceId:"launcher-fighter-"+p.id,attack:10,health:100,taunt:false,divineShield:false,poolCopies:0}];
+  }
+  for(const p of state.players.slice(4)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=8;
+  const before=JSON.stringify(ghost.board);
+  const result=gameReducer(state,{type:"END_TURN"});
+  const combat=result.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);assert.ok(combat);
+  assert.ok(combat.events.some(e=>e.type==="shieldBroken"&&e.targetInstanceId==="launcher-ghost-source"));
+  assert.equal(combat.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId==="launcher-ghost-source").length,0);
+  assert.equal(JSON.stringify(result.players[3].board),before);
+  assert.deepEqual(result.players[3].hand,[]);
+});
+
+test("v125 Bot Launcher is bought and played legally by actual v6 AI and its generated reward is normal",()=>{
+  let state=launcherState();
+  state=refreshOnly(state,S15_BOT_LAUNCHER_ID,1,3);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];
+  assert.ok(offer);human.shop=[];
+  ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=3;ai.heroPowerId=null;ai.trinketIds=[];
+  ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;ai.freeRefreshes=0;
+  state.round=8;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const bought=gameReducer(state,{type:"END_TURN"});
+  assert.ok(bought.players[1].board.some(c=>c.instanceId===offer.instanceId));
+  // Now test one real shield-loss completion for AI, not manually injecting a reward.
+  state=launcherState();
+  const source=launcher(state),opponent=state.players[1].board[0];
+  const controlled=state.players[0],bot=state.players[1];
+  controlled.board=[{...structuredClone(opponent),instanceId:"launcher-human-opponent",poolCopies:0,attack:20,health:100,divineShield:false}];
+  bot.board=[{...structuredClone(source),instanceId:"launcher-ai-mission",poolCopies:0,attack:0,health:1,divineShield:true,
+    effectCounters:{[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:4}}];
+  prepareTravelFight(state,0,1);bot.board[0].divineShield=true;
+  const result=gameReducer(state,{type:"END_TURN"});
+  assert.equal(result.players[1].board[0].effectCounters?.[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER],5);
+  const gains=result.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId==="launcher-ai-mission"&&e.cardGainResult==="added");
+  assert.equal(gains?.length,2);
+  for(const c of result.players[1].hand){
+    assert.ok(c.kind==="minion"&&!c.golden&&c.poolCopies===0&&getMinionDefinition(c.definitionId).magnetic);
+  }
 });
