@@ -1,0 +1,30 @@
+{
+  "baseCommit": "c27540ad8efd2b72a9cef88740ab32115884e531",
+  "baseTree": "d3d336044672921f85cd4ca1932ff8ce4d4ba3da",
+  "roster": "battlegrounds-36.0.3-247416-s15-mix-v120",
+  "plan": {
+    "id": "frostlamp-v120-high-tier-growth-chain-v1",
+    "startSeed": 101710001,
+    "seeds": 24,
+    "maxPhases": 80,
+    "oosStartSeed": 101720001,
+    "oosSeeds": 48,
+    "seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "minRound": 12,
+    "minTier": 5,
+    "minDivergences": 20,
+    "rankGate": -0.05,
+    "maxProfileRankRegression": 0.1
+  },
+  "source": "877162c7cc06460d0bb41eeba5f90785c80c496b72192fb5e116b6b87473479c",
+  "engine": "fbfc31e1d9b2a854f6d57ba0ff8e08162caa4c7c9e84e38e97ae5c8b2524f569",
+  "candidate": "Use only public own observation and real legal mask, first eligible natural start with candidate per physical seat, R12+ T5/6 full board. Positive-gold high tier affordable unique ordinary nonmagnetic noninteractive printed direct end-turn stats; replace no active keyword/counters/attachments/effect except spent battlecry; same tribe set coverage or typeless; no duplicate old or incoming. Visible current after one printed pulse deltas separately nonnegative and total strictly positive. Largest sum then growth then cheaper then indices, deterministic. Actually commit buy, reobserve and re-certify only same planned source, sell if legal, reobserve and play same unique acquired card into actual slot, then v6 completes. No trial or private data, no post-outcome selection. No pending interaction bypass or unsafe forced sale; log failures. Actual full phase parity to normal legacy baseline, full terminal outcomes, clustered by seed, one branch per seat first eligible start. Do not promote; if dev gate passes, independent OOS 48 planned, compare with same v120 and unchanged candidate. If not pass, OOS remains unused."
+}

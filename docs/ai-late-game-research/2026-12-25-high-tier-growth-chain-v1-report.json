@@ -1,0 +1,162 @@
+{
+  "plan": {
+    "id": "frostlamp-v120-high-tier-growth-chain-v1",
+    "startSeed": 101710001,
+    "seeds": 24,
+    "maxPhases": 80,
+    "oosStartSeed": 101720001,
+    "oosSeeds": 48,
+    "seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "minRound": 12,
+    "minTier": 5,
+    "minDivergences": 20,
+    "rankGate": -0.05,
+    "maxProfileRankRegression": 0.1
+  },
+  "protocolSha256": "a8d47c82b3b2078e7e8cb444e09d85eb43682cd6d63ea5a68d901df3a4d006e2",
+  "source": "877162c7cc06460d0bb41eeba5f90785c80c496b72192fb5e116b6b87473479c",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v120",
+    "poolHash": "40242858043436b953c557cb61550d98635fe22ae093b198558681247feea476",
+    "initialHealth": 40
+  },
+  "policy": "late-game-v6-slot-tier",
+  "rawSha256": "5343fa6f8b36f22f2b409f16d43714b20fbe4e1b79ab70735bbda33c50843c39",
+  "gzipSha256": "3ec616c82af9672cca788b686d71dd9122e458268bba3b1c83de940283181df8",
+  "summary": {
+    "scheduled": 168,
+    "completed": 24,
+    "phases": 874,
+    "eligibleStartCounts": [
+      100,
+      89,
+      48,
+      62,
+      58,
+      46,
+      40
+    ],
+    "notExposed": 167,
+    "all": {
+      "exposed": 1,
+      "paired": 1,
+      "fullChains": 1,
+      "divergences": 0,
+      "kept": 1,
+      "failures": 0,
+      "rankDelta": 0,
+      "topFourDelta": 0,
+      "winDelta": 0
+    },
+    "byProfile": {
+      "balanced": {
+        "exposed": 1,
+        "paired": 1,
+        "fullChains": 1,
+        "divergences": 0,
+        "kept": 1,
+        "failures": 0,
+        "rankDelta": 0,
+        "topFourDelta": 0,
+        "winDelta": 0
+      },
+      "magnetic": {
+        "exposed": 0,
+        "paired": 0,
+        "fullChains": 0,
+        "divergences": 0,
+        "kept": 0,
+        "failures": 0,
+        "rankDelta": null,
+        "topFourDelta": null,
+        "winDelta": null
+      },
+      "tempo": {
+        "exposed": 0,
+        "paired": 0,
+        "fullChains": 0,
+        "divergences": 0,
+        "kept": 0,
+        "failures": 0,
+        "rankDelta": null,
+        "topFourDelta": null,
+        "winDelta": null
+      },
+      "triple": {
+        "exposed": 0,
+        "paired": 0,
+        "fullChains": 0,
+        "divergences": 0,
+        "kept": 0,
+        "failures": 0,
+        "rankDelta": null,
+        "topFourDelta": null,
+        "winDelta": null
+      },
+      "powerLevel": {
+        "exposed": 0,
+        "paired": 0,
+        "fullChains": 0,
+        "divergences": 0,
+        "kept": 0,
+        "failures": 0,
+        "rankDelta": null,
+        "topFourDelta": null,
+        "winDelta": null
+      },
+      "economy": {
+        "exposed": 0,
+        "paired": 0,
+        "fullChains": 0,
+        "divergences": 0,
+        "kept": 0,
+        "failures": 0,
+        "rankDelta": null,
+        "topFourDelta": null,
+        "winDelta": null
+      },
+      "deathrattle": {
+        "exposed": 0,
+        "paired": 0,
+        "fullChains": 0,
+        "divergences": 0,
+        "kept": 0,
+        "failures": 0,
+        "rankDelta": null,
+        "topFourDelta": null,
+        "winDelta": null
+      }
+    },
+    "clusters": [
+      {
+        "seed": 101710023,
+        "exposed": 1,
+        "paired": 1,
+        "fullChains": 1,
+        "divergences": 0,
+        "kept": 1,
+        "failures": 0,
+        "rankDelta": 0,
+        "topFourDelta": 0,
+        "winDelta": 0
+      }
+    ],
+    "clusterMean": {
+      "rankDelta": 0,
+      "topFourDelta": 0,
+      "winDelta": 0
+    },
+    "devGate": false,
+    "formalPromotion": false
+  }
+}
