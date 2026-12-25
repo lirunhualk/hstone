@@ -1,3 +1,4 @@
+import {S15_V121_ROSTER_VERSION,S15_AIR_BALLER_ID} from "../lib/game/s15-rotation-v121.ts";
 import { S15_V120_ROSTER_VERSION, S15_OBSESSIVE_ARTISAN_ID, ARTISAN_PURCHASES_COUNTER } from "../lib/game/s15-rotation-v120.ts";
 import { S15_V119_ROSTER_VERSION, S15_SANGUINE_CHAMPION_ID } from "../lib/game/s15-rotation-v119.ts";
 import { tierSevenDefinitionsForRosterVersion } from "../lib/game/content.ts";
@@ -592,7 +593,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V120_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V121_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -5401,5 +5402,97 @@ test("v120 actual AI purchase completes mission with a real Tier 4 shared-pool d
   assert.ok(settled.board.some(c=>c.instanceId===source.instanceId&&c.effectCounters?.missionCompleted===1));
   assert.ok([...settled.board,...settled.hand].some(c=>c.kind==="minion"&&c.tier===4));
   assert.equal(settled.systemEventCounters.artisanPendingDiscovers,undefined);
+  assert.ok(restoreSave(state));
+});
+
+test("v121 returns Air Baller only to the current elemental pool and preserves v120",()=>{
+  const id=S15_AIR_BALLER_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.effectSupport,d.collectible],
+    ["BG36_181","BG36_181_G","空气投球手",4,6,6,["elemental"],"complete",true]);
+  const initial=eligibleRotationState(id,S15_V121_ROSTER_VERSION);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(initial.seed,undefined,season,S15_V120_ROSTER_VERSION),now=createGame(initial.seed,undefined,season,S15_V121_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(old.spellPool,now.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V121_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V120_ROSTER_VERSION));
+    assert.equal(restoreSave(now).contentVersion,S15_V121_ROSTER_VERSION);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(refreshOnly(structuredClone(initial),id,1,3).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(initial),id,1,4).players[0].shop[0]?.definitionId,id);
+});
+
+test("v121 ordinary and golden Air Baller use their own base, then improve shared future Ballers",()=>{
+  const id=S15_AIR_BALLER_ID,fire="BG31_816",snow="BG31_818",witnessId="BG27_002";
+  for(const count of [1,3]){
+    let state=eligibleRotationState(id,S15_V121_ROSTER_VERSION);
+    state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+    state=buyCopies(state,witnessId);state=playMinion(state,witnessId);
+    const witness=()=>state.players[0].board.find(c=>c.definitionId===witnessId)!;
+    const first=[witness().attack,witness().health];
+    function sell(name:string){
+      const index=state.players[0].board.findIndex(c=>c.definitionId===name);
+      assert.ok(index>=0);state=gameReducer(state,{type:"SELL_MINION",boardIndex:index});
+    }
+    state=buyCopies(state,fire);state=playMinion(state,fire);sell(fire);
+    state=buyCopies(state,snow);state=playMinion(state,snow);sell(snow);
+    assert.deepEqual([witness().attack,witness().health],[first[0]+1,first[1]+1]);
+    const before=[witness().attack,witness().health],s=count===3?2:1;
+    state=buyCopies(state,id,count);state=playMinion(state,id);
+    const air=state.players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([air.attack,air.health,air.golden],[6*s,6*s,count===3]);
+    assert.match(air.description,new RegExp(`\\+${3*s}/\\+${3*s}`));
+    state=restoreSave(state);sell(id);
+    assert.deepEqual([witness().attack,witness().health],[before[0]+3*s,before[1]+3*s]);
+    assert.deepEqual([state.players[0].ballerAttackBonus,state.players[0].ballerHealthBonus],[2+2*s,2+2*s]);
+    state=restoreSave(state);
+    state=buyCopies(state,fire);state=playMinion(state,fire);sell(fire);
+    state=buyCopies(state,snow);state=playMinion(state,snow);sell(snow);
+    assert.deepEqual([witness().attack,witness().health],[before[0]+3*s+2+2*s,before[1]+3*s+2+2*s]);
+    assert.deepEqual([state.players[0].ballerAttackBonus,state.players[0].ballerHealthBonus],[3+2*s,3+2*s]);
+    state=refreshOnly(state,id,1,4);
+    assert.match(state.players[0].shop[0].description,new RegExp(`\\+${4+2*s}/\\+${4+2*s}`));
+    assert.ok(restoreSave(state));
+  }
+});
+
+test("v121 AI realizes Air Baller sale only through a real replacement and buffs retained bodies",()=>{
+  const id=S15_AIR_BALLER_ID,witnessId="BG35_801";
+  let state=eligibleRotationState(id,S15_V121_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,id);state=playMinion(state,id);
+  state=buyCopies(state,witnessId);
+  const human=state.players[0],ai=state.players[1],source=human.board.pop()!,replacement=human.hand.find(c=>c.kind==="minion"&&c.definitionId===witnessId)!;
+  assert.ok(replacement.kind==="minion");human.hand=[];human.shop=[];
+  ai.board=[source,...Array.from({length:6},(_,i)=>({...structuredClone(replacement),instanceId:`v121-retained-${i}`,attack:100,health:100,poolCopies:0,definitionId:witnessId,grantsTripleReward:false}))];
+  // Use distinct golden retained entities so the deliberately controlled fixture cannot triple.
+  for(const c of ai.board.slice(1)){c.golden=true;c.cardId=getMinionDefinition(witnessId).goldenCardId!;}
+  ai.hand=[replacement];ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.gold=0;ai.tavernTier=4;ai.heroPowerId=null;ai.trinketIds=[];ai.health=40;ai.armor=0;
+  state.round=10;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=gameReducer(state,{type:"END_TURN"});
+  const after=state.players[1];
+  assert.ok(!after.board.some(c=>c.instanceId===source.instanceId));
+  assert.ok(after.board.some(c=>c.instanceId===replacement.instanceId));
+  assert.deepEqual([after.ballerAttackBonus,after.ballerHealthBonus],[3,3]);
+  const retained=after.board.filter(c=>c.instanceId.startsWith("v121-retained-"));
+  assert.equal(retained.length,6);assert.ok(retained.every(c=>c.attack>=102&&c.health>=102));
+});
+
+test("v121 Fire/Snow shared state remains valid and bonus stats do not inflate Baller improvement",()=>{
+  const id=S15_AIR_BALLER_ID,witnessId="BG27_002";
+  let state=eligibleRotationState(id,S15_V121_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,witnessId);state=playMinion(state,witnessId);
+  state=buyCopies(state,id);state=playMinion(state,id);
+  state.players[0].elementalGrantAttackBonus=3;state.players[0].elementalGrantHealthBonus=1;
+  const before=state.players[0].board.find(c=>c.definitionId===witnessId)!;
+  const index=state.players[0].board.findIndex(c=>c.definitionId===id);
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:index});
+  const after=state.players[0].board.find(c=>c.definitionId===witnessId)!;
+  assert.deepEqual([after.attack-before.attack,after.health-before.health],[5,3]);
+  assert.deepEqual([state.players[0].ballerAttackBonus,state.players[0].ballerHealthBonus],[3,3]);
+  const invalid=structuredClone(state);invalid.players[0].ballerAttackBonus=-1;
+  assert.equal(normalizePersistedGameState(invalid),null);
   assert.ok(restoreSave(state));
 });
