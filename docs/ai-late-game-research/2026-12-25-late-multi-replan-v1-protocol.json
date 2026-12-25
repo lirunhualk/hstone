@@ -1,0 +1,43 @@
+{
+  "baseCommit": "886a8dd28b0a58018e5f2d85866698dd7744728e",
+  "plan": {
+    "id": "frostlamp-v123-late-multi-replan-v1",
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v123",
+    "startSeed": 101870001,
+    "seeds": 12,
+    "maxRounds": 40,
+    "seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "tiers": [
+      5,
+      6
+    ],
+    "minRound": 12,
+    "beamWidth": 2,
+    "maxActions": 2,
+    "maxFragments": 3,
+    "allowFreeze": false,
+    "lowHealth": 12
+  },
+  "sources": {
+    "./diagnose-ai-late-multi-replan-v1.ts": "6c9972d2285ad60b8a25144e59159af641b4f4866423bb2deb1c651351eecf5a",
+    "../lib/game/engine.ts": "7c43757852ca0a7b9d4db7e26a7a2be57c4820f5d0ccb9200f0d6745cf23fdcc",
+    "../lib/game/ai-training-environment.ts": "7eb490a13788a115f6553d808f61911b439a346a9f5151e0ffb991e6607e10f6",
+    "../lib/game/ai-recruit-planner.ts": "9b41b8183524c242431e02c8bed24bb1db2894ddf1758d8c379c5fa0a961a363"
+  },
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v123",
+    "poolHash": "a9ff1b6fe84d54a6f8e4f7d1c4143dce3ff962452bc64550ec1374f987aefe2f",
+    "initialHealth": 40
+  },
+  "gate": "development only; 20+ actual phase divergences, all 7 profiles and both tiers with divergence and rank delta <= .10, zero failures, clustered rank <= -.05, top4/win nonnegative; no formal promotion"
+}

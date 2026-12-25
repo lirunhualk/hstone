@@ -1,0 +1,349 @@
+{
+  "protocolSha256": "9807bfdc0768d123012b960f45e33c30390f91a8ec4f9a36e6483a0415d020e4",
+  "sources": {
+    "./diagnose-ai-late-multi-replan-v1.ts": "6c9972d2285ad60b8a25144e59159af641b4f4866423bb2deb1c651351eecf5a",
+    "../lib/game/engine.ts": "7c43757852ca0a7b9d4db7e26a7a2be57c4820f5d0ccb9200f0d6745cf23fdcc",
+    "../lib/game/ai-training-environment.ts": "7eb490a13788a115f6553d808f61911b439a346a9f5151e0ffb991e6607e10f6",
+    "../lib/game/ai-recruit-planner.ts": "9b41b8183524c242431e02c8bed24bb1db2894ddf1758d8c379c5fa0a961a363"
+  },
+  "rawSha256": "6d02c0807df7c63cc6f73422891fa29bd487f1fbbcee6493950d63f4586c6b36",
+  "gzipSha256": "75c1bdd2a5b698bbd3fc07a5ef65908778c7d69cd1e5b1e7b0d38fc7c2658287",
+  "summary": {
+    "plan": {
+      "id": "frostlamp-v123-late-multi-replan-v1",
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v123",
+      "startSeed": 101870001,
+      "seeds": 12,
+      "maxRounds": 40,
+      "seats": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "tiers": [
+        5,
+        6
+      ],
+      "minRound": 12,
+      "beamWidth": 2,
+      "maxActions": 2,
+      "maxFragments": 3,
+      "allowFreeze": false,
+      "lowHealth": 12
+    },
+    "rules": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v123",
+      "poolHash": "a9ff1b6fe84d54a6f8e4f7d1c4143dce3ff962452bc64550ec1374f987aefe2f",
+      "initialHealth": 40
+    },
+    "policy": "late-game-v6-slot-tier",
+    "scheduled": 168,
+    "notExposed": 73,
+    "baselineComplete": 12,
+    "parity": 95,
+    "fullBoard": 93,
+    "lowHealth": 26,
+    "multipleFragments": 95,
+    "fullCap": 87,
+    "fragments": 282,
+    "actions": 274,
+    "randomActions": 51,
+    "actionCounts": {
+      "CAST_TAVERN_SPELL": 131,
+      "CAST_SPELLCRAFT": 15,
+      "BUY_TAVERN_SPELL": 38,
+      "REFRESH_SHOP": 9,
+      "UPGRADE_TAVERN": 24,
+      "BUY_MINION": 16,
+      "SELL_MINION": 11,
+      "PLAY_HAND_CARD": 10,
+      "CAST_BLOOD_GEM": 18,
+      "MAGNETIZE_MINION": 2
+    },
+    "failureReasons": {
+      "committed boundary opened unresolved public interaction": 5
+    },
+    "total": {
+      "exposed": 95,
+      "paired": 90,
+      "failures": 5,
+      "divergent": 71,
+      "rankDelta": 0.12222222222222222,
+      "topFourDelta": -0.022222222222222223,
+      "winDelta": -0.011111111111111112,
+      "rankImproved": 4,
+      "rankWorsened": 10
+    },
+    "byTier": {
+      "5": {
+        "scheduled": 84,
+        "exposed": 41,
+        "paired": 39,
+        "failures": 2,
+        "divergent": 29,
+        "rankDelta": 0.2564102564102564,
+        "topFourDelta": -0.05128205128205128,
+        "winDelta": -0.05128205128205128,
+        "rankImproved": 1,
+        "rankWorsened": 7
+      },
+      "6": {
+        "scheduled": 84,
+        "exposed": 54,
+        "paired": 51,
+        "failures": 3,
+        "divergent": 42,
+        "rankDelta": 0.0196078431372549,
+        "topFourDelta": 0,
+        "winDelta": 0.0196078431372549,
+        "rankImproved": 3,
+        "rankWorsened": 3
+      }
+    },
+    "byProfile": {
+      "balanced": {
+        "scheduled": 24,
+        "exposed": 13,
+        "paired": 12,
+        "failures": 1,
+        "divergent": 11,
+        "rankDelta": 0.08333333333333333,
+        "topFourDelta": 0,
+        "winDelta": -0.08333333333333333,
+        "rankImproved": 0,
+        "rankWorsened": 1
+      },
+      "magnetic": {
+        "scheduled": 24,
+        "exposed": 14,
+        "paired": 14,
+        "failures": 0,
+        "divergent": 12,
+        "rankDelta": 0.07142857142857142,
+        "topFourDelta": 0,
+        "winDelta": 0,
+        "rankImproved": 2,
+        "rankWorsened": 3
+      },
+      "tempo": {
+        "scheduled": 24,
+        "exposed": 11,
+        "paired": 11,
+        "failures": 0,
+        "divergent": 7,
+        "rankDelta": 0.45454545454545453,
+        "topFourDelta": -0.09090909090909091,
+        "winDelta": -0.09090909090909091,
+        "rankImproved": 0,
+        "rankWorsened": 2
+      },
+      "triple": {
+        "scheduled": 24,
+        "exposed": 15,
+        "paired": 12,
+        "failures": 3,
+        "divergent": 11,
+        "rankDelta": 0,
+        "topFourDelta": 0,
+        "winDelta": 0,
+        "rankImproved": 0,
+        "rankWorsened": 0
+      },
+      "powerLevel": {
+        "scheduled": 24,
+        "exposed": 16,
+        "paired": 15,
+        "failures": 1,
+        "divergent": 11,
+        "rankDelta": 0.3333333333333333,
+        "topFourDelta": -0.13333333333333333,
+        "winDelta": 0,
+        "rankImproved": 0,
+        "rankWorsened": 3
+      },
+      "economy": {
+        "scheduled": 24,
+        "exposed": 16,
+        "paired": 16,
+        "failures": 0,
+        "divergent": 10,
+        "rankDelta": -0.0625,
+        "topFourDelta": 0.0625,
+        "winDelta": 0,
+        "rankImproved": 1,
+        "rankWorsened": 0
+      },
+      "deathrattle": {
+        "scheduled": 24,
+        "exposed": 10,
+        "paired": 10,
+        "failures": 0,
+        "divergent": 9,
+        "rankDelta": 0,
+        "topFourDelta": 0,
+        "winDelta": 0.1,
+        "rankImproved": 1,
+        "rankWorsened": 1
+      }
+    },
+    "bySeed": [
+      {
+        "seed": 101870001,
+        "exposed": 4,
+        "paired": 4,
+        "failures": 0,
+        "divergent": 2,
+        "rankDelta": 0.5,
+        "topFourDelta": -0.25,
+        "winDelta": 0,
+        "rankImproved": 0,
+        "rankWorsened": 1
+      },
+      {
+        "seed": 101870002,
+        "exposed": 7,
+        "paired": 6,
+        "failures": 1,
+        "divergent": 3,
+        "rankDelta": 0,
+        "topFourDelta": 0,
+        "winDelta": 0,
+        "rankImproved": 0,
+        "rankWorsened": 0
+      },
+      {
+        "seed": 101870003,
+        "exposed": 11,
+        "paired": 11,
+        "failures": 0,
+        "divergent": 9,
+        "rankDelta": 0,
+        "topFourDelta": 0,
+        "winDelta": 0,
+        "rankImproved": 0,
+        "rankWorsened": 0
+      },
+      {
+        "seed": 101870004,
+        "exposed": 8,
+        "paired": 7,
+        "failures": 1,
+        "divergent": 6,
+        "rankDelta": 0.42857142857142855,
+        "topFourDelta": -0.14285714285714285,
+        "winDelta": -0.14285714285714285,
+        "rankImproved": 0,
+        "rankWorsened": 2
+      },
+      {
+        "seed": 101870005,
+        "exposed": 10,
+        "paired": 10,
+        "failures": 0,
+        "divergent": 7,
+        "rankDelta": 0.4,
+        "topFourDelta": -0.1,
+        "winDelta": 0,
+        "rankImproved": 0,
+        "rankWorsened": 2
+      },
+      {
+        "seed": 101870006,
+        "exposed": 9,
+        "paired": 9,
+        "failures": 0,
+        "divergent": 9,
+        "rankDelta": 0,
+        "topFourDelta": 0.1111111111111111,
+        "winDelta": 0,
+        "rankImproved": 1,
+        "rankWorsened": 1
+      },
+      {
+        "seed": 101870007,
+        "exposed": 8,
+        "paired": 8,
+        "failures": 0,
+        "divergent": 5,
+        "rankDelta": 0,
+        "topFourDelta": 0,
+        "winDelta": 0,
+        "rankImproved": 0,
+        "rankWorsened": 0
+      },
+      {
+        "seed": 101870008,
+        "exposed": 9,
+        "paired": 7,
+        "failures": 2,
+        "divergent": 7,
+        "rankDelta": -0.2857142857142857,
+        "topFourDelta": 0,
+        "winDelta": 0.14285714285714285,
+        "rankImproved": 2,
+        "rankWorsened": 0
+      },
+      {
+        "seed": 101870009,
+        "exposed": 5,
+        "paired": 5,
+        "failures": 0,
+        "divergent": 3,
+        "rankDelta": 0,
+        "topFourDelta": 0,
+        "winDelta": 0,
+        "rankImproved": 0,
+        "rankWorsened": 0
+      },
+      {
+        "seed": 101870010,
+        "exposed": 7,
+        "paired": 6,
+        "failures": 1,
+        "divergent": 6,
+        "rankDelta": -0.16666666666666666,
+        "topFourDelta": 0,
+        "winDelta": 0,
+        "rankImproved": 1,
+        "rankWorsened": 1
+      },
+      {
+        "seed": 101870011,
+        "exposed": 8,
+        "paired": 8,
+        "failures": 0,
+        "divergent": 7,
+        "rankDelta": 0.5,
+        "topFourDelta": 0,
+        "winDelta": -0.125,
+        "rankImproved": 0,
+        "rankWorsened": 2
+      },
+      {
+        "seed": 101870012,
+        "exposed": 9,
+        "paired": 9,
+        "failures": 0,
+        "divergent": 7,
+        "rankDelta": 0.1111111111111111,
+        "topFourDelta": 0,
+        "winDelta": 0,
+        "rankImproved": 0,
+        "rankWorsened": 1
+      }
+    ],
+    "clusterMean": {
+      "rankDelta": 0.12394179894179898,
+      "topFourDelta": -0.03181216931216931,
+      "winDelta": -0.010416666666666666
+    },
+    "eligibleDevelopmentGate": false,
+    "formalPromotion": false
+  }
+}

@@ -57,6 +57,8 @@ export interface AiRecruitPlannerOptions {
   beamWidth?: number;
   maxActions?: number;
   profile?: AiStrategyProfile;
+  /** Leave freezing to the production remainder in bounded prefix studies. */
+  allowFreeze?: boolean;
 }
 
 interface PlannerNode {
@@ -817,7 +819,7 @@ export function planAiRecruitTurn(
           action.type === "END_TURN" ||
           action.type === "CONTINUE" ||
           (action.type === "TOGGLE_FREEZE" &&
-            previousAction?.type === "TOGGLE_FREEZE")
+            (options.allowFreeze === false || previousAction?.type === "TOGGLE_FREEZE"))
         ) {
           continue;
         }

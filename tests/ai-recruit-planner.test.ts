@@ -343,3 +343,38 @@ test("planner values inherited Deathrattle stack counts as visible trigger-equiv
   const baseline = power(empty);
   assert.ok(Math.abs((power(stacked) - baseline) - 7 * (power(single) - baseline)) < 1e-9);
 });
+
+test("opt-in prefix planning leaves freeze to the production remainder",()=>{
+  const observation=new AiTrainingEnvironment(0x8b11,1).observe();
+  const base={source:null,target:null,boardIndex:null,choiceIndex:null,cost:null};
+  const freeze:AiTrainingLegalAction={...base,token:"freeze",type:"TOGGLE_FREEZE",plannerDisposition:"deterministic"};
+  const end:AiTrainingLegalAction={...base,token:"end",type:"END_TURN",plannerDisposition:"terminal"};
+  const env={
+    observe:()=>observation,
+    fork:()=>env,
+    plannerLegalActions:()=>[freeze,end],
+    plannerTransition:()=>{throw Error("freeze must not be simulated when disabled");},
+  } as unknown as AiTrainingEnvironment;
+  const plan=planAiRecruitTurn(env,{beamWidth:2,maxActions:2,allowFreeze:false});
+  assert.equal(plan.termination,"endTurn");
+  assert.deepEqual(plan.actions,[end]);
+});
+
+test("late replan strata and frozen prefix guard reject cross-boundary or freeze actions",async()=>{
+  const {exposureTier,checkedMultiFragment}=await import("../scripts/diagnose-ai-late-multi-replan-v1.ts");
+  assert.equal(exposureTier(11,{alive:true,tavernTier:6}),null);
+  assert.equal(exposureTier(12,{alive:true,tavernTier:5}),5);
+  assert.equal(exposureTier(18,{alive:true,tavernTier:6}),6);
+  assert.equal(exposureTier(15,{alive:false,tavernTier:6}),null);
+  assert.equal(exposureTier(15,{alive:true,tavernTier:7}),null);
+  const base={source:null,target:null,boardIndex:null,choiceIndex:null,cost:null};
+  const move:AiTrainingLegalAction={...base,token:"move",type:"MOVE_MINION",plannerDisposition:"deterministic"};
+  const refresh:AiTrainingLegalAction={...base,token:"refresh",type:"REFRESH_SHOP",plannerDisposition:"replan"};
+  const freeze:AiTrainingLegalAction={...base,token:"freeze",type:"TOGGLE_FREEZE",plannerDisposition:"deterministic"};
+  const end:AiTrainingLegalAction={...base,token:"end",type:"END_TURN",plannerDisposition:"terminal"};
+  assert.deepEqual(checkedMultiFragment({termination:"replanAfterAction",complete:false,actions:[move,refresh]}),[move,refresh]);
+  assert.deepEqual(checkedMultiFragment({termination:"endTurn",complete:true,actions:[move,end]}),[move]);
+  assert.throws(()=>checkedMultiFragment({termination:"replanAfterAction",complete:false,actions:[refresh,refresh]}),/speculative prefix/);
+  assert.throws(()=>checkedMultiFragment({termination:"endTurn",complete:true,actions:[freeze,end]}),/protected freeze/);
+  assert.throws(()=>checkedMultiFragment({termination:"endTurn",complete:true,actions:[move,move,move,end]}),/fragment length/);
+});
