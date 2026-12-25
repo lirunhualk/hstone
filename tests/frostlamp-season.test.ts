@@ -1,3 +1,4 @@
+import {S15_V124_ROSTER_VERSION,S15_THORN_WITCH_ID,THORN_WITCH_SPELLS_COUNTER} from "../lib/game/s15-rotation-v124.ts";
 import {S15_V123_ROSTER_VERSION,S15_IMPERIAL_ID,IMPERIAL_ATTACKS_COUNTER} from "../lib/game/s15-rotation-v123.ts";
 import {S15_V122_ROSTER_VERSION,S15_CRYPT_CRAWLER_ID,CRAWLER_DEATHS_COUNTER} from "../lib/game/s15-rotation-v122.ts";
 import {S15_V121_ROSTER_VERSION,S15_AIR_BALLER_ID} from "../lib/game/s15-rotation-v121.ts";
@@ -15,7 +16,7 @@ import test from "node:test";
 
 import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, S15_V75_ROSTER_VERSION, S15_V76_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
-import { advanceHeadlessGame,advanceHeadlessGameWithMissionEconomyDiagnostics,type AiMissionEconomyRow,createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote,planAiBoardOrder } from "../lib/game/engine.ts";
+import { advanceHeadlessGame,gameTransition,advanceHeadlessGameWithMissionEconomyDiagnostics,type AiMissionEconomyRow,createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote,planAiBoardOrder } from "../lib/game/engine.ts";
 import {
   FROSTLAMP_MINION_DEFINITIONS,
   FROSTLAMP_KINDLING_SPELL_ID,
@@ -595,7 +596,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V123_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V124_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -5846,4 +5847,153 @@ test("v123 Imp-erial ghost cannot gain cards or persist mission progress, AI can
   const retained=paid.players[1].board.find(c=>c.instanceId===offer.instanceId);assert.ok(retained);
   assert.equal(retained.effectCounters?.missionCompleted,1);
   assert.ok(paid.players[1].hand.some(c=>c.kind==="minion"&&c.golden&&c.poolCopies===0));
+});
+
+function witchState(copies=1):GameState{
+  let state=eligibleRotationState(S15_THORN_WITCH_ID,S15_V124_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,S15_THORN_WITCH_ID,copies);state=playMinion(state,S15_THORN_WITCH_ID);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  return state;
+}
+function thornWitch(state:GameState){
+  const card=state.players[0].board.find(c=>c.definitionId===S15_THORN_WITCH_ID);assert.ok(card);return card;
+}
+function witchProgress(state:GameState){return thornWitch(state).effectCounters?.[THORN_WITCH_SPELLS_COUNTER]??0;}
+function buyAndCastWitchArrow(state:GameState,target:string):GameState{
+  state=spellOnly(state,"tavern-spell-pointy-arrow",4);
+  const offer=state.players[0].spellShop;assert.ok(offer);
+  state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+  return gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:offer.instanceId,targetInstanceId:target});
+}
+
+test("v124 Thorn-witch active three-star Quilboar with fixed 37.2.2 print and old pools",()=>{
+  const id=S15_THORN_WITCH_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.effectSupport,d.collectible],
+    ["BG37_037","BG37_037_G","顽强的棘刺女巫",3,5,6,["quilboar"],"complete",true]);
+  const initial=eligibleRotationState(id,S15_V124_ROSTER_VERSION);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(initial.seed,undefined,season,S15_V123_ROSTER_VERSION),now=createGame(initial.seed,undefined,season,S15_V124_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V124_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V123_ROSTER_VERSION));
+    assert.equal(restoreSave(now).contentVersion,S15_V124_ROSTER_VERSION);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(refreshOnly(structuredClone(initial),id,1,2).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(initial),id,1,3).players[0].shop[0]?.definitionId,id);
+  assert.deepEqual([thornWitch(witchState(3)).attack,thornWitch(witchState(3)).health],[10,12]);
+});
+
+test("v124 Thorn-witch actual targeted spell and generated gem pulses count once, eighth uses prior stats, reward persists",()=>{
+  for(const copies of [1,3]){
+    let state=witchState(copies);
+    state=buyCopies(state,"BG20_100");state=playMinion(state,"BG20_100");
+    const ally=state.players[0].board.find(c=>c.definitionId==="BG20_100");assert.ok(ally);
+    const id=thornWitch(state).instanceId;
+    const a=state.players[0].bloodGemAttack,h=state.players[0].bloodGemHealth,bonus=copies===3?4:2;
+    state=buyAndCastWitchArrow(state,ally.instanceId);assert.equal(witchProgress(state),0);
+    state=buyAndCastWitchArrow(state,id);assert.equal(witchProgress(state),1);
+    for(let i=2;i<=9;i++){
+      if(!state.players[0].hand.some(c=>c.kind==="bloodGem")){
+        const index=state.players[0].board.findIndex(c=>c.definitionId==="BG20_100");assert.ok(index>=0);
+        state=gameReducer(state,{type:"SELL_MINION",boardIndex:index});
+        state=buyCopies(state,"BG20_100");state=playMinion(state,"BG20_100");
+      }
+      const gem=state.players[0].hand.find(c=>c.kind==="bloodGem");assert.ok(gem);
+      const before=thornWitch(state),priorA=state.players[0].bloodGemAttack,priorH=state.players[0].bloodGemHealth;
+      const transition=gameTransition(state,{type:"CAST_BLOOD_GEM",cardInstanceId:gem.instanceId,targetInstanceId:id});
+      state=restoreSave(transition.state);
+      assert.equal(witchProgress(state),Math.min(i,8));
+      assert.deepEqual([thornWitch(state).attack-before.attack,thornWitch(state).health-before.health],[priorA,priorH]);
+      assert.deepEqual([transition.trace.recruitBloodGemPulses[0].attackDelta,transition.trace.recruitBloodGemPulses[0].healthDelta],[priorA,priorH]);
+      assert.deepEqual([state.players[0].bloodGemAttack,state.players[0].bloodGemHealth],i>=8?[a+bonus,h+bonus]:[a,h]);
+      assert.match(thornWitch(state).description,i>=8?/使命已完成/:new RegExp(`还剩${8-i}个`));
+    }
+    state=gameReducer(state,{type:"SELL_MINION",boardIndex:state.players[0].board.findIndex(c=>c.instanceId===id)});
+    assert.deepEqual([state.players[0].bloodGemAttack,state.players[0].bloodGemHealth],[a+bonus,h+bonus]);
+  }
+});
+
+test("v124 Thorn-witch two actual combat rally Gem pulses write back once and the next Gem is improved",()=>{
+  for(const copies of [1,3]){
+    let state=witchState(copies);
+    state=buyCopies(state,"s15-BG20_104");state=playMinion(state,"s15-BG20_104",0);
+    state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+    state.players[1].board=[state.players[0].board.pop()!];
+    const bonker=state.players[0].board[0],witch=thornWitch(state);
+    assert.equal(bonker.definitionId,"s15-BG20_104");
+    bonker.attack=100;bonker.health=100;witch.attack=1;witch.health=30;
+    witch.effectCounters={[THORN_WITCH_SPELLS_COUNTER]:7};
+    const a=state.players[0].bloodGemAttack,h=state.players[0].bloodGemHealth,bonus=copies===3?4:2;
+    prepareTravelFight(state,1,150);
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    const events=state.lastBattle?.events??[];
+    assert.equal(witchProgress(state),8);
+    assert.deepEqual([state.players[0].bloodGemAttack,state.players[0].bloodGemHealth],[a+bonus,h+bonus]);
+    const pulses=events.filter(e=>e.type==="buff"&&e.actorInstanceId===bonker.instanceId&&e.targetInstanceId===witch.instanceId&&e.message.includes("鲜血宝石"));
+    assert.equal(pulses.length,2);
+    assert.deepEqual(pulses.map(e=>[e.attackDelta,e.healthDelta]),[[a,h],[a+bonus,h+bonus]]);
+    assert.equal(events.filter(e=>e.actorInstanceId===witch.instanceId&&e.permanentEffectImprovement&&e.message.includes("鲜血宝石永久")).length,1);
+  }
+});
+
+test("v124 Thorn-witch natural Triple resets progress and impossible counters are rejected",()=>{
+  let state=witchState();thornWitch(state).effectCounters={[THORN_WITCH_SPELLS_COUNTER]:7};
+  state=buyCopies(state,S15_THORN_WITCH_ID,2);state=playMinion(state,S15_THORN_WITCH_ID);
+  assert.ok(thornWitch(state).golden);assert.equal(witchProgress(state),0);
+  const invalids:Record<string,number>[]=[{[THORN_WITCH_SPELLS_COUNTER]:-1},{[THORN_WITCH_SPELLS_COUNTER]:9},{[THORN_WITCH_SPELLS_COUNTER]:1.5},{[THORN_WITCH_SPELLS_COUNTER]:8},{missionCompleted:1}];
+  for(const counters of invalids){
+    const invalid=structuredClone(state);thornWitch(invalid).effectCounters=counters;
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  const invalid=structuredClone(state);const reward=invalid.players[0].hand[0];assert.ok(reward);
+  Object.assign(reward,{effectCounters:{[THORN_WITCH_SPELLS_COUNTER]:1}});
+  assert.equal(normalizePersistedGameState(invalid),null);
+});
+
+test("v124 Thorn-witch ghost does not persist progress or Gem reward",()=>{
+  let state=witchState();state=buyCopies(state,"s15-BG20_104");state=playMinion(state,"s15-BG20_104",0);
+  const witch=thornWitch(state),bonker=state.players[0].board[0],ghost=state.players[3];
+  ghost.board=[{...structuredClone(bonker),instanceId:"witch-ghost-bonker",poolCopies:0,attack:10,health:100},
+    {...structuredClone(witch),instanceId:"witch-ghost-source",poolCopies:0,attack:1,health:30,effectCounters:{[THORN_WITCH_SPELLS_COUNTER]:7}}];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  for(const p of state.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;
+    p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+    p.board=[{...structuredClone(bonker),definitionId:"BG35_801",cardId:"BG35_801",instanceId:"witch-fighter-"+p.id,attack:10,health:100,taunt:false,windfury:false,poolCopies:0}];
+  }
+  for(const p of state.players.slice(4)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=8;
+  const before=JSON.stringify(ghost.board),stats=[ghost.bloodGemAttack,ghost.bloodGemHealth];
+  const result=gameReducer(state,{type:"END_TURN"});
+  const battle=result.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);assert.ok(battle);
+  assert.ok(battle.events.some(e=>e.type==="buff"&&e.targetInstanceId==="witch-ghost-source"&&e.message.includes("鲜血宝石")));
+  assert.equal(JSON.stringify(result.players[3].board),before);
+  assert.deepEqual([result.players[3].bloodGemAttack,result.players[3].bloodGemHealth],stats);
+});
+
+test("v124 Thorn-witch actual AI buys and finishes a known available two-Gem mission without extra gold",()=>{
+  let state=witchState();
+  state=refreshOnly(state,S15_THORN_WITCH_ID,1,3);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];human.shop=[];
+  ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=3;ai.heroPowerId=null;ai.trinketIds=[];
+  ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;ai.freeRefreshes=0;state.round=8;
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const bought=gameReducer(state,{type:"END_TURN"});
+  assert.ok(bought.players[1].board.some(c=>c.instanceId===offer.instanceId));
+  state=witchState();state=buyCopies(state,"BG20_100");state=playMinion(state,"BG20_100");
+  const p=state.players[1],witch=thornWitch(state),ally=state.players[0].board.find(c=>c.definitionId==="BG20_100")!;
+  p.board=[{...structuredClone(witch),instanceId:"witch-ai-source",poolCopies:0,effectCounters:{[THORN_WITCH_SPELLS_COUNTER]:6}},
+    {...structuredClone(ally),instanceId:"witch-ai-big",poolCopies:0,attack:100,health:100}];
+  p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.heroPowerId=null;p.trinketIds=[];p.health=40;p.armor=0;
+  p.hand=Array.from({length:2},(_,i)=>({kind:"bloodGem",instanceId:"witch-ai-gem-"+i,definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"}));
+  const a=p.bloodGemAttack,h=p.bloodGemHealth;
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=8;
+  const result=gameReducer(state,{type:"END_TURN"});
+  const completed=result.players[1].board.find(c=>c.instanceId==="witch-ai-source");assert.ok(completed);
+  assert.equal(completed.effectCounters?.missionCompleted,1);
+  assert.deepEqual([result.players[1].bloodGemAttack,result.players[1].bloodGemHealth],[a+2,h+2]);
+  assert.equal(result.players[1].hand.filter(c=>c.kind==="bloodGem").length,0);
 });
