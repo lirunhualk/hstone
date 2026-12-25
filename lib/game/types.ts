@@ -577,7 +577,13 @@ export interface GainStatsFromSoldEffect {
   multiplier?: number;
 }
 
+export interface RefreshWithBountiesEffect {
+  kind: "refreshWithBounties";
+  count: number;
+}
+
 export type MinionEffect =
+  | RefreshWithBountiesEffect
   | TimewarpDeathrattleEffect
   | GainRandomSpellcraftEffect
   | BuffEffect

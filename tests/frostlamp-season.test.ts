@@ -1,3 +1,4 @@
+import {S15_V126_ROSTER_VERSION,S15_RUTHLESS_PURSUER_ID} from "../lib/game/s15-rotation-v126.ts";
 import {S15_V125_ROSTER_VERSION,S15_BOT_LAUNCHER_ID,BOT_LAUNCHER_SHIELD_LOSSES_COUNTER} from "../lib/game/s15-rotation-v125.ts";
 import {S15_V124_ROSTER_VERSION,S15_THORN_WITCH_ID,THORN_WITCH_SPELLS_COUNTER} from "../lib/game/s15-rotation-v124.ts";
 import {S15_V123_ROSTER_VERSION,S15_IMPERIAL_ID,IMPERIAL_ATTACKS_COUNTER} from "../lib/game/s15-rotation-v123.ts";
@@ -597,7 +598,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V125_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V126_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -6204,4 +6205,127 @@ test("offline combat generated grant observer retains private IDs and settles ac
     assert.equal(r.before.location,"hand");
     assert.ok(ids.get(bot.id)!.includes(r.instanceId));
   }
+});
+
+// v126 Ruthless Pursuer: sale is one actual refresh followed by extra bounty
+// offers drawn from the same spell pool, with instance-local discount.
+function pursuerState(copies=1):GameState{
+  const initial=createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V126_ROSTER_VERSION);
+  assert.ok(initial.pool[S15_RUTHLESS_PURSUER_ID]>0);
+  initial.players[0].heroPowerId=null;initial.players[0].trinketIds=[];
+  initial.lobbySystemsEnabled=false;initial.systemEventId=null;
+  let s=buyCopies(initial,S15_RUTHLESS_PURSUER_ID,copies);
+  s=playMinion(s,S15_RUTHLESS_PURSUER_ID);
+  // Restore ordinary eligible minion inventory after the isolated purchase fixture.
+  const stock=createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V126_ROSTER_VERSION);
+  s.pool=structuredClone(stock.pool);s.pool[S15_RUTHLESS_PURSUER_ID]-=copies;
+  s.players[0].hand=s.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  s.players[0].tavernTier=3;s.players[0].gold=20;
+  s=gameReducer(s,{type:"REFRESH_SHOP"});return s;
+}
+function pursuerOffers(s:GameState){
+  const p=s.players[0];return [...(p.spellShop?[p.spellShop]:[]),...p.additionalSpellShop];
+}
+function discountedBounties(s:GameState){
+  return pursuerOffers(s).filter(c=>c.definitionId.includes("-bounty")&&c.shopPriceReduction===1);
+}
+function spellStock(s:GameState){
+  const pool={...s.spellPool};
+  for(const p of s.players)for(const c of [...(p.spellShop?[p.spellShop]:[]),...p.additionalSpellShop]){
+    pool[c.definitionId]=(pool[c.definitionId]??0)+1;
+  }
+  return pool;
+}
+
+test("v126 Ruthless Pursuer exact normal/golden print with older rosters fixed",()=>{
+  const id=S15_RUTHLESS_PURSUER_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.effectSupport,d.collectible],
+    ["BG37_232","BG37_232_G","无情的追猎者",3,4,3,["pirate"],"complete",true]);
+  const initial=createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V126_ROSTER_VERSION);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(initial.seed,undefined,season,S15_V125_ROSTER_VERSION);
+    const now=createGame(initial.seed,undefined,season,S15_V126_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V126_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V125_ROSTER_VERSION));
+    assert.equal(restoreSave(now).contentVersion,S15_V126_ROSTER_VERSION);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  const golden=pursuerState(3).players[0].board[0];
+  assert.deepEqual([golden.golden,golden.attack,golden.health],[true,8,6]);
+});
+
+test("v126 Ruthless Pursuer sale refreshes once, adds 2/4 one-gold Bounties without consuming refresh credits",()=>{
+  for(const copies of [1,3]){
+    let state=pursuerState(copies);
+    const p=state.players[0];p.gold=0;p.freeRefreshes=2;p.frozen=true;
+    const refreshes=p.tavernRefreshesThisTurn,oldIds=new Set([...p.shop,...pursuerOffers(state)].map(c=>c.instanceId));
+    const stock=spellStock(state),oldSize=p.shop.length,oldSource=p.board[0];
+    const beforePool=state.pool[oldSource.definitionId]+oldSource.poolCopies+p.shop.filter(c=>c.definitionId===oldSource.definitionId).reduce((n,c)=>n+c.poolCopies,0);
+    state=gameReducer(state,{type:"SELL_MINION",boardIndex:0});const owner=state.players[0];
+    assert.equal(owner.gold,oldSource.sellValue);assert.equal(owner.freeRefreshes,2);
+    assert.equal(owner.tavernRefreshesThisTurn,refreshes);assert.equal(owner.frozen,false);
+    assert.equal(owner.board.length,0);assert.equal(owner.shop.length,oldSize);
+    assert.ok([...owner.shop,...pursuerOffers(state)].every(c=>!oldIds.has(c.instanceId)));
+    assert.equal(state.pool[oldSource.definitionId]+owner.shop.filter(c=>c.definitionId===oldSource.definitionId).reduce((n,c)=>n+c.poolCopies,0),beforePool);
+    const extras=discountedBounties(state);assert.equal(extras.length,copies===3?4:2);
+    assert.equal(pursuerOffers(state).length,extras.length+1);
+    assert.deepEqual(spellStock(state),stock);
+    for(const c of extras){assert.equal(c.cost,2);assert.equal(getTavernSpellPurchaseQuote(state,owner.id,c.instanceId)?.cost,1);}
+    state=restoreSave(state);
+    assert.equal(discountedBounties(state).length,extras.length);
+    const purchased=discountedBounties(state)[0];
+    state.players[0].gold=5;
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:purchased.instanceId});
+    assert.equal(state.players[0].gold,4);
+    const held=state.players[0].hand.find(c=>c.instanceId===purchased.instanceId);
+    assert.ok(held?.kind==="tavernSpell");assert.equal(held.shopPriceReduction,undefined);
+    assert.equal(discountedBounties(state).length,extras.length-1);
+    assert.deepEqual(spellStock(state),stock);
+    // Another real refresh returns all remaining reservations, with no leaked
+    // offer discount or reused ID.
+    state=gameReducer(state,{type:"REFRESH_SHOP"});
+    assert.equal(discountedBounties(state).length,0);assert.deepEqual(spellStock(state),stock);
+    assert.ok(pursuerOffers(state).every(c=>!extras.some(e=>e.instanceId===c.instanceId)));
+  }
+});
+
+test("v126 Ruthless Pursuer can offer a Tier 3 Bounty below Tier 3, respecting depleted shared spell inventory",()=>{
+  let state=pursuerState();const p=state.players[0];
+  p.tavernTier=2;p.spellShop=null;p.additionalSpellShop=[];
+  for(const k of Object.keys(state.spellPool))state.spellPool[k]=0;
+  const id="tavern-spell-wealthy-bounty";state.spellPool[id]=1;
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:0});
+  assert.equal(pursuerOffers(state).length,1);
+  const [extra]=discountedBounties(state);assert.ok(extra);assert.equal(extra.definitionId,id);
+  assert.equal(state.spellPool[id],0);assert.equal(getTavernSpellPurchaseQuote(state,state.players[0].id,extra.instanceId)?.cost,1);
+  state.players[0].gold=1;
+  state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:extra.instanceId});
+  assert.equal(state.spellPool[id],1);assert.equal(state.players[0].gold,0);
+  const actual=state.players[0].hand.find(c=>c.instanceId===extra.instanceId);assert.ok(actual);
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:extra.instanceId});
+  assert.equal(state.players[0].gold,2);
+});
+
+test("v126 Ruthless Pursuer refresh retains frozen offers until an actual sale",()=>{
+  let state=pursuerState();
+  state.players[0].frozen=true;
+  const before=structuredClone(state);
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:6});
+  assert.deepEqual(state,before);
+  assert.equal(discountedBounties(state).length,0);
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:0});
+  assert.equal(discountedBounties(state).length,2);
+});
+
+test("v126 Ruthless Pursuer is bought legally by baseline AI",()=>{
+  let state=pursuerState();
+  state=refreshOnly(state,S15_RUTHLESS_PURSUER_ID,1,3);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];assert.ok(offer);
+  human.shop=[];ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=3;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  ai.health=40;ai.armor=0;state.round=8;
+  const result=gameReducer(state,{type:"END_TURN"});
+  assert.ok(result.players[1].board.some(c=>c.instanceId===offer.instanceId));
 });

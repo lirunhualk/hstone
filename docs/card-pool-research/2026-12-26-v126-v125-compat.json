@@ -1,0 +1,35 @@
+{
+  "sha256": "1aed603bb92b3383af9d8f58bec7422447c38840227927b927304cb4e107b7dd",
+  "games": [
+    {
+      "seed": 101960001,
+      "phases": 36,
+      "sha256": "e8111b8606bacd79851f7b1cf04a97ee254bdb0b94abe697aebb0020032f0a4d"
+    },
+    {
+      "seed": 101960002,
+      "phases": 32,
+      "sha256": "07204bcc8ceffc526fdb0fb2a076175ac0f1dd91810fa6aaf76bf629e5fc047f"
+    },
+    {
+      "seed": 101960003,
+      "phases": 36,
+      "sha256": "d465b2fb6c905cf0fe5a279b2aabb1858208000b01908d783fdf1cfb97f969ae"
+    },
+    {
+      "seed": 101960004,
+      "phases": 34,
+      "sha256": "9170cc0f85b03e7f71aac81db0fc2cf49a9bb213f5febc42b33a4670ee9cc7eb"
+    },
+    {
+      "seed": 101960005,
+      "phases": 34,
+      "sha256": "d58706a5ec7e211f47e255cc1bcf86f86b087b351a9fddf1f8f4cd092a3cb352"
+    },
+    {
+      "seed": 101960006,
+      "phases": 46,
+      "sha256": "7e245a24cd7bcd32c01f76bbe48ada5a0ad3a42558de4ab34b24f51c90d10732"
+    }
+  ]
+}
