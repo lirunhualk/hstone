@@ -1,0 +1,72 @@
+{
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v131",
+  "poolHash": "32df62a8fc6f2f63078344d7ed57c84e12698d7758c57a90ced5f584de482036",
+  "seedRanges": [
+    {
+      "startSeed": 102150001,
+      "seeds": 6
+    },
+    {
+      "startSeed": 102160001,
+      "seeds": 6
+    }
+  ],
+  "completed": 12,
+  "truncated": 0,
+  "phases": 436,
+  "parity": 436,
+  "murlocLobbies": 4,
+  "totals": {
+    "shop": 6,
+    "hand": 0,
+    "board": 0
+  },
+  "perProfile": {
+    "balanced": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "magnetic": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "tempo": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "triple": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "powerLevel": {
+      "shop": 2,
+      "hand": 0,
+      "board": 0
+    },
+    "economy": {
+      "shop": 3,
+      "hand": 0,
+      "board": 0
+    },
+    "deathrattle": {
+      "shop": 1,
+      "hand": 0,
+      "board": 0
+    }
+  },
+  "purchases": 0,
+  "purchasedPhysical": 0,
+  "ownedPhysical": 0,
+  "printedPulses": 0,
+  "noHeldSpell": 0,
+  "actualPulses": 0,
+  "actualTavernCasts": 0,
+  "sourceTargetPulses": 0,
+  "originalRetainedPulses": 0,
+  "copyRows": [],
+  "scope": "Natural real copies and original retention; no causal rank or overall policy comparison."
+}

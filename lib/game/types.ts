@@ -987,6 +987,7 @@ export type EndOfTurnEffect =
   | ApplyBloodGemToAllPerBonusKeywordEffect
   | GainUpgradingMagneticSatellitesEffect
   | GiveStatsToLeftmostHandMinionEffect
+  | { kind: "castCopyOfLeftmostTavernSpell" }
   | { kind: "triggerBothAdjacentBattlecries" };
 
 export interface CardPurchaseMilestoneEffect {

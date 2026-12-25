@@ -1,6 +1,7 @@
+import { S15_V131_ROSTER_VERSION, S15_BLOODFIN_SCHOLAR_ID } from "../lib/game/s15-rotation-v131.ts";
 import { S15_V130_ROSTER_VERSION, S15_FUTUREFIN_ID } from "../lib/game/s15-rotation-v130.ts";
 import { S15_V129_ROSTER_VERSION, S15_GREYMIST_ID, GREYMIST_DAMAGE_COUNTER, S15_BIG_BRANN_PLAY_ID } from "../lib/game/s15-rotation-v129.ts";
-import {advanceHeadlessGameWithRecruitFlowDiagnostics,type AiGoldenTouchObservation,type AiGoldenTouchTimingObservation,type AiFuturefinGrant} from "../lib/game/engine.ts";
+import {advanceHeadlessGameWithRecruitFlowDiagnostics,type AiGoldenTouchObservation,type AiGoldenTouchTimingObservation,type AiFuturefinGrant,type AiBloodfinCopy} from "../lib/game/engine.ts";
 import {S15_V128_ROSTER_VERSION,S15_TREASURE_PARROT_ID,PARROT_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v128.ts";
 import {S15_V127_ROSTER_VERSION,S15_LOTI_ID,LOTI_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v127.ts";
 import {S15_V126_ROSTER_VERSION,S15_RUTHLESS_PURSUER_ID} from "../lib/game/s15-rotation-v126.ts";
@@ -603,7 +604,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V130_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V131_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -7057,4 +7058,123 @@ test("v130 native AI buys the updated Futurefin and realizes the real hand growt
   assert.deepEqual(actual,advanceHeadlessGame(state));
   const observed=seen.find(r=>r.sourceId===offer.instanceId);assert.ok(observed);
   assert.deepEqual([observed.targetId,observed.expectedAttack,observed.expectedHealth,observed.actualAttack,observed.actualHealth],[target.instanceId,17,23,17,23]);
+});
+
+const SCHOLAR_BANANA="tavern-spell-tavern-dish-banana",SCHOLAR_ARROW="tavern-spell-pointy-arrow";
+function bloodfinState(copies=1){
+  let state=createGame(43,undefined,FROSTLAMP_SEASON_ID,S15_V131_ROSTER_VERSION);
+  assert.ok(state.activeTribes.includes("murloc"));
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,S15_BLOODFIN_SCHOLAR_ID,copies);state=playMinion(state,S15_BLOODFIN_SCHOLAR_ID);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state.players[1].board=[state.players[0].board.pop()!];
+  prepareTravelFight(state,100,100);
+  return state;
+}
+test("v131 Bloodfin Scholar adds one real recruit and preserves historical Tier 7, spell and save eligibility",()=>{
+  const d=getMinionDefinition(S15_BLOODFIN_SCHOLAR_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.effectSupport],
+    ["BG37_023","BG37_023_G","血鳍智者",5,6,8,["murloc"],"complete"]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(43,undefined,season,S15_V130_ROSTER_VERSION),now=createGame(43,undefined,season,S15_V131_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_BLOODFIN_SCHOLAR_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.ok(now.pool[S15_BLOODFIN_SCHOLAR_ID]>0);assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V131_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V130_ROSTER_VERSION));
+    assert.equal(now.pool[S15_FUTUREFIN_ID],0);assert.ok(!Object.hasOwn(now.pool,RETIRED_AVIATOR));
+    assert.ok(restoreSave(now));assert.ok(restoreSave(old));
+    const wrong=structuredClone(old);wrong.pool[S15_BLOODFIN_SCHOLAR_ID]=1;assert.equal(normalizePersistedGameState(wrong),null);
+    const invalid=structuredClone(now);invalid.pool[S15_FUTUREFIN_ID]=1;assert.equal(normalizePersistedGameState(invalid),null);
+    assert.equal(refreshOnly(structuredClone(now),S15_BLOODFIN_SCHOLAR_ID,1,4).players[0].shop.length,0);
+  }
+  const closed=Array.from({length:20},(_,i)=>createGame(i+1,undefined,FROSTLAMP_SEASON_ID,S15_V131_ROSTER_VERSION)).find(s=>!s.activeTribes.includes("murloc"));assert.ok(closed);
+  assert.equal(closed.pool[S15_BLOODFIN_SCHOLAR_ID],0);
+});
+test("v131 ordinary and Golden Bloodfin cast the physical leftmost Tavern spell on themselves and retain both originals",()=>{
+  for(const count of [1,3]){
+    let state=bloodfinState(count);
+    state=buyMissionSpell(state,SCHOLAR_BANANA);state=buyMissionSpell(state,SCHOLAR_ARROW);
+    state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+    const p=state.players[0],scholar=p.board.find(c=>c.definitionId===S15_BLOODFIN_SCHOLAR_ID)!;
+    const ally=p.board.find(c=>c!==scholar)!;assert.ok(scholar&&ally);
+    const held=p.hand.filter(c=>c.kind==="tavernSpell");assert.deepEqual(held.map(c=>c.definitionId),[SCHOLAR_BANANA,SCHOLAR_ARROW]);
+    p.hand.unshift({kind:"bloodGem",instanceId:"v131-gem",definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"});
+    const stats=[scholar.attack,scholar.health],allyStats=[ally.attack,ally.health],castCount=p.tavernSpellsCastThisTurn;
+    const copies=count===3?2:1;assert.equal(scholar.golden,count===3);
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    const end=state.players[0],after=end.board.find(c=>c.instanceId===scholar.instanceId)!;
+    const allyAfter=end.board.find(c=>c.instanceId===ally.instanceId)!;
+    assert.deepEqual([after.attack,after.health],[stats[0]+2*copies,stats[1]+2*copies]);
+    assert.deepEqual([allyAfter.attack,allyAfter.health],allyStats);
+    assert.equal(end.tavernSpellsCastThisTurn-castCount,copies);
+    assert.deepEqual(end.hand.filter(c=>c.kind==="tavernSpell").map(c=>c.instanceId),held.map(c=>c.instanceId));
+    assert.ok(end.hand.some(c=>c.instanceId==="v131-gem"));
+  }
+});
+test("v131 Bloodfin does not skip an uncastable leftmost spell or create a fake cast",()=>{
+  let state=bloodfinState();state=buyMissionSpell(state,"tavern-spell-slaughter");state=buyMissionSpell(state,SCHOLAR_BANANA);
+  const p=state.players[0],before=p.tavernSpellsCastThisTurn,ids=p.hand.map(c=>c.instanceId),source=p.board[0],stats=[source.attack,source.health];
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));const after=state.players[0],s=after.board.find(c=>c.instanceId===source.instanceId)!;
+  assert.equal(after.tavernSpellsCastThisTurn,before);assert.deepEqual(after.hand.map(c=>c.instanceId),ids);
+  assert.deepEqual([s.attack,s.health],stats);
+});
+test("v131 Bloodfin falls back to the only legal non-self target and never consumes the physical spell",()=>{
+  let state=bloodfinState();
+  state=buyCopies(state,S15_CRYPT_CRAWLER_ID);state=playMinion(state,S15_CRYPT_CRAWLER_ID);
+  state=buyMissionSpell(state,"tavern-spell-slaughter");
+  const p=state.players[0],target=p.board.find(c=>c.definitionId===S15_CRYPT_CRAWLER_ID)!,spell=p.hand[0],source=p.board.find(c=>c.definitionId===S15_BLOODFIN_SCHOLAR_ID)!;
+  assert.ok(target&&source&&spell.kind==="tavernSpell");const before=p.tavernSpellsCastThisTurn;
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));const after=state.players[0];
+  assert.ok(after.board.some(c=>c.instanceId===source.instanceId));assert.ok(!after.board.some(c=>c.instanceId===target.instanceId));
+  assert.equal(after.tavernSpellsCastThisTurn-before,1);assert.ok(after.hand.some(c=>c.instanceId===spell.instanceId));
+});
+test("v131 Bloodfin copied Discover resolves automatically, with real pool ownership and no pending human choice",()=>{
+  let state=bloodfinState();state=buyMissionSpell(state,"tavern-spell-new-sprout");
+  const p=state.players[0],held=p.hand[0],before=p.tavernSpellsCastThisTurn;
+  const id="BG35_801";for(const key of Object.keys(state.pool))state.pool[key]=0;state.pool[id]=1;
+  assert.ok(held.kind==="tavernSpell");
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));const end=state.players[0];
+  assert.equal(state.pendingInteraction,null);
+  const reward=end.hand.find(c=>c.kind==="minion"&&c.definitionId===id);
+  assert.ok(reward?.kind==="minion"&&reward.poolCopies===1);assert.equal(state.pool[id],0);
+  assert.ok(end.hand.some(c=>c.instanceId===held.instanceId));assert.equal(end.tavernSpellsCastThisTurn-before,1);
+});
+test("v131 native AI with Bloodfin preserves an actual held stat spell, casts another, and settles the copied resource",()=>{
+  let state=bloodfinState();state=buyMissionSpell(state,SCHOLAR_BANANA);state=buyMissionSpell(state,SCHOLAR_ARROW);
+  const human=state.players[0],ai=state.players[1],source=human.board[0],held=human.hand.filter(c=>c.kind==="tavernSpell");
+  assert.deepEqual(held.map(c=>c.definitionId),[SCHOLAR_BANANA,SCHOLAR_ARROW]);
+  human.board=[];human.hand=[];human.shop=[];human.spellShop=null;human.additionalSpellShop=[];human.gold=0;
+  ai.board=[source];ai.hand=held;ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.gold=0;ai.freeRefreshes=0;ai.tavernTier=5;
+  ai.heroPowerId=null;ai.trinketIds=[];state.round=10;
+  const before=[source.attack,source.health];
+  const settled=gameReducer(state,{type:"END_TURN"}),after=settled.players[1],scholar=after.board.find(c=>c.instanceId===source.instanceId)!;
+  assert.deepEqual([scholar.attack,scholar.health],[before[0]+6,before[1]+2]);
+  assert.ok(after.hand.some(c=>c.instanceId===held[0].instanceId));assert.ok(!after.hand.some(c=>c.instanceId===held[1].instanceId));
+  for(const seat of state.players)seat.isHuman=false;
+  const copied:AiBloodfinCopy[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(state,()=>{},false,false,undefined,undefined,undefined,r=>copied.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const actual=copied.find(r=>r.sourceId===source.instanceId);assert.ok(actual);
+  assert.deepEqual([actual.heldId,actual.targetId,actual.actualCasts,actual.originalStillHeld,actual.sourceAttackDelta,actual.sourceHealthDelta],
+    [held[0].instanceId,source.instanceId,1,true,2,2]);
+});
+test("v131 Golden Bloodfin and Drakkari resolve four real copies even with a full hand",()=>{
+  let state=bloodfinState(3);state=buyCopies(state,"BG26_ICC_901");state=playMinion(state,"BG26_ICC_901");
+  state=buyMissionSpell(state,SCHOLAR_BANANA);
+  const p=state.players[0],source=p.board.find(c=>c.definitionId===S15_BLOODFIN_SCHOLAR_ID)!;
+  assert.ok(source.golden);const held=p.hand[0];assert.ok(held.kind==="tavernSpell");
+  for(let i=0;i<9;i++)p.hand.push({kind:"bloodGem",instanceId:"v131-full-gem-"+i,definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"});
+  const before=[source.attack,source.health],casts=p.tavernSpellsCastThisTurn,cardPlayed=p.cardsPlayedThisTurn;
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));const end=state.players[0],after=end.board.find(c=>c.instanceId===source.instanceId)!;
+  assert.deepEqual([after.attack,after.health],[before[0]+8,before[1]+8]);assert.equal(end.tavernSpellsCastThisTurn-casts,4);
+  assert.equal(end.cardsPlayedThisTurn,cardPlayed);assert.equal(end.hand.length,10);assert.equal(end.hand[0].instanceId,held.instanceId);
+});
+test("v131 native AI actually purchases and plays Bloodfin Scholar when a legal board slot exists",()=>{
+  let state=bloodfinState();state=refreshOnly(state,S15_BLOODFIN_SCHOLAR_ID,1,5);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];assert.ok(offer?.definitionId===S15_BLOODFIN_SCHOLAR_ID);
+  human.shop=[];human.gold=0;ai.board=[];ai.hand=[];ai.shop=[offer];ai.spellShop=null;ai.additionalSpellShop=[];ai.gold=3;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.tavernTier=5;ai.freeRefreshes=0;state.round=10;
+  const end=gameReducer(state,{type:"END_TURN"}).players[1];
+  assert.ok(end.board.some(c=>c.instanceId===offer.instanceId));assert.equal(end.gold,0);
 });
