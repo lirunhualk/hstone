@@ -1,3 +1,4 @@
+import { S15_V129_ROSTER_VERSION, S15_GREYMIST_ID, GREYMIST_DAMAGE_COUNTER, S15_BIG_BRANN_PLAY_ID } from "../lib/game/s15-rotation-v129.ts";
 import {advanceHeadlessGameWithRecruitFlowDiagnostics,type AiGoldenTouchObservation} from "../lib/game/engine.ts";
 import {S15_V128_ROSTER_VERSION,S15_TREASURE_PARROT_ID,PARROT_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v128.ts";
 import {S15_V127_ROSTER_VERSION,S15_LOTI_ID,LOTI_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v127.ts";
@@ -44,7 +45,7 @@ import { S15_COURIER_ID, S15_ROGERS_ID } from "../lib/game/s15-rotation-v69.ts";
 import { S15_LEVIATHAN_ID, S15_EVOKER_ID } from "../lib/game/s15-rotation-v68.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import { recruitGoldCapacity } from "../lib/game/gold.ts";
-import type { GameState } from "../lib/game/types.ts";
+import type { GameState, SpellcraftSpellInstance } from "../lib/game/types.ts";
 import { summarizeMissionEconomy,type MissionGameRecord } from "../scripts/diagnose-ai-mission-economy.ts";
 
 const PASS_QUARTERMASTER_ID = "frostlamp-pass-quartermaster";
@@ -601,7 +602,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V128_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V129_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -6684,4 +6685,186 @@ test("v128 Treasure Parrot exact private grant observer preserves native state a
   assert.ok(observed.players[0].hand.some(c=>c.instanceId===grant.spellId&&c.definitionId===GOLDEN_TOUCH_ID));
   const event=observed.lastRoundBattles.flatMap(b=>b.events).find(e=>e.type==="cardGain"&&e.actorInstanceId===card.instanceId);
   assert.ok(event);assert.equal(event.cardName,undefined);assert.equal(event.targetInstanceId,undefined);
+});
+
+// v129 Greymist uses the new damage-DEALT mission and ordinary generated prize.
+function greymistState(copies=1):GameState{
+  let state=eligibleRotationState(S15_GREYMIST_ID,S15_V129_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,S15_GREYMIST_ID,copies);state=playMinion(state,S15_GREYMIST_ID);
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state.players[1].board=[state.players[0].board.pop()!];
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  return state;
+}
+function greymist(state:GameState){
+  const card=state.players[0].board.find(c=>c.definitionId===S15_GREYMIST_ID);assert.ok(card);return card;
+}
+function brannRewards(state:GameState){return state.players[0].hand.filter((c):c is SpellcraftSpellInstance=>c.kind==="spellcraft"&&c.definitionId===S15_BIG_BRANN_PLAY_ID);}
+function greymistGains(state:GameState,id=greymist(state).instanceId){return state.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId===id)??[];}
+test("v129 Greymist current damage-dealt print, one pool addition, generated prize not in Tavern",()=>{
+  const id=S15_GREYMIST_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribe,d.effectSupport,d.collectible],
+    ["BG37_863","BG37_863_G","灰雾渗透者",4,5,6,"murloc","complete",true]);
+  const seen=new Set<boolean>();for(let seed=1;seed<20;seed++){
+    const state=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V129_ROSTER_VERSION);
+    const active=state.activeTribes.includes("murloc");seen.add(active);assert.equal((state.pool[id]??0)>0,active);
+  }assert.equal(seen.size,2);
+  const initial=eligibleRotationState(id,S15_V129_ROSTER_VERSION);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(initial.seed,undefined,season,S15_V128_ROSTER_VERSION),now=createGame(initial.seed,undefined,season,S15_V129_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);assert.ok(!Object.hasOwn(now.spellPool,S15_BIG_BRANN_PLAY_ID));
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V129_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V128_ROSTER_VERSION));
+    assert.equal(restoreSave(now).contentVersion,S15_V129_ROSTER_VERSION);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(refreshOnly(structuredClone(initial),id,1,3).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(initial),id,1,4).players[0].shop[0]?.definitionId,id);
+  const golden=greymist(greymistState(3));assert.deepEqual([golden.golden,golden.attack,golden.health],[true,10,12]);
+  assert.match(golden.description,/两张布莱恩的好戏.*还剩15点/);
+});
+test("v129 Greymist takes damage but counts only dealt damage; normal/golden rewards once through actual fight",()=>{
+  for(const copies of [1,3]){
+    let state=greymistState(copies);const id=greymist(state).instanceId;
+    const card=greymist(state);card.attack=0;card.health=1;
+    prepareTravelFight(state,100,100);
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    assert.equal(greymist(state).effectCounters?.[GREYMIST_DAMAGE_COUNTER]??0,0);assert.equal(brannRewards(state).length,0);
+    for(const expected of [7,14,15,15]){
+      state=gameReducer(state,{type:"CONTINUE"});const card=greymist(state);
+      card.attack=7;card.health=1;prepareTravelFight(state,100,1);
+      const pool=structuredClone(state.spellPool);
+      const wasComplete=card.effectCounters?.missionCompleted===1;
+      state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+      assert.deepEqual(state.spellPool,pool);assert.equal(greymist(state).effectCounters?.[GREYMIST_DAMAGE_COUNTER],expected);
+      const events=state.lastBattle?.events??[];
+      assert.equal(events.filter(e=>e.type==="damage"&&e.actorInstanceId===id).reduce((n,e)=>n+(e.amount??0),0),7);
+      if(expected===15){
+        assert.match(greymist(state).description,/使命已完成/);
+        assert.equal(greymistGains(state).length,wasComplete?0:copies===3?2:1);
+        const rewards=brannRewards(state);assert.equal(rewards.length,copies===3?2:1);
+        assert.ok(rewards.every(c=>c.spellFamily==="generated"&&c.cardId==="BGS_Treasures_030"&&c.effectMultiplier===1));
+        assert.equal(new Set(rewards.map(c=>c.instanceId)).size,rewards.length);
+      }else assert.equal(greymistGains(state).length,0);
+    }
+  }
+});
+test("v129 Greymist numerical damage is shield and Resilient aware",()=>{
+  let state=greymistState();greymist(state).effectCounters={[GREYMIST_DAMAGE_COUNTER]:14};greymist(state).attack=100;greymist(state).health=1;
+  prepareTravelFight(state,100,1);state.players[1].board[0].divineShield=true;
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(greymist(state).effectCounters?.[GREYMIST_DAMAGE_COUNTER],14);assert.equal(brannRewards(state).length,0);
+  state=greymistState();greymist(state).attack=11;greymist(state).health=1;greymist(state).poisonous=true;
+  const human=state.players[0];human.board.push({...structuredClone(human.board[0]),definitionId:"BG35_801",cardId:"BG35_801",instanceId:"greymist-extra",poolCopies:0,attack:0,health:1,effectCounters:{}});
+  prepareTravelFight(state,100,150);state.players[1].board[0].resilient=true;
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(greymist(state).effectCounters?.[GREYMIST_DAMAGE_COUNTER],6);assert.equal(brannRewards(state).length,0);
+});
+test("v129 Big Brann Play real generated reward stacks additively with Brann, saves and resets; no Tavern spell count",()=>{
+  let state=greymistState(3);greymist(state).effectCounters={[GREYMIST_DAMAGE_COUNTER]:14};greymist(state).attack=1;greymist(state).health=1;
+  prepareTravelFight(state,100,1);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  const rewards=brannRewards(state);assert.equal(rewards.length,2);
+  state=gameReducer(state,{type:"CONTINUE"});
+  const p=state.players[0],gold=p.gold,spells=p.tavernSpellsCast??0;
+  for(const r of rewards)state=restoreSave(gameReducer(state,{type:"CAST_SPELLCRAFT",cardInstanceId:r.instanceId}));
+  assert.equal(state.players[0].extraBattlecriesThisTurn,2);
+  assert.equal(createAiTrainingObservation(state,0).own.extraBattlecriesThisTurn,2);
+  assert.equal(createAiTrainingObservation(state,1).own.extraBattlecriesThisTurn,undefined);
+  assert.ok(!JSON.stringify(createAiTrainingObservation(state,1).public).includes("extraBattlecriesThisTurn"));
+  assert.equal(state.players[0].gold,gold);assert.equal(state.players[0].tavernSpellsCast??0,spells);assert.equal(brannRewards(state).length,0);
+  state=buyCopies(state,"BG_LOE_077");state=playMinion(state,"BG_LOE_077");
+  const before=state.players[0].battlecriesTriggered??0;
+  state=buyCopies(state,"BG27_002");state=playMinion(state,"BG27_002");
+  assert.equal((state.players[0].battlecriesTriggered??0)-before,4); // base + Brann + 2 spells
+  assert.equal(state.players[0].hand.filter(c=>c.definitionId==="generated-slimy-shield").length,8);
+  prepareTravelFight(state,100,1);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(state.players[0].extraBattlecriesThisTurn,2);
+  state=restoreSave(gameReducer(state,{type:"CONTINUE"}));
+  assert.equal(state.players[0].extraBattlecriesThisTurn,undefined);
+  state.players[0].hand=[];const nextBefore=state.players[0].battlecriesTriggered??0;
+  state=buyCopies(state,"BG27_002");state=playMinion(state,"BG27_002");
+  assert.equal((state.players[0].battlecriesTriggered??0)-nextBefore,2);
+});
+test("v129 Greymist full hand burns reward; fresh triples and counter/save boundaries",()=>{
+  let state=greymistState(3);const c=greymist(state);c.effectCounters={[GREYMIST_DAMAGE_COUNTER]:14};c.attack=1;c.health=1;
+  state.players[0].hand=Array.from({length:9},(_,i)=>({kind:"bloodGem",instanceId:"greymist-gem-"+i,definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"}));
+  prepareTravelFight(state,100,1);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.deepEqual(greymistGains(state).map(e=>e.cardGainResult),["added","handFull"]);assert.equal(brannRewards(state).length,1);
+  assert.equal(greymist(state).effectCounters?.missionCompleted,1);
+  const reward=brannRewards(state)[0];assert.ok(reward);
+  const old=eligibleRotationState(S15_TREASURE_PARROT_ID,S15_V128_ROSTER_VERSION);old.players[0].hand=[reward];
+  assert.equal(normalizePersistedGameState(old),null);
+  old.players[0].hand=[];old.players[0].extraBattlecriesThisTurn=1;
+  assert.equal(normalizePersistedGameState(old),null);
+  for(const bad of [0,-1,1.5,Number.MAX_SAFE_INTEGER+1]){
+    const invalid=structuredClone(state);invalid.players[0].extraBattlecriesThisTurn=bad;
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  state=greymistState();greymist(state).effectCounters={[GREYMIST_DAMAGE_COUNTER]:14};
+  state=buyCopies(state,S15_GREYMIST_ID,2);state=playMinion(state,S15_GREYMIST_ID);
+  assert.ok(greymist(state).golden);assert.equal(greymist(state).effectCounters?.[GREYMIST_DAMAGE_COUNTER]??0,0);
+  const invalidCounters:Record<string,number>[]=[{[GREYMIST_DAMAGE_COUNTER]:-1},{[GREYMIST_DAMAGE_COUNTER]:1.5},{[GREYMIST_DAMAGE_COUNTER]:16},{[GREYMIST_DAMAGE_COUNTER]:15},{missionCompleted:1},{[GREYMIST_DAMAGE_COUNTER]:14,missionCompleted:1},{[PARROT_DAMAGE_COUNTER]:1}];
+  for(const counters of invalidCounters){
+    const invalid=structuredClone(state);greymist(invalid).effectCounters=counters;
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+});
+test("v129 Greymist ghost neither persists mission nor grants generated reward",()=>{
+  const state=greymistState(),ghost=state.players[3];
+  ghost.board=[{...structuredClone(greymist(state)),instanceId:"greymist-ghost-source",poolCopies:0,attack:10,health:1,effectCounters:{[GREYMIST_DAMAGE_COUNTER]:14}}];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  const foe=state.players[1].board[0];
+  for(const p of state.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+    p.board=[{...structuredClone(foe),instanceId:"greymist-fighter-"+p.id,attack:100,health:100,taunt:false,divineShield:false,poolCopies:0}];
+  }
+  for(const p of state.players.slice(4)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=8;
+  const before=JSON.stringify(ghost.board),result=gameReducer(state,{type:"END_TURN"});
+  const battle=result.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);assert.ok(battle);
+  assert.ok(battle.events.some(e=>e.type==="damage"&&e.actorInstanceId==="greymist-ghost-source"));
+  assert.ok(!battle.events.some(e=>e.type==="cardGain"&&e.actorInstanceId==="greymist-ghost-source"));
+  assert.equal(JSON.stringify(result.players[3].board),before);assert.equal(result.players[3].hand.length,0);
+});
+test("v129 actual Big Brann Play is active for combat-triggered adjacent Battlecry",()=>{
+  let state=greymistState();greymist(state).effectCounters={[GREYMIST_DAMAGE_COUNTER]:14};greymist(state).attack=1;greymist(state).health=1;
+  prepareTravelFight(state,100,1);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  const reward=brannRewards(state)[0];assert.ok(reward);state=gameReducer(state,{type:"CONTINUE"});
+  state=gameReducer(state,{type:"CAST_SPELLCRAFT",cardInstanceId:reward.instanceId});
+  state=buyCopies(state,"BG26_801");state=playMinion(state,"BG26_801");
+  state=buyCopies(state,"BG27_002");state=playMinion(state,"BG27_002");
+  const p=state.players[0],source=p.board.find(c=>c.definitionId==="BG26_801")!,battlecry=p.board.find(c=>c.definitionId==="BG27_002")!;
+  assert.ok(source&&battlecry);p.board=[source,battlecry];p.hand=[];
+  source.health=1;source.attack=0;battlecry.health=100;battlecry.attack=0;
+  prepareTravelFight(state,5,100);
+  const before=p.battlecriesTriggered??0;
+  const result=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.ok(result.lastBattle?.events.some(e=>e.type==="trigger"&&e.targetInstanceId===battlecry.instanceId&&e.amount===2));
+  assert.equal((result.players[0].battlecriesTriggered??0)-before,2);
+  assert.equal(result.players[0].hand.filter(c=>c.definitionId==="generated-slimy-shield").length,4);
+});
+test("v129 native AI acquires Greymist and actually casts the generated prize before a Battlecry",()=>{
+  let state=greymistState();state=refreshOnly(state,S15_GREYMIST_ID,1,4);
+  let human=state.players[0],ai=state.players[1];const offer=human.shop[0];assert.ok(offer);
+  human.shop=[];ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=4;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  ai.health=40;ai.armor=0;state.round=8;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const bought=gameReducer(state,{type:"END_TURN"});assert.ok(bought.players[1].board.some(c=>c.instanceId===offer.instanceId));
+  state=greymistState();greymist(state).effectCounters={[GREYMIST_DAMAGE_COUNTER]:14};greymist(state).attack=1;greymist(state).health=1;
+  prepareTravelFight(state,100,1);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  const reward=brannRewards(state)[0];assert.ok(reward);state=gameReducer(state,{type:"CONTINUE"});
+  state=buyCopies(state,"BG27_002");
+  human=state.players[0];ai=state.players[1];
+  const bc=human.hand.find(c=>c.definitionId==="BG27_002");assert.ok(bc?.kind==="minion");
+  human.hand=[];human.shop=[];ai.hand=[reward,bc];ai.board=[];ai.shop=[];ai.gold=0;ai.tavernTier=4;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  ai.health=40;ai.armor=0;state.round=9;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const before=ai.battlecriesTriggered??0,tavernBefore=ai.tavernSpellsCast??0;
+  const settled=gameReducer(state,{type:"END_TURN"}),after=settled.players[1];
+  assert.equal(after.extraBattlecriesThisTurn,1);assert.equal((after.battlecriesTriggered??0)-before,2);
+  assert.equal(after.tavernSpellsCast??0,tavernBefore);assert.ok(after.board.some(c=>c.instanceId===bc.instanceId));
+  assert.ok(!after.hand.some(c=>c.instanceId===reward.instanceId));
 });

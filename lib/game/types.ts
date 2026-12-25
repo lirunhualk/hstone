@@ -1297,7 +1297,8 @@ export interface MinionDefinition {
     | { kind: "targetedSpellsImproveBloodGems"; spells: number; attack: number; health: number; goldenMode: "doubleAmount" }
     | { kind: "friendlyShieldLossesGetMagneticMechs"; losses: number; count: number; goldenMode: "doubleCount" }
     | { kind: "dealDamageGetTierSeven"; damage: number; count: number; goldenMode: "doubleCount" }
-    | { kind: "dealDamageGetTavernSpell"; damage: number; definitionId: string; count: number; goldenMode: "doubleCount" };
+    | { kind: "dealDamageGetTavernSpell"; damage: number; definitionId: string; count: number; goldenMode: "doubleCount" }
+    | { kind: "dealDamageGetGeneratedSpell"; damage: number; definitionId: string; count: number; goldenMode: "doubleCount" };
   /** Official S15: incoming direct attack damage is halved, rounded up. */
   resilient?: boolean;
   poisonous?: boolean;
@@ -1660,7 +1661,8 @@ export type SpellcraftEffect =
   | "darkmoonRepeatCustomer"
   | "darkmoonAllThatGlitters"
   | "darkmoonMindflayerGoggles"
-  | "darkmoonReservePrices";
+  | "darkmoonReservePrices"
+  | "bigBrannPlay";
 
 export type SpellcraftTarget = "none" | "friendly" | "shop";
 
@@ -2072,6 +2074,8 @@ export interface PlayerState {
   nextTavernSpellDiscount: number;
   /** Each charge reduces one future Gold-priced Battlecry minion purchase by one. Absent in older saves. */
   nextBattlecryMinionDiscounts?: number;
+  /** Additive Big Brann Play uses for the current turn, including the following combat. */
+  extraBattlecriesThisTurn?: number;
   tavernSpellsCastThisTurn: number;
   /** Tavern Spells actually cast across the complete game. */
   tavernSpellsCast: number;

@@ -1,0 +1,91 @@
+{
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v129",
+  "poolHash": "2467287681fd795a6432afcbb248def7814b82c52cbc71910470b69269c1148c",
+  "seedRanges": [
+    {
+      "startSeed": 102080001,
+      "seeds": 6
+    },
+    {
+      "startSeed": 102090001,
+      "seeds": 6
+    }
+  ],
+  "completed": 12,
+  "truncated": 0,
+  "phases": 406,
+  "parity": 406,
+  "totals": {
+    "shop": 37,
+    "hand": 0,
+    "board": 27
+  },
+  "perProfile": {
+    "balanced": {
+      "shop": 11,
+      "hand": 0,
+      "board": 27
+    },
+    "magnetic": {
+      "shop": 1,
+      "hand": 0,
+      "board": 0
+    },
+    "tempo": {
+      "shop": 1,
+      "hand": 0,
+      "board": 0
+    },
+    "triple": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "powerLevel": {
+      "shop": 8,
+      "hand": 0,
+      "board": 0
+    },
+    "economy": {
+      "shop": 4,
+      "hand": 0,
+      "board": 0
+    },
+    "deathrattle": {
+      "shop": 12,
+      "hand": 0,
+      "board": 0
+    }
+  },
+  "purchases": 1,
+  "ownedPhysicalMissionEntities": 3,
+  "completedPhysicalMissionEntities": 1,
+  "grants": 1,
+  "used": 1,
+  "useTurns": 1,
+  "usesWithAnyBattlecry": 1,
+  "observations": {
+    "grants": [
+      {
+        "seed": 102090005,
+        "seat": "player-1",
+        "round": 10,
+        "spellId": "card-1016"
+      }
+    ],
+    "uses": [
+      {
+        "seed": 102090005,
+        "seat": "player-1",
+        "round": 11,
+        "spellIds": [
+          "card-1016"
+        ],
+        "extraTriggers": 1,
+        "allBattlecriesDelta": 2,
+        "alive": true
+      }
+    ]
+  },
+  "scope": "Exact hand IDs newly observed after phases and disappearance with active turn bonus; all Battlecry count delta includes combat, not causal additional triggers. No policy/rank comparison."
+}

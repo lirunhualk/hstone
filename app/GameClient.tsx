@@ -8936,15 +8936,15 @@ export default function GameClient() {
                 : " is-earning"
               : ""
           }${goldRefillActive ? " is-refilling" : ""}`}
-          aria-label={`金币 ${displayedGold} / ${displayedGoldCapacity}${hasFrostlampBonus ? "，本回合开局获得 1 枚赛季金币" : ""}${human.nextBattlecryMinionDiscounts ? `，剩余战吼购牌折扣 ${human.nextBattlecryMinionDiscounts} 次` : ""}`}
-          title={human.nextBattlecryMinionDiscounts ? `剩余战吼购牌折扣 ${human.nextBattlecryMinionDiscounts} 次，每次少付1枚金币` : undefined}
+          aria-label={`金币 ${displayedGold} / ${displayedGoldCapacity}${hasFrostlampBonus ? "，本回合开局获得 1 枚赛季金币" : ""}${human.nextBattlecryMinionDiscounts ? `，剩余战吼购牌折扣 ${human.nextBattlecryMinionDiscounts} 次` : ""}${human.extraBattlecriesThisTurn ? `，本回合战吼额外触发 ${human.extraBattlecriesThisTurn} 次` : ""}`}
+          title={[human.nextBattlecryMinionDiscounts ? `剩余战吼购牌折扣 ${human.nextBattlecryMinionDiscounts} 次，每次少付1枚金币` : "", human.extraBattlecriesThisTurn ? `布莱恩的好戏：本回合战吼额外触发 ${human.extraBattlecriesThisTurn} 次` : ""].filter(Boolean).join("；") || undefined}
           data-displayed-gold={displayedGold}
           data-displayed-max-gold={displayedGoldCapacity}
           data-stat="gold"
           data-testid="human-gold"
         >
           <small title={usesFrostlampRules ? seasonRule : undefined}>
-            {hasFrostlampBonus ? "金币 · 赛季 +1" : "金币"}{human.nextBattlecryMinionDiscounts ? ` · 战吼折扣×${human.nextBattlecryMinionDiscounts}` : ""}
+            {hasFrostlampBonus ? "金币 · 赛季 +1" : "金币"}{human.nextBattlecryMinionDiscounts ? ` · 战吼折扣×${human.nextBattlecryMinionDiscounts}` : ""}{human.extraBattlecriesThisTurn ? ` · 战吼+${human.extraBattlecriesThisTurn}` : ""}
           </small>
           <strong>
             {displayedGold} / {displayedGoldCapacity}

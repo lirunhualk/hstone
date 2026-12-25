@@ -1,3 +1,4 @@
+import { S15_BIG_BRANN_PLAY } from "./s15-rotation-v129.ts";
 import type {
   SpellcraftDefinition,
   SpellcraftSpellInstance,
@@ -238,6 +239,7 @@ const SPELLCRAFT_BY_ID = new Map<string, SpellcraftDefinition>(
     ...GENERATED_TARGETED_SPELL_DEFINITIONS,
     ...TRINKET_SPELLCRAFT_DEFINITIONS,
     ...GENERATED_DARKMOON_SPELL_DEFINITIONS,
+    S15_BIG_BRANN_PLAY,
   ].map((definition) => [definition.id, definition]),
 );
 
