@@ -5907,14 +5907,33 @@ const aiMinionResourceTrackers = new WeakMap<GameState,AiMinionResourceTracking>
 /** Optional scope for a single real game's previously acquired physical cards.
  * It never enters GameState, saves, policy, scoring, or hidden simulations. */
 const aiMinionJourneyTrackers = new WeakMap<GameState,Map<PlayerId,Map<string,AiMinionResourceRecord>>>();
+/** Separate opt-in ledger for the actual shop purchase itself, not generated
+ * resources. Records never enter GameState or influence AI decisions. */
+type PaidMinionFirstRecruitFate="board"|"hand"|"triple"|"magnetic"|"sold"|"removed";
+type PaidMinionJourneyRecord={
+  seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];instanceId:string;definitionId:string;
+  round:number;tier:number;cardTier:number;currency:"gold"|"health";cost:number;
+  handBefore:number;boardBefore:number;golden:boolean;
+  played:boolean;tripled:boolean;magnetized:boolean;sold:boolean;combatHandSummoned?:boolean;
+  firstRecruitFate?:PaidMinionFirstRecruitFate;firstRecruitPlayed?:boolean;firstCombat?:"same-id"|"absent"|"unpaired";
+  firstGhostOpponent?:boolean;
+};
+const aiPaidMinionJourneyTrackers=new WeakMap<GameState,Map<PlayerId,Map<string,PaidMinionJourneyRecord>>>();
+function paidJourneyRecord(state:GameState,playerId:PlayerId,instanceId:string){
+  return aiPaidMinionJourneyTrackers.get(state)?.get(playerId)?.get(instanceId);
+}
+
 function noteAiJourneyCombatHandSummon(context:CombatContext,ownerId:PlayerId,instanceId:string):void{
   if(context.ghostOwnerId===ownerId)return;
   const record=aiMinionJourneyTrackers.get(context.state)?.get(ownerId)?.get(instanceId);
   if(record?.firstHeldAtRecruitEnd)record.combatHandSummoned=true;
+  const paid=paidJourneyRecord(context.state,ownerId,instanceId);
+  if(paid?.firstRecruitFate==="hand")paid.combatHandSummoned=true;
 }
-function trackedAiMinionResource(state:GameState,player:PlayerState,instanceId:string):AiMinionResourceRecord|undefined{
+function trackedAiMinionResource(state:GameState,player:PlayerState,instanceId:string):AiMinionResourceRecord|PaidMinionJourneyRecord|undefined{
   const tracker=aiMinionResourceTrackers.get(state);
-  return tracker?.player===player?tracker.acquired.get(instanceId):aiMinionJourneyTrackers.get(state)?.get(player.id)?.get(instanceId);
+  const resource=tracker?.player===player?tracker.acquired.get(instanceId):aiMinionJourneyTrackers.get(state)?.get(player.id)?.get(instanceId);
+  return resource??paidJourneyRecord(state,player.id,instanceId);
 }
 
 interface AddCardToHandOptions {
@@ -13193,7 +13212,16 @@ function buyMinion(
       player.magnetizationsThisGame ?? 0,
     );
   refreshDynamicMinionDescription(minion, player);
-  addCardToHand(state, player, minion);
+  const purchased=aiPaidMinionJourneyTrackers.get(state)?.get(player.id);
+  const handBefore=player.hand.length,boardBefore=player.board.length;
+  const added=addCardToHand(state, player, minion);
+  if(purchased&&added){
+    if(purchased.has(minion.instanceId))throw Error("duplicate physical purchased minion");
+    purchased.set(minion.instanceId,{seat:player.id,profile:getAiStrategyProfile(player.id).id,
+      instanceId:minion.instanceId,definitionId:minion.definitionId,round:state.round,tier:player.tavernTier,
+      cardTier:minion.tier,currency:quote.currency,cost:quote.cost,handBefore,boardBefore,golden:minion.golden,
+      played:false,tripled:false,magnetized:false,sold:false});
+  }
   refillShopMinionSlotIfNeeded(state, player);
   if (quote.currency === "health") {
     damageRecruitPlayer(player, quote.cost);
@@ -41990,6 +42018,81 @@ export function createAiMinionJourneySession(observe:(diagnostic:AiMinionJourney
       if(ended)return;
       ended=true;
       for(const rows of carried.values())for(const row of rows.values())if(row.firstHeldAtRecruitEnd)emit(row,round,"censored");
+      carried.clear();
+    },
+  };
+}
+
+export interface AiPaidMinionJourneyDiagnostic {
+  seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];instanceId:string;definitionId:string;
+  acquiredRound:number;tier:number;cardTier:number;currency:"gold"|"health";cost:number;
+  handBefore:number;boardBefore:number;golden:boolean;
+  firstRecruitFate:PaidMinionFirstRecruitFate;firstRecruitPlayed:boolean;
+  firstCombat:"same-id"|"absent"|"unpaired";firstGhostOpponent:boolean;
+  resolvedRound:number;outcome:AiMinionJourneyOutcome;
+}
+/** Exact physical acquisitions from the actual successful shop purchase.
+ * Snapshot the first recruit AFTER real end-turn effects and join its actual
+ * combat by ID. For a held card, follow first observed action/terminal; never
+ * infer a descendant's use from disappearance or treat it as profit/loss. */
+export function createAiPaidMinionJourneySession(observe:(row:AiPaidMinionJourneyDiagnostic)=>void){
+  const carried=new Map<PlayerId,Map<string,PaidMinionJourneyRecord>>();
+  let ended=false;
+  const emit=(r:PaidMinionJourneyRecord,round:number,outcome:AiMinionJourneyOutcome)=>{
+    if(r.firstRecruitFate===undefined||r.firstRecruitPlayed===undefined||r.firstCombat===undefined||r.firstGhostOpponent===undefined)
+      throw Error("purchase journey missing first recruit/battle");
+    observe(Object.freeze({seat:r.seat,profile:r.profile,instanceId:r.instanceId,definitionId:r.definitionId,
+      acquiredRound:r.round,tier:r.tier,cardTier:r.cardTier,currency:r.currency,cost:r.cost,handBefore:r.handBefore,
+      boardBefore:r.boardBefore,golden:r.golden,firstRecruitFate:r.firstRecruitFate,firstRecruitPlayed:r.firstRecruitPlayed,
+      firstCombat:r.firstCombat,firstGhostOpponent:r.firstGhostOpponent,resolvedRound:round,outcome}));
+  };
+  return {
+    advance(state:GameState):GameState{
+      if(ended)throw Error("paid minion journey already ended");
+      assertHeadlessInvariant(state,"input");
+      const next=cloneState(state);
+      aiPaidMinionJourneyTrackers.set(next,carried);
+      try{
+        if(next.phase==="recruit"){
+          endTurn(next,(current,player)=>{
+            const rows=carried.get(player.id)??new Map<string,PaidMinionJourneyRecord>();
+            carried.set(player.id,rows);
+            runAiRecruit(current,player);
+            finishPlayerRecruit(current,player);
+            for(const r of rows.values())if(r.firstRecruitFate===undefined){
+              const board=player.board.some(c=>c.instanceId===r.instanceId);
+              const held=player.hand.some(c=>c.kind==="minion"&&c.instanceId===r.instanceId);
+              r.firstRecruitFate=r.tripled?"triple":r.magnetized?"magnetic":r.sold?"sold":board?"board":held?"hand":"removed";
+              r.firstRecruitPlayed=r.played;
+            }
+          });
+        }else if(next.phase==="combat")beginNextRecruit(next);
+      }finally{aiPaidMinionJourneyTrackers.delete(next);}
+      for(const [ownerId,rows] of carried){
+        const player=findPlayer(next,ownerId);
+        for(const [id,r] of rows){
+          if(r.firstCombat===undefined){
+            const battle=next.lastRoundBattles.find(b=>b.round===r.round&&(b.playerAId===ownerId||(!b.isGhost&&b.playerBId===ownerId)));
+            r.firstCombat=!battle?"unpaired":battle.initialBoards[ownerId].some(c=>c.instanceId===id)?"same-id":"absent";
+            r.firstGhostOpponent=battle?.isGhost??false;
+          }
+          const held=player?.hand.some(c=>c.kind==="minion"&&c.instanceId===id)??false;
+          const board=player?.board.some(c=>c.instanceId===id)??false;
+          const outcome:AiMinionJourneyOutcome|undefined=r.firstRecruitFate==="board"?"played":
+            r.firstRecruitFate==="triple"||r.firstRecruitFate==="magnetic"||r.firstRecruitFate==="sold"?r.firstRecruitFate:
+            r.tripled?"triple":r.magnetized?"magnetic":r.sold?"sold":
+            r.played||board?"played":r.combatHandSummoned?"combat-hand-summon":
+            !player?.alive?"eliminated":!held?"removed":next.phase==="gameOver"?"game-over-held":undefined;
+          if(outcome){emit(r,next.round,outcome);rows.delete(id);}
+        }
+        if(rows.size===0)carried.delete(ownerId);
+      }
+      assertHeadlessInvariant(next,"output");return next;
+    },
+    close(round:number){
+      if(ended)return;
+      ended=true;
+      for(const rows of carried.values())for(const r of rows.values())emit(r,round,"censored");
       carried.clear();
     },
   };

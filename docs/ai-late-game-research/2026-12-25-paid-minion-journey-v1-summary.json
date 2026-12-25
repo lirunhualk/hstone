@@ -1,0 +1,351 @@
+{
+  "kind": "summary",
+  "protocol": "actual-paid-minion-journey-v1",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v112",
+    "poolHash": "3af0301eb5b247444ad2fc13046974d6a2362f350a615439ec9f5a4ea48f987f",
+    "initialHealth": 40
+  },
+  "manifestSha256": "a575684e9b341d5c8dc56cb268e1f88a4f1d572a9ceb2e31b295820db3947935",
+  "summary": {
+    "games": 24,
+    "phases": 874,
+    "total": {
+      "count": 2582,
+      "gold": 6698,
+      "health": 1,
+      "firstCombat": {
+        "same": 1993,
+        "absent": 589,
+        "unpaired": 0
+      },
+      "firstFate": {
+        "board": 1993,
+        "triple": 118,
+        "magnetic": 304,
+        "sold": 139,
+        "hand": 26,
+        "removed": 2
+      },
+      "heldOutcome": {
+        "combat-hand-summon": 10,
+        "triple": 1,
+        "sold": 2,
+        "played": 8,
+        "eliminated": 5
+      },
+      "heldLaterUse": 12,
+      "heldSameCombatUse": 9,
+      "heldSameRecruitUse": 0,
+      "heldTerminal": 5,
+      "heldUnknown": 0,
+      "heldCensored": 0,
+      "lateResolvedAtRoundSum": 23
+    },
+    "late": {
+      "count": 947,
+      "gold": 2481,
+      "health": 0,
+      "firstCombat": {
+        "same": 608,
+        "absent": 339,
+        "unpaired": 0
+      },
+      "firstFate": {
+        "magnetic": 207,
+        "triple": 49,
+        "board": 608,
+        "removed": 2,
+        "hand": 9,
+        "sold": 72
+      },
+      "heldOutcome": {
+        "combat-hand-summon": 2,
+        "played": 2,
+        "eliminated": 5
+      },
+      "heldLaterUse": 2,
+      "heldSameCombatUse": 2,
+      "heldSameRecruitUse": 0,
+      "heldTerminal": 5,
+      "heldUnknown": 0,
+      "heldCensored": 0,
+      "lateResolvedAtRoundSum": 3
+    },
+    "latePaidGold": {
+      "count": 879,
+      "gold": 2481,
+      "health": 0,
+      "firstCombat": {
+        "same": 581,
+        "absent": 298,
+        "unpaired": 0
+      },
+      "firstFate": {
+        "magnetic": 177,
+        "board": 581,
+        "removed": 2,
+        "hand": 9,
+        "sold": 68,
+        "triple": 42
+      },
+      "heldOutcome": {
+        "combat-hand-summon": 2,
+        "played": 2,
+        "eliminated": 5
+      },
+      "heldLaterUse": 2,
+      "heldSameCombatUse": 2,
+      "heldSameRecruitUse": 0,
+      "heldTerminal": 5,
+      "heldUnknown": 0,
+      "heldCensored": 0,
+      "lateResolvedAtRoundSum": 3
+    },
+    "bySeat": {
+      "player-2": {
+        "count": 143,
+        "gold": 362,
+        "health": 0,
+        "firstCombat": {
+          "same": 87,
+          "absent": 56,
+          "unpaired": 0
+        },
+        "firstFate": {
+          "magnetic": 41,
+          "board": 87,
+          "sold": 7,
+          "triple": 7,
+          "hand": 1
+        },
+        "heldOutcome": {
+          "combat-hand-summon": 1
+        },
+        "heldLaterUse": 0,
+        "heldSameCombatUse": 1,
+        "heldSameRecruitUse": 0,
+        "heldTerminal": 0,
+        "heldUnknown": 0,
+        "heldCensored": 0,
+        "lateResolvedAtRoundSum": 0
+      },
+      "player-5": {
+        "count": 122,
+        "gold": 319,
+        "health": 0,
+        "firstCombat": {
+          "same": 75,
+          "absent": 47,
+          "unpaired": 0
+        },
+        "firstFate": {
+          "triple": 1,
+          "board": 75,
+          "magnetic": 40,
+          "sold": 6
+        },
+        "heldOutcome": {},
+        "heldLaterUse": 0,
+        "heldSameCombatUse": 0,
+        "heldSameRecruitUse": 0,
+        "heldTerminal": 0,
+        "heldUnknown": 0,
+        "heldCensored": 0,
+        "lateResolvedAtRoundSum": 0
+      },
+      "player-1": {
+        "count": 127,
+        "gold": 345,
+        "health": 0,
+        "firstCombat": {
+          "same": 78,
+          "absent": 49,
+          "unpaired": 0
+        },
+        "firstFate": {
+          "board": 78,
+          "magnetic": 23,
+          "sold": 19,
+          "triple": 6,
+          "hand": 1
+        },
+        "heldOutcome": {
+          "eliminated": 1
+        },
+        "heldLaterUse": 0,
+        "heldSameCombatUse": 0,
+        "heldSameRecruitUse": 0,
+        "heldTerminal": 1,
+        "heldUnknown": 0,
+        "heldCensored": 0,
+        "lateResolvedAtRoundSum": 0
+      },
+      "player-6": {
+        "count": 100,
+        "gold": 259,
+        "health": 0,
+        "firstCombat": {
+          "same": 67,
+          "absent": 33,
+          "unpaired": 0
+        },
+        "firstFate": {
+          "board": 67,
+          "magnetic": 17,
+          "sold": 5,
+          "triple": 7,
+          "hand": 4
+        },
+        "heldOutcome": {
+          "played": 1,
+          "eliminated": 3
+        },
+        "heldLaterUse": 1,
+        "heldSameCombatUse": 0,
+        "heldSameRecruitUse": 0,
+        "heldTerminal": 3,
+        "heldUnknown": 0,
+        "heldCensored": 0,
+        "lateResolvedAtRoundSum": 1
+      },
+      "player-3": {
+        "count": 133,
+        "gold": 355,
+        "health": 0,
+        "firstCombat": {
+          "same": 90,
+          "absent": 43,
+          "unpaired": 0
+        },
+        "firstFate": {
+          "board": 90,
+          "magnetic": 16,
+          "removed": 2,
+          "hand": 3,
+          "triple": 11,
+          "sold": 11
+        },
+        "heldOutcome": {
+          "combat-hand-summon": 1,
+          "played": 1,
+          "eliminated": 1
+        },
+        "heldLaterUse": 1,
+        "heldSameCombatUse": 1,
+        "heldSameRecruitUse": 0,
+        "heldTerminal": 1,
+        "heldUnknown": 0,
+        "heldCensored": 0,
+        "lateResolvedAtRoundSum": 2
+      },
+      "player-4": {
+        "count": 108,
+        "gold": 283,
+        "health": 0,
+        "firstCombat": {
+          "same": 72,
+          "absent": 36,
+          "unpaired": 0
+        },
+        "firstFate": {
+          "board": 72,
+          "magnetic": 20,
+          "sold": 7,
+          "triple": 9
+        },
+        "heldOutcome": {},
+        "heldLaterUse": 0,
+        "heldSameCombatUse": 0,
+        "heldSameRecruitUse": 0,
+        "heldTerminal": 0,
+        "heldUnknown": 0,
+        "heldCensored": 0,
+        "lateResolvedAtRoundSum": 0
+      },
+      "player-7": {
+        "count": 214,
+        "gold": 558,
+        "health": 0,
+        "firstCombat": {
+          "same": 139,
+          "absent": 75,
+          "unpaired": 0
+        },
+        "firstFate": {
+          "board": 139,
+          "magnetic": 50,
+          "sold": 17,
+          "triple": 8
+        },
+        "heldOutcome": {},
+        "heldLaterUse": 0,
+        "heldSameCombatUse": 0,
+        "heldSameRecruitUse": 0,
+        "heldTerminal": 0,
+        "heldUnknown": 0,
+        "heldCensored": 0,
+        "lateResolvedAtRoundSum": 0
+      }
+    },
+    "byFee": {
+      "gold-positive": {
+        "count": 879,
+        "gold": 2481,
+        "health": 0,
+        "firstCombat": {
+          "same": 581,
+          "absent": 298,
+          "unpaired": 0
+        },
+        "firstFate": {
+          "magnetic": 177,
+          "board": 581,
+          "removed": 2,
+          "hand": 9,
+          "sold": 68,
+          "triple": 42
+        },
+        "heldOutcome": {
+          "combat-hand-summon": 2,
+          "played": 2,
+          "eliminated": 5
+        },
+        "heldLaterUse": 2,
+        "heldSameCombatUse": 2,
+        "heldSameRecruitUse": 0,
+        "heldTerminal": 5,
+        "heldUnknown": 0,
+        "heldCensored": 0,
+        "lateResolvedAtRoundSum": 3
+      },
+      "gold-free": {
+        "count": 68,
+        "gold": 0,
+        "health": 0,
+        "firstCombat": {
+          "same": 27,
+          "absent": 41,
+          "unpaired": 0
+        },
+        "firstFate": {
+          "triple": 7,
+          "board": 27,
+          "magnetic": 30,
+          "sold": 4
+        },
+        "heldOutcome": {},
+        "heldLaterUse": 0,
+        "heldSameCombatUse": 0,
+        "heldSameRecruitUse": 0,
+        "heldTerminal": 0,
+        "heldUnknown": 0,
+        "heldCensored": 0,
+        "lateResolvedAtRoundSum": 0
+      }
+    },
+    "interpretation": "Every successful actual shop minion purchase recorded by quote, independent recruit-flow observer validates first actual combat presence and same-round sale; held cards followed until first observed transaction/hand summon or terminal. Physical identity is not descendant lineage or causal value; unknown removal is not waste; no candidate promoted."
+  }
+}

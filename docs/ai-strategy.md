@@ -899,3 +899,27 @@ v110 已加入豪壮的火炮手，但过去12局冒烟记录的97次商店/158�
 离线复核：`node --experimental-strip-types scripts/diagnose-ai-recruit-combat-lineage.ts --verify-gzip docs/ai-late-game-research/2026-12-25-recruit-combat-lineage-v1-raw.jsonl.gz --gzip-sha256 40ebbf7ddbd114ae2b0b3912cf2c4e8b4395e7a19373d61b4b9a1d81efc25ccd --raw-sha256 e7f798b26018fb5072816f5f1c2f6557039170d7d03ab80c70903741fa628941 --seed-manifest docs/ai-late-game-research/2026-12-25-recruit-combat-lineage-v1-seeds.json --manifest-sha256 f54bdd7b54e5a8d8253a9e9a9211bcb1b6b42340ac8fbd74e47318863ad689a4` 不初始化种子，输出与原报告完全一致；合成错误物理来源、重复侧/种子、改种子计划与改汇总均拒绝。真实购买与下一战对照、合成反击/破盾/归属效果区别等两项定向测试通过。
 
 发布门槛：全量2,940项测试、22组全部通过，0失败/取消/跳过；lint零错误、5条既有警告，typecheck、常规生产和 `/hstone` Pages 静态构建均通过。正式 AI v6 / v111 卡池不变。
+
+### 2026-12-25 第七十八轮：真实购入随从的同回合与跨回合物理去向（v112）
+
+第76轮发现后期有大量购买未以原始物理 ID 进入下一战，不能把这些购买统称为无效。本轮不改策略、不重新使用那批种子，建立独立的实际购买去向观察器：在真实成功购入时记录实体、报价和货币（包括免费单），在实际招募结束后分辨原实体留场、真实三连消耗、磁力附着、真实出售、留手、其他移除；与同回合实际战斗初始阵容按同实体 ID 对照。对首次招募末留手的实体继续追到真实打出、合成、磁力、出售、四条已确认的手牌战斗召唤路径，或出局/游戏结束/未知移除/截断；不追衍生实体、被动加成或推断利润。可观测的交易不等于有效战力，也不等于策略因果收益。
+
+[事前冻结协议](ai-late-game-research/2026-12-25-paid-minion-journey-v1-protocol.json) SHA256 `5796118d6ad87f4475ca17874739e61245732a598e09169810acf90fa08d2bf1`；基提交 `76d9c128e943915e73912d7c75d163e7b45aab54`，v112，正式 AI v6。全新101300001–101302000，256次仅初始化、24局按公开种族平衡，整区永久退役。[种子清单](ai-late-game-research/2026-12-25-paid-minion-journey-v1-seeds.json) SHA256 `a575684e9b341d5c8dc56cb268e1f88a4f1d572a9ceb2e31b295820db3947935`。24/24完整、874阶段、0截断；逐阶段全状态与独立招募流观察器完全相同，第一局32阶段亦与普通无观察器路径相同。独立真实报价、最终场上实体、实际战斗起始同实体、同回合出售逐笔验证。实际普通购买、三连、磁力、跨回合手牌打出及离线归档篡改拒绝四项定向测试通过。
+
+| 范围 | 实际购买 | 下一战同实体初始场上 | 磁力 | 三连 | 出售 | 招募末留手 | 其他移除 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 全部七席 | 2,582 | 1,993 | 304 | 118 | 139 | 26 | 2 |
+| 第9回合起、购买时4本以上、非幽灵对手 | 947 | 608 | 207 | 49 | 72 | 9 | 2 |
+| 上一行仅正金币报价 | 879 | 581 | 177 | 42 | 68 | 9 | 2 |
+
+全样本报价共6,698金+1生命，后期2,481金且无生命报价（68免费购买另计）。后期正金币报价中298个没有同一实体进入实际战斗初始阵容，**219/298（73.5%）有真实磁力或三连事务**，68个同回合出售且全部曾实际打出（报价180金，未计算出售返金、战吼收益或机会成本）；另2个其他移除（疫病行尸、冬拥食尸鬼）也都实际打出，但没有记录确切移除事务，不能断言具体原因。9张留手购买都在满场时花3金购入，2张本次战斗真实手牌召唤、2张之后真实打出、5张出局时仍无可识别动作（15金报价，非证明浪费）；规模不足以重新开启手牌拒买阈值试验。全样本26张最初留手的购买最终21张发生可识别交易/战斗召唤（9本次战斗、12随后回合），5张出局，0未知、0截断。实际同回合出售大多可能服务于循环，不能将购买又出售视为低效；本轮不做强度晋级。第76轮与本轮卡池和种子不同，不作跨样本因果比较。后续优先沿真实买入→打出→出售的完整循环核对战吼及返金、实得成长、占用动作/手牌与同一可见替代机会，避免用裸身材或同实体是否入战当购买收益代理。
+
+[完整汇总](ai-late-game-research/2026-12-25-paid-minion-journey-v1-summary.json) SHA256 `95605597a2973d86f1f75545bf76bf42688b8660b9ddd04c09a65592f20002d7`；[原始 JSONL gzip](ai-late-game-research/2026-12-25-paid-minion-journey-v1-raw.jsonl.gz) SHA256 `5bdb63eb31e851cb7a5bc6288706ee4d4768d67cee55f1d7ec13d0d7543fd315`，解压原始 SHA256 `5b879e9db8d157412451a7ff352f6c19aa5fbe60633f8af407a514c05d732f53`。离线复核（不初始化任何用过的种子）：
+
+```bash
+node --experimental-strip-types scripts/diagnose-ai-paid-minion-journey.ts --verify-gzip docs/ai-late-game-research/2026-12-25-paid-minion-journey-v1-raw.jsonl.gz --gzip-sha256 5bdb63eb31e851cb7a5bc6288706ee4d4768d67cee55f1d7ec13d0d7543fd315 --raw-sha256 5b879e9db8d157412451a7ff352f6c19aa5fbe60633f8af407a514c05d732f53 --seed-manifest docs/ai-late-game-research/2026-12-25-paid-minion-journey-v1-seeds.json --manifest-sha256 a575684e9b341d5c8dc56cb268e1f88a4f1d572a9ceb2e31b295820db3947935
+```
+
+输出与原始汇总逐字节一致。官方最新实际补丁 [37.2.2](https://hearthstone.blizzard.com/en-us/news/24323167)，HearthstoneJSON latest EN 仍为固定 SHA256 `25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba`，本轮不变更卡池。B站公开索引命中 S15 一图流与新补丁流派排行，仅标题可验证，未核实真实动作的时间戳，不作动作训练证据。
+
+发布门槛：全量2,951项测试、22组全部通过，0失败/取消/跳过；lint零错误、5条既有警告，typecheck、常规生产和真实 `/hstone` Pages 静态构建均通过。正式 AI v6、活跃卡池 v112 不变。

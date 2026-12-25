@@ -1,3 +1,4 @@
+import {summarizePaidMinionJourney,verifyPaidMinionJourneyArchive} from "../scripts/diagnose-ai-paid-minion-journey.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createHash } from "node:crypto";
@@ -10,7 +11,7 @@ import { S15_AUTO_ASSEMBLER_ID, S15_AUTOMATON_ID } from "../lib/game/s15-rotatio
 import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
 import {S15_GOLDRINN_ID,S15_V73_ROSTER_VERSION} from "../lib/game/s15-rotation-v73.ts";
 import { S15_BOTANIST_ID } from "../lib/game/s15-rotation-v71.ts";
-import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION, S15_V98_ROSTER_VERSION, S15_V99_ROSTER_VERSION, S15_V111_ROSTER_VERSION } from "../lib/game/content.ts";
+import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION, S15_V98_ROSTER_VERSION, S15_V99_ROSTER_VERSION, S15_V111_ROSTER_VERSION, S15_V112_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
   getAiPolicyGeneration,
@@ -43,6 +44,7 @@ import {
   advanceHeadlessGameWithResourceSpellDiagnostics,
   advanceHeadlessGameWithMinionResourceDiagnostics,
   createAiMinionJourneySession,
+  createAiPaidMinionJourneySession,
   advanceHeadlessGameWithVisibleTripleBundleDiagnostics,
   advanceHeadlessGameWithTwoReplacementDiagnostics,
   type AiTwoReplacementDiagnostic,
@@ -1684,4 +1686,86 @@ test("lineage separates shield breaks and retaliation from a genuine no-observed
   assert.deepEqual(verifyCombatLineageArchive(archive(game,report),manifest,manifestSha),report);
   assert.throws(()=>verifyCombatLineageArchive(archive({...game,seed:2},report),manifest,manifestSha),/schedule mismatch/);
   assert.throws(()=>verifyCombatLineageArchive(archive(game,{...report,summary:{...sum,candidateGate:true}}),manifest,manifestSha),/summary mismatch/);
+});
+
+test("paid minion journey follows actual physical direct purchase and natural Triple, without changing state",()=>{
+  for(const triple of [false,true]){
+    const {state,player}=lateRecruit(0x1762,LIVE_ROSTER_VERSION);
+    for(const p of state.players)p.isHuman=false;
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+    player.board=triple?[minion("BG27_002","paid-own-a"),minion("BG27_002","paid-own-b")]:plainBodies(2,1);
+    player.shop=[minion(triple?"BG27_002":"s15-BG36_854","paid-origin")];
+    const rows:import("../lib/game/engine.ts").AiPaidMinionJourneyDiagnostic[]=[];
+    const journey=createAiPaidMinionJourneySession(row=>rows.push(row));
+    const next=journey.advance(state);assert.deepEqual(next,advanceHeadlessGame(state));
+    const r=rows.find(r=>r.instanceId==="paid-origin");assert.ok(r);
+    assert.equal(r.cost,3);assert.equal(r.currency,"gold");assert.equal(r.handBefore,0);assert.equal(r.boardBefore,2);
+    assert.equal(r.firstRecruitFate,triple?"triple":"board");
+    assert.equal(r.firstCombat,triple?"absent":"same-id");
+    assert.equal(r.outcome,triple?"triple":"played");assert.equal(r.resolvedRound,r.acquiredRound);
+    assert.equal(r.firstRecruitPlayed,!triple);
+    journey.close(next.round);assert.equal(rows.filter(r=>r.instanceId==="paid-origin").length,1);
+    assert.throws(()=>journey.advance(next),/already ended/);
+  }
+});
+
+test("paid journey distinguishes a real magnetic host from unobserved disappearance and never records rejected quotes",()=>{
+  const {state,player}=lateRecruit(0x1763,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+  player.board=[...plainBodies(6,50),minion("s15-BG36_854","paid-host",{attack:80,health:80})];
+  // Full warband, magnetic attachment, no open board slot.
+  player.shop=[minion("BG26_146","paid-magnetic"),minion("BG27_002","not-affordable")];
+  const rows:import("../lib/game/engine.ts").AiPaidMinionJourneyDiagnostic[]=[];
+  const journey=createAiPaidMinionJourneySession(row=>rows.push(row));
+  const next=journey.advance(state);assert.deepEqual(next,advanceHeadlessGame(state));
+  const hit=rows.find(r=>r.instanceId==="paid-magnetic");assert.ok(hit);assert.equal(hit.firstRecruitFate,"magnetic");
+  assert.equal(hit.outcome,"magnetic");assert.equal(hit.firstCombat,"absent");assert.equal(hit.firstRecruitPlayed,false);
+  assert.ok(!rows.some(r=>r.instanceId==="not-affordable"));
+  journey.close(next.round);
+});
+
+test("paid minion journey keeps a genuinely held physical shop card until later successful play",()=>{
+  let {state,player}=lateRecruit(0x1764,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,5);
+  player.shop=[minion("s15-BG36_854","paid-delayed",{attack:120,health:120,playableFromRound:state.round+1})];
+  const rows:import("../lib/game/engine.ts").AiPaidMinionJourneyDiagnostic[]=[];
+  const journey=createAiPaidMinionJourneySession(row=>rows.push(row));
+  const step=()=>{const measured=journey.advance(state);assert.deepEqual(measured,advanceHeadlessGame(state));state=measured;};
+  step();
+  assert.ok(playerById(state).hand.some(c=>c.instanceId==="paid-delayed"));
+  assert.ok(!rows.some(r=>r.instanceId==="paid-delayed"));
+  step();assert.equal(state.phase,"recruit");
+  player=playerById(state);player.gold=0;player.shop=[];player.spellShop=null;player.additionalSpellShop=[];
+  step();
+  const r=rows.find(r=>r.instanceId==="paid-delayed");assert.ok(r);
+  assert.equal(r.firstRecruitFate,"hand");assert.equal(r.firstCombat,"absent");assert.equal(r.outcome,"played");
+  assert.equal(r.resolvedRound,r.acquiredRound+1);
+  journey.close(state.round);
+});
+
+test("paid journey archive independently verifies exact quotes, actual battle join, and frozen summary",()=>{
+  const rows:import("../lib/game/engine.ts").AiPaidMinionJourneyDiagnostic[]=[];
+  const {state,player}=lateRecruit(0x1765,S15_V112_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,1);
+  player.shop=[minion("s15-BG36_854","archive-paid")];
+  const journey=createAiPaidMinionJourneySession(r=>rows.push(r));
+  const next=journey.advance(state);assert.deepEqual(next,advanceHeadlessGame(state));journey.close(next.round);
+  const r=rows.find(r=>r.instanceId==="archive-paid")!;assert.ok(r);
+  const q={seat:r.seat,round:r.acquiredRound,id:r.instanceId,definitionId:r.definitionId,currency:r.currency,cost:r.cost,finalBoard:true,actualCombat:"same-id" as const,ghost:false,sold:false};
+  const game={seed:10,phases:1,trajectorySha256:"a".repeat(64),quotes:[q],journeys:[r]};
+  const sum=summarizePaidMinionJourney([game]);assert.equal(sum.total.count,1);assert.equal(sum.latePaidGold.count,1);
+  assert.throws(()=>summarizePaidMinionJourney([{...game,quotes:[{...q,cost:2}]}]),/identity\/fate mismatch/);
+  assert.throws(()=>summarizePaidMinionJourney([{...game,journeys:[]}]),/coverage mismatch/);
+  assert.throws(()=>summarizePaidMinionJourney([{...game,quotes:[{...q,actualCombat:"absent"}]}]),/identity\/fate mismatch/);
+  const rules={rosterVersion:S15_V112_ROSTER_VERSION};
+  const manifest=JSON.stringify({protocol:"hstone-initial-tribe-v1",playedGames:0,onlyInitialPublicTribes:true,rules,selected:[{seed:10}]});
+  const hash=createHash("sha256").update(manifest).digest("hex");
+  const report={kind:"summary",protocol:"actual-paid-minion-journey-v1",rules,manifestSha256:hash,summary:sum};
+  const raw=(g:typeof game,rep:typeof report)=>Buffer.from(JSON.stringify({kind:"complete",game:g})+"\n"+JSON.stringify(rep)+"\n");
+  assert.deepEqual(verifyPaidMinionJourneyArchive(raw(game,report),manifest,hash),report);
+  assert.throws(()=>verifyPaidMinionJourneyArchive(raw({...game,seed:9},report),manifest,hash),/schedule mismatch/);
+  assert.throws(()=>verifyPaidMinionJourneyArchive(raw(game,{...report,summary:{...sum,phases:2}}),manifest,hash),/summary mismatch/);
 });

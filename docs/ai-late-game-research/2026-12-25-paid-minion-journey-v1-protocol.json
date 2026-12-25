@@ -1,0 +1,25 @@
+{
+  "protocol": "actual-paid-minion-journey-v1",
+  "baseCommit": "76d9c128e943915e73912d7c75d163e7b45aab54",
+  "baseTree": "759a9d85e273696d43b2ece67271f060b9cf90e7",
+  "roster": "battlegrounds-36.0.3-247416-s15-mix-v112",
+  "policy": "late-game-v6",
+  "scope": "All actual seven AI successful shop minion quotes. Exact physical purchase id, cost and currency, compare independent recruit-flow final board, actual initial battle and sale. For originally held card follow observed play/triple/magnetize/sale/combat hand summon or terminal; explicitly unknown. Late stratum R9+ at purchase tier>=4, paired non-ghost opponent; positive gold separate, free and health separate. No descendant attribution or causal value; no candidate in this run. Compare full state with independent flow observer each phase; first natural game additionally plain full state.",
+  "envelope": {
+    "start": 101300001,
+    "end": 101302000,
+    "candidates": 256,
+    "selected": 24,
+    "salt": "v112-paid-minion-journey-r78-locked"
+  },
+  "sources": {
+    "scripts/diagnose-ai-paid-minion-journey.ts": "df0d2d2aae9445a20ff2303d12d8ba2b37c2e2f9792fe35a9daabb2c2f795147",
+    "lib/game/engine.ts": "bb7a6f299cea3566eea17fe78afc29dec1295e502772682e1dd1f7ab9cc829bc",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/verify-balanced-seed-manifest.ts": "c81f7077ebfc18df2cd5ec627ac6fcd73fbd5647af1c9d1c1f4104fe37ce8b7b",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002"
+  },
+  "maxPhases": 80,
+  "retirement": "Entire initialization envelope; no retries for failure/archive repairs."
+}
