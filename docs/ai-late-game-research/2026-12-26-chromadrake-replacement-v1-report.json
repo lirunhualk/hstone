@@ -1,0 +1,238 @@
+{
+  "protocolSha256": "d0b9d98f904c55b585cfc9f9ced7531d4f6b56229bafaf1115879b7eb37c9e39",
+  "sources": {
+    "./diagnose-ai-chromadrake-replacement.ts": "737b0ed719c9bd0d7a1122f8b3014a09036bfb92a011e8716f141b7fee515bb7",
+    "../lib/game/engine.ts": "8e440127d4cbae7e16024c814a1fab8a4cc5e550164ce886b090f9dded467cab"
+  },
+  "rawSha256": "2ab83eea08308ca836acf5fffccdcd0f8beb3f87960ef59bff99bec6fba0a0bc",
+  "gzipSha256": "66dcfb52d61e120b9912f50908049bb84c9a8f8ad3f53d86108fdc4b3b2af4b0",
+  "summary": {
+    "protocol": {
+      "startSeed": 101990001,
+      "seeds": 24,
+      "maxRounds": 40,
+      "minRound": 9,
+      "minTier": 4,
+      "minNetStats": 4,
+      "minWindows": 12,
+      "minProfiles": 4,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v126"
+    },
+    "policy": "late-game-v6-slot-tier",
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v126",
+      "poolHash": "fdecb1567c1cd558d78ee08f7a69ebf374e32e7fdec8cd41b48fe816a0c4059b",
+      "initialHealth": 40
+    },
+    "completed": 24,
+    "phases": 872,
+    "parity": 872,
+    "total": {
+      "lateSeats": 1042,
+      "fullBoardHighTier": 1032,
+      "anyHeld": 90,
+      "immediateHeld": 71,
+      "heldCards": 299,
+      "immediateCards": 122,
+      "status": {
+        "protected": 30,
+        "direct-action": 0,
+        "no-plan": 40,
+        "rng-or-interaction": 0,
+        "illegal": 0,
+        "unsafe-settlement": 0,
+        "confirmed": 1
+      },
+      "confirmed": {
+        "windows": 1,
+        "profiles": 1,
+        "games": 1,
+        "actualNetStats": 36,
+        "retainedStats": 36,
+        "goldGain": 1
+      }
+    },
+    "byProfile": {
+      "balanced": {
+        "lateSeats": 158,
+        "fullBoardHighTier": 158,
+        "anyHeld": 3,
+        "immediateHeld": 0,
+        "heldCards": 3,
+        "immediateCards": 0,
+        "status": {
+          "protected": 0,
+          "direct-action": 0,
+          "no-plan": 0,
+          "rng-or-interaction": 0,
+          "illegal": 0,
+          "unsafe-settlement": 0,
+          "confirmed": 0
+        },
+        "confirmed": {
+          "windows": 0,
+          "profiles": 0,
+          "games": 0,
+          "actualNetStats": 0,
+          "retainedStats": 0,
+          "goldGain": 0
+        }
+      },
+      "magnetic": {
+        "lateSeats": 170,
+        "fullBoardHighTier": 167,
+        "anyHeld": 22,
+        "immediateHeld": 14,
+        "heldCards": 81,
+        "immediateCards": 20,
+        "status": {
+          "protected": 7,
+          "direct-action": 0,
+          "no-plan": 7,
+          "rng-or-interaction": 0,
+          "illegal": 0,
+          "unsafe-settlement": 0,
+          "confirmed": 0
+        },
+        "confirmed": {
+          "windows": 0,
+          "profiles": 0,
+          "games": 0,
+          "actualNetStats": 0,
+          "retainedStats": 0,
+          "goldGain": 0
+        }
+      },
+      "tempo": {
+        "lateSeats": 143,
+        "fullBoardHighTier": 142,
+        "anyHeld": 20,
+        "immediateHeld": 20,
+        "heldCards": 66,
+        "immediateCards": 42,
+        "status": {
+          "protected": 8,
+          "direct-action": 0,
+          "no-plan": 12,
+          "rng-or-interaction": 0,
+          "illegal": 0,
+          "unsafe-settlement": 0,
+          "confirmed": 0
+        },
+        "confirmed": {
+          "windows": 0,
+          "profiles": 0,
+          "games": 0,
+          "actualNetStats": 0,
+          "retainedStats": 0,
+          "goldGain": 0
+        }
+      },
+      "triple": {
+        "lateSeats": 127,
+        "fullBoardHighTier": 125,
+        "anyHeld": 13,
+        "immediateHeld": 13,
+        "heldCards": 48,
+        "immediateCards": 20,
+        "status": {
+          "protected": 5,
+          "direct-action": 0,
+          "no-plan": 8,
+          "rng-or-interaction": 0,
+          "illegal": 0,
+          "unsafe-settlement": 0,
+          "confirmed": 0
+        },
+        "confirmed": {
+          "windows": 0,
+          "profiles": 0,
+          "games": 0,
+          "actualNetStats": 0,
+          "retainedStats": 0,
+          "goldGain": 0
+        }
+      },
+      "powerLevel": {
+        "lateSeats": 161,
+        "fullBoardHighTier": 161,
+        "anyHeld": 23,
+        "immediateHeld": 20,
+        "heldCards": 88,
+        "immediateCards": 36,
+        "status": {
+          "protected": 9,
+          "direct-action": 0,
+          "no-plan": 10,
+          "rng-or-interaction": 0,
+          "illegal": 0,
+          "unsafe-settlement": 0,
+          "confirmed": 1
+        },
+        "confirmed": {
+          "windows": 1,
+          "profiles": 1,
+          "games": 1,
+          "actualNetStats": 36,
+          "retainedStats": 36,
+          "goldGain": 1
+        }
+      },
+      "economy": {
+        "lateSeats": 144,
+        "fullBoardHighTier": 141,
+        "anyHeld": 4,
+        "immediateHeld": 0,
+        "heldCards": 4,
+        "immediateCards": 0,
+        "status": {
+          "protected": 0,
+          "direct-action": 0,
+          "no-plan": 0,
+          "rng-or-interaction": 0,
+          "illegal": 0,
+          "unsafe-settlement": 0,
+          "confirmed": 0
+        },
+        "confirmed": {
+          "windows": 0,
+          "profiles": 0,
+          "games": 0,
+          "actualNetStats": 0,
+          "retainedStats": 0,
+          "goldGain": 0
+        }
+      },
+      "deathrattle": {
+        "lateSeats": 139,
+        "fullBoardHighTier": 138,
+        "anyHeld": 5,
+        "immediateHeld": 4,
+        "heldCards": 9,
+        "immediateCards": 4,
+        "status": {
+          "protected": 1,
+          "direct-action": 0,
+          "no-plan": 3,
+          "rng-or-interaction": 0,
+          "illegal": 0,
+          "unsafe-settlement": 0,
+          "confirmed": 0
+        },
+        "confirmed": {
+          "windows": 0,
+          "profiles": 0,
+          "games": 0,
+          "actualNetStats": 0,
+          "retainedStats": 0,
+          "goldGain": 0
+        }
+      }
+    },
+    "candidateEvidenceSufficient": false,
+    "promotion": false,
+    "scope": "Actual stops; any held Chromadrake from any source, only green/bronze immediate printed buffs evaluated. A single deterministic safe replacement replay is not actual play or placement."
+  }
+}

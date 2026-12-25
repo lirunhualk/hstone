@@ -26,6 +26,8 @@ import {
 import {
   createGame,
   diagnoseAiHeldBattlecryCycle,
+  diagnoseAiChromadrakeReplacement,
+  advanceHeadlessGameWithChromadrakeReplacementDiagnostics,
   advanceHeadlessGameWithHeldBattlecryCycleDiagnostics,
   advanceHeadlessGame,
   advanceHeadlessGameWithRecruitFlowDiagnostics,
@@ -1936,4 +1938,49 @@ test("targeted cast classifier requires real later sale, exact eligible alternat
   assert.equal(classifyCast(turn,{...cast,trackedOtherChange:true}).cleanWindow,false);
   assert.equal(classifyCast({...turn,combatBoard:[{id:"ally",definitionId:"other"}]},cast).cleanWindow,false);
   assert.throws(()=>classifyCast(turn,{...cast,legalBoardTargetIds:["ally"]}),/illegal recorded target/);
+});
+
+test("single held Chromadrake replacement observes real retained stats without changing the game",()=>{
+  const {state,player}=lateRecruit(0x624fe,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];
+  player.board=[...["BG34_634t","BG34_635t","BG34_636t","BG34_638t","BG34_630","BG35_814"].map((id,i)=>minion(id,"dragon-"+i,{attack:100,health:100})),
+    minion("BG26_135","filler",{attack:14,health:14})];
+  player.hand=[minion("BG34_637t","bronze")];
+  const before=JSON.stringify(state);
+  const row=diagnoseAiChromadrakeReplacement(state,player,"budget");
+  assert.equal(row.status,"confirmed",JSON.stringify(row));
+  assert.equal(row.settlement?.retainedStats,24);
+  assert.equal(row.settlement?.netStats,4);
+  assert.equal(row.settlement?.goldGain,1);
+  assert.equal(JSON.stringify(state),before);
+  const random=structuredClone(state),randomPlayer=playerById(random);
+  randomPlayer.heroPowerId="hero-power-tb_baconshop_hp_042";
+  for(const card of randomPlayer.board)(card.effectCounters??={}).derylHat=1;
+  const randomBefore=JSON.stringify(random);
+  const rejected=diagnoseAiChromadrakeReplacement(random,randomPlayer,"budget");
+  assert.equal(rejected.status,"rng-or-interaction",JSON.stringify(rejected));
+  assert.equal(rejected.settlement,undefined);
+  assert.equal(JSON.stringify(random),randomBefore);
+  player.board[6].divineShield=true;
+  assert.equal(diagnoseAiChromadrakeReplacement(state,player,"budget").status,"no-plan");
+  player.frozen=true;
+  assert.equal(diagnoseAiChromadrakeReplacement(state,player,"budget").status,"protected");
+  player.frozen=false;
+  player.hand=[minion("BG34_635t","black")];
+  const deferred=diagnoseAiChromadrakeReplacement(state,player,"budget");
+  assert.equal(deferred.held,1);assert.equal(deferred.immediateBuffHeld,0);
+  assert.equal(deferred.status,"outside");
+});
+
+test("Chromadrake observer is private, detached, and preserves actual recruit state",()=>{
+  const {state,player}=lateRecruit(0x624ff,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];
+  player.board=plainBodies(7,200);
+  player.hand=[minion("BG34_637t","bronze")];
+  const rows:ReturnType<typeof diagnoseAiChromadrakeReplacement>[]=[];
+  const observed=advanceHeadlessGameWithChromadrakeReplacementDiagnostics(state,row=>rows.push(row));
+  const actual=advanceHeadlessGame(state);
+  assert.deepEqual(observed,actual);assert.ok(rows.some(r=>r.seat===player.id));
+  rows[0].held=999;assert.deepEqual(observed,actual);
 });

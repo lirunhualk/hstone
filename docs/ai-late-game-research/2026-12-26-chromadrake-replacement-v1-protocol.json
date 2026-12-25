@@ -1,0 +1,19 @@
+{
+  "baseCommit": "067e5e3eefb43ecaba4278efba04db287a92cfc8",
+  "protocol": {
+    "startSeed": 101990001,
+    "seeds": 24,
+    "maxRounds": 40,
+    "minRound": 9,
+    "minTier": 4,
+    "minNetStats": 4,
+    "minWindows": 12,
+    "minProfiles": 4,
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v126"
+  },
+  "sources": {
+    "./diagnose-ai-chromadrake-replacement.ts": "737b0ed719c9bd0d7a1122f8b3014a09036bfb92a011e8716f141b7fee515bb7",
+    "../lib/game/engine.ts": "8e440127d4cbae7e16024c814a1fab8a4cc5e550164ce886b090f9dded467cab"
+  },
+  "hypothesis": "Independent late, high-tier full-board natural stops may hide safe one-card green/bronze Chromadrake conversion. Stage only after at least 12 actual deterministic positive local windows across four profiles. Exclude speculative future spell scaling, random routes, and protected engines. No rank inference."
+}

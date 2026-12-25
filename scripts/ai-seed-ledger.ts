@@ -2207,6 +2207,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 101980006,
       retirementReason: "v126-rotation-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v126-chromadrake-replacement-101990001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101990001,
+      endSeed: 101990024,
+      retirementReason: "natural-chromadrake-stop-diagnostic-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

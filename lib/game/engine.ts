@@ -45015,3 +45015,95 @@ export function advanceHeadlessGameWithHeldBattlecryCycleDiagnostics(state:GameS
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");return next;
 }
+
+/** Actual stopped recruit, single retained Chromadrake replacement only.
+ * An isolated deterministic transaction is evidence of local conversion,
+ * not an estimate of the remaining game's placement. */
+export interface AiChromadrakeReplacementRow {
+  seat:PlayerId;round:number;tier:number;stop:AiRecruitStopDiagnostic["stopReason"];
+  boardSize:number;held:number;immediateBuffHeld:number;
+  status:"outside"|"protected"|"direct-action"|"no-plan"|"rng-or-interaction"|"illegal"|"unsafe-settlement"|"confirmed";
+  plan?:{soldId:string;soldDefinitionId:string;cardId:string;definitionId:string;predictedRetainedBuff:number;predictedNetStats:number;legacyGain:number};
+  settlement?:{netStats:number;retainedStats:number;goldGain:number;compositionGain:number};
+}
+const CHROMADRAKE_IMMEDIATE_BUFF_IDS = new Set(["BG34_636t","BG34_637t"]);
+const CHROMADRAKE_IDS = new Set(["BG34_634t","BG34_635t","BG34_636t","BG34_637t","BG34_638t"]);
+
+export function diagnoseAiChromadrakeReplacement(state:GameState,player:PlayerState,stop:AiRecruitStopDiagnostic["stopReason"]):AiChromadrakeReplacementRow {
+  const held=player.hand.filter((c):c is BoardMinionInstance=>c.kind==="minion"&&CHROMADRAKE_IDS.has(c.definitionId));
+  const immediate=held.filter(c=>CHROMADRAKE_IMMEDIATE_BUFF_IDS.has(c.definitionId));
+  const row:AiChromadrakeReplacementRow={seat:player.id,round:state.round,tier:player.tavernTier,stop,boardSize:player.board.length,held:held.length,immediateBuffHeld:immediate.length,status:"outside"};
+  if(player.isHuman||!player.alive||state.round<9||player.tavernTier<4||player.board.length!==MAX_BOARD_SIZE||!immediate.length)return row;
+  if(player.frozen||state.pendingInteraction||stop==="action-limit"||stop==="protected-offer"){row.status="protected";return row;}
+  const reserved=aiReservedCombatHandMinionIds(state,player);
+  const eligible=aiHandMinionsAfterAncientSoulReservation(player,player.hand.filter((c):c is BoardMinionInstance=>
+    c.kind==="minion"&&(c.playableFromRound??0)<=state.round&&(c.destroyAfterPlayThroughRound??-1)<state.round&&
+    !reserved.has(c.instanceId)&&!getMinionDefinition(c.definitionId).inHandStartOfCombat&&canAiSafelyPlayMinion(state,player,c)));
+  if(chooseAiHandMinionAction(player,eligible)){row.status="direct-action";return row;}
+  for(const card of eligible){
+    if(!CHROMADRAKE_IMMEDIATE_BUFF_IDS.has(card.definitionId)||card.grantsTripleReward||card.attachments.length||
+      heldCycleOwnsPair(player,card)||projectedAiMinionPlayDamage(state,player,card).rawDamage!==0)continue;
+    for(const option of aiReplacementOptions(player,card)){
+      const sold=player.board[option.boardIndex],d=getMinionDefinition(sold.definitionId);
+      // Preserve engines, pairs, golden/attached cards, and prominent
+      // combat roles; do not sell a protected unit for printed stats.
+      if(!heldCycleCanSell(sold)||heldCycleOwnsPair(player,sold)||option.growthLoss>1e-9||
+        sold.taunt||sold.divineShield||sold.reborn||sold.venomous||sold.poisonous||sold.windfury||sold.cleave||sold.stealth||
+        sold.alwaysAttacksLowestAttack||d.deathrattle?.length||d.rally?.length||d.startOfCombat?.length)continue;
+      const retained=player.board.filter((_,i)=>i!==option.boardIndex);
+      const predictedRetainedBuff=heldCyclePrintedBuff(player,retained,card);
+      const predictedNetStats=flowStats(card)-flowStats(sold)+predictedRetainedBuff;
+      if(predictedRetainedBuff<=0||predictedNetStats<4)continue;
+      const plan={soldId:sold.instanceId,soldDefinitionId:sold.definitionId,cardId:card.instanceId,definitionId:card.definitionId,predictedRetainedBuff,predictedNetStats,legacyGain:option.gain};
+      if(!row.plan||plan.predictedNetStats>row.plan.predictedNetStats||
+        (plan.predictedNetStats===row.plan.predictedNetStats&&plan.legacyGain>row.plan.legacyGain))row.plan=plan;
+    }
+  }
+  if(!row.plan){row.status="no-plan";return row;}
+  // One chosen plan, no retries, no inspection of stochastic outcomes.
+  const plan=row.plan,trial=cloneState(state),owner=findPlayer(trial,player.id);
+  if(!owner){row.status="illegal";return row;}
+  const rng=trial.rngState;
+  const step=(act:()=>boolean):boolean=>{
+    const ok=act();
+    if(trial.rngState!==rng||trial.pendingInteraction){row.status="rng-or-interaction";return false;}
+    if(!ok){row.status="illegal";return false;}
+    return true;
+  };
+  if(!step(()=>sellMinion(trial,owner,owner.board.findIndex(c=>c.instanceId===plan.soldId))))return row;
+  const card=owner.hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.instanceId===plan.cardId);
+  if(!card||projectedAiMinionPlayDamage(trial,owner,card).rawDamage!==0){row.status="unsafe-settlement";return row;}
+  if(!step(()=>playHandCard(trial,owner,plan.cardId)))return row;
+  const retained=player.board.filter(c=>c.instanceId!==plan.soldId);
+  const expectedBoard=[...retained.map(c=>c.instanceId),plan.cardId].sort();
+  const expectedHand=player.hand.filter(c=>c.instanceId!==plan.cardId).map(c=>c.instanceId).sort();
+  const stats=(p:PlayerState)=>p.board.reduce((sum,c)=>sum+flowStats(c),0);
+  const retainedStats=retained.reduce((sum,c)=>sum+flowStats(owner.board.find(a=>a.instanceId===c.instanceId)??c)-flowStats(c),0);
+  const netStats=stats(owner)-stats(player),compositionGain=aiCompositionValue(owner)-aiCompositionValue(player),goldGain=owner.gold-player.gold;
+  if(JSON.stringify(owner.board.map(c=>c.instanceId).sort())!==JSON.stringify(expectedBoard)||
+    JSON.stringify(owner.hand.map(c=>c.instanceId).sort())!==JSON.stringify(expectedHand)||
+    JSON.stringify(owner.shop)!==JSON.stringify(player.shop)||JSON.stringify(owner.spellShop)!==JSON.stringify(player.spellShop)||
+    JSON.stringify(owner.additionalSpellShop)!==JSON.stringify(player.additionalSpellShop)||
+    JSON.stringify(owner.pendingSystemSpellIds)!==JSON.stringify(player.pendingSystemSpellIds)||
+    JSON.stringify(owner.pendingSpellcraft)!==JSON.stringify(player.pendingSpellcraft)||
+    player.health!==owner.health||player.armor!==owner.armor||goldGain<1||netStats<4||
+    retainedStats<plan.predictedRetainedBuff||compositionGain< -1e-9){
+    row.status="unsafe-settlement";return row;
+  }
+  row.status="confirmed";row.settlement={netStats,retainedStats,goldGain,compositionGain};return row;
+}
+
+export function advanceHeadlessGameWithChromadrakeReplacementDiagnostics(state:GameState,observe:(row:AiChromadrakeReplacementRow)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      let stop:AiRecruitStopDiagnostic|undefined;
+      runAiRecruit(current,player,r=>{stop=r;});
+      if(!stop)throw new Error("missing actual recruit stop");
+      observe(diagnoseAiChromadrakeReplacement(current,player,stop.stopReason));
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");return next;
+}
