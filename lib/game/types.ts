@@ -1279,6 +1279,8 @@ export interface MinionDefinition {
   divineShield?: boolean;
   reborn?: boolean;
   stealth?: boolean;
+  /** A Mission is one-time per owned minion; an actual Triple resets it. */
+  mission?: { kind: "endTurnAttackMaxGold"; minimumAttack: number; amount: number; goldenMode: "doubleAmount" };
   /** Official S15: incoming direct attack damage is halved, rounded up. */
   resilient?: boolean;
   poisonous?: boolean;

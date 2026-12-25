@@ -1,4 +1,4 @@
-import {S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -29,6 +29,7 @@ import { S15_SHAMAN_ID, S15_REFINER_ID } from "../lib/game/s15-rotation-v70.ts";
 import { S15_COURIER_ID, S15_ROGERS_ID } from "../lib/game/s15-rotation-v69.ts";
 import { S15_LEVIATHAN_ID, S15_EVOKER_ID } from "../lib/game/s15-rotation-v68.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
+import { recruitGoldCapacity } from "../lib/game/gold.ts";
 import type { GameState } from "../lib/game/types.ts";
 
 const PASS_QUARTERMASTER_ID = "frostlamp-pass-quartermaster";
@@ -585,7 +586,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V109_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V110_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3781,4 +3782,160 @@ test("v108 historical golden champion and frozen retired offer genuinely save, r
   assert.ok(state.players[0].board.some(c=>c.definitionId==="BG29_841"));
   state=gameReducer(state,{type:"SELL_MINION",boardIndex:0});
   assert.equal(restoreSave(state).pool.BG29_840,3);
+});
+
+const V110_CANNONEER="s15-BG37_314";
+function buyMissionSpell(state:GameState,id:string):GameState{
+  state=spellOnly(state,id,6);
+  const spell=state.players[0].spellShop!;
+  assert.equal(spell.definitionId,id);
+  return gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:spell.instanceId});
+}
+function castMissionSpell(state:GameState,id:string,target:string):GameState{
+  state=buyMissionSpell(state,id);
+  const spell=state.players[0].hand.find(c=>c.definitionId===id)!;
+  return gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target});
+}
+function missionState(copies=1):GameState{
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V110_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=buyCopies(state,V110_CANNONEER,copies);return playMinion(state,V110_CANNONEER);
+}
+function isolateMissionFight(state:GameState):void {
+  // A second controlled combat can have an exhausted opponent pool. Use its
+  // prior actual persistent body as the fixture rather than inventing an offer.
+  const enemy=state.players[1];
+  if(!enemy.shop.some(card=>card.attack>0))enemy.shop=[...enemy.board];
+  isolateV57Fight(state);
+}
+function missionSource(state:GameState){
+  const c=state.players[0].board.find(m=>m.definitionId===V110_CANNONEER);assert.ok(c);return c;
+}
+
+test("v110 Cannoneer is the sole added recruitable card; v109 retirees and generated Chromadrakes remain excluded",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=minionDefinitionsForSeason(season,S15_V109_ROSTER_VERSION),current=minionDefinitionsForSeason(season,S15_V110_ROSTER_VERSION);
+    assert.deepEqual(current.filter(d=>!old.some(o=>o.id===d.id)).map(d=>d.id),[V110_CANNONEER]);
+    assert.deepEqual(old.filter(d=>!current.some(o=>o.id===d.id)),[]);
+    const prior=rosterRotationEligibility(S15_V109_ROSTER_VERSION),next=rosterRotationEligibility(S15_V110_ROSTER_VERSION);
+    assert.deepEqual(next.required.filter(id=>!prior.required.includes(id)),[V110_CANNONEER]);
+    for(const id of ["BG29_840","BG29_841","BG29_862","BG32_341","BG34_634t","BG34_635t","BG34_636t","BG34_637t","BG34_638t"])assert.ok(next.poolExcluded.includes(id));
+  }
+  for(const copies of [1,3]){
+    const state=missionState(copies),card=missionSource(state);
+    assert.deepEqual([card.cardId,card.tier,card.attack,card.health,card.tribes,card.golden],
+      [copies===3?"BG37_314_G":"BG37_314",2,copies===3?2:1,copies===3?14:7,["pirate"],copies===3]);
+    assert.equal(card.effectCounters?.missionCompleted??0,0);
+    assert.ok(!card.description.includes("使命已完成"));
+    assert.deepEqual(restoreSave(state).pool,state.pool);
+    const invalid=structuredClone(state);missionSource(invalid).effectCounters={missionCompleted:2};assert.equal(normalizePersistedGameState(invalid),null);
+    const old=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V110_ROSTER_VERSION);old.contentVersion=S15_V109_ROSTER_VERSION;assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+
+test("v110 Mission checks six Attack at end turn, rewards ordinary and golden once even with Drakkari",()=>{
+  for(const copies of [1,3]){
+    let state=missionState(copies); const id=missionSource(state).instanceId;
+    const initial=state.players[0].maxGold;
+    state=buyCopies(state,"BG26_ICC_901");state=playMinion(state,"BG26_ICC_901");
+    state=castMissionSpell(state,"tavern-spell-pointy-arrow",id);
+    assert.equal(missionSource(state).attack,copies===3?6:5);
+    assert.equal(state.players[0].maxGold,initial);assert.equal(missionSource(state).effectCounters?.missionCompleted??0,0);
+    if(copies===1){
+      const below=structuredClone(state);isolateMissionFight(below);
+      const end=gameReducer(below,{type:"END_TURN"});assert.equal(end.players[0].maxGold,initial);assert.equal(missionSource(end).effectCounters?.missionCompleted??0,0);
+      state=castMissionSpell(state,"tavern-spell-tavern-dish-banana",id);
+    }
+    isolateMissionFight(state);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    const reward=copies===3?2:1;assert.equal(state.players[0].maxGold,initial+reward);
+    assert.equal(missionSource(state).effectCounters?.missionCompleted,1);assert.ok(missionSource(state).description.includes("使命已完成"));
+    state=gameReducer(state,{type:"CONTINUE"});assert.equal(state.phase,"recruit");
+    assert.equal(state.players[0].gold,recruitGoldCapacity(state,state.players[0]));
+    isolateMissionFight(state);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    assert.equal(state.players[0].maxGold,initial+reward);assert.equal(missionSource(state).effectCounters?.missionCompleted,1);
+  }
+});
+
+test("v110 a completed Cannoneer resets through a real Triple, not through another end-turn pulse or in-place golden",()=>{
+  let state=missionState();const id=missionSource(state).instanceId,initial=state.players[0].maxGold;
+  state=castMissionSpell(state,"tavern-spell-pointy-arrow",id);state=castMissionSpell(state,"tavern-spell-tavern-dish-banana",id);
+  isolateMissionFight(state);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(state.players[0].maxGold,initial+1);state=gameReducer(state,{type:"CONTINUE"});
+  // An in-place golden effect does not create a new triple mission.
+  let transformed=structuredClone(state);
+  transformed=castMissionSpell(transformed,S15_EYES_OF_EARTH_MOTHER_ID,id);
+  assert.equal(missionSource(transformed).golden,true);assert.equal(missionSource(transformed).effectCounters?.missionCompleted,1);
+  isolateMissionFight(transformed);transformed=gameReducer(transformed,{type:"END_TURN"});assert.equal(transformed.players[0].maxGold,initial+1);
+  // Actual acquisition of two more copies consumes the completed ordinary card.
+  state=buyCopies(state,V110_CANNONEER,2);const gold=state.players[0].hand.find(c=>c.definitionId===V110_CANNONEER)!;assert.ok(gold.kind==="minion");
+  assert.equal(gold.golden,true);assert.equal(gold.effectCounters?.missionCompleted??0,0);assert.ok(gold.attack>=6);
+  state=playMinion(state,V110_CANNONEER);isolateMissionFight(state);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(state.players[0].maxGold,initial+3);assert.equal(missionSource(state).effectCounters?.missionCompleted,1);
+});
+
+test("v110 Mission in hand is inert even when threshold is met",()=>{
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V110_ROSTER_VERSION);state=buyCopies(state,V110_CANNONEER);
+  const held=state.players[0].hand.find(c=>c.definitionId===V110_CANNONEER)!;assert.ok(held.kind==="minion");held.attack=10;
+  const oldHand=structuredClone(state.players[0].hand),gold=state.players[0].maxGold;
+  isolateMissionFight(state);state.players[0].hand=oldHand;state=gameReducer(state,{type:"END_TURN"});
+  assert.equal(state.players[0].maxGold,gold);
+  const retained=state.players[0].hand.find(c=>c.definitionId===V110_CANNONEER);assert.ok(retained?.kind==="minion");assert.equal(retained.effectCounters?.missionCompleted??0,0);
+});
+
+test("v110 AI actually completes a visible Cannoneer mission with already-held simple buffs",()=>{
+  let state=missionState();const id=missionSource(state).instanceId;
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state=buyMissionSpell(state,"tavern-spell-pointy-arrow");state=buyMissionSpell(state,"tavern-spell-tavern-dish-banana");
+  const human=state.players[0],ai=state.players[1];
+  ai.board=human.board;human.board=[];ai.hand=human.hand;human.hand=[];
+  ai.board.find(c=>c.definitionId==="BG35_801")!.attack=25;ai.board.find(c=>c.definitionId==="BG35_801")!.health=25;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.gold=0;ai.health=40;ai.armor=0;ai.tavernTier=4;
+  state.round=8;state.pendingInteraction=null;
+  const max=ai.maxGold,prior=JSON.stringify(state);
+  const after=gameReducer(state,{type:"END_TURN"});assert.equal(JSON.stringify(state),prior);
+  const real=after.players[1],source=real.board.find(c=>c.instanceId===id)!;
+  assert.ok(source.attack>=6);assert.equal(source.effectCounters?.missionCompleted,1);assert.equal(real.maxGold,max+1);
+  assert.ok(!real.hand.some(c=>c.definitionId==="tavern-spell-pointy-arrow"||c.definitionId==="tavern-spell-tavern-dish-banana"));
+});
+
+test("v110 checks Mission against actual final end-turn Attack, including existing friendly end-turn buffs",()=>{
+  let state=missionState();const id=missionSource(state).instanceId,max=state.players[0].maxGold;
+  state=castMissionSpell(state,"tavern-spell-pointy-arrow",id);assert.equal(missionSource(state).attack,5);
+  state=buyCopies(state,"frostlamp-lantern-guide");state=playMinion(state,"frostlamp-lantern-guide");
+  assert.equal(missionSource(state).attack,5);
+  isolateMissionFight(state);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(missionSource(state).attack,7);assert.equal(state.players[0].maxGold,max+1);
+  assert.equal(missionSource(state).effectCounters?.missionCompleted,1);
+});
+
+test("v110 separate ordinary mission copies each complete once",()=>{
+  let state=missionState();state=buyCopies(state,V110_CANNONEER);state=playMinion(state,V110_CANNONEER);
+  const ids=state.players[0].board.filter(c=>c.definitionId===V110_CANNONEER).map(c=>c.instanceId),max=state.players[0].maxGold;
+  assert.equal(ids.length,2);
+  for(const id of ids){state=castMissionSpell(state,"tavern-spell-pointy-arrow",id);state=castMissionSpell(state,"tavern-spell-tavern-dish-banana",id);}
+  isolateMissionFight(state);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(state.players[0].maxGold,max+2);
+  assert.ok(state.players[0].board.filter(c=>c.definitionId===V110_CANNONEER).every(c=>c.effectCounters?.missionCompleted===1));
+});
+
+test("v110 AI buys a visible Cannoneer before spending the exact held Attack buffs, with safety/insufficient-budget guards",()=>{
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V110_ROSTER_VERSION);state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state=buyMissionSpell(state,"tavern-spell-pointy-arrow");state=buyMissionSpell(state,"tavern-spell-tavern-dish-banana");
+  state=refreshOnly(state,V110_CANNONEER,1,6);
+  const human=state.players[0],ai=state.players[1];
+  ai.board=human.board;human.board=[];ai.hand=human.hand;human.hand=[];ai.shop=human.shop;human.shop=[];
+  ai.board[0].attack=25;ai.board[0].health=25;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.gold=3;ai.health=40;ai.armor=0;ai.tavernTier=4;
+  state.round=8;state.pendingInteraction=null;const max=ai.maxGold,id=ai.shop[0].instanceId,prior=JSON.stringify(state);
+  const result=gameReducer(state,{type:"END_TURN"});assert.equal(JSON.stringify(state),prior);
+  const real=result.players[1],source=real.board.find(c=>c.instanceId===id)!;
+  assert.ok(source.attack>=6);assert.equal(source.effectCounters?.missionCompleted,1);assert.equal(real.maxGold,max+1);assert.equal(real.gold,0);assert.equal(source.poolCopies,1);
+  for(const guard of ["low-health","insufficient"]){
+    const guarded=structuredClone(state),p=guarded.players[1];
+    if(guard==="low-health")p.health=17;else p.hand=p.hand.filter(c=>c.definitionId!=="tavern-spell-tavern-dish-banana");
+    const after=gameReducer(guarded,{type:"END_TURN"});
+    assert.equal(after.players[1].maxGold,max,guard+JSON.stringify(after.players[1].board.map(c=>[c.definitionId,c.attack,c.effectCounters])));
+    assert.ok(!after.players[1].board.some(c=>c.definitionId===V110_CANNONEER&&c.effectCounters?.missionCompleted===1));
+  }
 });

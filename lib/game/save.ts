@@ -1,3 +1,4 @@
+import { S15_AMBITIOUS_CANNONEER_ID } from "./s15-rotation-v110.ts";
 import { S15_UNHOLY_RITUAL_DEATHRATTLE_ID } from "./s15-rotation-v95.ts";
 import {
   CURRENT_ROSTER_VERSION,
@@ -7,6 +8,7 @@ import {
   S15_V97_ROSTER_VERSION,
   S15_V98_ROSTER_VERSION,
   S15_V102_ROSTER_VERSION,
+  S15_V110_ROSTER_VERSION,
   S15_V109_ROSTER_VERSION,
   S15_V108_ROSTER_VERSION,
   S15_V107_ROSTER_VERSION,
@@ -2672,7 +2674,7 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   }
   const invalidShopDiscount = (card: unknown, shop: boolean): boolean => isRecord(card) &&
     card.shopPriceReduction !== undefined &&
-    (!shop || (value.contentVersion !== S15_V94_ROSTER_VERSION && value.contentVersion !== S15_V95_ROSTER_VERSION && value.contentVersion !== S15_V96_ROSTER_VERSION && value.contentVersion !== S15_V97_ROSTER_VERSION && value.contentVersion !== S15_V98_ROSTER_VERSION && value.contentVersion !== S15_V99_ROSTER_VERSION && (value.contentVersion !== S15_V100_ROSTER_VERSION && (value.contentVersion !== S15_V101_ROSTER_VERSION && (value.contentVersion !== S15_V102_ROSTER_VERSION && (value.contentVersion !== S15_V103_ROSTER_VERSION && (value.contentVersion !== S15_V104_ROSTER_VERSION && (value.contentVersion !== S15_V105_ROSTER_VERSION && (value.contentVersion !== S15_V106_ROSTER_VERSION && (value.contentVersion !== S15_V107_ROSTER_VERSION && (value.contentVersion !== S15_V108_ROSTER_VERSION && value.contentVersion !== S15_V109_ROSTER_VERSION)))))))))) ||
+    (!shop || (value.contentVersion !== S15_V94_ROSTER_VERSION && value.contentVersion !== S15_V95_ROSTER_VERSION && value.contentVersion !== S15_V96_ROSTER_VERSION && value.contentVersion !== S15_V97_ROSTER_VERSION && value.contentVersion !== S15_V98_ROSTER_VERSION && value.contentVersion !== S15_V99_ROSTER_VERSION && (value.contentVersion !== S15_V100_ROSTER_VERSION && (value.contentVersion !== S15_V101_ROSTER_VERSION && (value.contentVersion !== S15_V102_ROSTER_VERSION && (value.contentVersion !== S15_V103_ROSTER_VERSION && (value.contentVersion !== S15_V104_ROSTER_VERSION && (value.contentVersion !== S15_V105_ROSTER_VERSION && (value.contentVersion !== S15_V106_ROSTER_VERSION && (value.contentVersion !== S15_V107_ROSTER_VERSION && (value.contentVersion !== S15_V108_ROSTER_VERSION && (value.contentVersion !== S15_V109_ROSTER_VERSION && value.contentVersion !== S15_V110_ROSTER_VERSION))))))))))) ||
       (card.kind !== "minion" && card.kind !== "tavernSpell") ||
       typeof card.shopPriceReduction !== "number" || !Number.isSafeInteger(card.shopPriceReduction) || card.shopPriceReduction < 0);
   if (Array.isArray(value.players) && value.players.some(player => isRecord(player) &&
@@ -2681,8 +2683,11 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   // Existing pieces and pending Discover options must belong to this match,
   // even though historical definitions remain available for old saves.
   const invalidCard = (card: unknown): boolean => isRecord(card) && (
+    (isRecord(card.effectCounters) && card.effectCounters.missionCompleted !== undefined &&
+      (value.contentVersion !== S15_V110_ROSTER_VERSION || card.definitionId !== S15_AMBITIOUS_CANNONEER_ID ||
+       (card.effectCounters.missionCompleted !== 0 && card.effectCounters.missionCompleted !== 1))) ||
     (typeof card.definitionId === "string" && (excluded.has(card.definitionId)||card.definitionId===S15_UNHOLY_RITUAL_DEATHRATTLE_ID)) ||
-    (value.contentVersion!==S15_V95_ROSTER_VERSION && value.contentVersion!==S15_V96_ROSTER_VERSION && value.contentVersion!==S15_V97_ROSTER_VERSION && value.contentVersion!==S15_V98_ROSTER_VERSION && value.contentVersion!==S15_V99_ROSTER_VERSION && (value.contentVersion!==S15_V100_ROSTER_VERSION && (value.contentVersion!==S15_V101_ROSTER_VERSION && (value.contentVersion !== S15_V102_ROSTER_VERSION && (value.contentVersion !== S15_V103_ROSTER_VERSION && (value.contentVersion !== S15_V104_ROSTER_VERSION && (value.contentVersion !== S15_V105_ROSTER_VERSION && (value.contentVersion !== S15_V106_ROSTER_VERSION && (value.contentVersion !== S15_V107_ROSTER_VERSION && (value.contentVersion !== S15_V108_ROSTER_VERSION && value.contentVersion !== S15_V109_ROSTER_VERSION))))))))) && Array.isArray(card.learnedDeathrattles) &&
+    (value.contentVersion!==S15_V95_ROSTER_VERSION && value.contentVersion!==S15_V96_ROSTER_VERSION && value.contentVersion!==S15_V97_ROSTER_VERSION && value.contentVersion!==S15_V98_ROSTER_VERSION && value.contentVersion!==S15_V99_ROSTER_VERSION && (value.contentVersion!==S15_V100_ROSTER_VERSION && (value.contentVersion!==S15_V101_ROSTER_VERSION && (value.contentVersion !== S15_V102_ROSTER_VERSION && (value.contentVersion !== S15_V103_ROSTER_VERSION && (value.contentVersion !== S15_V104_ROSTER_VERSION && (value.contentVersion !== S15_V105_ROSTER_VERSION && (value.contentVersion !== S15_V106_ROSTER_VERSION && (value.contentVersion !== S15_V107_ROSTER_VERSION && (value.contentVersion !== S15_V108_ROSTER_VERSION && (value.contentVersion !== S15_V109_ROSTER_VERSION && value.contentVersion !== S15_V110_ROSTER_VERSION)))))))))) && Array.isArray(card.learnedDeathrattles) &&
       card.learnedDeathrattles.some(r=>isRecord(r)&&r.definitionId===S15_UNHOLY_RITUAL_DEATHRATTLE_ID)) ||
     (!rotation && card.resilient === true) ||
     (Array.isArray(card.attachments) && card.attachments.some(invalidCard)));
