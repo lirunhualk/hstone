@@ -1,3 +1,5 @@
+import { S15_V119_ROSTER_VERSION, S15_SANGUINE_CHAMPION_ID } from "../lib/game/s15-rotation-v119.ts";
+import { tierSevenDefinitionsForRosterVersion } from "../lib/game/content.ts";
 import { S15_V118_ROSTER_VERSION, S15_GHASTCOILER_ID } from "../lib/game/s15-rotation-v118.ts";
 import { S15_V117_ROSTER_VERSION, S15_BRUTAL_BRISTLETHORN_ID } from "../lib/game/s15-rotation-v117.ts";
 import {S15_V116_ROSTER_VERSION,S15_V115_ROSTER_VERSION,S15_V114_ROSTER_VERSION,S15_V113_ROSTER_VERSION,S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
@@ -589,7 +591,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V118_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V119_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -5154,4 +5156,100 @@ test("v118 AI legally buys and plays the five-star Ghastcoiler",()=>{
   state.lobbySystemsEnabled=false;state.systemEventId=null;
   state=gameReducer(state,{type:"END_TURN"});
   assert.ok(state.players[1].board.some(c=>c.instanceId===offer.instanceId&&c.definitionId===S15_GHASTCOILER_ID));
+});
+
+test("v119 Sanguine Champion becomes an ordinary Tier 6 print without duplicate Tier 7 insertion",()=>{
+  const id=S15_SANGUINE_CHAMPION_ID,oldId="BG23_017",d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.collectible,d.effectSupport],
+    [oldId,"BG23_017_G","鲜血勇士",6,9,4,["quilboar"],true,"complete"]);
+  assert.equal(getMinionDefinition(oldId).tier,7);
+  const seed=eligibleRotationState(id,S15_V119_ROSTER_VERSION).seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V118_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V119_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),Object.hasOwn(old.pool,oldId)?[oldId]:[]);
+    assert.deepEqual(minionDefinitionsForSeason(season,S15_V119_ROSTER_VERSION).filter(m=>m.cardId===oldId).map(m=>m.id),[id]);
+    assert.ok(!minionDefinitionsForSeason(season,S15_V119_ROSTER_VERSION).some(m=>m.id==="ghastcoiler"));
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(now).pool,now.pool);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+    now.pool[oldId]=1;assert.equal(normalizePersistedGameState(now),null);
+  }
+  const legacyTier7=tierSevenDefinitionsForRosterVersion(S15_V118_ROSTER_VERSION);
+  assert.ok(legacyTier7.some(d=>d.id===oldId));
+  assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V119_ROSTER_VERSION).map(d=>d.id),legacyTier7.filter(d=>d.id!==oldId).map(d=>d.id));
+  const initial=eligibleRotationState(id,S15_V119_ROSTER_VERSION);
+  assert.equal(refreshOnly(structuredClone(initial),id,1,5).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(initial),id,1,6).players[0].shop[0]?.definitionId,id);
+  // This fixed fixture naturally initializes the shared Tier 7 event with Quilboar.
+  const oldLobby=createLobbyGame(43,undefined,FROSTLAMP_SEASON_ID,S15_V118_ROSTER_VERSION);
+  const newLobby=createLobbyGame(43,undefined,FROSTLAMP_SEASON_ID,S15_V119_ROSTER_VERSION);
+  assert.equal(oldLobby.systemEventId,"system-event-norgannon");assert.equal(newLobby.systemEventId,"system-event-norgannon");
+  assert.equal(oldLobby.pool[oldId],5);assert.equal(newLobby.pool[oldId],undefined);
+  assert.equal(newLobby.pool[id],7);
+  assert.deepEqual(restoreSave(oldLobby).pool,oldLobby.pool);assert.deepEqual(restoreSave(newLobby).pool,newLobby.pool);
+});
+
+test("v119 ordinary and Golden Sanguine Champion really improve future gems through both triggers and save",()=>{
+  const id=S15_SANGUINE_CHAMPION_ID;
+  for(const copies of [1,3]){
+    let state=eligibleRotationState(id,S15_V119_ROSTER_VERSION);
+    state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+    state=buyCopies(state,id,copies);
+    const owned=state.players[0].hand.find(c=>c.definitionId===id);
+    assert.ok(owned?.kind==="minion");const scale=copies===3?2:1;
+    assert.deepEqual([owned.tier,owned.attack,owned.health,owned.golden],[6,9*scale,4*scale,copies===3]);
+    const startAttack=state.players[0].bloodGemAttack,startHealth=state.players[0].bloodGemHealth;
+    state=playMinion(state,id);
+    assert.deepEqual([state.players[0].bloodGemAttack,state.players[0].bloodGemHealth],[startAttack+scale,startHealth+scale]);
+    const champ=state.players[0].board.find(c=>c.definitionId===id)!;
+    state.players[0].hand.push({kind:"bloodGem",instanceId:"v119-gem",definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"});
+    const beforeStats=[champ.attack,champ.health];
+    state=gameReducer(state,{type:"CAST_BLOOD_GEM",cardInstanceId:"v119-gem",targetInstanceId:champ.instanceId});
+    const buffed=state.players[0].board.find(c=>c.definitionId===id)!;
+    assert.deepEqual([buffed.attack,buffed.health],[beforeStats[0]+startAttack+scale,beforeStats[1]+startHealth+scale]);
+    buffed.attack=0;buffed.health=1;buffed.taunt=true;
+    const enemy=state.players[1];enemy.board=[{...structuredClone(buffed),instanceId:"v119-wall",poolCopies:0,definitionId:"BG35_801",cardId:"BG35_801",golden:false,attack:100,health:100}];
+    prepareTravelFight(state,100,100);
+    state=restoreSave(state);
+    state=gameReducer(state,{type:"END_TURN"});
+    assert.deepEqual([state.players[0].bloodGemAttack,state.players[0].bloodGemHealth],[startAttack+2*scale,startHealth+2*scale]);
+    const loaded=restoreSave(state);assert.deepEqual([loaded.players[0].bloodGemAttack,loaded.players[0].bloodGemHealth],[startAttack+2*scale,startHealth+2*scale]);
+  }
+});
+
+test("v119 AI legally recruits Sanguine Champion and realizes its Battlecry",()=>{
+  const id=S15_SANGUINE_CHAMPION_ID;let state=eligibleRotationState(id,S15_V119_ROSTER_VERSION);
+  state=refreshOnly(state,id,1,6);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];human.shop=[];
+  ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=6;ai.heroPowerId=null;ai.trinketIds=[];
+  ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;ai.freeRefreshes=0;state.round=12;
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const before=ai.bloodGemAttack;
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.ok(state.players[1].board.some(c=>c.instanceId===offer.instanceId&&c.definitionId===id));
+  assert.ok(state.players[1].bloodGemAttack>=before+1);
+});
+
+test("v119 Norgannon's Tier 7 discovery uses only current Tier 7 pool; v118 can still discover the old Champion",()=>{
+  for(const version of [S15_V118_ROSTER_VERSION,S15_V119_ROSTER_VERSION] as const){
+    let state=createLobbyGame(43,undefined,FROSTLAMP_SEASON_ID,version);
+    const offer=state.pendingInteraction;assert.ok(offer?.kind==="heroChoice");
+    state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:offer.interactionId,optionInstanceId:offer.optionIds[0]});
+    const player=state.players[0];player.heroPowerId=null;player.trinketIds=[];player.tavernTier=6;
+    const activeEligible=tierSevenDefinitionsForRosterVersion(version).filter(d=>state.pool[d.id]>0);
+    assert.ok(activeEligible.length>0);
+    const target=version===S15_V118_ROSTER_VERSION?"BG23_017":activeEligible[0].id;
+    for(const d of activeEligible)state.pool[d.id]=d.id===target?1:0;
+    const template=player.shop[0];assert.ok(template);
+    player.hand=[{...template,kind:"tripleReward",instanceId:"v119-tier7-reward",definitionId:"triple-reward",cardId:"TB_BaconShop_Triples_01",name:"三连奖励",tier:7,description:"发现一个 7 级随从。",attack:0,health:0,poolCopies:0,grantsTripleReward:false}];
+    state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:"v119-tier7-reward"});
+    const result=state.pendingInteraction;assert.ok(result?.kind==="discover");
+    assert.deepEqual(result.options.map(c=>[c.definitionId,c.tier]),[[target,7]]);
+    if(version===S15_V119_ROSTER_VERSION){
+      assert.ok(result.options.every(c=>c.cardId!=="BG23_017"));
+      assert.equal(state.pool[S15_SANGUINE_CHAMPION_ID],7);
+    }
+    assert.ok(restoreSave(state));
+  }
 });
