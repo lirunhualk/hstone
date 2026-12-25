@@ -18709,8 +18709,10 @@ function applyTavernSpellEffect(
           player.magnetizationsThisGame ?? 0,
         );
       }
-      aiGoldenTouchObservers.get(state)?.(Object.freeze({kind:"cast",seat:player.id,round:state.round,spellId:spell.instanceId,
-        gold:player.gold,candidates:candidates.length,chosenId:chosen?.instanceId??null,chosenDefinitionId:chosen?.definitionId??null}));
+      const observer=aiGoldenTouchObservers.get(state);
+      if(observer)observer(Object.freeze({kind:"cast",seat:player.id,round:state.round,spellId:spell.instanceId,
+        gold:player.gold,candidates:candidates.length,chosenId:chosen?.instanceId??null,chosenDefinitionId:chosen?.definitionId??null,
+        tier:player.tavernTier,purchasesBefore:aiRecruitFlowTrackers.get(state)?.freshPurchases.length??0,opportunity:chosen?goldenTouchOpportunity(state,player,chosen):null}));
       break;
     }
     case "saloonsFinest":
@@ -32811,8 +32813,25 @@ function resolveCombatGainBloodGems(
  * actual Golden Touch target only after commitment. Never a public AI event. */
 export type AiGoldenTouchObservation=Readonly<
   {kind:"grant";seat:PlayerId;round:number;sourceId:string;golden:boolean;handBefore:number;result:"added"|"handFull";spellId:string|null}|
-  {kind:"cast";seat:PlayerId;round:number;spellId:string;gold:number;candidates:number;chosenId:string|null;chosenDefinitionId:string|null}
+  {kind:"cast";seat:PlayerId;round:number;spellId:string;gold:number;candidates:number;chosenId:string|null;chosenDefinitionId:string|null;
+    tier:number; purchasesBefore:number; opportunity:AiGoldenTouchOpportunity|null}
 >;
+/** Observed after the real spell resolves; this is an existing-policy local
+ * eligibility proxy, not a recommendation or a simulated benefit. */
+export interface AiGoldenTouchOpportunity {
+  instanceId:string; quote:MinionPurchaseQuote|null; canBuy:boolean; rawPlayDamage:number;
+  route:"open-slot"|"magnetic"|"triple"|"replacement"|"none";
+}
+function goldenTouchOpportunity(state:GameState,player:PlayerState,card:BoardMinionInstance):AiGoldenTouchOpportunity{
+  const index=player.shop.findIndex(c=>c.instanceId===card.instanceId);
+  const quote=getMinionPurchaseQuote(state,player.id,index);
+  const route=tripleProgressForCandidate(player,card)>=2?"triple":
+    player.board.length<aiTargetBoardSize(state.round)?"open-slot":
+    player.board.some(c=>canMagnetize(card,c))?"magnetic":
+    aiReplacementPlan(player,card)!==null?"replacement":"none";
+  return {instanceId:card.instanceId,quote,canBuy:canAiPurchaseMinion(state,player,index),
+    rawPlayDamage:projectedAiMinionPlayDamage(state,player,card).rawDamage,route};
+}
 const aiGoldenTouchObservers=new WeakMap<GameState,(row:AiGoldenTouchObservation)=>void>();
 
 function resolveCombatGainTavernSpell(
@@ -42243,7 +42262,17 @@ export interface AiRecruitFlowRow {
   cycleEndHandIds?:string[];
   targetedBuffs?:AiTargetedBuffCast[];
   targetedBuffEndHandIds?:string[];
+  goldenTouchZones?:{afterActions:AiGoldenTouchZoneSnapshot;afterEndTurn:AiGoldenTouchZoneSnapshot};
   visible:{goldMinions:number;certifiedMinions:number;goldSpells:number;upgradeGoldAndTier:boolean};
+}
+export interface AiGoldenTouchZoneSnapshot {
+  shopIds:string[]; handIds:string[]; frozen:boolean; gold:number;
+  goldenOffers:AiGoldenTouchOpportunity[];
+}
+function goldenTouchZoneSnapshot(state:GameState,player:PlayerState):AiGoldenTouchZoneSnapshot{
+  return {shopIds:player.shop.map(c=>c.instanceId),handIds:player.hand.map(c=>c.instanceId),
+    frozen:player.frozen,gold:player.gold,
+    goldenOffers:player.shop.filter(c=>c.golden).map(c=>goldenTouchOpportunity(state,player,c))};
 }
 function flowSnapshot(player:PlayerState):AiRecruitFlowSnapshot{
   return {gold:player.gold,goldSpent:player.goldSpentThisTurn,tier:player.tavernTier,health:player.health,armor:player.armor,handSize:player.hand.length,
@@ -42271,6 +42300,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
       try{
         runAiRecruit(current,player,row=>{stop=row;});
         const afterActions=flowSnapshot(player);
+        const goldenAfterActions=observeGoldenTouch?goldenTouchZoneSnapshot(current,player):undefined;
         const goldMinions=player.shop.filter((_,index)=>{
           const quote=getMinionPurchaseQuote(current,player.id,index);
           return quote?.currency==="gold"&&quote.affordable&&canAiPurchaseMinion(current,player,index);
@@ -42287,7 +42317,8 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
           goldSpend:{...tracked.gold},purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
-          ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{})});
+          ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
+          ...(goldenAfterActions?{goldenTouchZones:{afterActions:goldenAfterActions,afterEndTurn:goldenTouchZoneSnapshot(current,player)}}:{})});
         if(cycle.stack.length)throw Error("unclosed paid cycle transaction");
       }finally{aiRecruitFlowTrackers.delete(current);aiPaidCycleTrackers.delete(current);}
     });

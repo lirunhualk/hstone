@@ -6647,6 +6647,25 @@ test("v128 Treasure Parrot is bought by baseline AI and actual generated Golden 
   const settled=gameReducer(state,{type:"END_TURN"});
   assert.ok(!settled.players[1].hand.some(c=>c.instanceId===reward.instanceId));
   assert.ok(settled.players[1].board.some(c=>c.instanceId===offer.instanceId&&c.golden));
+  for(const pl of state.players)pl.isHuman=false;
+  const casts:AiGoldenTouchObservation[]=[];
+  let matchedPurchase=false,matchedBoard=false;
+  const tracked=advanceHeadlessGameWithRecruitFlowDiagnostics(state,row=>{
+    if(row.seat!==ai.id)return;
+    const cast=casts.find(r=>r.kind==="cast"&&r.spellId===reward.instanceId);
+    assert.ok(cast?.kind==="cast");
+    assert.equal(cast.chosenId,offer.instanceId);
+    assert.equal(cast.opportunity?.instanceId,offer.instanceId);
+    assert.equal(cast.opportunity?.quote?.cost,3);
+    assert.equal(cast.opportunity?.route,"open-slot");
+    assert.equal(cast.opportunity?.canBuy,true);
+    assert.ok(row.goldenTouchZones);
+    assert.ok(!row.goldenTouchZones.afterActions.shopIds.includes(offer.instanceId));
+    matchedPurchase=row.purchases.slice(cast.purchasesBefore).some(p=>p.instanceId===offer.instanceId);
+    matchedBoard=row.afterEndTurn.board.some(c=>c.instanceId===offer.instanceId&&c.golden);
+  },false,false,row=>casts.push(row));
+  assert.deepEqual(tracked,advanceHeadlessGame(state));
+  assert.ok(matchedPurchase&&matchedBoard);
 });
 
 

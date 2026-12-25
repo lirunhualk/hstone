@@ -1,0 +1,326 @@
+{
+  "protocolSha256": "6695f555593ebc7a368eba4e30e1ed033dee2d03b27493442a427a207a029b99",
+  "sources": {
+    "./diagnose-ai-golden-touch-settlement.ts": "ed7ca50c512f1489ebc922ec83f9ab34b529dd05180751e911a20a8e28c476ad",
+    "../lib/game/engine.ts": "61f8edacecba194443432e9dd44c267025477595eb57c99d1d91bd2c702071a2"
+  },
+  "rawSha256": "3ef195da40fe84b40191781e0137ee2496b616e98081c223a973ea8faa2a4d7b",
+  "gzipSha256": "4ec40e6c645986b4a83154ee4e1f8516a39f96fe683eb73c013461c084702d10",
+  "summary": {
+    "protocol": {
+      "startSeed": 102060001,
+      "seeds": 24,
+      "maxRounds": 40,
+      "minRound": 9,
+      "minTier": 4,
+      "minWindows": 12,
+      "minProfiles": 4,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v128"
+    },
+    "policy": "late-game-v6-slot-tier",
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v128",
+      "poolHash": "140ac6fe9077df39083f3d1458893164b27078c0ef7df51861beeffdbbe7dbee",
+      "initialHealth": 40
+    },
+    "completed": 24,
+    "phases": 886,
+    "parity": 886,
+    "lateSeats": 1038,
+    "all": {
+      "casts": 28,
+      "target": 28,
+      "parrot": 3,
+      "statuses": {
+        "no-target": 0,
+        "purchased": 5,
+        "absent": 22,
+        "eliminated": 1,
+        "game-end": 0,
+        "unobserved": 0
+      },
+      "sameRecruit": 5,
+      "laterRecruit": 0,
+      "boardAtPurchaseEnd": 4,
+      "handAtPurchaseEnd": 0,
+      "frozen": 1,
+      "carriedIntoLaterRecruit": 1,
+      "viableAtCast": 5,
+      "viableAtCastThenAbsent": {
+        "casts": 0,
+        "seatRounds": 0,
+        "profiles": 0,
+        "games": 0
+      },
+      "viableAtActualStopThenAbsent": {
+        "casts": 0,
+        "seatRounds": 0,
+        "profiles": 0,
+        "games": 0
+      }
+    },
+    "late": {
+      "casts": 26,
+      "target": 26,
+      "parrot": 1,
+      "statuses": {
+        "no-target": 0,
+        "purchased": 4,
+        "absent": 21,
+        "eliminated": 1,
+        "game-end": 0,
+        "unobserved": 0
+      },
+      "sameRecruit": 4,
+      "laterRecruit": 0,
+      "boardAtPurchaseEnd": 3,
+      "handAtPurchaseEnd": 0,
+      "frozen": 1,
+      "carriedIntoLaterRecruit": 1,
+      "viableAtCast": 4,
+      "viableAtCastThenAbsent": {
+        "casts": 0,
+        "seatRounds": 0,
+        "profiles": 0,
+        "games": 0
+      },
+      "viableAtActualStopThenAbsent": {
+        "casts": 0,
+        "seatRounds": 0,
+        "profiles": 0,
+        "games": 0
+      }
+    },
+    "lateByProfile": {
+      "balanced": {
+        "casts": 4,
+        "target": 4,
+        "parrot": 0,
+        "statuses": {
+          "no-target": 0,
+          "purchased": 1,
+          "absent": 3,
+          "eliminated": 0,
+          "game-end": 0,
+          "unobserved": 0
+        },
+        "sameRecruit": 1,
+        "laterRecruit": 0,
+        "boardAtPurchaseEnd": 1,
+        "handAtPurchaseEnd": 0,
+        "frozen": 1,
+        "carriedIntoLaterRecruit": 1,
+        "viableAtCast": 1,
+        "viableAtCastThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "viableAtActualStopThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "magnetic": {
+        "casts": 2,
+        "target": 2,
+        "parrot": 0,
+        "statuses": {
+          "no-target": 0,
+          "purchased": 0,
+          "absent": 2,
+          "eliminated": 0,
+          "game-end": 0,
+          "unobserved": 0
+        },
+        "sameRecruit": 0,
+        "laterRecruit": 0,
+        "boardAtPurchaseEnd": 0,
+        "handAtPurchaseEnd": 0,
+        "frozen": 0,
+        "carriedIntoLaterRecruit": 0,
+        "viableAtCast": 0,
+        "viableAtCastThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "viableAtActualStopThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "tempo": {
+        "casts": 4,
+        "target": 4,
+        "parrot": 1,
+        "statuses": {
+          "no-target": 0,
+          "purchased": 1,
+          "absent": 3,
+          "eliminated": 0,
+          "game-end": 0,
+          "unobserved": 0
+        },
+        "sameRecruit": 1,
+        "laterRecruit": 0,
+        "boardAtPurchaseEnd": 1,
+        "handAtPurchaseEnd": 0,
+        "frozen": 0,
+        "carriedIntoLaterRecruit": 0,
+        "viableAtCast": 1,
+        "viableAtCastThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "viableAtActualStopThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "triple": {
+        "casts": 5,
+        "target": 5,
+        "parrot": 0,
+        "statuses": {
+          "no-target": 0,
+          "purchased": 1,
+          "absent": 4,
+          "eliminated": 0,
+          "game-end": 0,
+          "unobserved": 0
+        },
+        "sameRecruit": 1,
+        "laterRecruit": 0,
+        "boardAtPurchaseEnd": 0,
+        "handAtPurchaseEnd": 0,
+        "frozen": 0,
+        "carriedIntoLaterRecruit": 0,
+        "viableAtCast": 1,
+        "viableAtCastThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "viableAtActualStopThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "powerLevel": {
+        "casts": 6,
+        "target": 6,
+        "parrot": 0,
+        "statuses": {
+          "no-target": 0,
+          "purchased": 1,
+          "absent": 5,
+          "eliminated": 0,
+          "game-end": 0,
+          "unobserved": 0
+        },
+        "sameRecruit": 1,
+        "laterRecruit": 0,
+        "boardAtPurchaseEnd": 1,
+        "handAtPurchaseEnd": 0,
+        "frozen": 0,
+        "carriedIntoLaterRecruit": 0,
+        "viableAtCast": 1,
+        "viableAtCastThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "viableAtActualStopThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "economy": {
+        "casts": 2,
+        "target": 2,
+        "parrot": 0,
+        "statuses": {
+          "no-target": 0,
+          "purchased": 0,
+          "absent": 1,
+          "eliminated": 1,
+          "game-end": 0,
+          "unobserved": 0
+        },
+        "sameRecruit": 0,
+        "laterRecruit": 0,
+        "boardAtPurchaseEnd": 0,
+        "handAtPurchaseEnd": 0,
+        "frozen": 0,
+        "carriedIntoLaterRecruit": 0,
+        "viableAtCast": 0,
+        "viableAtCastThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "viableAtActualStopThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "deathrattle": {
+        "casts": 3,
+        "target": 3,
+        "parrot": 0,
+        "statuses": {
+          "no-target": 0,
+          "purchased": 0,
+          "absent": 3,
+          "eliminated": 0,
+          "game-end": 0,
+          "unobserved": 0
+        },
+        "sameRecruit": 0,
+        "laterRecruit": 0,
+        "boardAtPurchaseEnd": 0,
+        "handAtPurchaseEnd": 0,
+        "frozen": 0,
+        "carriedIntoLaterRecruit": 0,
+        "viableAtCast": 0,
+        "viableAtCastThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        },
+        "viableAtActualStopThenAbsent": {
+          "casts": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      }
+    },
+    "candidateEvidenceSufficient": false,
+    "promotion": false,
+    "scope": "Committed casts and exact physical receipt/freeze/later-recruit lifecycle. Gold quote, zero projected play damage and native route are a screening proxy only, not causal value. Missing ID is not proven waste, rank effect or refresh attribution."
+  }
+}

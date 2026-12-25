@@ -1,0 +1,18 @@
+{
+  "baseCommit": "96297595a17cc400056e7c640e4570aad1268489",
+  "protocol": {
+    "startSeed": 102060001,
+    "seeds": 24,
+    "maxRounds": 40,
+    "minRound": 9,
+    "minTier": 4,
+    "minWindows": 12,
+    "minProfiles": 4,
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v128"
+  },
+  "sources": {
+    "./diagnose-ai-golden-touch-settlement.ts": "ed7ca50c512f1489ebc922ec83f9ab34b529dd05180751e911a20a8e28c476ad",
+    "../lib/game/engine.ts": "61f8edacecba194443432e9dd44c267025477595eb57c99d1d91bd2c702071a2"
+  },
+  "hypothesis": "Follow actual Golden Touch targets across all sources until purchase, removal, elimination or game end. Stage a policy candidate only if at least 12 distinct late high-tier seat-rounds across four profiles show an affordable gold quote, no projected play damage and native direct route after actual gilding, then disappearance from the shop without a purchase receipt or observed direct ownership. No hidden roll, future information or causal placement inference."
+}
