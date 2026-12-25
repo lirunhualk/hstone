@@ -114,7 +114,7 @@ function main(){
     const report=JSON.parse(raw.toString());if(report.protocol!=="mission-economy-v1"||JSON.stringify(summarizeMissionEconomy(report.games))!==JSON.stringify(report.summary))throw Error("summary mismatch");
     console.log(JSON.stringify({verified:true,summary:report.summary},null,2));return;
   }
-  if(LIVE_ROSTER_VERSION!==S15_V110_ROSTER_VERSION)throw Error("historical diagnostic requires v110 frozen checkout");
+  if(String(LIVE_ROSTER_VERSION)!==S15_V110_ROSTER_VERSION)throw Error("historical diagnostic requires v110 frozen checkout");
   const manifest=verifyBalancedSeedManifest(readFileSync(readArg("--seed-manifest"),"utf8"),readArg("--manifest-sha256"),LIVE_ROSTER_VERSION);
   const games:MissionGameRecord[]=[];
   for(const seed of manifest.schedule){

@@ -1680,6 +1680,7 @@ export type TavernSpellEffect =
   | "stealRandomShopMinion"
   | "fortify"
   | "pointyArrow"
+  | "weaponsForge"
   | "recruitTrainee"
   | "gainOneGold"
   | "tavernDishBanana"

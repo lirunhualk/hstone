@@ -1,4 +1,4 @@
-import {S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -587,7 +587,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V110_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V111_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3976,4 +3976,125 @@ test("mission economy observer separates actual reward, immediate elimination an
   assert.throws(()=>summarizeMissionEconomy([broken]),/allocation identity mismatch/);
   const duplicate=structuredClone(lethal),rewardRow=duplicate.rows.find(r=>r.kind==="recruit"&&r.rewards.length>0);assert.ok(rewardRow?.kind==="recruit");rewardRow.rewards.push({...rewardRow.rewards[0]});
   assert.throws(()=>summarizeMissionEconomy([duplicate]),/duplicate or invalid physical reward/);
+});
+
+const V111_FORGE="s15-BG36_884";
+const V111_ARROW="tavern-spell-pointy-arrow";
+function forgeState():GameState{
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V111_ROSTER_VERSION);
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  return state;
+}
+function offerForge(state:GameState):GameState{
+  return spellOnly(state,V111_FORGE,4);
+}
+
+test("v111 adds exactly Weapons Forge to all three spell pools, retains old minion and spell prints",()=>{
+  const d=getTavernSpellDefinition(V111_FORGE);
+  assert.deepEqual([d.cardId,d.name,d.tier,d.cost,d.target,d.effectSupport],["BG36_884","武器锻造",4,2,"none","complete"]);
+  assert.ok(!tavernSpellGrantsStats(d)); // grants cards, not immediate stats
+  assert.equal(tavernSpellIsAvailable(d,["undead","pirate"]),true);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V110_ROSTER_VERSION);
+    const current=createGame(123,undefined,season,S15_V111_ROSTER_VERSION);
+    assert.deepEqual(minionDefinitionsForSeason(season,S15_V111_ROSTER_VERSION),minionDefinitionsForSeason(season,S15_V110_ROSTER_VERSION));
+    assert.deepEqual(current.pool,old.pool);
+    assert.deepEqual(Object.keys(current.spellPool).filter(k=>!Object.hasOwn(old.spellPool,k)),[V111_FORGE]);
+    assert.deepEqual(Object.keys(old.spellPool).filter(k=>!Object.hasOwn(current.spellPool,k)),[]);
+    assert.deepEqual(restoreSave(old).spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(current).spellPool,current.spellPool);
+    const future=structuredClone(old);future.spellPool[V111_FORGE]=1;assert.equal(normalizePersistedGameState(future),null);
+    const missing=structuredClone(current);delete missing.spellPool[V111_FORGE];assert.equal(normalizePersistedGameState(missing),null);
+  }
+  // A historical save cannot smuggle in a future print in a frozen shop or hand.
+  const nextOffer=offerForge(forgeState()).players[0].spellShop!;
+  const prior=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V110_ROSTER_VERSION);
+  const futureOffer=structuredClone(prior);futureOffer.players[0].spellShop=nextOffer;
+  assert.equal(normalizePersistedGameState(futureOffer),null);
+  const futureHand=structuredClone(prior);futureHand.players[0].hand=[nextOffer];
+  assert.equal(normalizePersistedGameState(futureHand),null);
+  // A Tier 3 Tavern cannot roll this Tier 4 spell even when the only pool entry remains.
+  const below=spellOnly(createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V111_ROSTER_VERSION),V111_FORGE,3);
+  assert.equal(below.players[0].spellShop,null);
+});
+
+test("v111 real Forge purchase, no-target cast, three independent free Arrows and save restore",()=>{
+  let state=offerForge(forgeState());
+  const offer=state.players[0].spellShop!;assert.equal(offer.definitionId,V111_FORGE);
+  const player=state.players[0],target=player.board[0].instanceId;
+  const gold=player.gold,attack=player.board[0].attack,health=player.board[0].health;
+  assert.equal(getTavernSpellPurchaseQuote(state,player.id,offer.instanceId)?.cost,2);
+  state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+  assert.equal(state.players[0].gold,gold-2);
+  const arrowPool=state.spellPool[V111_ARROW],castCount=state.players[0].tavernSpellsCast;
+  const bad=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:offer.instanceId,targetInstanceId:target});
+  assert.deepEqual(bad,state);
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:offer.instanceId});
+  assert.equal(state.players[0].gold,gold-2);
+  assert.equal(state.players[0].tavernSpellsCast,castCount+1);
+  assert.equal(state.spellPool[V111_ARROW],arrowPool);
+  assert.deepEqual(state.players[0].board.map(c=>[c.attack,c.health]),[[attack,health]]);
+  const arrows=state.players[0].hand.filter(c=>c.definitionId===V111_ARROW);
+  assert.equal(arrows.length,3);assert.equal(new Set(arrows.map(c=>c.instanceId)).size,3);
+  assert.ok(arrows.every(c=>c.cardId==="EBG_Spell_014"&&c.kind==="tavernSpell"));
+  state=restoreSave(state);
+  assert.deepEqual(state.players[0].hand.filter(c=>c.definitionId===V111_ARROW),arrows);
+  for(const arrow of arrows)state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrow.instanceId,targetInstanceId:target});
+  assert.equal(state.players[0].tavernSpellsCast,castCount+4);
+  assert.deepEqual(state.players[0].board.map(c=>[c.attack,c.health]),[[attack+12,health]]);
+  assert.equal(state.spellPool[V111_ARROW],arrowPool);
+});
+
+test("v111 partially full hand grants only available Arrows, including the just-freed Forge slot",()=>{
+  for(const fill of [7,8,9]){
+    let state=offerForge(forgeState());const offer=state.players[0].spellShop!;
+    state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+    const p=state.players[0],filler=state.players[1].shop[0];assert.ok(filler);
+    const originals=Array.from({length:fill},(_,i)=>({...structuredClone(filler),poolCopies:0,instanceId:"forge-fill-"+i}));
+    p.hand.push(...originals);
+    const pool=state.spellPool[V111_ARROW];
+    const next=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:offer.instanceId});
+    assert.deepEqual(next.players[0].hand.slice(0,fill),originals);
+    assert.equal(next.players[0].hand.length,10);
+    assert.equal(next.players[0].hand.filter(c=>c.definitionId===V111_ARROW).length,10-fill);
+    assert.equal(next.spellPool[V111_ARROW],pool);
+  }
+});
+
+test("v111 AI actually buys Forge and converts all three Arrows into persistent attack",()=>{
+  const state=offerForge(forgeState()),human=state.players[0],ai=state.players[1];
+  ai.board=human.board;human.board=[];ai.board[0].attack=25;ai.board[0].health=25;
+  ai.shop=[];ai.hand=[];ai.spellShop=human.spellShop;human.spellShop=null;
+  ai.additionalSpellShop=[];ai.heroPowerId=null;ai.trinketIds=[];ai.gold=2;ai.health=40;ai.armor=0;ai.tavernTier=4;
+  state.round=8;state.pendingInteraction=null;
+  const sum=ai.board.reduce((t,c)=>t+c.attack,0),casts=ai.tavernSpellsCast,prior=JSON.stringify(state);
+  const next=gameReducer(state,{type:"END_TURN"}),played=next.players[1];
+  assert.equal(JSON.stringify(state),prior);
+  assert.equal(played.gold,0);
+  assert.ok(!played.hand.some(c=>c.definitionId===V111_FORGE||c.definitionId===V111_ARROW));
+  assert.equal(played.tavernSpellsCast,casts+4);
+  assert.equal(played.board.reduce((t,c)=>t+c.attack,0),sum+12);
+});
+
+test("v111 Forge Arrows complete a Cannoneer Mission through actual casting and the inherited save gate",()=>{
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V111_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=buyCopies(state,V110_CANNONEER);state=playMinion(state,V110_CANNONEER);
+  state=offerForge(state);
+  const offer=state.players[0].spellShop!,target=missionSource(state).instanceId;
+  const goldLimit=state.players[0].maxGold;
+  state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:offer.instanceId});
+  const arrows=state.players[0].hand.filter(c=>c.definitionId===V111_ARROW);
+  assert.equal(arrows.length,3);
+  for(const arrow of arrows.slice(0,2))state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrow.instanceId,targetInstanceId:target});
+  assert.equal(missionSource(state).attack,9);
+  assert.equal(state.players[0].maxGold,goldLimit);
+  isolateMissionFight(state);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(missionSource(state).effectCounters?.missionCompleted,1);
+  assert.equal(state.players[0].maxGold,goldLimit+1);
 });
