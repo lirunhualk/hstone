@@ -32534,6 +32534,16 @@ function resolveCombatGetRandomMinion(
   }
 }
 
+/** Private, offline-only observation of actual generated combat grants. Never
+ * place the reward identity into the public AI combat event or observation. */
+export type AiCombatGeneratedGrant = Readonly<{
+  seat: PlayerId; round: number; sourceId: string; sourceDefinitionId: string;
+  sourceGolden: boolean; handBefore: number; boardBefore: number;
+  result: "added" | "handFull" | "noCandidate";
+  instanceId: string | null; definitionId: string | null;
+}>;
+const aiCombatGeneratedGrantObservers = new WeakMap<GameState, (row: AiCombatGeneratedGrant) => void>();
+
 function resolveCombatGainRandomGeneratedMinion(
   context: CombatContext,
   ownerId: PlayerId,
@@ -32551,8 +32561,17 @@ function resolveCombatGainRandomGeneratedMinion(
     effect.count *
     (component.golden && effect.goldenMode === "doubleCount" ? 2 : 1);
 
+  const observe = aiCombatGeneratedGrantObservers.get(context.state);
   for (let count = 0; count < gainCount; count += 1) {
+    const report = (result: AiCombatGeneratedGrant["result"], card?: BoardMinionInstance) =>
+      observe?.(Object.freeze({
+        seat: ownerId, round: context.state.round, sourceId: source.instanceId,
+        sourceDefinitionId: component.definitionId, sourceGolden: component.golden,
+        handBefore: owner.hand.length, boardBefore: owner.board.length,
+        result, instanceId: card?.instanceId ?? null, definitionId: card?.definitionId ?? null,
+      }));
     if (owner.hand.length >= MAX_HAND_SIZE) {
+      report("handFull");
       pushBattleEvent(context.events, {
         type: "cardGain",
         actorPlayerId: ownerId,
@@ -32568,6 +32587,7 @@ function resolveCombatGainRandomGeneratedMinion(
       continue;
     }
     if (effect.definitionIds.length === 0) {
+      report("noCandidate");
       pushBattleEvent(context.events, {
         type: "cardGain",
         actorPlayerId: ownerId,
@@ -32602,6 +32622,7 @@ function resolveCombatGainRandomGeneratedMinion(
     );
     if (goldenReward) refreshDynamicMinionDescription(gained, owner);
     const gainedSnapshot = cloneMinion(gained);
+    report("added", gained);
     addCardToHand(context.state, owner, gained, {
       combatContext: context,
       combatOwnerId: ownerId,
@@ -41997,6 +42018,58 @@ export function advanceHeadlessGame(state: GameState): GameState {
   assertHeadlessInvariant(state, "input");
   const next = cloneState(state);
   advanceMutableHeadlessGame(next);
+  assertHeadlessInvariant(next, "output");
+  return next;
+}
+
+export type AiCombatGeneratedLocation = Readonly<{
+  location: "hand" | "board" | "attachment" | "absent";
+  hostId: string | null; legalMagneticHosts: number; handSize: number; boardSize: number;
+}>;
+export type AiCombatGeneratedSettlement = Readonly<{
+  seat: PlayerId; round: number; instanceId: string;
+  before: AiCombatGeneratedLocation; after: AiCombatGeneratedLocation;
+}>;
+function combatGeneratedLocation(player: PlayerState, instanceId: string): AiCombatGeneratedLocation {
+  const contains = (attachments: readonly MagneticAttachment[]): boolean =>
+    attachments.some(a => a.sourceInstanceId === instanceId || contains(a.attachments));
+  const hand = player.hand.find((c): c is BoardMinionInstance => c.kind === "minion" && c.instanceId === instanceId);
+  const board = player.board.find(c => c.instanceId === instanceId);
+  const host = player.board.find(c => contains(c.attachments)) ??
+    player.hand.find((c): c is BoardMinionInstance => c.kind === "minion" && contains(c.attachments));
+  return Object.freeze({
+    location: hand ? "hand" : board ? "board" : host ? "attachment" : "absent",
+    hostId: host?.instanceId ?? null,
+    legalMagneticHosts: hand ? player.board.filter(c => canMagnetize(hand, c)).length : 0,
+    handSize: player.hand.length, boardSize: player.board.length,
+  });
+}
+
+/** Follow only caller-provided exact owned IDs through the next actual AI
+ * recruit, before end-turn effects. Absent is deliberately not inferred to
+ * be a sale or triple. No extra action, randomness, or public observation. */
+export function advanceHeadlessGameWithCombatGeneratedDiagnostics(
+  state: GameState, trackedIds: ReadonlyMap<PlayerId, readonly string[]>,
+  observeGrant: (row: AiCombatGeneratedGrant) => void,
+  observeSettlement: (row: AiCombatGeneratedSettlement) => void,
+): GameState {
+  assertHeadlessInvariant(state, "input");
+  const next = cloneState(state);
+  if (next.phase === "recruit") {
+    aiCombatGeneratedGrantObservers.set(next, observeGrant);
+    try {
+      endTurn(next, (current, player) => {
+        const ids = trackedIds.get(player.id) ?? [];
+        const before = ids.map(id => combatGeneratedLocation(player, id));
+        runAiRecruit(current, player);
+        ids.forEach((instanceId, i) => observeSettlement(Object.freeze({
+          seat: player.id, round: current.round, instanceId,
+          before: before[i], after: combatGeneratedLocation(player, instanceId),
+        })));
+        finishPlayerRecruit(current, player);
+      });
+    } finally { aiCombatGeneratedGrantObservers.delete(next); }
+  } else if (next.phase === "combat") beginNextRecruit(next);
   assertHeadlessInvariant(next, "output");
   return next;
 }

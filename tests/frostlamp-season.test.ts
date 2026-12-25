@@ -17,7 +17,7 @@ import test from "node:test";
 
 import { CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V53_ROSTER_VERSION, S15_V54_ROSTER_VERSION, S15_V55_ROSTER_VERSION, S15_V56_ROSTER_VERSION, S15_V57_ROSTER_VERSION, S15_V58_ROSTER_VERSION, S15_V59_ROSTER_VERSION, S15_V60_ROSTER_VERSION, S15_V61_ROSTER_VERSION, S15_V62_ROSTER_VERSION, S15_V63_ROSTER_VERSION, S15_V64_ROSTER_VERSION, S15_V65_ROSTER_VERSION, S15_V66_ROSTER_VERSION, S15_V67_ROSTER_VERSION, S15_V68_ROSTER_VERSION, S15_V69_ROSTER_VERSION, S15_V70_ROSTER_VERSION, S15_V71_ROSTER_VERSION, S15_V72_ROSTER_VERSION, S15_V73_ROSTER_VERSION, S15_V74_ROSTER_VERSION, S15_V75_ROSTER_VERSION, S15_V76_ROSTER_VERSION, S15_V77_ROSTER_VERSION, S15_V78_ROSTER_VERSION, S15_V79_ROSTER_VERSION, S15_V80_ROSTER_VERSION, rosterRotationEligibility, getMinionDefinition, minionDefinitionsForSeason } from "../lib/game/content.ts";
 import { createAiTrainingObservation } from "../lib/game/ai-training.ts";
-import { advanceHeadlessGame,gameTransition,advanceHeadlessGameWithMissionEconomyDiagnostics,type AiMissionEconomyRow,createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote,planAiBoardOrder } from "../lib/game/engine.ts";
+import { advanceHeadlessGame,advanceHeadlessGameWithCombatGeneratedDiagnostics,type AiCombatGeneratedGrant,type AiCombatGeneratedSettlement,gameTransition,advanceHeadlessGameWithMissionEconomyDiagnostics,type AiMissionEconomyRow,createGame, createLobbyGame, gameReducer, getMinionPurchaseCost, getMinionPurchaseQuote, getTavernRefreshQuote, getTavernSpellPurchaseQuote,planAiBoardOrder } from "../lib/game/engine.ts";
 import {
   FROSTLAMP_MINION_DEFINITIONS,
   FROSTLAMP_KINDLING_SPELL_ID,
@@ -6167,5 +6167,41 @@ test("v125 Bot Launcher is bought and played legally by actual v6 AI and its gen
   assert.equal(gains?.length,2);
   for(const c of result.players[1].hand){
     assert.ok(c.kind==="minion"&&!c.golden&&c.poolCopies===0&&getMinionDefinition(c.definitionId).magnetic);
+  }
+});
+
+test("offline combat generated grant observer retains private IDs and settles actual next recruit without changing state",()=>{
+  let state=launcherState();
+  const source=launcher(state),opponent=state.players[1].board[0];
+  const controlled=state.players[0],bot=state.players[1];
+  controlled.board=[{...structuredClone(opponent),instanceId:"launcher-trace-opponent",poolCopies:0,attack:20,health:100,divineShield:false}];
+  bot.board=[{...structuredClone(source),instanceId:"launcher-trace-source",poolCopies:0,attack:0,health:1,divineShield:true,
+    effectCounters:{[BOT_LAUNCHER_SHIELD_LOSSES_COUNTER]:4}}];
+  prepareTravelFight(state,0,1);bot.board[0].divineShield=true;
+  for(const p of state.players){p.isHuman=false;p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.heroPowerId=null;p.trinketIds=[];}
+  bot.health=40;bot.armor=0;state.pendingInteraction=null;
+  const grants:AiCombatGeneratedGrant[]=[],settlements:AiCombatGeneratedSettlement[]=[];
+  const observed=advanceHeadlessGameWithCombatGeneratedDiagnostics(state,new Map(),r=>grants.push(r),r=>settlements.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const gained=grants.filter(r=>r.sourceId==="launcher-trace-source");
+  assert.equal(gained.length,2);
+  for(const g of gained){
+    assert.equal(g.result,"added");assert.equal(g.seat,bot.id);assert.ok(g.instanceId);
+    const card=observed.players[1].hand.find(c=>c.instanceId===g.instanceId);
+    assert.ok(card?.kind==="minion");assert.equal(card.definitionId,g.definitionId);
+    assert.ok(getMinionDefinition(card.definitionId).magnetic);
+  }
+  const publicGains=observed.lastRoundBattles.flatMap(b=>b.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId==="launcher-trace-source"));
+  assert.equal(publicGains.length,2);assert.ok(publicGains.every(e=>e.targetInstanceId===undefined&&e.minion===undefined));
+  const ids=new Map([[bot.id,gained.map(r=>r.instanceId!)]]);
+  assert.equal(observed.phase,"combat");
+  state=advanceHeadlessGameWithCombatGeneratedDiagnostics(observed,ids,r=>grants.push(r),r=>settlements.push(r));
+  assert.deepEqual(state,advanceHeadlessGame(observed));assert.equal(settlements.length,0);
+  const next=advanceHeadlessGameWithCombatGeneratedDiagnostics(state,ids,r=>grants.push(r),r=>settlements.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(state));assert.equal(settlements.length,2);
+  for(const r of settlements){
+    assert.equal(r.round,gained[0].round+1);assert.equal(r.seat,bot.id);
+    assert.equal(r.before.location,"hand");
+    assert.ok(ids.get(bot.id)!.includes(r.instanceId));
   }
 });

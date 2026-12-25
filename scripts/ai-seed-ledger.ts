@@ -2179,6 +2179,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 101940006,
       retirementReason: "v125-rotation-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v125-combat-generated-settlement-101950001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101950001,
+      endSeed: 101950024,
+      retirementReason: "actual-combat-generated-reward-settlement-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

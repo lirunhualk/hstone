@@ -1,0 +1,299 @@
+{
+  "protocolSha256": "132528afea9a21b13da08b42721dc93bcc2b7d5dfeb7d500a03bd42b8d8142e6",
+  "sources": {
+    "./diagnose-ai-combat-generated-settlement.ts": "8a4832e50e7c5434bda445564bcbfcb0b2a23843a40c272f4fd8d66d2520127d",
+    "../lib/game/engine.ts": "14c63b938523aed735f7c624f2fb9bab67910db74ca6a63673b11182fad01650"
+  },
+  "rawSha256": "fdaaa29f9b9f92bce9095a2cca5413957807c15b5bfdb496c6848d6113171e77",
+  "gzipSha256": "50cd75c065a5f337db7bbfb0aa66ccfe31dd0b564c354052d9e59fba86289311",
+  "summary": {
+    "protocol": {
+      "startSeed": 101950001,
+      "seeds": 24,
+      "maxRounds": 40,
+      "minLateRound": 9,
+      "minHeldWindows": 12,
+      "minProfiles": 4,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v125"
+    },
+    "policy": "late-game-v6-slot-tier",
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v125",
+      "poolHash": "a654b0df250c70aff1a76da6d795d151f9fa3ccfa5db3cadbeb6f67a7017a5d6",
+      "initialHealth": 40
+    },
+    "games": 24,
+    "phases": 886,
+    "parity": 886,
+    "lateAIRecruitSeats": 1058,
+    "total": {
+      "attempts": 44,
+      "added": 44,
+      "burned": 0,
+      "noCandidate": 0,
+      "eliminated": 9,
+      "unobservedNextRecruit": 0,
+      "nextRecruit": 35,
+      "beforeHand": 31,
+      "afterHand": 10,
+      "afterBoard": 3,
+      "afterAttachment": 18,
+      "afterAbsent": 4,
+      "lateHeldWithHost": {
+        "grants": 0,
+        "seatRounds": 0,
+        "profiles": 0,
+        "games": 0
+      }
+    },
+    "launcher": {
+      "attempts": 20,
+      "added": 20,
+      "burned": 0,
+      "noCandidate": 0,
+      "eliminated": 0,
+      "unobservedNextRecruit": 0,
+      "nextRecruit": 20,
+      "beforeHand": 19,
+      "afterHand": 0,
+      "afterBoard": 1,
+      "afterAttachment": 18,
+      "afterAbsent": 1,
+      "lateHeldWithHost": {
+        "grants": 0,
+        "seatRounds": 0,
+        "profiles": 0,
+        "games": 0
+      }
+    },
+    "byProfile": {
+      "balanced": {
+        "attempts": 7,
+        "added": 7,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 2,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 5,
+        "beforeHand": 5,
+        "afterHand": 2,
+        "afterBoard": 1,
+        "afterAttachment": 2,
+        "afterAbsent": 0,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "magnetic": {
+        "attempts": 13,
+        "added": 13,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 1,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 12,
+        "beforeHand": 11,
+        "afterHand": 0,
+        "afterBoard": 1,
+        "afterAttachment": 10,
+        "afterAbsent": 1,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "tempo": {
+        "attempts": 5,
+        "added": 5,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 1,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 4,
+        "beforeHand": 4,
+        "afterHand": 2,
+        "afterBoard": 0,
+        "afterAttachment": 2,
+        "afterAbsent": 0,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "triple": {
+        "attempts": 4,
+        "added": 4,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 2,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 2,
+        "beforeHand": 2,
+        "afterHand": 0,
+        "afterBoard": 0,
+        "afterAttachment": 2,
+        "afterAbsent": 0,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "powerLevel": {
+        "attempts": 0,
+        "added": 0,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 0,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 0,
+        "beforeHand": 0,
+        "afterHand": 0,
+        "afterBoard": 0,
+        "afterAttachment": 0,
+        "afterAbsent": 0,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "economy": {
+        "attempts": 14,
+        "added": 14,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 3,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 11,
+        "beforeHand": 8,
+        "afterHand": 5,
+        "afterBoard": 1,
+        "afterAttachment": 2,
+        "afterAbsent": 3,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "deathrattle": {
+        "attempts": 1,
+        "added": 1,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 0,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 1,
+        "beforeHand": 1,
+        "afterHand": 1,
+        "afterBoard": 0,
+        "afterAttachment": 0,
+        "afterAbsent": 0,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      }
+    },
+    "bySource": {
+      "BG34_632": {
+        "attempts": 18,
+        "added": 18,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 7,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 11,
+        "beforeHand": 8,
+        "afterHand": 7,
+        "afterBoard": 1,
+        "afterAttachment": 0,
+        "afterAbsent": 3,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "BG34_633": {
+        "attempts": 5,
+        "added": 5,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 2,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 3,
+        "beforeHand": 3,
+        "afterHand": 3,
+        "afterBoard": 0,
+        "afterAttachment": 0,
+        "afterAbsent": 0,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "s15-BG37_008": {
+        "attempts": 1,
+        "added": 1,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 0,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 1,
+        "beforeHand": 1,
+        "afterHand": 0,
+        "afterBoard": 1,
+        "afterAttachment": 0,
+        "afterAbsent": 0,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      },
+      "s15-BG37_180": {
+        "attempts": 20,
+        "added": 20,
+        "burned": 0,
+        "noCandidate": 0,
+        "eliminated": 0,
+        "unobservedNextRecruit": 0,
+        "nextRecruit": 20,
+        "beforeHand": 19,
+        "afterHand": 0,
+        "afterBoard": 1,
+        "afterAttachment": 18,
+        "afterAbsent": 1,
+        "lateHeldWithHost": {
+          "grants": 0,
+          "seatRounds": 0,
+          "profiles": 0,
+          "games": 0
+        }
+      }
+    },
+    "candidateEvidenceSufficient": false,
+    "promotion": false,
+    "scope": "Only explicit random-generated combat minion grants, not all combat or recruit grants. Physical identity tracked privately through next actual recruit actions; absent not attributed to sale/triple; attachment copies are not independent gains. Held with legal host is not evidence of suboptimal play."
+  }
+}

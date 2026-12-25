@@ -1,0 +1,17 @@
+{
+  "baseCommit": "fa0d9b5c3846491d303a9f2f2c89781c40267675",
+  "protocol": {
+    "startSeed": 101950001,
+    "seeds": 24,
+    "maxRounds": 40,
+    "minLateRound": 9,
+    "minHeldWindows": 12,
+    "minProfiles": 4,
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v125"
+  },
+  "sources": {
+    "./diagnose-ai-combat-generated-settlement.ts": "8a4832e50e7c5434bda445564bcbfcb0b2a23843a40c272f4fd8d66d2520127d",
+    "../lib/game/engine.ts": "14c63b938523aed735f7c624f2fb9bab67910db74ca6a63673b11182fad01650"
+  },
+  "hypothesis": "Combat-generated magnetic rewards may remain unconverted despite an actual available host; stage only if at least 12 distinct late seat-rounds across at least four profiles. No treatment effect inferred."
+}

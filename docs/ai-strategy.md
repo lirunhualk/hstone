@@ -1095,3 +1095,35 @@ node --experimental-strip-types scripts/diagnose-ai-visible-choice-bridge-v1.ts 
 官方[37.2.2](https://hearthstone.blizzard.com/en-us/news/24323167) 仍为最新已验证平衡补丁；latest EN/ZH SHA256 与固定260747均一致。B站检索返回 12月 S15 鱼人视频 BV1gZkxzmEEx 与教学索引，但无可核查动作时间戳，未训练。回响咆哮及附加回合结束效果仍需独立实现并确认叠加、三连、磁力与复制；本轮没有新增或退池，不宣称卡池已全量同步。
 
 发布门槛：全量3,046项测试（22组）全部通过，0失败/取消/跳过；lint 零错误、5条既有警告，typecheck、普通生产构建和 /hstone Pages 静态构建通过。只提交研究回接、真实公开观察与种子台账，并不改变正式玩家出牌。
+
+### 2026-12-26 第一百零三轮：战斗生成卡牌的实际资源转化（v125，不晋级）
+
+新卡机器人发射机可能引入战斗后磁力手牌积压的问题。预先固定同池自然对局，只观察真实战斗生成的随从（仅 explicit random-generated minion 路径），完成之后以物理 ID 跟踪下一招募阶段实际 AI 操作。记录授予前的手牌/持久战团容量、授予或爆牌、战斗后存活、实际下一次招募之前及执行完 AI 操作之后的位置。附属件在场上或手牌宿主中均记为 attachment，而不是额外生成或必然上场；缺失的物理 ID 不推定是出售或三连。合法磁力宿主存在不等于应当融合。
+
+[事前锁定协议](ai-late-game-research/2026-12-26-combat-generated-settlement-v1-protocol.json) SHA256 `132528afea9a21b13da08b42721dc93bcc2b7d5dfeb7d500a03bd42b8d8142e6`，基提交 `fa0d9b5c3846491d303a9f2f2c89781c40267675`，poolHash `a654b0df250c70aff1a76da6d795d151f9fa3ccfa5db3cadbeb6f67a7017a5d6`。24 个此前未使用的固定种子 101950001–101950024 已全部完成并退役，886 个阶段的完整观测状态与原 v6 对照逐阶段一致。七席 R9+ 招募分母 1,058。
+
+| 同池实测 | 全部指定战斗生成 | 机器人发射机 |
+| --- | ---: | ---: |
+| 实际授予 | 44 | 20 |
+| 爆牌 / 无候选 | 0 / 0 | 0 / 0 |
+| 当场淘汰（授予后） | 9 | 0 |
+| 实际下一次招募 | 35 | 20 |
+| 操作前仍在手中 | 31 | 19 |
+| 操作后手牌 / 独立场上 / 附属件 / 缺失 | 10 / 3 / 18 / 4 | 0 / 1 / 18 / 1 |
+| R9+ 操作前后仍在手中且两端均有合法磁力宿主的物理卡 | 0 | 0 |
+
+磁力、经济与平衡档有真实来源曝光，但升本档没有本类授予，不能泛化为全部七档的策略优劣。实际磁力积压目标为 0，远低于事前设定的至少 12 个不重复晚段席次与至少四档覆盖。暂不开发这个候选，避免为了局部现象强行调参；正式 AI v6 不变。不报告胜率改善或配对名次。后续应寻找更广泛且实际发生的可变现资源机会，不重复使用这组种子。
+
+新增私有离线诊断钩子，不将 AI 发现的随从 ID 写入公开战斗事件或训练观察；专项测试覆盖真实机器人发射机奖励、AI 公共事件仍隐藏卡牌 ID、实际下一招募的跟踪及观测/原路径完整状态一致。
+
+[原始归档](ai-late-game-research/2026-12-26-combat-generated-settlement-v1-raw.json.gz) gzip SHA256 `50cd75c065a5f337db7bbfb0aa66ccfe31dd0b564c354052d9e59fba86289311`，解压 SHA256 `fdaaa29f9b9f92bce9095a2cca5413957807c15b5bfdb496c6848d6113171e77`；[完整报告](ai-late-game-research/2026-12-26-combat-generated-settlement-v1-report.json)。可不重跑已消耗种子验证：
+
+```sh
+node --experimental-strip-types scripts/diagnose-ai-combat-generated-settlement.ts --verify docs/ai-late-game-research/2026-12-26-combat-generated-settlement-v1-raw.json.gz docs/ai-late-game-research/2026-12-26-combat-generated-settlement-v1-report.json
+```
+
+官方[37.2.2](https://hearthstone.blizzard.com/en-us/news/24323167) 依然是最新可验证平衡补丁。HearthstoneJSON latest EN/ZH 与固定 260747 的 SHA256 相同。B站检索可见 S15 补丁后圣盾机械流索引、S14 旧机械视频及磁力历史素材，但仍未取证到当前版具体动作时间戳；不将标题作决策标签。
+
+探索性后续线索（不是预注册门槛）：10 张操作后仍在手中的随从全是 Chromadrake，涉及 7 个不重复席次/回合、4 个 profile，操作后战团均为 7 张。它们包含酒馆法术生命增益与龙族定向战吼，因此下一轮可事先固定自然完整战团的 Chromadrake 小循环：确认实际可卖出的低效工具、保留增长/战斗核心、对比星级与合法手牌释放，而不是直接强迫所有手牌上场。当前观察没有证明任何出售或替换是有利的。
+
+发布检查：新增专项测试 1 项；全量 3,054 项测试、22 组全部通过，无失败/取消/跳过；lint 零错误、5 条既有警告，typecheck、普通生产构建与 /hstone Pages 静态构建均通过。
