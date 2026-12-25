@@ -1,0 +1,26 @@
+{
+  "protocol": "actual-recruit-combat-lineage-v1",
+  "baseCommit": "7cb804ebb2cc4e2ab131560ab4a4dc66757adfbc",
+  "baseTree": "8907bc8afc70e5ec2900da9ebd3d0911120f7316",
+  "roster": "battlegrounds-36.0.3-247416-s15-mix-v111",
+  "policy": "late-game-v6",
+  "scope": "R6+ seven physical non-human seats; join actual recruits to actual same-round battle by physical IDs. Paid gold and health same-ID card additions separate; retained, after-action unknown, end-turn addition, combat-only separate. Enemy damage is gross event amount incl overkill; shields separate. No attribution of passive or descendants/Reborn. Ghost owner not counted; late comparison excludes ghost opponents. Observational, no change to live policy.",
+  "envelope": {
+    "start": 101290001,
+    "end": 101292000,
+    "candidates": 256,
+    "selected": 24,
+    "salt": "v111-recruit-combat-lineage-r76-locked"
+  },
+  "predeclaredGate": "Mature R9+, tier>=4, no ghost, 7 physical end-turn board, paidGold same-ID initial, simple listed-role body attack>=8 and attack>=2*health behind lower attack simple ally that actually initiates earlier than its death; body dies before any actual initiation, no hostile damage/shield break or source signal, not surviving same ID; at least 20 distinct sides across all seven seats to motivate a separate candidate. Not causal. No candidate here.",
+  "sources": {
+    "scripts/diagnose-ai-recruit-combat-lineage.ts": "f6e6a908cc47f232df44caba3e9583bef12ab91a23da8cfdb12bb59317ff75cd",
+    "lib/game/engine.ts": "56b8335a02e7d3236b20785d6eeaa3eb2fb41963d411e197046a9bc30c613fdc",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/verify-balanced-seed-manifest.ts": "c81f7077ebfc18df2cd5ec627ac6fcd73fbd5647af1c9d1c1f4104fe37ce8b7b",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002"
+  },
+  "maxPhases": 80,
+  "retirement": "Entire envelope, including initializer only; no retry if failure. Compare observed/normal full state per phase; no new games to repair archive."
+}

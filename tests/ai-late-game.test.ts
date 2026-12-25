@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { createHash } from "node:crypto";
+import {traceRecruitCombatSide,summarizeCombatLineage,verifyCombatLineageArchive} from "../scripts/diagnose-ai-recruit-combat-lineage.ts";
 import { summarizeSpellEngineSequences } from "../scripts/ai-spell-engine-sequence-summary.ts";
 
 import { getSpellcraftDefinition } from "../lib/game/spellcraft.ts";
@@ -1613,4 +1615,73 @@ test("v108 AI can buy and play Twilight Traverser to build its midgame economy",
   fixture.player.shop=[minion("s15-BG37_012","traverser")];
   const recruited=recruitWith(fixture.state,"late-game-v6");
   assert.ok(recruited.board.some(c=>c.instanceId==="traverser"));
+});
+
+test("recruit-combat lineage joins a real paid physical card to that recruit's actual fight",()=>{
+  const {state,player}=lateRecruit(0x1760,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=3;player.board=plainBodies(2,1);
+  player.shop=[minion("s15-BG36_854","lineage-rescue")];
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const own=rows.find(r=>r.seat===player.id)!;
+  const battle=observed.lastRoundBattles.find(b=>b.playerAId===player.id||(!b.isGhost&&b.playerBId===player.id))!;
+  const snapshot=JSON.stringify([own,battle]);
+  const side=traceRecruitCombatSide(own,battle);
+  assert.equal(JSON.stringify([own,battle]),snapshot);
+  assert.ok(own.purchases.some(p=>p.instanceId==="lineage-rescue"&&p.cost===3));
+  const body=side.bodies.find(b=>b.id==="lineage-rescue")!;
+  assert.equal(body.origin,"paidGold");assert.equal(body.cost,3);
+  assert.equal(body.attackEvents,battle.events.filter(e=>e.type==="attack"&&e.actorInstanceId===body.id&&e.actorPlayerId===player.id).length);
+  assert.throws(()=>traceRecruitCombatSide({...own,round:own.round+1},battle),/mismatch/);
+});
+
+test("lineage separates shield breaks and retaliation from a genuine no-observed-event fragile paid replacement",()=>{
+  const {state,player}=lateRecruit(0x1761,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(state,row=>rows.push(row));
+  const row=structuredClone(rows.find(r=>r.seat===player.id)!);
+  const fight=structuredClone(observed.lastRoundBattles.find(b=>b.playerAId===player.id||(!b.isGhost&&b.playerBId===player.id))!);
+  const seat=player.id;
+  const enemy=fight.playerAId===seat?fight.playerBId:fight.playerAId;
+  row.round=9;row.afterEndTurn.tier=4;fight.round=9;fight.isGhost=false;fight.playerAId=seat;fight.playerBId=enemy;fight.winnerId=enemy;
+  const make=(id:string,attack:number,health:number)=>minion("dragonspawn-lieutenant",id,{attack,health,taunt:false});
+  const bodies=[make("front",4,4),make("fragile",20,5),make("retaliates",20,5),make("shield-break",20,5),make("source-effect",20,5),make("held-copy",20,5),make("same-id-survivor",20,5)];
+  // The template is a conservative synthetic plain body (printed Taunt removed).
+  const snapshot=(c:BoardMinionInstance)=>({instanceId:c.instanceId,definitionId:c.definitionId,golden:false,stats:c.attack+c.health,recurring:false});
+  row.before.board=[bodies[0],bodies[6]].map(snapshot);
+  row.afterActions.board=bodies.map(snapshot);row.afterEndTurn.board=bodies.map(snapshot);
+  row.purchases=bodies.slice(1,5).map(c=>({kind:"minion",definitionId:c.definitionId,instanceId:c.instanceId,currency:"gold",cost:3}));
+  row.sales=[];
+  fight.initialBoards[seat]=bodies;fight.finalBoards[seat]=[bodies[6]];
+  const event=(type:import("../lib/game/types.ts").BattleEventType,actor:string,id:string,target?:string,amount?:number)=>({type,index:0,message:"synthetic",actorPlayerId:actor,actorInstanceId:id,targetPlayerId:target,amount});
+  fight.events=[event("attack",seat,"front",enemy),
+    event("death",seat,"fragile"),event("damage",seat,"retaliates",enemy,20),event("death",seat,"retaliates"),
+    event("shieldBroken",seat,"shield-break",enemy),event("death",seat,"shield-break"),
+    event("cardGain",seat,"source-effect",seat,1),event("death",seat,"source-effect"),
+    event("death",seat,"held-copy")].map((e,index)=>({...e,index}));
+  const side=traceRecruitCombatSide(row,fight),by=Object.fromEntries(side.bodies.map(b=>[b.id,b]));
+  assert.equal(by.fragile.structuralWindow,true);assert.equal(by.retaliates.structuralWindow,false);
+  assert.equal(by.retaliates.grossEnemyDamage,20);assert.equal(by.retaliates.attackEvents,0);
+  assert.equal(by["shield-break"].enemyShieldsBroken,1);assert.equal(by["shield-break"].structuralWindow,false);
+  assert.equal(by["source-effect"].sourceSignals,1);assert.equal(by["source-effect"].structuralWindow,false);
+  assert.equal(by["held-copy"].origin,"otherActionAddition");assert.equal(by["held-copy"].structuralWindow,false);
+  assert.equal(by["same-id-survivor"].survivedSameId,true);
+  const game={seed:1,phaseCount:20,trajectorySha256:"a".repeat(64),sides:[side]};
+  const sum=summarizeCombatLineage([game]);
+  assert.equal(sum.structuralWindows.sides,1);assert.equal(sum.lateNonGhost.paidMinionQuotesMatchedInitial,4);assert.equal(sum.candidateGate,false);
+  assert.throws(()=>summarizeCombatLineage([game,game]),/duplicate seed/);
+  const altered=structuredClone(game);altered.sides[0].bodies[1].origin="retained";
+  assert.throws(()=>summarizeCombatLineage([altered]),/invalid body lineage/);
+  const duplicates=structuredClone(game);duplicates.sides.push(duplicates.sides[0]);assert.throws(()=>summarizeCombatLineage([duplicates]),/duplicate same-seat-round/);
+  const rules={rosterVersion:LIVE_ROSTER_VERSION};
+  const manifest=JSON.stringify({protocol:"hstone-initial-tribe-v1",playedGames:0,onlyInitialPublicTribes:true,rules,selected:[{seed:1}]});
+  const manifestSha=createHash("sha256").update(manifest).digest("hex");
+  const report={kind:"summary",protocol:"actual-recruit-combat-lineage-v1",rules,manifestSha256:manifestSha,summary:sum};
+  const archive=(g:typeof game,r:typeof report)=>Buffer.from(JSON.stringify({kind:"complete",game:g})+"\n"+JSON.stringify(r)+"\n");
+  assert.deepEqual(verifyCombatLineageArchive(archive(game,report),manifest,manifestSha),report);
+  assert.throws(()=>verifyCombatLineageArchive(archive({...game,seed:2},report),manifest,manifestSha),/schedule mismatch/);
+  assert.throws(()=>verifyCombatLineageArchive(archive(game,{...report,summary:{...sum,candidateGate:true}}),manifest,manifestSha),/summary mismatch/);
 });
