@@ -2011,6 +2011,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 101630006,
       retirementReason: "v119-rotation-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v119-high-tier-starts-101650001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101650001,
+      endSeed: 101650024,
+      retirementReason: "natural-first-high-tier-decision-start-diagnostic-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

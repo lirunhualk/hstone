@@ -1,0 +1,31 @@
+{
+  "baselineCommit": "b54af0c032812b7b222a762275c2e3ba510374ef",
+  "baselineTree": "d669cd7d93bb02c3673edf4c15402bd1284b97c7",
+  "plan": {
+    "id": "frostlamp-v119-high-tier-starts-v1",
+    "startSeed": 101650001,
+    "seeds": 24,
+    "maxPhases": 80,
+    "seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "strata": [
+      "R9-11 T4",
+      "R12+ T5",
+      "R12+ T6"
+    ]
+  },
+  "source": {
+    "script": "472b73b1953a8e0a5375ba3e2f3f2dc762ae3ceaad3b9cf1d6d5deafc28af68c",
+    "engine": "9c5bfa96a250987c786cfcbe320ebbf758248d95142ceb31819a7bb962497be6"
+  },
+  "scope": "Natural first actual decision-entry per seven formal seats per exact tier bracket. No candidates, no forced upgrade, no sample selection by outcomes. Same-version complete normal/observer and staged legacy parity. Opening legal masks and actual same-ID sources only. Exposures are survivor conditional; count unreached seats and clustered lobbies. No promotion from this descriptive study.",
+  "sourceAttribution": "Opening shop item must be actually bought under same physical ID; opening hand only direct same ID; later purchase requires observed actual transaction. Others unattributed; never infer discover or triple by definition ID. Report legal high-tier offers not bought, not waste.",
+  "retire": "All 24 seeds permanently consumed regardless of outcomes or failures; no reruns or tuning."
+}

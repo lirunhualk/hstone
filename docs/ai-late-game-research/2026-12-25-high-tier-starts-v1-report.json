@@ -1,0 +1,239 @@
+{
+  "protocol": {
+    "id": "frostlamp-v119-high-tier-starts-v1",
+    "startSeed": 101650001,
+    "seeds": 24,
+    "maxPhases": 80,
+    "seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "strata": [
+      "R9-11 T4",
+      "R12+ T5",
+      "R12+ T6"
+    ]
+  },
+  "protocolSha256": "49a88d27c09ac5ae670711342564dfe5760cce7b0d168c5b3a695fcd7a96051e",
+  "source": {
+    "script": "472b73b1953a8e0a5375ba3e2f3f2dc762ae3ceaad3b9cf1d6d5deafc28af68c",
+    "engine": "9c5bfa96a250987c786cfcbe320ebbf758248d95142ceb31819a7bb962497be6"
+  },
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v119",
+    "poolHash": "9594cb11b463ac1db5acf0ce8038c8cd1b3346bd443172e3e3030609951bc9a5",
+    "initialHealth": 40
+  },
+  "policy": "late-game-v6-slot-tier",
+  "rawSha256": "c31628fd97bd0c441ac8cc95a32e1507ada37ee1611e24e7ac2dfd495e00ae9e",
+  "gzipSha256": "15964b9ee7a175fd5034a46f4c7869bd711db4d7d15a81c69b138165b09998de",
+  "summary": {
+    "scheduledGames": 24,
+    "completedGames": 24,
+    "draws": 0,
+    "truncated": 0,
+    "phases": 860,
+    "exposures": 349,
+    "parityPass": 349,
+    "groups": {
+      "R9-11 T4": {
+        "scheduled": 168,
+        "exposed": 154,
+        "notExposed": 14,
+        "exposedLobbies": 23,
+        "fullBoard": 153,
+        "lowHealth": 13,
+        "openingShopHigh": 0,
+        "openingShopLegal": 0,
+        "openingShopActuallyBought": 0,
+        "openingShopLegalBought": 0,
+        "openingShopBoughtBoard": 0,
+        "startHandHigh": 19,
+        "startHandLegal": 1,
+        "startHandBoard": 10,
+        "startRewards": 0,
+        "legalRewards": 0,
+        "highBoardStart": 39,
+        "highBoardEnd": 61,
+        "actualHighPurchases": 2,
+        "actualHighPurchaseOnBoard": 1,
+        "addedHigh": 25,
+        "addedHighRecurring": 10,
+        "addedSource": {
+          "opening-shop-purchase": 0,
+          "opening-hand": 10,
+          "later-purchase": 1,
+          "unattributed": 14
+        },
+        "unboughtLegalWindowCases": 0,
+        "unboughtLegalLobbies": 0,
+        "unboughtLegalProfiles": 0,
+        "byProfile": {
+          "balanced": {
+            "exposed": 22,
+            "notExposed": 2
+          },
+          "magnetic": {
+            "exposed": 22,
+            "notExposed": 2
+          },
+          "tempo": {
+            "exposed": 23,
+            "notExposed": 1
+          },
+          "triple": {
+            "exposed": 21,
+            "notExposed": 3
+          },
+          "powerLevel": {
+            "exposed": 21,
+            "notExposed": 3
+          },
+          "economy": {
+            "exposed": 22,
+            "notExposed": 2
+          },
+          "deathrattle": {
+            "exposed": 23,
+            "notExposed": 1
+          }
+        }
+      },
+      "R12+ T5": {
+        "scheduled": 168,
+        "exposed": 93,
+        "notExposed": 75,
+        "exposedLobbies": 23,
+        "fullBoard": 92,
+        "lowHealth": 18,
+        "openingShopHigh": 85,
+        "openingShopLegal": 74,
+        "openingShopActuallyBought": 12,
+        "openingShopLegalBought": 12,
+        "openingShopBoughtBoard": 9,
+        "startHandHigh": 31,
+        "startHandLegal": 0,
+        "startHandBoard": 6,
+        "startRewards": 0,
+        "legalRewards": 0,
+        "highBoardStart": 103,
+        "highBoardEnd": 122,
+        "actualHighPurchases": 23,
+        "actualHighPurchaseOnBoard": 18,
+        "addedHigh": 29,
+        "addedHighRecurring": 12,
+        "addedSource": {
+          "opening-shop-purchase": 9,
+          "opening-hand": 6,
+          "later-purchase": 9,
+          "unattributed": 5
+        },
+        "unboughtLegalWindowCases": 43,
+        "unboughtLegalLobbies": 20,
+        "unboughtLegalProfiles": 7,
+        "byProfile": {
+          "balanced": {
+            "exposed": 17,
+            "notExposed": 7
+          },
+          "magnetic": {
+            "exposed": 12,
+            "notExposed": 12
+          },
+          "tempo": {
+            "exposed": 15,
+            "notExposed": 9
+          },
+          "triple": {
+            "exposed": 11,
+            "notExposed": 13
+          },
+          "powerLevel": {
+            "exposed": 11,
+            "notExposed": 13
+          },
+          "economy": {
+            "exposed": 11,
+            "notExposed": 13
+          },
+          "deathrattle": {
+            "exposed": 16,
+            "notExposed": 8
+          }
+        }
+      },
+      "R12+ T6": {
+        "scheduled": 168,
+        "exposed": 102,
+        "notExposed": 66,
+        "exposedLobbies": 24,
+        "fullBoard": 101,
+        "lowHealth": 21,
+        "openingShopHigh": 173,
+        "openingShopLegal": 142,
+        "openingShopActuallyBought": 28,
+        "openingShopLegalBought": 25,
+        "openingShopBoughtBoard": 23,
+        "startHandHigh": 53,
+        "startHandLegal": 0,
+        "startHandBoard": 1,
+        "startRewards": 0,
+        "legalRewards": 0,
+        "highBoardStart": 124,
+        "highBoardEnd": 155,
+        "actualHighPurchases": 52,
+        "actualHighPurchaseOnBoard": 43,
+        "addedHigh": 51,
+        "addedHighRecurring": 22,
+        "addedSource": {
+          "opening-shop-purchase": 23,
+          "opening-hand": 1,
+          "later-purchase": 20,
+          "unattributed": 7
+        },
+        "unboughtLegalWindowCases": 66,
+        "unboughtLegalLobbies": 22,
+        "unboughtLegalProfiles": 7,
+        "byProfile": {
+          "balanced": {
+            "exposed": 16,
+            "notExposed": 8
+          },
+          "magnetic": {
+            "exposed": 14,
+            "notExposed": 10
+          },
+          "tempo": {
+            "exposed": 13,
+            "notExposed": 11
+          },
+          "triple": {
+            "exposed": 15,
+            "notExposed": 9
+          },
+          "powerLevel": {
+            "exposed": 15,
+            "notExposed": 9
+          },
+          "economy": {
+            "exposed": 15,
+            "notExposed": 9
+          },
+          "deathrattle": {
+            "exposed": 14,
+            "notExposed": 10
+          }
+        }
+      }
+    },
+    "formalPromotion": false,
+    "warning": "Natural first decision-start strata; not independent rows, no alternative evaluated and no evidence that an unbought offer is better. Unattributed source is not a confirmed discover/triple."
+  }
+}

@@ -983,3 +983,7 @@ node --experimental-strip-types scripts/diagnose-ai-battlecry-discounts.ts --ver
 官方仍为 [37.2.2](https://hearthstone.blizzard.com/en-us/news/24323167)，HearthstoneJSON latest EN 与固定260747 SHA256 `25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba` 一致。近期B站龙族教学与「酒馆手记」索引未获可核验动作时间点，不能用标题当策略证据。另找到作者公开发布的 AutoTavern/TavernBench 原始研究、源码及固定数据；详见[独立决策基准下一阶段设计](ai-late-game-research/2026-12-25-external-benchmark-next.md)。先用盲标签兼容性清单研究合法的外部独立评测，再考虑从零碎反复调权重转向更广的候选。实验结果不得混淆不同规则版本、对手强度或作者成绩。
 
 发布门槛：全量2,989项测试、22组全部通过，0失败/取消/跳过；lint零错误、5条既有警告，typecheck、常规生产和真实 `/hstone` Pages 静态构建通过。
+
+### 2026-12-25 第九十一轮：真实五、六本决策起点覆盖（v119，不改策略）
+
+[事前协议、完整公开观察归档及结果](ai-late-game-research/2026-12-25-high-tier-starts-v1-result.md)。24个全新自然局完结，860阶段，349次首个独立区间暴露与 staged legacy 完全一致。七席分母每区间168，R9–11四本154次、R12+五本93次、R12+六本102次。两后期区间216个起点合法高本报价中37个同实体成交；本回合实际共75次高本购买，其中61个同实体在招募末入场。109个后期真实决策至少有一张起点合法但未购入的高本报价，覆盖全部七档；不代表牌更好或购牌浪费。下一步具体看可见成长链和实际安全换将条件，另冻结开发/OOS样本，不用星级强迫买卡，不重复使用本轮范围。正式 v6/v119 不变。
