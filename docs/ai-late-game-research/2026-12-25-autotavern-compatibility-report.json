@@ -1,0 +1,324 @@
+{
+  "source_commit": "fb61201a557ddd36a411cf44aac51ce4d9b606ce",
+  "sha256": {
+    "prompts.jsonl": "0c9b15d239585a9069b6d8c07bb674db0a0d3e7aa876f84e3452866ff160d590",
+    "states.jsonl.gz": "3f8ebeeae90c4a846344dd53672747d30f61b57203f8607d5b6bd55d8a54cdad",
+    "cards-pinned.json": "429305fb9dd53e6c5240bf5219a747602e96d7a0e4bbd19a0d65b8b044ed6168"
+  },
+  "external_card_table_fingerprint": "10833040883741191591",
+  "external_card_table_size": 3983,
+  "local_version": "battlegrounds-36.0.3-247416-s15-mix-v116",
+  "local_season": "frostlamp-v2",
+  "local_active_minion_rows": 461,
+  "local_active_spell_rows": 77,
+  "task_count": 368,
+  "state_task_count": 288,
+  "state_variants": 312,
+  "by_category": {
+    "combat": {
+      "direct_screen_fail": 48,
+      "tasks": 48,
+      "with_state": 48
+    },
+    "economy": {
+      "direct_screen_fail": 8,
+      "no_state": 32,
+      "tasks": 40,
+      "with_state": 8
+    },
+    "ordering": {
+      "direct_screen_fail": 40,
+      "tasks": 40,
+      "with_state": 40
+    },
+    "positioning": {
+      "direct_screen_fail": 40,
+      "tasks": 40,
+      "with_state": 40
+    },
+    "rules": {
+      "direct_screen_fail": 8,
+      "no_state": 48,
+      "tasks": 56,
+      "with_state": 8
+    },
+    "selection": {
+      "direct_screen_fail": 48,
+      "tasks": 48,
+      "with_state": 48
+    },
+    "strategy": {
+      "direct_screen_fail": 56,
+      "tasks": 56,
+      "with_state": 56
+    },
+    "targets": {
+      "direct_screen_fail": 40,
+      "tasks": 40,
+      "with_state": 40
+    }
+  },
+  "by_scenario": {
+    "B1": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "B2": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "B3": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "B4": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "B5": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "B6": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "D1": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "D2": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "D3": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "D4": {
+      "direct_screen_fail": 16,
+      "tasks": 16,
+      "with_state": 16
+    },
+    "D5": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "E1": {
+      "no_state": 8,
+      "tasks": 8
+    },
+    "E2": {
+      "no_state": 8,
+      "tasks": 8
+    },
+    "E3": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "E4": {
+      "no_state": 8,
+      "tasks": 8
+    },
+    "E5": {
+      "no_state": 8,
+      "tasks": 8
+    },
+    "N1": {
+      "direct_screen_fail": 29,
+      "tasks": 29,
+      "with_state": 29
+    },
+    "N2": {
+      "direct_screen_fail": 27,
+      "tasks": 27,
+      "with_state": 27
+    },
+    "O1": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "O2": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "O3": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "O4": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "O5": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "P1": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "P2": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "P3": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "P4": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "P5": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "R1": {
+      "no_state": 8,
+      "tasks": 8
+    },
+    "R2": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "R3": {
+      "no_state": 8,
+      "tasks": 8
+    },
+    "R4": {
+      "no_state": 8,
+      "tasks": 8
+    },
+    "R5": {
+      "no_state": 8,
+      "tasks": 8
+    },
+    "R6": {
+      "no_state": 8,
+      "tasks": 8
+    },
+    "R7": {
+      "no_state": 8,
+      "tasks": 8
+    },
+    "T1": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "T2": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "T3": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "T4": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    },
+    "T5": {
+      "direct_screen_fail": 8,
+      "tasks": 8,
+      "with_state": 8
+    }
+  },
+  "overlapping_task_rejection_reasons": {
+    "ambiguous_exact_id": 152,
+    "no_state": 80,
+    "not_in_screen_registry": 288,
+    "not_ordinary_shop_card": 217,
+    "partial_effect": 9,
+    "printed_cost_or_tier": 49,
+    "printed_races": 1,
+    "printed_stats_or_tier": 242,
+    "printed_text": 242,
+    "static_keywords": 15
+  },
+  "overlapping_task_auxiliary_flags": {
+    "attachments": 72,
+    "hero_power_state": 288,
+    "instance_effect_state": 42,
+    "other_persistent_or_pending_state": 158,
+    "outside_current_roster": 227,
+    "trinkets": 41
+  },
+  "direct_entity_occurrences": {
+    "ambiguous_exact_id": 354,
+    "direct_print_screen_pass": 7987,
+    "not_in_screen_registry": 5552,
+    "not_ordinary_shop_card": 769,
+    "partial_effect": 9,
+    "printed_cost_or_tier": 96,
+    "printed_races": 1,
+    "printed_stats_or_tier": 1221,
+    "printed_text": 1145,
+    "static_keywords": 16,
+    "total": 16253
+  },
+  "direct_unique_card_ids": 479,
+  "zone_occurrence_rejection_reasons": {
+    "board:ambiguous_exact_id": 143,
+    "board:not_in_screen_registry": 2153,
+    "board:partial_effect": 4,
+    "board:printed_stats_or_tier": 590,
+    "board:printed_text": 500,
+    "board:static_keywords": 10,
+    "hand:ambiguous_exact_id": 3,
+    "hand:not_in_screen_registry": 1007,
+    "hand:partial_effect": 5,
+    "hand:printed_cost_or_tier": 58,
+    "hand:printed_races": 1,
+    "hand:printed_stats_or_tier": 72,
+    "hand:printed_text": 145,
+    "hand:static_keywords": 1,
+    "shop:ambiguous_exact_id": 208,
+    "shop:not_in_screen_registry": 2392,
+    "shop:not_ordinary_shop_card": 769,
+    "shop:printed_cost_or_tier": 38,
+    "shop:printed_stats_or_tier": 559,
+    "shop:printed_text": 500,
+    "shop:static_keywords": 5
+  },
+  "external_state_config_counts": [
+    {
+      "content": "Implemented",
+      "timewarp_enabled": false,
+      "lesser_trinket_turn": 6,
+      "greater_trinket_turn": 9,
+      "count": 312
+    }
+  ],
+  "direct_print_screen_pass_ids": [],
+  "certified_replayable_tasks": 0,
+  "scored_tasks": 0,
+  "label_accessed": false,
+  "warning": "Direct printed-card screen only; no rules, observation, action, randomness or score equivalence certified."
+}
