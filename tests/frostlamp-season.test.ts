@@ -1,3 +1,4 @@
+import {S15_V122_ROSTER_VERSION,S15_CRYPT_CRAWLER_ID,CRAWLER_DEATHS_COUNTER} from "../lib/game/s15-rotation-v122.ts";
 import {S15_V121_ROSTER_VERSION,S15_AIR_BALLER_ID} from "../lib/game/s15-rotation-v121.ts";
 import { S15_V120_ROSTER_VERSION, S15_OBSESSIVE_ARTISAN_ID, ARTISAN_PURCHASES_COUNTER } from "../lib/game/s15-rotation-v120.ts";
 import { S15_V119_ROSTER_VERSION, S15_SANGUINE_CHAMPION_ID } from "../lib/game/s15-rotation-v119.ts";
@@ -593,7 +594,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V121_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V122_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -5495,4 +5496,183 @@ test("v121 Fire/Snow shared state remains valid and bonus stats do not inflate B
   const invalid=structuredClone(state);invalid.players[0].ballerAttackBonus=-1;
   assert.equal(normalizePersistedGameState(invalid),null);
   assert.ok(restoreSave(state));
+});
+
+function crawlerState(copies=1):GameState{
+  let state=eligibleRotationState(S15_CRYPT_CRAWLER_ID,S15_V122_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,S15_CRYPT_CRAWLER_ID,copies);
+  state=playMinion(state,S15_CRYPT_CRAWLER_ID);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  return state;
+}
+function crawler(state:GameState){
+  const result=state.players[0].board.find(c=>c.definitionId===S15_CRYPT_CRAWLER_ID);
+  assert.ok(result);return result;
+}
+function crawlerProgress(state:GameState){return crawler(state).effectCounters?.[CRAWLER_DEATHS_COUNTER]??0;}
+function killOwnedSkeletonWithSpell(state:GameState){
+  state=spellOnly(state,"tavern-spell-stir-the-graveyard",4);
+  const human=state.players[0],spell=human.spellShop!;
+  assert.equal(spell.definitionId,"tavern-spell-stir-the-graveyard");
+  state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:spell.instanceId});
+  for(const key of Object.keys(state.pool))state.pool[key]=0;
+  state.pool.BG28_300=1;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId});
+  const pending=state.pendingInteraction;
+  assert.ok(pending?.kind==="discover");
+  assert.equal(pending.options.length,1);
+  state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:pending.options[0].instanceId});
+  state=playMinion(state,"BG28_300");
+  assert.ok(state.players[0].board.every(c=>c.definitionId!=="BG28_300"));
+  // Leave space for the next actual recruit death; selling tokens is not death.
+  for(const token of [...state.players[0].board].filter(c=>c.definitionId==="live-skeleton-token")){
+    state=gameReducer(state,{type:"SELL_MINION",boardIndex:state.players[0].board.findIndex(c=>c.instanceId===token.instanceId)});
+  }
+  return state;
+}
+
+test("v122 Crypt Crawler is a real three-star Undead and old pools remain unchanged",()=>{
+  const id=S15_CRYPT_CRAWLER_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.effectSupport,d.collectible],
+    ["BG37_042","BG37_042_G","地穴爬行者",3,5,6,["undead"],"complete",true]);
+  const initial=eligibleRotationState(id,S15_V122_ROSTER_VERSION);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(initial.seed,undefined,season,S15_V121_ROSTER_VERSION),now=createGame(initial.seed,undefined,season,S15_V122_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V122_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V121_ROSTER_VERSION));
+    assert.equal(restoreSave(now).contentVersion,S15_V122_ROSTER_VERSION);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(refreshOnly(structuredClone(initial),id,1,2).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(initial),id,1,3).players[0].shop[0]?.definitionId,id);
+});
+
+test("v122 Crawler counts 15 actual recruit deaths once, not summons or sales, and rewards normal and Golden",()=>{
+  for(const copies of [1,3]){
+    let state=crawlerState(copies);
+    const bonus=copies===3?20:10,base=crawler(state).attack;
+    state=buyCopies(state,"BG25_008");
+    const held=state.players[0].hand.find(c=>c.definitionId==="BG25_008");
+    assert.ok(held?.kind==="minion");
+    const heldAttack=held.attack;
+    for(let i=1;i<=16;i++){
+      state=killOwnedSkeletonWithSpell(state);
+      assert.equal(crawlerProgress(state),Math.min(i,15));
+      assert.equal(state.players[0].undeadArmyAttackBonus,i>=15?bonus:0);
+      if(i===7)state=restoreSave(state);
+    }
+    assert.equal(crawler(state).effectCounters?.missionCompleted,1);
+    assert.match(crawler(state).description,/使命已完成/);
+    assert.equal(crawler(state).attack,base+bonus);
+    const rewarded=state.players[0].hand.find(c=>c.instanceId===held.instanceId);
+    assert.ok(rewarded?.kind==="minion");assert.equal(rewarded.attack,heldAttack+bonus);
+    state=buyCopies(state,"BG25_022");
+    const future=state.players[0].hand.find(c=>c.definitionId==="BG25_022");
+    assert.ok(future?.kind==="minion");
+    assert.equal(future.attack,getMinionDefinition("BG25_022").attack+bonus);
+    assert.ok(restoreSave(state));
+  }
+});
+
+test("v122 Crawler combat records real friendly deaths, carries partial progress through a later death, and pays the final death once",()=>{
+  let state=crawlerState();
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801",0);
+  state=buyCopies(state,"BG25_008");
+  const human=state.players[0],source=crawler(state);
+  source.effectCounters={[CRAWLER_DEATHS_COUNTER]:13};source.attack=0;source.health=1;
+  human.board[0].attack=0;human.board[0].health=1;human.board[0].taunt=true;
+  const neutral=human.board[0];
+  state.players[1].board=[{...structuredClone(neutral),instanceId:"crawler-wall",poolCopies:0}];
+  prepareTravelFight(state,10,100);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="death"&&e.actorInstanceId===neutral.instanceId));
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="death"&&e.actorInstanceId===source.instanceId));
+  assert.equal(crawlerProgress(state),14);assert.equal(state.players[0].undeadArmyAttackBonus,0);
+  state=gameReducer(state,{type:"CONTINUE"});
+  crawler(state).attack=100;crawler(state).health=100;
+  state.players[0].board[0].attack=1;state.players[0].board[0].health=1;state.players[0].board[0].taunt=true;
+  prepareTravelFight(state,10,100);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(crawlerProgress(state),15);assert.equal(crawler(state).effectCounters?.missionCompleted,1);
+  assert.equal(state.players[0].undeadArmyAttackBonus,10);
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="buff"&&e.actorInstanceId===source.instanceId&&e.attackDelta===10));
+  assert.equal(crawler(state).attack,110);
+  state=gameReducer(state,{type:"CONTINUE"});prepareTravelFight(state,10,100);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(state.players[0].undeadArmyAttackBonus,10);
+});
+
+test("v122 natural Triple has a fresh mission; invalid counters and counters on other cards are rejected",()=>{
+  let state=crawlerState();
+  crawler(state).effectCounters={[CRAWLER_DEATHS_COUNTER]:13};
+  state=buyCopies(state,S15_CRYPT_CRAWLER_ID,2);
+  const golden=state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===S15_CRYPT_CRAWLER_ID);
+  assert.ok(golden?.kind==="minion"&&golden.golden);
+  assert.equal(golden.effectCounters?.[CRAWLER_DEATHS_COUNTER]??0,0);
+  assert.equal(golden.effectCounters?.missionCompleted??0,0);
+  state=playMinion(state,S15_CRYPT_CRAWLER_ID);
+  const invalidCounters: Record<string,number>[] = [{[CRAWLER_DEATHS_COUNTER]:-1},{[CRAWLER_DEATHS_COUNTER]:16},{[CRAWLER_DEATHS_COUNTER]:1.5},{[CRAWLER_DEATHS_COUNTER]:15},{missionCompleted:1}];
+  for(const counters of invalidCounters){
+    const invalid=structuredClone(state);crawler(invalid).effectCounters=counters;
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  const invalid=structuredClone(state);const reward=invalid.players[0].hand[0];
+  assert.ok(reward);Object.assign(reward,{effectCounters:{[CRAWLER_DEATHS_COUNTER]:1}});
+  assert.equal(normalizePersistedGameState(invalid),null);
+});
+
+test("v122 actual AI can purchase and play Crawler and protects its incomplete mission with late positioning",()=>{
+  let state=eligibleRotationState(S15_CRYPT_CRAWLER_ID,S15_V122_ROSTER_VERSION);
+  state=refreshOnly(state,S15_CRYPT_CRAWLER_ID,1,3);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];human.shop=[];
+  ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=3;ai.heroPowerId=null;ai.trinketIds=[];
+  ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;ai.freeRefreshes=0;state.round=8;
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const result=gameReducer(state,{type:"END_TURN"});
+  assert.ok(result.players[1].board.some(c=>c.instanceId===offer.instanceId&&c.definitionId===S15_CRYPT_CRAWLER_ID));
+  const owned=result.players[1],source=owned.board.find(c=>c.instanceId===offer.instanceId)!;
+  const ally={...structuredClone(human.board[0]??source),definitionId:"BG35_801",cardId:"BG35_801",
+    instanceId:"crawler-order-ally",poolCopies:0,attack:25,health:25,taunt:false,reborn:false,divineShield:false};
+  owned.board=[source,ally];
+  assert.deepEqual(planAiBoardOrder(owned),[ally.instanceId,source.instanceId]);
+  assert.deepEqual(owned.board.map(c=>c.instanceId),[source.instanceId,ally.instanceId]);
+});
+
+test("v122 two unfinished Crawlers advance independently, and a ghost only resolves the temporary battlefield reward",()=>{
+  let state=crawlerState();
+  state=buyCopies(state,S15_CRYPT_CRAWLER_ID);state=playMinion(state,S15_CRYPT_CRAWLER_ID);
+  const sources=state.players[0].board.filter(c=>c.definitionId===S15_CRYPT_CRAWLER_ID);
+  assert.equal(sources.length,2);
+  for(const c of sources)c.effectCounters={[CRAWLER_DEATHS_COUNTER]:14};
+  state=killOwnedSkeletonWithSpell(state);
+  assert.equal(state.players[0].undeadArmyAttackBonus,20);
+  for(const c of state.players[0].board.filter(c=>c.definitionId===S15_CRYPT_CRAWLER_ID)){
+    assert.equal(c.effectCounters?.missionCompleted,1);
+    assert.equal(c.attack,25);
+  }
+  // A separate real ghost fight: a living combat copy can finish locally,
+  // but the eliminated owner and its original stored board remain unchanged.
+  state=crawlerState();state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  const ghost=state.players[3],original=crawler(state),filler=state.players[0].board.find(c=>c.definitionId==="BG35_801")!;
+  ghost.board=[
+    {...structuredClone(filler),instanceId:"crawler-ghost-filler",attack:1,health:1,taunt:true,poolCopies:0},
+    {...structuredClone(original),instanceId:"crawler-ghost-source",attack:100,health:100,poolCopies:0,effectCounters:{[CRAWLER_DEATHS_COUNTER]:14}},
+  ];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  for(const p of state.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;
+    p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+    p.board=[{...structuredClone(filler),instanceId:"crawler-fighter-"+p.id,attack:10,health:200,taunt:false,poolCopies:0}];
+  }
+  for(const p of state.players.slice(4)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=8;
+  const before=JSON.stringify(ghost.board),beforeBonus=ghost.undeadArmyAttackBonus;
+  const result=gameReducer(state,{type:"END_TURN"});
+  const battle=result.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);assert.ok(battle);
+  assert.ok(battle.events.some(e=>e.type==="buff"&&e.actorInstanceId==="crawler-ghost-source"&&e.attackDelta===10));
+  assert.equal(JSON.stringify(result.players[3].board),before);
+  assert.equal(result.players[3].undeadArmyAttackBonus,beforeBonus);
 });

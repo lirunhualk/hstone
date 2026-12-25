@@ -1,0 +1,75 @@
+{
+  "baseCommit": "79ee9ca9267c6b631b351b52f4c0c1f76ce4ea11",
+  "method": "for each seed hash ordered JSON.stringify(state) followed by LF of initial and every complete phase including gameOver; then SHA256 of JSON.stringify(games array)",
+  "before": {
+    "sha256": "7312fcf39ddeb680e92644ba4c040460b77f03e798a66b9267bae9640cff846a",
+    "games": [
+      {
+        "seed": 101800001,
+        "phases": 34,
+        "sha256": "3fdef9fffaa3b851751cdf6a6fdf933ed0d7380e09d3c6376269b17f86f022f8"
+      },
+      {
+        "seed": 101800002,
+        "phases": 32,
+        "sha256": "7e92ef9e73e4ac7188249e5119c269b531eecf506a8c1536c482925995e47152"
+      },
+      {
+        "seed": 101800003,
+        "phases": 32,
+        "sha256": "e667e11b470a5919ff865795ac995c86810e16044e51369e59b20147a759658b"
+      },
+      {
+        "seed": 101800004,
+        "phases": 36,
+        "sha256": "ddfb9acb82682072e5a4f1c0fc9a7573eb86597489c9569acfa5e57af1e81919"
+      },
+      {
+        "seed": 101800005,
+        "phases": 40,
+        "sha256": "3696d7a5ab3edc9605ed6375057cc987805cdc379f374367fae3a89a8fa9acd6"
+      },
+      {
+        "seed": 101800006,
+        "phases": 36,
+        "sha256": "6839d0c67081b63d79f96775650810a5f6042188797547d701fe9494d6bf8cf3"
+      }
+    ]
+  },
+  "after": {
+    "sha256": "7312fcf39ddeb680e92644ba4c040460b77f03e798a66b9267bae9640cff846a",
+    "games": [
+      {
+        "seed": 101800001,
+        "phases": 34,
+        "sha256": "3fdef9fffaa3b851751cdf6a6fdf933ed0d7380e09d3c6376269b17f86f022f8"
+      },
+      {
+        "seed": 101800002,
+        "phases": 32,
+        "sha256": "7e92ef9e73e4ac7188249e5119c269b531eecf506a8c1536c482925995e47152"
+      },
+      {
+        "seed": 101800003,
+        "phases": 32,
+        "sha256": "e667e11b470a5919ff865795ac995c86810e16044e51369e59b20147a759658b"
+      },
+      {
+        "seed": 101800004,
+        "phases": 36,
+        "sha256": "ddfb9acb82682072e5a4f1c0fc9a7573eb86597489c9569acfa5e57af1e81919"
+      },
+      {
+        "seed": 101800005,
+        "phases": 40,
+        "sha256": "3696d7a5ab3edc9605ed6375057cc987805cdc379f374367fae3a89a8fa9acd6"
+      },
+      {
+        "seed": 101800006,
+        "phases": 36,
+        "sha256": "6839d0c67081b63d79f96775650810a5f6042188797547d701fe9494d6bf8cf3"
+      }
+    ]
+  },
+  "identical": true
+}
