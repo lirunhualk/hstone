@@ -1,0 +1,72 @@
+{
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v130",
+  "poolHash": "673c06b0cc5ba5ce1ec781c1a83622eca316d944f870ab4a625144ecff6f6d3f",
+  "seedRanges": [
+    {
+      "startSeed": 102120001,
+      "seeds": 6
+    },
+    {
+      "startSeed": 102130001,
+      "seeds": 6
+    }
+  ],
+  "completed": 12,
+  "truncated": 0,
+  "phases": 410,
+  "parity": 410,
+  "norgannonSeeds": [],
+  "murlocNorgannonSeeds": [],
+  "totals": {
+    "shop": 0,
+    "hand": 0,
+    "board": 0
+  },
+  "perProfile": {
+    "balanced": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "magnetic": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "tempo": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "triple": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "powerLevel": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "economy": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    },
+    "deathrattle": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0
+    }
+  },
+  "purchases": 0,
+  "retiredObservations": 0,
+  "ownedPhysical": 0,
+  "ownedZeroPoolObserved": 0,
+  "ownedPooledObserved": 0,
+  "realEndTurnAttempts": 0,
+  "realTargetGrants": 0,
+  "exactPrintedDelta": 0,
+  "grants": [],
+  "scope": "Actual evidence of pool membership, private physical target hand grants and observed stats. No rank or policy treatment."
+}

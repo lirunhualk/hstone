@@ -13,7 +13,7 @@ import { S15_AUTO_ASSEMBLER_ID, S15_AUTOMATON_ID } from "../lib/game/s15-rotatio
 import { S15_PERFECT_VISION_ID } from "../lib/game/s15-rotation-v62.ts";
 import {S15_GOLDRINN_ID,S15_V73_ROSTER_VERSION} from "../lib/game/s15-rotation-v73.ts";
 import { S15_BOTANIST_ID } from "../lib/game/s15-rotation-v71.ts";
-import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION, S15_V98_ROSTER_VERSION, S15_V99_ROSTER_VERSION, S15_V111_ROSTER_VERSION, S15_V112_ROSTER_VERSION } from "../lib/game/content.ts";
+import { getMinionDefinition, CURRENT_ROSTER_VERSION, LIVE_ROSTER_VERSION, S15_V95_ROSTER_VERSION, S15_V96_ROSTER_VERSION, S15_V97_ROSTER_VERSION, S15_V98_ROSTER_VERSION, S15_V99_ROSTER_VERSION, S15_V111_ROSTER_VERSION, S15_V112_ROSTER_VERSION, S15_V129_ROSTER_VERSION } from "../lib/game/content.ts";
 import {
   AI_LIVE_POLICY_GENERATION,
   getAiPolicyGeneration,
@@ -866,16 +866,20 @@ test("mature Scout sale can discover a third copy and remove two earlier board e
 });
 
 test("loss-sale automation keeps the original physical order when a sale triggers a Flurgl triple",()=>{
-  const {state,player}=lateRecruit(0x7304,LIVE_ROSTER_VERSION);
-  player.heroPowerId="hero-power-tb_baconshop_hp_056";player.heroPowerCounters={flurglSells:1};player.trinketIds=[];player.gold=0;
-  state.activeTribes=["murloc","beast","mech","dragon","pirate"];
-  player.board=[minion("BG34_140","murloc-a"),minion("BG34_140","murloc-b"),minion("BG24_018","loss-sale")];
-  state.pool["BG34_140"]=1;
-  const opponent=state.players[0];
-  state.lastRoundBattles=[{round:state.round-1,playerAId:opponent.id,playerBId:player.id,playerAName:opponent.name,playerBName:player.name,isGhost:false,winnerId:opponent.id,damageToPlayerA:0,damageToPlayerB:5,playerAHealthBefore:40,playerBHealthBefore:40,playerAHealthAfter:40,playerBHealthAfter:35,playerAArmorBefore:0,playerBArmorBefore:0,playerAArmorAfter:0,playerBArmorAfter:0,initialBoards:{},finalBoards:{},events:[]}];
-  const actual=recruitWith(state,"late-game-v6");
-  assert.ok(!actual.board.some(card=>card.instanceId==="loss-sale"));
-  assert.ok([...actual.board,...actual.hand].some(card=>card.kind==="minion"&&card.definitionId==="BG34_140"&&card.golden));
+  // The historical Aviator left the new pool; test the same physical
+  // triple settlement with a legal current Murloc too.
+  for (const [version,id] of [[S15_V129_ROSTER_VERSION,"BG34_140"],[LIVE_ROSTER_VERSION,"BG26_137"]] as const) {
+    const {state,player}=lateRecruit(0x7304,version);
+    player.heroPowerId="hero-power-tb_baconshop_hp_056";player.heroPowerCounters={flurglSells:1};player.trinketIds=[];player.gold=0;
+    state.activeTribes=["murloc","beast","mech","dragon","pirate"];
+    player.board=[minion(id,"murloc-a"),minion(id,"murloc-b"),minion("BG24_018","loss-sale")];
+    state.pool[id]=1;
+    const opponent=state.players[0];
+    state.lastRoundBattles=[{round:state.round-1,playerAId:opponent.id,playerBId:player.id,playerAName:opponent.name,playerBName:player.name,isGhost:false,winnerId:opponent.id,damageToPlayerA:0,damageToPlayerB:5,playerAHealthBefore:40,playerBHealthBefore:40,playerAHealthAfter:40,playerBHealthAfter:35,playerAArmorBefore:0,playerBArmorBefore:0,playerAArmorAfter:0,playerBArmorAfter:0,initialBoards:{},finalBoards:{},events:[]}];
+    const actual=recruitWith(state,"late-game-v6");
+    assert.ok(!actual.board.some(card=>card.instanceId==="loss-sale"));
+    assert.ok([...actual.board,...actual.hand].some(card=>card.kind==="minion"&&card.definitionId===id&&card.golden));
+  }
 });
 
 test("v74 actual AI legally buys and plays each returned recruit",()=>{

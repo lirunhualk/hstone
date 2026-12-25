@@ -1,5 +1,6 @@
+import { S15_V130_ROSTER_VERSION, S15_FUTUREFIN_ID } from "../lib/game/s15-rotation-v130.ts";
 import { S15_V129_ROSTER_VERSION, S15_GREYMIST_ID, GREYMIST_DAMAGE_COUNTER, S15_BIG_BRANN_PLAY_ID } from "../lib/game/s15-rotation-v129.ts";
-import {advanceHeadlessGameWithRecruitFlowDiagnostics,type AiGoldenTouchObservation,type AiGoldenTouchTimingObservation} from "../lib/game/engine.ts";
+import {advanceHeadlessGameWithRecruitFlowDiagnostics,type AiGoldenTouchObservation,type AiGoldenTouchTimingObservation,type AiFuturefinGrant} from "../lib/game/engine.ts";
 import {S15_V128_ROSTER_VERSION,S15_TREASURE_PARROT_ID,PARROT_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v128.ts";
 import {S15_V127_ROSTER_VERSION,S15_LOTI_ID,LOTI_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v127.ts";
 import {S15_V126_ROSTER_VERSION,S15_RUTHLESS_PURSUER_ID} from "../lib/game/s15-rotation-v126.ts";
@@ -602,7 +603,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V129_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V130_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -6903,4 +6904,157 @@ test("Golden Touch timing projects every visible offer without RNG and flags rea
   assert.equal(decision.castCount,1);assert.ok(offerIds.includes(decision.chosenShopMatchId!));
   assert.ok(decision.sideEffectFields.includes("board")); // Nala's actual buff matters even if the target is never bought.
   assert.ok(state.players[1].shop.every(c=>!c.golden));
+});
+
+// v130: retain the exact old prints in old matches; new Futurefin remains a
+// Tier 7 member, and Expert Aviator is absent from the active shared roster.
+const OLD_FUTUREFIN="BG34_145",RETIRED_AVIATOR="BG34_140";
+function futurefinLobby(version:PlayableRosterVersion){
+  let state=createLobbyGame(43,undefined,FROSTLAMP_SEASON_ID,version);
+  assert.equal(state.systemEventId,"system-event-norgannon");assert.ok(state.activeTribes.includes("murloc"));
+  const offer=state.pendingInteraction;assert.ok(offer?.kind==="heroChoice");
+  state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:offer.interactionId,optionInstanceId:offer.optionIds[0]});
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];return state;
+}
+test("v130 current Futurefin replaces exactly its historical Tier 7 print; Aviator retires only in new matches",()=>{
+  const d=getMinionDefinition(S15_FUTUREFIN_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.collectible,d.effectSupport],
+    ["BG34_145","BG34_145_G","未来鱼人",7,17,23,["murloc"],false,"complete"]);
+  assert.deepEqual([getMinionDefinition(OLD_FUTUREFIN).attack,getMinionDefinition(OLD_FUTUREFIN).health],[7,13]);
+  assert.equal(getMinionDefinition(RETIRED_AVIATOR).health,4);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(43,undefined,season,S15_V129_ROSTER_VERSION),now=createGame(43,undefined,season,S15_V130_ROSTER_VERSION);
+    assert.equal(old.pool[RETIRED_AVIATOR],15);assert.equal(old.pool[OLD_FUTUREFIN],0);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_FUTUREFIN_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)).sort(),[RETIRED_AVIATOR,OLD_FUTUREFIN].sort());
+    assert.equal(now.pool[S15_FUTUREFIN_ID],0);assert.equal(now.pool[OLD_FUTUREFIN],undefined);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(minionDefinitionsForSeason(season,S15_V130_ROSTER_VERSION).filter(m=>m.cardId===OLD_FUTUREFIN).map(m=>m.id),[S15_FUTUREFIN_ID]);
+    assert.ok(!minionDefinitionsForSeason(season,S15_V130_ROSTER_VERSION).some(m=>m.cardId===RETIRED_AVIATOR));
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(now).pool,now.pool);
+    const invalidOld=structuredClone(old);invalidOld.pool[S15_FUTUREFIN_ID]=1;assert.equal(normalizePersistedGameState(invalidOld),null);
+    for(const id of [OLD_FUTUREFIN,RETIRED_AVIATOR]){
+      const wrong=structuredClone(now);wrong.pool[id]=0;assert.equal(normalizePersistedGameState(wrong),null);
+    }
+    const invalidNormal=structuredClone(now);invalidNormal.pool[S15_FUTUREFIN_ID]=1;assert.equal(normalizePersistedGameState(invalidNormal),null);
+  }
+  const oldTier7=tierSevenDefinitionsForRosterVersion(S15_V129_ROSTER_VERSION),nowTier7=tierSevenDefinitionsForRosterVersion(S15_V130_ROSTER_VERSION);
+  assert.deepEqual(nowTier7.map(m=>m.id),oldTier7.map(m=>m.id===OLD_FUTUREFIN?S15_FUTUREFIN_ID:m.id));
+  assert.equal(nowTier7.filter(m=>m.cardId===OLD_FUTUREFIN).length,1);
+  const old=futurefinLobby(S15_V129_ROSTER_VERSION),now=futurefinLobby(S15_V130_ROSTER_VERSION);
+  assert.equal(old.pool[OLD_FUTUREFIN],5);assert.equal(now.pool[S15_FUTUREFIN_ID],5);
+  assert.equal(now.pool[OLD_FUTUREFIN],undefined);assert.equal(now.pool[RETIRED_AVIATOR],undefined);
+  assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(now).pool,now.pool);
+});
+test("v130 Norgannon's shared Tier 7 stock and discovery use the new Futurefin, never both versions",()=>{
+  for(const version of [S15_V129_ROSTER_VERSION,S15_V130_ROSTER_VERSION] as const){
+    const target=version===S15_V130_ROSTER_VERSION?S15_FUTUREFIN_ID:OLD_FUTUREFIN;
+    let state=futurefinLobby(version);
+    assert.equal(refreshOnly(structuredClone(state),target,1,6).players[0].shop.length,0);
+    state=refreshOnly(state,target,1,7);
+    const offer=state.players[0].shop[0];assert.ok(offer&&offer.definitionId===target);
+    assert.equal(offer.tier,7);assert.equal(offer.poolCopies,1);
+    const before=state.pool[target];state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    const owned=state.players[0].hand.find(c=>c.definitionId===target);
+    assert.ok(owned?.kind==="minion");assert.equal(owned.poolCopies,1);assert.equal(state.pool[target],before);
+    assert.deepEqual([owned.attack,owned.health],version===S15_V130_ROSTER_VERSION?[17,23]:[7,13]);
+    assert.ok(restoreSave(state));
+    const otherVersion=version===S15_V130_ROSTER_VERSION?S15_V129_ROSTER_VERSION:S15_V130_ROSTER_VERSION;
+    const wrong=futurefinLobby(otherVersion);wrong.players[0].hand=[structuredClone(owned)];
+    assert.equal(normalizePersistedGameState(wrong),null);
+    // Real shared Norgannon Discover has one eligible pool copy.
+    state=futurefinLobby(version);const p=state.players[0];p.tavernTier=6;
+    for(const d of tierSevenDefinitionsForRosterVersion(version))state.pool[d.id]=d.id===target?1:0;
+    const template=p.shop[0];assert.ok(template);
+    p.hand=[{...template,kind:"tripleReward",instanceId:"v130-tier7-reward",definitionId:"triple-reward",cardId:"TB_BaconShop_Triples_01",name:"三连奖励",tier:7,description:"发现一个 7 级随从。",attack:0,health:0,poolCopies:0,grantsTripleReward:false}];
+    state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:"v130-tier7-reward"});
+    const result=state.pendingInteraction;assert.ok(result?.kind==="discover");
+    assert.deepEqual(result.options.map(c=>[c.definitionId,c.tier,c.poolCopies]),[[target,7,1]]);
+    assert.ok(restoreSave(state));
+  }
+});
+test("v130 non-Norgannon real generated Tier 7 mission reward can be new Futurefin with zero pool ownership",()=>{
+  const seed=1282081;let state=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V130_ROSTER_VERSION);
+  assert.ok(state.activeTribes.includes("murloc")&&state.activeTribes.includes("beast"));
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,S15_LOTI_ID,3);state=playMinion(state,S15_LOTI_ID);
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state.players[1].board=[state.players[0].board.pop()!];
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  loti(state).effectCounters={[LOTI_DAMAGE_COUNTER]:39};loti(state).attack=1;loti(state).health=1;
+  prepareTravelFight(state,100,1);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  const rewards=state.players[0].hand.filter((c):c is Extract<GameState["players"][number]["hand"][number],{kind:"minion"}>=>c.kind==="minion"&&c.tier===7);
+  assert.equal(rewards.length,2);
+  assert.ok(rewards.every(c=>c.poolCopies===0&&!c.golden&&!c.grantsTripleReward&&c.definitionId!==OLD_FUTUREFIN));
+  assert.equal(state.pool[S15_FUTUREFIN_ID],0);
+  const newReward=rewards.find(c=>c.definitionId===S15_FUTUREFIN_ID);assert.ok(newReward);
+  assert.deepEqual([newReward.attack,newReward.health],[17,23]);
+  const wrong=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V129_ROSTER_VERSION);wrong.players[0].hand=[structuredClone(newReward)];
+  assert.equal(normalizePersistedGameState(wrong),null);
+});
+test("v130 normal and Golden Futurefin grant their current stats to leftmost hand minion, skipping spells and preserving save",()=>{
+  for(const n of [1,3]){
+    let state=futurefinLobby(S15_V130_ROSTER_VERSION);
+    state=refreshOnly(state,S15_FUTUREFIN_ID,n,7);
+    for(let i=0;i<n;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    const reward=state.players[0].hand.find(c=>c.definitionId===S15_FUTUREFIN_ID);
+    assert.ok(reward?.kind==="minion");
+    const golden=n===3;
+    assert.deepEqual([reward.attack,reward.health,reward.golden],[golden?34:17,golden?46:23,golden]);
+    state=playMinion(state,S15_FUTUREFIN_ID);
+    state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+    state=buyCopies(state,"BG35_801");state=buyCopies(state,"BG35_801");
+    // Two normal copies, no Triple. A spell in the very first slot is not a minion.
+    const p=state.players[0],holding=p.hand.filter(c=>c.kind==="minion");
+    assert.equal(holding.length,2);assert.ok(holding[0].kind==="minion"&&holding[1].kind==="minion");
+    p.hand.unshift({kind:"bloodGem",instanceId:"v130-futurefin-gem",definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"});
+    const a=holding[0],b=holding[1],beforeA=[a.attack,a.health],beforeB=[b.attack,b.health];
+    const enemy=state.players[1],source=p.board.find(c=>c.definitionId===S15_FUTUREFIN_ID)!;
+    source.attack+=2;source.health+=4;
+    const gainA=source.attack*(golden?2:1),gainH=source.health*(golden?2:1);
+    enemy.board=[{...structuredClone(source),instanceId:"v130-futurefin-wall",definitionId:"BG35_801",cardId:"BG35_801",tier:1,attack:100,health:100,golden:false,poolCopies:0,poolCopiesByDefinitionId:{}}];
+    prepareTravelFight(state,100,100);
+    state.lobbySystemsEnabled=true;state.systemEventId="system-event-norgannon";
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    const end=state.players[0],first=end.hand.find(c=>c.instanceId===a.instanceId),second=end.hand.find(c=>c.instanceId===b.instanceId);
+    assert.ok(first?.kind==="minion"&&second?.kind==="minion");
+    assert.deepEqual([first.attack,first.health],[beforeA[0]+gainA,beforeA[1]+gainH]);
+    assert.deepEqual([second.attack,second.health],beforeB);
+    assert.ok(end.hand.some(c=>c.instanceId==="v130-futurefin-gem"));
+  }
+});
+test("v130 retired Expert Aviator cannot be recruited or restored in new match, historical match still uses old print",()=>{
+  let old=createGame(43,undefined,FROSTLAMP_SEASON_ID,S15_V129_ROSTER_VERSION);
+  old=buyCopies(old,RETIRED_AVIATOR);const card=old.players[0].hand.find(c=>c.definitionId===RETIRED_AVIATOR);
+  assert.ok(card?.kind==="minion"&&card.tier===2&&card.health===4);
+  assert.ok(restoreSave(old));
+  let now=createGame(43,undefined,FROSTLAMP_SEASON_ID,S15_V130_ROSTER_VERSION);
+  now=refreshOnly(now,RETIRED_AVIATOR,1,2);assert.equal(now.players[0].shop.length,0);
+  // The isolated refresh-only helper intentionally inserted the forbidden stock.
+  assert.equal(normalizePersistedGameState(now),null);
+  now=createGame(43,undefined,FROSTLAMP_SEASON_ID,S15_V130_ROSTER_VERSION);now.players[0].hand=[structuredClone(card)];
+  assert.equal(normalizePersistedGameState(now),null);
+});
+test("v130 native AI buys the updated Futurefin and realizes the real hand growth",()=>{
+  let state=futurefinLobby(S15_V130_ROSTER_VERSION);
+  state=buyCopies(state,"BG35_801");
+  state=refreshOnly(state,S15_FUTUREFIN_ID,1,7);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];
+  const target=human.hand.find(c=>c.definitionId==="BG35_801");
+  assert.ok(target?.kind==="minion"&&offer?.definitionId===S15_FUTUREFIN_ID);
+  const start=[target.attack,target.health];
+  state.round=12;target.playableFromRound=13;
+  human.shop=[];human.hand=[];ai.board=[];ai.shop=[offer];ai.hand=[target];ai.gold=3;ai.tavernTier=7;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;ai.health=40;ai.armor=0;
+  const settled=gameReducer(state,{type:"END_TURN"}),after=settled.players[1];
+  const futurefin=after.board.find(c=>c.instanceId===offer.instanceId),held=after.hand.find(c=>c.instanceId===target.instanceId);
+  assert.ok(futurefin?.definitionId===S15_FUTUREFIN_ID&&held?.kind==="minion");
+  assert.deepEqual([held.attack,held.health],[start[0]+17,start[1]+23]);
+  for(const p of state.players)p.isHuman=false;
+  const seen:AiFuturefinGrant[]=[];
+  const actual=advanceHeadlessGameWithRecruitFlowDiagnostics(state,()=>{},false,false,undefined,undefined,r=>seen.push(r));
+  assert.deepEqual(actual,advanceHeadlessGame(state));
+  const observed=seen.find(r=>r.sourceId===offer.instanceId);assert.ok(observed);
+  assert.deepEqual([observed.targetId,observed.expectedAttack,observed.expectedHealth,observed.actualAttack,observed.actualHealth],[target.instanceId,17,23,17,23]);
 });

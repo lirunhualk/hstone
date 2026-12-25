@@ -2291,6 +2291,27 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102100024,
       retirementReason: "v129-golden-touch-timing-diagnostic-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v129-102110001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102110001,
+      endSeed: 102110006,
+      retirementReason: "historical-v129-compatibility-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v130-102120001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102120001,
+      endSeed: 102120006,
+      retirementReason: "v130-rotation-smoke-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v130-102130001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102130001,
+      endSeed: 102130006,
+      retirementReason: "v130-rotation-smoke-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
