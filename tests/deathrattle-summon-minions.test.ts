@@ -1887,3 +1887,25 @@ test("v74 Manasaber respects the actual seven-slot cap on its golden four-token 
   assert.equal(summons.length,1);
   assert.deepEqual([summons[0].minion?.definitionId,summons[0].minion?.golden,summons[0].minion?.taunt],["s15-BG26_800t",false,true]);
 });
+
+test("v118 Ghastcoiler summons two/four ordinary active Deathrattle minions, never itself; seven-slot cap remains real",()=>{
+  const id="s15-BGS_008",version="battlegrounds-36.0.3-247416-s15-mix-v118";
+  for(const [golden,full,count] of [[false,false,2],[true,false,4],[true,true,1]] as const){
+    const source=definitionMinion(id,"ghastcoiler-v118",{golden,attack:1,health:1,taunt:true});
+    const {battle,state}=runCombat(0x11800+Number(golden)+Number(full)*2,
+      [source,...(full?Array.from({length:6},(_,i)=>inertMinion("ghast-filler-"+i)):[])],
+      [enemyWall("ghast-wall")],s=>{s.activeTribes=["beast"];},version);
+    const summons=battle.events.filter(e=>e.type==="summon"&&e.actorInstanceId===source.instanceId);
+    assert.equal(summons.length,count);
+    for(const e of summons){
+      assert.ok(e.minion);
+      assert.notEqual(e.minion.definitionId,id);
+      assert.notEqual(e.minion.definitionId,"ghastcoiler");
+      assert.equal(e.minion.golden,false);assert.equal(e.minion.poolCopies,0);
+      const d=getMinionDefinition(e.minion.definitionId);
+      assert.ok(d.deathrattle?.length&&d.collectible!==false);
+      assert.ok(d.tribes?.length===0||d.tribes?.includes("beast")||d.tribes?.includes("all")||d.tribe==="neutral");
+    }
+    assert.ok(!humanPlayer(state).board.some(m=>summons.some(e=>e.minion?.instanceId===m.instanceId)));
+  }
+});

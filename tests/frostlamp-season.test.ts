@@ -1,3 +1,4 @@
+import { S15_V118_ROSTER_VERSION, S15_GHASTCOILER_ID } from "../lib/game/s15-rotation-v118.ts";
 import { S15_V117_ROSTER_VERSION, S15_BRUTAL_BRISTLETHORN_ID } from "../lib/game/s15-rotation-v117.ts";
 import {S15_V116_ROSTER_VERSION,S15_V115_ROSTER_VERSION,S15_V114_ROSTER_VERSION,S15_V113_ROSTER_VERSION,S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
@@ -588,7 +589,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V117_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V118_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -5117,4 +5118,40 @@ test("v117 temporary Resilient halves actual incoming odd attack damage and neve
   assert.equal(battle.players[0].alive,false);
   const ghost=battle.players[0].board.find(c=>c.instanceId===source.instanceId)!;
   assert.notEqual(ghost.resilient,true);assert.equal(ghost.temporaryResilient,undefined);
+});
+
+test("v118 restores the official five-star Ghastcoiler, preserves old roster identity and rejects cross-version counterfeit cards",()=>{
+  const id=S15_GHASTCOILER_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.collectible,d.effectSupport],
+    ["BGS_008","TB_BaconUps_057","阴森巨蟒",5,7,7,["beast"],true,"complete"]);
+  assert.equal(getMinionDefinition("ghastcoiler").tier,6);
+  const seed=eligibleRotationState(id,S15_V118_ROSTER_VERSION).seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V117_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V118_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),Object.hasOwn(old.pool,"ghastcoiler")?["ghastcoiler"]:[]);
+    assert.ok(minionDefinitionsForSeason(season,S15_V117_ROSTER_VERSION).some(m=>m.id==="ghastcoiler"));
+    assert.ok(!minionDefinitionsForSeason(season,S15_V118_ROSTER_VERSION).some(m=>m.id==="ghastcoiler"));
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(now).pool,now.pool);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+    now.pool.ghastcoiler=1;assert.equal(normalizePersistedGameState(now),null);
+  }
+  const initial=eligibleRotationState(id,S15_V118_ROSTER_VERSION);
+  assert.equal(refreshOnly(initial,id,1,4).players[0].shop.length,0);
+  assert.equal(refreshOnly(initial,id,1,5).players[0].shop[0]?.definitionId,id);
+  const bought=buyCopies(initial,id,3),gold=bought.players[0].hand.find(c=>c.definitionId===id);
+  assert.ok(gold?.kind==="minion"&&gold.golden);assert.deepEqual([gold.attack,gold.health,gold.tier],[14,14,5]);
+  const loaded=restoreSave(bought).players[0].hand.find(c=>c.definitionId===id);assert.ok(loaded?.kind==="minion"&&loaded.golden);
+});
+
+test("v118 AI legally buys and plays the five-star Ghastcoiler",()=>{
+  let state=eligibleRotationState(S15_GHASTCOILER_ID,S15_V118_ROSTER_VERSION);
+  state=refreshOnly(state,S15_GHASTCOILER_ID,1,5);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];human.shop=[];
+  ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=5;ai.heroPowerId=null;ai.trinketIds=[];
+  ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;ai.freeRefreshes=0;state.round=9;
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.ok(state.players[1].board.some(c=>c.instanceId===offer.instanceId&&c.definitionId===S15_GHASTCOILER_ID));
 });

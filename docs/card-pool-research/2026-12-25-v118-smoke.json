@@ -1,0 +1,59 @@
+{
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v118",
+  "poolHash": "28d2e1766f4a32fd78183775908f48ad1c1cc301f9d81ac9f4e269d0672888be",
+  "seedRanges": [
+    {
+      "startSeed": 101560001,
+      "seeds": 6
+    },
+    {
+      "startSeed": 101570001,
+      "seeds": 6
+    }
+  ],
+  "completed": 12,
+  "truncated": 0,
+  "phases": 416,
+  "totals": {
+    "shop": 12,
+    "hand": 16,
+    "board": 42
+  },
+  "perProfile": {
+    "balanced": {
+      "shop": 2,
+      "hand": 1,
+      "board": 19
+    },
+    "magnetic": {
+      "shop": 2,
+      "hand": 0,
+      "board": 0
+    },
+    "tempo": {
+      "shop": 1,
+      "hand": 0,
+      "board": 23
+    },
+    "triple": {
+      "shop": 1,
+      "hand": 11,
+      "board": 0
+    },
+    "powerLevel": {
+      "shop": 2,
+      "hand": 4,
+      "board": 0
+    },
+    "economy": {
+      "shop": 2,
+      "hand": 0,
+      "board": 0
+    },
+    "deathrattle": {
+      "shop": 2,
+      "hand": 0,
+      "board": 0
+    }
+  }
+}
