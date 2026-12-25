@@ -21031,6 +21031,43 @@ function bestMinionByScore(
   })[0];
 }
 
+/**
+ * Research fallback for an already-committed, publicly offered Recruit choice.
+ * It intentionally accepts no game state, RNG, opponent, or pool input. Unsafe
+ * or unimplemented choice effects remain explicit blockers, not random picks.
+ * Scores share the existing production heuristics; tied options use display
+ * order, rather than hidden instance identity. This does not change live AI.
+ */
+export function visibleAiRecruitChoiceIndex(
+  player: PlayerState,
+  pending: PendingInteraction,
+  round: number,
+): number | null {
+  if (pending.playerId !== player.id || !player.alive) return null;
+  if (pending.kind === "tavernSpellChoice" &&
+      getTavernSpellDefinition(pending.definitionId).effect === "timeManagement") {
+    const immediate = player.health + player.armor <
+      getAiStrategyProfile(player.id).minimumUpgradeHealth ||
+      player.board.length < aiTargetBoardSize(round);
+    const index = pending.optionIds.indexOf(immediate ? "timeManagementNow" : "timeManagementNextTurn");
+    return index < 0 ? null : index;
+  }
+  // Hand-only, non-damaging Discover: no unimplemented transform or targeting
+  // effects and no selection-dependent payment hidden behind a legal mask.
+  if (pending.kind === "discover" && pending.destination.kind === "hand" &&
+      pending.selectionEffect === undefined) {
+    let best: number | null = null, bestScore = -Infinity;
+    for (const [index, option] of pending.options.entries()) {
+      const score = minionScore(player, option, "card");
+      if (Number.isFinite(score) && score > bestScore) {
+        best = index; bestScore = score;
+      }
+    }
+    return best;
+  }
+  return null;
+}
+
 function returnDiscoverOptions(
   state: GameState,
   options: readonly BoardMinionInstance[],

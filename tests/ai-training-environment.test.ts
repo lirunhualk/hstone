@@ -2,6 +2,12 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
+  createHeadlessGame, scoreMinionForAi, visibleAiRecruitChoiceIndex,
+  type GameState, type TavernSpellInstance,
+} from "../lib/game/engine.ts";
+import { getTavernSpellDefinition } from "../lib/game/tavern-spells.ts";
+
+import {
   AiTrainingEnvironment,
   type AiTrainingLegalAction,
 } from "../lib/game/ai-training-environment.ts";
@@ -355,4 +361,116 @@ test("terminal placement reward is emitted only when placement first appears", (
   assert.equal(repeated.done, true);
   assert.equal(repeated.rewardSignals.placement, terminal.rewardSignals.placement);
   assert.equal(repeated.rewardSignals.terminalPlacementReward, null);
+});
+
+// These fixtures test committed public-choice boundaries, not AI strength.
+
+function choiceFixture(definitionId: string, health: number, fullBoard = false) {
+  const state = createHeadlessGame(0x8aa1);
+  state.round = 12;
+  const player = state.players[1];
+  const template = player.shop[0];
+  assert.ok(template);
+  player.board = Array.from({ length: fullBoard ? 7 : 1 }, (_, index) =>
+    ({ ...structuredClone(template), instanceId: `choice-fixture-board-${index}`, poolCopies: 0, attack: 4, health: 5 }));
+  const def = getTavernSpellDefinition(definitionId);
+  const card: TavernSpellInstance = {
+    kind: "tavernSpell", instanceId: "choice-fixture-spell", definitionId: def.id,
+    cardId: def.cardId, name: def.name, tier: def.tier, cost: def.cost,
+    description: def.description, spellFamily: "tavern", target: def.target,
+  };
+  player.hand = [card];
+  player.health = health;
+  player.armor = 0;
+  player.heroPowerId = null;
+  player.gold = 0;
+  const env = AiTrainingEnvironment.fromHeadlessState(state, 1);
+  assert.equal(env.resolveVisibleRecruitChoice(), null);
+  const cast = env.plannerLegalActions().find(a => a.type === "CAST_TAVERN_SPELL" && a.source?.index === 0);
+  assert.ok(cast);
+  assert.equal(env.step(cast.token, {includeLegalActions: false}).accepted, true);
+  return env;
+}
+
+function assertChoiceMatchesReducer(env: AiTrainingEnvironment, index: number): GameState {
+  const before = env.snapshotForBenchmark();
+  const manual = env.fork();
+  const action = manual.plannerLegalActions().find(a => a.type === "RESOLVE_INTERACTION" && a.choiceIndex === index);
+  assert.ok(action);
+  const expected = manual.step(action.token, {includeLegalActions: false});
+  const actual = env.resolveVisibleRecruitChoice();
+  assert.ok(actual?.accepted);
+  assert.deepEqual(actual.action, expected.action);
+  assert.equal(actual.randomnessConsumed, expected.randomnessConsumed);
+  assert.deepEqual(env.snapshotForBenchmark(), manual.snapshotForBenchmark());
+  assert.notDeepEqual(before, env.snapshotForBenchmark());
+  return env.snapshotForBenchmark();
+}
+
+test("committed Time Management fallback chooses visible immediate or delayed option and resumes legacy", () => {
+  for (const [health, full, index] of [[5, false, 0], [40, true, 1]] as const) {
+    const env = choiceFixture("tavern-spell-time-management", health, full);
+    assert.equal(env.observe().own.pendingInteraction?.kind, "tavernSpellChoice");
+    const before = env.snapshotForBenchmark().players[1];
+    const after = assertChoiceMatchesReducer(env, index).players[1];
+    assert.equal(after.tavernSpellsCastThisTurn, before.tavernSpellsCastThisTurn + 1);
+    assert.equal(env.observe().own.pendingInteraction, null);
+    if (index === 0) assert.equal(after.board[0].attack, before.board[0].attack + 2);
+    else assert.equal(after.nextTurnBoardBuffPulses, before.nextTurnBoardBuffPulses + 2);
+    assert.equal(env.completeLegacyRecruitTurn().accepted, true);
+  }
+});
+
+test("committed hand Discover uses existing acquisition score and stable visible order without simulating other outcomes", () => {
+  const env = choiceFixture("tavern-spell-search-the-past", 40);
+  const state = env.snapshotForBenchmark();
+  const pending = state.pendingInteraction;
+  assert.ok(pending?.kind === "discover");
+  assert.ok(pending.options.length > 0);
+  const scores = pending.options.map(option => scoreMinionForAi(state.players[1], option));
+  const index = scores.indexOf(Math.max(...scores));
+  const after = assertChoiceMatchesReducer(env, index);
+  assert.equal(after.pendingInteraction, null);
+  assert.ok(after.players[1].hand.some(card => card.definitionId === pending.options[index].definitionId));
+  assert.equal(env.completeLegacyRecruitTurn().accepted, true);
+});
+
+test("visible fallback refuses selection-dependent damage, transforms, other players and nonbenchmark training", () => {
+  const env = choiceFixture("tavern-spell-search-the-past", 40);
+  const snapshot = env.snapshotForBenchmark();
+  const pending = snapshot.pendingInteraction;
+  assert.ok(pending?.kind === "discover");
+  assert.equal(visibleAiRecruitChoiceIndex(snapshot.players[1], {
+    ...pending, selectionEffect: {kind: "damageHeroBySelectedTier"},
+  }, snapshot.round), null);
+  assert.equal(visibleAiRecruitChoiceIndex(snapshot.players[0], pending, snapshot.round), null);
+  assert.equal(visibleAiRecruitChoiceIndex(snapshot.players[1], {
+    ...pending, destination: {kind: "transform", targetInstanceId: "fixture"},
+  }, snapshot.round), null);
+  const training = new AiTrainingEnvironment(0x8aa2, 0, 40, {
+    heroPowerId: "hero-power-tb_baconshop_hp_047",
+  });
+  const hero = actionByType(training, "ACTIVATE_HERO_POWER");
+  assert.equal(training.step(hero.token).accepted, true);
+  const before = training.observe();
+  assert.equal(training.resolveVisibleRecruitChoice(), null);
+  assert.deepEqual(training.observe(), before);
+});
+
+test("visible Discover ties are invariant to hidden generated instance IDs and selection itself is inert", () => {
+  const env = choiceFixture("tavern-spell-search-the-past", 40);
+  const snapshot = env.snapshotForBenchmark();
+  const pending = snapshot.pendingInteraction;
+  assert.ok(pending?.kind === "discover");
+  const option = pending.options[0];
+  const tied = {
+    ...pending, options: [
+      {...structuredClone(option), instanceId: "z-choice"},
+      {...structuredClone(option), instanceId: "a-choice"},
+    ],
+  };
+  const unchanged = JSON.stringify(snapshot);
+  assert.equal(visibleAiRecruitChoiceIndex(snapshot.players[1], tied, snapshot.round), 0);
+  assert.equal(visibleAiRecruitChoiceIndex(snapshot.players[1], {...tied, options: [...tied.options].reverse()}, snapshot.round), 0);
+  assert.equal(JSON.stringify(snapshot), unchanged);
 });

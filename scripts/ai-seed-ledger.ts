@@ -2151,6 +2151,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 101900006,
       retirementReason: "v124-rotation-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v124-visible-choice-bridge-101910001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101910001,
+      endSeed: 101910012,
+      retirementReason: "visible-choice-bridge-engineering-coverage-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

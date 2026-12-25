@@ -1,0 +1,33 @@
+{
+  "baseCommit": "4eb0f59290d2580ac70ece4e458352682b501959",
+  "protocol": {
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v124",
+    "startSeed": 101910001,
+    "seeds": 12,
+    "seats": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "minRound": 9,
+    "minTier": 4,
+    "maxRounds": 40,
+    "maxChoices": 8,
+    "spellIds": [
+      "tavern-spell-new-sprout",
+      "tavern-spell-search-the-past",
+      "tavern-spell-planar-telescope",
+      "tavern-spell-time-management"
+    ]
+  },
+  "sources": {
+    "./diagnose-ai-visible-choice-bridge-v1.ts": "da14923a124f04c849e73cabc52e499243a14837bae9048175127256b17a0913",
+    "../lib/game/engine.ts": "f232a1dc489cef300a80a9b9beff2bece0abe9b2ba6d681d4674257ff344f0c3",
+    "../lib/game/ai-training-environment.ts": "c74b784ffc6ef139092dd14df7c5254d233f785f2f392f46db326e8dfef656e3"
+  },
+  "scope": "One first naturally eligible held or affordable shop choice per physical seat; held preferred in legal mask order; complete one phase only. No rank or strength gate."
+}

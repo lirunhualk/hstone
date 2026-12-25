@@ -1,0 +1,116 @@
+{
+  "protocolSha256": "f30fd2b80d72b2857d8e4a912cb026d272f12c9b96b5747145fd9e58e72021c7",
+  "sources": {
+    "./diagnose-ai-visible-choice-bridge-v1.ts": "da14923a124f04c849e73cabc52e499243a14837bae9048175127256b17a0913",
+    "../lib/game/engine.ts": "f232a1dc489cef300a80a9b9beff2bece0abe9b2ba6d681d4674257ff344f0c3",
+    "../lib/game/ai-training-environment.ts": "c74b784ffc6ef139092dd14df7c5254d233f785f2f392f46db326e8dfef656e3"
+  },
+  "rawSha256": "a750685f58710fe67db5119bf83c6966132628bbcd8f76a3eb31c2a96333a455",
+  "gzipSha256": "bcb729f9873e01e7655fc40c056698ac104009313bb16000e7f70af5d59c3665",
+  "summary": {
+    "protocol": {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v124",
+      "startSeed": 101910001,
+      "seeds": 12,
+      "seats": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "minRound": 9,
+      "minTier": 4,
+      "maxRounds": 40,
+      "maxChoices": 8,
+      "spellIds": [
+        "tavern-spell-new-sprout",
+        "tavern-spell-search-the-past",
+        "tavern-spell-planar-telescope",
+        "tavern-spell-time-management"
+      ]
+    },
+    "policy": "late-game-v6-slot-tier",
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v124",
+      "poolHash": "73144f3141a1c5ed2e64c56c0577bdde9216ac02e78c2831976ec58c29228333",
+      "initialHealth": 40
+    },
+    "baselineCompleted": 12,
+    "baselinePhases": 430,
+    "scheduled": 84,
+    "exposed": 34,
+    "notExposed": 50,
+    "parity": 34,
+    "origin": {
+      "held": 3,
+      "shop": 31
+    },
+    "spells": {
+      "tavern-spell-new-sprout": 9,
+      "tavern-spell-planar-telescope": 15,
+      "tavern-spell-search-the-past": 4,
+      "tavern-spell-time-management": 5,
+      "triple-reward": 1
+    },
+    "stops": {
+      "resolved": 34
+    },
+    "pendingKinds": {
+      "discover": 29,
+      "tavernSpellChoice": 5
+    },
+    "actualChoices": 35,
+    "choiceKinds": {
+      "discover": 30,
+      "tavernSpellChoice": 5
+    },
+    "randomChoices": 2,
+    "phaseCompleted": 34,
+    "phaseDivergent": 34,
+    "failures": 0,
+    "byProfile": {
+      "balanced": {
+        "scheduled": 12,
+        "exposed": 6,
+        "settled": 6
+      },
+      "magnetic": {
+        "scheduled": 12,
+        "exposed": 7,
+        "settled": 7
+      },
+      "tempo": {
+        "scheduled": 12,
+        "exposed": 4,
+        "settled": 4
+      },
+      "triple": {
+        "scheduled": 12,
+        "exposed": 3,
+        "settled": 3
+      },
+      "powerLevel": {
+        "scheduled": 12,
+        "exposed": 7,
+        "settled": 7
+      },
+      "economy": {
+        "scheduled": 12,
+        "exposed": 4,
+        "settled": 4
+      },
+      "deathrattle": {
+        "scheduled": 12,
+        "exposed": 3,
+        "settled": 3
+      }
+    },
+    "formalPromotion": false,
+    "rankComparison": false
+  }
+}

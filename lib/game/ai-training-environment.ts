@@ -16,6 +16,7 @@ import {
   MAX_BOARD_SIZE,
   MAX_HAND_SIZE,
   prepareHeadlessControlledRecruit,
+  visibleAiRecruitChoiceIndex,
   type HeadlessRecruitContinuation,
 } from "./engine.ts";
 import {
@@ -850,6 +851,26 @@ export class AiTrainingEnvironment {
       ownBattle,
       rewardSignals: rewardSignals(before, after, ownBattle),
     };
+  }
+
+  /**
+   * Resolve exactly one already revealed safe choice using the production
+   * scoring heuristic. No branch is speculatively played or ranked. A chained
+   * discovery must be observed again before resolving the next option.
+   * Unsupported choices and non-benchmark calls are inert.
+   */
+  resolveVisibleRecruitChoice(): AiTrainingStepResult | null {
+    if (this.#recruitContinuation === null || this.#benchmarkAnchorPlayerId === undefined ||
+        this.#state.phase !== "recruit" || !this.#state.pendingInteraction) return null;
+    const index = visibleAiRecruitChoiceIndex(
+      controlledPlayer(this.#state), this.#state.pendingInteraction, this.#state.round,
+    );
+    if (index === null) return null;
+    const action = this.plannerLegalActions().find(candidate =>
+      candidate.type === "RESOLVE_INTERACTION" && candidate.choiceIndex === index,
+    );
+    if (!action) return null;
+    return this.step(action.token, { includeLegalActions: false });
   }
 
   /** Continue the canonical full lobby, including after controlled elimination. */
