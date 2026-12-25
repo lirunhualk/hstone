@@ -317,6 +317,12 @@ export function aiCompositionValue(
         }
         break;
       }
+      case "discountNextBattlecryMinions": {
+        // Recurring future purchase savings (not immediate Gold or hand income).
+        const room = Math.max(0, 2 - (player.nextBattlecryMinionDiscounts ?? 0));
+        growth += Math.min(room, effect.count * scale * repetitions) * 1.5;
+        break;
+      }
       case "gainRandomTavernSpell":
       case "gainTavernSpell":
         growth += resource(effect.count * scale * repetitions, 2);

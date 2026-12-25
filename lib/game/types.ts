@@ -954,6 +954,7 @@ export interface GiveStatsToLeftmostHandMinionEffect {
 }
 
 export type EndOfTurnEffect =
+  | { kind: "discountNextBattlecryMinions"; count: number }
   | BuffPerDistinctBonusKeywordEffect
   | GainRandomBonusKeywordsEffect
   | MenagerieEndOfTurnEffect
@@ -2054,6 +2055,8 @@ export interface PlayerState {
   upgradeDiscount: number;
   /** Gold reduction retained until the next Gold-cost Tavern Spell purchase. */
   nextTavernSpellDiscount: number;
+  /** Each charge reduces one future Gold-priced Battlecry minion purchase by one. Absent in older saves. */
+  nextBattlecryMinionDiscounts?: number;
   tavernSpellsCastThisTurn: number;
   /** Tavern Spells actually cast across the complete game. */
   tavernSpellsCast: number;

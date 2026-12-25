@@ -305,6 +305,7 @@ export interface AiTrainingRecruitObservation {
   frozen: boolean;
   upgradeDiscount: number;
   nextTavernSpellDiscount: number;
+  nextBattlecryMinionDiscounts?: number;
   tavernSpellsCastThisTurn: number;
   tavernSpellsCast: number;
   playerSpellsCast: number;
@@ -935,6 +936,7 @@ function observeRecruitState(
     frozen: player.frozen,
     upgradeDiscount: player.upgradeDiscount,
     nextTavernSpellDiscount: player.nextTavernSpellDiscount,
+    ...(player.nextBattlecryMinionDiscounts === undefined ? {} : { nextBattlecryMinionDiscounts: player.nextBattlecryMinionDiscounts }),
     tavernSpellsCastThisTurn: player.tavernSpellsCastThisTurn,
     tavernSpellsCast: player.tavernSpellsCast,
     playerSpellsCast: player.playerSpellsCast,

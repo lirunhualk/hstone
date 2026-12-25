@@ -8936,14 +8936,15 @@ export default function GameClient() {
                 : " is-earning"
               : ""
           }${goldRefillActive ? " is-refilling" : ""}`}
-          aria-label={`金币 ${displayedGold} / ${displayedGoldCapacity}${hasFrostlampBonus ? "，本回合开局获得 1 枚赛季金币" : ""}`}
+          aria-label={`金币 ${displayedGold} / ${displayedGoldCapacity}${hasFrostlampBonus ? "，本回合开局获得 1 枚赛季金币" : ""}${human.nextBattlecryMinionDiscounts ? `，剩余战吼购牌折扣 ${human.nextBattlecryMinionDiscounts} 次` : ""}`}
+          title={human.nextBattlecryMinionDiscounts ? `剩余战吼购牌折扣 ${human.nextBattlecryMinionDiscounts} 次，每次少付1枚金币` : undefined}
           data-displayed-gold={displayedGold}
           data-displayed-max-gold={displayedGoldCapacity}
           data-stat="gold"
           data-testid="human-gold"
         >
           <small title={usesFrostlampRules ? seasonRule : undefined}>
-            {hasFrostlampBonus ? "金币 · 赛季 +1" : "金币"}
+            {hasFrostlampBonus ? "金币 · 赛季 +1" : "金币"}{human.nextBattlecryMinionDiscounts ? ` · 战吼折扣×${human.nextBattlecryMinionDiscounts}` : ""}
           </small>
           <strong>
             {displayedGold} / {displayedGoldCapacity}

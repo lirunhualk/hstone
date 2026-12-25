@@ -1,4 +1,4 @@
-import {S15_V115_ROSTER_VERSION,S15_V114_ROSTER_VERSION,S15_V113_ROSTER_VERSION,S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
+import {S15_V116_ROSTER_VERSION,S15_V115_ROSTER_VERSION,S15_V114_ROSTER_VERSION,S15_V113_ROSTER_VERSION,S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
@@ -587,7 +587,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V115_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V116_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -4823,4 +4823,130 @@ test("v115 actual Dancer combat grants are blocked by full hand and ghost owners
   assert.ok(battle.events.some(e=>e.type==="death"&&e.targetInstanceId==="dancer-ghost")||battle.events.some(e=>e.type==="death"&&e.actorInstanceId==="dancer-ghost"));
   assert.ok(!battle.events.some(e=>e.actorInstanceId==="dancer-ghost"&&e.type==="cardGain"));
   assert.equal(JSON.stringify(fight.players[3].board),before);assert.equal(fight.players[3].hand.length,0);
+});
+
+const V116_FIGHTER="s15-BG37_009",V116_BCRY="s15-BG37_041";
+function fighterState(copies=1, drakkari=false):GameState{
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V116_ROSTER_VERSION);
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,V116_FIGHTER,copies);state=playMinion(state,V116_FIGHTER);
+  if(drakkari){state=buyCopies(state,"BG26_ICC_901");state=playMinion(state,"BG26_ICC_901");}
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state.players[1].board=[state.players[0].board.pop()!];
+  prepareTravelFight(state,1,1);
+  return state;
+}
+
+test("v116 only adds official Future Fighter to the active Dragon pool with v115 spell pool unchanged",()=>{
+  const def=getMinionDefinition(V116_FIGHTER);
+  assert.deepEqual([def.cardId,def.goldenCardId,def.name,def.tier,def.attack,def.health,def.tribes,def.collectible,def.effectSupport],
+    ["BG37_009","BG37_009_G","未来的斗士",2,2,2,["dragon"],true,"complete"]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V115_ROSTER_VERSION),now=createGame(123,undefined,season,S15_V116_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[V116_FIGHTER]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(now).pool,now.pool);
+    const invalid=structuredClone(old);invalid.pool[V116_FIGHTER]=1;
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  assert.equal(refreshOnly(createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V116_ROSTER_VERSION),V116_FIGHTER,1,1).players[0].shop.length,0);
+  assert.equal(refreshOnly(createGame(124,undefined,FROSTLAMP_SEASON_ID,S15_V116_ROSTER_VERSION),V116_FIGHTER,1,2).players[0].shop.length,0);
+});
+
+test("v116 actual ordinary/golden end turn creates one/two separate charges, Drakkari doubles; no Gold immediately",()=>{
+  for(const [copies,double] of [[1,false],[3,false],[1,true],[3,true]] as const){
+    const state=fighterState(copies,double),p=state.players[0],before=p.gold;
+    assert.equal(p.nextBattlecryMinionDiscounts,undefined);
+    const end=restoreSave(gameReducer(state,{type:"END_TURN"})),owner=end.players[0];
+    assert.equal(owner.nextBattlecryMinionDiscounts,(copies===3?2:1)*(double?2:1));
+    assert.equal(owner.gold,before);assert.equal(createAiTrainingObservation(end,0).own.nextBattlecryMinionDiscounts,owner.nextBattlecryMinionDiscounts);
+    const next=restoreSave(gameReducer(end,{type:"CONTINUE"}));
+    assert.equal(next.players[0].nextBattlecryMinionDiscounts,owner.nextBattlecryMinionDiscounts);
+  }
+});
+
+test("v116 separate charges survive refresh and sale, buy two Battlecries each for exactly two Gold, preserve on failed and non-Battlecry purchases",()=>{
+  let state=fighterState(3);state=gameReducer(state,{type:"END_TURN"});state=gameReducer(state,{type:"CONTINUE"});
+  assert.equal(state.players[0].nextBattlecryMinionDiscounts,2);
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:0});assert.equal(state.players[0].nextBattlecryMinionDiscounts,2);
+  state=refreshOnly(state,V116_FIGHTER,1,2);
+  assert.equal(getMinionPurchaseQuote(state,state.players[0].id,0)?.cost,3);
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});assert.equal(state.players[0].nextBattlecryMinionDiscounts,2);
+  state=refreshOnly(state,V116_BCRY,3,2);
+  state.players[0].gold=1;assert.equal(getMinionPurchaseQuote(state,state.players[0].id,0)?.affordable,false);
+  assert.deepEqual(gameReducer(state,{type:"BUY_MINION",shopIndex:0}),state);
+  state.players[0].gold=7;assert.equal(getMinionPurchaseQuote(state,state.players[0].id,0)?.cost,2);
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});assert.equal(state.players[0].gold,5);assert.equal(state.players[0].nextBattlecryMinionDiscounts,1);
+  state=restoreSave(state);assert.equal(getMinionPurchaseQuote(state,state.players[0].id,0)?.cost,2);
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});assert.equal(state.players[0].gold,3);
+  assert.equal(state.players[0].nextBattlecryMinionDiscounts,undefined);assert.equal(getMinionPurchaseQuote(state,state.players[0].id,0)?.cost,3);
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});assert.equal(state.players[0].gold,0);
+});
+
+test("v116 charge validation rejects tampering and future field in v115; optional field not serialized when absent",()=>{
+  const current=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V116_ROSTER_VERSION);
+  for(const invalid of [-1,0,1.25,Number.MAX_SAFE_INTEGER+1,"1",null]){
+    const state=structuredClone(current);Object.assign(state.players[0],{nextBattlecryMinionDiscounts:invalid});
+    assert.equal(normalizePersistedGameState(state),null);
+  }
+  const old=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V115_ROSTER_VERSION);
+  assert.equal(restoreSave(old).players[0].nextBattlecryMinionDiscounts,undefined);
+  assert.equal(createAiTrainingObservation(old,0).own.nextBattlecryMinionDiscounts,undefined);
+  old.players[0].nextBattlecryMinionDiscounts=1;assert.equal(normalizePersistedGameState(old),null);
+  assert.ok(!Object.hasOwn(restoreSave(current).players[0],"nextBattlecryMinionDiscounts"));
+});
+
+test("v116 actual AI buys Future Fighter, earns its credit, then buys a Battlecry for two Gold",()=>{
+  let state=fighterState();state=refreshOnly(state,V116_FIGHTER,1,2);
+  let human=state.players[0],ai=state.players[1];const fighter=human.shop[0];
+  ai.board=[];ai.hand=[];ai.shop=[fighter];human.shop=[];
+  ai.gold=3;ai.tavernTier=2;ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;
+  state.round=8;
+  assert.equal(ai.nextBattlecryMinionDiscounts,undefined);
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.ok(state.players[1].board.some(card=>card.instanceId===fighter.instanceId));
+  assert.equal(state.players[1].nextBattlecryMinionDiscounts,1);
+  state=gameReducer(state,{type:"CONTINUE"});state=refreshOnly(state,V116_BCRY,1,4);
+  human=state.players[0];ai=state.players[1];const offer=human.shop[0];
+  offer.attack=25;offer.health=25;
+  ai.hand=[];ai.shop=[offer];human.shop=[];
+  ai.gold=2;ai.tavernTier=4;ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;
+  state.round=9;
+  assert.equal(getMinionPurchaseQuote(state,ai.id,0)?.cost,2);
+  const next=gameReducer(state,{type:"END_TURN"}),after=next.players[1];
+  assert.ok(after.board.some(card=>card.instanceId===offer.instanceId));
+  assert.equal(after.gold,0);
+  // Source remains, so next end-turn grants one new charge.
+  assert.equal(after.nextBattlecryMinionDiscounts,1);
+});
+
+test("v116 full hand and health-priced Battlecry do not debit Gold discount; a free Gold purchase consumes one",()=>{
+  let state=fighterState(3);state=gameReducer(state,{type:"END_TURN"});state=gameReducer(state,{type:"CONTINUE"});
+  state=refreshOnly(state,V116_BCRY,3,2);
+  let p=state.players[0];const filler=p.shop[0];
+  p.hand=Array.from({length:10},(_,i)=>({...structuredClone(filler),instanceId:"fighter-fill-"+i,poolCopies:0}));
+  assert.equal(getMinionPurchaseQuote(state,p.id,0)?.affordable,false);
+  assert.deepEqual(gameReducer(state,{type:"BUY_MINION",shopIndex:0}),state);
+  p.hand=[];const eye=TRINKET_DEFINITIONS.find(def=>def.cardId==="BG30_MagicItem_701")!;
+  p.trinketIds=[eye.id];p.trinketCounters[eye.id]=3;p.health=40;p.armor=0;p.gold=0;
+  assert.deepEqual(getMinionPurchaseQuote(state,p.id,0),{currency:"health",cost:3,affordable:true});
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  p=state.players[0];assert.equal(p.health,37);assert.equal(p.nextBattlecryMinionDiscounts,2);
+  p.trinketIds=[];p.shop[0].shopPriceReduction=3;
+  assert.deepEqual(getMinionPurchaseQuote(state,p.id,0),{currency:"gold",cost:0,affordable:true});
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  p=state.players[0];assert.equal(p.nextBattlecryMinionDiscounts,1);
+  assert.equal(getMinionPurchaseQuote(state,p.id,0)?.cost,2);
+});
+
+test("v116 unused charges accumulate over turns, do not apply to a Tavern spell or change printed costs",()=>{
+  let state=fighterState();state=gameReducer(state,{type:"END_TURN"});state=gameReducer(state,{type:"CONTINUE"});
+  const count=state.players[0].nextBattlecryMinionDiscounts;
+  state=spellOnly(state,"tavern-spell-fortify",4);const p=state.players[0],offered=p.spellShop!;
+  assert.equal(getTavernSpellPurchaseQuote(state,p.id,offered.instanceId)?.cost,getTavernSpellDefinition(offered.definitionId).cost);
+  state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offered.instanceId});
+  assert.equal(state.players[0].nextBattlecryMinionDiscounts,count);
+  state=gameReducer(state,{type:"END_TURN"});assert.equal(state.players[0].nextBattlecryMinionDiscounts,2);
 });
