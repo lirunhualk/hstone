@@ -1,3 +1,5 @@
+import {advanceHeadlessGameWithRecruitFlowDiagnostics,type AiGoldenTouchObservation} from "../lib/game/engine.ts";
+import {S15_V128_ROSTER_VERSION,S15_TREASURE_PARROT_ID,PARROT_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v128.ts";
 import {S15_V127_ROSTER_VERSION,S15_LOTI_ID,LOTI_DAMAGE_COUNTER} from "../lib/game/s15-rotation-v127.ts";
 import {S15_V126_ROSTER_VERSION,S15_RUTHLESS_PURSUER_ID} from "../lib/game/s15-rotation-v126.ts";
 import {S15_V125_ROSTER_VERSION,S15_BOT_LAUNCHER_ID,BOT_LAUNCHER_SHIELD_LOSSES_COUNTER} from "../lib/game/s15-rotation-v125.ts";
@@ -599,7 +601,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V127_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V128_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -6471,4 +6473,196 @@ test("v127 Loti is bought and played by baseline AI",()=>{
   ai.health=40;ai.armor=0;state.round=8;state.lobbySystemsEnabled=false;state.systemEventId=null;
   const result=gameReducer(state,{type:"END_TURN"});
   assert.ok(result.players[1].board.some(c=>c.instanceId===offer.instanceId));
+});
+
+// v128 Treasure Parrot uses the same numeric-damage event, with a separate
+// one-time counter and generated Golden Touch (existing shop gilding spell).
+const GOLDEN_TOUCH_ID="tavern-spell-golden-touch";
+function parrotState(copies=1):GameState{
+  let state=eligibleRotationState(S15_TREASURE_PARROT_ID,S15_V128_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,S15_TREASURE_PARROT_ID,copies);state=playMinion(state,S15_TREASURE_PARROT_ID);
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state.players[1].board=[state.players[0].board.pop()!];
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  return state;
+}
+function parrot(state:GameState){
+  const card=state.players[0].board.find(c=>c.definitionId===S15_TREASURE_PARROT_ID);assert.ok(card);return card;
+}
+function parrotProgress(state:GameState){return parrot(state).effectCounters?.[PARROT_DAMAGE_COUNTER]??0;}
+function parrotRewards(state:GameState){return state.players[0].hand.filter(c=>c.kind==="tavernSpell"&&c.definitionId===GOLDEN_TOUCH_ID);}
+function parrotGains(state:GameState,id=parrot(state).instanceId){
+  return state.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId===id)??[];
+}
+test("v128 Treasure Parrot exact dual-tribe print and only eligible new pool",()=>{
+  const id=S15_TREASURE_PARROT_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.effectSupport,d.collectible],
+    ["BG36_763","BG36_763_G","财宝鹦鹉",3,5,5,["beast","pirate"],"complete",true]);
+  const cases=new Set<string>();
+  for(const seed of [1,2,1013904242]){
+    const state=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V128_ROSTER_VERSION);
+    const beast=state.activeTribes.includes("beast"),pirate=state.activeTribes.includes("pirate");
+    assert.equal((state.pool[id]??0)>0,beast||pirate);
+    if(beast!==pirate)cases.add(beast?"beastOnly":"pirateOnly");
+    else if(!beast)cases.add("neither");
+  }
+  assert.deepEqual([...cases].sort(),["beastOnly","neither","pirateOnly"]);
+  const initial=eligibleRotationState(id,S15_V128_ROSTER_VERSION);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(initial.seed,undefined,season,S15_V127_ROSTER_VERSION),now=createGame(initial.seed,undefined,season,S15_V128_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V128_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V127_ROSTER_VERSION));
+    assert.equal(restoreSave(now).contentVersion,S15_V128_ROSTER_VERSION);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(refreshOnly(structuredClone(initial),id,1,2).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(initial),id,1,3).players[0].shop[0]?.definitionId,id);
+  const golden=parrot(parrotState(3));
+  assert.deepEqual([golden.golden,golden.attack,golden.health],[true,10,10]);
+  assert.match(golden.description,/两张点金之触.*还剩30点/);
+});
+test("v128 Treasure Parrot real excess and retaliation persist, completion gives 1/2 fixed normal spells once",()=>{
+  for(const copies of [1,3]){
+    let state=parrotState(copies);const id=parrot(state).instanceId;
+    parrot(state).effectCounters={[PARROT_DAMAGE_COUNTER]:20};
+    for(let expected=25;expected<=35;expected+=5){
+      const card=parrot(state);card.attack=5;card.health=1;
+      prepareTravelFight(state,100,1);
+      const stock=state.spellPool[GOLDEN_TOUCH_ID];
+      state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+      assert.equal(state.spellPool[GOLDEN_TOUCH_ID],stock);
+      const events=state.lastBattle?.events??[];
+      assert.equal(events.filter(e=>e.type==="damage"&&e.actorInstanceId===id).reduce((sum,e)=>sum+(e.amount??0),0),5);
+      assert.ok(events.some(e=>e.type==="death"&&e.actorInstanceId===id));
+      assert.equal(parrotProgress(state),Math.min(expected,30));
+      assert.equal(parrot(state).effectCounters?.missionCompleted??0,expected>=30?1:0);
+      assert.match(parrot(state).description,expected>=30?/使命已完成/:/还剩5点/);
+      const gains=parrotGains(state,id);
+      assert.equal(gains.length,expected===30?(copies===3?2:1):0);
+      if(expected===30){
+        assert.ok(gains.every(e=>e.cardKind==="tavernSpell"&&e.cardGainResult==="added"&&e.cardName==="点金之触"));
+        assert.equal(parrotRewards(state).length,copies===3?2:1);
+        assert.ok(parrotRewards(state).every(c=>c.cardId==="BG28_830"));
+      }
+      if(expected<35)state=gameReducer(state,{type:"CONTINUE"});
+    }
+  }
+});
+test("v128 Treasure Parrot shield, Resilient and poison observe actual numeric damage only",()=>{
+  let state=parrotState();parrot(state).effectCounters={[PARROT_DAMAGE_COUNTER]:29};
+  parrot(state).attack=100;parrot(state).health=1;
+  prepareTravelFight(state,100,1);state.players[1].board[0].divineShield=true;
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(parrotProgress(state),29);assert.equal(parrotGains(state).length,0);
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="shieldBroken"&&e.actorInstanceId===parrot(state).instanceId));
+  state=parrotState();parrot(state).attack=11;parrot(state).health=1;parrot(state).poisonous=true;
+  const human=state.players[0];human.board.push({...structuredClone(human.board[0]),definitionId:"BG35_801",cardId:"BG35_801",instanceId:"parrot-test-extra",poolCopies:0,attack:0,health:1,effectCounters:{}});
+  prepareTravelFight(state,100,150);state.players[1].board[0].resilient=true;
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="damage"&&e.actorInstanceId===parrot(state).instanceId&&e.amount===6));
+  assert.equal(parrotProgress(state),6);
+});
+test("v128 Treasure Parrot Golden Touch actual cast gilds a non-Golden Tavern minion without charge",()=>{
+  let state=parrotState();parrot(state).effectCounters={[PARROT_DAMAGE_COUNTER]:29};parrot(state).attack=1;parrot(state).health=1;
+  prepareTravelFight(state,100,1);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  const reward=parrotRewards(state)[0];assert.ok(reward);
+  state=gameReducer(state,{type:"CONTINUE"});state=refreshOnly(state,"BG35_801",1,5);
+  const p=state.players[0],offer=p.shop[0];assert.ok(offer&&!offer.golden);
+  const gold=p.gold,stock=offer.poolCopies,attack=offer.attack,health=offer.health;
+  state=restoreSave(gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:reward.instanceId}));
+  const gilded=state.players[0].shop[0];
+  assert.equal(gilded.instanceId,offer.instanceId);assert.ok(gilded.golden);assert.equal(gilded.poolCopies,stock);
+  assert.deepEqual([gilded.attack,gilded.health],[attack*2,health*2]);
+  assert.equal(state.players[0].gold,gold);assert.equal(parrotRewards(state).length,0);
+  assert.equal(parrotProgress(state),30);
+});
+test("v128 Treasure Parrot full hand burns all or partial reward and does not repeat",()=>{
+  for(const copies of [1,3]){
+    let state=parrotState(copies);const p=state.players[0],card=parrot(state);
+    card.effectCounters={[PARROT_DAMAGE_COUNTER]:29};card.attack=1;card.health=1;
+    p.hand=Array.from({length:copies===3?9:10},(_,i)=>({kind:"bloodGem",instanceId:"parrot-gem-"+i,definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"}));
+    prepareTravelFight(state,100,1);
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    assert.equal(parrotProgress(state),30);assert.equal(parrot(state).effectCounters?.missionCompleted,1);
+    assert.deepEqual(parrotGains(state).map(e=>e.cardGainResult),copies===3?["added","handFull"]:["handFull"]);
+    assert.equal(state.players[0].hand.length,10);
+    state=gameReducer(state,{type:"CONTINUE"});prepareTravelFight(state,100,1);
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));assert.equal(parrotGains(state).length,0);
+  }
+});
+test("v128 Treasure Parrot fresh Triple and separate Loti/Parrot progress, invalid save rejections",()=>{
+  let state=parrotState();parrot(state).effectCounters={[PARROT_DAMAGE_COUNTER]:29};
+  state=buyCopies(state,S15_TREASURE_PARROT_ID,2);state=playMinion(state,S15_TREASURE_PARROT_ID);
+  assert.ok(parrot(state).golden);assert.equal(parrotProgress(state),0);
+  assert.match(parrot(state).description,/还剩30点/);
+  const invalidCounters:Record<string,number>[]=[{[PARROT_DAMAGE_COUNTER]:-1},{[PARROT_DAMAGE_COUNTER]:1.5},{[PARROT_DAMAGE_COUNTER]:31},{[PARROT_DAMAGE_COUNTER]:30},{[PARROT_DAMAGE_COUNTER]:29,missionCompleted:1},{missionCompleted:1},{[LOTI_DAMAGE_COUNTER]:1}];
+  for(const counters of invalidCounters){
+    const invalid=structuredClone(state);parrot(invalid).effectCounters=counters;
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  const invalid=structuredClone(state);invalid.players[1].board[0].effectCounters={[PARROT_DAMAGE_COUNTER]:1};
+  assert.equal(normalizePersistedGameState(invalid),null);
+  parrot(state).effectCounters={[PARROT_DAMAGE_COUNTER]:30,missionCompleted:1};
+  assert.equal(parrotProgress(restoreSave(state)),30);
+});
+test("v128 Treasure Parrot ghost does not give spell or persist damage counter",()=>{
+  const state=parrotState(),ghost=state.players[3];
+  ghost.board=[{...structuredClone(parrot(state)),instanceId:"parrot-ghost-source",poolCopies:0,attack:10,health:1,effectCounters:{[PARROT_DAMAGE_COUNTER]:29}}];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  const foe=state.players[1].board[0];
+  for(const p of state.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+    p.board=[{...structuredClone(foe),instanceId:"parrot-fighter-"+p.id,attack:100,health:100,taunt:false,divineShield:false,poolCopies:0}];
+  }
+  for(const p of state.players.slice(4)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=8;
+  const before=JSON.stringify(ghost.board);
+  const result=gameReducer(state,{type:"END_TURN"});
+  const battle=result.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);assert.ok(battle);
+  assert.ok(battle.events.some(e=>e.type==="damage"&&e.actorInstanceId==="parrot-ghost-source"));
+  assert.ok(!battle.events.some(e=>e.type==="cardGain"&&e.actorInstanceId==="parrot-ghost-source"));
+  assert.equal(JSON.stringify(result.players[3].board),before);assert.equal(result.players[3].hand.length,0);
+});
+test("v128 Treasure Parrot is bought by baseline AI and actual generated Golden Touch can be used then bought",()=>{
+  let state=parrotState();state=refreshOnly(state,S15_TREASURE_PARROT_ID,1,3);
+  let human=state.players[0],ai=state.players[1],offer=human.shop[0];assert.ok(offer);
+  human.shop=[];ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=3;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  ai.health=40;ai.armor=0;state.round=8;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const result=gameReducer(state,{type:"END_TURN"});
+  assert.ok(result.players[1].board.some(c=>c.instanceId===offer.instanceId));
+  state=parrotState();parrot(state).effectCounters={[PARROT_DAMAGE_COUNTER]:29};parrot(state).attack=1;parrot(state).health=1;
+  prepareTravelFight(state,100,1);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  const reward=parrotRewards(state)[0];assert.ok(reward);
+  state=gameReducer(state,{type:"CONTINUE"});state=refreshOnly(state,"BG35_801",1,5);
+  human=state.players[0];ai=state.players[1];offer=human.shop[0];assert.ok(offer);
+  human.shop=[];human.hand=[];ai.board=[];ai.shop=[offer];ai.hand=[reward];ai.gold=3;ai.tavernTier=5;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  ai.health=40;ai.armor=0;state.round=9;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const settled=gameReducer(state,{type:"END_TURN"});
+  assert.ok(!settled.players[1].hand.some(c=>c.instanceId===reward.instanceId));
+  assert.ok(settled.players[1].board.some(c=>c.instanceId===offer.instanceId&&c.golden));
+});
+
+
+test("v128 Treasure Parrot exact private grant observer preserves native state and AI privacy",()=>{
+  const state=parrotState(),p=state.players[0],card=parrot(state);
+  card.effectCounters={[PARROT_DAMAGE_COUNTER]:29};card.attack=1;card.health=1;
+  prepareTravelFight(state,100,1);
+  for(const pl of state.players)pl.isHuman=false;
+  p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.hand=[];
+  const rows:AiGoldenTouchObservation[]=[];
+  const expected=advanceHeadlessGame(state);
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(state,()=>{},false,false,r=>rows.push(r));
+  assert.deepEqual(observed,expected);
+  const grant=rows.find(r=>r.kind==="grant"&&r.sourceId===card.instanceId);
+  assert.ok(grant?.kind==="grant"&&grant.result==="added"&&grant.spellId);
+  assert.ok(observed.players[0].hand.some(c=>c.instanceId===grant.spellId&&c.definitionId===GOLDEN_TOUCH_ID));
+  const event=observed.lastRoundBattles.flatMap(b=>b.events).find(e=>e.type==="cardGain"&&e.actorInstanceId===card.instanceId);
+  assert.ok(event);assert.equal(event.cardName,undefined);assert.equal(event.targetInstanceId,undefined);
 });

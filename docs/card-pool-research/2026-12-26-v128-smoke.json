@@ -1,0 +1,408 @@
+{
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v128",
+  "poolHash": "140ac6fe9077df39083f3d1458893164b27078c0ef7df51861beeffdbbe7dbee",
+  "seedRanges": [
+    {
+      "startSeed": 102040001,
+      "seeds": 6
+    },
+    {
+      "startSeed": 102050001,
+      "seeds": 6
+    }
+  ],
+  "completed": 12,
+  "truncated": 0,
+  "phases": 416,
+  "parity": 416,
+  "totals": {
+    "shop": 32,
+    "hand": 14,
+    "board": 101
+  },
+  "perProfile": {
+    "balanced": {
+      "shop": 5,
+      "hand": 0,
+      "board": 0
+    },
+    "magnetic": {
+      "shop": 4,
+      "hand": 0,
+      "board": 23
+    },
+    "tempo": {
+      "shop": 5,
+      "hand": 0,
+      "board": 31
+    },
+    "triple": {
+      "shop": 6,
+      "hand": 0,
+      "board": 37
+    },
+    "powerLevel": {
+      "shop": 6,
+      "hand": 14,
+      "board": 6
+    },
+    "economy": {
+      "shop": 5,
+      "hand": 0,
+      "board": 0
+    },
+    "deathrattle": {
+      "shop": 1,
+      "hand": 0,
+      "board": 4
+    }
+  },
+  "purchases": 10,
+  "ownedPhysicalMissionEntities": 10,
+  "completedPhysicalMissionEntities": 6,
+  "grants": {
+    "attempts": 7,
+    "added": 7,
+    "handFull": 0,
+    "sourceCount": 6
+  },
+  "casts": {
+    "all": 19,
+    "matchedParrot": 7,
+    "matchedDistinctSpells": 7,
+    "matchedNoTarget": 0,
+    "matchedChosenPurchasedSameRecruit": 3,
+    "matchedChosenGoldenOnBoard": 3
+  },
+  "observations": {
+    "grants": [
+      {
+        "kind": "grant",
+        "seat": "player-7",
+        "round": 7,
+        "sourceId": "minion-401",
+        "golden": false,
+        "handBefore": 1,
+        "result": "added",
+        "spellId": "card-626",
+        "seed": 102040004
+      },
+      {
+        "kind": "grant",
+        "seat": "player-4",
+        "round": 8,
+        "sourceId": "minion-407",
+        "golden": false,
+        "handBefore": 1,
+        "result": "added",
+        "spellId": "card-830",
+        "seed": 102040004
+      },
+      {
+        "kind": "grant",
+        "seat": "player-2",
+        "round": 7,
+        "sourceId": "minion-361",
+        "golden": false,
+        "handBefore": 0,
+        "result": "added",
+        "spellId": "card-603",
+        "seed": 102040006
+      },
+      {
+        "kind": "grant",
+        "seat": "player-2",
+        "round": 8,
+        "sourceId": "minion-686",
+        "golden": true,
+        "handBefore": 1,
+        "result": "added",
+        "spellId": "card-779",
+        "seed": 102040006
+      },
+      {
+        "kind": "grant",
+        "seat": "player-2",
+        "round": 8,
+        "sourceId": "minion-686",
+        "golden": true,
+        "handBefore": 2,
+        "result": "added",
+        "spellId": "card-780",
+        "seed": 102040006
+      },
+      {
+        "kind": "grant",
+        "seat": "player-3",
+        "round": 7,
+        "sourceId": "minion-273",
+        "golden": false,
+        "handBefore": 0,
+        "result": "added",
+        "spellId": "card-572",
+        "seed": 102050001
+      },
+      {
+        "kind": "grant",
+        "seat": "player-4",
+        "round": 6,
+        "sourceId": "minion-192",
+        "golden": false,
+        "handBefore": 2,
+        "result": "added",
+        "spellId": "card-520",
+        "seed": 102050006
+      }
+    ],
+    "casts": [
+      {
+        "kind": "cast",
+        "seat": "player-5",
+        "round": 20,
+        "spellId": "card-1846",
+        "gold": 2,
+        "candidates": 5,
+        "chosenId": "minion-1842",
+        "chosenDefinitionId": "BG29_806",
+        "seed": 102040003,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-7",
+        "round": 8,
+        "spellId": "card-626",
+        "gold": 12,
+        "candidates": 5,
+        "chosenId": "minion-689",
+        "chosenDefinitionId": "BG25_010",
+        "seed": 102040004,
+        "chosenPurchasedSameRecruit": true,
+        "chosenGoldenOnBoard": true
+      },
+      {
+        "kind": "cast",
+        "seat": "player-4",
+        "round": 9,
+        "spellId": "card-830",
+        "gold": 10,
+        "candidates": 5,
+        "chosenId": "minion-865",
+        "chosenDefinitionId": "s15-BG26_963",
+        "seed": 102040004,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-2",
+        "round": 8,
+        "spellId": "card-603",
+        "gold": 12,
+        "candidates": 5,
+        "chosenId": "minion-637",
+        "chosenDefinitionId": "BG31_816",
+        "seed": 102040006,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-2",
+        "round": 9,
+        "spellId": "card-779",
+        "gold": 9,
+        "candidates": 5,
+        "chosenId": "minion-807",
+        "chosenDefinitionId": "s15-BG26_805",
+        "seed": 102040006,
+        "chosenPurchasedSameRecruit": true,
+        "chosenGoldenOnBoard": true
+      },
+      {
+        "kind": "cast",
+        "seat": "player-2",
+        "round": 9,
+        "spellId": "card-780",
+        "gold": 9,
+        "candidates": 4,
+        "chosenId": "minion-808",
+        "chosenDefinitionId": "s15-BG34_856",
+        "seed": 102040006,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-5",
+        "round": 12,
+        "spellId": "card-1248",
+        "gold": 2,
+        "candidates": 6,
+        "chosenId": "minion-1243",
+        "chosenDefinitionId": "s15-BG36_620",
+        "seed": 102040006,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-1",
+        "round": 13,
+        "spellId": "card-1409",
+        "gold": 2,
+        "candidates": 6,
+        "chosenId": "minion-1405",
+        "chosenDefinitionId": "BG31_824",
+        "seed": 102040006,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-3",
+        "round": 8,
+        "spellId": "card-572",
+        "gold": 10,
+        "candidates": 5,
+        "chosenId": "minion-601",
+        "chosenDefinitionId": "s15-BG33_924",
+        "seed": 102050001,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-2",
+        "round": 11,
+        "spellId": "card-1133",
+        "gold": 5,
+        "candidates": 6,
+        "chosenId": "minion-1129",
+        "chosenDefinitionId": "s15-BG31_871",
+        "seed": 102050001,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-4",
+        "round": 11,
+        "spellId": "card-786",
+        "gold": 7,
+        "candidates": 5,
+        "chosenId": "minion-783",
+        "chosenDefinitionId": "BG24_009",
+        "seed": 102050002,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-5",
+        "round": 13,
+        "spellId": "card-1074",
+        "gold": 0,
+        "candidates": 6,
+        "chosenId": "minion-1070",
+        "chosenDefinitionId": "s15-BG36_204",
+        "seed": 102050002,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-5",
+        "round": 17,
+        "spellId": "card-1422",
+        "gold": 3,
+        "candidates": 6,
+        "chosenId": "minion-1419",
+        "chosenDefinitionId": "s15-BG32_873",
+        "seed": 102050002,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-2",
+        "round": 15,
+        "spellId": "card-1684",
+        "gold": 6,
+        "candidates": 6,
+        "chosenId": "minion-1598",
+        "chosenDefinitionId": "BG26_137",
+        "seed": 102050004,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-5",
+        "round": 17,
+        "spellId": "card-1763",
+        "gold": 8,
+        "candidates": 6,
+        "chosenId": "minion-1745",
+        "chosenDefinitionId": "s15-BG28_595",
+        "seed": 102050004,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-7",
+        "round": 15,
+        "spellId": "card-1275",
+        "gold": 3,
+        "candidates": 6,
+        "chosenId": "minion-1269",
+        "chosenDefinitionId": "BG31_175",
+        "seed": 102050005,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-4",
+        "round": 7,
+        "spellId": "card-520",
+        "gold": 10,
+        "candidates": 4,
+        "chosenId": "minion-579",
+        "chosenDefinitionId": "frostlamp-lodge-warden",
+        "seed": 102050006,
+        "chosenPurchasedSameRecruit": true,
+        "chosenGoldenOnBoard": true
+      },
+      {
+        "kind": "cast",
+        "seat": "player-5",
+        "round": 10,
+        "spellId": "card-1208",
+        "gold": 1,
+        "candidates": 5,
+        "chosenId": "minion-1204",
+        "chosenDefinitionId": "BG33_821",
+        "seed": 102050006,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      },
+      {
+        "kind": "cast",
+        "seat": "player-2",
+        "round": 13,
+        "spellId": "card-1470",
+        "gold": 11,
+        "candidates": 6,
+        "chosenId": "minion-1464",
+        "chosenDefinitionId": "BG25_354",
+        "seed": 102050006,
+        "chosenPurchasedSameRecruit": false,
+        "chosenGoldenOnBoard": false
+      }
+    ]
+  },
+  "scope": "Exact spell instance ID matches only; same-recruit chosen physical purchase/board presence, not causal effect or rank. Other sources of Golden Touch remain separate."
+}

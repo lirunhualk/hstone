@@ -1296,7 +1296,8 @@ export interface MinionDefinition {
     | { kind: "attackedGetGoldenDemons"; attacks: number; count: number; goldenMode: "doubleCount" }
     | { kind: "targetedSpellsImproveBloodGems"; spells: number; attack: number; health: number; goldenMode: "doubleAmount" }
     | { kind: "friendlyShieldLossesGetMagneticMechs"; losses: number; count: number; goldenMode: "doubleCount" }
-    | { kind: "dealDamageGetTierSeven"; damage: number; count: number; goldenMode: "doubleCount" };
+    | { kind: "dealDamageGetTierSeven"; damage: number; count: number; goldenMode: "doubleCount" }
+    | { kind: "dealDamageGetTavernSpell"; damage: number; definitionId: string; count: number; goldenMode: "doubleCount" };
   /** Official S15: incoming direct attack damage is halved, rounded up. */
   resilient?: boolean;
   poisonous?: boolean;
