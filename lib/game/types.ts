@@ -312,6 +312,7 @@ export interface GainRandomBonusKeywordsEffect {
   count: number;
   attack: number;
   health: number;
+  untilNextTurn?: true;
 }
 
 export interface GrantKeywordEffect {
@@ -1495,6 +1496,7 @@ export interface MinionInstance {
   /** Present only for a newly supplied keyword until the next recruit. */
   temporaryReborn?: true;
   temporaryWindfury?: true;
+  temporaryResilient?: true;
   /** Temporary "Deathrattle: summon a 3/2 Crab" effects from Crab Rider. */
   temporaryCrabDeathrattles: number;
   /** Temporary Golden Crab Rider deathrattles that summon one 6/4 Crab. */

@@ -1,3 +1,4 @@
+import { S15_V117_ROSTER_VERSION, S15_BRUTAL_BRISTLETHORN_ID } from "../lib/game/s15-rotation-v117.ts";
 import {S15_V116_ROSTER_VERSION,S15_V115_ROSTER_VERSION,S15_V114_ROSTER_VERSION,S15_V113_ROSTER_VERSION,S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
 import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
@@ -587,7 +588,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V116_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V117_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -4949,4 +4950,171 @@ test("v116 unused charges accumulate over turns, do not apply to a Tavern spell 
   state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:offered.instanceId});
   assert.equal(state.players[0].nextBattlecryMinionDiscounts,count);
   state=gameReducer(state,{type:"END_TURN"});assert.equal(state.players[0].nextBattlecryMinionDiscounts,2);
+});
+
+const V117_BRISTLE = S15_BRUTAL_BRISTLETHORN_ID;
+const V117_KEYWORDS = [
+  ["taunt","temporaryTaunt"],["divineShield","temporaryDivineShield"],["reborn","temporaryReborn"],
+  ["windfury","temporaryWindfury"],["venomous","temporaryVenomous"],["resilient","temporaryResilient"],
+] as const;
+function bristleSource(state:GameState){const source=state.players[0].board.find(c=>c.definitionId===V117_BRISTLE);assert.ok(source);return source;}
+function bristleState(copies=1):GameState{
+  let state=eligibleRotationState(V117_BRISTLE,S15_V117_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.players[0].freeRefreshes=0;
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=buyCopies(state,V117_BRISTLE,copies);state=playMinion(state,V117_BRISTLE);
+  const human=state.players[0];human.gold=30;human.freeRefreshes=0;human.shop=[];human.spellShop=null;human.additionalSpellShop=[];
+  for(const key of Object.keys(state.pool))state.pool[key]=0;
+  return state;
+}
+function bristleRefresh(state:GameState,number:number):GameState{
+  for(let i=0;i<number;i++)state=gameReducer(state,{type:"REFRESH_SHOP"});
+  return state;
+}
+function bristleTemporaryCount(state:GameState){
+  const c=bristleSource(state);return V117_KEYWORDS.filter(([key,temp])=>c[key]===true&&c[temp]===true).length;
+}
+
+test("v117 adds only S15 Brutal Bristlethorn with unchanged v116 spell pool and historical eligibility",()=>{
+  const d=getMinionDefinition(V117_BRISTLE);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.collectible,d.effectSupport],
+    ["BG37_038","BG37_038_G","残暴的刺棘野猪人",4,4,7,["quilboar"],true,"complete"]);
+  const seed=eligibleRotationState(V117_BRISTLE,S15_V117_ROSTER_VERSION).seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V116_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V117_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[V117_BRISTLE]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);assert.deepEqual(restoreSave(old).pool,old.pool);assert.deepEqual(restoreSave(now).pool,now.pool);
+    old.pool[V117_BRISTLE]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  const initial=eligibleRotationState(V117_BRISTLE,S15_V117_ROSTER_VERSION);
+  assert.equal(refreshOnly(initial,V117_BRISTLE,1,3).players[0].shop.length,0);
+  assert.equal(refreshOnly(initial,V117_BRISTLE,1,4).players[0].shop[0]?.definitionId,V117_BRISTLE);
+});
+test("v117 actual gold spending uses modulo-five progress; free or failed refreshes never advance, golden gives two distinct keywords",()=>{
+  for(const copies of [1,3]){
+    let state=bristleState(copies);
+    const original=bristleSource(state);
+    assert.deepEqual([original.attack,original.health,original.golden],[copies===3?8:4,copies===3?14:7,copies===3]);
+    state.players[0].freeRefreshes=1;const free=gameReducer(state,{type:"REFRESH_SHOP"});
+    assert.equal(bristleSource(free).effectCounters?.goldSpendProgress ?? 0,0);
+    assert.equal(bristleTemporaryCount(free),0);
+    state=bristleRefresh(free,4);assert.equal(bristleSource(state).effectCounters?.goldSpendProgress,4);
+    assert.match(bristleSource(state).description,/还剩1枚/);assert.equal(bristleTemporaryCount(state),0);
+    const invalid=structuredClone(state);invalid.players[0].gold=0;
+    assert.deepEqual(gameReducer(invalid,{type:"REFRESH_SHOP"}),invalid);
+    state=restoreSave(bristleRefresh(state,1));assert.equal(bristleSource(state).effectCounters?.goldSpendProgress,0);
+    assert.equal(bristleTemporaryCount(state),copies===3?2:1);
+    state=bristleRefresh(state,5);assert.equal(bristleTemporaryCount(state),copies===3?4:2);
+  }
+});
+test("v117 each of six missing bonus keywords is temporary, survives actual combat and expires at next Recruit; preexisting permanent keywords remain",()=>{
+  for(const [wanted,marker] of V117_KEYWORDS){
+    let state=bristleState();
+    const c=bristleSource(state);
+    for(const [key] of V117_KEYWORDS)if(key!==wanted)c[key]=true;
+    state=restoreSave(bristleRefresh(state,5));
+    const boosted=bristleSource(state);assert.equal(boosted[wanted],true);assert.equal(boosted[marker],true);
+    assert.equal(bristleTemporaryCount(state),1);
+    for(const [key,temp] of V117_KEYWORDS)if(key!==wanted)assert.notEqual(boosted[temp],true);
+    const visible=createAiTrainingObservation(state,0).own.board.find(m=>m.definitionId===V117_BRISTLE)!;
+    assert.equal(visible[marker],true);
+    // Create an opponent with a fixture copy of an actual owned minion.
+    const enemy=state.players[1];enemy.board=[{...structuredClone(boosted),instanceId:"bristle-enemy-"+wanted,poolCopies:0,attack:1,health:1,taunt:false,divineShield:false,reborn:false,venomous:false,windfury:false,resilient:false,temporaryTaunt:false,temporaryDivineShield:false,temporaryVenomous:false}];
+    delete enemy.board[0].temporaryReborn;delete enemy.board[0].temporaryWindfury;delete enemy.board[0].temporaryResilient;
+    prepareTravelFight(state,1,1);
+    state.players[0].gold=0;
+    state=gameReducer(state,{type:"END_TURN"});
+    assert.equal(bristleSource(state)[marker],true);
+    state=restoreSave(gameReducer(state,{type:"CONTINUE"}));
+    const after=bristleSource(state);assert.notEqual(after[wanted],true);assert.notEqual(after[marker],true);
+    for(const [key] of V117_KEYWORDS)if(key!==wanted)assert.equal(after[key],true);
+  }
+});
+test("v117 actual triple carries temporary resilient and other keywords, but a permanent copy wins",()=>{
+  for(const permanent of [false,true]){
+    let state=bristleState();const c=bristleSource(state);
+    for(const [key] of V117_KEYWORDS)if(key!=="resilient")c[key]=true;
+    state=bristleRefresh(state,5);assert.equal(bristleSource(state).temporaryResilient,true);
+    state=refreshOnly(state,V117_BRISTLE,2,4);
+    if(permanent)state.players[0].shop[0].resilient=true;
+    state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    const golden=state.players[0].hand.find(c=>c.definitionId===V117_BRISTLE);
+    assert.ok(golden?.kind==="minion"&&golden.golden);assert.equal(golden.resilient,true);
+    assert.equal(golden.temporaryResilient===true,!permanent);
+    state=restoreSave(state);state=restoreSave(gameReducer(beforeRecruit(state,8),{type:"CONTINUE"}));
+    const surviving=state.players[0].hand.find(c=>c.definitionId===V117_BRISTLE);
+    assert.ok(surviving?.kind==="minion");assert.equal(surviving.resilient===true,permanent);
+    assert.equal(surviving.temporaryResilient,undefined);
+  }
+});
+test("v117 save rejects impossible temporary resilient provenance and an injected future marker in v116",()=>{
+  const current=bristleState();const source=bristleSource(current);
+  for(const bad of [false,0,"true",null,true]){
+    const invalid=structuredClone(current);Object.assign(bristleSource(invalid),{temporaryResilient:bad});
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  source.resilient=true;source.temporaryResilient=true;
+  assert.equal(bristleSource(restoreSave(current)).temporaryResilient,true);
+  const old=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V116_ROSTER_VERSION);
+  const oldWith=buyCopies(old,"BG35_801");
+  const m=oldWith.players[0].hand.find(c=>c.kind==="minion")!;assert.ok(m.kind==="minion");m.resilient=true;m.temporaryResilient=true;
+  assert.equal(normalizePersistedGameState(oldWith),null);
+});
+test("v117 AI buys the new boar legally, spends Gold in a later recruit and actually gains a temporary keyword",()=>{
+  let state=bristleState();
+  state=refreshOnly(state,V117_BRISTLE,1,4);
+  let human=state.players[0],ai=state.players[1];
+  const offer=human.shop[0];human.shop=[];human.board=[];
+  ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=4;ai.heroPowerId=null;ai.trinketIds=[];
+  ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;ai.freeRefreshes=0;state.round=8;
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.ok(state.players[1].board.some(c=>c.instanceId===offer.instanceId));
+  state=gameReducer(state,{type:"CONTINUE"});
+  state=refreshOnly(state,"BG35_801",2,4);
+  human=state.players[0];ai=state.players[1];ai.shop=human.shop;human.shop=[];
+  for(const c of ai.shop){c.attack=40;c.health=40;}
+  ai.gold=6;ai.hand=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.trinketIds=[];ai.freeRefreshes=0;ai.heroPowerId=null;ai.tavernTier=4;ai.health=40;ai.armor=0;
+  const before=ai.goldSpentThisTurn;
+  state=gameReducer(state,{type:"END_TURN"});
+  const p=state.players[1],boar=p.board.find(c=>c.instanceId===offer.instanceId);
+  assert.ok(boar);assert.equal(p.goldSpentThisTurn-before,6);
+  assert.equal(boar.effectCounters?.goldSpendProgress,1);
+  assert.equal(V117_KEYWORDS.filter(([key,temp])=>boar[key]===true&&boar[temp]===true).length,1);
+});
+
+test("v117 golden repeat stops at six distinct keywords and progress survives next recruit without retaining temporary effects",()=>{
+  let state=bristleState(3);state=bristleRefresh(state,17);
+  assert.equal(bristleTemporaryCount(state),6);
+  assert.equal(bristleSource(state).effectCounters?.goldSpendProgress,2);
+  // At saturation another threshold is consumed as usual without gaining duplicate
+  // or permanent keywords. The empty shop fixture has no card-pool draws.
+  state=refreshOnly(state,"BG35_801",1,4);state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});state=bristleRefresh(state,1);
+  assert.equal(bristleTemporaryCount(state),6);assert.equal(bristleSource(state).effectCounters?.goldSpendProgress,2);
+  state=restoreSave(gameReducer(beforeRecruit(state,9),{type:"CONTINUE"}));
+  assert.equal(bristleTemporaryCount(state),0);
+  assert.equal(bristleSource(state).effectCounters?.goldSpendProgress,2);
+  state.players[0].gold=5;state.players[0].freeRefreshes=0;
+  state=bristleRefresh(state,3);assert.equal(bristleTemporaryCount(state),2);
+  assert.equal(bristleSource(state).effectCounters?.goldSpendProgress,0);
+});
+
+test("v117 temporary Resilient halves actual incoming odd attack damage and never leaks into an eliminated player's ghost",()=>{
+  let state=bristleState();
+  for(const [key] of V117_KEYWORDS)if(key!=="resilient")bristleSource(state)[key]=true;
+  state=bristleRefresh(state,5);
+  const source=bristleSource(state);assert.equal(source.temporaryResilient,true);
+  // Isolate this mechanic in a lethal fight: only the gained Resilient remains.
+  for(const [key] of V117_KEYWORDS)if(key!=="resilient")source[key]=false;
+  source.attack=1;source.health=3;
+  function enemy(id:string){const c={...structuredClone(source),instanceId:id,poolCopies:0,attack:9,health:100,resilient:false};delete c.temporaryResilient;return c;}
+  state.players[1].board=[enemy("v117-enemy-one"),enemy("v117-enemy-two")];
+  prepareTravelFight(state,9,100);
+  state.players[0].health=1;state.players[0].armor=0;state.players[0].gold=0;
+  const battle=gameReducer(state,{type:"END_TURN"});
+  const hit=battle.lastBattle?.events.find(e=>e.type==="damage"&&e.targetInstanceId===source.instanceId);
+  assert.equal(hit?.amount,5);
+  assert.equal(battle.players[0].alive,false);
+  const ghost=battle.players[0].board.find(c=>c.instanceId===source.instanceId)!;
+  assert.notEqual(ghost.resilient,true);assert.equal(ghost.temporaryResilient,undefined);
 });

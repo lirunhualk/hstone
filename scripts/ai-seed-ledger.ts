@@ -1934,6 +1934,27 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 101472000,
       retirementReason: "battlecry-discount-initialization-envelope-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v117-101490001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101490001,
+      endSeed: 101490006,
+      retirementReason: "historical-v116-compatibility-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v117-101500001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101500001,
+      endSeed: 101500006,
+      retirementReason: "v117-rotation-smoke-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v117-101510001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101510001,
+      endSeed: 101510006,
+      retirementReason: "v117-rotation-smoke-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
