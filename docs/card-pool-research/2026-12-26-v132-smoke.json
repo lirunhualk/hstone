@@ -1,0 +1,91 @@
+{
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v132",
+  "poolHash": "49270df39d9735f1e884603583cec03505a74ee3c97ea2ee75211afb7fe7fbfc",
+  "seedRanges": [
+    {
+      "startSeed": 102190001,
+      "seeds": 6
+    },
+    {
+      "startSeed": 102200001,
+      "seeds": 6
+    }
+  ],
+  "completed": 12,
+  "truncated": 0,
+  "phases": 446,
+  "parity": 446,
+  "pirateLobbies": 6,
+  "totals": {
+    "shop": 112,
+    "hand": 6,
+    "board": 243,
+    "ghost": 9
+  },
+  "perProfile": {
+    "balanced": {
+      "shop": 28,
+      "hand": 6,
+      "board": 87,
+      "ghost": 9,
+      "purchases": 4,
+      "sales": 1
+    },
+    "magnetic": {
+      "shop": 12,
+      "hand": 0,
+      "board": 4,
+      "ghost": 0,
+      "purchases": 1,
+      "sales": 1
+    },
+    "tempo": {
+      "shop": 12,
+      "hand": 0,
+      "board": 57,
+      "ghost": 0,
+      "purchases": 3,
+      "sales": 3
+    },
+    "triple": {
+      "shop": 24,
+      "hand": 0,
+      "board": 35,
+      "ghost": 0,
+      "purchases": 1,
+      "sales": 0
+    },
+    "powerLevel": {
+      "shop": 14,
+      "hand": 0,
+      "board": 0,
+      "ghost": 0,
+      "purchases": 0,
+      "sales": 0
+    },
+    "economy": {
+      "shop": 11,
+      "hand": 0,
+      "board": 45,
+      "ghost": 0,
+      "purchases": 3,
+      "sales": 3
+    },
+    "deathrattle": {
+      "shop": 11,
+      "hand": 0,
+      "board": 15,
+      "ghost": 0,
+      "purchases": 1,
+      "sales": 0
+    }
+  },
+  "purchases": 13,
+  "purchasesLate": 1,
+  "purchasedPhysical": 13,
+  "ownedPhysical": 14,
+  "boardPhysical": 13,
+  "generatedPhysical": 6,
+  "sales": 8,
+  "scope": "Physical identity, rule eligibility, actual purchases/sales and observer parity; no causal rank or cross-pool strength comparison."
+}

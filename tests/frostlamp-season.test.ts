@@ -1,3 +1,4 @@
+import { S15_V132_ROSTER_VERSION,S15_AUREATE_LAUREATE_ID } from "../lib/game/s15-rotation-v132.ts";
 import { S15_V131_ROSTER_VERSION, S15_BLOODFIN_SCHOLAR_ID } from "../lib/game/s15-rotation-v131.ts";
 import { S15_V130_ROSTER_VERSION, S15_FUTUREFIN_ID } from "../lib/game/s15-rotation-v130.ts";
 import { S15_V129_ROSTER_VERSION, S15_GREYMIST_ID, GREYMIST_DAMAGE_COUNTER, S15_BIG_BRANN_PLAY_ID } from "../lib/game/s15-rotation-v129.ts";
@@ -47,7 +48,7 @@ import { S15_COURIER_ID, S15_ROGERS_ID } from "../lib/game/s15-rotation-v69.ts";
 import { S15_LEVIATHAN_ID, S15_EVOKER_ID } from "../lib/game/s15-rotation-v68.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import { recruitGoldCapacity } from "../lib/game/gold.ts";
-import type { GameState, SpellcraftSpellInstance } from "../lib/game/types.ts";
+import type { GameState, SpellcraftSpellInstance,BoardMinionInstance } from "../lib/game/types.ts";
 import { summarizeMissionEconomy,type MissionGameRecord } from "../scripts/diagnose-ai-mission-economy.ts";
 
 const PASS_QUARTERMASTER_ID = "frostlamp-pass-quartermaster";
@@ -604,7 +605,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V131_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V132_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -7197,4 +7198,121 @@ test("v131 Bloodfin timing observer captures a physical pre-purchase spell and a
   assert.ok(row&&flow);assert.equal(row.handSize,1);assert.deepEqual(row.boardSources,[]);assert.deepEqual(row.heldSources,[]);
   assert.deepEqual(row.offers,[{instanceId:offer.instanceId,gold:3,quote:{currency:"gold",cost:3,affordable:true},canBuy:true,openSlot:true,canReplace:false,rawPlayDamage:0}]);
   assert.ok(flow.purchases.slice(row.purchasesBefore).some(p=>p.instanceId===offer.instanceId));assert.ok(flow.afterEndTurn.board.some(c=>c.instanceId===offer.instanceId));
+});
+
+const LAUREATE=S15_AUREATE_LAUREATE_ID;
+function laureateState(){
+  const s=createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V132_ROSTER_VERSION);
+  assert.ok(s.activeTribes.includes("pirate"));
+  return s;
+}
+function assertPrintedLaureate(c:BoardMinionInstance,stock:number){
+  assert.deepEqual([c.definitionId,c.cardId,c.tier,c.golden,c.attack,c.health,c.divineShield,c.grantsTripleReward,c.poolCopies],
+    [LAUREATE,"BG32_236_G",1,true,2,2,true,false,stock]);
+}
+test("v132 only-Golden Aureate Laureate replaces the old print, retains historical matches and rules",()=>{
+  const d=getMinionDefinition(LAUREATE);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.alwaysGolden,d.canTriple,d.battlecry,d.tribes],
+    ["BG32_236","BG32_236_G","夺金健将",1,2,2,true,false,undefined,["pirate"]]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(1,undefined,season,S15_V131_ROSTER_VERSION),now=createGame(1,undefined,season,S15_V132_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[LAUREATE]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),["BG32_236"]);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V132_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V131_ROSTER_VERSION));
+    assert.deepEqual(now.spellPool,old.spellPool);assert.ok(restoreSave(old));assert.ok(restoreSave(now));
+    const wrong=structuredClone(old);wrong.pool[LAUREATE]=1;assert.equal(normalizePersistedGameState(wrong),null);
+    const stale=structuredClone(now);stale.pool.BG32_236=1;assert.equal(normalizePersistedGameState(stale),null);
+  }
+  const off=createGame(2,undefined,FROSTLAMP_SEASON_ID,S15_V132_ROSTER_VERSION);
+  assert.ok(!off.activeTribes.includes("pirate"));assert.equal(off.pool[LAUREATE],0);
+  assert.equal(getMinionDefinition("BG32_236").battlecry?.[0]?.kind,"makeSelfGolden");
+});
+test("v132 three physical Aureate Laureates buy/play independently, no Triple Reward, return exactly one stock each",()=>{
+  let state=refreshOnly(laureateState(),LAUREATE,3,1);
+  const offers=state.players[0].shop.slice();assert.equal(offers.length,3);
+  for(const c of offers)assertPrintedLaureate(c,1);
+  assert.equal(state.pool[LAUREATE],0);
+  for(let i=0;i<3;i++){
+    state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    const c=state.players[0].hand.find(c=>c.instanceId===offers[i].instanceId);assert.ok(c?.kind==="minion");assertPrintedLaureate(c,1);
+    state=playMinion(state,LAUREATE);
+    assert.equal(state.players[0].board.length,i+1);
+    assert.ok(!state.players[0].hand.some(c=>c.kind==="tripleReward"));
+  }
+  assert.deepEqual(state.players[0].board.map(c=>c.instanceId),offers.map(c=>c.instanceId));
+  state=restoreSave(state);const before=state.players[0].gold;
+  for(let i=1;i<=3;i++){state=restoreSave(gameReducer(state,{type:"SELL_MINION",boardIndex:0}));assert.equal(state.pool[LAUREATE],i);}
+  assert.equal(state.players[0].gold,before+3);
+});
+test("v132 Golden Arena does not double the already-Golden 2/2 or provide a reward",()=>{
+  const s=laureateState();s.players[0].systemEventCounters.goldenArenaActive=1;
+  let state=refreshOnly(s,LAUREATE,1,1);assertPrintedLaureate(state.players[0].shop[0],1);
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});state=playMinion(state,LAUREATE);
+  assertPrintedLaureate(state.players[0].board[0],1);assert.ok(!state.players[0].hand.some(c=>c.kind==="tripleReward"));
+});
+test("v132 stale normal, counterfeit reward and duplicate stock Laureate saves are rejected",()=>{
+  const state=refreshOnly(laureateState(),LAUREATE,1,1);assert.ok(restoreSave(state));
+  for(const patch of [{golden:false},{cardId:"BG32_236"},{grantsTripleReward:true},{poolCopies:3}]){
+    const invalid=structuredClone(state);Object.assign(invalid.players[0].shop[0],patch);
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+});
+test("v132 native AI buy uses the actual Golden-only entity, no triple reward, no duplicate stock",()=>{
+  const state=refreshOnly(laureateState(),LAUREATE,1,1);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];human.shop=[];human.gold=0;
+  ai.board=[];ai.hand=[];ai.shop=[offer];ai.gold=3;ai.tavernTier=1;ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  ai.heroPowerId=null;ai.trinketIds=[];state.round=1;
+  for(const p of state.players)p.isHuman=false;
+  const flows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>flows.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const flow=flows.find(x=>x.seat===ai.id)!;
+  assert.ok(flow.purchases.some(c=>c.instanceId===offer.instanceId&&c.cost===3));
+  const card=observed.players[1].board.find(c=>c.instanceId===offer.instanceId)!;
+  assert.ok(card);assertPrintedLaureate(card,1);
+  assert.ok(!observed.players[1].hand.some(c=>c.kind==="tripleReward"));
+});
+test("v132 first-purchase generated Golden-only copy has no shared stock ownership or reward",()=>{
+  let state=laureateState();
+  state.lobbySystemsEnabled=true;state.systemEventId="system-event-buy-one-get-one";
+  state=refreshOnly(state,LAUREATE,1,1);
+  const bought=state.players[0].shop[0];state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  const copies=state.players[0].hand.filter((c):c is BoardMinionInstance=>c.kind==="minion"&&c.definitionId===LAUREATE);
+  assert.equal(copies.length,2);assert.equal(copies[0].instanceId,bought.instanceId);assert.notEqual(copies[0].instanceId,copies[1].instanceId);
+  assertPrintedLaureate(copies[0],1);assertPrintedLaureate(copies[1],0);
+  state=playMinion(state,LAUREATE);state=playMinion(state,LAUREATE);
+  assert.equal(state.players[0].board.length,2);assert.ok(!state.players[0].hand.some(c=>c.kind==="tripleReward"));
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:1});assert.equal(state.pool[LAUREATE],0);
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:0});assert.equal(state.pool[LAUREATE],1);
+});
+test("v132 native original-copy hero power cannot downgrade Laureate or invent additional stock",()=>{
+  let state=refreshOnly(laureateState(),LAUREATE,1,1);
+  state.lobbySystemsEnabled=true;
+  const p=state.players[0];p.heroPowerId="hero-power-bg20_hero_280p5";p.heroPowerCounters={kurtrusBuys:2,kurtrusUsed:0};
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  const copies=state.players[0].hand.filter((c):c is BoardMinionInstance=>c.kind==="minion"&&c.definitionId===LAUREATE);
+  assert.equal(copies.length,2);assertPrintedLaureate(copies[0],1);assertPrintedLaureate(copies[1],0);
+  assert.notEqual(copies[0].instanceId,copies[1].instanceId);
+});
+test("v132 Xyrella's native tavern shrink retains printed Golden identity and no reward",()=>{
+  let state=refreshOnly(laureateState(),LAUREATE,1,1);
+  state.lobbySystemsEnabled=true;const p=state.players[0];p.heroPowerId="hero-power-bg20_hero_101p";
+  const offered=p.shop[0];state=gameReducer(state,{type:"ACTIVATE_HERO_POWER",targetInstanceId:offered.instanceId});
+  const c=state.players[0].hand.find((x):x is BoardMinionInstance=>x.kind==="minion"&&x.instanceId===offered.instanceId);
+  assert.ok(c);assertPrintedLaureate(c,1);
+  state=playMinion(state,LAUREATE);assert.ok(!state.players[0].hand.some(c=>c.kind==="tripleReward"));
+});
+test("v132 ordinary discover draws a genuinely Golden-only entity, buys no fake extra stock",()=>{
+  let state=laureateState();state=buyMissionSpell(state,"tavern-spell-new-sprout");
+  const p=state.players[0],spell=p.hand.find(c=>c.definitionId==="tavern-spell-new-sprout")!;
+  for(const id of Object.keys(state.pool))state.pool[id]=0;state.pool[LAUREATE]=1;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId});
+  const pending=state.pendingInteraction;
+  assert.ok(pending?.kind==="discover");
+  const card=pending.options.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.definitionId===LAUREATE)!;
+  assert.ok(card);assertPrintedLaureate(card,1);
+  state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:card.instanceId});
+  const chosen=state.players[0].hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.instanceId===card.instanceId)!;
+  assert.ok(chosen);assertPrintedLaureate(chosen,1);assert.equal(state.pool[LAUREATE],0);
+  state=playMinion(state,LAUREATE);assert.ok(!state.players[0].hand.some(c=>c.kind==="tripleReward"));
 });

@@ -1284,6 +1284,8 @@ export interface MinionDefinition {
   printedPurchaseCost?: number;
   /** Printed Golden text when its values or completion state differ. */
   goldenDescription?: string;
+  /** Printed stats already represent the only Golden print; no triple reward. */
+  alwaysGolden?: boolean;
   taunt?: boolean;
   divineShield?: boolean;
   reborn?: boolean;
