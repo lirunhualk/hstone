@@ -1286,7 +1286,8 @@ export interface MinionDefinition {
     | { kind: "endTurnAttackMaxGold"; minimumAttack: number; amount: number; goldenMode: "doubleAmount" }
     | { kind: "surviveCombatTripleReward"; count: number; goldenMode: "doubleCount" }
     | { kind: "buyCardsDiscover"; purchases: number; tier: MinionTier; count: number; goldenMode: "doubleCount" }
-    | { kind: "friendlyDeathsUndeadAttack"; deaths: number; attack: number; goldenMode: "doubleAmount" };
+    | { kind: "friendlyDeathsUndeadAttack"; deaths: number; attack: number; goldenMode: "doubleAmount" }
+    | { kind: "attackedGetGoldenDemons"; attacks: number; count: number; goldenMode: "doubleCount" };
   /** Official S15: incoming direct attack damage is halved, rounded up. */
   resilient?: boolean;
   poisonous?: boolean;

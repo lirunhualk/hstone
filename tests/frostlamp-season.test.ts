@@ -1,3 +1,4 @@
+import {S15_V123_ROSTER_VERSION,S15_IMPERIAL_ID,IMPERIAL_ATTACKS_COUNTER} from "../lib/game/s15-rotation-v123.ts";
 import {S15_V122_ROSTER_VERSION,S15_CRYPT_CRAWLER_ID,CRAWLER_DEATHS_COUNTER} from "../lib/game/s15-rotation-v122.ts";
 import {S15_V121_ROSTER_VERSION,S15_AIR_BALLER_ID} from "../lib/game/s15-rotation-v121.ts";
 import { S15_V120_ROSTER_VERSION, S15_OBSESSIVE_ARTISAN_ID, ARTISAN_PURCHASES_COUNTER } from "../lib/game/s15-rotation-v120.ts";
@@ -594,7 +595,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V122_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V123_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -5675,4 +5676,174 @@ test("v122 two unfinished Crawlers advance independently, and a ghost only resol
   assert.ok(battle.events.some(e=>e.type==="buff"&&e.actorInstanceId==="crawler-ghost-source"&&e.attackDelta===10));
   assert.equal(JSON.stringify(result.players[3].board),before);
   assert.equal(result.players[3].undeadArmyAttackBonus,beforeBonus);
+});
+
+function imperialState(copies=1):GameState{
+  let state=eligibleRotationState(S15_IMPERIAL_ID,S15_V123_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,S15_IMPERIAL_ID,copies);state=playMinion(state,S15_IMPERIAL_ID);
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  state.players[1].board=[state.players[0].board.pop()!];
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  return state;
+}
+function imperial(state:GameState){
+  const card=state.players[0].board.find(c=>c.definitionId===S15_IMPERIAL_ID);
+  assert.ok(card);return card;
+}
+function imperialProgress(state:GameState){return imperial(state).effectCounters?.[IMPERIAL_ATTACKS_COUNTER]??0;}
+
+test("v123 Imp-erial active print, normal/golden keywords and v122 unchanged pools",()=>{
+  const id=S15_IMPERIAL_ID,d=getMinionDefinition(id);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.taunt,d.resilient,d.effectSupport,d.collectible],
+    ["BG37_008","BG37_008_G","小鬼大帝",3,3,5,["demon"],true,true,"complete",true]);
+  const initial=eligibleRotationState(id,S15_V123_ROSTER_VERSION);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(initial.seed,undefined,season,S15_V122_ROSTER_VERSION),now=createGame(initial.seed,undefined,season,S15_V123_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[id]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V123_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V122_ROSTER_VERSION));
+    assert.equal(restoreSave(now).contentVersion,S15_V123_ROSTER_VERSION);
+    old.pool[id]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(refreshOnly(structuredClone(initial),id,1,2).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(initial),id,1,3).players[0].shop[0]?.definitionId,id);
+  const golden=imperial(imperialState(3));
+  assert.deepEqual([golden.golden,golden.attack,golden.health,golden.taunt,golden.resilient],[true,6,10,true,true]);
+});
+
+test("v123 Imp-erial direct attacks persist across lethal combats; fifth pays generated Golden reward once",()=>{
+  for(const copies of [1,3]){
+    let state=imperialState(copies);
+    const sourceId=imperial(state).instanceId;
+    imperial(state).effectCounters={[IMPERIAL_ATTACKS_COUNTER]:2};
+    for(let i=3;i<=6;i++){
+      const card=imperial(state);card.attack=0;card.health=1;card.divineShield=false;
+      prepareTravelFight(state,10,100);
+      state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+      assert.equal(state.lastBattle?.events.filter(e=>e.type==="attack"&&e.targetInstanceId===sourceId).length,1);
+      assert.ok(state.lastBattle?.events.some(e=>e.type==="death"&&e.actorInstanceId===sourceId));
+      assert.equal(imperialProgress(state),Math.min(i,5));
+      assert.equal(imperial(state).effectCounters?.missionCompleted??0,i>=5?1:0);
+      assert.match(imperial(state).description,i>=5?/使命已完成/:new RegExp(`还剩${5-i}次`));
+      const gains=state.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId===sourceId)??[];
+      assert.equal(gains.length,i===5?(copies===3?2:1):0);
+      if(i===5){
+        const rewards=state.players[0].hand;
+        assert.equal(rewards.length,copies===3?2:1);
+        for(const reward of rewards){
+          assert.ok(reward.kind==="minion"&&reward.golden&&reward.poolCopies===0&&!reward.grantsTripleReward);
+          const def=getMinionDefinition(reward.definitionId);
+          assert.ok(def.tribes?.includes("demon")||def.tribes?.includes("all")||def.tribe==="demon");
+          assert.ok(def.tier<=6&&def.collectible!==false);
+        }
+        assert.ok(gains.every(e=>e.cardGainResult==="added"&&e.minion?.golden));
+      }
+      if(i<6)state=gameReducer(state,{type:"CONTINUE"});
+    }
+  }
+});
+
+test("v123 Imp-erial counts shielded direct attack, not adjacent Cleave or retaliation",()=>{
+  let state=imperialState();let source=imperial(state);
+  source.attack=0;source.health=1;source.divineShield=true;source.effectCounters={[IMPERIAL_ATTACKS_COUNTER]:3};
+  prepareTravelFight(state,10,100);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(state.lastBattle?.events.filter(e=>e.type==="attack"&&e.targetInstanceId===source.instanceId).length,2);
+  assert.equal(imperialProgress(state),5);assert.equal(state.players[0].hand.length,1);
+  state=imperialState();source=imperial(state);source.attack=0;source.health=1;source.taunt=false;
+  source.effectCounters={[IMPERIAL_ATTACKS_COUNTER]:4};
+  const enemy=state.players[1].board[0];
+  state.players[0].board.unshift({...structuredClone(enemy),instanceId:"imperial-cleave-neighbor",poolCopies:0,attack:0,health:1,taunt:true});
+  enemy.cleave=true;
+  prepareTravelFight(state,10,100);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="attack"&&e.targetInstanceId==="imperial-cleave-neighbor"));
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="death"&&e.actorInstanceId===source.instanceId));
+  assert.equal(imperialProgress(state),4);assert.equal(state.players[0].hand.length,0);
+  state=imperialState();source=imperial(state);source.attack=100;source.health=1;source.taunt=false;
+  // Two-to-one starts the human side. The source dies of retaliation.
+  state.players[0].board.push({...structuredClone(state.players[1].board[0]),instanceId:"imperial-retaliation-neighbor",poolCopies:0,attack:0,health:1,taunt:false});
+  prepareTravelFight(state,10,1);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="attack"&&e.actorInstanceId===source.instanceId));
+  assert.ok(state.lastBattle?.events.some(e=>e.type==="death"&&e.actorInstanceId===source.instanceId));
+  assert.equal(imperialProgress(state),0);assert.equal(state.players[0].hand.length,0);
+});
+
+test("v123 Imp-erial full hand still completes one-time mission; natural Triple resets and save rejects invalid progress",()=>{
+  let state=imperialState(3);const source=imperial(state);
+  source.attack=0;source.health=1;source.effectCounters={[IMPERIAL_ATTACKS_COUNTER]:4};
+  const filler=state.players[1].board[0];
+  state.players[0].hand=Array.from({length:10},(_,i)=>({...structuredClone(filler),instanceId:`imperial-full-${i}`,poolCopies:0}));
+  prepareTravelFight(state,10,100);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(imperialProgress(state),5);assert.equal(state.players[0].hand.length,10);
+  assert.equal(state.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.cardGainResult==="handFull"&&e.actorInstanceId===source.instanceId).length,2);
+  state=imperialState();imperial(state).effectCounters={[IMPERIAL_ATTACKS_COUNTER]:4};
+  state=buyCopies(state,S15_IMPERIAL_ID,2);state=playMinion(state,S15_IMPERIAL_ID);
+  assert.ok(imperial(state).golden);
+  assert.equal(imperialProgress(state),0);
+  const invalidCounters: Record<string,number>[] = [{[IMPERIAL_ATTACKS_COUNTER]:-1},{[IMPERIAL_ATTACKS_COUNTER]:6},{[IMPERIAL_ATTACKS_COUNTER]:1.5},{[IMPERIAL_ATTACKS_COUNTER]:5},{missionCompleted:1}];
+  for(const counters of invalidCounters){
+    const invalid=structuredClone(state);imperial(invalid).effectCounters=counters;
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  const invalid=structuredClone(state);Object.assign(invalid.players[1].board[0],{effectCounters:{[IMPERIAL_ATTACKS_COUNTER]:1}});
+  assert.equal(normalizePersistedGameState(invalid),null);
+});
+
+test("v123 Imp-erial Windfury strikes count separately and reward once",()=>{
+  let state=imperialState();const source=imperial(state);
+  source.attack=0;source.health=100;source.divineShield=true;source.effectCounters={[IMPERIAL_ATTACKS_COUNTER]:3};
+  state.players[1].board[0].windfury=true;
+  // A real two-strike attack; no separate damage/retaliation count.
+  prepareTravelFight(state,100,100);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  const strikes=state.lastBattle?.events.filter(e=>e.type==="attack"&&e.targetInstanceId===source.instanceId)??[];
+  assert.equal(strikes.length,3);
+  assert.ok(strikes.some(e=>e.message.includes("风怒")));
+  assert.equal(imperialProgress(state),5);
+  assert.equal(state.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId===source.instanceId&&e.cardGainResult==="added").length,1);
+});
+
+test("v123 Imp-erial ghost cannot gain cards or persist mission progress, AI can recruit and redeem",()=>{
+  let state=imperialState();
+  const ghost=state.players[3],original=imperial(state),filler=state.players[1].board[0];
+  ghost.board=[{...structuredClone(original),instanceId:"imperial-ghost-source",attack:0,health:1,poolCopies:0,effectCounters:{[IMPERIAL_ATTACKS_COUNTER]:4}}];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  for(const p of state.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+    p.board=[{...structuredClone(filler),instanceId:"imperial-fighter-"+p.id,attack:10,health:100,taunt:false,poolCopies:0}];
+  }
+  for(const p of state.players.slice(4)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=8;
+  const before=JSON.stringify(ghost.board);
+  const result=gameReducer(state,{type:"END_TURN"});
+  const battle=result.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);assert.ok(battle);
+  assert.ok(battle.events.some(e=>e.type==="attack"&&e.targetInstanceId==="imperial-ghost-source"));
+  assert.ok(!battle.events.some(e=>e.type==="cardGain"&&e.actorInstanceId==="imperial-ghost-source"));
+  assert.equal(JSON.stringify(result.players[3].board),before);assert.equal(result.players[3].hand.length,0);
+
+  state=imperialState();state=refreshOnly(state,S15_IMPERIAL_ID,1,3);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];human.shop=[];
+  ai.board=[];ai.shop=[offer];ai.hand=[];ai.gold=3;ai.tavernTier=3;ai.heroPowerId=null;ai.trinketIds=[];
+  ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;ai.freeRefreshes=0;state.round=8;
+  human.board[0].attack=100;human.board[0].health=100;
+  // Force an observed direct attack against a genuinely fresh offer.
+  human.board.push({...structuredClone(filler),instanceId:"imperial-ai-ally",poolCopies:0,attack:1,health:1,taunt:false});
+  for(const p of state.players.slice(2)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const final=gameReducer(state,{type:"END_TURN"});
+  const bought=final.players[1].board.find(c=>c.instanceId===offer.instanceId);assert.ok(bought);
+  assert.equal(bought.effectCounters?.[IMPERIAL_ATTACKS_COUNTER],1);
+  // Separate already-owned partial-progress fixture, not a progressed shop.
+  state=structuredClone(state);
+  state.players[1].board=[{...structuredClone(bought),effectCounters:{[IMPERIAL_ATTACKS_COUNTER]:4}}];
+  state.players[1].shop=[];state.players[1].gold=0;
+  const paid=gameReducer(state,{type:"END_TURN"});
+  const retained=paid.players[1].board.find(c=>c.instanceId===offer.instanceId);assert.ok(retained);
+  assert.equal(retained.effectCounters?.missionCompleted,1);
+  assert.ok(paid.players[1].hand.some(c=>c.kind==="minion"&&c.golden&&c.poolCopies===0));
 });
