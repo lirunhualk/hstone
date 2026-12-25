@@ -1,0 +1,3721 @@
+{
+  "kind": "summary",
+  "protocol": "actual-beast-spells-v1",
+  "protocolSha256": "626c106099e94f78b0d37319e66a08d057bb69986104dadd5be282c692e506c3",
+  "source": {
+    "../lib/game/engine.ts": "980c691022ae01cf9aad4b6be5b033a6801e8a4a8e40601330a048db1cd150ef",
+    "./diagnose-ai-beast-spells.ts": "9a536485df7131ddfdbdbb4ad601e2f14da2dfc7019f47318da8314f2cdee5bb"
+  },
+  "manifestSha256": "ac2e8ec1711c42e2607d200820830641a494356a75837ed0b84d779255d6c3e8",
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v118",
+    "poolHash": "28d2e1766f4a32fd78183775908f48ad1c1cc301f9d81ac9f4e269d0672888be",
+    "initialHealth": 40
+  },
+  "summary": {
+    "games": 48,
+    "beastGames": 24,
+    "phases": 1728,
+    "buckets": {
+      "all": {
+        "turns": 4741,
+        "moonkinAtBoundary": 37,
+        "bothAtBoundary": 0,
+        "casts": 2834,
+        "opportunities": 41,
+        "lateActualTier": 28,
+        "chosen": 30,
+        "skipped": 11,
+        "opportunityGames": 3,
+        "opportunitySeats": 3,
+        "skippedSeats": 2,
+        "doubled": 0,
+        "attackBonusDelta": 90,
+        "healthBonusDelta": 90,
+        "details": [
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-62",
+            "targetDefinitionId": "BG29_611",
+            "moonkinTargets": [
+              {
+                "id": "minion-1426",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 0,
+            "healthBonusAfter": 0,
+            "seed": 101590453,
+            "seat": "player-7",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-62",
+            "targetDefinitionId": "BG29_611",
+            "moonkinTargets": [
+              {
+                "id": "minion-1699",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 0,
+            "healthBonusAfter": 0,
+            "seed": 101590453,
+            "seat": "player-7",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 3,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 1,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 3,
+            "healthBonusAfter": 3,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 5
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 3,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 6,
+            "healthBonusBefore": 6,
+            "attackBonusAfter": 9,
+            "healthBonusAfter": 9,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 6
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 3,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 4,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 12,
+            "healthBonusBefore": 12,
+            "attackBonusAfter": 15,
+            "healthBonusAfter": 15,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 7
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 4,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 21,
+            "healthBonusBefore": 21,
+            "attackBonusAfter": 24,
+            "healthBonusAfter": 24,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 8
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 36,
+            "healthBonusBefore": 36,
+            "attackBonusAfter": 39,
+            "healthBonusAfter": 39,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 9
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 45,
+            "healthBonusBefore": 45,
+            "attackBonusAfter": 48,
+            "healthBonusAfter": 48,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 10
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 51,
+            "healthBonusBefore": 51,
+            "attackBonusAfter": 54,
+            "healthBonusAfter": 54,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 11
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 63,
+            "healthBonusBefore": 63,
+            "attackBonusAfter": 66,
+            "healthBonusAfter": 66,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 12
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 84,
+            "healthBonusBefore": 84,
+            "attackBonusAfter": 87,
+            "healthBonusAfter": 87,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 13
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 123,
+            "healthBonusBefore": 123,
+            "attackBonusAfter": 126,
+            "healthBonusAfter": 126,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 126,
+            "healthBonusBefore": 126,
+            "attackBonusAfter": 129,
+            "healthBonusAfter": 129,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 177,
+            "healthBonusBefore": 177,
+            "attackBonusAfter": 180,
+            "healthBonusAfter": 180,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 180,
+            "healthBonusBefore": 180,
+            "attackBonusAfter": 183,
+            "healthBonusAfter": 183,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 183,
+            "healthBonusBefore": 183,
+            "attackBonusAfter": 186,
+            "healthBonusAfter": 186,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 186,
+            "healthBonusBefore": 186,
+            "attackBonusAfter": 189,
+            "healthBonusAfter": 189,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 273,
+            "healthBonusBefore": 273,
+            "attackBonusAfter": 276,
+            "healthBonusAfter": 276,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 276,
+            "healthBonusBefore": 276,
+            "attackBonusAfter": 279,
+            "healthBonusAfter": 279,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 279,
+            "healthBonusBefore": 279,
+            "attackBonusAfter": 282,
+            "healthBonusAfter": 282,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 284,
+            "healthBonusBefore": 284,
+            "attackBonusAfter": 287,
+            "healthBonusAfter": 287,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 287,
+            "healthBonusBefore": 287,
+            "attackBonusAfter": 290,
+            "healthBonusAfter": 290,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 290,
+            "healthBonusBefore": 290,
+            "attackBonusAfter": 293,
+            "healthBonusAfter": 293,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 2,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 2,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 3,
+            "healthBonusAfter": 3,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 6
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 3,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 2,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 6,
+            "healthBonusBefore": 6,
+            "attackBonusAfter": 9,
+            "healthBonusAfter": 9,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 7
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 2,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 9,
+            "healthBonusBefore": 9,
+            "attackBonusAfter": 12,
+            "healthBonusAfter": 12,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 8
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 2,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 12,
+            "healthBonusBefore": 12,
+            "attackBonusAfter": 15,
+            "healthBonusAfter": 15,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 9
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              },
+              {
+                "id": "minion-846",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 21,
+            "healthBonusBefore": 21,
+            "attackBonusAfter": 24,
+            "healthBonusAfter": 24,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 10
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              },
+              {
+                "id": "minion-846",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 24,
+            "healthBonusBefore": 24,
+            "attackBonusAfter": 27,
+            "healthBonusAfter": 27,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 11
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              },
+              {
+                "id": "minion-846",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 29,
+            "healthBonusBefore": 29,
+            "attackBonusAfter": 32,
+            "healthBonusAfter": 32,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 12
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 50,
+            "healthBonusBefore": 50,
+            "attackBonusAfter": 53,
+            "healthBonusAfter": 53,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 13
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 53,
+            "healthBonusBefore": 53,
+            "attackBonusAfter": 56,
+            "healthBonusAfter": 56,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 59,
+            "healthBonusBefore": 59,
+            "attackBonusAfter": 59,
+            "healthBonusAfter": 59,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 63,
+            "healthBonusBefore": 63,
+            "attackBonusAfter": 63,
+            "healthBonusAfter": 63,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 17
+          }
+        ]
+      },
+      "beast-lobby": {
+        "turns": 2363,
+        "moonkinAtBoundary": 37,
+        "bothAtBoundary": 0,
+        "casts": 1594,
+        "opportunities": 41,
+        "lateActualTier": 28,
+        "chosen": 30,
+        "skipped": 11,
+        "opportunityGames": 3,
+        "opportunitySeats": 3,
+        "skippedSeats": 2,
+        "doubled": 0,
+        "attackBonusDelta": 90,
+        "healthBonusDelta": 90,
+        "details": [
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-62",
+            "targetDefinitionId": "BG29_611",
+            "moonkinTargets": [
+              {
+                "id": "minion-1426",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 0,
+            "healthBonusAfter": 0,
+            "seed": 101590453,
+            "seat": "player-7",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-62",
+            "targetDefinitionId": "BG29_611",
+            "moonkinTargets": [
+              {
+                "id": "minion-1699",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 0,
+            "healthBonusAfter": 0,
+            "seed": 101590453,
+            "seat": "player-7",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 3,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 1,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 3,
+            "healthBonusAfter": 3,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 5
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 3,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 6,
+            "healthBonusBefore": 6,
+            "attackBonusAfter": 9,
+            "healthBonusAfter": 9,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 6
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 3,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 4,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 12,
+            "healthBonusBefore": 12,
+            "attackBonusAfter": 15,
+            "healthBonusAfter": 15,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 7
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 4,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 21,
+            "healthBonusBefore": 21,
+            "attackBonusAfter": 24,
+            "healthBonusAfter": 24,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 8
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 36,
+            "healthBonusBefore": 36,
+            "attackBonusAfter": 39,
+            "healthBonusAfter": 39,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 9
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 45,
+            "healthBonusBefore": 45,
+            "attackBonusAfter": 48,
+            "healthBonusAfter": 48,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 10
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 51,
+            "healthBonusBefore": 51,
+            "attackBonusAfter": 54,
+            "healthBonusAfter": 54,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 11
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 63,
+            "healthBonusBefore": 63,
+            "attackBonusAfter": 66,
+            "healthBonusAfter": 66,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 12
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 84,
+            "healthBonusBefore": 84,
+            "attackBonusAfter": 87,
+            "healthBonusAfter": 87,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 13
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 123,
+            "healthBonusBefore": 123,
+            "attackBonusAfter": 126,
+            "healthBonusAfter": 126,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 126,
+            "healthBonusBefore": 126,
+            "attackBonusAfter": 129,
+            "healthBonusAfter": 129,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 177,
+            "healthBonusBefore": 177,
+            "attackBonusAfter": 180,
+            "healthBonusAfter": 180,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 180,
+            "healthBonusBefore": 180,
+            "attackBonusAfter": 183,
+            "healthBonusAfter": 183,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 183,
+            "healthBonusBefore": 183,
+            "attackBonusAfter": 186,
+            "healthBonusAfter": 186,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 186,
+            "healthBonusBefore": 186,
+            "attackBonusAfter": 189,
+            "healthBonusAfter": 189,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 273,
+            "healthBonusBefore": 273,
+            "attackBonusAfter": 276,
+            "healthBonusAfter": 276,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 276,
+            "healthBonusBefore": 276,
+            "attackBonusAfter": 279,
+            "healthBonusAfter": 279,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 279,
+            "healthBonusBefore": 279,
+            "attackBonusAfter": 282,
+            "healthBonusAfter": 282,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 284,
+            "healthBonusBefore": 284,
+            "attackBonusAfter": 287,
+            "healthBonusAfter": 287,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 287,
+            "healthBonusBefore": 287,
+            "attackBonusAfter": 290,
+            "healthBonusAfter": 290,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 290,
+            "healthBonusBefore": 290,
+            "attackBonusAfter": 293,
+            "healthBonusAfter": 293,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 2,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 2,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 3,
+            "healthBonusAfter": 3,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 6
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 3,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 2,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 6,
+            "healthBonusBefore": 6,
+            "attackBonusAfter": 9,
+            "healthBonusAfter": 9,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 7
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 2,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 9,
+            "healthBonusBefore": 9,
+            "attackBonusAfter": 12,
+            "healthBonusAfter": 12,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 8
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 2,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 12,
+            "healthBonusBefore": 12,
+            "attackBonusAfter": 15,
+            "healthBonusAfter": 15,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 9
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              },
+              {
+                "id": "minion-846",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 21,
+            "healthBonusBefore": 21,
+            "attackBonusAfter": 24,
+            "healthBonusAfter": 24,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 10
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              },
+              {
+                "id": "minion-846",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 24,
+            "healthBonusBefore": 24,
+            "attackBonusAfter": 27,
+            "healthBonusAfter": 27,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 11
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              },
+              {
+                "id": "minion-846",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 29,
+            "healthBonusBefore": 29,
+            "attackBonusAfter": 32,
+            "healthBonusAfter": 32,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 12
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 50,
+            "healthBonusBefore": 50,
+            "attackBonusAfter": 53,
+            "healthBonusAfter": 53,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 13
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 53,
+            "healthBonusBefore": 53,
+            "attackBonusAfter": 56,
+            "healthBonusAfter": 56,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 59,
+            "healthBonusBefore": 59,
+            "attackBonusAfter": 59,
+            "healthBonusAfter": 59,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 63,
+            "healthBonusBefore": 63,
+            "attackBonusAfter": 63,
+            "healthBonusAfter": 63,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 17
+          }
+        ]
+      },
+      "R9+T4+": {
+        "turns": 2033,
+        "moonkinAtBoundary": 28,
+        "bothAtBoundary": 0,
+        "casts": 1482,
+        "opportunities": 34,
+        "lateActualTier": 28,
+        "chosen": 23,
+        "skipped": 11,
+        "opportunityGames": 3,
+        "opportunitySeats": 3,
+        "skippedSeats": 2,
+        "doubled": 0,
+        "attackBonusDelta": 69,
+        "healthBonusDelta": 69,
+        "details": [
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-62",
+            "targetDefinitionId": "BG29_611",
+            "moonkinTargets": [
+              {
+                "id": "minion-1426",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 0,
+            "healthBonusAfter": 0,
+            "seed": 101590453,
+            "seat": "player-7",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-62",
+            "targetDefinitionId": "BG29_611",
+            "moonkinTargets": [
+              {
+                "id": "minion-1699",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 0,
+            "healthBonusAfter": 0,
+            "seed": 101590453,
+            "seat": "player-7",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 36,
+            "healthBonusBefore": 36,
+            "attackBonusAfter": 39,
+            "healthBonusAfter": 39,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 9
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 45,
+            "healthBonusBefore": 45,
+            "attackBonusAfter": 48,
+            "healthBonusAfter": 48,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 10
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 51,
+            "healthBonusBefore": 51,
+            "attackBonusAfter": 54,
+            "healthBonusAfter": 54,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 11
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 63,
+            "healthBonusBefore": 63,
+            "attackBonusAfter": 66,
+            "healthBonusAfter": 66,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 12
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 84,
+            "healthBonusBefore": 84,
+            "attackBonusAfter": 87,
+            "healthBonusAfter": 87,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 13
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 123,
+            "healthBonusBefore": 123,
+            "attackBonusAfter": 126,
+            "healthBonusAfter": 126,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 126,
+            "healthBonusBefore": 126,
+            "attackBonusAfter": 129,
+            "healthBonusAfter": 129,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 177,
+            "healthBonusBefore": 177,
+            "attackBonusAfter": 180,
+            "healthBonusAfter": 180,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 180,
+            "healthBonusBefore": 180,
+            "attackBonusAfter": 183,
+            "healthBonusAfter": 183,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 183,
+            "healthBonusBefore": 183,
+            "attackBonusAfter": 186,
+            "healthBonusAfter": 186,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 186,
+            "healthBonusBefore": 186,
+            "attackBonusAfter": 189,
+            "healthBonusAfter": 189,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 273,
+            "healthBonusBefore": 273,
+            "attackBonusAfter": 276,
+            "healthBonusAfter": 276,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 276,
+            "healthBonusBefore": 276,
+            "attackBonusAfter": 279,
+            "healthBonusAfter": 279,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 279,
+            "healthBonusBefore": 279,
+            "attackBonusAfter": 282,
+            "healthBonusAfter": 282,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 284,
+            "healthBonusBefore": 284,
+            "attackBonusAfter": 287,
+            "healthBonusAfter": 287,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 287,
+            "healthBonusBefore": 287,
+            "attackBonusAfter": 290,
+            "healthBonusAfter": 290,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 290,
+            "healthBonusBefore": 290,
+            "attackBonusAfter": 293,
+            "healthBonusAfter": 293,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 2,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 12,
+            "healthBonusBefore": 12,
+            "attackBonusAfter": 15,
+            "healthBonusAfter": 15,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 9
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 4,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              },
+              {
+                "id": "minion-846",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 21,
+            "healthBonusBefore": 21,
+            "attackBonusAfter": 24,
+            "healthBonusAfter": 24,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 10
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              },
+              {
+                "id": "minion-846",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 24,
+            "healthBonusBefore": 24,
+            "attackBonusAfter": 27,
+            "healthBonusAfter": 27,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 11
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              },
+              {
+                "id": "minion-846",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 29,
+            "healthBonusBefore": 29,
+            "attackBonusAfter": 32,
+            "healthBonusAfter": 32,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 12
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 50,
+            "healthBonusBefore": 50,
+            "attackBonusAfter": 53,
+            "healthBonusAfter": 53,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 13
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 53,
+            "healthBonusBefore": 53,
+            "attackBonusAfter": 56,
+            "healthBonusAfter": 56,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 59,
+            "healthBonusBefore": 59,
+            "attackBonusAfter": 59,
+            "healthBonusAfter": 59,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 63,
+            "healthBonusBefore": 63,
+            "attackBonusAfter": 63,
+            "healthBonusAfter": 63,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 17
+          }
+        ]
+      },
+      "R12+T5+": {
+        "turns": 1121,
+        "moonkinAtBoundary": 21,
+        "bothAtBoundary": 0,
+        "casts": 713,
+        "opportunities": 28,
+        "lateActualTier": 28,
+        "chosen": 17,
+        "skipped": 11,
+        "opportunityGames": 3,
+        "opportunitySeats": 3,
+        "skippedSeats": 2,
+        "doubled": 0,
+        "attackBonusDelta": 51,
+        "healthBonusDelta": 51,
+        "details": [
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-62",
+            "targetDefinitionId": "BG29_611",
+            "moonkinTargets": [
+              {
+                "id": "minion-1426",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 0,
+            "healthBonusAfter": 0,
+            "seed": 101590453,
+            "seat": "player-7",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-62",
+            "targetDefinitionId": "BG29_611",
+            "moonkinTargets": [
+              {
+                "id": "minion-1699",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 3,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 0,
+            "healthBonusBefore": 0,
+            "attackBonusAfter": 0,
+            "healthBonusAfter": 0,
+            "seed": 101590453,
+            "seat": "player-7",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 63,
+            "healthBonusBefore": 63,
+            "attackBonusAfter": 66,
+            "healthBonusAfter": 66,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 12
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 84,
+            "healthBonusBefore": 84,
+            "attackBonusAfter": 87,
+            "healthBonusAfter": 87,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 13
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 123,
+            "healthBonusBefore": 123,
+            "attackBonusAfter": 126,
+            "healthBonusAfter": 126,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 126,
+            "healthBonusBefore": 126,
+            "attackBonusAfter": 129,
+            "healthBonusAfter": 129,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 177,
+            "healthBonusBefore": 177,
+            "attackBonusAfter": 180,
+            "healthBonusAfter": 180,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 180,
+            "healthBonusBefore": 180,
+            "attackBonusAfter": 183,
+            "healthBonusAfter": 183,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 183,
+            "healthBonusBefore": 183,
+            "attackBonusAfter": 186,
+            "healthBonusAfter": 186,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 186,
+            "healthBonusBefore": 186,
+            "attackBonusAfter": 189,
+            "healthBonusAfter": 189,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 273,
+            "healthBonusBefore": 273,
+            "attackBonusAfter": 276,
+            "healthBonusAfter": 276,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 276,
+            "healthBonusBefore": 276,
+            "attackBonusAfter": 279,
+            "healthBonusAfter": 279,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 279,
+            "healthBonusBefore": 279,
+            "attackBonusAfter": 282,
+            "healthBonusAfter": 282,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 284,
+            "healthBonusBefore": 284,
+            "attackBonusAfter": 287,
+            "healthBonusAfter": 287,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 287,
+            "healthBonusBefore": 287,
+            "attackBonusAfter": 290,
+            "healthBonusAfter": 290,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-306",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-1668",
+                "amount": 3
+              },
+              {
+                "id": "minion-306",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 7,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 290,
+            "healthBonusBefore": 290,
+            "attackBonusAfter": 293,
+            "healthBonusAfter": 293,
+            "seed": 101591397,
+            "seat": "player-6",
+            "round": 17
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-316",
+                "amount": 3
+              },
+              {
+                "id": "minion-846",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 29,
+            "healthBonusBefore": 29,
+            "attackBonusAfter": 32,
+            "healthBonusAfter": 32,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 12
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 5,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 50,
+            "healthBonusBefore": 50,
+            "attackBonusAfter": 53,
+            "healthBonusAfter": 53,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 13
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-316",
+            "targetDefinitionId": "s15-BG37_328",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 5,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 53,
+            "healthBonusBefore": 53,
+            "attackBonusAfter": 56,
+            "healthBonusAfter": 56,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 14
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 59,
+            "healthBonusBefore": 59,
+            "attackBonusAfter": 59,
+            "healthBonusAfter": 59,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 15
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-pointy-arrow",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 61,
+            "healthBonusBefore": 61,
+            "attackBonusAfter": 61,
+            "healthBonusAfter": 61,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 16
+          },
+          {
+            "definitionId": "tavern-spell-tavern-dish-banana",
+            "tier": 6,
+            "targetId": "minion-1046",
+            "targetDefinitionId": "BG35_334",
+            "moonkinTargets": [
+              {
+                "id": "minion-846",
+                "amount": 3
+              },
+              {
+                "id": "minion-316",
+                "amount": 3
+              }
+            ],
+            "balindaMultiplier": 1,
+            "boardBeasts": 6,
+            "handBeasts": 0,
+            "castCount": 1,
+            "attackBonusBefore": 63,
+            "healthBonusBefore": 63,
+            "attackBonusAfter": 63,
+            "healthBonusAfter": 63,
+            "seed": 101590748,
+            "seat": "player-1",
+            "round": 17
+          }
+        ]
+      }
+    },
+    "note": "Observed legal target alternatives and actual net army-counter movement, not a causal estimate. Boundary tier may differ from cast tier; lateActualTier uses the actual action."
+  }
+}

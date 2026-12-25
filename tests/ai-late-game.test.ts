@@ -1868,3 +1868,25 @@ test("battlecry discount diagnostic distinguishes zero-price debit and actual on
   assert.throws(()=>summarizeDiscountGames([{seed:1,phases:1,trajectorySha256:"a".repeat(64),rounds:[r],
     final:next.players.map(p=>({seat:p.id,credit:p.nextBattlecryMinionDiscounts??0,alive:p.alive}))}]),/cross-turn credit mismatch/);
 });
+
+test("beast spell diagnostic records actual late friendly target and doubled army bonus without changing game",async()=>{
+  const {advanceHeadlessGameWithBeastSpellDiagnostics}=await import("../lib/game/engine.ts");
+  const {state,player}=lateRecruit(0x62129,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  state.round=12;player.tavernTier=6;player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+  player.board=[minion("s15-BG37_328","moonkin"),minion("BG35_883","balinda")];
+  player.shop=[];
+  const d=getTavernSpellDefinition("tavern-spell-tavern-dish-banana");
+  player.hand=[{kind:"tavernSpell",instanceId:"banana",definitionId:d.id,cardId:d.cardId,name:d.name,
+    description:d.description,tier:d.tier,cost:d.cost,target:d.target,spellFamily:"tavern"}];
+  const input=JSON.stringify(state),rows:import("../lib/game/engine.ts").AiBeastSpellRound[]=[];
+  const next=advanceHeadlessGameWithBeastSpellDiagnostics(state,r=>rows.push(r));
+  assert.equal(JSON.stringify(state),input);assert.deepEqual(next,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.seat===player.id)!;
+  assert.deepEqual([row.round,row.startTier,row.startMoonkins,row.startBalinda,row.startBananas],[12,6,1,true,1]);
+  const cast=row.casts.find(c=>c.definitionId===d.id)!;assert.ok(cast,JSON.stringify(row));
+  assert.equal(cast.targetId,"moonkin");assert.deepEqual(cast.moonkinTargets,[{id:"moonkin",amount:3}]);
+  assert.equal(cast.balindaMultiplier,2);assert.equal(cast.castCount,2);
+  assert.equal(cast.attackBonusAfter-cast.attackBonusBefore,6);assert.equal(cast.healthBonusAfter-cast.healthBonusBefore,6);
+  cast.moonkinTargets[0].amount=999;assert.deepEqual(next,advanceHeadlessGame(state));
+});

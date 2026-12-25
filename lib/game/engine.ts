@@ -18778,6 +18778,18 @@ function castTavernSpell(
   ) {
     return false;
   }
+  const beastTracker=aiBeastSpellTrackers.get(state);
+  const beastCast:AiBeastSpellCast|undefined=beastTracker?.player===player&&target&&player.board.includes(target)&&
+    (definition.effect==="tavernDishBanana"||definition.effect==="pointyArrow")?{
+      definitionId:definition.id,tier:player.tavernTier,targetId:target.instanceId,targetDefinitionId:target.definitionId,
+      moonkinTargets:legalTargets.filter(c=>player.board.includes(c)&&targetedBeastArmyAmount(c)>0)
+        .map(c=>({id:c.instanceId,amount:targetedBeastArmyAmount(c)})),
+      balindaMultiplier:friendlyTargetSpellCastMultiplier(player.board),
+      boardBeasts:player.board.filter(c=>minionHasTribe(c,"beast")).length,
+      handBeasts:player.hand.filter(c=>c.kind==="minion"&&minionHasTribe(c,"beast")).length,
+      castCount:0,attackBonusBefore:player.beastArmyAttackBonus??0,healthBonusBefore:player.beastArmyHealthBonus??0,
+      attackBonusAfter:0,healthBonusAfter:0,
+    }:undefined;
   const observeSequence=prepareSpellEngineCastObservation(state,player,card,definition,target);
   const tracker=aiResourceSpellTrackers.get(state);
   const observed=tracker?.player===player?tracker.purchases.get(card.instanceId):undefined;
@@ -18850,6 +18862,12 @@ function castTavernSpell(
     player.pendingTavernSpellDefinitionId = null;
   }
   finishCardPlayed(state, player);
+  if(beastCast&&beastTracker){
+    beastCast.castCount=castCount;
+    beastCast.attackBonusAfter=player.beastArmyAttackBonus??0;
+    beastCast.healthBonusAfter=player.beastArmyHealthBonus??0;
+    beastTracker.row.casts.push(beastCast);
+  }
   if(observed&&tracker){
     observed.cast=true;
     observed.primaryGoldGranted=immediateAiSpellGoldGain(definition.effect)*castCount;
@@ -42041,6 +42059,46 @@ export function advanceHeadlessGameWithSpellcraftTargetDiagnostics(
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
+}
+
+/** Offline natural-game trace, limited to the two direct stat spells. */
+export interface AiBeastSpellCast {
+  definitionId:string; tier:number; targetId:string; targetDefinitionId:string;
+  moonkinTargets:{id:string;amount:number}[]; balindaMultiplier:number;
+  boardBeasts:number; handBeasts:number; castCount:number;
+  attackBonusBefore:number; healthBonusBefore:number;
+  attackBonusAfter:number; healthBonusAfter:number;
+}
+export interface AiBeastSpellRound {
+  seat:PlayerId; profile:string; round:number; startTier:number; endTier:number;
+  startMoonkins:number; endMoonkins:number; startBalinda:boolean; endBalinda:boolean;
+  startBananas:number; endBananas:number; casts:AiBeastSpellCast[];
+}
+const aiBeastSpellTrackers=new WeakMap<GameState,{player:PlayerState;row:AiBeastSpellRound}>();
+function beastSpellSnapshot(player:PlayerState){
+  return {moonkins:player.board.filter(c=>targetedBeastArmyAmount(c)>0).length,
+    balinda:friendlyTargetSpellCastMultiplier(player.board)>1,
+    bananas:player.hand.filter(c=>c.kind==="tavernSpell"&&getTavernSpellDefinition(c.definitionId).effect==="tavernDishBanana").length};
+}
+export function advanceHeadlessGameWithBeastSpellDiagnostics(
+  state:GameState,observe:(row:AiBeastSpellRound)=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      const start=beastSpellSnapshot(player);
+      const row:AiBeastSpellRound={seat:player.id,profile:getAiStrategyProfile(player.id).id,
+        round:current.round,startTier:player.tavernTier,endTier:player.tavernTier,
+        startMoonkins:start.moonkins,endMoonkins:0,startBalinda:start.balinda,endBalinda:false,
+        startBananas:start.bananas,endBananas:0,casts:[]};
+      aiBeastSpellTrackers.set(current,{player,row});
+      try{runAiRecruit(current,player);}finally{aiBeastSpellTrackers.delete(current);}
+      const end=beastSpellSnapshot(player);
+      row.endTier=player.tavernTier;row.endMoonkins=end.moonkins;row.endBalinda=end.balinda;row.endBananas=end.bananas;
+      finishPlayerRecruit(current,player);observe(row);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");return next;
 }
 
 /** One detached sequence per actual recruit, no alternative or future state read. */

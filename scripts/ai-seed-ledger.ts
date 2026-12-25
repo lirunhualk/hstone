@@ -1983,6 +1983,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 101570006,
       retirementReason: "v118-rotation-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v118-beast-spells-101590001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 101590001,
+      endSeed: 101592000,
+      retirementReason: "public-initialization-selected-beast-spell-diagnostic-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

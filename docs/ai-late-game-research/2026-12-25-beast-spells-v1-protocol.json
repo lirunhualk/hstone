@@ -1,0 +1,10 @@
+{
+  "protocol": "actual-beast-spells-v1",
+  "source": {
+    "../lib/game/engine.ts": "980c691022ae01cf9aad4b6be5b033a6801e8a4a8e40601330a048db1cd150ef",
+    "./diagnose-ai-beast-spells.ts": "9a536485df7131ddfdbdbb4ad601e2f14da2dfc7019f47318da8314f2cdee5bb"
+  },
+  "windowGate": 20,
+  "profileGate": 7,
+  "scope": "48 natural games, balanced by public starting tribes only; direct banana and arrow; R12+ cast-tier5+; candidate only if at least 20 genuinely skipped opportunities across seven seats; no alternative action and no promotion."
+}
