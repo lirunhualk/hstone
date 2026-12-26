@@ -1,7 +1,9 @@
+import { hasV149Rules } from "./s15-rotation-v149.ts";
 import type { MinionDefinition } from "./types.ts";
 
 /** S15 fixed build 260747: Prototype Builder after the Tier 4 balance patch. */
 export const S15_V148_ROSTER_VERSION="battlegrounds-36.0.3-247416-s15-mix-v148";
+export function hasV148Rules(version:unknown):boolean { return version===S15_V148_ROSTER_VERSION||hasV149Rules(version); }
 export const S15_PROTOTYPE_BUILDER_ID="s15-BG37_018";
 export const S15_V148_ADDITIONS=Object.freeze<readonly MinionDefinition[]>([
   {id:S15_PROTOTYPE_BUILDER_ID,cardId:"BG37_018",goldenCardId:"BG37_018_G",

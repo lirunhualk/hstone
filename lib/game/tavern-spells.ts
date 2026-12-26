@@ -1,3 +1,4 @@
+import { hasV149Rules, isV149RetiredTavernSpell } from "./s15-rotation-v149.ts";
 import { hasV143Rules } from "./s15-rotation-v144.ts";
 import { S15_V142_ROSTER_VERSION } from "./s15-rotation-v142.ts";
 import { S15_V141_ROSTER_VERSION } from "./s15-rotation-v141.ts";
@@ -752,10 +753,13 @@ const V115_CLASSIC_TAVERN_SPELLS=Object.freeze([...V114_CLASSIC_TAVERN_SPELLS,..
 const V115_FROSTLAMP_TAVERN_SPELLS=Object.freeze([...V114_FROSTLAMP_TAVERN_SPELLS,...S15_V115_TAVERN_SPELLS]);
 const V133_CLASSIC_TAVERN_SPELLS=Object.freeze([...V115_CLASSIC_TAVERN_SPELLS,...S15_V133_TAVERN_SPELLS]);
 const V133_FROSTLAMP_TAVERN_SPELLS=Object.freeze([...V115_FROSTLAMP_TAVERN_SPELLS,...S15_V133_TAVERN_SPELLS]);
+const V149_CLASSIC_TAVERN_SPELLS=Object.freeze(V133_CLASSIC_TAVERN_SPELLS.filter(d=>!isV149RetiredTavernSpell(d.id)));
+const V149_FROSTLAMP_TAVERN_SPELLS=Object.freeze(V133_FROSTLAMP_TAVERN_SPELLS.filter(d=>!isV149RetiredTavernSpell(d.id)));
 export function tavernSpellDefinitionsForSeason(
   season?: FrostlampSeasonId,
   rosterVersion?: string,
 ): readonly TavernSpellDefinition[] {
+  if(hasV149Rules(rosterVersion))return season===FROSTLAMP_SEASON_ID?V149_FROSTLAMP_TAVERN_SPELLS:V149_CLASSIC_TAVERN_SPELLS;
   if((rosterVersion === S15_V133_ROSTER_VERSION || (rosterVersion === S15_V134_ROSTER_VERSION || (rosterVersion === S15_V135_ROSTER_VERSION || (rosterVersion === S15_V136_ROSTER_VERSION || (rosterVersion === S15_V137_ROSTER_VERSION || (rosterVersion === S15_V138_ROSTER_VERSION || (rosterVersion === S15_V139_ROSTER_VERSION || (rosterVersion === S15_V140_ROSTER_VERSION || (rosterVersion === S15_V141_ROSTER_VERSION || (rosterVersion === S15_V142_ROSTER_VERSION || hasV143Rules(rosterVersion))))))))))))return season===FROSTLAMP_SEASON_ID?V133_FROSTLAMP_TAVERN_SPELLS:V133_CLASSIC_TAVERN_SPELLS;
   if((rosterVersion === S15_V115_ROSTER_VERSION || (rosterVersion === S15_V116_ROSTER_VERSION || (rosterVersion === S15_V117_ROSTER_VERSION || (rosterVersion === S15_V118_ROSTER_VERSION || (rosterVersion === S15_V119_ROSTER_VERSION || (rosterVersion === S15_V120_ROSTER_VERSION || (rosterVersion === S15_V121_ROSTER_VERSION || (rosterVersion === S15_V122_ROSTER_VERSION || (rosterVersion === S15_V123_ROSTER_VERSION || (rosterVersion === S15_V124_ROSTER_VERSION || (rosterVersion === S15_V125_ROSTER_VERSION || (rosterVersion === S15_V126_ROSTER_VERSION || (rosterVersion === S15_V127_ROSTER_VERSION || (rosterVersion === S15_V128_ROSTER_VERSION || (rosterVersion === S15_V129_ROSTER_VERSION || (rosterVersion === S15_V130_ROSTER_VERSION || (rosterVersion === S15_V131_ROSTER_VERSION || (rosterVersion === S15_V132_ROSTER_VERSION || (rosterVersion === S15_V133_ROSTER_VERSION || (rosterVersion === S15_V134_ROSTER_VERSION || (rosterVersion === S15_V135_ROSTER_VERSION || (rosterVersion === S15_V136_ROSTER_VERSION || (rosterVersion === S15_V137_ROSTER_VERSION || (rosterVersion === S15_V138_ROSTER_VERSION || (rosterVersion === S15_V139_ROSTER_VERSION || (rosterVersion === S15_V140_ROSTER_VERSION || (rosterVersion === S15_V141_ROSTER_VERSION || (rosterVersion === S15_V142_ROSTER_VERSION || hasV143Rules(rosterVersion))))))))))))))))))))))))))))))return season===FROSTLAMP_SEASON_ID?V115_FROSTLAMP_TAVERN_SPELLS:V115_CLASSIC_TAVERN_SPELLS;
   if(rosterVersion===S15_V114_ROSTER_VERSION)return season===FROSTLAMP_SEASON_ID?V114_FROSTLAMP_TAVERN_SPELLS:V114_CLASSIC_TAVERN_SPELLS;

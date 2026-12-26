@@ -1,4 +1,5 @@
-import { S15_PROTOTYPE_BUILDER_ID, S15_V148_ROSTER_VERSION } from "./s15-rotation-v148.ts";
+import { hasV149Rules } from "./s15-rotation-v149.ts";
+import { S15_PROTOTYPE_BUILDER_ID, hasV148Rules } from "./s15-rotation-v148.ts";
 import { S15_REEF_EXPLORER_ID } from "./s15-rotation-v147.ts";
 import { hasV146Rules, S15_MAW_CASTER_ID } from "./s15-rotation-v146.ts";
 import { hasV145Rules, S15_DECOY_CONJURER_ID } from "./s15-rotation-v145.ts";
@@ -31039,10 +31040,18 @@ function applyStartOfCombatTrinkets(
   triggerHeraldStickerAtStartOfCombat(context, ownerId);
 }
 
+/** Old saves reproduce their printed pre-S15 opening order. In v149 the
+ * three live space-sensitive queues cannot consume a slot or RNG until
+ * every opening effect on both sides has settled, including nested deaths. */
+function spaceSummonsDeferredDuringOpening(context:CombatContext):boolean {
+  return hasV149Rules(context.state.contentVersion)&&!context.openingEffectsResolved;
+}
+
 function summonAutomatonPortraitWhenSpace(
   context: CombatContext,
   ownerId: PlayerId,
 ): void {
+  if(spaceSummonsDeferredDuringOpening(context))return;
   const portrait = combatTrinketByCardId(
     context,
     ownerId,
@@ -32080,12 +32089,13 @@ function applyStartOfCombatEffects(
       if (effects.length === 0) {
         continue;
       }
+      const armOnly=hasV149Rules(context.state.contentVersion)&&effects.every(effect=>effect.kind==="summonHighestAttackHandTribeWhenSpace");
       pushBattleEvent(context.events, {
-        type: "startOfCombat",
+        type: armOnly?"trigger":"startOfCombat",
         actorPlayerId: ownerId,
         actorInstanceId: source.instanceId,
         targetPlayerId: ownerId,
-        message: `${rallySourceLabel(component)}触发了战斗开始效果。`,
+        message: armOnly?`${rallySourceLabel(component)}准备在战斗开始效果结算后，出现空位时召唤手牌随从。`:`${rallySourceLabel(component)}触发了战斗开始效果。`,
       });
       const scale = component.golden ? 2 : 1;
       for (const effect of effects) {
@@ -33151,7 +33161,7 @@ function insertCombatMinion(
 /** Native post-opening and death-wave space check. Unlike a Start of Combat
  * effect, the source must still be alive at the moment a slot becomes free. */
 function summonPrototypeBuildersWhenSpace(context:CombatContext,ownerId:PlayerId):void {
-  if(context.state.contentVersion!==S15_V148_ROSTER_VERSION||!context.openingEffectsResolved)return;
+  if(!hasV148Rules(context.state.contentVersion)||!context.openingEffectsResolved)return;
   const board=context.boards[ownerId];
   for(const source of [...board]){
     if(board.length>=MAX_BOARD_SIZE)break;
@@ -33177,6 +33187,7 @@ function summonPendingBeetles(
   context: CombatContext,
   ownerId: PlayerId,
 ): void {
+  if(spaceSummonsDeferredDuringOpening(context))return;
   while (
     context.pendingBeetles[ownerId] > 0 &&
     context.boards[ownerId].length < MAX_BOARD_SIZE
@@ -33208,10 +33219,14 @@ function summonPendingStartOfCombatHandMinions(
   context: CombatContext,
   ownerId: PlayerId,
   openingPending?: PendingStartOfCombatHandSummon,
+  postOpeningRelease=false,
 ): void {
+  if(spaceSummonsDeferredDuringOpening(context))return;
   const queue = context.pendingStartOfCombatHandSummons[ownerId];
-  let openingInsertAfterInstanceId =
-    openingPending?.source.instanceId;
+  if(queue.length===0||context.boards[ownerId].length>=MAX_BOARD_SIZE)return;
+  const openingAnchors=new Map<PendingStartOfCombatHandSummon,string>();
+  if(openingPending)openingAnchors.set(openingPending,openingPending.source.instanceId);
+  if(postOpeningRelease)for(const pending of queue)openingAnchors.set(pending,pending.source.instanceId);
   let madeProgress = true;
   while (
     madeProgress &&
@@ -33250,14 +33265,9 @@ function summonPendingStartOfCombatHandMinions(
         context.state,
         selected,
       );
-      const openingAnchorIndex =
-        pending === openingPending &&
-        openingInsertAfterInstanceId !== undefined
-          ? context.boards[ownerId].findIndex(
-              (minion) =>
-                minion.instanceId === openingInsertAfterInstanceId,
-            )
-          : -1;
+      const anchor=openingAnchors.get(pending);
+      const openingAnchorIndex=anchor===undefined?-1:
+        context.boards[ownerId].findIndex(minion=>minion.instanceId===anchor);
       const inserted = insertCombatMinion(
         context,
         ownerId,
@@ -33278,9 +33288,7 @@ function summonPendingStartOfCombatHandMinions(
       );
       pending.remainingCount -= 1;
       madeProgress = true;
-      if (pending === openingPending && openingAnchorIndex >= 0) {
-        openingInsertAfterInstanceId = summoned.instanceId;
-      }
+      if(openingAnchorIndex>=0)openingAnchors.set(pending,summoned.instanceId);
       if (pending.remainingCount <= 0) {
         queue.splice(queueIndex, 1);
       }
@@ -42200,6 +42208,11 @@ function simulateBattle(
   resolveInHandStartOfCombatMinions(context, playerA, false);
   resolveInHandStartOfCombatMinions(context, playerB, isGhost);
   context.openingEffectsResolved=true;
+  if(hasV149Rules(context.state.contentVersion)){
+    for(const ownerId of context.playerIds)summonPendingBeetles(context,ownerId);
+    for(const ownerId of context.playerIds)summonAutomatonPortraitWhenSpace(context,ownerId);
+    for(const ownerId of context.playerIds)summonPendingStartOfCombatHandMinions(context,ownerId,undefined,true);
+  }
   for(const ownerId of context.playerIds)summonPrototypeBuildersWhenSpace(context,ownerId);
 
   let attackingPlayerId: PlayerId;

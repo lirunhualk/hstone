@@ -1,0 +1,28 @@
+{
+  "protocol": "v149-space-summon-retired-spell-native-smoke-v1",
+  "baselineCommit": "beb4846c57fcd4480841579884e413ebbd378a90",
+  "baselineEngineSha256": "5d994d978aec890110720b8bb1dc004fe51e4abd9099d74e84f9691ea7fa957e",
+  "poolHash": "b25c04e5b7391a1f97f3ee962cb57f4aa56e1009c82b2ac8a777b1ece1251812",
+  "range": {
+    "startSeed": 102820001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102821001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "lateRound": 9,
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "de9dd7c443b7dd10dc0dbb1c3c2d513a966ac840f079e3045bcce79a4786e5e6",
+    "lib/game/engine.ts": "a8d7c9aa6afa314ad0569c17d0830f80f35fbc5fdfdaeeb1a696c8a52c3ffd87",
+    "lib/game/save.ts": "e42808930be56cc64959625ce7cc36f0790db8777cabcf5816640ea4d1a3a7b8",
+    "lib/game/tavern-spells.ts": "b1b7a7a1511185c95c215b289a52698bf8cc82e12f55d0f0d9a3852dcdd5b624",
+    "lib/game/s15-rotation-v147.ts": "c3a625482507aea2d13bdab33a368075f46c3cc4dc0270e14eac86aa4a761757",
+    "lib/game/s15-rotation-v148.ts": "c1488dcde97c0d6637b2ef1c0b5b5d1a17a30881afac7e45c6de697af7ebf17d",
+    "lib/game/s15-rotation-v149.ts": "36d728cdf37893efdf3c6b36734ea040778ba187fce52e4807d702d3a7ce15ec",
+    "scripts/smoke-s15-v149.ts": "aaf4b7748b67dff8be9af8d6d76405fa4e23cd3bec8a0ec70d21501ee487c9ea",
+    "tests/frostlamp-season.test.ts": "a3901672d38a98be7ee3bb4609cb822fba4343c319714724b09b2d8dd2cfe95e"
+  },
+  "scope": "Seven actual AI seats excluding simulated player 0 and ghost-side rows. Real actual combat events, selected source identity, no premature space summon after comparing last visible opening marker; no retired ordinary pool/offer/purchase; unique retained explicitly generated spell identities, not all grants. Exact prior v148 source phase parity. Permanently consume both intervals on run launch; no repeats or policy promotion."
+}

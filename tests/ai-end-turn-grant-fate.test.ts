@@ -103,7 +103,11 @@ test("spent diagnostic and unrun sealed confirmation cannot be used by benchmark
   assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102810032,seeds:1}).allowed,false);
   assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102811001,seeds:8}).allowed,false);
   assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102811008,seeds:1}).allowed,false);
-  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102820001,seeds:1}).allowed,true);
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102820001,seeds:32}).allowed,false);
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102820032,seeds:1}).allowed,false);
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102821001,seeds:8}).allowed,false);
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102821008,seeds:1}).allowed,false);
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102830001,seeds:1}).allowed,true);
 });
 
 test("Temple expected new distinct keywords uses missing-target denominator, caps without replacement",()=>{

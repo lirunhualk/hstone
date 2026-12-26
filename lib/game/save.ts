@@ -1,3 +1,4 @@
+import { hasV149Rules, isV149RetiredTavernSpell } from "./s15-rotation-v149.ts";
 import { S15_REEF_EXPLORER_ID, hasV147Rules } from "./s15-rotation-v147.ts";
 import { hasV146Rules, S15_MAW_CASTER_ID } from "./s15-rotation-v146.ts";
 import { hasV145Rules, S15_DECOY_CONJURER_ID } from "./s15-rotation-v145.ts";
@@ -2706,6 +2707,15 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
       typeof pool[S15_FUTUREFIN_ID] === "number" && pool[S15_FUTUREFIN_ID] > 0 &&
       !(value.lobbySystemsEnabled === true && value.systemEventId === "system-event-norgannon")) return false;
   if (isRecord(value.spellPool)&&Object.keys(value.spellPool).some(id=>spellEligibility.excluded.includes(id)))return false;
+  // This retirement is pool-only: explicit printed generation remains valid
+  // in hand/combat, but neither shared copies nor shop offers can reintroduce it.
+  if(hasV149Rules(value.contentVersion)){
+    if(isRecord(value.spellPool)&&Object.keys(value.spellPool).some(isV149RetiredTavernSpell))return false;
+    if(Array.isArray(value.players)&&value.players.some(who=>isRecord(who)&&
+      [who.spellShop,...(Array.isArray(who.additionalSpellShop)?who.additionalSpellShop:[])]
+        .some(offer=>isRecord(offer)&&isV149RetiredTavernSpell(offer.definitionId))))return false;
+  }
+
   if(spellEligibility.required.length&&!isRecord(value.spellPool)) return false;
   if(isRecord(value.spellPool)&&spellEligibility.required.some(id=>!Object.hasOwn(value.spellPool as Record<string,unknown>,id)))return false;
   if (rotation) {

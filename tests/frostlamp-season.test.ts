@@ -1,3 +1,4 @@
+import { S15_V149_ROSTER_VERSION, S15_V149_RETIRED_TAVERN_SPELL_IDS } from "../lib/game/s15-rotation-v149.ts";
 import { S15_V148_ROSTER_VERSION, S15_PROTOTYPE_BUILDER_ID } from "../lib/game/s15-rotation-v148.ts";
 import { S15_V147_ROSTER_VERSION, S15_REEF_EXPLORER_ID } from "../lib/game/s15-rotation-v147.ts";
 import {S15_V146_ROSTER_VERSION,S15_MAW_CASTER_ID} from "../lib/game/s15-rotation-v146.ts";
@@ -627,7 +628,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V148_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V149_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -9733,4 +9734,164 @@ test("v148 inherited Reef Explorer discover remains reloadable and legally selec
   let s=reefFixture(1,false,S15_V148_ROSTER_VERSION);
   s=restoreSave(playMinion(s,S15_REEF_EXPLORER_ID));
   assert.ok(s.pendingInteraction?.kind==="discover");s=reefResolve(s);assert.equal(s.pendingInteraction,null);restoreSave(s);
+});
+
+/** Buy ordinary Forager/held fish and arrange two actual Boom-in-a-Box
+ * opening sources. v148 buys Boon; v149 injects a registry-generated spell
+ * fixture (retired from the ordinary Tavern), then uses the native cast. */
+function spaceTimingFixture(version:PlayableRosterVersion,copies=3,plainFish=false):GameState{
+  let s=createGame(0x54a00,undefined,FROSTLAMP_SEASON_ID,version);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.systemEventId=null;s.lobbySystemsEnabled=false;
+  s=engineerAdd(s,S15_FORAGER_ID,copies);s=engineerAdd(s,"s15-BG36_620");s=engineerAdd(s,"s15-BG36_620");
+  s.players[1].board=[s.players[0].board.pop()!];
+  s=buyCopies(s,plainFish?"BG22_202":"BG32_330");s=buyCopies(s,plainFish?"BG26_360":"BG33_140");
+  if(version===S15_V149_ROSTER_VERSION){
+    const definition=getTavernSpellDefinition("tavern-spell-beetle-blessing");
+    s.players[0].hand.push({kind:"tavernSpell",instanceId:"v149-generated-boon",definitionId:definition.id,
+      cardId:definition.cardId,name:definition.name,tier:definition.tier,cost:definition.cost,
+      description:definition.description,spellFamily:"tavern",target:definition.target});
+    s=restoreSave(s); // Explicitly generated hand spells remain valid.
+  }else s=buyMissionSpell(s,"tavern-spell-beetle-blessing");
+  const boon=s.players[0].hand.find(c=>c.definitionId==="tavern-spell-beetle-blessing")!;
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:boon.instanceId});
+  const p=s.players[0],source=host136(s,S15_FORAGER_ID),boom=host136(s,"s15-BG36_620");
+  source.attack=10;source.health=100;boom.attack=5;boom.health=100;
+  for(const fish of p.hand)if(fish.kind==="minion"){fish.attack=["BG32_330","BG22_202"].includes(fish.definitionId)?30:20;fish.health=2;}
+  p.gold=0;prepareTravelFight(s,1,100);assert.equal(p.nextCombatBeetles,2);
+  const trinket=ACTIVE_TRINKET_DEFINITIONS.find(c=>c.cardId==="BG30_MagicItem_303")!;
+  p.trinketIds=[trinket.id];p.trinketCounters[trinket.id]=0;
+  return s;
+}
+function spaceTimingEvents(s:GameState,seat=s.humanPlayerId){
+  return s.lastBattle?.events.filter(e=>e.type==="summon"&&e.targetPlayerId===seat&&
+    (e.summonReason==="beetle"||e.summonReason==="startOfCombatFromHand"||e.message.includes("自动机肖像召唤了")))??[];
+}
+test("v149 retains v148 minion pool, retires three spell offers and inherits Reef/Builder legal saved states",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x54a00,undefined,season,S15_V148_ROSTER_VERSION),now=createGame(0x54a00,undefined,season,S15_V149_ROSTER_VERSION);
+    assert.deepEqual(old.pool,now.pool);
+    assert.deepEqual(Object.keys(old.spellPool).filter(k=>!Object.hasOwn(now.spellPool,k)).sort(),[...S15_V149_RETIRED_TAVERN_SPELL_IDS].sort());
+    assert.deepEqual(Object.keys(now.spellPool).filter(k=>!Object.hasOwn(old.spellPool,k)),[]);
+    for(const id of S15_V149_RETIRED_TAVERN_SPELL_IDS){
+      assert.ok(getTavernSpellDefinition(id));
+      const forged=structuredClone(now);forged.spellPool[id]=1;
+      assert.equal(normalizePersistedGameState(forged),null);
+      const oldOffer=getTavernSpellDefinition(id);
+      const forgedShop=structuredClone(now);
+      forgedShop.players[0].spellShop={kind:"tavernSpell",instanceId:"forged-retired-offer",definitionId:id,cardId:oldOffer.cardId,name:oldOffer.name,tier:oldOffer.tier,cost:oldOffer.cost,description:oldOffer.description,spellFamily:"tavern",target:oldOffer.target};
+      assert.equal(normalizePersistedGameState(forgedShop),null);
+    }
+    restoreSave(old);restoreSave(now);
+  }
+  let s=reefFixture(1,false,S15_V149_ROSTER_VERSION);s=restoreSave(playMinion(s,S15_REEF_EXPLORER_ID));
+  assert.ok(s.pendingInteraction?.kind==="discover");assert.equal(reefResolve(s).pendingInteraction,null);
+  s=spaceTimingFixture(S15_V149_ROSTER_VERSION,1);
+  s=engineerAdd(s,S15_PROTOTYPE_BUILDER_ID);
+  s.players[0].trinketIds=[];s.players[0].nextCombatBeetles=0;s.players[0].hand=[];s.players[0].gold=0;
+  const source=host136(s,S15_PROTOTYPE_BUILDER_ID);source.health=100;
+  s=gameReducer(s,{type:"END_TURN"});assert.equal(prototypeSummons(s,source.instanceId).length,1);
+});
+test("v149 actual Boon, Automaton Portrait and Golden Forager wait until all opening damage on both sides",()=>{
+  for(const [version,expectedLate] of [[S15_V148_ROSTER_VERSION,false],[S15_V149_ROSTER_VERSION,true]] as const){
+    let s=spaceTimingFixture(version);const p=s.players[0],source=host136(s,S15_FORAGER_ID),ownBoom=host136(s,"s15-BG36_620"),enemyBoom=s.players[1].board[0];
+    const fishBefore=p.hand.filter(c=>c.kind==="minion").map(c=>[c.instanceId,c.attack,c.health]);
+    s=gameReducer(s,{type:"END_TURN"});
+    const events=s.lastBattle!.events,space=spaceTimingEvents(s);
+    const opening=events.filter(e=>e.type==="startOfCombat"&&[ownBoom.instanceId,enemyBoom.instanceId].includes(e.actorInstanceId??""));
+    assert.equal(opening.length,2);
+    const lastOpening=Math.max(...opening.map(e=>e.index));
+    const beetles=space.filter(e=>e.summonReason==="beetle"),fish=space.filter(e=>e.summonReason==="startOfCombatFromHand");
+    const autos=space.filter(e=>e.minion?.definitionId===S15_AUTOMATON_ID);
+    assert.equal(beetles.length,2);assert.equal(fish.length,2);assert.equal(autos.length,1);
+    assert.deepEqual(fish.map(e=>e.minion?.definitionId),["BG32_330","BG33_140"]);
+    assert.ok(fish.every(e=>e.actorInstanceId===source.instanceId));
+    assert.deepEqual(s.players[0].hand.filter(c=>c.kind==="minion").map(c=>[c.instanceId,c.attack,c.health]),fishBefore);
+    assert.equal(s.players[0].astralAutomatonsSummoned,1);
+    assert.equal(s.players[0].nextCombatBeetles,0);
+    if(expectedLate){
+      assert.ok(space.every(e=>e.index>lastOpening),JSON.stringify(space.map(e=>[e.index,e.message])));
+      assert.ok(beetles.every(e=>e.minion?.taunt));
+      const firstAttack=events.find(e=>e.type==="attack")?.index??Infinity;
+      for(const event of space){
+        assert.ok(!events.some(e=>e.index<firstAttack&&e.type==="damage"&&e.targetInstanceId===event.targetInstanceId&&[ownBoom.instanceId,enemyBoom.instanceId].includes(e.actorInstanceId??"")));
+      }
+      const inHand=events.find(e=>e.type==="summon"&&e.summonReason==="inHandStartOfCombat");
+      assert.ok(inHand&&space.every(e=>e.index>inHand.index),"real in-hand opening must precede deferred space");
+      assert.equal(fish[0].boardIndex,1);
+      assert.ok(fish[1].index>firstAttack,"full slot after in-hand opening delays second Golden Forager summon");
+    }else{
+      assert.ok(beetles.every(e=>e.index<lastOpening));assert.ok(autos[0].index<lastOpening);
+      assert.ok(events.some(e=>e.type==="damage"&&beetles.some(b=>b.targetInstanceId===e.targetInstanceId)&&[ownBoom.instanceId,enemyBoom.instanceId].includes(e.actorInstanceId??"")));
+    }
+  }
+});
+test("v149 seven full slots wait for first real combat death; no overflow or repeated physical hand summon",()=>{
+  let s=spaceTimingFixture(S15_V149_ROSTER_VERSION,3),p=s.players[0],source=host136(s,S15_FORAGER_ID),filler=host136(s,"s15-BG36_620");
+  // Replace the opening effect with a real ordinary minion, then build
+  // six physical fixture bodies. No Start of Combat damage frees a slot.
+  s=engineerAdd(s,"BG_LOE_077");p=s.players[0];source=host136(s,S15_FORAGER_ID);
+  filler=host136(s,"BG_LOE_077");
+  filler.attack=1;filler.health=1;filler.taunt=true;source.attack=1;source.health=100;
+  p.board=[filler,...Array.from({length:5},(_,i)=>({...structuredClone(filler),instanceId:`v149-filler-${i}`,poolCopies:0})),source];
+  // An actual ordinary enemy with no opening effect.
+  s.players[1].board=[{...structuredClone(filler),instanceId:"v149-enemy",poolCopies:0,attack:5,health:100,taunt:false}];
+  p.gold=0;
+  s=gameReducer(s,{type:"END_TURN"});const events=s.lastBattle!.events,space=spaceTimingEvents(s);
+  const firstDeath=events.find(e=>e.type==="death"&&e.actorPlayerId===p.id);assert.ok(firstDeath);
+  assert.ok(space.length>=4);assert.ok(space.every(e=>e.index>firstDeath.index&&e.boardIndex!==undefined&&e.boardIndex<7));
+  const fish=space.filter(e=>e.summonReason==="startOfCombatFromHand");
+  assert.equal(fish.length,2);assert.equal(new Set(fish.map(e=>e.targetInstanceId)).size,2);
+  assert.equal(space.filter(e=>e.summonReason==="beetle").length,2);
+  assert.equal(space.filter(e=>e.minion?.definitionId===S15_AUTOMATON_ID).length,1);
+});
+test("v149 full warband with no free space never consumes queued Boon or overflows",()=>{
+  let s=spaceTimingFixture(S15_V149_ROSTER_VERSION,1);
+  s=engineerAdd(s,"BG_LOE_077");const p=s.players[0],source=host136(s,S15_FORAGER_ID),filler=host136(s,"BG_LOE_077");
+  source.attack=100;source.health=100;filler.attack=100;filler.health=100;
+  p.board=[source,filler,...Array.from({length:5},(_,i)=>({...structuredClone(filler),instanceId:`v149-no-space-${i}`,poolCopies:0}))];
+  s.players[1].board=[{...structuredClone(filler),instanceId:"v149-no-space-enemy",poolCopies:0,attack:1,health:1}];
+  p.gold=0;
+  s=gameReducer(s,{type:"END_TURN"});
+  assert.equal(spaceTimingEvents(s).length,0);
+  assert.equal(s.players[0].nextCombatBeetles,2);
+  assert.equal(s.players[0].astralAutomatonsSummoned,0);
+});
+
+test("v149 Golden Forager inserts distinct highest-Attack fish next to a living source when two slots remain after opening",()=>{
+  let s=spaceTimingFixture(S15_V149_ROSTER_VERSION,3,true);
+  s=gameReducer(s,{type:"END_TURN"});
+  const fish=spaceTimingEvents(s).filter(e=>e.summonReason==="startOfCombatFromHand");
+  assert.deepEqual(fish.map(e=>e.minion?.definitionId),["BG22_202","BG26_360"]);
+  assert.deepEqual(fish.map(e=>e.boardIndex),[1,2]);
+  assert.ok(fish.every(e=>e.index<(s.lastBattle!.events.find(e=>e.type==="attack")?.index??Infinity)));
+});
+
+test("v149 retired Blood Gem Barrage remains a real explicitly generated Battlecry reward, never re-enters the shop pool",()=>{
+  let s=eligibleRotationState("BG34_683",S15_V149_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,"BG34_683");const card=s.players[0].hand.find(c=>c.definitionId==="tavern-spell-blood-gem-barrage");
+  assert.ok(card);s=restoreSave(s);
+  const before=s.players[0].tavernBloodGemBarrageCount;
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId});
+  assert.equal(s.players[0].tavernBloodGemBarrageCount,before+1);
+  assert.ok(!s.players[0].hand.some(c=>c.instanceId===card.instanceId));assert.ok(!Object.hasOwn(s.spellPool,"tavern-spell-blood-gem-barrage"));
+  restoreSave(s);
+});
+
+test("v149 retired Slaughter remains a real Avenge reward and targeted Undead spell without re-entering the shared pool",()=>{
+  let s=eligibleRotationState("BG32_324",S15_V149_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,"BG32_324");s=engineerAdd(s,"BG_LOE_077");
+  const p=s.players[0],source=host136(s,"BG32_324"),filler=host136(s,"BG_LOE_077");
+  source.attack=1;source.health=100;filler.attack=1;filler.health=1;filler.taunt=true;
+  p.board=[filler,...Array.from({length:2},(_,i)=>({...structuredClone(filler),instanceId:`v149-avenge-victim-${i}`,poolCopies:0})),source];
+  s.players[1].board=[{...structuredClone(filler),instanceId:"v149-avenge-enemy",poolCopies:0,attack:5,health:50,taunt:false}];
+  prepareTravelFight(s,5,50);p.gold=0;
+  s=gameReducer(s,{type:"END_TURN"});
+  assert.ok(s.lastBattle!.events.some(e=>e.type==="avenge"&&e.actorInstanceId===source.instanceId));
+  const card=s.players[0].hand.find(c=>c.definitionId==="tavern-spell-slaughter");assert.ok(card);
+  s=gameReducer(s,{type:"CONTINUE"});const before=s.players[0].undeadArmyAttackBonus;
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,targetInstanceId:source.instanceId});
+  assert.ok(!s.players[0].board.some(c=>c.instanceId===source.instanceId));
+  assert.ok(s.players[0].undeadArmyAttackBonus>=before+5);assert.ok(!Object.hasOwn(s.spellPool,"tavern-spell-slaughter"));
 });

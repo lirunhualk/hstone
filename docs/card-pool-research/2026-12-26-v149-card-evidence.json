@@ -1,0 +1,585 @@
+{
+  "enUS": {
+    "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "latestEtagMatchesFixed": true,
+    "etag": "53d7d00b5c2cdfa1c0aa42debe4d4478-2",
+    "cards": [
+      {
+        "artist": "Ware Lee",
+        "attack": 4,
+        "battlegroundsPremiumDbfId": 108930,
+        "cardClass": "SHAMAN",
+        "cost": 0,
+        "dbfId": 108922,
+        "health": 5,
+        "id": "BG27_556",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Diremuck Forager",
+        "race": "MURLOC",
+        "races": [
+          "MURLOC"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 3,
+        "text": "[x]Once you have space each\ncombat, summon the highest-\nAttack Murloc from your hand\nfor this combat only.",
+        "type": "MINION"
+      },
+      {
+        "artist": "Ware Lee",
+        "attack": 8,
+        "battlegroundsNormalDbfId": 108922,
+        "cardClass": "SHAMAN",
+        "cost": 0,
+        "dbfId": 108930,
+        "health": 10,
+        "id": "BG27_556_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Diremuck Forager",
+        "race": "MURLOC",
+        "races": [
+          "MURLOC"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 3,
+        "text": "[x]Once you have space each\ncombat, summon the 2 highest-\nAttack Murlocs from your hand\nfor this combat only.",
+        "type": "MINION"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "BEAST"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 110401,
+        "id": "BG28_603",
+        "isBattlegroundsPoolSpell": false,
+        "mechanics": [
+          "START_OF_COMBAT"
+        ],
+        "name": "Boon of Beetles",
+        "referencedTags": [
+          "TAUNT"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 4,
+        "text": "[x]Once you have space\nin combat, summon two\n2/2 Beetles and give\nthem <b>Taunt</b>. <i>(2 left!)</i>",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 110412,
+        "id": "BG28_604",
+        "isBattlegroundsPoolSpell": false,
+        "name": "Butchering",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 5,
+        "text": "Destroy a friendly Undead. Your Undead have +8 Attack this game <i>(wherever they are).</i>",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "MECHANICAL"
+        ],
+        "battlegroundsRelatedCard": 108432,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 111403,
+        "id": "BG30_MagicItem_303",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Automaton Portrait",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "LESSER_TRINKET",
+        "text": "[x]Once you have space each\ncombat, summon an\nAncestral Automaton.",
+        "type": "BATTLEGROUND_TRINKET"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 117567,
+        "id": "BG31_880",
+        "isBattlegroundsPoolSpell": false,
+        "mechanics": [
+          "CHOOSE_ONE"
+        ],
+        "name": "Alliance Flag",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "targetingArrowText": "Give a minion stats.",
+        "techLevel": 1,
+        "text": "<b>Choose One - </b>Give a minion +3/+1; or\n+1/+3.",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 115910,
+        "id": "BG31_890",
+        "isBattlegroundsPoolSpell": false,
+        "mechanics": [
+          "CHOOSE_ONE"
+        ],
+        "name": "Boundless Potential",
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 4,
+        "text": "[x]<b><b>Choose One - </b>Discover</b> a\nminion of your Tier; or a\nTavern spell of your Tier.",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "artist": "Valeria Styajkina",
+        "battlegroundsAssociatedRaces": [
+          "QUILBOAR"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 116221,
+        "id": "BG31_892",
+        "isBattlegroundsPoolSpell": false,
+        "name": "Fandral's Fortune",
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 6,
+        "text": "<b>Discover</b> a <b>Choose One</b> card. It has both effects combined.",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "artist": "Tiffany Chiu",
+        "battlegroundsAssociatedRaces": [
+          "QUILBOAR"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 126676,
+        "id": "BG34_689",
+        "isBattlegroundsPoolSpell": false,
+        "name": "Blood Gem Barrage",
+        "referencedTags": [
+          "BACON_REFRESH_TOOLTIP",
+          "BACON_BLOOD_GEM_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 4,
+        "text": "After the Tavern is\n <b>Refreshed</b> this game, give its minions +2/+2 worth of <b>Blood Gems</b>.",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "DRAGON"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 2,
+        "dbfId": 132995,
+        "id": "BG36_246",
+        "isBattlegroundsPoolSpell": false,
+        "name": "Mighty Dragonbreath",
+        "referencedTags": [
+          "DIVINE_SHIELD"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 4,
+        "text": "[x]Give your minions +3/+2.\nRepeat for your Dragons.\nRepeat for your minions\nwith <b>Divine Shield</b>.",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 132140,
+        "id": "BG36_301t",
+        "isBattlegroundsPoolSpell": false,
+        "mechanics": [
+          "InvisibleDeathrattle"
+        ],
+        "name": "Sludge Corrosion",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 4,
+        "text": "Give your minions +1/+1. If you discard this, cast it twice.",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 134496,
+        "id": "BG36_371",
+        "isBattlegroundsPoolSpell": false,
+        "mechanics": [
+          "InvisibleDeathrattle"
+        ],
+        "name": "Energizing Chamber",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 5,
+        "text": "[x]Give your <b>Deity</b> +7/+7.\nIf you discard this,\ncast it twice.",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "attack": 2,
+        "battlegroundsPremiumDbfId": 134548,
+        "battlegroundsRelatedCard": 108432,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 134547,
+        "health": 6,
+        "id": "BG37_018",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Prototype Builder",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "[x]Once you have space each\ncombat, summon an Ancestral\nAutomaton. Give it this\n   minion's <b><b>Bonus Keyword</b>s</b>.",
+        "type": "MINION"
+      },
+      {
+        "attack": 4,
+        "battlegroundsNormalDbfId": 134547,
+        "battlegroundsRelatedCard": 108435,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 134548,
+        "health": 12,
+        "id": "BG37_018_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Prototype Builder",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "[x]Once you have space each\ncombat, summon a Golden\nAncestral Automaton. Give it this\n   minion's <b><b>Bonus Keyword</b>s</b>.",
+        "type": "MINION"
+      }
+    ]
+  },
+  "zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "latestEtagMatchesFixed": true,
+    "etag": "2030b4fa8e3869450949ce9caf76f1eb-2",
+    "cards": [
+      {
+        "artist": "Ware Lee",
+        "attack": 4,
+        "battlegroundsPremiumDbfId": 108930,
+        "cardClass": "SHAMAN",
+        "cost": 0,
+        "dbfId": 108922,
+        "health": 5,
+        "id": "BG27_556",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "凶饿的觅食者",
+        "race": "MURLOC",
+        "races": [
+          "MURLOC"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 3,
+        "text": "每场战斗中，一旦你有空位，召唤你手牌中攻击力最高的鱼人，其登场仅限本场战斗。",
+        "type": "MINION"
+      },
+      {
+        "artist": "Ware Lee",
+        "attack": 8,
+        "battlegroundsNormalDbfId": 108922,
+        "cardClass": "SHAMAN",
+        "cost": 0,
+        "dbfId": 108930,
+        "health": 10,
+        "id": "BG27_556_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "凶饿的觅食者",
+        "race": "MURLOC",
+        "races": [
+          "MURLOC"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 3,
+        "text": "每场战斗中，一旦你有空位，召唤你手牌中攻击力最高的2个鱼人，其登场仅限本场战斗。",
+        "type": "MINION"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "BEAST"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 110401,
+        "id": "BG28_603",
+        "isBattlegroundsPoolSpell": false,
+        "mechanics": [
+          "START_OF_COMBAT"
+        ],
+        "name": "甲虫恩泽",
+        "referencedTags": [
+          "TAUNT"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 4,
+        "text": "一旦你在战斗中有空位，召唤两只2/2的甲虫并使其获得<b>嘲讽</b>。<i>（还剩2只！）</i>",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 110412,
+        "id": "BG28_604",
+        "isBattlegroundsPoolSpell": false,
+        "name": "宰割",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 5,
+        "text": "消灭一个友方亡灵。在本局对战中，你的亡灵拥有+8攻击力<i>（无论它们在哪）。</i>",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "MECHANICAL"
+        ],
+        "battlegroundsRelatedCard": 108432,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 111403,
+        "id": "BG30_MagicItem_303",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "自动机肖像",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "LESSER_TRINKET",
+        "text": "每场战斗中，一旦你有空位，召唤一个星元自动机。",
+        "type": "BATTLEGROUND_TRINKET"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 117567,
+        "id": "BG31_880",
+        "isBattlegroundsPoolSpell": false,
+        "mechanics": [
+          "CHOOSE_ONE"
+        ],
+        "name": "联盟旗帜",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "targetingArrowText": "使一个随从获得属性值。",
+        "techLevel": 1,
+        "text": "<b>抉择：</b>使一个随从获得+3/+1；或者+1/+3。",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 115910,
+        "id": "BG31_890",
+        "isBattlegroundsPoolSpell": false,
+        "mechanics": [
+          "CHOOSE_ONE"
+        ],
+        "name": "无限潜力",
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 4,
+        "text": "<b><b>抉择：</b>发现</b>一张你当前等级的随从牌；或者一张你当前等级的酒馆法术牌。",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "artist": "Valeria Styajkina",
+        "battlegroundsAssociatedRaces": [
+          "QUILBOAR"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 116221,
+        "id": "BG31_892",
+        "isBattlegroundsPoolSpell": false,
+        "name": "范达尔的佑护",
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 6,
+        "text": "<b>发现</b>一张<b>抉择</b>牌，这张牌会同时拥有两种效果。",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "artist": "Tiffany Chiu",
+        "battlegroundsAssociatedRaces": [
+          "QUILBOAR"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 126676,
+        "id": "BG34_689",
+        "isBattlegroundsPoolSpell": false,
+        "name": "鲜血宝石弹幕",
+        "referencedTags": [
+          "BACON_REFRESH_TOOLTIP",
+          "BACON_BLOOD_GEM_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 4,
+        "text": "在本局对战中，在酒馆<b>刷新</b>后，使其中的随从获得+2/+2的<b>鲜血宝石</b>。",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "DRAGON"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 2,
+        "dbfId": 132995,
+        "id": "BG36_246",
+        "isBattlegroundsPoolSpell": false,
+        "name": "威猛龙息",
+        "referencedTags": [
+          "DIVINE_SHIELD"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 4,
+        "text": "使你的随从获得+3/+2。对你的龙重复一次。对你具有<b>圣盾</b>的随从重复一次。",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 132140,
+        "id": "BG36_301t",
+        "isBattlegroundsPoolSpell": false,
+        "mechanics": [
+          "InvisibleDeathrattle"
+        ],
+        "name": "腐泥侵蚀",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 4,
+        "text": "使你的随从获得+1/+1。如果你弃掉本牌，则施放两次。",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 134496,
+        "id": "BG36_371",
+        "isBattlegroundsPoolSpell": false,
+        "mechanics": [
+          "InvisibleDeathrattle"
+        ],
+        "name": "供能腔",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 5,
+        "text": "使你的<b>神明</b>获得+7/+7。如果你弃掉本牌，则施放两次。",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "attack": 2,
+        "battlegroundsPremiumDbfId": 134548,
+        "battlegroundsRelatedCard": 108432,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 134547,
+        "health": 6,
+        "id": "BG37_018",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "原型构筑机",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "每场战斗中，一旦你有空位，召唤一个星元自动机，并使其获得本随从的<b><b>额外关键词</b></b>。",
+        "type": "MINION"
+      },
+      {
+        "attack": 4,
+        "battlegroundsNormalDbfId": 134547,
+        "battlegroundsRelatedCard": 108435,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 134548,
+        "health": 12,
+        "id": "BG37_018_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "原型构筑机",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "每场战斗中，一旦你有空位，召唤一个金色星元自动机，并使其获得本随从的<b><b>额外关键词</b></b>。",
+        "type": "MINION"
+      }
+    ]
+  },
+  "official": {
+    "en": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+    "cn": "https://hs.blizzard.cn/news/24316976/",
+    "lastMajorPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+    "scope": "Functionality update and removed Tavern spells; all verified removed spell pool flags false."
+  },
+  "ordinaryV148RemovedIds": [
+    "tavern-spell-beetle-blessing",
+    "tavern-spell-slaughter",
+    "tavern-spell-blood-gem-barrage"
+  ],
+  "alreadyAbsentCardIds": [
+    "BG31_880",
+    "BG31_890",
+    "BG31_892",
+    "BG36_246",
+    "BG36_301t",
+    "BG36_371"
+  ]
+}
