@@ -24,6 +24,7 @@ for(const spell of ["tavern-spell-pointy-arrow","tavern-spell-pointy-arrow","tav
   refresh(0,spell);assert.equal(state.players[0].spellShop.definitionId,spell);
   state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:state.players[0].spellShop.instanceId});
 }
+if(process.argv.includes("--shop-target"))refresh(1);
 state.round=10;const p=state.players[0];p.gold=0;p.maxGold=10;
 const normalized=normalizePersistedGameState(JSON.parse(JSON.stringify(state)));assert.ok(normalized);
-console.log(JSON.stringify({key:ACTIVE_GAME_SAVE_KEY,game:normalized,source,first:p.hand[0].instanceId,second:p.hand[1].instanceId,coin:p.hand[2].instanceId,bonus:copies===3?6:3}));
+console.log(JSON.stringify({key:ACTIVE_GAME_SAVE_KEY,game:normalized,source,first:p.hand[0].instanceId,second:p.hand[1].instanceId,coin:p.hand[2].instanceId,shopTarget:p.shop[0]?.instanceId??null,bonus:copies===3?6:3}));

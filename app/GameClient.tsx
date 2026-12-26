@@ -10787,6 +10787,48 @@ export default function GameClient() {
                   </>
                 ) : selectedTavernSpell ? (
                   <>
+                    {game.phase === "recruit" &&
+                      !dragSession?.active &&
+                      selection?.zone === "hand" &&
+                      selectedHandTavernSpell &&
+                      tavernSpellNeedsTarget(selectedHandTavernSpell) &&
+                      tavernSpellTargetIds.length > 0 && (
+                        <section
+                          className="compact-spell-targets"
+                          aria-label="选择酒馆法术目标"
+                          data-testid="compact-tavern-spell-targets"
+                        >
+                          <h3>选择{selectedHandTavernSpell.name}的目标</h3>
+                          <p>直接点击目标施放，无需关闭详情面板。</p>
+                          {[
+                            { label: "战场", units: human.board },
+                            { label: "酒馆", units: human.shop },
+                          ].flatMap(({ label, units }) =>
+                            units.map((unit, index) =>
+                              tavernSpellTargetIds.includes(unit.instanceId) ? (
+                                <button
+                                  type="button"
+                                  className="action-button primary"
+                                  key={unit.instanceId}
+                                  data-testid="compact-tavern-spell-target"
+                                  data-target-instance-id={unit.instanceId}
+                                  disabled={interactionLocked}
+                                  onClick={() =>
+                                    castTavernSpell(
+                                      selectedHandTavernSpell.instanceId,
+                                      unit.instanceId,
+                                    )
+                                  }
+                                >
+                                  {label} {index + 1}. {unit.name}
+                                  {unit.golden ? "（金色）" : ""} ·{" "}
+                                  {unit.attack}/{unit.health}
+                                </button>
+                              ) : null,
+                            ),
+                          )}
+                        </section>
+                      )}
                     <CardArtwork
                       key={selectedTavernSpell.instanceId}
                       unit={selectedTavernSpell}

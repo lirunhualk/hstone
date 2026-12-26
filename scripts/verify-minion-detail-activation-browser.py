@@ -37,8 +37,9 @@ def fixture(name, *args):
         ["node", "--experimental-strip-types", "scripts/" + name, *args],
         cwd=PROJECT, text=True))
 
-def open_case(browser, address, model, viewport):
-    context = browser.new_context(viewport={"width": viewport[0], "height": viewport[1]}, reduced_motion="reduce")
+def open_case(browser, address, model, viewport, touch=False):
+    context = browser.new_context(viewport={"width": viewport[0], "height": viewport[1]}, reduced_motion="reduce",
+                                  has_touch=touch, is_mobile=touch)
     page = context.new_page()
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
@@ -56,10 +57,10 @@ def read_player(page, model):
 def source_card(page, model, identity):
     return next(c for c in read_player(page, model)["board"] if c["instanceId"] == identity)
 
-def select_board(page, identity):
+def select_board(page, identity, touch=False):
     card = page.locator('[data-unit-instance-id="' + identity + '"][data-testid^="friendly-unit-"]')
     expect(card).to_be_visible(timeout=15000)
-    card.click()
+    (card.tap if touch else card.click)()
     expect(page.get_by_test_id("selected-minion-activation")).to_be_visible(timeout=10000)
 
 def check_sovereign(browser, address, model, viewport, golden):
@@ -123,6 +124,69 @@ def check_sovereign(browser, address, model, viewport, golden):
         assert page.evaluate("(key)=>JSON.parse(localStorage.getItem(key)).contentVersion",model["key"])==model["game"]["contentVersion"]
         return {"viewport": viewport, "content_version":model["game"]["contentVersion"],"golden": golden, "keyboard": True, "gold": [8,6], "grants": [delta*2, delta],
                 "unchanged_stats_on_activate": True, "reload": True, "dragon_play_rearms": True, "no_activation_on_recipient": True}
+    finally:
+        context.close()
+
+def check_touch_sovereign(browser, address, model, viewport, golden):
+    context, page, errors = open_case(browser, address, model, viewport, touch=True)
+    try:
+        action = page.get_by_test_id("activate-selected-minion")
+        status = page.get_by_test_id("selected-minion-activation-status")
+        growth = page.get_by_test_id("selected-minion-recurring-growth")
+        row = page.get_by_test_id("minion-activate").first
+        close = page.get_by_role("button", name="关闭详情面板")
+        panel = page.get_by_label("随从详情、侦察与战报")
+        delta = 4 if golden else 2
+        expect(row).to_be_enabled(timeout=15000)
+        assert page.evaluate("navigator.maxTouchPoints") > 0
+        original = read_player(page, model)
+        select_board(page, model["sovereign"], touch=True)
+        expect(status).to_have_attribute("data-state", "ready")
+        expect(action).to_be_in_viewport()
+        expect(growth).to_have_count(0)
+        assert read_player(page, model) == original, "inspection must not spend or mutate state"
+        action.tap()
+        expect(status).to_have_attribute("data-state", "used")
+        expect(action).to_be_disabled()
+        expect(growth).to_contain_text(f"+{delta}/+{delta}")
+        assert read_player(page, model)["gold"] == 8
+        page.reload(wait_until="domcontentloaded")
+        expect(row).to_be_disabled(timeout=15000)
+        select_board(page, model["sovereign"], touch=True)
+        expect(status).to_have_attribute("data-state", "used")
+        expect(growth).to_contain_text(f"+{delta}/+{delta}")
+        assert read_player(page, model)["gold"] == 8
+        # Portrait overlays cover much of the hand. Close explicitly before
+        # selecting the dragon, rather than forcing a click through the drawer.
+        expect(close).to_be_in_viewport()
+        close.tap()
+        expect(panel).to_have_attribute("data-open", "false")
+        hand = page.locator('[data-unit-instance-id="' + model["dragon"] + '"][data-testid^="hand-card-"]')
+        expect(hand).to_be_visible()
+        hand.tap()
+        play = page.get_by_test_id("play-selected")
+        expect(play).to_be_enabled()
+        play.tap()
+        expect(row).to_be_enabled(timeout=10000)
+        expect(panel).to_have_attribute("data-open", "false")
+        select_board(page, model["sovereign"], touch=True)
+        expect(status).to_have_attribute("data-state", "ready")
+        assert read_player(page, model)["gold"] == 8
+        action.tap()
+        expect(status).to_have_attribute("data-state", "used")
+        expect(growth).to_contain_text(f"+{delta*2}/+{delta*2}")
+        assert read_player(page, model)["gold"] == 6
+        assert source_card(page, model, model["dragon"])["effectCounters"]["s15RecruitEndTurnGrowthAttack"] == delta
+        close.tap()
+        expect(panel).to_have_attribute("data-open", "false")
+        page.locator('[data-unit-instance-id="' + model["dragon"] + '"][data-testid^="friendly-unit-"]').tap()
+        expect(growth).to_contain_text(f"+{delta}/+{delta}")
+        expect(page.get_by_test_id("selected-minion-activation")).to_have_count(0)
+        assert read_player(page, model)["gold"] == 6
+        assert not errors, errors
+        return {"viewport": viewport, "touch": True, "golden": golden, "inspection_no_spend": True,
+                "gold": [10, 8, 8, 6], "reload": True, "dragon_play_rearms": True,
+                "no_activation_on_recipient": True}
     finally:
         context.close()
 
@@ -218,6 +282,9 @@ if __name__ == "__main__":
                     check_blocker(browser,address,none,vp,"engineer","no-target"),
                     check_target(browser,address,engineer,vp),
                     check_destroy(browser,address,skulker,vp)])
+            for vp in [(390,844),(360,740)]:
+                results.extend([check_touch_sovereign(browser,address,normal,vp,False),
+                                check_touch_sovereign(browser,address,golden,vp,True)])
             print(json.dumps(results,ensure_ascii=False,indent=2))
             browser.close()
     finally:server.shutdown()

@@ -13637,3 +13637,44 @@ button.battle-log-event[aria-current="step"] {
   outline: 2px solid #fde8a6;
   outline-offset: 2px;
 }
+
+/* At compact widths the inspection drawer may cover legal board/shop targets.
+   The same engine-quoted targets are selectable from the drawer itself. */
+.compact-spell-targets {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .compact-spell-targets {
+    display: grid;
+    flex: 0 0 auto;
+    gap: 6px;
+    margin-bottom: 8px;
+    padding: 8px;
+    border: 1px solid rgb(191 139 255 / 42%);
+    border-radius: 10px;
+    background: rgb(61 36 89 / 35%);
+  }
+
+  .compact-spell-targets h3,
+  .compact-spell-targets p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .compact-spell-targets h3 {
+    font-size: 13px;
+  }
+
+  .compact-spell-targets p {
+    font-size: 11px;
+    color: var(--text-soft);
+  }
+
+  .compact-spell-targets .action-button {
+    min-height: 44px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+}
