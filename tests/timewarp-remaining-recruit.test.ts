@@ -1,3 +1,4 @@
+import { S15_V150_ROSTER_VERSION } from "../lib/game/s15-rotation-v150.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -26,8 +27,8 @@ function human(state: GameState): PlayerState {
   return player;
 }
 
-function setup(seed = 0x3401): GameState {
-  const state = createGame(seed);
+function setup(seed = 0x3401, version?: typeof S15_V150_ROSTER_VERSION): GameState {
+  const state = createGame(seed,undefined,undefined,version);
   state.activeTribes = [...ALL_TRIBES];
   for (const player of state.players) {
     player.health = 1_000;
@@ -719,3 +720,13 @@ for (const golden of [false, true]) {
     assert.ok(sourceTiers.some((tier) => tier > 1), "a Tier 1 owner can receive higher-tier Spellcraft rewards");
   });
 }
+
+test("v150 Timewarped Lasso Cowboy generates two actual golden automatic Barrage casts with current printed delta",()=>{
+  let state=setup(0x3401,S15_V150_ROSTER_VERSION);
+  const p=human(state),cowboy=minion("BG34_Giant_105","v150-cowboy",true);
+  p.board=[cowboy];p.hand=[gem("v150-cowboy-gem")];p.bloodGemAttack=2;p.bloodGemHealth=3;
+  p.tavernSpellAttackBonus=5;p.tavernSpellHealthBonus=7;
+  state=gameReducer(state,{type:"CAST_BLOOD_GEM",cardInstanceId:"v150-cowboy-gem",targetInstanceId:cowboy.instanceId});
+  assert.deepEqual([human(state).tavernBloodGemBarrageCount,human(state).tavernBloodGemBarrageAttack,human(state).tavernBloodGemBarrageHealth],[2,12,16]);
+  assert.equal(human(state).playerSpellsCast,1);
+});

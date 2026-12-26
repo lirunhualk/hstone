@@ -1,3 +1,4 @@
+import { hasV150Rules, S15_BUTCHERING_ID, S15_BLOOD_GEM_BARRAGE_ID, S15_V150_GENERATED_ONLY_PRINTS } from "./s15-rotation-v150.ts";
 import { hasV149Rules, isV149RetiredTavernSpell } from "./s15-rotation-v149.ts";
 import { hasV143Rules } from "./s15-rotation-v144.ts";
 import { S15_V142_ROSTER_VERSION } from "./s15-rotation-v142.ts";
@@ -796,10 +797,18 @@ export function tavernSpellRotationEligibility(rosterVersion:unknown): {
 }
 
 export function tavernSpellIdForRoster(id:string,rosterVersion:string):string{
+  const generated=S15_V150_GENERATED_ONLY_PRINTS.find(row=>row.oldId===id||row.newId===id);
+  if(generated)return hasV150Rules(rosterVersion)?generated.newId:generated.oldId;
   const row=S15_SPELL_REPLACEMENTS.find(row=>row.oldId===id||row.newId===id);
   return row ? (spellReplacementIsActive(row,rosterVersion)?row.newId:row.oldId) : id;
 }
 
+const V150_GENERATED_SPELLS: readonly TavernSpellDefinition[] = Object.freeze([
+  {...TAVERN_SPELL_DEFINITIONS.find(d=>d.id==="tavern-spell-slaughter")!, id:S15_BUTCHERING_ID,
+    cost:3, tier:5, description:"消灭一个友方亡灵。在本局对战中，你的亡灵拥有+8攻击力（无论它们在哪）。"},
+  {...TAVERN_SPELL_DEFINITIONS.find(d=>d.id==="tavern-spell-blood-gem-barrage")!, id:S15_BLOOD_GEM_BARRAGE_ID,
+    cost:1, tier:4, description:"在本局对战中，在酒馆刷新后，使其中的随从获得+2/+2的鲜血宝石。"},
+]);
 const TAVERN_SPELL_BY_ID = new Map<string, TavernSpellDefinition>(
   [
     ...FROSTLAMP_TAVERN_SPELL_DEFINITIONS,
@@ -816,6 +825,7 @@ const TAVERN_SPELL_BY_ID = new Map<string, TavernSpellDefinition>(
     ...S15_V114_TAVERN_SPELLS,
     ...S15_V115_TAVERN_SPELLS,
     ...S15_V133_TAVERN_SPELLS,
+    ...V150_GENERATED_SPELLS,
     ...SYSTEM_TAVERN_SPELL_DEFINITIONS,
   ].map((definition) => [definition.id, definition]),
 );

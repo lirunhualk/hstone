@@ -1,0 +1,151 @@
+{
+  "build": 260747,
+  "officialBalance": "https://hearthstone.blizzard.com/en-us/news/24303864/3663-patch-notes",
+  "officialRemoval": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "localScope": "Generated-only copies in mixed Frostlamp pools; not restoration to official ordinary spell pool. Source minions still have their prior mixed-pool prints; source updates separate. Script DATA 2/2 confirms printed increment; the existing gem-bonus semantics are retained and gain +1/+1 per cast.",
+  "fixedCardData": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG28_604",
+          "dbfId": 110412,
+          "name": "Butchering",
+          "cost": 3,
+          "techLevel": 5,
+          "text": "Destroy a friendly Undead. Your Undead have +8 Attack this game <i>(wherever they are).</i>",
+          "isBattlegroundsPoolSpell": false
+        },
+        {
+          "id": "BG30_MagicItem_406",
+          "dbfId": 111502,
+          "name": "Butcher's Sickle",
+          "cost": 1,
+          "text": "[x]Get a Butchering.\nAt the start of each turn,\nget another.",
+          "battlegroundsRelatedCard": 110412
+        },
+        {
+          "id": "BG32_324",
+          "dbfId": 120104,
+          "name": "Drustfallen Butcher",
+          "cost": 0,
+          "techLevel": 5,
+          "attack": 2,
+          "health": 7,
+          "text": "<b>Avenge (4):</b> Get a Butchering.",
+          "battlegroundsRelatedCard": 110412
+        },
+        {
+          "id": "BG34_682",
+          "dbfId": 126667,
+          "name": "Razorfen Flapper",
+          "cost": 0,
+          "techLevel": 4,
+          "attack": 5,
+          "health": 3,
+          "text": "<b>Battlecry and Deathrattle:</b> Get a Blood Gem Barrage.",
+          "battlegroundsRelatedCard": 126676
+        },
+        {
+          "id": "BG34_683",
+          "dbfId": 126669,
+          "name": "Briarback Drummer",
+          "cost": 0,
+          "techLevel": 3,
+          "attack": 5,
+          "health": 3,
+          "text": "<b>Battlecry:</b> Get a Blood Gem Barrage.",
+          "battlegroundsRelatedCard": 126676
+        },
+        {
+          "id": "BG34_689",
+          "dbfId": 126676,
+          "name": "Blood Gem Barrage",
+          "cost": 1,
+          "techLevel": 4,
+          "text": "After the Tavern is\n <b>Refreshed</b> this game, give its minions +2/+2 worth of <b>Blood Gems</b>.",
+          "isBattlegroundsPoolSpell": false
+        }
+      ]
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG28_604",
+          "dbfId": 110412,
+          "name": "宰割",
+          "cost": 3,
+          "techLevel": 5,
+          "text": "消灭一个友方亡灵。在本局对战中，你的亡灵拥有+8攻击力<i>（无论它们在哪）。</i>",
+          "isBattlegroundsPoolSpell": false
+        },
+        {
+          "id": "BG30_MagicItem_406",
+          "dbfId": 111502,
+          "name": "屠夫钩镰",
+          "cost": 1,
+          "text": "获取一张宰割。在每个回合开始时，再获取一张。",
+          "battlegroundsRelatedCard": 110412
+        },
+        {
+          "id": "BG32_324",
+          "dbfId": 120104,
+          "name": "德鲁斯特堕落屠夫",
+          "cost": 0,
+          "techLevel": 5,
+          "attack": 2,
+          "health": 7,
+          "text": "<b>复仇（4）：</b>获取一张宰割。",
+          "battlegroundsRelatedCard": 110412
+        },
+        {
+          "id": "BG34_682",
+          "dbfId": 126667,
+          "name": "剃刀沼泽舞扇者",
+          "cost": 0,
+          "techLevel": 4,
+          "attack": 5,
+          "health": 3,
+          "text": "<b>战吼，亡语：</b>获取一张鲜血宝石弹幕。",
+          "battlegroundsRelatedCard": 126676
+        },
+        {
+          "id": "BG34_683",
+          "dbfId": 126669,
+          "name": "棘背鼓手",
+          "cost": 0,
+          "techLevel": 3,
+          "attack": 5,
+          "health": 3,
+          "text": "<b>战吼：</b>获取一张鲜血宝石弹幕。",
+          "battlegroundsRelatedCard": 126676
+        },
+        {
+          "id": "BG34_689",
+          "dbfId": 126676,
+          "name": "鲜血宝石弹幕",
+          "cost": 1,
+          "techLevel": 4,
+          "text": "在本局对战中，在酒馆<b>刷新</b>后，使其中的随从获得+2/+2的<b>鲜血宝石</b>。",
+          "isBattlegroundsPoolSpell": false
+        }
+      ]
+    }
+  },
+  "fixedXml": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "scriptData": {
+      "BG28_604": {
+        "TAG_SCRIPT_DATA_NUM_1": "8"
+      },
+      "BG34_689": {
+        "TAG_SCRIPT_DATA_NUM_1": "2",
+        "TAG_SCRIPT_DATA_NUM_2": "2"
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "browser": "Chromium headless",
+  "entryPoint": "GitHub Pages static build",
+  "cardText": "鲜血宝石弹幕\n1\n4\n鲜血宝石弹幕\n在本局对战中，在酒馆刷新后，使其中的随从获得+2/+2的鲜血宝石。\n拖到战场或点击施放",
+  "cast": [
+    1,
+    1,
+    1
+  ],
+  "shop": [
+    {
+      "definitionId": "BG34_683",
+      "attack": 5,
+      "health": 7
+    },
+    {
+      "definitionId": "BG34_683",
+      "attack": 5,
+      "health": 7
+    },
+    {
+      "definitionId": "BG34_683",
+      "attack": 5,
+      "health": 7
+    },
+    {
+      "definitionId": "BG34_683",
+      "attack": 5,
+      "health": 7
+    },
+    {
+      "definitionId": "BG34_683",
+      "attack": 5,
+      "health": 7
+    },
+    {
+      "definitionId": "BG34_683",
+      "attack": 5,
+      "health": 7
+    }
+  ],
+  "restored": true,
+  "pageErrors": 0
+}

@@ -1,3 +1,4 @@
+import { S15_BUTCHERING_ID, S15_BLOOD_GEM_BARRAGE_ID } from "./s15-rotation-v150.ts";
 import { hasV149Rules } from "./s15-rotation-v149.ts";
 import { S15_PROTOTYPE_BUILDER_ID, hasV148Rules } from "./s15-rotation-v148.ts";
 import { S15_REEF_EXPLORER_ID } from "./s15-rotation-v147.ts";
@@ -6659,11 +6660,9 @@ function applyRecruitBloodGemPulse(
     triggerRecruitBloodGemObservers(state, player, target, trace);
     for (const component of timewarpSources(target, "bloodGemBarrage")) {
       for (let count = 0; count < (component.golden ? 2 : 1); count += 1) {
-        const definition = TAVERN_SPELL_DEFINITIONS.find((spell) => spell.effect === "bloodGemBarrage");
-        if (definition) {
-          applyTavernSpellEffect(state, player, createTavernSpell(state, definition), definition, undefined);
-          recordRecruitTavernSpellCast(state, player, definition.id);
-        }
+        const definition = getTavernSpellDefinition(tavernSpellIdForRoster("tavern-spell-blood-gem-barrage",state.contentVersion));
+        applyTavernSpellEffect(state, player, createTavernSpell(state, definition), definition, undefined);
+        recordRecruitTavernSpellCast(state, player, definition.id);
       }
     }
   }
@@ -19197,13 +19196,15 @@ function applyTavernSpellEffect(
       }
       break;
     }
-    case "bloodGemBarrage":
+    case "bloodGemBarrage": {
+      const printedExtra = definition.id === S15_BLOOD_GEM_BARRAGE_ID ? 1 : 0;
       player.tavernBloodGemBarrageCount += 1;
       player.tavernBloodGemBarrageAttack +=
-        recruitTavernSpellBuffBonus(player).attack;
+        recruitTavernSpellBuffBonus(player).attack + printedExtra;
       player.tavernBloodGemBarrageHealth +=
-        recruitTavernSpellBuffBonus(player).health;
+        recruitTavernSpellBuffBonus(player).health + printedExtra;
       break;
+    }
     case "cloneHorn": {
       const original = drawMatchingFromPool(
         state,
@@ -19469,7 +19470,7 @@ function applyTavernSpellEffect(
           target.instanceId,
         );
         if (destroyed) {
-          const attack = 5 + bonusAtCast.attack;
+          const attack = (definition.id === S15_BUTCHERING_ID ? 8 : 5) + bonusAtCast.attack;
           const health = bonusAtCast.health;
           player.undeadArmyAttackBonus += attack;
           player.undeadArmyHealthBonus += health;
@@ -35124,7 +35125,9 @@ function resolveCombatCastTavernSpell(
   effect: CastTavernSpellEffect,
   triggerLabel: string,
 ): void {
-  const definition = getTavernSpellDefinition(effect.definitionId);
+  const id = effect.definitionId === "tavern-spell-blood-gem-barrage"
+    ? tavernSpellIdForRoster(effect.definitionId,context.state.contentVersion) : effect.definitionId;
+  const definition = getTavernSpellDefinition(id);
   const printedRepetitions =
     component.golden && effect.goldenMode === "repeat" ? 2 : 1;
   const repetitions =
@@ -35175,9 +35178,10 @@ function resolveCombatCastTavernSpell(
     if (definition.effect === "bloodGemBarrage") {
       const persistent = persistentCombatOwner(context, ownerId);
       if (persistent) {
+        const printedExtra = definition.id === S15_BLOOD_GEM_BARRAGE_ID ? 1 : 0;
         persistent.tavernBloodGemBarrageCount += 1;
-        persistent.tavernBloodGemBarrageAttack += attackBonus;
-        persistent.tavernBloodGemBarrageHealth += healthBonus;
+        persistent.tavernBloodGemBarrageAttack += attackBonus + printedExtra;
+        persistent.tavernBloodGemBarrageHealth += healthBonus + printedExtra;
       }
     }
     if (!pulses) {

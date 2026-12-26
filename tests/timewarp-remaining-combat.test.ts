@@ -1,3 +1,4 @@
+import { S15_V150_ROSTER_VERSION } from "../lib/game/s15-rotation-v150.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getMinionDefinition } from "../lib/game/content.ts";
@@ -29,8 +30,8 @@ function inert(instanceId: string, overrides: Partial<BoardMinionInstance> = {})
   return minion("annihilan-battlemaster", instanceId, { attack: 0, health: 1_000_000, taunt: false, divineShield: false, reborn: false, ...overrides });
 }
 
-function setup(seed = 0x9900): GameState {
-  const state = createGame(seed);
+function setup(seed = 0x9900, version?: typeof S15_V150_ROSTER_VERSION): GameState {
+  const state = createGame(seed,undefined,undefined,version);
   state.lobbySystemsEnabled = false;
   state.pendingInteraction = null;
   state.activeTribes = ["beast", "undead", "mech", "dragon", "naga"];
@@ -561,4 +562,13 @@ test("stage3 real ghost Bodyguard grants combat Shield without persistent mirror
   assert.deepEqual(grants.map(r=>[r.seat,r.sourceId,r.targetId,r.keyword,r.originalRecipient,r.ghost,r.retentionMultiplier]),
     [[ghost.id,"ghost-bodyguard","ghost-ally","divineShield",true,true,0]]);
   assert.equal(next.players[3].board.find(c=>c.instanceId==="ghost-ally")?.divineShield,false);
+});
+
+test("v150 Timewarp Cowboy combat Barrages add one current print packet per actual cast",()=>{
+  const state=setup(0x9900,S15_V150_ROSTER_VERSION);
+  human(state).board=[minion("BG34_Giant_102","charlga",{attack:1,health:1,taunt:true,windfury:false}),minion("BG34_Giant_105","cowboy",{golden:true,attack:0,health:1_000_000})];
+  const next=gameReducer(state,{type:"END_TURN"});
+  assert.equal(battle(next).events.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="cowboy"&&e.cardName==="鲜血宝石弹幕").length,4);
+  assert.deepEqual([human(next).tavernBloodGemBarrageCount,human(next).tavernBloodGemBarrageAttack,human(next).tavernBloodGemBarrageHealth],[4,4,4]);
+  assert.equal(next.players[1].tavernBloodGemBarrageCount,0);
 });

@@ -1,0 +1,28 @@
+{
+  "protocol": "v150-generated-only-spells-native-smoke-v1",
+  "baselineCommit": "1f439de21d0064cb91e47748172dcf0e49609cd0",
+  "baselineEngineSha256": "a8d7c9aa6afa314ad0569c17d0830f80f35fbc5fdfdaeeb1a696c8a52c3ffd87",
+  "poolHash": "b25c04e5b7391a1f97f3ee962cb57f4aa56e1009c82b2ac8a777b1ece1251812",
+  "range": {
+    "startSeed": 102830001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102831001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "7cc3d82cddb03a478e860e014d35d7c327f143a9bc17807b8a61839eb3856cb1",
+    "lib/game/engine.ts": "732ceac55fc588bfbcd1a7f173e2fdc253cdd1650851fabb8fe31c7336027390",
+    "lib/game/save.ts": "e37495359ad0c9084b8c17ba303a049ce204f66348bbbc991df3ffc5a30ff481",
+    "lib/game/tavern-spells.ts": "e2dd42498712fe25592140801fe11fd4eac2490e613a956e85436c9cb412c022",
+    "lib/game/s15-rotation-v149.ts": "452cddec6fb9d2f29cdef3de670c2291c602a72a6ebfdbedb3420cbaa0a14aa8",
+    "lib/game/s15-rotation-v150.ts": "52eba3f90e8d0dee3cfb2494624820cc37de1d39d2e20eb584e72d0bd328d502",
+    "scripts/smoke-s15-v150.ts": "510c57a04641479bd54090fc48a45e3d7e4b9d5a84047c16ac2522ea458eee4e",
+    "tests/frostlamp-season.test.ts": "ffda1a7e2509dfc754904f8c771275c2605385786fd2bd59484c3a37cb37e0d9",
+    "tests/timewarp-remaining-recruit.test.ts": "4fac30f7249d827754f9e9e0ccfbe67bedec1d5cbc73dfe90875b95f35ceea00",
+    "tests/timewarp-remaining-combat.test.ts": "b705c04211f196507300c6f0d716bde0237a6a1f588a0cf57e5e920311a73958"
+  },
+  "scope": "Seven actual AI seats; unique held physical entity IDs of current generated-only prints, no old print or pool/shop/purchase exposure, observer/plain exact phase parity. Separate exact prior-v149 trajectories. Permanently retire ranges before launch; no AI promotion."
+}

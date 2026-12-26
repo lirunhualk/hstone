@@ -1,3 +1,4 @@
+import { S15_V150_ROSTER_VERSION, S15_BUTCHERING_ID, S15_BLOOD_GEM_BARRAGE_ID } from "../lib/game/s15-rotation-v150.ts";
 import { S15_V149_ROSTER_VERSION, S15_V149_RETIRED_TAVERN_SPELL_IDS } from "../lib/game/s15-rotation-v149.ts";
 import { S15_V148_ROSTER_VERSION, S15_PROTOTYPE_BUILDER_ID } from "../lib/game/s15-rotation-v148.ts";
 import { S15_V147_ROSTER_VERSION, S15_REEF_EXPLORER_ID } from "../lib/game/s15-rotation-v147.ts";
@@ -628,7 +629,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V149_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V150_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -9894,4 +9895,68 @@ test("v149 retired Slaughter remains a real Avenge reward and targeted Undead sp
   s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,targetInstanceId:source.instanceId});
   assert.ok(!s.players[0].board.some(c=>c.instanceId===source.instanceId));
   assert.ok(s.players[0].undeadArmyAttackBonus>=before+5);assert.ok(!Object.hasOwn(s.spellPool,"tavern-spell-slaughter"));
+});
+
+test("v150 generates the current Blood Gem Barrage print without adding it to the pool; one cast retains a single pulse with the +1/+1 printed delta",()=>{
+  for(const version of [S15_V149_ROSTER_VERSION,S15_V150_ROSTER_VERSION] as const){
+    let s=eligibleRotationState("BG34_683",version);
+    s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+    s=engineerAdd(s,"BG34_683");
+    const current=version===S15_V150_ROSTER_VERSION;
+    const card=s.players[0].hand.find(c=>c.definitionId===(current?S15_BLOOD_GEM_BARRAGE_ID:"tavern-spell-blood-gem-barrage"));
+    assert.ok(card&&card.kind==="tavernSpell");assert.equal(card.tier,current?4:3);assert.equal(card.cost,1);
+    s=restoreSave(s);
+    const p=s.players[0];p.bloodGemAttack=4;p.bloodGemHealth=6;p.gold=20;
+    const old=[p.tavernBloodGemBarrageCount,p.tavernBloodGemBarrageAttack,p.tavernBloodGemBarrageHealth];
+    s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId});
+    const actor=s.players[0];
+    assert.deepEqual([actor.tavernBloodGemBarrageCount,actor.tavernBloodGemBarrageAttack,actor.tavernBloodGemBarrageHealth],
+      [old[0]+1,old[1]+Number(current),old[2]+Number(current)]);
+    s=restoreSave(s);s=gameReducer(s,{type:"REFRESH_SHOP"});
+    assert.ok(s.players[0].shop.every(c=>(c.bloodGemAttack??0)>=4+Number(current)&&(c.bloodGemHealth??0)>=6+Number(current)));
+    assert.ok(!Object.hasOwn(s.spellPool,S15_BLOOD_GEM_BARRAGE_ID)&&!Object.hasOwn(s.spellPool,"tavern-spell-blood-gem-barrage"));
+  }
+});
+test("v150 actual Avenge generates current Butchering and grants +8 army attack; v149 remains +5",()=>{
+  for(const version of [S15_V149_ROSTER_VERSION,S15_V150_ROSTER_VERSION] as const){
+    let s=eligibleRotationState("BG32_324",version);
+    s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+    s=engineerAdd(s,"BG32_324");s=engineerAdd(s,"BG_LOE_077");
+    const p=s.players[0],source=host136(s,"BG32_324"),filler=host136(s,"BG_LOE_077");
+    source.attack=1;source.health=100;filler.attack=1;filler.health=1;filler.taunt=true;
+    p.board=[filler,...Array.from({length:2},(_,i)=>({...structuredClone(filler),instanceId:`v150-avenge-victim-${i}`,poolCopies:0})),source];
+    s.players[1].board=[{...structuredClone(filler),instanceId:"v150-enemy",poolCopies:0,attack:5,health:50,taunt:false}];
+    prepareTravelFight(s,5,50);p.gold=0;s=gameReducer(s,{type:"END_TURN"});
+    const current=version===S15_V150_ROSTER_VERSION;
+    const card=s.players[0].hand.find(c=>c.definitionId===(current?S15_BUTCHERING_ID:"tavern-spell-slaughter"));
+    assert.ok(card&&card.kind==="tavernSpell");assert.equal(card.cost,current?3:2);assert.equal(card.tier,5);
+    s=gameReducer(s,{type:"CONTINUE"});s=restoreSave(s);
+    const before=s.players[0].undeadArmyAttackBonus;
+    s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:card.instanceId,targetInstanceId:source.instanceId});
+    assert.ok(!s.players[0].board.some(c=>c.instanceId===source.instanceId));
+    assert.equal(s.players[0].undeadArmyAttackBonus,before+(current?8:5));
+    assert.ok(!Object.hasOwn(s.spellPool,S15_BUTCHERING_ID)&&!Object.hasOwn(s.spellPool,"tavern-spell-slaughter"));
+    restoreSave(s);
+  }
+});
+
+test("v150 generated-only prints cannot become ordinary offers or cross historical save boundaries",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x54b00,undefined,season,S15_V149_ROSTER_VERSION);
+    const current=createGame(0x54b00,undefined,season,S15_V150_ROSTER_VERSION);
+    assert.deepEqual(old.pool,current.pool);assert.deepEqual(old.spellPool,current.spellPool);
+    restoreSave(old);restoreSave(current);
+    for(const [legacy,updated] of [["tavern-spell-slaughter",S15_BUTCHERING_ID],["tavern-spell-blood-gem-barrage",S15_BLOOD_GEM_BARRAGE_ID]]){
+      for(const [state,id] of [[old,updated],[current,legacy]] as const){
+        const forged=structuredClone(state),d=getTavernSpellDefinition(id);
+        forged.players[0].hand.push({kind:"tavernSpell",instanceId:"forged-wrong-print",definitionId:id,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target});
+        assert.equal(normalizePersistedGameState(forged),null);
+      }
+      const d=getTavernSpellDefinition(updated),forged=structuredClone(current);
+      forged.spellPool[updated]=1;assert.equal(normalizePersistedGameState(forged),null);
+      delete forged.spellPool[updated];
+      forged.players[0].spellShop={kind:"tavernSpell",instanceId:"forged-v150-offer",definitionId:updated,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target};
+      assert.equal(normalizePersistedGameState(forged),null);
+    }
+  }
 });

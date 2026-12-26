@@ -1,3 +1,4 @@
+import { hasV150Rules, S15_V150_GENERATED_ONLY_PRINTS } from "./s15-rotation-v150.ts";
 import { hasV149Rules, isV149RetiredTavernSpell } from "./s15-rotation-v149.ts";
 import { S15_REEF_EXPLORER_ID, hasV147Rules } from "./s15-rotation-v147.ts";
 import { hasV146Rules, S15_MAW_CASTER_ID } from "./s15-rotation-v146.ts";
@@ -2701,6 +2702,14 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const eligibility = rosterRotationEligibility(value.contentVersion);
   const spellEligibility=tavernSpellRotationEligibility(value.contentVersion);
   const excluded = new Set([...eligibility.excluded,...spellEligibility.excluded]);
+  // Generated-only current prints are never ordinary offers; historical
+  // owned entities may only use the print belonging to their saved match.
+  for(const row of S15_V150_GENERATED_ONLY_PRINTS)excluded.add(hasV150Rules(value.contentVersion)?row.oldId:row.newId);
+  const generatedOnly=(id:unknown)=>S15_V150_GENERATED_ONLY_PRINTS.some(row=>row.newId===id);
+  if(isRecord(value.spellPool)&&Object.keys(value.spellPool).some(generatedOnly))return false;
+  if(Array.isArray(value.players)&&value.players.some(who=>isRecord(who)&&
+    [who.spellShop,...(Array.isArray(who.additionalSpellShop)?who.additionalSpellShop:[])]
+      .some(offer=>isRecord(offer)&&generatedOnly(offer.definitionId))))return false;
   const poolExcluded = new Set(eligibility.poolExcluded);
   if (isRecord(pool) && Object.keys(pool).some((id) => poolExcluded.has(id))) return false;
   if ((value.contentVersion === S15_V130_ROSTER_VERSION || (value.contentVersion === S15_V131_ROSTER_VERSION || (value.contentVersion === S15_V132_ROSTER_VERSION || (value.contentVersion === S15_V133_ROSTER_VERSION || (value.contentVersion === S15_V134_ROSTER_VERSION || (value.contentVersion === S15_V135_ROSTER_VERSION || (value.contentVersion === S15_V136_ROSTER_VERSION || (value.contentVersion === S15_V137_ROSTER_VERSION || (value.contentVersion === S15_V138_ROSTER_VERSION || (value.contentVersion === S15_V139_ROSTER_VERSION || (value.contentVersion === S15_V140_ROSTER_VERSION || (value.contentVersion === S15_V141_ROSTER_VERSION || (value.contentVersion === S15_V142_ROSTER_VERSION || hasV143Rules(value.contentVersion)))))))))))))) && isRecord(pool) &&
