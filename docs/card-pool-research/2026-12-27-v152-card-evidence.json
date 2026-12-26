@@ -1,0 +1,108 @@
+{
+  "enUS": {
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "id": "BG37_400",
+        "dbfId": 136159,
+        "name": "Patron Gatherer",
+        "text": "[x]<b>Mission:</b> Fill your warband\nto give your minions\n+2/+1 permanently.",
+        "techLevel": 1,
+        "attack": 2,
+        "health": 3,
+        "mechanics": [
+          "BACON_MISSION",
+          "TRIGGER_VISUAL"
+        ],
+        "battlegroundsPremiumDbfId": 136160,
+        "isBattlegroundsPoolMinion": true,
+        "isBattlegroundsDuosOnly": null,
+        "race": null,
+        "races": null
+      },
+      {
+        "id": "BG37_400_G",
+        "dbfId": 136160,
+        "name": "Patron Gatherer",
+        "text": "[x]<b>Mission:</b> Fill your warband\nto give your minions\n+4/+2 permanently.",
+        "techLevel": 1,
+        "attack": 4,
+        "health": 6,
+        "mechanics": [
+          "BACON_MISSION",
+          "TRIGGER_VISUAL"
+        ],
+        "battlegroundsPremiumDbfId": null,
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsDuosOnly": null,
+        "race": null,
+        "races": null
+      }
+    ]
+  },
+  "zhCN": {
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "id": "BG37_400",
+        "dbfId": 136159,
+        "name": "聚集的奴隶主",
+        "text": "<b>使命：</b>填满你的战队，即可使你的随从永久获得+2/+1。",
+        "techLevel": 1,
+        "attack": 2,
+        "health": 3,
+        "mechanics": [
+          "BACON_MISSION",
+          "TRIGGER_VISUAL"
+        ],
+        "battlegroundsPremiumDbfId": 136160,
+        "isBattlegroundsPoolMinion": true,
+        "isBattlegroundsDuosOnly": null,
+        "race": null,
+        "races": null
+      },
+      {
+        "id": "BG37_400_G",
+        "dbfId": 136160,
+        "name": "聚集的奴隶主",
+        "text": "<b>使命：</b>填满你的战队，即可使你的随从永久获得+4/+2。",
+        "techLevel": 1,
+        "attack": 4,
+        "health": 6,
+        "mechanics": [
+          "BACON_MISSION",
+          "TRIGGER_VISUAL"
+        ],
+        "battlegroundsPremiumDbfId": null,
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsDuosOnly": null,
+        "race": null,
+        "races": null
+      }
+    ]
+  },
+  "xml": {
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "normal": {
+      "cardId": "BG37_400",
+      "ATK": 2,
+      "HEALTH": 3,
+      "TECH_LEVEL": 1,
+      "IS_BACON_POOL_MINION": 1,
+      "BACON_MISSION": 1,
+      "TAG_SCRIPT_DATA_NUM_1": 1,
+      "TAG_SCRIPT_DATA_NUM_2": 2
+    },
+    "golden": {
+      "cardId": "BG37_400_G",
+      "ATK": 4,
+      "HEALTH": 6,
+      "TECH_LEVEL": 1,
+      "BACON_MISSION": 1,
+      "TAG_SCRIPT_DATA_NUM_1": 1,
+      "TAG_SCRIPT_DATA_NUM_2": 4
+    }
+  },
+  "official": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "fixedBuild": 260747
+}

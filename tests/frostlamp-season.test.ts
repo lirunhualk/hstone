@@ -1,3 +1,4 @@
+import { S15_V152_ROSTER_VERSION, S15_PATRON_GATHERER_ID } from "../lib/game/s15-rotation-v152.ts";
 import { S15_V151_ROSTER_VERSION, S15_V151_RETIRED_MINION_IDS } from "../lib/game/s15-rotation-v151.ts";
 import { S15_V150_ROSTER_VERSION, S15_BUTCHERING_ID, S15_BLOOD_GEM_BARRAGE_ID } from "../lib/game/s15-rotation-v150.ts";
 import { S15_V149_ROSTER_VERSION, S15_V149_RETIRED_TAVERN_SPELL_IDS } from "../lib/game/s15-rotation-v149.ts";
@@ -630,7 +631,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V151_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V152_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -9993,4 +9994,109 @@ test("v151 refuses historical owned retired minions but their exact v150 saves r
     assert.ok(refreshed.players[0].shop.length>0&&!refreshed.players[0].shop.some(c=>S15_V151_RETIRED_MINION_IDS.some(retired=>retired===c.definitionId)));
     restoreSave(refreshed);
   }
+});
+
+function patronFixture(copies=1):GameState{
+  let s=eligibleRotationState(S15_PATRON_GATHERER_ID,S15_V152_ROSTER_VERSION);
+  const p=s.players[0];p.heroPowerId=null;p.trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_PATRON_GATHERER_ID,copies);
+  s=engineerAdd(s,"BG_LOE_077");
+  return s;
+}
+function patronFillSlots(s:GameState,total:number):GameState{
+  for(const id of ["BG24_018","BG26_ICC_901","BG28_551","BGS_131","BG35_883"]){
+    if(s.players[0].board.length>=total)break;
+    if(!s.players[0].board.some(c=>c.definitionId===id))s=engineerAdd(s,id);
+  }
+  assert.equal(s.players[0].board.length,total);return s;
+}
+test("v152 Patron Gatherer printed normal/golden, single new tier-one neutral and old-version save exclusion",()=>{
+  const d=getMinionDefinition(S15_PATRON_GATHERER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.mission],
+    ["BG37_400","BG37_400_G","聚集的奴隶主",1,2,3,[],{kind:"fillWarbandPermanentBuff",attack:2,health:1,goldenMode:"doubleAmount"}]);
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x54a00,undefined,season,S15_V151_ROSTER_VERSION),now=createGame(0x54a00,undefined,season,S15_V152_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_PATRON_GATHERER_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);assert.ok(now.pool[S15_PATRON_GATHERER_ID]>0);restoreSave(old);restoreSave(now);
+    old.pool[S15_PATRON_GATHERER_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+test("v152 actual seventh body completes each Patron Mission once; ordinary/golden, hand excluded, refill and save retain flag",()=>{
+  for(const count of [1,3]){
+    let s=patronFillSlots(patronFixture(count),6);
+    const before=s.players[0].board.map(c=>[c.instanceId,c.attack,c.health]);
+    assert.equal(host136(s,S15_PATRON_GATHERER_ID).effectCounters?.missionCompleted??0,0);
+    s=buyCopies(s,"BG_LOE_077");const held=s.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId==="BG_LOE_077");assert.ok(held?.kind==="minion");
+    const heldStats=[held.attack,held.health];assert.equal(host136(s,S15_PATRON_GATHERER_ID).effectCounters?.missionCompleted??0,0);
+    s=playMinion(s,"BG_LOE_077"); const scale=count===3?2:1;
+    assert.equal(s.players[0].board.length,7);assert.equal(host136(s,S15_PATRON_GATHERER_ID).effectCounters?.missionCompleted,1);
+    assert.match(host136(s,S15_PATRON_GATHERER_ID).description,/使命已完成/u);
+    for(const [id,a,h] of before){const c=s.players[0].board.find(c=>c.instanceId===id)!;assert.deepEqual([c.attack,c.health],[Number(a)+2*scale,Number(h)+scale]);}
+    const seventh=s.players[0].board.find(c=>c.instanceId===held.instanceId)!;assert.deepEqual([seventh.attack,seventh.health],[heldStats[0]+2*scale,heldStats[1]+scale]);
+    s=restoreSave(s);const patron=host136(s,S15_PATRON_GATHERER_ID),stats=[patron.attack,patron.health];
+    s=gameReducer(s,{type:"SELL_MINION",boardIndex:6});s=engineerAdd(s,"BG_LOE_077");
+    assert.deepEqual([host136(s,S15_PATRON_GATHERER_ID).attack,host136(s,S15_PATRON_GATHERER_ID).health],stats);
+  }
+});
+test("v152 two completed-copy purchases create a true new Golden Mission and not a repeated reward from the old entity",()=>{
+  let s=patronFillSlots(patronFixture(),6);s=engineerAdd(s,"BG_LOE_077");
+  const source=host136(s,S15_PATRON_GATHERER_ID);assert.equal(source.effectCounters?.missionCompleted,1);
+  const other=s.players[0].board[1],before=[other.attack,other.health];
+  s=buyCopies(s,S15_PATRON_GATHERER_ID,2);
+  const gold=s.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===S15_PATRON_GATHERER_ID);
+  assert.ok(gold?.kind==="minion"&&gold.golden);assert.notEqual(gold.instanceId,source.instanceId);assert.equal(gold.effectCounters?.missionCompleted??0,0);
+  assert.equal(s.players[0].board.length,6);s=playMinion(s,S15_PATRON_GATHERER_ID);
+  const after=s.players[0].board.find(c=>c.instanceId===other.instanceId)!;assert.deepEqual([after.attack,after.health],[before[0]+4,before[1]+2]);
+  assert.equal(host136(s,S15_PATRON_GATHERER_ID).effectCounters?.missionCompleted,1);restoreSave(s);
+});
+function patronCombatFixture(copies=1):GameState{
+  let s=patronFixture(copies);s=engineerAdd(s,"s15-BG26_800");s=engineerAdd(s,"BG24_715");
+  s.players[1].board=[s.players[0].board.pop()!];s=patronFillSlots(s,6);
+  const p=s.players[0],source=host136(s,S15_PATRON_GATHERER_ID),cat=host136(s,"s15-BG26_800");
+  // Six actual bodies. The two-token beast attacks first and fills from 5 to 7.
+  for(const c of p.board){c.attack=1;c.health=50;}
+  source.attack=5;source.health=100;cat.attack=1;cat.health=1;cat.taunt=true;
+  p.board=[cat,...p.board.filter(c=>c!==cat)];prepareTravelFight(s,5,150);p.gold=0;
+  return s;
+}
+test("v152 native combat summons fill six-to-seven, buff both tokens and only surviving original physical recipients permanently",()=>{
+  for(const count of [1,3]){
+    let s=patronCombatFixture(count);const p=s.players[0],source=host136(s,S15_PATRON_GATHERER_ID),cat=host136(s,"s15-BG26_800");
+    const old=p.board.map(c=>({id:c.instanceId,a:c.attack,h:c.health}));
+    s=gameReducer(s,{type:"END_TURN"});const ev=s.lastBattle!.events;
+    const summons=ev.filter(e=>e.type==="summon"&&e.actorInstanceId===cat.instanceId);assert.equal(summons.length,2);
+    const trigger=ev.filter(e=>e.type==="trigger"&&e.actorInstanceId===source.instanceId&&e.message.includes("使命已完成"));assert.equal(trigger.length,1);assert.ok(trigger[0].index>summons[1].index);
+    const buffs=ev.filter(e=>e.type==="buff"&&e.actorInstanceId===source.instanceId);assert.equal(buffs.length,7);
+    const scale=count===3?2:1;assert.ok(buffs.every(e=>e.attackDelta===2*scale&&e.healthDelta===scale));
+    assert.equal(buffs.filter(e=>e.retained).length,5);assert.equal(buffs.filter(e=>!e.retained).length,2);
+    for(const oldCard of old){const c=s.players[0].board.find(c=>c.instanceId===oldCard.id)!;const realized=oldCard.id===cat.instanceId?0:scale;assert.deepEqual([c.attack,c.health],[oldCard.a+2*realized,oldCard.h+realized]);}
+    assert.equal(host136(s,S15_PATRON_GATHERER_ID).effectCounters?.missionCompleted,1);restoreSave(s);
+  }
+});
+
+test("v152 each separate living Patron completes independently and rejects invalid saved mission flags",()=>{
+  let s=patronFixture();s=engineerAdd(s,S15_PATRON_GATHERER_ID);
+  s=patronFillSlots(s,6);const first=s.players[0].board[0],later=s.players[0].board[1];
+  const before=s.players[0].board.map(c=>({id:c.instanceId,a:c.attack,h:c.health}));
+  s=engineerAdd(s,"BG_LOE_077");assert.equal(s.players[0].board.filter(c=>c.definitionId===S15_PATRON_GATHERER_ID&&c.effectCounters?.missionCompleted===1).length,2);
+  for(const row of before){const c=s.players[0].board.find(c=>c.instanceId===row.id)!;assert.deepEqual([c.attack,c.health],[row.a+4,row.h+2]);}
+  restoreSave(s);
+  const bad=structuredClone(s);bad.players[0].board.find(c=>c.instanceId===first.instanceId)!.effectCounters={missionCompleted:2};assert.equal(normalizePersistedGameState(bad),null);
+  const wrong=structuredClone(s);wrong.players[0].board.find(c=>c.instanceId===later.instanceId)!.effectCounters={missionCompleted:1};assert.equal(normalizePersistedGameState(wrong),null);
+});
+test("v152 ghost may complete its combat copy but cannot write mission state or attributes back",()=>{
+  let s=patronCombatFixture();const ghost=s.players[3],human=s.players[0];
+  const source=host136(s,S15_PATRON_GATHERER_ID),sourceId=source.instanceId;
+  ghost.board=human.board;human.board=[];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  const enemy=s.players[1].board[0];for(const p of s.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+    if(p.board.length===0)p.board=[{...structuredClone(enemy),instanceId:`v152-ghost-enemy-${p.id}`,attack:5,health:150,poolCopies:0}];
+  }
+  const before=JSON.stringify(ghost.board);s=gameReducer(s,{type:"END_TURN"});
+  const battle=s.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);assert.ok(battle);
+  assert.equal(battle.events.filter(e=>e.type==="trigger"&&e.actorInstanceId===sourceId&&e.message.includes("使命已完成")).length,1);
+  assert.equal(battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===sourceId&&e.retained).length,0);
+  assert.equal(JSON.stringify(s.players[3].board),before);
 });

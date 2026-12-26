@@ -1,3 +1,4 @@
+import { S15_PATRON_GATHERER_ID, hasV152Rules } from "./s15-rotation-v152.ts";
 import { S15_BUTCHERING_ID, S15_BLOOD_GEM_BARRAGE_ID } from "./s15-rotation-v150.ts";
 import { hasV149Rules } from "./s15-rotation-v149.ts";
 import { S15_PROTOTYPE_BUILDER_ID, hasV148Rules } from "./s15-rotation-v148.ts";
@@ -8470,7 +8471,12 @@ export interface AiReefExplorerReceipt {
   options:Array<{id:string;definitionId:string;tribes:Tribe[];tier:MinionTier}>;
   selectedId:string; retainedInHand:boolean;
 }
+export interface AiPatronMissionReceipt {
+  sourceId:string;golden:boolean;printedAttack:number;printedHealth:number;
+  targets:Array<{instanceId:string;definitionId:string;attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number}>;
+}
 type AiRecruitFlowTracker = {
+  patronMissions?:AiPatronMissionReceipt[];
   mawCasterSacrifices?:AiMawCasterReceipt[];
   reefExplorerDiscoveries?:AiReefExplorerReceipt[];
   ossifierPulses?:AiOssifierPulse[];
@@ -11340,11 +11346,33 @@ function applyRecruitEffects(
   }
 }
 
+/** Fill means a real seventh living body, not a blocked summon or a hand/shop card. */
+function completeRecruitFillWarbandMissions(state:GameState,player:PlayerState):void {
+  if(!hasV152Rules(state.contentVersion)||player.board.filter(c=>c.health>0).length!==MAX_BOARD_SIZE)return;
+  for(const source of [...player.board]){
+    if(source.definitionId!==S15_PATRON_GATHERER_ID||source.health<=0||!player.board.includes(source)||effectCounter(source,MISSION_COMPLETED_COUNTER,0)===1)continue;
+    const mission=getMinionDefinition(source.definitionId).mission;
+    if(mission?.kind!=="fillWarbandPermanentBuff")continue;
+    // Mark before gains; downstream observers can cause nested effects.
+    setEffectCounter(source,MISSION_COMPLETED_COUNTER,1);
+    refreshDynamicMinionDescription(source,player);
+    const scale=source.golden?2:1,targets=player.board.filter(c=>c.health>0);
+    const tracker=aiRecruitFlowTrackers.get(state);
+    const before=tracker?.player===player?targets.map(c=>({instanceId:c.instanceId,definitionId:c.definitionId,attackBefore:c.attack,healthBefore:c.health})):undefined;
+    buffMinions(targets,mission.attack*scale,mission.health*scale,player.board,player);
+    if(before&&tracker){
+      (tracker.patronMissions??=[]).push({sourceId:source.instanceId,golden:source.golden,printedAttack:mission.attack*scale,printedHealth:mission.health*scale,
+        targets:before.map((row,i)=>({...row,attackAfter:targets[i].attack,healthAfter:targets[i].health}))});
+    }
+  }
+}
+
 function applyRecruitSummonTriggers(
   state: GameState,
   player: PlayerState,
   summoned: MinionInstance,
 ): void {
+  completeRecruitFillWarbandMissions(state,player);
   observeTimewarpRecruitSummon(state, player, summoned);
   if (summoned.kind === "minion") {
     reconcileWhereverMinion(
@@ -13420,6 +13448,7 @@ function retainUnfinishedMissionProgress(
     case "dealDamageGetTavernSpell": counter = PARROT_DAMAGE_COUNTER; break;
     case "dealDamageGetGeneratedSpell": counter = GREYMIST_DAMAGE_COUNTER; break;
     case "endTurnAttackMaxGold":
+    case "fillWarbandPermanentBuff":
     case "surviveCombatTripleReward": return; // Binary conditions; no partial counter.
   }
   const progress = Math.max(0, ...consumed
@@ -20636,6 +20665,15 @@ function baseMinionScore(
     // A healthy player may realize several future recruit turns; near lethal
     // the premium is intentionally smaller. Completed missions score no reward.
     score += mission.amount * (minion.golden ? 2 : 1) * (player.health + player.armor >= 18 ? 5 : 1);
+  }
+  if(purpose==="card"&&minion.definitionId===S15_PATRON_GATHERER_ID&&effectCounter(minion,MISSION_COMPLETED_COUNTER,0)!==1){
+    // A finite one-time bonus. Count only visible bodies that can fill spaces;
+    // do not estimate repeated completions or hidden draws. Never value a
+    // completed physical source again until it actually triples.
+    const heldMinions=player.hand.filter(c=>c.kind==="minion"&&c.instanceId!==minion.instanceId).length;
+    const livingOthers=player.board.filter(c=>c.health>0&&c.instanceId!==minion.instanceId).length;
+    const ready=Math.min(MAX_BOARD_SIZE,livingOthers+1+heldMinions);
+    score+=Math.min(10,Math.max(0,ready-3)*2.0)*(minion.golden?2:1);
   }
   const survivalMission = pendingSurvivalMission(minion);
   if (purpose === "card" && survivalMission && !minion.taunt && player.hand.length < MAX_HAND_SIZE &&
@@ -33081,6 +33119,30 @@ function resolveCombatSummonEffect(
   }
 }
 
+/** The combat snapshot must actually fill. Only the same original physical
+ * owner receives the persisted mission flag; combat-only tokens and ghosts
+ * can receive combat attributes but cannot write into the saved warband. */
+function completeCombatFillWarbandMissions(context:CombatContext,ownerId:PlayerId):void {
+  if(!hasV152Rules(context.state.contentVersion))return;
+  const board=context.boards[ownerId];
+  if(board.filter(c=>c.health>0).length!==MAX_BOARD_SIZE)return;
+  for(const source of [...board]){
+    if(source.definitionId!==S15_PATRON_GATHERER_ID||source.health<=0||!board.includes(source)||effectCounter(source,MISSION_COMPLETED_COUNTER,0)===1)continue;
+    const mission=getMinionDefinition(source.definitionId).mission;
+    if(mission?.kind!=="fillWarbandPermanentBuff")continue;
+    setEffectCounter(source,MISSION_COMPLETED_COUNTER,1);
+    const owner=persistentCombatOwner(context,ownerId);
+    const persistent=owner&&context.originalCombatMinionIds[ownerId].has(source.instanceId)?findCombatWritebackMinion(context,owner,ownerId,source.instanceId):undefined;
+    if(persistent?.definitionId===source.definitionId){
+      setEffectCounter(persistent,MISSION_COMPLETED_COUNTER,1);refreshDynamicMinionDescription(persistent,owner);
+    }
+    refreshDynamicMinionDescription(source,owner);
+    pushBattleEvent(context.events,{type:"trigger",actorPlayerId:ownerId,actorInstanceId:source.instanceId,actorMinion:cloneMinion(source),message:`${source.name}填满战队，使命已完成。`});
+    const scale=source.golden?2:1;
+    for(const target of [...board].filter(c=>c.health>0))pushTimewarpCombatBuff(context,ownerId,source,target,mission.attack*scale,mission.health*scale,true);
+  }
+}
+
 function insertCombatMinion(
   context: CombatContext,
   ownerId: PlayerId,
@@ -33155,6 +33217,7 @@ function insertCombatMinion(
   for (const event of [...timewarpAfterSummon.events, ...auraEvents, ...afterSummon.events]) {
     pushBattleEvent(context.events, event);
   }
+  completeCombatFillWarbandMissions(context,ownerId);
   triggerCombatSummonTrinkets(context, ownerId, summoned);
   observeCombatAutomatonSummon(context, ownerId, summoned);
   if (summonReason === "reborn") observeTimewarpWarband(context, ownerId, "rebornWarband");
@@ -44023,6 +44086,7 @@ export interface AiRecruitFlowSnapshot {
   board:Array<{instanceId:string;definitionId:string;golden:boolean;stats:number;recurring:boolean}>;
 }
 export interface AiRecruitFlowRow {
+  patronMissions?:AiPatronMissionReceipt[];
   mawCasterSacrifices?:AiMawCasterReceipt[];
   reefExplorerDiscoveries?:AiReefExplorerReceipt[];
   seat:PlayerId; profile:ReturnType<typeof getAiStrategyProfile>["id"]; round:number;
@@ -44116,7 +44180,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         const afterEndTurn=flowSnapshot(player);
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
-          goldSpend:{...tracked.gold},...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
+          goldSpend:{...tracked.gold},...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,
           ...(trackCheapPurchasePulses?{cheapPurchasePulses:tracked.cheapPurchasePulses}:{}),...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),

@@ -1,0 +1,27 @@
+{
+  "protocol": "v152-patron-gatherer-native-card-v1",
+  "baselineCommit": "0fbbcaaa3491e96b2b3e2432442222b40108b21c",
+  "baselineContentSha256": "927b2ac4842cd85baad41cecd05c5b2e06dd8a6fc60be0abc1707b64de0cb04c",
+  "baselineEngineSha256": "b765ac179bd851cdd291ff73e1de25dba734821165907a1d874d72cfeec85285",
+  "poolHash": "820dab248f59cc266a8a0d0df88f090f615c5b740ac0a48c96cd461a5cb39fd0",
+  "range": {
+    "startSeed": 102860001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102861001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "d913dff33a5f971148d65740dac0fe33c84d389064c30a8b90adcec2ff116f68",
+    "lib/game/engine.ts": "b85b78fa361b1edab34c882d98d63189362b52d7e37c917bb08107a9cea7cf70",
+    "lib/game/s15-rotation-v151.ts": "a324a0b373505bd9f7417cf211c4f2502800e3deeb0b27f99d0cc3d2174a2fa0",
+    "lib/game/s15-rotation-v152.ts": "cacbfc7953f496ea363fedb58d15e5e56b800cce8d21b6fcfe14311dd2db89f5",
+    "lib/game/save.ts": "914ee9a06bcfc45636051d69edf52a2d1fdbde58dec750877098da87fa09c3bb",
+    "lib/game/types.ts": "24a2d35842c73902b9e459857b46ab56c3a6922b3a73b8d0de1237ca2d0b6a8a",
+    "tests/frostlamp-season.test.ts": "42fa202fe84f14be5b65480648a278b55251b990bb553e0fc0201dc7452d8a5a",
+    "scripts/smoke-s15-v152.ts": "2f245227b69fc8823aab9a363e8f6a7c713433fe13a2e50f225fed595eed0057"
+  },
+  "scope": "Native exact seven AI actual purchase and recruit/combat physical mission receipts; excludes seat 0 and ghosts for counts. Combat ghosts must not retain. Actual complete phases equal ordinary state; mission state save normalizes. Exact independently seeded old deployed v151 phases and pool. No AI promotion or cross-pool comparisons. Both ranges consumed on launch."
+}

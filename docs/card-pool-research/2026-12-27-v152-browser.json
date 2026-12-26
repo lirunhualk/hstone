@@ -1,0 +1,76 @@
+{
+  "browser": "Chromium 158.0.8127.0 (@sparticuz/chromium 158.0.1, isolated temporary test dependency only)",
+  "build": "actual GitHub Pages static export with /hstone base path",
+  "assetRoutes": "stubbed art images for deterministic UI tests; verified actual normal and golden art origin HTTP 200 JPEG separately",
+  "scenarios": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v152",
+      "golden": false,
+      "boardSize": 7,
+      "permanentRecipients": 7,
+      "sourceStats": [
+        4,
+        4
+      ],
+      "completedVisible": true,
+      "reloadPreserved": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v152",
+      "golden": false,
+      "boardSize": 7,
+      "permanentRecipients": 7,
+      "sourceStats": [
+        4,
+        4
+      ],
+      "completedVisible": true,
+      "reloadPreserved": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v152",
+      "golden": true,
+      "boardSize": 7,
+      "permanentRecipients": 7,
+      "sourceStats": [
+        8,
+        8
+      ],
+      "completedVisible": true,
+      "reloadPreserved": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v152",
+      "golden": true,
+      "boardSize": 7,
+      "permanentRecipients": 7,
+      "sourceStats": [
+        8,
+        8
+      ],
+      "completedVisible": true,
+      "reloadPreserved": true,
+      "pageErrors": []
+    }
+  ],
+  "initialBrowserUnavailable": "system Chromium symlink target missing; Playwright CDN download unavailable; used public headless Chromium npm package outside repository"
+}

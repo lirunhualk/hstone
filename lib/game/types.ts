@@ -1309,6 +1309,7 @@ export interface MinionDefinition {
   /** A Mission is one-time per owned minion; a natural Triple resets completion and retains unfinished progress from v144. */
   mission?:
     | { kind: "endTurnAttackMaxGold"; minimumAttack: number; amount: number; goldenMode: "doubleAmount" }
+    | { kind: "fillWarbandPermanentBuff"; attack:number; health:number; goldenMode:"doubleAmount" }
     | { kind: "surviveCombatTripleReward"; count: number; goldenMode: "doubleCount" }
     | { kind: "buyCardsDiscover"; purchases: number; tier: MinionTier; count: number; goldenMode: "doubleCount" }
     | { kind: "friendlyDeathsUndeadAttack"; deaths: number; attack: number; goldenMode: "doubleAmount" }
