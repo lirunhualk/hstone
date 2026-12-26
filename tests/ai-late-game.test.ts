@@ -2079,3 +2079,51 @@ test("audited Bonus Keyword grants: two genuine targeted spells give one Taunt a
   const gains=rows.filter(r=>r.phase==="recruit"&&r.targetId===body.instanceId);
   assert.deepEqual(gains.map(r=>[r.origin,r.keyword,r.temporary]),[["spellcraft","taunt",false],["targeted-spell-trigger","venomous",true]]);
 });
+
+test("offline multi-strike lead protects baseline weak breaker, special bodies, defense and positioning",async()=>{
+  const {multiStrikeAdvanceIndex}=await import("../lib/game/ai-multistrike-order.ts");
+  // Controlled mechanics fixture: actual existing ordinary definitions with
+  // dynamically obtainable keyword flags, not an independent strength sample.
+  const bodies=Array.from({length:5},(_,i)=>minion("annihilan-battlemaster","strike-"+i,{attack:20-i*2,health:20,taunt:false}));
+  const right={...bodies[1],windfury:true,divineShield:true};
+  const own={board:[bodies[0],right,...bodies.slice(2)],tavernTier:6 as const,heroPowerId:null,trinketIds:[],nextCombatDoubleLeftmostAttack:[]};
+  const before=JSON.stringify(own);
+  assert.equal(multiStrikeAdvanceIndex(own,12),1);
+  assert.equal(JSON.stringify(own),before);
+  assert.equal(multiStrikeAdvanceIndex({...own,board:[bodies[0],{...right,windfury:false,cleave:true},...bodies.slice(2)]},9),1);
+  assert.equal(multiStrikeAdvanceIndex(own,8),null);
+  assert.equal(multiStrikeAdvanceIndex({...own,tavernTier:3},12),null);
+  assert.equal(multiStrikeAdvanceIndex({...own,board:[{...bodies[0],attack:1},right,...bodies.slice(2)]},12),null);
+  assert.equal(multiStrikeAdvanceIndex({...own,board:[{...bodies[0],attack:40},right,...bodies.slice(2)]},12),null);
+  assert.equal(multiStrikeAdvanceIndex({...own,board:[bodies[0],{...right,divineShield:false,health:1},...bodies.slice(2)]},12),null);
+  assert.equal(multiStrikeAdvanceIndex({...own,board:[bodies[0],right,{...bodies[2],taunt:true},...bodies.slice(3)]},12),null);
+  assert.equal(multiStrikeAdvanceIndex({...own,board:[bodies[0],{...right,taunt:true},...bodies.slice(2)]},12),null);
+  assert.equal(multiStrikeAdvanceIndex({...own,board:[bodies[0],{...right,venomous:true},...bodies.slice(2)]},12),null);
+  assert.equal(multiStrikeAdvanceIndex({...own,board:[bodies[0],right,minion("BG26_801","rylak"),...bodies.slice(3)]},12),null);
+  assert.equal(multiStrikeAdvanceIndex({...own,heroPowerId:"hero-power-tb_baconshop_hp_069"},12),null);
+});
+test("offline multi-strike order uses the actual final combat board: disabled parity and exact adjacent swap",async()=>{
+  const {advanceHeadlessGameWithMultiStrikeOrderDevelopment}=await import("../lib/game/engine.ts");
+  const {state,player}=lateRecruit(0x143ab,LIVE_ROSTER_VERSION);
+  for(const p of state.players){p.isHuman=false;p.heroPowerId=null;p.trinketIds=[];p.freeRefreshes=0;}
+  // Distinct spent Battlecry sources avoid false triple/role interactions.
+  player.board=[
+    minion("annihilan-battlemaster","left",{attack:20,health:20}),
+    minion("BG26_135","right",{attack:18,health:20,windfury:true,divineShield:true}),
+    minion("BG31_815","third",{attack:14,health:20}),
+    minion("BG20_100","fourth",{attack:10,health:20}),
+    minion("BG27_002","fifth",{attack:8,health:20}),
+  ];
+  state.players[0].board=[minion("annihilan-battlemaster","enemy",{attack:5,health:100})];
+  const before=JSON.stringify(state),b:import("../lib/game/engine.ts").AiMultiStrikeOrderReceipt[]=[],c:typeof b=[];
+  const base=advanceHeadlessGameWithMultiStrikeOrderDevelopment(state,player.id,false,r=>b.push(r));
+  assert.deepEqual(base,advanceHeadlessGame(state));assert.equal(b.length,1);assert.equal(b[0].changed,false);
+  const cand=advanceHeadlessGameWithMultiStrikeOrderDevelopment(state,player.id,true,r=>c.push(r));
+  assert.equal(c.length,1);assert.equal(c[0].changed,true);assert.equal(JSON.stringify(state),before);
+  const old=base.lastRoundBattles.find(battle=>battle.playerAId===player.id||battle.playerBId===player.id)!;
+  const now=cand.lastRoundBattles.find(battle=>battle.playerAId===player.id||battle.playerBId===player.id)!;
+  const baseIds=old.initialBoards[player.id].map(x=>x.instanceId),candidateIds=now.initialBoards[player.id].map(x=>x.instanceId);
+  assert.deepEqual(baseIds.slice(0,2),["left","right"]);assert.deepEqual(candidateIds.slice(0,2),["right","left"]);
+  assert.deepEqual(baseIds.slice(2),candidateIds.slice(2));
+  assert.ok(now.events.some(e=>e.type==="attack"&&e.actorInstanceId==="right"));
+});

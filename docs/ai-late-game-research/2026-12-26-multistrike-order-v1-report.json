@@ -1,0 +1,483 @@
+{
+  "protocolSha256": "8a39c0e9cb73eac33c46c691ba52e8ffa71d90ea932246f18c7cc95fd1abd2c7",
+  "sources": {
+    "./diagnose-ai-multistrike-order-v1.ts": "d18bc2052383dbd3b6d409f9281d3bc085d5f8f04e669b877055dcd25de41ffc",
+    "./ai-tie-rank-bounds.ts": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "../lib/game/engine.ts": "5dfa26aeba8a50dc3b5c91374eba1a7110c7a1c03c35dba3c4070c04d20f4599",
+    "../lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "../lib/game/ai-multistrike-order.ts": "f291cbb885fe1b872768e86d5dc62810e32a5c313f97a40af4aff8f9c4a8ed7a",
+    "../tests/ai-late-game.test.ts": "b5c848807d90d8a3f91eba96311f945ed772dcbd728c6f83a57608d712f5c6aa"
+  },
+  "rawSha256": "9b205abd09b65ac134718b16af1147265794a34448b23b4526cf48cb0ffcb1a6",
+  "gzipSha256": "99ce890499c800de7eb003f650d88e8d6f6ad6a91d357ca169a04f0ed18558d8",
+  "summary": {
+    "protocol": {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v147",
+      "startSeed": 102800001,
+      "seeds": 49,
+      "seatRule": "1+(seed-startSeed)%7",
+      "maxPhases": 80,
+      "minInterventionSeatRounds": 20,
+      "minInterventionGames": 14,
+      "minProfiles": 7,
+      "minGamesPerProfile": 2,
+      "meanWorstRankMax": -0.05,
+      "meanWorstTop4Min": 0,
+      "meanWorstWinMin": 0,
+      "profileWorstRankMax": 0.1
+    },
+    "policy": "late-game-v6-slot-tier",
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v147",
+      "poolHash": "be0c8a72cc0ad7a8a9d8eec93f47ad6f0816f6aba76fbdb490e271c0e3f1d416",
+      "initialHealth": 40
+    },
+    "games": 98,
+    "completed": 98,
+    "baselineParityChecks": 1798,
+    "exactNoChangePairs": 48,
+    "interventionSeatRounds": 2,
+    "interventionGames": 1,
+    "interventionProfiles": 1,
+    "baseline": {
+      "windows": 2,
+      "ghostOpponents": 0,
+      "windfury": 2,
+      "cleave": 0,
+      "shield": 2,
+      "actuallyAttacked": 2,
+      "advancedAttacks": 4,
+      "delayedAttacks": 2,
+      "advancedFirst": 0,
+      "survivedToTwoAttacks": 2,
+      "wins": 0,
+      "losses": 2,
+      "receivedDamage": 24,
+      "dealtDamage": 0
+    },
+    "candidate": {
+      "windows": 2,
+      "ghostOpponents": 0,
+      "windfury": 2,
+      "cleave": 0,
+      "shield": 2,
+      "actuallyAttacked": 2,
+      "advancedAttacks": 4,
+      "delayedAttacks": 2,
+      "advancedFirst": 2,
+      "survivedToTwoAttacks": 2,
+      "wins": 0,
+      "losses": 2,
+      "receivedDamage": 24,
+      "dealtDamage": 0
+    },
+    "aggregate": {
+      "rank": {
+        "lower": -0.02040816326530612,
+        "midrank": 0,
+        "upper": 0.02040816326530612
+      },
+      "top4": {
+        "lower": 0,
+        "midrank": 0,
+        "upper": 0
+      },
+      "win": {
+        "lower": 0,
+        "midrank": 0,
+        "upper": 0
+      }
+    },
+    "byProfile": [
+      {
+        "seat": 1,
+        "profile": "balanced",
+        "games": 7,
+        "changedGames": 0,
+        "baseline": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "candidate": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 2,
+        "profile": "magnetic",
+        "games": 7,
+        "changedGames": 0,
+        "baseline": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "candidate": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 3,
+        "profile": "tempo",
+        "games": 7,
+        "changedGames": 1,
+        "baseline": {
+          "windows": 2,
+          "ghostOpponents": 0,
+          "windfury": 2,
+          "cleave": 0,
+          "shield": 2,
+          "actuallyAttacked": 2,
+          "advancedAttacks": 4,
+          "delayedAttacks": 2,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 2,
+          "wins": 0,
+          "losses": 2,
+          "receivedDamage": 24,
+          "dealtDamage": 0
+        },
+        "candidate": {
+          "windows": 2,
+          "ghostOpponents": 0,
+          "windfury": 2,
+          "cleave": 0,
+          "shield": 2,
+          "actuallyAttacked": 2,
+          "advancedAttacks": 4,
+          "delayedAttacks": 2,
+          "advancedFirst": 2,
+          "survivedToTwoAttacks": 2,
+          "wins": 0,
+          "losses": 2,
+          "receivedDamage": 24,
+          "dealtDamage": 0
+        },
+        "bounds": {
+          "rank": {
+            "lower": -0.14285714285714285,
+            "midrank": 0,
+            "upper": 0.14285714285714285
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 4,
+        "profile": "triple",
+        "games": 7,
+        "changedGames": 0,
+        "baseline": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "candidate": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 5,
+        "profile": "powerLevel",
+        "games": 7,
+        "changedGames": 0,
+        "baseline": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "candidate": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 6,
+        "profile": "economy",
+        "games": 7,
+        "changedGames": 0,
+        "baseline": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "candidate": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      },
+      {
+        "seat": 7,
+        "profile": "deathrattle",
+        "games": 7,
+        "changedGames": 0,
+        "baseline": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "candidate": {
+          "windows": 0,
+          "ghostOpponents": 0,
+          "windfury": 0,
+          "cleave": 0,
+          "shield": 0,
+          "actuallyAttacked": 0,
+          "advancedAttacks": 0,
+          "delayedAttacks": 0,
+          "advancedFirst": 0,
+          "survivedToTwoAttacks": 0,
+          "wins": 0,
+          "losses": 0,
+          "receivedDamage": 0,
+          "dealtDamage": 0
+        },
+        "bounds": {
+          "rank": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "top4": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          },
+          "win": {
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0
+          }
+        }
+      }
+    ],
+    "developmentGate": false,
+    "formalPromotion": false
+  }
+}

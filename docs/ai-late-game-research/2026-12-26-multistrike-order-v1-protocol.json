@@ -1,0 +1,34 @@
+{
+  "parent": "e04932740e3e6800e05136731602bf5e157f39fb",
+  "protocol": {
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v147",
+    "startSeed": 102800001,
+    "seeds": 49,
+    "seatRule": "1+(seed-startSeed)%7",
+    "maxPhases": 80,
+    "minInterventionSeatRounds": 20,
+    "minInterventionGames": 14,
+    "minProfiles": 7,
+    "minGamesPerProfile": 2,
+    "meanWorstRankMax": -0.05,
+    "meanWorstTop4Min": 0,
+    "meanWorstWinMin": 0,
+    "profileWorstRankMax": 0.1
+  },
+  "sources": {
+    "./diagnose-ai-multistrike-order-v1.ts": "d18bc2052383dbd3b6d409f9281d3bc085d5f8f04e669b877055dcd25de41ffc",
+    "./ai-tie-rank-bounds.ts": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "../lib/game/engine.ts": "5dfa26aeba8a50dc3b5c91374eba1a7110c7a1c03c35dba3c4070c04d20f4599",
+    "../lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "../lib/game/ai-multistrike-order.ts": "f291cbb885fe1b872768e86d5dc62810e32a5c313f97a40af4aff8f9c4a8ed7a",
+    "../tests/ai-late-game.test.ts": "b5c848807d90d8a3f91eba96311f945ed772dcbd728c6f83a57608d712f5c6aa"
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v147",
+    "poolHash": "be0c8a72cc0ad7a8a9d8eec93f47ad6f0816f6aba76fbdb490e271c0e3f1d416",
+    "initialHealth": 40
+  },
+  "scope": "Single physical seat per fresh seed. One visible ordinary-body multistrike adjacent advance, after baseline actual final positions. Full paired outcomes; no hidden opponent data; same version. Actual strike counts descriptive, not counterfactual causality. Dev gate only."
+}

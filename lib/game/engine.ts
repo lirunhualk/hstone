@@ -100,6 +100,7 @@ import { S15_V91_ROSTER_VERSION } from "./s15-rotation-v91.ts";
 import { S15_V90_ROSTER_VERSION } from "./s15-rotation-v90.ts";
 import { S15_V89_ROSTER_VERSION } from "./s15-rotation-v89.ts";
 import { resourceRallyAdvanceIndex } from "./ai-resource-rally-order.ts";
+import { multiStrikeAdvanceIndex } from "./ai-multistrike-order.ts";
 import { S15_V79_ROSTER_VERSION } from "./s15-rotation-v79.ts";
 import { S15_V78_ROSTER_VERSION } from "./s15-rotation-v78.ts";
 import { S15_V77_ROSTER_VERSION } from "./s15-rotation-v77.ts";
@@ -43828,6 +43829,39 @@ export function advanceHeadlessGameWithResourceRallyLead(
       if(index===null)return;
       [player.board[index-1],player.board[index]]=[player.board[index],player.board[index-1]];
       observe({playerId:player.id,round,definitionId:player.board[index-1].definitionId,fromIndex:index});
+    }));
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** One physical seat, actual final combat order only. Development comparison
+ * observes the same opportunity while disabled and mutates only the two
+ * existing adjacent objects when enabled. No live caller uses this path. */
+export interface AiMultiStrikeOrderReceipt{
+  seat:PlayerId;round:number;tier:number;fromIndex:number;boardSize:number;changed:boolean;
+  advanced:{id:string;definitionId:string;attack:number;health:number;shield:boolean;windfury:boolean;cleave:boolean};
+  delayed:{id:string;definitionId:string;attack:number;health:number;shield:boolean};
+}
+export function advanceHeadlessGameWithMultiStrikeOrderDevelopment(
+  state:GameState,seat:PlayerId,enabled:boolean,observe:(row:AiMultiStrikeOrderReceipt)=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(!next.players.some(p=>p.id===seat))throw Error("unknown development seat");
+  if(next.phase==="recruit"){
+    endTurn(next,undefined,current=>finishRecruitCombat(current,undefined,(player,round)=>{
+      if(player.id!==seat)return;
+      const index=multiStrikeAdvanceIndex(player,round);
+      if(index===null)return;
+      const right=player.board[index],left=player.board[index-1];
+      const receipt:AiMultiStrikeOrderReceipt={
+        seat,round,tier:player.tavernTier,fromIndex:index,boardSize:player.board.length,changed:enabled,
+        advanced:{id:right.instanceId,definitionId:right.definitionId,attack:right.attack,health:right.health,shield:!!right.divineShield,windfury:!!right.windfury,cleave:!!right.cleave},
+        delayed:{id:left.instanceId,definitionId:left.definitionId,attack:left.attack,health:left.health,shield:!!left.divineShield}
+      };
+      if(enabled)[player.board[index-1],player.board[index]]=[right,left];
+      observe(receipt);
     }));
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");

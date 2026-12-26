@@ -2795,6 +2795,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102791008,
       retirementReason: "v147-exact-prior-v146-compatibility",
     }),
+    Object.freeze({
+      id: "frostlamp-v147-102800001-multistrike-order-development-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102800001,
+      endSeed: 102800049,
+      retirementReason: "pre-registered-single-seat-multistrike-order-development-screen-not-formal-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
