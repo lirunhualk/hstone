@@ -1,3 +1,4 @@
+import {verifyResilientRoleArchive} from "../scripts/verify-ai-resilient-role-archive.ts";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -1021,6 +1022,7 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 102660001, 102660003],
       ["consumed", 102670001, 102670048],
       ["consumed", 102680001, 102680048],
+      ["consumed", 102690001, 102690032],
     ],
   );
   assert.deepEqual(
@@ -3836,4 +3838,15 @@ test("closed held battlecry cycle archive recomputes exactly without reinitializ
     const bytes=readFileSync(join(copyDir,index.archiveFile));bytes[bytes.length-1]^=1;writeFileSync(join(copyDir,index.archiveFile),bytes);
     assert.throws(()=>verifyHeldBattlecryCycleArchive(copyPath),/checksum/);
   } finally{rmSync(copyDir,{recursive:true,force:true});}
+});
+
+test("R132 archived seven-seat development rejects the rare Resilient-role change without replaying seeds",()=>{
+  const result=verifyResilientRoleArchive("docs/ai-late-game-research/2026-12-26-resilient-role-v7",
+    "5bd0ce00e91fb7054567a50f45f03b22dda59be07df35deba5cfdcffdea4e987");
+  assert.equal(result.devGatePass,false);
+  assert.equal(result.games.finished,256);
+  assert.equal(result.games.truncated,0);
+  assert.equal(result.games.actualChanges,8);
+  assert.equal(result.unchangedArms,216);
+  assert.equal(result.rank?.upper,0.00892857142857143);
 });

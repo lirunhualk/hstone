@@ -2697,6 +2697,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102680048,
       retirementReason: "actual-resilient-exchange-gate-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v143-102690001-resilient-role-development-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102690001,
+      endSeed: 102690032,
+      retirementReason: "independent-seven-seat-resilient-role-development-rejected",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
