@@ -1,0 +1,50 @@
+[
+  {
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v154",
+    "viewport": [
+      1368,
+      912
+    ],
+    "twoIndependentCastActions": true,
+    "reloadBetweenActions": true,
+    "exactGemBuffs": true,
+    "savedRecruitPhase": true,
+    "pageErrors": []
+  },
+  {
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v154",
+    "viewport": [
+      1024,
+      768
+    ],
+    "twoIndependentCastActions": true,
+    "reloadBetweenActions": true,
+    "exactGemBuffs": true,
+    "savedRecruitPhase": true,
+    "pageErrors": []
+  },
+  {
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v155",
+    "viewport": [
+      1368,
+      912
+    ],
+    "twoIndependentCastActions": true,
+    "reloadBetweenActions": true,
+    "exactGemBuffs": true,
+    "savedRecruitPhase": true,
+    "pageErrors": []
+  },
+  {
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v155",
+    "viewport": [
+      1024,
+      768
+    ],
+    "twoIndependentCastActions": true,
+    "reloadBetweenActions": true,
+    "exactGemBuffs": true,
+    "savedRecruitPhase": true,
+    "pageErrors": []
+  }
+]

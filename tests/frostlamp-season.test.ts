@@ -1,3 +1,4 @@
+import {S15_V155_ROSTER_VERSION} from "../lib/game/s15-rotation-v155.ts";
 import {S15_V154_ROSTER_VERSION,S15_DREAM_INQUISITOR_ID} from "../lib/game/s15-rotation-v154.ts";
 import { S15_V153_ROSTER_VERSION } from "../lib/game/s15-rotation-v153.ts";
 import { S15_V152_ROSTER_VERSION, S15_PATRON_GATHERER_ID } from "../lib/game/s15-rotation-v152.ts";
@@ -633,7 +634,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V154_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V155_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -10336,4 +10337,169 @@ test("v154 targeted removal cannot knowingly destroy last Rewinder before a volu
   const p=s.players[0],r=host136(s,S15_REWINDER_ID),n=host136(s,DREAM_NEUTRAL),spell=p.hand.find(c=>c.definitionId==="tavern-spell-careful-mutation")!;
   assert.equal(headlessRecruitActionIsSafe(s,p.id,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:r.instanceId}),false);
   assert.equal(headlessRecruitActionIsSafe(s,p.id,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:n.instanceId}),true);
+});
+
+/** Two genuinely drawn shop cards, moved to the tested formal AI; no simulated
+ * future refresh or synthetic pair in the diagnostic. */
+function dreamAcquisitionFixture(discount=false,full=false):GameState {
+  let s=createGame(123022,undefined,FROSTLAMP_SEASON_ID,S15_V154_ROSTER_VERSION);
+  s.lobbySystemsEnabled=false;s.systemEventId=null;
+  if(full){
+    for(const id of ["BG35_801","s15-BG37_005","BG35_883","s15-BG36_620","s15-BG36_245","s15-BG37_400"]) s=engineerAdd(s,id);
+  }
+  s=refreshOnly(s,S15_DREAM_INQUISITOR_ID,1,6);
+  const dream=s.players[0].shop.shift()!;
+  s=refreshOnly(s,S15_REWINDER_ID,1,6);const rewinder=s.players[0].shop.shift()!;
+  if(discount)rewinder.shopPriceReduction=2;
+  const h=s.players[0],a=s.players[1];
+  a.board=[...h.board];h.board=[];
+  for(const p of s.players){p.isHuman=false;p.gold=0;p.heroPowerId=null;p.trinketIds=[];p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;}
+  a.gold=6;a.health=40;a.armor=1;a.tavernTier=6;a.shop=[dream,rewinder];
+  s.round=10;return s;
+}
+test("R152 detached Dream acquisition observes a real two-offer shop decision and same physical purchase without changing play",async()=>{
+  const {advanceHeadlessGameWithDreamAcquisitionDiagnostics}=await import("../lib/game/engine.ts");
+  const s=dreamAcquisitionFixture(),a=s.players[1],original=structuredClone(s);
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const result=advanceHeadlessGameWithDreamAcquisitionDiagnostics(s,r=>rows.push(r));
+  assert.deepEqual(result,advanceHeadlessGame(s));assert.deepEqual(s,original);
+  const row=rows.find(r=>r.seat===a.id),audit=row?.dreamAcquisition;
+  assert.ok(row&&audit);
+  const decision=audit.decisions.find(d=>d.offers.some(o=>o.instanceId===a.shop[0].instanceId&&o.openShopPairIds.includes(a.shop[1].instanceId)));
+  assert.ok(decision);assert.equal(decision.gold,6);assert.deepEqual(decision.liveRewinderIds,[]);
+  const offer=decision.offers[0];assert.equal(offer.deployAllowed,false);assert.equal(offer.actualBuyAllowed,false);
+  assert.deepEqual(offer.openShopPairIds,[a.shop[1].instanceId]);assert.equal(decision.shopRewinders[0].actualBuyAllowed,true);
+  assert.ok(row.purchases.some(p=>p.instanceId===a.shop[1].instanceId));
+  assert.ok(row.purchases.some(p=>p.instanceId===a.shop[0].instanceId));
+  assert.ok(audit.decisions.some(d=>d.liveRewinderIds.includes(a.shop[1].instanceId)&&d.offers.some(o=>o.singleReady)));
+  assert.ok(audit.afterEndTurn.dreamBoardIds.includes(a.shop[0].instanceId));
+  // Records are detached: the observer cannot mutate the game.
+  (decision.liveRewinderIds as string[]).push("not-a-real-card");
+  assert.deepEqual(result,advanceHeadlessGame(s));
+});
+test("R152 shared-cost and full-board alternatives are not reported as simple open two-buy witnesses",async()=>{
+  const {advanceHeadlessGameWithDreamAcquisitionDiagnostics}=await import("../lib/game/engine.ts");
+  for(const [discount,full] of [[true,false],[false,true]] as const){
+    const s=dreamAcquisitionFixture(discount,full);const a=s.players[1];
+    let audit:import("../lib/game/engine.ts").AiRecruitFlowRow["dreamAcquisition"];
+    const result=advanceHeadlessGameWithDreamAcquisitionDiagnostics(s,r=>{if(r.seat===a.id)audit=r.dreamAcquisition;});
+    assert.deepEqual(result,advanceHeadlessGame(s));assert.ok(audit&&audit.decisions.length);
+    const first=audit.decisions[0];
+    assert.equal(first.offers.some(o=>o.openShopPairIds.length>0),false);
+    if(discount)assert.equal(first.shopRewinders[0].cost,1);
+    if(full)assert.equal(first.boardSize,6);
+  }
+});
+test("R152 acquisition summary deduplicates a frozen physical offer across rounds and credits later real acquisition",async()=>{
+  const {advanceHeadlessGameWithDreamAcquisitionDiagnostics}=await import("../lib/game/engine.ts");
+  const {summarizeDreamAcquisition}=await import("../scripts/summarize-ai-dream-acquisition.ts");
+  const s=dreamAcquisitionFixture();let row:import("../lib/game/engine.ts").AiRecruitFlowRow|undefined;
+  advanceHeadlessGameWithDreamAcquisitionDiagnostics(s,r=>{if(r.seat===s.players[1].id)row=r;});
+  assert.ok(row?.dreamAcquisition);
+  const d=row.dreamAcquisition.decisions.find(d=>d.offers.some(o=>o.openShopPairIds.length))!;
+  assert.ok(d);
+  // Synthetic statistical fixture built from the actual visible decision:
+  // repeated shop identity across two rounds and a later exact-ID purchase.
+  const empty={liveRewinderIds:[],heldRewinderIds:[],dreamBoardIds:[],dreamHandIds:[],dreamShopIds:[]};
+  const first={seed:1,round:10,seat:"player-1",profile:"balanced",before:empty,afterActions:empty,afterEndTurn:empty,
+    decisions:[d],purchases:[],sales:[],dreamPulses:0,netRecruitDamage:0};
+  const second={...first,round:11};
+  const repeated=summarizeDreamAcquisition([first,second]);
+  assert.equal(repeated.unrealized.windows,2);assert.equal(repeated.unrealized.physicalOffers,1);
+  assert.equal(repeated.distinctLateLifetimeOffers,1);assert.equal(repeated.gatePassed,false);
+  const acquired={...second,purchases:[{id:d.offers[0].instanceId,definitionId:S15_DREAM_INQUISITOR_ID}]};
+  const later=summarizeDreamAcquisition([first,acquired]);
+  assert.equal(later.unrealized.windows,0);assert.equal(later.late.strictLifetimeBoughtWindows,2);
+  assert.throws(()=>summarizeDreamAcquisition([first,first]),/duplicate seat-turn/u);
+});
+
+const EARRING_LESSER="lesser-trinket-bg32-magicitem-808";
+const EARRING_GREATER="greater-trinket-bg32-magicitem-808t";
+function earringLoopFixture(version:PlayableRosterVersion=S15_V155_ROSTER_VERSION,lesser=false,dual=false,small=false):GameState{
+  let s=createGame(95292,undefined,FROSTLAMP_SEASON_ID,version);
+  assert.ok(s.activeTribes.includes("mech")&&s.activeTribes.includes("dragon"));
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,"s15-BG36_640",small?1:3);
+  if(!small)s=engineerAdd(s,"s15-BG37_173",lesser?3:1);
+  s=engineerAdd(s,DREAM_NEUTRAL);
+  const p=s.players[0];p.trinketIds=dual?[EARRING_LESSER,EARRING_GREATER]:[lesser?EARRING_LESSER:EARRING_GREATER];
+  for(const id of p.trinketIds)p.trinketCounters[id]=id===EARRING_LESSER?3:4;
+  p.bloodGemAttack=1;p.bloodGemHealth=1;p.gold=10;p.health=40;p.armor=0;s.round=10;
+  return restoreSave(s);
+}
+function earringCoin(s:GameState):GameState{
+  // Unlike buyMissionSpell, this preserves the actual selected trinkets.
+  const p=s.players[0],trinkets=[...p.trinketIds];s=buyMissionSpell(s,DREAM_COIN);
+  s.players[0].trinketIds=trinkets;
+  const c=s.players[0].hand.find(c=>c.definitionId===DREAM_COIN)!;
+  return gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:c.instanceId});
+}
+test("v155 same normal pool as v154 and old saved versions stay readable",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const a=createGame(95292,undefined,season,S15_V154_ROSTER_VERSION),b=createGame(95292,undefined,season,S15_V155_ROSTER_VERSION);
+    assert.deepEqual(a.pool,b.pool);assert.deepEqual(a.spellPool,b.spellPool);
+    assert.deepEqual(minionDefinitionsForSeason(season,S15_V154_ROSTER_VERSION),minionDefinitionsForSeason(season,S15_V155_ROSTER_VERSION));
+    restoreSave(a);restoreSave(b);
+  }
+});
+test("v155 and loaded v154 Greater Earrings cannot re-enter their own six-spell reward: real casts and next independent trigger preserved",()=>{
+  for(const version of [S15_V154_ROSTER_VERSION,S15_V155_ROSTER_VERSION] as const){
+    let s=earringLoopFixture(version);const p=s.players[0],before=p.board.map(c=>[c.instanceId,c.bloodGemAttack,c.bloodGemHealth] as const),casts=p.tavernSpellsCastThisTurn;
+    s=restoreSave(earringCoin(s));let next=s.players[0];
+    assert.equal(next.tavernSpellsCastThisTurn-casts,7);
+    assert.equal(next.trinketCounters[EARRING_GREATER],4);
+    for(const [id,a,h] of before){const c=next.board.find(x=>x.instanceId===id)!;assert.deepEqual([c.bloodGemAttack,c.bloodGemHealth],[a+2,h+2]);}
+    const beforeSecond=next.tavernSpellsCastThisTurn;
+    s=restoreSave(earringCoin(s));next=s.players[0];
+    assert.equal(next.tavernSpellsCastThisTurn-beforeSecond,7);assert.equal(next.trinketCounters[EARRING_GREATER],4);
+    for(const [id,a,h] of before){const c=next.board.find(x=>x.instanceId===id)!;assert.deepEqual([c.bloodGemAttack,c.bloodGemHealth],[a+4,h+4]);}
+  }
+});
+test("v155 Lesser Earrings with two Golden spell responders stops only the recursive payout, not the four actual spells",()=>{
+  let s=earringLoopFixture(S15_V155_ROSTER_VERSION,true);
+  const p=s.players[0],casts=p.tavernSpellsCastThisTurn,before=p.board.map(c=>[c.instanceId,c.bloodGemAttack] as const);
+  s=earringCoin(s);const next=s.players[0];
+  assert.equal(next.tavernSpellsCastThisTurn-casts,5);assert.equal(next.trinketCounters[EARRING_LESSER],3);
+  for(const [id,a] of before)assert.equal(next.board.find(c=>c.instanceId===id)!.bloodGemAttack,a+1);
+  restoreSave(s);
+});
+test("v155 sub-threshold derived spells count normally, different Earrings both pay out in a finite causal chain",()=>{
+  let s=earringLoopFixture(S15_V155_ROSTER_VERSION,false,false,true);
+  const casts=s.players[0].tavernSpellsCastThisTurn;
+  s=earringCoin(s);assert.equal(s.players[0].tavernSpellsCastThisTurn-casts,3);
+  assert.equal(s.players[0].trinketCounters[EARRING_GREATER],2);
+  s=earringLoopFixture(S15_V155_ROSTER_VERSION,false,true);const p=s.players[0],before=p.board.map(c=>[c.instanceId,c.bloodGemAttack] as const);
+  const initial=p.tavernSpellsCastThisTurn;
+  s=earringCoin(s);const end=s.players[0],count=end.tavernSpellsCastThisTurn-initial;
+  assert.ok(count>7&&count<100,"both real sources must resolve, but not loop");
+  assert.ok(end.trinketCounters[EARRING_LESSER]>=0&&end.trinketCounters[EARRING_LESSER]<4);
+  assert.ok(end.trinketCounters[EARRING_GREATER]>=0&&end.trinketCounters[EARRING_GREATER]<5);
+  for(const [id,a] of before)assert.ok(end.board.find(c=>c.instanceId===id)!.bloodGemAttack>=a+3);
+  restoreSave(s);
+});
+test("v155 combat opening casts resolve bounded Earrings reward and physical gem events for both independent casts",()=>{
+  let s=earringLoopFixture();s=engineerAdd(s,DREAM_RUNIC);s=engineerAdd(s,DREAM_NEUTRAL);
+  s.players[1].board=[s.players[0].board.pop()!];prepareTravelFight(s,1,100);
+  const p=s.players[0];p.trinketIds=[EARRING_GREATER];p.trinketCounters[EARRING_GREATER]=4;p.bloodGemAttack=1;p.bloodGemHealth=1;p.gold=0;
+  for(const c of p.board){c.attack=20;c.health=100;}
+  const ids=p.board.map(c=>c.instanceId),casts=p.tavernSpellsCast;
+  s=gameReducer(s,{type:"END_TURN"});const battle=s.lastBattle!,end=s.players[0];
+  const actualCasts=battle.events.filter(e=>e.type==="tavernSpellCast"&&e.actorPlayerId===p.id);
+  assert.equal(actualCasts.length,14);assert.equal(end.tavernSpellsCast-casts,14);
+  assert.equal(end.trinketCounters[EARRING_GREATER],4);
+  const gems=battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===EARRING_GREATER&&e.actorPlayerId===p.id);
+  assert.equal(gems.length,ids.length*4);
+  for(const id of ids)assert.equal(gems.filter(e=>e.targetInstanceId===id).length,4);
+  restoreSave(s);
+});
+test("v155 actual headless recursive Earrings receipt is detached and counts only blocked threshold reentry",async()=>{
+  const {advanceHeadlessGameWithDreamAcquisitionDiagnostics}=await import("../lib/game/engine.ts");
+  let s=earringLoopFixture();const ids=[...s.players[0].trinketIds];s=buyMissionSpell(s,DREAM_COIN);
+  const p=s.players[0];p.trinketIds=ids;p.trinketCounters[EARRING_GREATER]=4;p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];
+  for(const player of s.players){player.isHuman=false;player.heroPowerId=null;}
+  const receipts:import("../lib/game/engine.ts").AiEarringCycleReceipt[]=[];
+  const next=advanceHeadlessGameWithDreamAcquisitionDiagnostics(s,()=>{},r=>receipts.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(s));
+  const own=receipts.filter(r=>r.seat===p.id&&r.phase==="recruit"&&r.trinketId===EARRING_GREATER);
+  assert.ok(own.length>=2);assert.ok(own.every(r=>r.progressBefore===4&&r.threshold===5));
 });

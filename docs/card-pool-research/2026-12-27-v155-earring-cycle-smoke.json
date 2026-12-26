@@ -1,0 +1,507 @@
+{
+  "protocol": "v155-bounded-bloodbound-reward-and-independent-dream-pilot-v1",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v155",
+    "poolHash": "d2c794133e38bb5f60310db8214a008fe3bf057fd24fae8a647fb3d8a587ea79",
+    "initialHealth": 40
+  },
+  "range": {
+    "startSeed": 102891001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102892001,
+    "seeds": 8
+  },
+  "gate": {
+    "unrealizedSeatTurns": 12,
+    "physicalOffers": 12,
+    "games": 8,
+    "profiles": 4
+  },
+  "completed": 32,
+  "phases": 1142,
+  "eligibleGames": 21,
+  "allFormalTurns": 3112,
+  "eligibleFormalTurns": 2053,
+  "lateEligibleTurns": 877,
+  "guardReceipts": [],
+  "compatibility": [
+    {
+      "seed": 102892001,
+      "phases": 36,
+      "sha256": "0b5e9b301b5eb138984a692862f43e95f0718c9c85939f980df9e0b03314ed9b"
+    },
+    {
+      "seed": 102892002,
+      "phases": 42,
+      "sha256": "f1b967394f160465131f2a51e5c0f5d18c92a91145552f9ceee134921732aae9"
+    },
+    {
+      "seed": 102892003,
+      "phases": 38,
+      "sha256": "191a9110c7d8840201d4895e0396309a688cb0cd13444c994f5d344d9931c1d6"
+    },
+    {
+      "seed": 102892004,
+      "phases": 32,
+      "sha256": "754ce37f34f4e447ee39954a8eca44c697c272b643f02d57659429fa6b0d6453"
+    },
+    {
+      "seed": 102892005,
+      "phases": 34,
+      "sha256": "f2db87bdb5cfb06297ac5cc7b0f32ca2ffb5289726b8e45dc4851e6a4cf798d1"
+    },
+    {
+      "seed": 102892006,
+      "phases": 30,
+      "sha256": "abf71185d0aae5c50fc4a4c4418209ad23c2e38dd8012b1edc8f9e9447e688d8"
+    },
+    {
+      "seed": 102892007,
+      "phases": 44,
+      "sha256": "c976aa38d0a41cd17fae93f2292fd5a64d9d120c8854ca75d5b9e3ee9f102442"
+    },
+    {
+      "seed": 102892008,
+      "phases": 36,
+      "sha256": "6377edfdcf5854a6bac287a321435941c3198f6f99674454dd4609e3951bd89e"
+    }
+  ],
+  "retainedRows": 342,
+  "distinctLifetimeOffers": 41,
+  "distinctLateLifetimeOffers": 41,
+  "all": {
+    "offerWindows": 42,
+    "physicalOfferWindows": 46,
+    "decisionPulses": 115,
+    "liveSupportWindows": 13,
+    "missingSupportWindows": 29,
+    "noVisibleSupportWindows": 28,
+    "unaffordableWindows": 4,
+    "healthBufferBlockedWindows": 6,
+    "directReadyWindows": 0,
+    "strictShopPairWindows": 0,
+    "strictHeldBridgeWindows": 0,
+    "strictAnyWindows": 0,
+    "strictBoughtSameTurnWindows": 0,
+    "strictLifetimeBoughtWindows": 0,
+    "strictUnrealizedWindows": 0,
+    "otherSupportNonCertifiedWindows": 1,
+    "fullBoardOfferWindows": 42,
+    "purchases": 0,
+    "actualPulseWindows": 3,
+    "actualPulses": 10,
+    "netRecruitDamage": 0,
+    "supportSaleWindows": 21,
+    "supportSaleAndNoEndSupportWindows": 17
+  },
+  "late": {
+    "offerWindows": 42,
+    "physicalOfferWindows": 46,
+    "decisionPulses": 115,
+    "liveSupportWindows": 13,
+    "missingSupportWindows": 29,
+    "noVisibleSupportWindows": 28,
+    "unaffordableWindows": 4,
+    "healthBufferBlockedWindows": 6,
+    "directReadyWindows": 0,
+    "strictShopPairWindows": 0,
+    "strictHeldBridgeWindows": 0,
+    "strictAnyWindows": 0,
+    "strictBoughtSameTurnWindows": 0,
+    "strictLifetimeBoughtWindows": 0,
+    "strictUnrealizedWindows": 0,
+    "otherSupportNonCertifiedWindows": 1,
+    "fullBoardOfferWindows": 42,
+    "purchases": 0,
+    "actualPulseWindows": 3,
+    "actualPulses": 10,
+    "netRecruitDamage": 0,
+    "supportSaleWindows": 11,
+    "supportSaleAndNoEndSupportWindows": 9
+  },
+  "lateProfiles": {
+    "tempo": {
+      "offerWindows": 2,
+      "physicalOfferWindows": 4,
+      "decisionPulses": 4,
+      "liveSupportWindows": 2,
+      "missingSupportWindows": 0,
+      "noVisibleSupportWindows": 0,
+      "unaffordableWindows": 0,
+      "healthBufferBlockedWindows": 0,
+      "directReadyWindows": 0,
+      "strictShopPairWindows": 0,
+      "strictHeldBridgeWindows": 0,
+      "strictAnyWindows": 0,
+      "strictBoughtSameTurnWindows": 0,
+      "strictLifetimeBoughtWindows": 0,
+      "strictUnrealizedWindows": 0,
+      "otherSupportNonCertifiedWindows": 0,
+      "fullBoardOfferWindows": 2,
+      "purchases": 0,
+      "actualPulseWindows": 3,
+      "actualPulses": 10,
+      "netRecruitDamage": 0,
+      "supportSaleWindows": 1,
+      "supportSaleAndNoEndSupportWindows": 1
+    },
+    "economy": {
+      "offerWindows": 6,
+      "physicalOfferWindows": 6,
+      "decisionPulses": 17,
+      "liveSupportWindows": 1,
+      "missingSupportWindows": 5,
+      "noVisibleSupportWindows": 4,
+      "unaffordableWindows": 0,
+      "healthBufferBlockedWindows": 3,
+      "directReadyWindows": 0,
+      "strictShopPairWindows": 0,
+      "strictHeldBridgeWindows": 0,
+      "strictAnyWindows": 0,
+      "strictBoughtSameTurnWindows": 0,
+      "strictLifetimeBoughtWindows": 0,
+      "strictUnrealizedWindows": 0,
+      "otherSupportNonCertifiedWindows": 1,
+      "fullBoardOfferWindows": 6,
+      "purchases": 0,
+      "actualPulseWindows": 0,
+      "actualPulses": 0,
+      "netRecruitDamage": 0,
+      "supportSaleWindows": 1,
+      "supportSaleAndNoEndSupportWindows": 1
+    },
+    "powerLevel": {
+      "offerWindows": 5,
+      "physicalOfferWindows": 6,
+      "decisionPulses": 12,
+      "liveSupportWindows": 2,
+      "missingSupportWindows": 3,
+      "noVisibleSupportWindows": 3,
+      "unaffordableWindows": 1,
+      "healthBufferBlockedWindows": 1,
+      "directReadyWindows": 0,
+      "strictShopPairWindows": 0,
+      "strictHeldBridgeWindows": 0,
+      "strictAnyWindows": 0,
+      "strictBoughtSameTurnWindows": 0,
+      "strictLifetimeBoughtWindows": 0,
+      "strictUnrealizedWindows": 0,
+      "otherSupportNonCertifiedWindows": 0,
+      "fullBoardOfferWindows": 5,
+      "purchases": 0,
+      "actualPulseWindows": 0,
+      "actualPulses": 0,
+      "netRecruitDamage": 0,
+      "supportSaleWindows": 3,
+      "supportSaleAndNoEndSupportWindows": 1
+    },
+    "balanced": {
+      "offerWindows": 9,
+      "physicalOfferWindows": 9,
+      "decisionPulses": 24,
+      "liveSupportWindows": 2,
+      "missingSupportWindows": 7,
+      "noVisibleSupportWindows": 7,
+      "unaffordableWindows": 1,
+      "healthBufferBlockedWindows": 0,
+      "directReadyWindows": 0,
+      "strictShopPairWindows": 0,
+      "strictHeldBridgeWindows": 0,
+      "strictAnyWindows": 0,
+      "strictBoughtSameTurnWindows": 0,
+      "strictLifetimeBoughtWindows": 0,
+      "strictUnrealizedWindows": 0,
+      "otherSupportNonCertifiedWindows": 0,
+      "fullBoardOfferWindows": 9,
+      "purchases": 0,
+      "actualPulseWindows": 0,
+      "actualPulses": 0,
+      "netRecruitDamage": 0,
+      "supportSaleWindows": 3,
+      "supportSaleAndNoEndSupportWindows": 3
+    },
+    "triple": {
+      "offerWindows": 4,
+      "physicalOfferWindows": 4,
+      "decisionPulses": 12,
+      "liveSupportWindows": 0,
+      "missingSupportWindows": 4,
+      "noVisibleSupportWindows": 4,
+      "unaffordableWindows": 0,
+      "healthBufferBlockedWindows": 0,
+      "directReadyWindows": 0,
+      "strictShopPairWindows": 0,
+      "strictHeldBridgeWindows": 0,
+      "strictAnyWindows": 0,
+      "strictBoughtSameTurnWindows": 0,
+      "strictLifetimeBoughtWindows": 0,
+      "strictUnrealizedWindows": 0,
+      "otherSupportNonCertifiedWindows": 0,
+      "fullBoardOfferWindows": 4,
+      "purchases": 0,
+      "actualPulseWindows": 0,
+      "actualPulses": 0,
+      "netRecruitDamage": 0,
+      "supportSaleWindows": 2,
+      "supportSaleAndNoEndSupportWindows": 2
+    },
+    "deathrattle": {
+      "offerWindows": 7,
+      "physicalOfferWindows": 8,
+      "decisionPulses": 28,
+      "liveSupportWindows": 3,
+      "missingSupportWindows": 4,
+      "noVisibleSupportWindows": 4,
+      "unaffordableWindows": 1,
+      "healthBufferBlockedWindows": 0,
+      "directReadyWindows": 0,
+      "strictShopPairWindows": 0,
+      "strictHeldBridgeWindows": 0,
+      "strictAnyWindows": 0,
+      "strictBoughtSameTurnWindows": 0,
+      "strictLifetimeBoughtWindows": 0,
+      "strictUnrealizedWindows": 0,
+      "otherSupportNonCertifiedWindows": 0,
+      "fullBoardOfferWindows": 7,
+      "purchases": 0,
+      "actualPulseWindows": 0,
+      "actualPulses": 0,
+      "netRecruitDamage": 0,
+      "supportSaleWindows": 1,
+      "supportSaleAndNoEndSupportWindows": 1
+    },
+    "magnetic": {
+      "offerWindows": 9,
+      "physicalOfferWindows": 9,
+      "decisionPulses": 18,
+      "liveSupportWindows": 3,
+      "missingSupportWindows": 6,
+      "noVisibleSupportWindows": 6,
+      "unaffordableWindows": 1,
+      "healthBufferBlockedWindows": 2,
+      "directReadyWindows": 0,
+      "strictShopPairWindows": 0,
+      "strictHeldBridgeWindows": 0,
+      "strictAnyWindows": 0,
+      "strictBoughtSameTurnWindows": 0,
+      "strictLifetimeBoughtWindows": 0,
+      "strictUnrealizedWindows": 0,
+      "otherSupportNonCertifiedWindows": 0,
+      "fullBoardOfferWindows": 9,
+      "purchases": 0,
+      "actualPulseWindows": 0,
+      "actualPulses": 0,
+      "netRecruitDamage": 0,
+      "supportSaleWindows": 0,
+      "supportSaleAndNoEndSupportWindows": 0
+    }
+  },
+  "unrealized": {
+    "windows": 0,
+    "physicalOffers": 0,
+    "games": 0,
+    "profiles": 0,
+    "keys": []
+  },
+  "gatePassed": false,
+  "rawSha256": "6fd7c656da6b5f3ac01196e0dfddb0225debe525d8059ca68a8e3b3b3d8b7d70",
+  "gzipSha256": "7eaead8ee2706e591dc686c0952ec9c7656b1c50bc741a2a56382fb1d4f8b98c",
+  "trajectories": [
+    {
+      "seed": 102891001,
+      "eligible": true,
+      "phases": 38,
+      "sha256": "5e69a496491b0b1f43ae054c2f74926b8450f2559eadf25c8aacaef60f3ee231"
+    },
+    {
+      "seed": 102891002,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "ceb4a02bbc0ad9a5ceeee77194073f5bff739d6f8f2ea0c06d02e116f0f9dd40"
+    },
+    {
+      "seed": 102891003,
+      "eligible": false,
+      "phases": 36,
+      "sha256": "bddb032956a2a8dad7dc0cd9a88ac5215a242720a85370a4e538f55ae51b90af"
+    },
+    {
+      "seed": 102891004,
+      "eligible": true,
+      "phases": 30,
+      "sha256": "01704e71b1c861e5f7b39f4a05c13f92f546dced2202e4f04fc7793aad860cb7"
+    },
+    {
+      "seed": 102891005,
+      "eligible": true,
+      "phases": 28,
+      "sha256": "82ea0dd0b73c3fc02c2c3e5e911c1a2a286f45f2c698e53d71786827444e8b36"
+    },
+    {
+      "seed": 102891006,
+      "eligible": true,
+      "phases": 44,
+      "sha256": "03578a0a6b22288cdc1fc2a55e60188edc009f773264bcb6b49b7ab03ededdc8"
+    },
+    {
+      "seed": 102891007,
+      "eligible": false,
+      "phases": 32,
+      "sha256": "47bd761fa333d7cb327c7413af040380300fa6119d4a405b9d8e1de0b1fd70d3"
+    },
+    {
+      "seed": 102891008,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "9e33bd7299b5bf7736b10e262bcff0c3f96ba75d9f53250dc7c363b6c2052a7c"
+    },
+    {
+      "seed": 102891009,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "7c23147628f2384f2440cd5231b4f2250158741cad4338b90e5160dadf0908c5"
+    },
+    {
+      "seed": 102891010,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "13477d3fc8eebf7257a1008a79934e3401d8bcbe680c813190fd2785d24d61aa"
+    },
+    {
+      "seed": 102891011,
+      "eligible": true,
+      "phases": 30,
+      "sha256": "fbe069b7a953af14f1066fa34c28f2f1211ddc31bca5e81b2ed175ca2459ebdf"
+    },
+    {
+      "seed": 102891012,
+      "eligible": true,
+      "phases": 42,
+      "sha256": "33931b4819e389d6298e943b9993475b3de1d2da3416f6451cdb9436eee4ed23"
+    },
+    {
+      "seed": 102891013,
+      "eligible": false,
+      "phases": 44,
+      "sha256": "85c289454ed296255e19014b21612d53da32915429b7f5eb8c43ad725525d144"
+    },
+    {
+      "seed": 102891014,
+      "eligible": false,
+      "phases": 34,
+      "sha256": "119790411797a9c2c33211ed48d6654c7c48a2e67b57167ca7fa8ddb6a9c588a"
+    },
+    {
+      "seed": 102891015,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "239c4e64ee3d60e8d0edb0e39d443336e60f6c9c93ada8bda454eeb4b254f7fc"
+    },
+    {
+      "seed": 102891016,
+      "eligible": true,
+      "phases": 36,
+      "sha256": "aa224b48cfb6717e28bfd83c7f2e2f4741af269bec9514b5393e59ec8dc3dd0e"
+    },
+    {
+      "seed": 102891017,
+      "eligible": true,
+      "phases": 38,
+      "sha256": "fd087ebb4ab103cf90b339e0d229d256aa943c96a82c547e3341ed4de7149ed5"
+    },
+    {
+      "seed": 102891018,
+      "eligible": false,
+      "phases": 34,
+      "sha256": "aa15e52f1a51d731d1fab7845f30575e6f53c868a0652f02c78e28417309d7e7"
+    },
+    {
+      "seed": 102891019,
+      "eligible": false,
+      "phases": 36,
+      "sha256": "eede5579b6e5991f8bf125ca078f745c95518fce6dd936bca89042c97d397bd2"
+    },
+    {
+      "seed": 102891020,
+      "eligible": true,
+      "phases": 46,
+      "sha256": "16bd1e8f7cc45bd48283c0f562eac79aa23e7776d10f00f212d6ea2177ebc50f"
+    },
+    {
+      "seed": 102891021,
+      "eligible": false,
+      "phases": 34,
+      "sha256": "e27fce33bbec270981966009fb8f36b000443335f1290c35400d43eac5f5a876"
+    },
+    {
+      "seed": 102891022,
+      "eligible": true,
+      "phases": 44,
+      "sha256": "a3837fb1572a4d99d9581b25d07631d5bfa32e15f849bbb558f7207062390777"
+    },
+    {
+      "seed": 102891023,
+      "eligible": true,
+      "phases": 36,
+      "sha256": "08bd4472af7e252d2e45693b22f40991cbb5f4720374bf34c6920eaefc92b6ec"
+    },
+    {
+      "seed": 102891024,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "67a88e148f3bfffed1fc4adecea9b7034ad85c0a6eaaa6443aca9441d10bc52e"
+    },
+    {
+      "seed": 102891025,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "0a829627d9dbef74257c6f8af5438ee047b5ca71371933f6a65c6b4c0c98651d"
+    },
+    {
+      "seed": 102891026,
+      "eligible": true,
+      "phases": 46,
+      "sha256": "40f5fa63d0027867678700f1fafa295075928124f40802634efa20d9cc5b14c6"
+    },
+    {
+      "seed": 102891027,
+      "eligible": false,
+      "phases": 30,
+      "sha256": "537e8ac293f831cf6bc8512313e374c2f18a705b79c534ac1b9f4514df3e7e19"
+    },
+    {
+      "seed": 102891028,
+      "eligible": false,
+      "phases": 36,
+      "sha256": "f882b2412d376dea696192fd5287228230d0d9aac33d570b1b5d43594c047721"
+    },
+    {
+      "seed": 102891029,
+      "eligible": false,
+      "phases": 32,
+      "sha256": "8f3838cbc93451d74b7386cb6beede9af6cff9bf1b52c20badef085c3ae07504"
+    },
+    {
+      "seed": 102891030,
+      "eligible": true,
+      "phases": 28,
+      "sha256": "30a28bd622e33cfa30e22ecd858da618668223ca5ae138f31ad46c7b41b70849"
+    },
+    {
+      "seed": 102891031,
+      "eligible": true,
+      "phases": 36,
+      "sha256": "28fb3f4aff70a7d416f6f8a84521c987eef7bc08335e511bd80efa94e72c7224"
+    },
+    {
+      "seed": 102891032,
+      "eligible": false,
+      "phases": 34,
+      "sha256": "9cfe6d163842766e966ce49211809f84a47f509fbb03908125fbf1636c9d8782"
+    }
+  ]
+}

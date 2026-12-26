@@ -1,0 +1,30 @@
+{
+  "protocol": "v154-dream-acquisition-native-visible-v1",
+  "baselineCommit": "96b59c28ce374c2a4e1fbb15eb1f1181ea51620e",
+  "startSeed": 102890001,
+  "frozenEndSeed": 102890064,
+  "completedBeforeFailure": 51,
+  "failedSeed": 102890052,
+  "unrunSeeds": [
+    102890053,
+    102890064
+  ],
+  "allFrozenSeedsConsumed": true,
+  "error": "RangeError: Maximum call stack size exceeded",
+  "stackFunctions": [
+    "refreshPrintedDynamicMinionDescription",
+    "refreshDynamicMinionDescription",
+    "reconcileConditionalMinion",
+    "buffMinions",
+    "buffMinionsFromTavernSpell",
+    "applyTavernSpellEffect",
+    "resolveTriggeredRecruitTavernSpell",
+    "triggerRecruitTargetedSpellCast",
+    "applyRecruitBloodGemPulse",
+    "applyAfterRecruitSpellCastTrinkets"
+  ],
+  "controlledIndependentOldSourceReproduced": true,
+  "rawResultsAvailable": false,
+  "gateEvaluable": false,
+  "aiPromotion": false
+}

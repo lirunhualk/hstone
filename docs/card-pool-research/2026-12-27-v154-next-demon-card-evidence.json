@@ -1,0 +1,214 @@
+{
+  "mode": "audit-only-not-live",
+  "build": 260747,
+  "official": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "patch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "enUS": {
+    "url": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+    "bytes": 10035095,
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "matchesPreviouslyPinned260747": true,
+    "cards": [
+      {
+        "id": "BG37_007",
+        "name": "Pain Promoter",
+        "text": "Has +1/+2 for each damage your hero has taken this game <i>(wherever this is)</i>.",
+        "attack": 6,
+        "health": 3,
+        "techLevel": 4,
+        "race": "DEMON",
+        "mechanics": [
+          "AURA"
+        ],
+        "isBattlegroundsPoolMinion": true
+      },
+      {
+        "id": "BG37_007_G",
+        "name": "Pain Promoter",
+        "text": "Has +2/+4 for each damage your hero has taken this game <i>(wherever this is)</i>.",
+        "attack": 12,
+        "health": 6,
+        "techLevel": 4,
+        "race": "DEMON",
+        "mechanics": [
+          "AURA"
+        ],
+        "isBattlegroundsPoolMinion": null
+      },
+      {
+        "id": "BG26_523",
+        "name": "Tichondrius",
+        "text": "[x]After your hero takes\ndamage, give your Demons\n+2/+2. At the end of\n    your turn, improve this.",
+        "attack": 4,
+        "health": 8,
+        "techLevel": 6,
+        "race": "DEMON",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER",
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": true
+      },
+      {
+        "id": "BG26_523_G",
+        "name": "Tichondrius",
+        "text": "[x]After your hero takes\ndamage, give your Demons\n+4/+4. At the end of\n    your turn, improve this.",
+        "attack": 8,
+        "health": 16,
+        "techLevel": 6,
+        "race": "DEMON",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER",
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": null
+      },
+      {
+        "id": "BG24_003",
+        "name": "Nether Drake",
+        "text": "[x]At the end of your turn,\ngive your Dragons +2/+1\nand improve this.",
+        "attack": 4,
+        "health": 12,
+        "techLevel": 5,
+        "race": "DRAGON",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER"
+        ],
+        "isBattlegroundsPoolMinion": true
+      },
+      {
+        "id": "BG24_003_G",
+        "name": "Nether Drake",
+        "text": "[x]At the end of your turn,\ngive your Dragons +4/+2\nand improve this.",
+        "attack": 8,
+        "health": 24,
+        "techLevel": 5,
+        "race": "DRAGON",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER"
+        ],
+        "isBattlegroundsPoolMinion": null
+      }
+    ]
+  },
+  "zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json",
+    "bytes": 10268119,
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "matchesPreviouslyPinned260747": true,
+    "cards": [
+      {
+        "id": "BG37_007",
+        "name": "痛苦汇集者",
+        "text": "在本局对战中，你的英雄每受到过一点伤害，便拥有+1/+2<i>（无论本随从在哪）</i>。",
+        "attack": 6,
+        "health": 3,
+        "techLevel": 4,
+        "race": "DEMON",
+        "mechanics": [
+          "AURA"
+        ],
+        "isBattlegroundsPoolMinion": true
+      },
+      {
+        "id": "BG37_007_G",
+        "name": "痛苦汇集者",
+        "text": "在本局对战中，你的英雄每受到过一点伤害，便拥有+2/+4<i>（无论本随从在哪）</i>。",
+        "attack": 12,
+        "health": 6,
+        "techLevel": 4,
+        "race": "DEMON",
+        "mechanics": [
+          "AURA"
+        ],
+        "isBattlegroundsPoolMinion": null
+      },
+      {
+        "id": "BG26_523",
+        "name": "提克迪奥斯",
+        "text": "在你的英雄受到伤害后，使你的恶魔获得+2/+2。在你的回合结束时，提升此效果。",
+        "attack": 4,
+        "health": 8,
+        "techLevel": 6,
+        "race": "DEMON",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER",
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": true
+      },
+      {
+        "id": "BG26_523_G",
+        "name": "提克迪奥斯",
+        "text": "在你的英雄受到伤害后，使你的恶魔获得+4/+4。在你的回合结束时，提升此效果。",
+        "attack": 8,
+        "health": 16,
+        "techLevel": 6,
+        "race": "DEMON",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER",
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": null
+      },
+      {
+        "id": "BG24_003",
+        "name": "虚空幼龙",
+        "text": "在你的回合结束时，使你的龙获得+2/+1并提升此效果。",
+        "attack": 4,
+        "health": 12,
+        "techLevel": 5,
+        "race": "DRAGON",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER"
+        ],
+        "isBattlegroundsPoolMinion": true
+      },
+      {
+        "id": "BG24_003_G",
+        "name": "虚空幼龙",
+        "text": "在你的回合结束时，使你的龙获得+4/+2并提升此效果。",
+        "attack": 8,
+        "health": 24,
+        "techLevel": 5,
+        "race": "DRAGON",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER"
+        ],
+        "isBattlegroundsPoolMinion": null
+      }
+    ]
+  },
+  "xml": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "bytes": 17364420,
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "printedScriptDataNum1Num2": {
+      "BG24_003": [
+        2,
+        1
+      ],
+      "BG24_003_G": [
+        4,
+        2
+      ],
+      "BG26_523": [
+        2,
+        2
+      ],
+      "BG26_523_G": [
+        4,
+        4
+      ],
+      "BG37_007": [
+        1,
+        2
+      ],
+      "BG37_007_G": [
+        2,
+        4
+      ]
+    },
+    "limitations": "Initial printed script tags match base effect stats; no independently verified end-of-turn improve increment for Nether Drake/Tichondrius. Pain Promoter point count printed but raw vs prevented damage, armor, rewind and wherever ownership need native rule coverage and independent confirmation."
+  }
+}

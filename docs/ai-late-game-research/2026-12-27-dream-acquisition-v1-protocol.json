@@ -1,0 +1,29 @@
+{
+  "protocol": "v154-dream-acquisition-native-visible-v1",
+  "baselineCommit": "96b59c28ce374c2a4e1fbb15eb1f1181ea51620e",
+  "baselineContentSha256": "6eee596ce20c1793fd24a7c7757670dddf8f441d340634b9f91e40ef98a7c58f",
+  "baselineEngineSha256": "e798bf2c5706378eb938c5b9e75fd5a6d10cc782468421f80f6d8015956a4af6",
+  "poolHash": "d2c794133e38bb5f60310db8214a008fe3bf057fd24fae8a647fb3d8a587ea79",
+  "range": {
+    "startSeed": 102890001,
+    "seeds": 64
+  },
+  "lateRound": 9,
+  "gate": {
+    "unrealizedSeatTurns": 12,
+    "physicalOffers": 12,
+    "games": 8,
+    "profiles": 4
+  },
+  "maxPhases": 80,
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "6eee596ce20c1793fd24a7c7757670dddf8f441d340634b9f91e40ef98a7c58f",
+    "lib/game/engine.ts": "cc1fc94415fd6a45d06000194e92ec84af9114dbcdcc47811d8afa6e145787ba",
+    "lib/game/types.ts": "31865f5c4406493d1dd2a0bba313f492e9acd03b48be748ada2d8a0a82726c41",
+    "lib/game/s15-rotation-v154.ts": "3f9946851d72a4d366d9db6041fd6df063c5b03fc1facb79271c79ab87a4aad5",
+    "tests/frostlamp-season.test.ts": "7a3c3b38d1c971d1ed77914f5faf4f4f20d99aad6cf464dd6052dd883bf22bfc",
+    "scripts/diagnose-ai-dream-acquisition.ts": "74ab4aa08f85c980d2353c6ffce1b8c6e3e51ea6eea07a6ee6b25abe3f8c8d38",
+    "scripts/summarize-ai-dream-acquisition.ts": "03db1f8b5076e6ddd42c96e36271ba28412bea84f61f29d3a5371d358ea51b20"
+  },
+  "scope": "64 independent natural v154 boards, exact phase parity against deployed source; formal seats 1-7 only, eligible Demon lobbies. Actual shop decisions after hand processing and before selection action; same physical ID/seat-turn/lifetime separation. Narrow open board two undiscounted affordable gold offers or playable held Rewinder witness, not a simulation or committed pair. Distinguish real purchase and support sales from no acquisition. Gate for investigating candidate only, not AI promotion; no threshold changes or replays after results. All 64 seeds consumed at launch."
+}

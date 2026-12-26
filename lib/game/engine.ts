@@ -7588,6 +7588,43 @@ function advanceTrinketCounter(
   return true;
 }
 
+/** Frostlamp intentionally combines old Trinkets with newer targeted spell
+ * responders. A Bloodbound reward can itself produce enough real Tavern
+ * casts to recursively start that same reward forever. Keep the real
+ * inner casts and all their other responses, but do not re-enter a reward
+ * source that is still resolving its own gems. Nested casts may charge it
+ * up to one short of its threshold; a subsequent independent cast can
+ * complete it normally. Scope to the actual owner's synchronous call
+ * chain and clean up on every exit (including errors/transaction clones).
+ * This narrow termination invariant also protects already saved games. */
+const resolvingBloodboundRewards = new WeakMap<PlayerState,Set<string>>();
+export interface AiEarringCycleReceipt {
+  seat:PlayerId;round:number;phase:"recruit"|"combat";trinketId:string;threshold:number;progressBefore:number;
+}
+const earringCycleObservers=new WeakMap<GameState,(row:AiEarringCycleReceipt)=>void>();
+function resolveBloodboundReward(
+  state:GameState,phase:"recruit"|"combat",player:PlayerState, definition:TrinketDefinition, threshold:number, resolveReward:()=>void,
+):void {
+  let active = resolvingBloodboundRewards.get(player);
+  if (active?.has(definition.id)) {
+    const before=player.trinketCounters[definition.id]??0;
+    player.trinketCounters[definition.id] = Math.min(threshold-1,before+1);
+    if(before+1>=threshold)earringCycleObservers.get(state)?.({seat:player.id,round:state.round,phase,trinketId:definition.id,threshold,progressBefore:before});
+    return;
+  }
+  if (!advanceTrinketCounter(player,definition,threshold)) return;
+  if (!active) {
+    active=new Set<string>();
+    resolvingBloodboundRewards.set(player,active);
+  }
+  active.add(definition.id);
+  try { resolveReward(); }
+  finally {
+    active.delete(definition.id);
+    if (active.size===0) resolvingBloodboundRewards.delete(player);
+  }
+}
+
 function perRoundTrinketTriggerUses(
   player: PlayerState,
   definition: TrinketDefinition,
@@ -8024,25 +8061,16 @@ function applyAfterRecruitSpellCastTrinkets(
     player,
     BLOODBOUND_EARRINGS_BY_CARD_ID,
   )) {
-    if (!advanceTrinketCounter(player, definition, value.threshold)) {
-      continue;
-    }
-    const targets = [...player.board];
-    for (
-      let application = 0;
-      application < value.bloodGemsPerMinion;
-      application += 1
-    ) {
-      for (const target of targets) {
-        if (
-          player.board.some(
-            (candidate) => candidate.instanceId === target.instanceId,
-          )
-        ) {
-          applyRecruitBloodGemPulse(state, player, target);
+    resolveBloodboundReward(state,"recruit",player,definition,value.threshold,()=>{
+      const targets = [...player.board];
+      for (let application = 0; application < value.bloodGemsPerMinion; application += 1) {
+        for (const target of targets) {
+          if (player.board.some(candidate=>candidate.instanceId===target.instanceId)) {
+            applyRecruitBloodGemPulse(state,player,target);
+          }
         }
       }
-    }
+    });
   }
   for (const { definition, value: threshold } of configuredOwnedTrinkets(
     player,
@@ -8482,7 +8510,30 @@ export interface AiDreamPulseReceipt {
   netArmorDamage:number;netHealthDamage:number;
   targets:Array<{instanceId:string;definitionId:string;attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number}>;
 }
+/** Own visible shop and existing resources at an actual post-hand shop
+ * decision; all rows are detached. Open-board two-card witnesses are
+ * deliberately conservative eligibility tests, not simulated purchases. */
+export interface AiDreamSupportOffer {
+  instanceId:string;definitionId:string;golden:boolean;
+  currency:"gold"|"health";cost:number;affordable:boolean;actualBuyAllowed:boolean;
+}
+export interface AiDreamOfferOpportunity extends AiDreamSupportOffer {
+  deployAllowed:boolean;healthBufferAllowed:boolean;triple:boolean;
+  certifiedReplacement:boolean;openSlot:boolean;singleReady:boolean;
+  openShopPairIds:string[];openHeldBridgeIds:string[];
+}
+export interface AiDreamAcquisitionDecision {
+  actions:number;refreshes:number;gold:number;health:number;armor:number;tier:number;
+  boardSize:number;handSize:number;boardDreamIds:string[];liveRewinderIds:string[];
+  heldRewinderIds:string[];playableHeldRewinderIds:string[];
+  heldTavernSpells:number;boardDemons:number;bestMinionOfferId:string|null;
+  offers:AiDreamOfferOpportunity[];shopRewinders:AiDreamSupportOffer[];
+}
+export interface AiDreamAcquisitionState {
+  liveRewinderIds:string[];heldRewinderIds:string[];dreamBoardIds:string[];dreamHandIds:string[];dreamShopIds:string[];
+}
 type AiRecruitFlowTracker = {
+  dreamAcquisition?:AiDreamAcquisitionDecision[];
   dreamPulses?:AiDreamPulseReceipt[];
   patronMissions?:AiPatronMissionReceipt[];
   mawCasterSacrifices?:AiMawCasterReceipt[];
@@ -25316,6 +25367,63 @@ function aiDreamCanDeploy(player: PlayerState, card: BoardMinionInstance): boole
   const pulses = aiDreamPulses(player.board) + (player.board.includes(card) ? 0 : card.golden ? 2 : 1);
   return player.board.some(aiLivingRewinder) && aiDreamHealthBuffer(player, pulses);
 }
+function aiDreamAcquisitionState(player:PlayerState):AiDreamAcquisitionState {
+  const held=player.hand.filter((card):card is BoardMinionInstance=>card.kind==="minion");
+  return {
+    liveRewinderIds:player.board.filter(aiLivingRewinder).map(c=>c.instanceId),
+    heldRewinderIds:held.filter(aiLivingRewinder).map(c=>c.instanceId),
+    dreamBoardIds:player.board.filter(c=>c.definitionId===S15_DREAM_INQUISITOR_ID&&c.health>0).map(c=>c.instanceId),
+    dreamHandIds:held.filter(c=>c.definitionId===S15_DREAM_INQUISITOR_ID).map(c=>c.instanceId),
+    dreamShopIds:player.shop.filter(c=>c.definitionId===S15_DREAM_INQUISITOR_ID).map(c=>c.instanceId),
+  };
+}
+function observeAiDreamAcquisitionDecision(state:GameState,player:PlayerState,actions:number,refreshes:number,bestShopIndex:number,excludedId:string|null):void {
+  const tracker=aiRecruitFlowTrackers.get(state);
+  if (tracker?.player!==player || !tracker.dreamAcquisition || state.round<6 || !hasV154Rules(state.contentVersion)) return;
+  const dreams=player.shop.filter(c=>c.definitionId===S15_DREAM_INQUISITOR_ID);
+  if (!dreams.length) return; // only actual shop offers, no inferred exposure
+  const liveRewinders=player.board.filter(aiLivingRewinder);
+  const heldRewinders=player.hand.filter((c):c is BoardMinionInstance=>c.kind==="minion"&&aiLivingRewinder(c));
+  const playableHeld=heldRewinders.filter(c=>(c.playableFromRound??0)<=state.round&&(c.destroyAfterPlayThroughRound??-1)<state.round);
+  const shopRewinders=player.shop.filter(aiLivingRewinder);
+  const quoteRow=(c:BoardMinionInstance):AiDreamSupportOffer=>{
+    const index=player.shop.indexOf(c),quote=getMinionPurchaseQuote(state,player.id,index);
+    if(!quote)throw Error("visible Demon support missing quote");
+    return {instanceId:c.instanceId,definitionId:c.definitionId,golden:c.golden,currency:quote.currency,
+      cost:quote.cost,affordable:quote.affordable,actualBuyAllowed:c.instanceId!==excludedId&&canAiPurchaseMinion(state,player,index)};
+  };
+  const support=shopRewinders.map(quoteRow);
+  const offers=dreams.map((card):AiDreamOfferOpportunity=>{
+    const row=quoteRow(card),deployAllowed=aiDreamCanDeploy(player,card),healthBufferAllowed=aiDreamHealthBuffer(player,aiDreamPulses(player.board)+(card.golden?2:1));
+    const triple=tripleProgressForCandidate(player,card)>=2;
+    const openSlot=player.board.length<MAX_BOARD_SIZE;
+    const certifiedReplacement=!openSlot&&!triple&&deployAllowed&&aiReplacementPlan(player,card)!==null;
+    const singleReady=deployAllowed&&row.actualBuyAllowed&&(openSlot||triple||certifiedReplacement);
+    // This narrow two-slot witness intentionally excludes full-board sales,
+    // shared/health discounts and known triples. Re-checking prices after
+    // each genuine purchase remains mandatory for a future candidate.
+    const pairBase=!liveRewinders.length&&player.board.length<=MAX_BOARD_SIZE-2&&player.hand.length<MAX_HAND_SIZE&&
+      !player.board.some(c=>c.definitionId===card.definitionId)&&tripleProgressForCandidate(player,card)===0&&
+      card.instanceId!==excludedId&&row.currency==="gold"&&row.cost===3&&row.affordable;
+    const projectedWith=(c:BoardMinionInstance)=>aiDreamCanDeploy({...player,board:[...player.board,c]},card);
+    const openShopPairIds=pairBase&&player.hand.length<=MAX_HAND_SIZE-2&&player.gold>=6&&heldRewinders.length===0?
+      shopRewinders.filter((c,i)=>support[i].actualBuyAllowed&&support[i].currency==="gold"&&support[i].cost===3&&
+        tripleProgressForCandidate(player,c)===0&&projectedWith(c)).map(c=>c.instanceId):[];
+    const openHeldBridgeIds=pairBase?
+      playableHeld.filter(c=>tripleProgressForCandidate(player,c)<2&&projectedWith(c)).map(c=>c.instanceId):[];
+    return {...row,deployAllowed,healthBufferAllowed,triple,certifiedReplacement,openSlot,singleReady,openShopPairIds,openHeldBridgeIds};
+  });
+  tracker.dreamAcquisition.push({
+    actions,refreshes,gold:player.gold,health:player.health,armor:player.armor,tier:player.tavernTier,
+    boardSize:player.board.length,handSize:player.hand.length,
+    boardDreamIds:player.board.filter(c=>c.definitionId===S15_DREAM_INQUISITOR_ID&&c.health>0).map(c=>c.instanceId),
+    liveRewinderIds:liveRewinders.map(c=>c.instanceId),heldRewinderIds:heldRewinders.map(c=>c.instanceId),
+    playableHeldRewinderIds:playableHeld.map(c=>c.instanceId),
+    heldTavernSpells:player.hand.filter(c=>c.kind==="tavernSpell"&&!isSystemTavernSpellDefinitionId(c.definitionId)).length,
+    boardDemons:player.board.filter(c=>c.health>0&&minionHasTribe(c,"demon")).length,
+    bestMinionOfferId:player.shop[bestShopIndex]?.instanceId??null,offers,shopRewinders:support,
+  });
+}
 function aiDreamProtectRemoval(player: PlayerState, card: BoardMinionInstance, incoming?: BoardMinionInstance): boolean {
   if (!aiDreamPulses(player.board) && incoming?.definitionId !== S15_DREAM_INQUISITOR_ID) return false;
   return aiLivingRewinder(card) &&
@@ -28163,6 +28271,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       player,
       galakrondChainTargetInstanceId,
     );
+    observeAiDreamAcquisitionDecision(state,player,actions,refreshes,shopIndex,galakrondChainTargetInstanceId);
     const bestMinionOffer =
       shopIndex >= 0 ? player.shop[shopIndex] : undefined;
     const minionPurchaseQuote =
@@ -37093,16 +37202,16 @@ function triggerCombatAfterSpellCast(
   const owner = persistentCombatOwner(context, ownerId);
   if (owner) {
     for (const { definition, value } of configuredOwnedTrinkets(owner, BLOODBOUND_EARRINGS_BY_CARD_ID)) {
-      if (!advanceTrinketCounter(owner, definition, value.threshold)) continue;
-      for (let application = 0; application < value.bloodGemsPerMinion; application += 1) {
-        for (const target of [...board]) {
-          if (target.health <= 0 || !board.includes(target)) continue;
-          applyCombatBloodGemPulse(context, ownerId, target, {
-            actorInstanceId: definition.id,
-            sourceLabel: definition.name,
-          });
+      resolveBloodboundReward(context.state,"combat",owner,definition,value.threshold,()=>{
+        for (let application = 0; application < value.bloodGemsPerMinion; application += 1) {
+          for (const target of [...board]) {
+            if (target.health <= 0 || !board.includes(target)) continue;
+            applyCombatBloodGemPulse(context,ownerId,target,{
+              actorInstanceId:definition.id,sourceLabel:definition.name,
+            });
+          }
         }
-      }
+      });
     }
     for (const { definition, value: threshold } of configuredOwnedTrinkets(owner, ARCHAIC_SCROLL_THRESHOLD_BY_CARD_ID)) {
       if (advanceTrinketCounter(owner, definition, threshold)) {
@@ -44351,6 +44460,7 @@ export interface AiRecruitFlowSnapshot {
   board:Array<{instanceId:string;definitionId:string;golden:boolean;stats:number;recurring:boolean}>;
 }
 export interface AiRecruitFlowRow {
+  dreamAcquisition?:{before:AiDreamAcquisitionState;afterActions:AiDreamAcquisitionState;afterEndTurn:AiDreamAcquisitionState;decisions:AiDreamAcquisitionDecision[]};
   dreamPulses?:AiDreamPulseReceipt[];
   patronMissions?:AiPatronMissionReceipt[];
   mawCasterSacrifices?:AiMawCasterReceipt[];
@@ -44409,7 +44519,7 @@ export interface AiBloodfinTiming {
 }
 const aiBloodfinTimingObservers=new WeakMap<GameState,(row:AiBloodfinTiming)=>void>();
 
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void):GameState{
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(observeGoldenTouch)aiGoldenTouchObservers.set(next,observeGoldenTouch);
@@ -44418,12 +44528,14 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   if(observeBloodfin)aiBloodfinObservers.set(next,observeBloodfin);
   if(observeBloodfinTiming)aiBloodfinTimingObservers.set(next,observeBloodfinTiming);
   if(observeRitualCombat)aiRitualCombatObservers.set(next,observeRitualCombat);
+  if(observeEarringCycle)earringCycleObservers.set(next,observeEarringCycle);
   try{
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       const tracked:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[],
-        ...(trackTargetedBuffs?{targetedBuffs:[]}:{}),...(trackCheapPurchasePulses?{cheapPurchasePulses:[]}:{})};
+        ...(trackTargetedBuffs?{targetedBuffs:[]}:{}),...(trackCheapPurchasePulses?{cheapPurchasePulses:[]}:{}),...(trackDreamAcquisition?{dreamAcquisition:[]}:{})};
       const before=flowSnapshot(player);
+      const dreamBefore=trackDreamAcquisition?aiDreamAcquisitionState(player):undefined;
       let stop:AiRecruitStopDiagnostic|undefined;
       aiRecruitFlowTrackers.set(current,tracked);
       const cycle:PaidCycleTracker={player,nextIndex:0,stack:[],rows:[]};
@@ -44431,6 +44543,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
       try{
         runAiRecruit(current,player,row=>{stop=row;});
         const afterActions=flowSnapshot(player);
+        const dreamAfterActions=trackDreamAcquisition?aiDreamAcquisitionState(player):undefined;
         const goldenAfterActions=observeGoldenTouch?goldenTouchZoneSnapshot(current,player):undefined;
         const goldMinions=player.shop.filter((_,index)=>{
           const quote=getMinionPurchaseQuote(current,player.id,index);
@@ -44446,7 +44559,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         const afterEndTurn=flowSnapshot(player);
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
-          goldSpend:{...tracked.gold},...(tracked.dreamPulses?{dreamPulses:tracked.dreamPulses}:{}),...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
+          goldSpend:{...tracked.gold},...(dreamBefore&&dreamAfterActions&&tracked.dreamAcquisition?{dreamAcquisition:{before:dreamBefore,afterActions:dreamAfterActions,afterEndTurn:aiDreamAcquisitionState(player),decisions:tracked.dreamAcquisition}}:{}),...(tracked.dreamPulses?{dreamPulses:tracked.dreamPulses}:{}),...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,
           ...(trackCheapPurchasePulses?{cheapPurchasePulses:tracked.cheapPurchasePulses}:{}),...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
@@ -44457,7 +44570,14 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
-  }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);aiFuturefinObservers.delete(next);aiBloodfinObservers.delete(next);aiBloodfinTimingObservers.delete(next);aiRitualCombatObservers.delete(next);}
+  }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);aiFuturefinObservers.delete(next);aiBloodfinObservers.delete(next);aiBloodfinTimingObservers.delete(next);aiRitualCombatObservers.delete(next);earringCycleObservers.delete(next);}
+}
+
+/** Narrow offline entry point; normal gameplay and other research callers
+ * never allocate or read the Dream acquisition snapshots. */
+export function advanceHeadlessGameWithDreamAcquisitionDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void):GameState {
+  return advanceHeadlessGameWithRecruitFlowDiagnostics(state,observe,false,false,
+    undefined,undefined,undefined,undefined,undefined,false,undefined,true,observeEarringCycle);
 }
 
 /** Normal headless phase with read-only, detached receipts from the audited

@@ -1,10 +1,11 @@
+import { hasV155Rules } from "./s15-rotation-v155.ts";
 import type { MinionDefinition } from "./types.ts";
 
 /** S15 build 260747: Dream Inquisitor is a real per-cast Demon engine. */
 export const S15_V154_ROSTER_VERSION = "battlegrounds-36.0.3-247416-s15-mix-v154";
 export const S15_DREAM_INQUISITOR_ID = "s15-BG32_892";
 export function hasV154Rules(version: unknown): boolean {
-  return version === S15_V154_ROSTER_VERSION;
+  return version === S15_V154_ROSTER_VERSION || hasV155Rules(version);
 }
 export const S15_V154_ADDITIONS = Object.freeze<readonly MinionDefinition[]>([
   {

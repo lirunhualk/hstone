@@ -1,0 +1,34 @@
+{
+  "protocol": "v155-bounded-bloodbound-reward-and-independent-dream-pilot-v1",
+  "baselineCommit": "96b59c28ce374c2a4e1fbb15eb1f1181ea51620e",
+  "baselineContentSha256": "6eee596ce20c1793fd24a7c7757670dddf8f441d340634b9f91e40ef98a7c58f",
+  "baselineEngineSha256": "e798bf2c5706378eb938c5b9e75fd5a6d10cc782468421f80f6d8015956a4af6",
+  "poolHash": "d2c794133e38bb5f60310db8214a008fe3bf057fd24fae8a647fb3d8a587ea79",
+  "range": {
+    "startSeed": 102891001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102892001,
+    "seeds": 8
+  },
+  "lateRound": 9,
+  "gate": {
+    "unrealizedSeatTurns": 12,
+    "physicalOffers": 12,
+    "games": 8,
+    "profiles": 4
+  },
+  "maxPhases": 80,
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "1c2ee261ff7ff70eabda72276ab382703984b34c275934e96bfa32eac8476c55",
+    "lib/game/engine.ts": "3c32a04dafcea5ac5566a82c7dc63312a8a789522698d57403c36b6112c0e8ee",
+    "lib/game/types.ts": "31865f5c4406493d1dd2a0bba313f492e9acd03b48be748ada2d8a0a82726c41",
+    "lib/game/s15-rotation-v154.ts": "6afab3e2f740b7bd035b1e5117a91bcc01fc6259ad4d6d245a600c06491a2e81",
+    "lib/game/s15-rotation-v155.ts": "6b59397a3b03baf86ae04517d08378f8c9eb01f29d31ea8edca368612f5227e6",
+    "tests/frostlamp-season.test.ts": "ceae4260b30c54b5f5e4a23a153c4dcf9e43da19c13060b7f5da517df0a73433",
+    "scripts/smoke-s15-v155.ts": "97a94b2c83d9bd45c8352a2f8871c6de93e023ee87129249ae22b9356410cb49",
+    "scripts/summarize-ai-dream-acquisition.ts": "03db1f8b5076e6ddd42c96e36271ba28412bea84f61f29d3a5371d358ea51b20"
+  },
+  "scope": "Independent fresh 32 v155 natural games actual bounded reentry and own Dream acquisition receipts versus no observer exact phase; separate eight old v154 stable ordinary games against exact deployed baseline. Prior failed entire 64 block remains permanently retired; pilot gate same fixed conservative threshold but separate sample, no strength claim or reruns. All new ranges consumed on launch."
+}
