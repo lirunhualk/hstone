@@ -1,5 +1,7 @@
 "use client";
 
+import { hasV154Rules } from "../lib/game/s15-rotation-v154.ts";
+
 import {
   useCallback,
   useEffect,
@@ -8663,7 +8665,7 @@ export default function GameClient() {
     game.phase === "combat" && battle
       ? (battle.alivePlayersAtCombatStart ??
         game.players.filter((player) => player.alive).length)
-      : game.players.filter((player) => player.alive).length;
+      : game.players.filter((player) => player.alive || (hasV154Rules(game.contentVersion) && player.eliminatedRound === game.round)).length;
   const currentDamageCap =
     game.phase === "combat" && battle && battle.damageCap !== undefined
       ? battle.damageCap

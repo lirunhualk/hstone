@@ -1,3 +1,4 @@
+import {S15_V154_ROSTER_VERSION,S15_DREAM_INQUISITOR_ID} from "../lib/game/s15-rotation-v154.ts";
 import { S15_V153_ROSTER_VERSION } from "../lib/game/s15-rotation-v153.ts";
 import { S15_V152_ROSTER_VERSION, S15_PATRON_GATHERER_ID } from "../lib/game/s15-rotation-v152.ts";
 import { S15_V151_ROSTER_VERSION, S15_V151_RETIRED_MINION_IDS } from "../lib/game/s15-rotation-v151.ts";
@@ -632,7 +633,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V153_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V154_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -10109,4 +10110,230 @@ test("v153 combat self-damage repair preserves identical v152 ordinary/spell poo
     assert.deepEqual(minionDefinitionsForSeason(season,S15_V152_ROSTER_VERSION),minionDefinitionsForSeason(season,S15_V153_ROSTER_VERSION));
     restoreSave(old);restoreSave(now);
   }
+});
+
+const DREAM_COIN = "tavern-spell-tavern-coin";
+const DREAM_ALLY = "s15-BG37_005";
+const DREAM_NEUTRAL = "BG35_801";
+const DREAM_RUNIC = "s15-BG36_245";
+const DREAM_BOOM = "s15-BG36_620";
+function dreamState(copies=1,rewinder=false):GameState{
+  let s=createGame(123022,undefined,FROSTLAMP_SEASON_ID,S15_V154_ROSTER_VERSION);
+  assert.ok(s.activeTribes.includes("demon"));
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.systemEventId=null;s.lobbySystemsEnabled=false;
+  s=engineerAdd(s,S15_DREAM_INQUISITOR_ID,copies);
+  s=engineerAdd(s,DREAM_ALLY);s=engineerAdd(s,DREAM_NEUTRAL);
+  if(rewinder)s=engineerAdd(s,S15_REWINDER_ID);
+  s.players[0].health=40;s.players[0].armor=1;s.players[0].gold=10;s.round=10;
+  return s;
+}
+function castDreamCoin(s:GameState):GameState{
+  s=buyMissionSpell(s,DREAM_COIN);
+  const c=s.players[0].hand.find(c=>c.definitionId===DREAM_COIN)!;
+  return gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:c.instanceId});
+}
+test("v154 Dream Inquisitor single ordinary addition matches fixed print and historical pool/save eligibility",()=>{
+  const d=getMinionDefinition(S15_DREAM_INQUISITOR_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.tier,d.attack,d.health,d.tribes,d.afterTavernSpellCast],
+    ["BG32_892","BG32_892_G",5,5,5,["demon"],[{kind:"damageHeroBuffDemons"}]]);
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(123022,undefined,season,S15_V153_ROSTER_VERSION),now=createGame(123022,undefined,season,S15_V154_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_DREAM_INQUISITOR_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.ok(now.pool[S15_DREAM_INQUISITOR_ID]>0);assert.deepEqual(old.spellPool,now.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V153_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V154_ROSTER_VERSION));
+    restoreSave(old);restoreSave(now);
+    const wrong=structuredClone(old);wrong.pool[S15_DREAM_INQUISITOR_ID]=1;assert.equal(normalizePersistedGameState(wrong),null);
+    assert.equal(refreshOnly(structuredClone(now),S15_DREAM_INQUISITOR_ID,1,4).players[0].shop.length,0);
+  }
+  const closed=Array.from({length:30},(_,i)=>createGame(1000*i+10,undefined,FROSTLAMP_SEASON_ID,S15_V154_ROSTER_VERSION)).find(s=>!s.activeTribes.includes("demon"));assert.ok(closed);
+  assert.equal(closed.pool[S15_DREAM_INQUISITOR_ID],0);
+  for(const copies of [1,3]){
+    const s=dreamState(copies),c=host136(s,S15_DREAM_INQUISITOR_ID);
+    assert.equal(c.golden,copies===3);assert.equal(c.cardId,copies===3?"BG32_892_G":"BG32_892");
+    assert.deepEqual([c.attack,c.health],[copies===3?10:5,copies===3?10:5]);restoreSave(s);
+  }
+});
+test("v154 recruit normal and Golden Dream each resolve the actual cast, armor then health, board Demons only",()=>{
+  for(const count of [1,3]){
+    let s=dreamState(count),p=s.players[0];const scale=count===3?2:1;
+    s=buyCopies(s,DREAM_ALLY);p=s.players[0];const held=p.hand.find(c=>c.definitionId===DREAM_ALLY)!;
+    const before=p.board.map(c=>[c.instanceId,c.attack,c.health,c.tribes.includes("demon")] as const);
+    const handStats=held.kind==="minion"?[held.attack,held.health]:[];
+    const castCount=p.tavernSpellsCastThisTurn;
+    s=castDreamCoin(s);p=s.players[0];
+    assert.deepEqual([p.armor,p.health,p.tavernSpellsCastThisTurn-castCount],[0,41-scale,1]);
+    for(const [id,a,h,demon] of before){const c=p.board.find(c=>c.instanceId===id)!;assert.deepEqual([c.attack,c.health],[a+(demon?scale:0),h+(demon?scale:0)]);}
+    const after=p.hand.find(c=>c.instanceId===held.instanceId)!;assert.ok(after.kind==="minion");assert.deepEqual([after.attack,after.health],handStats);
+    restoreSave(s);
+  }
+});
+test("v154 actual targeted spell repeats and each Golden Dream pulse separately triggers Soul Rewinder",()=>{
+  let s=dreamState(3,true);s=engineerAdd(s,"BG35_883",3);const p=s.players[0];
+  const dream=host136(s,S15_DREAM_INQUISITOR_ID),rewinder=host136(s,S15_REWINDER_ID),neutral=host136(s,DREAM_NEUTRAL);
+  const before=[dream.attack,dream.health,rewinder.attack,rewinder.health,neutral.attack,neutral.health,p.tavernSpellsCastThisTurn];
+  p.health=1;p.armor=0; // genuine lethal-size pulses still rewind before death check.
+  s=castMissionSpell(s,SCHOLAR_BANANA,neutral.instanceId);
+  const next=s.players[0],d=host136(s,S15_DREAM_INQUISITOR_ID),r=host136(s,S15_REWINDER_ID),n=host136(s,DREAM_NEUTRAL);
+  assert.deepEqual([next.health,next.armor,s.phase],[1,0,"recruit"]);
+  assert.equal(next.tavernSpellsCastThisTurn-before[6],3);
+  assert.deepEqual([d.attack,d.health,r.attack,r.health,n.attack,n.health],[before[0]+6,before[1]+6,before[2]+6,before[3]+18,before[4]+6,before[5]+6]);
+  restoreSave(s);
+});
+test("v154 actual mandatory Bloodfin end-turn copies trigger Dream for each cast without consuming held original",()=>{
+  let s=dreamState(3,true);s=engineerAdd(s,S15_BLOODFIN_SCHOLAR_ID,3);s=engineerAdd(s,DREAM_NEUTRAL);
+  s.players[1].board=[s.players[0].board.pop()!];prepareTravelFight(s,1,1);
+  s=buyMissionSpell(s,SCHOLAR_BANANA);const p=s.players[0],held=p.hand.find(c=>c.definitionId===SCHOLAR_BANANA)!;
+  const d=host136(s,S15_DREAM_INQUISITOR_ID),r=host136(s,S15_REWINDER_ID),before=[d.attack,d.health,r.attack,r.health,p.tavernSpellsCastThisTurn];
+  p.health=40;p.armor=1;p.gold=0;
+  s=gameReducer(s,{type:"END_TURN"});const next=s.players[0],dd=host136(s,S15_DREAM_INQUISITOR_ID),rr=host136(s,S15_REWINDER_ID);
+  assert.deepEqual([next.health,next.armor,next.tavernSpellsCastThisTurn-before[4]],[40,1,2]);
+  assert.deepEqual([dd.attack,dd.health,rr.attack,rr.health],[before[0]+4,before[1]+4,before[2]+4,before[3]+12]);
+  assert.ok(next.hand.some(c=>c.instanceId===held.instanceId));restoreSave(s);
+});
+function dreamCombatFixture(deadRewinder:boolean,dreamCopies=3):GameState{
+  let s=dreamState(dreamCopies,true);s=engineerAdd(s,DREAM_BOOM);s=engineerAdd(s,DREAM_RUNIC);s=engineerAdd(s,DREAM_NEUTRAL);
+  // Actual purchased cards, move one to enemy and keep the human warband in
+  // deliberate order. First opening Boom kills a fragile Rewinder before Runic.
+  s.players[1].board=[s.players[0].board.pop()!];prepareTravelFight(s,1,100);
+  const p=s.players[0],boom=host136(s,DREAM_BOOM),runic=host136(s,DREAM_RUNIC),rewinder=host136(s,S15_REWINDER_ID);
+  p.board=[boom,runic,...p.board.filter(c=>c!==boom&&c!==runic)];
+  for(const c of p.board){c.attack=20;c.health=100;}
+  rewinder.health=deadRewinder?1:100;p.health=40;p.armor=1;p.gold=0;
+  return restoreSave(s);
+}
+test("v154 actual combat Runic casts twice, each Golden pulse rewinds only on living combat Rewinder and never buffs dead target",()=>{
+  for(const dead of [false,true]){
+    let s=dreamCombatFixture(dead),p=s.players[0];
+    const d=host136(s,S15_DREAM_INQUISITOR_ID),r=host136(s,S15_REWINDER_ID),runic=host136(s,DREAM_RUNIC);
+    const original=[d.attack,d.health,r.attack,r.health];
+    s=gameReducer(s,{type:"END_TURN"});const battle=s.lastBattle!;
+    const casts=battle.events.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId===runic.instanceId);
+    const damage=battle.events.filter(e=>e.type==="heroDamage"&&e.actorInstanceId===d.instanceId&&e.selfDamage);
+    assert.equal(casts.length,2);assert.equal(damage.length,4);
+    assert.ok(damage.every(e=>e.amount===1&&e.selfDamageRewound===!dead));
+    assert.deepEqual(damage.map(e=>[e.armorAbsorbed,e.healthDamage]),dead?[[1,0],[0,1],[0,1],[0,1]]:[[0,0],[0,0],[0,0],[0,0]]);
+    const buffs=battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===d.instanceId&&e.attackDelta===1&&e.healthDelta===1);
+    assert.equal(buffs.filter(e=>e.targetInstanceId===d.instanceId).length,4);
+    assert.equal(buffs.filter(e=>e.targetInstanceId===r.instanceId).length,dead?0:4);
+    assert.equal(buffs.filter(e=>e.retained).length,0);
+    p=s.players[0];assert.deepEqual([host136(s,S15_DREAM_INQUISITOR_ID).attack,host136(s,S15_DREAM_INQUISITOR_ID).health,
+      host136(s,S15_REWINDER_ID).attack,host136(s,S15_REWINDER_ID).health],original);
+    assert.equal(p.health,dead?37:40);assert.equal(p.armor,dead?0:1);restoreSave(s);
+  }
+});
+test("v154 lethal recruit action immediately ends the human game, returns pool, and cannot cast or buy again",()=>{
+  let s=dreamState();const p=s.players[0];p.health=1;p.armor=0;
+  const cardId=host136(s,S15_DREAM_INQUISITOR_ID).instanceId;
+  s=castDreamCoin(s);
+  const end=s.players[0];assert.equal(end.health,0);assert.equal(end.alive,false);assert.equal(s.phase,"gameOver");
+  assert.equal(end.eliminatedRound,s.round);assert.equal(s.pendingInteraction,null);assert.ok(end.placement);
+  assert.equal(end.board.find(c=>c.instanceId===cardId)?.poolCopies,0);assert.ok(s.pool[S15_DREAM_INQUISITOR_ID]>0);
+  assert.equal(gameReducer(s,{type:"REFRESH_SHOP"}),s);assert.equal(gameReducer(s,{type:"END_TURN"}),s);
+  restoreSave(s);
+});
+
+test("v154 native AI buys Dream only with a living Rewinder, then uses a real held spell efficiently",()=>{
+  for(const withRewinder of [false,true]){
+    let s=dreamState(1,withRewinder);s=refreshOnly(s,S15_DREAM_INQUISITOR_ID,1,5);
+    const human=s.players[0],ai=s.players[1],offer=human.shop[0];assert.ok(offer);
+    const original=host136(s,S15_DREAM_INQUISITOR_ID);
+    // Preserve the human purchased source as a fixture opponent, no fabricated AI purchase.
+    ai.board=human.board.filter(c=>c.definitionId!==S15_DREAM_INQUISITOR_ID);
+    human.board=[original];human.shop=[];human.gold=0;
+    prepareTravelFight(s,1,100);ai.gold=3;ai.tavernTier=5;ai.shop=[offer];ai.hand=[];ai.spellShop=null;ai.additionalSpellShop=[];
+    ai.freeRefreshes=0;ai.heroPowerId=null;ai.trinketIds=[];s.round=10;
+    const end=gameReducer(s,{type:"END_TURN"}).players[1];
+    assert.equal(end.board.some(c=>c.instanceId===offer.instanceId),withRewinder);
+    assert.equal(end.hand.some(c=>c.instanceId===offer.instanceId),false);
+  }
+  let s=dreamState(3,true);s=buyMissionSpell(s,SCHOLAR_BANANA);
+  const h=s.players[0],a=s.players[1],d=host136(s,S15_DREAM_INQUISITOR_ID),r=host136(s,S15_REWINDER_ID),before=[d.attack,d.health,r.attack,r.health];
+  // Give AI the actual bought/combined entities and the actual held Tavern spell.
+  a.board=h.board.filter(c=>c.definitionId!==DREAM_NEUTRAL);a.hand=h.hand;h.hand=[];h.board=h.board.filter(c=>c.definitionId===DREAM_NEUTRAL);
+  h.gold=0;a.shop=[];a.spellShop=null;a.additionalSpellShop=[];a.gold=0;a.heroPowerId=null;a.trinketIds=[];
+  a.health=40;a.armor=1;a.tavernTier=5;s.round=10;
+  for(const c of a.board){c.health+=100;c.attack+=100;}
+  const aBefore=a.board.map(c=>[c.instanceId,c.attack,c.health] as const);
+  const end=gameReducer(s,{type:"END_TURN"}).players[1];
+  assert.ok(!end.hand.some(c=>c.definitionId===SCHOLAR_BANANA));
+  assert.deepEqual([end.health,end.armor],[40,1]);
+  const after=end.board.find(c=>c.instanceId===d.instanceId)!,rewound=end.board.find(c=>c.instanceId===r.instanceId)!;
+  const dBefore=aBefore.find(c=>c[0]===d.instanceId)!,rBefore=aBefore.find(c=>c[0]===r.instanceId)!;
+  assert.ok(after.attack>=dBefore[1]+2&&after.health>=dBefore[2]+2);
+  assert.ok(rewound.attack>=rBefore[1]+2&&rewound.health>=rBefore[2]+6);
+  assert.ok(before[0]>0);
+});
+test("v154 AI protects a last living Rewinder, permits the human sale, and safely exits a generated unprotected engine",async()=>{
+  const {headlessRecruitActionIsSafe}=await import("../lib/game/engine.ts");
+  let s=dreamState(1,true),p=s.players[0];const r=host136(s,S15_REWINDER_ID);
+  const index=p.board.indexOf(r);
+  assert.equal(headlessRecruitActionIsSafe(s,p.id,{type:"SELL_MINION",boardIndex:index}),false);
+  const sold=gameReducer(s,{type:"SELL_MINION",boardIndex:index});assert.equal(sold.players[0].board.some(c=>c.instanceId===r.instanceId),false);
+  s=dreamState(1,false);s=buyMissionSpell(s,DREAM_COIN);p=s.players[0];const a=s.players[1],dream=host136(s,S15_DREAM_INQUISITOR_ID);
+  const held=p.hand.find(c=>c.definitionId===DREAM_COIN)!;
+  a.board=p.board.filter(c=>c.definitionId!==DREAM_NEUTRAL);p.board=p.board.filter(c=>c.definitionId===DREAM_NEUTRAL);a.hand=[held];p.hand=[];
+  a.health=5;a.armor=0;a.gold=0;a.shop=[];a.spellShop=null;a.additionalSpellShop=[];a.heroPowerId=null;a.trinketIds=[];
+  p.gold=0;s.round=10;const count=a.tavernSpellsCastThisTurn;
+  assert.equal(headlessRecruitActionIsSafe(s,a.id,{type:"CAST_TAVERN_SPELL",cardInstanceId:held.instanceId}),false);
+  for(const c of a.board)c.health=100;
+  const n=gameReducer(s,{type:"END_TURN"}),end=n.players[1];
+  assert.ok(!end.board.some(c=>c.instanceId===dream.instanceId));assert.equal(end.tavernSpellsCastThisTurn-count,1);
+  assert.ok(end.health>0);
+});
+test("v154 a Dream ghost has combat-only ordinary gains but no hero damage or persistent former-owner write",()=>{
+  const s=dreamCombatFixture(false,1),human=s.players[0],ghost=s.players[3];
+  const d=host136(s,S15_DREAM_INQUISITOR_ID),runic=host136(s,DREAM_RUNIC);
+  // Transfer purchased ordinary cards to the formerly eliminated ghost's
+  // board, clear pool ownership as a native ghost snapshot does.
+  ghost.board=human.board.filter(c=>c===d||c===runic).map(c=>({...c,poolCopies:0}));
+  ghost.alive=false;ghost.eliminatedRound=7;ghost.health=0;ghost.armor=0;
+  human.board=human.board.filter(c=>c!==d&&c!==runic);
+  const third=s.players[2];third.alive=true;third.health=40;third.armor=0;third.gold=0;
+  third.heroPowerId=null;third.trinketIds=[];third.board=[{...structuredClone(s.players[1].board[0]),instanceId:"v154-third-fixture",poolCopies:0}];
+  third.shop=[];third.hand=[];third.spellShop=null;third.additionalSpellShop=[];
+  const original=JSON.stringify(ghost.board),tavernCasts=ghost.tavernSpellsCast;
+  const n=gameReducer(s,{type:"END_TURN"}),battle=n.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);
+  assert.ok(battle);assert.equal(battle.events.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId===runic.instanceId).length,2);
+  assert.equal(battle.events.filter(e=>e.type==="heroDamage"&&e.selfDamage&&e.targetPlayerId===ghost.id).length,0);
+  assert.equal(battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===d.instanceId&&e.targetInstanceId===d.instanceId&&e.attackDelta===1).length,2);
+  assert.equal(JSON.stringify(n.players[3].board),original);assert.equal(n.players[3].tavernSpellsCast,tavernCasts);
+  assert.equal(n.players[3].health,0);
+});
+test("v154 AI recovers a true Golden Rewinder in hand before voluntary casts after dependency loss",()=>{
+  let s=dreamState(1,true);s=buyCopies(s,S15_REWINDER_ID,2);s=buyMissionSpell(s,DREAM_COIN);
+  const h=s.players[0],a=s.players[1],d=host136(s,S15_DREAM_INQUISITOR_ID);
+  const golden=h.hand.find(c=>c.kind==="minion"&&c.definitionId===S15_REWINDER_ID);
+  assert.ok(golden?.kind==="minion"&&golden.golden);assert.ok(!h.board.some(c=>c.definitionId===S15_REWINDER_ID));
+  a.board=h.board.filter(c=>c.definitionId!==DREAM_NEUTRAL);a.hand=h.hand;h.hand=[];h.board=h.board.filter(c=>c.definitionId===DREAM_NEUTRAL);
+  h.gold=0;a.gold=0;a.shop=[];a.spellShop=null;a.additionalSpellShop=[];a.heroPowerId=null;a.trinketIds=[];a.tavernTier=5;
+  a.health=40;a.armor=1;s.round=10;for(const c of a.board){c.attack+=100;c.health+=100;}
+  const end=gameReducer(s,{type:"END_TURN"}).players[1];
+  assert.ok(end.board.some(c=>c.instanceId===golden.instanceId));
+  assert.ok(end.board.some(c=>c.instanceId===d.instanceId));assert.ok(!end.hand.some(c=>c.definitionId===DREAM_COIN));
+  const r=end.board.find(c=>c.instanceId===golden.instanceId)!;
+  assert.ok(r.health>=golden.health+5);assert.deepEqual([end.health,end.armor],[40,1]);
+});
+test("v154 a completed lethal recruit receipt stops the AI and preserves this combat round's damage cap",()=>{
+  // Synthetic completed-action boundary: no artificial AI suicide decision.
+  // With five at Recruit start and one dead, four current seats remain.
+  const s=createGame(123022,undefined,FROSTLAMP_SEASON_ID,S15_V154_ROSTER_VERSION);
+  s.round=9;s.lobbySystemsEnabled=false;s.systemEventId=null;
+  for(const [i,p] of s.players.entries()){
+    p.gold=0;p.heroPowerId=null;p.trinketIds=[];p.board=[];p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+    p.alive=i<5;p.health=i<5?40:0;if(i>=5)p.eliminatedRound=8;
+  }
+  const dead=s.players[1];dead.health=0;dead.gold=10;
+  const n=gameReducer(s,{type:"END_TURN"});assert.equal(n.players[1].alive,false);assert.equal(n.players[1].eliminatedRound,9);
+  assert.equal(n.players[1].gold,10);assert.equal(n.players[1].placement,5);
+  assert.equal(n.lastRoundBattles.length,2);assert.ok(n.lastRoundBattles.every(b=>b.alivePlayersAtCombatStart===5&&b.damageCap===15));
+  assert.ok(n.lastRoundBattles.every(b=>b.playerAId!==dead.id&&b.playerBId!==dead.id));
+  restoreSave(n);
+});
+test("v154 targeted removal cannot knowingly destroy last Rewinder before a voluntary Dream pulse",async()=>{
+  const {headlessRecruitActionIsSafe}=await import("../lib/game/engine.ts");
+  let s=dreamState(1,true);s=buyMissionSpell(s,"tavern-spell-careful-mutation");
+  const p=s.players[0],r=host136(s,S15_REWINDER_ID),n=host136(s,DREAM_NEUTRAL),spell=p.hand.find(c=>c.definitionId==="tavern-spell-careful-mutation")!;
+  assert.equal(headlessRecruitActionIsSafe(s,p.id,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:r.instanceId}),false);
+  assert.equal(headlessRecruitActionIsSafe(s,p.id,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:n.instanceId}),true);
 });

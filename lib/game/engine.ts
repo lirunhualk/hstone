@@ -1,3 +1,4 @@
+import { hasV154Rules, S15_DREAM_INQUISITOR_ID } from "./s15-rotation-v154.ts";
 import { hasV153Rules } from "./s15-rotation-v153.ts";
 import { S15_PATRON_GATHERER_ID, hasV152Rules } from "./s15-rotation-v152.ts";
 import { S15_BUTCHERING_ID, S15_BLOOD_GEM_BARRAGE_ID } from "./s15-rotation-v150.ts";
@@ -8476,7 +8477,13 @@ export interface AiPatronMissionReceipt {
   sourceId:string;golden:boolean;printedAttack:number;printedHealth:number;
   targets:Array<{instanceId:string;definitionId:string;attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number}>;
 }
+export interface AiDreamPulseReceipt {
+  sourceId:string;golden:boolean;pulse:number;actualCast:number;spellId:string|null;
+  netArmorDamage:number;netHealthDamage:number;
+  targets:Array<{instanceId:string;definitionId:string;attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number}>;
+}
 type AiRecruitFlowTracker = {
+  dreamPulses?:AiDreamPulseReceipt[];
   patronMissions?:AiPatronMissionReceipt[];
   mawCasterSacrifices?:AiMawCasterReceipt[];
   reefExplorerDiscoveries?:AiReefExplorerReceipt[];
@@ -11769,7 +11776,7 @@ function aiBankerActivationValue(state:GameState,player:PlayerState,source:Board
  * guaranteed Macaw trigger. In a full board, death frees one slot; only
  * known printed/learned summons can occupy it before the Ritual. */
 function aiScaretakerTargetValue(player:PlayerState,source:BoardMinionInstance,target:BoardMinionInstance):number{
-  if(target.health<=0||target.instanceId===source.instanceId||!minionHasTribe(target,"undead"))return 0;
+  if(target.health<=0||target.instanceId===source.instanceId||!minionHasTribe(target,"undead")||aiDreamProtectRemoval(player,target))return 0;
   const board=player.board,others=board.filter(c=>c.health>0&&c.instanceId!==target.instanceId);
   const casts=(source.golden?2:1)*friendlyTargetSpellCastMultiplier(board);
   const deathrattleMultiplier=1+extraDeathrattles(others);
@@ -11802,7 +11809,7 @@ function aiScaretakerTargetValue(player:PlayerState,source:BoardMinionInstance,t
  * the unverified eventual combat growth from a future battle. */
 function aiSkulkerTargetValue(state:GameState,player:PlayerState,source:BoardMinionInstance,target:BoardMinionInstance):number{
   if(target.health<=0||target.instanceId===source.instanceId||target.golden||target.attachments.length||
-     !minionHasTribe(target,"undead")||player.gold>=10)return 0;
+     !minionHasTribe(target,"undead")||player.gold>=10||aiDreamProtectRemoval(player,target))return 0;
   const d=getMinionDefinition(target.definitionId);
   if(d.activate||d.mission||d.endOfTurn||d.selfGrowthOnFriendlySummon||d.onFriendlySummonOverflow||
     d.onFriendlySummonOverflowToHighestHealth||d.afterFriendlyDied||d.afterFriendlyPlayed||d.afterFriendlySummoned||
@@ -11889,6 +11896,7 @@ function aiMinionActivationPlan(state:GameState,player:PlayerState,onlyDragonsto
         return score>0?[{source,quote,score,efficiency:score/Math.max(1,quote.cost),dragons:0,targetInstanceId:target.instanceId}]:[];
       });
     }
+    if (!aiDreamSpellSafe(player,getTavernSpellDefinition(S15_DRAGONSTORM_ID))) return [];
     const dragons=player.board.filter(c=>minionHasTribe(c,"dragon")).length;
     const bonus=recruitTavernSpellBuffBonus(player);
     const score=dragons*(4+bonus.attack+bonus.health)*(source.golden?2:1);
@@ -12300,6 +12308,7 @@ function applyStartOfTurnEffects(
   player: PlayerState,
 ): void {
   for (const source of [...player.board]) {
+    if (isLethalRecruitHealth(state,player)) break;
     if (timewarpSources(source, "discountSpells").length > 0) {
       setEffectCounter(source, "timewarpDiscountUses", 0);
     }
@@ -13123,8 +13132,10 @@ function applyOneEndOfTurnEffect(
 function applyEndOfTurnEffects(state: GameState,player: PlayerState):void{
   const triggerCount=endOfTurnTriggerCount(player);
   const growthAtBoundary=new Map(player.board.flatMap(c=>hasRecurringGrowth(c)?[[c.instanceId,recurringGrowthStats(c)] as const]:[]));
-  for(const source of [...player.board])
+  for(const source of [...player.board]) {
+    if (isLethalRecruitHealth(state,player)) break;
     applyMinionEndOfTurnEffects(state,player,source,triggerCount,growthAtBoundary.get(source.instanceId));
+  }
 }
 
 function applyMinionEndOfTurnEffects(state:GameState,player:PlayerState,source:BoardMinionInstance,
@@ -17814,6 +17825,27 @@ function applyAfterTavernSpellCastTriggers(
           }
           continue;
         }
+        if (effect.kind === "damageHeroBuffDemons") {
+          if (!hasV154Rules(state.contentVersion)) continue;
+          // A Golden print has two complete events, not one two-point hit:
+          // each pulse can be rewound and separately grows living Demons.
+          for (let pulse = 0; pulse < scale; pulse++) {
+            if (source.health <= 0 || !player.board.includes(source)) break;
+            const net = damageRecruitPlayer(player, 1);
+            const targets = player.board.filter(c => c.health > 0 && minionHasTribe(c, "demon"));
+            const tracker = aiRecruitFlowTrackers.get(state);
+            const before = tracker?.player === player ? targets.map(c=>({instanceId:c.instanceId,definitionId:c.definitionId,
+              attackBefore:c.attack,healthBefore:c.health})) : undefined;
+            buffMinions(targets, 1, 1, player.board, player);
+            if (tracker?.player === player && before) (tracker.dreamPulses ??= []).push({
+              sourceId:source.instanceId,golden:component.golden,pulse:pulse+1,
+              actualCast:player.tavernSpellsCastThisTurn,spellId:player.lastTavernSpellDefinitionId,
+              netArmorDamage:net.armorAbsorbed,netHealthDamage:net.healthDamage,
+              targets:before.map((entry,index)=>({...entry,attackAfter:targets[index].attack,healthAfter:targets[index].health})),
+            });
+          }
+          continue;
+        }
         if(effect.kind==="otherDemonConsumesShop"){
           // The printed effect cannot feed its own source. Empty shop or no
           // other live friendly Demon is a true no-op, without drawing RNG.
@@ -21531,6 +21563,13 @@ function baseMinionScore(
       }
     }
     for (const effect of definition.afterTavernSpellCast ?? []) {
+      if (effect.kind === "damageHeroBuffDemons" && aiDreamCanDeploy(player,minion)) {
+        const visibleHeld = player.hand.some(c => c.kind === "tavernSpell" &&
+          !isSystemTavernSpellDefinitionId(c.definitionId) &&
+          (!tavernSpellNeedsTarget(getTavernSpellDefinition(c.definitionId)) || tavernSpellLegalTargets(player,c).length > 0));
+        const demons = projectedBoard.filter(c => c.health > 0 && minionHasTribe(c,"demon")).length;
+        score += Math.min(14, demons * 2 * (minion.golden ? 2 : 1)) * (visibleHeld ? 0.8 : 0.35);
+      }
       if(effect.kind==="otherDemonConsumesShop"){
         const otherDemons=projectedBoard.some(card=>card.instanceId!==minion.instanceId&&minionHasTribe(card,"demon"));
         const food=player.shop.filter(card=>card.instanceId!==minion.instanceId);
@@ -22080,6 +22119,7 @@ function aiReplacementOptions(
   const options:{boardIndex:number;gain:number;growthLoss:number}[]=[];
   for (let boardIndex = 0; boardIndex < player.board.length; boardIndex += 1) {
     const source = player.board[boardIndex];
+    if (aiDreamProtectRemoval(player, source, candidate)) continue;
     const projected: PlayerState = {
       ...player,
       board: player.board.filter((_, index) => index !== boardIndex),
@@ -22936,6 +22976,7 @@ function aiMawCasterTarget(player:PlayerState,source:BoardMinionInstance):BoardM
   return candidates.sort((a,b)=>Number(aiMawCasterSacrificeSafe(player,source,b))-Number(aiMawCasterSacrificeSafe(player,source,a))||value(a)-value(b)||a.instanceId.localeCompare(b.instanceId))[0];
 }
 function aiMawCasterSacrificeSafe(player:PlayerState,source:BoardMinionInstance,target:BoardMinionInstance):boolean {
+  if (aiDreamProtectRemoval(player,target)) return false;
   const d=getMinionDefinition(target.definitionId);
   if(target.golden||target.attachments.length||hasRecurringGrowth(target)||flowRecurringSource(target)||
     d.activate||d.mission||d.avenge||d.rally?.length||d.afterFriendlyPlayed||d.onFriendlySummonOverflow||
@@ -24928,9 +24969,10 @@ function playBestAiTavernSpell(
   for (const spell of spells) {
     if(spell.instanceId===reserve)continue;
     const definition = getTavernSpellDefinition(spell.definitionId);
+    if (!aiDreamSpellSafe(player, definition)) continue;
     if(definition.effect==="dragonstorm"&&!player.board.some(c=>minionHasTribe(c,"dragon")))continue;
     if (tavernSpellNeedsTarget(definition)) {
-      const legalTargets = tavernSpellLegalTargets(player, definition);
+      const legalTargets = tavernSpellLegalTargets(player, definition).filter(target => aiDreamSpellSafe(player, definition, target));
       if(definition.id===S15_PERFECT_VISION_ID){
         const target=bestNewPerfectVisionTarget(player);
         if(!target)continue;
@@ -25234,6 +25276,82 @@ function aiRecruitSafetyDiagnosticsFor(
   );
 }
 
+/** Only current own physical cards; neither a future golden copy nor a
+ * dead combat copy is an available Rewinder. New-card decisions do not
+ * modify shared rules or inspect hidden draws/opponent boards. */
+function aiDreamPulses(board: readonly BoardMinionInstance[]): number {
+  return board.reduce((sum, card) => sum + (card.health > 0 && card.definitionId === S15_DREAM_INQUISITOR_ID
+    ? (card.golden ? 2 : 1) : 0), 0);
+}
+function aiLivingRewinder(card: BoardMinionInstance): boolean {
+  return card.health > 0 && minionEffectSources(card).some(component =>
+    getMinionDefinition(component.definitionId).afterHeroDamaged !== undefined);
+}
+function aiDreamHealthBuffer(player: PlayerState, pulses: number): boolean {
+  // A recruit rewind is not proof that the same source survives combat.
+  // Leave a modest explicit buffer for this new mandatory damage engine;
+  // combat casts and deaths remain actual rules, never predicted guarantees.
+  const repeatBound = Math.max(2, friendlyTargetSpellCastMultiplier(player.board), bountyCastMultiplier(player.board)) +
+    player.trinketIds.filter(id => getTrinketDefinition(id).cardId === REPLICA_CATHEDRAL_CARD_ID).length;
+  let visibleCombatCasts = 0, combatExtraCasts = 0;
+  for (const card of player.board) {
+    if (card.health <= 0) continue;
+    // Existing own-board printed combat source weighting, plus opening casts
+    // not included in that valuation. This is a conservative risk allowance,
+    // not an upper bound on combat outcomes or random generated cards.
+    visibleCombatCasts += combatTavernSpellSourceWeight(card);
+    for (const component of minionEffectSources(card)) {
+      const definition = getMinionDefinition(component.definitionId);
+      const scale = component.golden ? 2 : 1;
+      visibleCombatCasts += (definition.startOfCombat ?? []).reduce((count,effect) =>
+        count + (effect.kind === "castOpeningTavernSpell" ? effect.count * scale : 0), 0);
+      combatExtraCasts += (definition.combatTavernSpellExtraCasts ?? 0) * scale;
+    }
+  }
+  const riskAllowance = Math.max(repeatBound, visibleCombatCasts * (1 + combatExtraCasts));
+  return player.health + player.armor >= getAiStrategyProfile(player.id).healthSpendFloor + riskAllowance * pulses;
+}
+function aiDreamCanDeploy(player: PlayerState, card: BoardMinionInstance): boolean {
+  if (card.definitionId !== S15_DREAM_INQUISITOR_ID) return true;
+  const pulses = aiDreamPulses(player.board) + (player.board.includes(card) ? 0 : card.golden ? 2 : 1);
+  return player.board.some(aiLivingRewinder) && aiDreamHealthBuffer(player, pulses);
+}
+function aiDreamProtectRemoval(player: PlayerState, card: BoardMinionInstance, incoming?: BoardMinionInstance): boolean {
+  if (!aiDreamPulses(player.board) && incoming?.definitionId !== S15_DREAM_INQUISITOR_ID) return false;
+  return aiLivingRewinder(card) &&
+    !player.board.some(other => other !== card && aiLivingRewinder(other));
+}
+const AI_DREAM_REMOVING_SPELLS = new Set<TavernSpellDefinition["effect"]>([
+  "carefulMutation", "stackedAvalanche", "slaughter", "invokeTheDevourer",
+]);
+function aiDreamSpellSafe(player: PlayerState, definition: TavernSpellDefinition, target?: BoardMinionInstance): boolean {
+  if (!aiDreamPulses(player.board)) return true;
+  if (target && AI_DREAM_REMOVING_SPELLS.has(definition.effect) && aiDreamProtectRemoval(player, target)) return false;
+  if (isSystemTavernSpellDefinitionId(definition.id)) return true;
+  return player.board.some(aiLivingRewinder) && aiDreamHealthBuffer(player, aiDreamPulses(player.board));
+}
+/** Handle a real dependency loss, e.g. a third copy combined into hand.
+ * If a playable Rewinder already occupies a real hand slot, recover it
+ * first. Otherwise sell the risky engine by a normal recruit action.
+ * Called only by the AI while it may act, never from a spell trigger. */
+function repairAiDreamDependency(state: GameState, player: PlayerState): void {
+  if (!hasV154Rules(state.contentVersion) || player.isHuman || !aiDreamPulses(player.board)) return;
+  if (!player.board.some(aiLivingRewinder) && player.board.length < MAX_BOARD_SIZE) {
+    const held = player.hand.find((c): c is BoardMinionInstance => c.kind === "minion" && aiLivingRewinder(c) &&
+      (c.playableFromRound ?? 0) <= state.round && (c.destroyAfterPlayThroughRound ?? -1) < state.round);
+    if (held && canAiSafelyPlayMinion(state, player, held)) playHandCard(state, player, held.instanceId);
+  }
+  // Remove only as many actual Dream sources as needed. Selling is a real
+  // action with normal sell value, pool return, and sale triggers.
+  const dreams = player.board.filter(c => c.definitionId === S15_DREAM_INQUISITOR_ID);
+  for (const dream of dreams) {
+    if (isLethalRecruitHealth(state,player)) break;
+    const pulses = aiDreamPulses(player.board);
+    if (player.board.some(aiLivingRewinder) && aiDreamHealthBuffer(player, pulses)) break;
+    const index = player.board.indexOf(dream);
+    if (index >= 0) sellMinion(state, player, index);
+  }
+}
 function aiRecruitDamageWillBeRewound(
   player: PlayerState,
   playedMinion?: BoardMinionInstance,
@@ -25320,6 +25438,10 @@ function canAiSafelyPlayMinion(
   player: PlayerState,
   minion: BoardMinionInstance,
 ): boolean {
+  if (hasV154Rules(state.contentVersion)) {
+    if (!aiDreamCanDeploy(player, minion)) return false;
+    if (aiDreamPulses(player.board) && !player.board.some(aiLivingRewinder) && !aiLivingRewinder(minion)) return false;
+  }
   if(minion.definitionId===S15_MAW_CASTER_ID){
     const candidates=mawCasterCandidates(player.board,minion.instanceId);
     if(candidates.length&&!candidates.some(c=>aiMawCasterSacrificeSafe(player,minion,c)))return false;
@@ -25686,11 +25808,15 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
       plannedGain:pending.plannedGain,result,actualOriginalGain}));
     pending=undefined;
   };
+  if (isLethalRecruitHealth(state,player)) return;
+  repairAiDreamDependency(state, player);
   while (
     player.hand.length > 0 ||
     player.pendingSpellcraft.length > 0 ||
     player.pendingSystemSpellIds.length > 0
   ) {
+    if (isLethalRecruitHealth(state,player)) return;
+    repairAiDreamDependency(state, player);
     flushPendingSpellcraft(state, player);
     flushPendingSystemSpells(state, player);
     if (player.hand.length === 0) {
@@ -25870,6 +25996,7 @@ function canAiPurchaseMinion(
   player: PlayerState,
   shopIndex: number,
 ): boolean {
+  if (hasV154Rules(state.contentVersion) && player.shop[shopIndex] && !aiDreamCanDeploy(player, player.shop[shopIndex])) return false;
   const quote = getMinionPurchaseQuote(state, player.id, shopIndex);
   if (!quote || player.hand.length >= MAX_HAND_SIZE) {
     return false;
@@ -25884,6 +26011,10 @@ function canAiPurchaseTavernSpell(
   player: PlayerState,
   spell: TavernSpellInstance,
 ): boolean {
+  const definition = getTavernSpellDefinition(spell.definitionId);
+  if (aiDreamPulses(player.board) && (!aiDreamSpellSafe(player, definition) ||
+    (tavernSpellNeedsTarget(definition) && !tavernSpellLegalTargets(player, definition).some(t => aiDreamSpellSafe(player, definition, t)))))
+    return false;
   const quote = getTavernSpellPurchaseQuote(
     state,
     player.id,
@@ -26160,11 +26291,18 @@ function tavernSpellAiScore(
     ? Math.min(12,food.reduce((sum,c)=>sum+c.attack+c.health,0)/food.length)*
       consumeSources.slice(0,food.length).reduce((sum,scale)=>sum+scale,0)*0.35
     :0;
+  const dreamPulses = aiDreamPulses(player.board);
+  const dreamBonus = dreamPulses && !isSystemTavernSpellDefinitionId(spell.definitionId) &&
+    aiDreamSpellSafe(player,getTavernSpellDefinition(spell.definitionId)) &&
+    (!tavernSpellNeedsTarget(getTavernSpellDefinition(spell.definitionId)) ||
+      tavernSpellLegalTargets(player,spell).some(t => aiDreamSpellSafe(player,getTavernSpellDefinition(spell.definitionId),t)))
+      ? Math.min(16, dreamPulses * player.board.filter(c => c.health > 0 && minionHasTribe(c,"demon")).length * 2) * 0.8
+      : 0;
   return (
     baseTavernSpellAiScore(player, spell) *
       profile.spellValueMultiplier +
     economyBonus +
-    permanentGrowingBuffBonus + consumeBonus
+    permanentGrowingBuffBonus + consumeBonus + dreamBonus
   );
 }
 
@@ -26199,6 +26337,7 @@ function weakestBoardIndex(player: PlayerState): number {
 }
 
 function aiShopMinionScore(player: PlayerState, offer: BoardMinionInstance): number {
+  if (!aiDreamCanDeploy(player, offer)) return Number.NEGATIVE_INFINITY;
   const ordinaryReplacement = player.board.length === MAX_BOARD_SIZE &&
     tripleProgressForCandidate(player, offer) < 2 &&
     !player.board.some((target) => canMagnetize(offer, target));
@@ -26919,9 +27058,11 @@ function sellAiLossBonusMinions(
   // removes multiple original minions. Never retain a mutable board index.
   const originalIds=player.board.map(card=>card.instanceId).reverse();
   for(const id of originalIds){
+    if (isLethalRecruitHealth(state,player)) break;
     const index=player.board.findIndex(card=>card.instanceId===id);
     if(index<0)continue;
     const minion=player.board[index];
+    if (aiDreamProtectRemoval(player,minion)) continue;
     if (
       getMinionSellValue(state, player.id, minion) <= minion.sellValue
     ) {
@@ -26946,10 +27087,11 @@ function sellAiMaturePatientScouts(
   // removes multiple original minions. Never retain a mutable board index.
   const originalIds=player.board.map(card=>card.instanceId).reverse();
   for(const id of originalIds){
-    if(player.hand.length>=MAX_HAND_SIZE)break;
+    if(isLethalRecruitHealth(state,player)||player.hand.length>=MAX_HAND_SIZE)break;
     const index=player.board.findIndex(card=>card.instanceId===id);
     if(index<0)continue;
     const minion=player.board[index];
+    if (aiDreamProtectRemoval(player,minion)) continue;
     if (
       minion.definitionId !== PATIENT_SCOUT_DEFINITION_ID ||
       effectCounter(minion, PATIENT_SCOUT_TIER_COUNTER, 1) < 5
@@ -27218,7 +27360,7 @@ function selectAiHeroPowerBoardTarget(
     case "activeKillUndeadForUndead": {
       const candidates = player.board.filter((m) => {
         const def = getMinionDefinition(m.definitionId);
-        return def.tribe === "undead" || (def.tribes ?? []).includes("undead");
+        return !aiDreamProtectRemoval(player,m) && (def.tribe === "undead" || (def.tribes ?? []).includes("undead"));
       });
       const weakest = candidates.sort(
         (a, b) => minionScore(player, a) - minionScore(player, b),
@@ -27480,7 +27622,7 @@ function dryRunAiCapitalSale(
   const sourceIndex = dryPlayer.board.findIndex(
     (minion) => minion.instanceId === plan.sourceInstanceId,
   );
-  if (sourceIndex < 0 || !sellMinion(dryState, dryPlayer, sourceIndex)) {
+  if (sourceIndex < 0 || aiDreamProtectRemoval(dryPlayer,dryPlayer.board[sourceIndex]) || !sellMinion(dryState, dryPlayer, sourceIndex)) {
     return { ok: false, reason: "execution" };
   }
   const validation = validateAiCapitalSaleAfterSale(
@@ -27646,7 +27788,7 @@ export interface AiRecruitStopDiagnostic {
   readonly frozen: boolean;
   readonly actions: number;
   readonly refreshes: number;
-  readonly stopReason: "action-limit" | "protected-offer" | "hand-full" | "refresh-limit" | "refresh-unavailable" | "budget";
+  readonly stopReason: "action-limit" | "protected-offer" | "hand-full" | "refresh-limit" | "refresh-unavailable" | "budget" | "lethal-recruit";
   readonly refreshCost: number | null;
   readonly refreshCurrency: "gold" | "health" | null;
   readonly freeRefreshAvailable: boolean;
@@ -27855,6 +27997,18 @@ type AiVisibleTripleBundleObserver=(row:AiVisibleTripleBundleDiagnostic)=>void;
 function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver,observeConversion?:AiRefreshConversionObserver,observeBundle?:AiVisibleTripleBundleObserver,observeTwoReplacement?:AiTwoReplacementObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
+  let actions = 0, refreshes = 0;
+  const stopForDeath = (): boolean => {
+    if (!isLethalRecruitHealth(state,player)) return false;
+    observeStop?.(Object.freeze({
+      profile:profile.id,round:state.round,tier:player.tavernTier,gold:player.gold,handSize:player.hand.length,
+      heldMinions:player.hand.filter(c=>c.kind==="minion").length,heldSpells:player.hand.filter(c=>c.kind!=="minion").length,
+      boardSize:player.board.length,boardStats:player.board.reduce((sum,c)=>sum+c.attack+c.health,0),
+      frozen:player.frozen,actions,refreshes,stopReason:"lethal-recruit",
+      refreshCost:null,refreshCurrency:null,freeRefreshAvailable:false,lowGoldSpellWindow:false,costlessSpellWindow:null,
+    }));
+    return true;
+  };
   const observedBundles=observeBundle?new Map<string,{plan:AiVisibleTripleBundle;gold:number;handSize:number;tier:number}>():undefined;
   const alternativeOrders=observeTwoReplacement?new Map<string,{baseline:AiTwoReplacementPlan;alternative:AiTwoReplacementPlan;gold:number;tier:number}>():undefined;
   const actuallyBought=observeBundle||observeTwoReplacement?new Set<string>():undefined;
@@ -27912,7 +28066,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   };
   const snapshotUnbought=(outcome:AiRefreshConversionDiagnostic["outcome"])=>tracked?
     [...tracked].map(([id,pulse])=>describeRefreshConversion(state,player,id,pulse,outcome)):[];
-  let actions = 0;
+    if (stopForDeath()) return;
   let upgradedThisTurn = false;
   const missionOffer=findAiMissionBeforeHeldBuffs(state,player);
   if(missionOffer>=0){
@@ -27922,8 +28076,11 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     if(bought)actions+=1;
   }
   playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
+  if (stopForDeath()) return;
   actions += sellAiMaturePatientScouts(state, player);
+  if (stopForDeath()) return;
   actions += sellAiLossBonusMinions(state, player);
+  if (stopForDeath()) return;
 
   const deferGeorgePowerForOpeningUpgrade =
     player.heroPowerId !== null &&
@@ -27939,6 +28096,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   let galakrondChainTargetInstanceId = deferGeorgePowerForOpeningUpgrade
     ? null
     : tryActivateAiHeroPower(state, player);
+    if (stopForDeath()) return;
 
   if (
     shouldUpgradeAiTavernWithResidual(
@@ -27958,7 +28116,6 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     galakrondChainTargetInstanceId = tryActivateAiHeroPower(state, player);
   }
 
-  let refreshes = 0;
   let capitalSaleCommitted = false;
   let stopReason: AiRecruitStopDiagnostic["stopReason"] = "action-limit";
   let stoppedRefreshCost: number | null = null;
@@ -27967,10 +28124,14 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   let stoppedCostlessSpellWindow: AiRecruitStopDiagnostic["costlessSpellWindow"] = null;
   let stoppedLowGoldSpellWindow = false;
   while (actions < 50) {
+    if (stopForDeath()) return;
     observeVisibleOpportunities();
     playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
+    if (stopForDeath()) return;
     actions += sellAiMaturePatientScouts(state, player);
+    if (stopForDeath()) return;
     actions += sellAiLossBonusMinions(state, player);
+    if (stopForDeath()) return;
     if (actions >= 50) {
       break;
     }
@@ -28143,6 +28304,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
         ) {
           actions += 1;
           playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
+          if (stopForDeath()) return;
           continue;
         }
         if(alternativeOrders){
@@ -28162,6 +28324,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           // playAiHand can now replace safely without a partial sell-and-buy.
           actions += 1;
           playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
+          if (stopForDeath()) return;
           continue;
         }
       }
@@ -28357,8 +28520,11 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   }
 
   playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
+  if (stopForDeath()) return;
   sellAiMaturePatientScouts(state, player);
+  if (stopForDeath()) return;
   sellAiLossBonusMinions(state, player);
+  if (stopForDeath()) return;
   if((state.contentVersion===S15_V138_ROSTER_VERSION || (state.contentVersion === S15_V139_ROSTER_VERSION || (state.contentVersion === S15_V140_ROSTER_VERSION || (state.contentVersion === S15_V141_ROSTER_VERSION || (state.contentVersion === S15_V142_ROSTER_VERSION || hasV143Rules(state.contentVersion))))))){
     for(const source of [...player.board]){
       if(source.definitionId!==S15_TEMPLE_KEEPER_ID)continue;
@@ -28370,6 +28536,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       if(best&&activateMinion(state,player,source.instanceId,best.target.instanceId))actions++;
     }
   }
+  if (stopForDeath()) return;
   const bestRemainingIndex = bestShopIndex(player);
   const bestRemaining =
     bestRemainingIndex >= 0
@@ -35549,6 +35716,7 @@ function resolveCombatSelfDamage(context:CombatContext,ownerId:PlayerId,source:M
   if(rewound){owner.armor+=damage.armorAbsorbed;owner.health+=damage.healthDamage;}
   const net=rewound?{armorAbsorbed:0,healthDamage:0}:damage;
   pushBattleEvent(context.events,{type:"heroDamage",actorPlayerId:ownerId,actorInstanceId:source.instanceId,targetPlayerId:ownerId,
+    ...(hasV154Rules(context.state.contentVersion) && source.definitionId===S15_DREAM_INQUISITOR_ID ? {actorMinion:cloneMinion(source)} : {}),
     amount,selfDamage:true,selfDamageRewound:rewound,armorAbsorbed:net.armorAbsorbed,healthDamage:net.healthDamage,
     message:`${sourceLabel}对${owner.name}造成${amount}点伤害${rewound?"，伤害已回溯。":"。"}`});
   for(const {watcher,component,trigger} of observers){
@@ -37097,6 +37265,20 @@ function triggerCombatAfterTavernSpellCast(
           .afterTavernSpellCast ?? [];
       const scale = component.golden ? 2 : 1;
       for (const effect of effects) {
+        if (effect.kind === "damageHeroBuffDemons") {
+          if (!hasV154Rules(context.state.contentVersion)) continue;
+          for (let pulse = 0; pulse < scale; pulse++) {
+            if (source.health <= 0 || !board.includes(source)) break;
+            // A ghost has no real hero ledger, but its combat-only stat
+            // effect still resolves; only live current combat copies respond.
+            resolveCombatSelfDamage(context, ownerId, source, 1, source.name);
+            for (const target of board.filter(c => c.health > 0 && minionHasTribe(c, "demon"))) {
+              pushCombatSpellBuff(context, ownerId, source, target, 1, 1,
+                `${source.name}响应酒馆法术，使${target.name}获得+1/+1。`);
+            }
+          }
+          continue;
+        }
         if(effect.kind==="otherDemonConsumesShop"){
           const owner=persistentCombatOwner(context,ownerId);
           if(!owner||source.health<=0||!board.includes(source)||owner.shop.length===0)continue;
@@ -42095,7 +42277,7 @@ function simulateBattle(
 ): BattleSummary {
   const { playerA, playerB, isGhost } = pairing;
   const alivePlayersAtCombatStart = state.players.filter(
-    (player) => player.alive,
+    (player) => player.alive || (hasV154Rules(state.contentVersion) && player.eliminatedRound === state.round),
   ).length;
   const damageCap = getSoloCombatDamageCap(
     state.round,
@@ -42714,7 +42896,7 @@ function releaseEliminatedPlayer(
   player.frozen = false;
 }
 
-function settleEliminations(state: GameState): void {
+function settleEliminations(state: GameState, duringRecruit = false): void {
   const newlyEliminated = state.players.filter(
     (player) => player.alive && player.health <= 0,
   );
@@ -42727,7 +42909,7 @@ function settleEliminations(state: GameState): void {
   // deadHeroDiscoverMinion - Bigglesworth: discover from eliminated hero's board
   const aliveAfterElimination = state.players.filter((player) => player.alive);
   for (const deadPlayer of newlyEliminated) {
-    const deadBoard = (state.lastRoundBattles ?? []).flatMap((battle) => {
+    const deadBoard = duringRecruit ? deadPlayer.board : (state.lastRoundBattles ?? []).flatMap((battle) => {
       if (battle.playerAId === deadPlayer.id) return battle.finalBoards[deadPlayer.id] ?? [];
       if (battle.playerBId === deadPlayer.id) return battle.finalBoards[deadPlayer.id] ?? [];
       return [];
@@ -42774,6 +42956,29 @@ function settleEliminations(state: GameState): void {
   }
 }
 
+/** v154 closes a lethal Recruit action after its synchronous printed
+ * responses have settled, including the exact rewind. A dead seat cannot
+ * cast again, spend, or recruit; its current board becomes the ghost.
+ * Preserve the pre-Recruit damage-cap count for the upcoming combat. */
+function isLethalRecruitHealth(state: GameState, player: PlayerState): boolean {
+  return hasV154Rules(state.contentVersion) && state.phase === "recruit" && player.health <= 0;
+}
+function settleRecruitDeaths(state: GameState): boolean {
+  if (!hasV154Rules(state.contentVersion) || state.phase !== "recruit") return state.phase === "gameOver";
+  const dead = state.players.filter(p => p.alive && p.health <= 0);
+  if (!dead.length) return false;
+  const ids = new Set(dead.map(p => p.id));
+  if (state.pendingInteraction && ids.has(state.pendingInteraction.playerId)) state.pendingInteraction = null;
+  state.deferredTriplePlayerIds = state.deferredTriplePlayerIds.filter(id => !ids.has(id));
+  settleEliminations(state, true);
+  const human = humanPlayer(state);
+  if ((human.isHuman && !human.alive) || state.players.filter(p => p.alive).length <= 1) {
+    state.pendingInteraction = null;
+    state.phase = "gameOver";
+    return true;
+  }
+  return false;
+}
 function applyEndOfTurnHeroPower(
   state: GameState,
   player: PlayerState,
@@ -42910,15 +43115,23 @@ function applyEndTurnMissions(state: GameState, player: PlayerState): void {
 }
 
 function finishPlayerRecruit(state: GameState, player: PlayerState): void {
+  if (hasV154Rules(state.contentVersion) && (state.phase === "gameOver" || !player.alive || isLethalRecruitHealth(state,player))) {
+    settleRecruitDeaths(state); return;
+  }
+  if (!player.isHuman) repairAiDreamDependency(state, player);
+  if (isLethalRecruitHealth(state,player)) { settleRecruitDeaths(state); return; }
   const prep=beginEndTurnSource(state,player,"stage","preparation",null,null,false,1,"preparation");
   if (!player.isHuman) arrangeAiMurkEyeRecruitBoard(player);
   deferTriplesUntilNextRecruit(state, player);
   prep?.();
   applyEndOfTurnEffects(state, player);
+  if (isLethalRecruitHealth(state,player)) { settleRecruitDeaths(state); return; }
   applyEndOfTurnTrinkets(state, player);
+  if (isLethalRecruitHealth(state,player)) { settleRecruitDeaths(state); return; }
   const hero=beginEndTurnSource(state,player,"hero",player.heroPowerId??"none",null,null,false,1,"hero");
   applyEndOfTurnHeroPower(state, player);
   hero?.();
+  if (isLethalRecruitHealth(state,player)) { settleRecruitDeaths(state); return; }
   const cleanup=beginEndTurnSource(state,player,"stage","cleanup",null,null,false,1,"cleanup");
   reconcileConditionalMinions(player);
   player.hand = player.hand.filter(
@@ -42928,6 +43141,7 @@ function finishPlayerRecruit(state: GameState, player: PlayerState): void {
   flushPendingSystemSpells(state, player);
   cleanup?.();
   applyEndTurnMissions(state,player);
+  if (isLethalRecruitHealth(state,player)) settleRecruitDeaths(state);
 }
 
 function endTurn(
@@ -42942,12 +43156,15 @@ function endTurn(
   if (human.isHuman && human.alive) {
     finishPlayerRecruit(state, human);
   }
+  if (state.phase === "gameOver") return;
   const aiPlayers = state.players.filter(
     (player) => player.alive && !player.isHuman,
   );
   shuffleInPlace(state, aiPlayers);
   for (const player of aiPlayers) {
+    if (hasV154Rules(state.contentVersion) && !player.alive) continue;
     recruitPlayer(state, player);
+    if (settleRecruitDeaths(state)) return;
   }
   finishCombat(state);
 }
@@ -42957,6 +43174,7 @@ function finishRecruitCombat(
   preserveBoardOrderPlayerId?: PlayerId,
   offlineAfterOrder?: (player:PlayerState,round:number)=>void,
 ): void {
+  if (state.phase === "gameOver") return;
   const previousRoundBattles = state.lastRoundBattles;
   const human = humanPlayer(state);
   const pairings = buildPairings(state);
@@ -43753,6 +43971,10 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
     }
     triggerStartOfTurnHeroSecrets(state, player);
     applyStartOfTurnEffects(state, player);
+    if (isLethalRecruitHealth(state,player)) {
+      if (settleRecruitDeaths(state)) return;
+      continue;
+    }
     applyGoldThresholdTrinket(state, player);
     if (player.frozen) {
       player.frozen = false;
@@ -43777,6 +43999,7 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
   if (state.pendingInteraction === null) {
     flushPendingBookOfMedivhDiscoveries(state, human);
   }
+  settleRecruitDeaths(state);
 }
 
 export function createGame(
@@ -44128,6 +44351,7 @@ export interface AiRecruitFlowSnapshot {
   board:Array<{instanceId:string;definitionId:string;golden:boolean;stats:number;recurring:boolean}>;
 }
 export interface AiRecruitFlowRow {
+  dreamPulses?:AiDreamPulseReceipt[];
   patronMissions?:AiPatronMissionReceipt[];
   mawCasterSacrifices?:AiMawCasterReceipt[];
   reefExplorerDiscoveries?:AiReefExplorerReceipt[];
@@ -44222,7 +44446,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         const afterEndTurn=flowSnapshot(player);
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
-          goldSpend:{...tracked.gold},...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
+          goldSpend:{...tracked.gold},...(tracked.dreamPulses?{dreamPulses:tracked.dreamPulses}:{}),...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,
           ...(trackCheapPurchasePulses?{cheapPurchasePulses:tracked.cheapPurchasePulses}:{}),...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
@@ -45368,10 +45592,23 @@ export function headlessRecruitActionIsSafe(
       );
       return card?.kind !== "minion" || canAiSafelyPlayMinion(state, player, card);
     }
+    case "SELL_MINION":
+      return !player.board[action.boardIndex] || !aiDreamProtectRemoval(player,player.board[action.boardIndex]);
+    case "CAST_TAVERN_SPELL": {
+      if (!aiDreamPulses(player.board)) return true;
+      const spell=player.hand.find(c=>c.kind==="tavernSpell"&&c.instanceId===action.cardInstanceId);
+      return spell !== undefined && aiDreamSpellSafe(player,getTavernSpellDefinition(spell.definitionId),
+        player.board.find(c=>c.instanceId===action.targetInstanceId));
+    }
     case "ACTIVATE_MINION":{
       const quote=getMinionActivationQuote(state,playerId,action.sourceInstanceId);
       if(!quote?.usable||!quote.affordable||!validActivationTarget(quote,action.targetInstanceId))return false;
-      if(player.board.find(c=>c.instanceId===action.sourceInstanceId)?.definitionId===S15_SCARETAKER_ID)return true;
+      const source=player.board.find(c=>c.instanceId===action.sourceInstanceId);
+      const destination=player.board.find(c=>c.instanceId===action.targetInstanceId);
+      if (destination && (source?.definitionId===S15_SCARETAKER_ID || source?.definitionId===S15_GRAVEYARD_SKULKER_ID) &&
+        aiDreamProtectRemoval(player,destination)) return false;
+      if (source?.definitionId===S15_SCALED_SOVEREIGN_ID && !aiDreamSpellSafe(player,getTavernSpellDefinition(S15_DRAGONSTORM_ID))) return false;
+      if(source?.definitionId===S15_SCARETAKER_ID)return true;
       const target=player.board.find(c=>c.instanceId===action.targetInstanceId);
       if(target&&minionEffectSources(target).some(c=>getMinionDefinition(c.definitionId).endOfTurn?.kind==="triggerBothAdjacentBattlecries")){
         const at=player.board.indexOf(target);
@@ -46809,6 +47046,7 @@ function reduceGame(
     if (acceptance) {
       acceptance.accepted = accepted;
     }
+    if (accepted && settleRecruitDeaths(resolved)) return resolved;
     if (
       accepted &&
       resolved.pendingInteraction === null &&
@@ -46828,6 +47066,7 @@ function reduceGame(
         resolvePendingStirDeaths(resolved, player);
       }
     }
+    if (accepted) settleRecruitDeaths(resolved);
     return resolved;
   }
   if (state.pendingInteraction !== null) {
@@ -46956,6 +47195,7 @@ function reduceGame(
   if (acceptance) {
     acceptance.accepted = true;
   }
+  if (settleRecruitDeaths(next)) return next;
   applyGoldThresholdTrinket(next, player);
   if (next.phase === "recruit" && next.pendingInteraction === null) {
     flushPendingMysteryCubeReplacements(next, player);
@@ -46967,6 +47207,7 @@ function reduceGame(
       reconcileConditionalMinions(player);
     }
   }
+  settleRecruitDeaths(next);
   return next;
   } finally {
     activeGameActionTrace = previousTrace;

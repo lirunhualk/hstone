@@ -2893,6 +2893,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102871008,
       retirementReason: "exact-prior-v152-compatibility",
     }),
+    Object.freeze({
+      id: "frostlamp-v154-102880001-dream-inquisitor-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102880001,
+      endSeed: 102880048,
+      retirementReason: "native-dream-inquisitor-rules-and-safety-smoke-not-ai-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v153-102881001-dream-compatibility-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102881001,
+      endSeed: 102881008,
+      retirementReason: "exact-prior-v153-compatibility",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

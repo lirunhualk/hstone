@@ -1,0 +1,73 @@
+{
+  "enUS": {
+    "build": 260747,
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "latestMatches": true,
+    "cards": [
+      {
+        "id": "BG32_892",
+        "name": "Dream Inquisitor",
+        "text": "[x]Whenever you cast a Tavern\nspell, deal 1 damage to\nyour hero and give your\nDemons +1/+1.",
+        "race": "DEMON",
+        "techLevel": 5,
+        "attack": 5,
+        "health": 5,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsPremiumDbfId": 120665
+      },
+      {
+        "id": "BG32_892_G",
+        "name": "Dream Inquisitor",
+        "text": "[x]Whenever you cast a Tavern\nspell, deal 1 damage to your\nhero and give your\n  Demons +1/+1, twice.",
+        "race": "DEMON",
+        "techLevel": 5,
+        "attack": 10,
+        "health": 10,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsPremiumDbfId": null
+      }
+    ]
+  },
+  "zhCN": {
+    "build": 260747,
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "latestMatches": true,
+    "cards": [
+      {
+        "id": "BG32_892",
+        "name": "梦境审判官",
+        "text": "每当你施放一个酒馆法术，对你的英雄造成1点伤害并使你的恶魔获得+1/+1。",
+        "race": "DEMON",
+        "techLevel": 5,
+        "attack": 5,
+        "health": 5,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsPremiumDbfId": 120665
+      },
+      {
+        "id": "BG32_892_G",
+        "name": "梦境审判官",
+        "text": "每当你施放一个酒馆法术，对你的英雄造成1点伤害并使你的恶魔获得+1/+1，触发两次。",
+        "race": "DEMON",
+        "techLevel": 5,
+        "attack": 10,
+        "health": 10,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsPremiumDbfId": null
+      }
+    ]
+  },
+  "official": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more"
+}

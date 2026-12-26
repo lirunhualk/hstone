@@ -1,0 +1,28 @@
+{
+  "protocol": "v154-dream-inquisitor-rules-and-ai-safety-v1",
+  "baselineCommit": "399be9a067898074c4f1adb447ad7b3a8ad6cf39",
+  "baselineContentSha256": "31b8dbdb08ff460d836bc923dd38640b5a73e971261b9e4f9c90ba18cdd50e08",
+  "baselineEngineSha256": "783821e6ba3658c01d5e0427208c8cf8f7148a9fa73a7a02b77ffc1fd5e79281",
+  "poolHash": "d2c794133e38bb5f60310db8214a008fe3bf057fd24fae8a647fb3d8a587ea79",
+  "range": {
+    "startSeed": 102880001,
+    "seeds": 48
+  },
+  "compatRange": {
+    "startSeed": 102881001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "6eee596ce20c1793fd24a7c7757670dddf8f441d340634b9f91e40ef98a7c58f",
+    "lib/game/engine.ts": "e798bf2c5706378eb938c5b9e75fd5a6d10cc782468421f80f6d8015956a4af6",
+    "lib/game/types.ts": "31865f5c4406493d1dd2a0bba313f492e9acd03b48be748ada2d8a0a82726c41",
+    "lib/game/s15-rotation-v153.ts": "f599c704790d276e203788f44a5e703c738a518f72ac83a02e602dc9d0a15062",
+    "lib/game/s15-rotation-v154.ts": "3f9946851d72a4d366d9db6041fd6df063c5b03fc1facb79271c79ab87a4aad5",
+    "lib/game/save.ts": "914ee9a06bcfc45636051d69edf52a2d1fdbde58dec750877098da87fa09c3bb",
+    "app/GameClient.tsx": "32baf4b6883dae59f5d7817e729115b46f8f544d1089884f13e0ce1cd7f183d9",
+    "tests/frostlamp-season.test.ts": "66fb4d1506beb6fa8866d73bf6113c755af09f791b807bb7ae9b75c32c5fdf38",
+    "scripts/smoke-s15-v154.ts": "ad51d5d775bea3181689cbf242bbef0ec3707072d02929552aff5708996df8a8"
+  },
+  "scope": "Native seven AI observations (excluding seat 0 and ghosts for stats), actual casts/physical pulses and legal mortality boundary; observer exact phases, save acceptance; exact prior v153 independent games. New card, not cross-pool strength. Both ranges permanently consumed once launched, no reruns after failures."
+}

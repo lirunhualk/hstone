@@ -1,0 +1,2202 @@
+{
+  "protocol": "v154-dream-inquisitor-rules-and-ai-safety-v1",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v154",
+    "poolHash": "d2c794133e38bb5f60310db8214a008fe3bf057fd24fae8a647fb3d8a587ea79",
+    "initialHealth": 40
+  },
+  "range": {
+    "startSeed": 102880001,
+    "seeds": 48
+  },
+  "compatRange": {
+    "startSeed": 102881001,
+    "seeds": 8
+  },
+  "completed": 48,
+  "phases": 1738,
+  "scopeSeatTurns": 4781,
+  "eligibleGames": 31,
+  "verifiedSaves": 9,
+  "ghostBuffs": 0,
+  "ghostDamage": 0,
+  "lethalStops": [],
+  "profiles": {
+    "balanced": {
+      "purchases": 1,
+      "recruitPulses": 28,
+      "lateRecruitPulses": 28,
+      "recruitNetDamage": 0,
+      "goldenPulses": 0,
+      "combatPulses": 0,
+      "combatNetDamage": 0
+    },
+    "magnetic": {
+      "purchases": 0,
+      "recruitPulses": 0,
+      "lateRecruitPulses": 0,
+      "recruitNetDamage": 0,
+      "goldenPulses": 0,
+      "combatPulses": 0,
+      "combatNetDamage": 0
+    },
+    "tempo": {
+      "purchases": 0,
+      "recruitPulses": 0,
+      "lateRecruitPulses": 0,
+      "recruitNetDamage": 0,
+      "goldenPulses": 0,
+      "combatPulses": 0,
+      "combatNetDamage": 0
+    },
+    "triple": {
+      "purchases": 1,
+      "recruitPulses": 6,
+      "lateRecruitPulses": 6,
+      "recruitNetDamage": 0,
+      "goldenPulses": 0,
+      "combatPulses": 0,
+      "combatNetDamage": 0
+    },
+    "powerLevel": {
+      "purchases": 0,
+      "recruitPulses": 0,
+      "lateRecruitPulses": 0,
+      "recruitNetDamage": 0,
+      "goldenPulses": 0,
+      "combatPulses": 0,
+      "combatNetDamage": 0
+    },
+    "economy": {
+      "purchases": 0,
+      "recruitPulses": 0,
+      "lateRecruitPulses": 0,
+      "recruitNetDamage": 0,
+      "goldenPulses": 0,
+      "combatPulses": 0,
+      "combatNetDamage": 0
+    },
+    "deathrattle": {
+      "purchases": 0,
+      "recruitPulses": 0,
+      "lateRecruitPulses": 0,
+      "recruitNetDamage": 0,
+      "goldenPulses": 0,
+      "combatPulses": 0,
+      "combatNetDamage": 0
+    }
+  },
+  "purchases": [
+    {
+      "seed": 102880022,
+      "round": 14,
+      "seat": "player-1",
+      "profile": "balanced",
+      "id": "minion-1174"
+    },
+    {
+      "seed": 102880023,
+      "round": 10,
+      "seat": "player-4",
+      "profile": "triple",
+      "id": "minion-1032"
+    }
+  ],
+  "recruit": [
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 3,
+      "spellId": "tavern-spell-corrupted-cupcakes",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 17,
+          "healthBefore": 17,
+          "attackAfter": 18,
+          "healthAfter": 18
+        },
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 19,
+          "healthBefore": 17,
+          "attackAfter": 20,
+          "healthAfter": 18
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 81,
+          "healthBefore": 79,
+          "attackAfter": 82,
+          "healthAfter": 80
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 11,
+          "healthBefore": 11,
+          "attackAfter": 12,
+          "healthAfter": 12
+        }
+      ],
+      "seed": 102880022,
+      "round": 14,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 4,
+      "spellId": "s15-BG36_880",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 18,
+          "healthBefore": 18,
+          "attackAfter": 19,
+          "healthAfter": 19
+        },
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 22,
+          "healthBefore": 20,
+          "attackAfter": 23,
+          "healthAfter": 21
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 100,
+          "healthBefore": 99,
+          "attackAfter": 101,
+          "healthAfter": 100
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 12,
+          "healthBefore": 12,
+          "attackAfter": 13,
+          "healthAfter": 13
+        }
+      ],
+      "seed": 102880022,
+      "round": 14,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 1,
+      "spellId": "tavern-spell-pointy-arrow",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 33,
+          "healthBefore": 37,
+          "attackAfter": 34,
+          "healthAfter": 38
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 29,
+          "healthBefore": 29,
+          "attackAfter": 30,
+          "healthAfter": 30
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 24,
+          "healthBefore": 25,
+          "attackAfter": 25,
+          "healthAfter": 26
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 114,
+          "healthBefore": 117,
+          "attackAfter": 115,
+          "healthAfter": 118
+        }
+      ],
+      "seed": 102880022,
+      "round": 15,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 2,
+      "spellId": "tavern-spell-wealthy-bounty",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 36,
+          "healthBefore": 40,
+          "attackAfter": 37,
+          "healthAfter": 41
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 30,
+          "healthBefore": 30,
+          "attackAfter": 31,
+          "healthAfter": 31
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 25,
+          "healthBefore": 26,
+          "attackAfter": 26,
+          "healthAfter": 27
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 115,
+          "healthBefore": 118,
+          "attackAfter": 116,
+          "healthAfter": 119
+        }
+      ],
+      "seed": 102880022,
+      "round": 15,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 3,
+      "spellId": "frostlamp-kindling",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 39,
+          "healthBefore": 43,
+          "attackAfter": 40,
+          "healthAfter": 44
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 31,
+          "healthBefore": 31,
+          "attackAfter": 32,
+          "healthAfter": 32
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 26,
+          "healthBefore": 27,
+          "attackAfter": 27,
+          "healthAfter": 28
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 116,
+          "healthBefore": 119,
+          "attackAfter": 117,
+          "healthAfter": 120
+        }
+      ],
+      "seed": 102880022,
+      "round": 15,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 4,
+      "spellId": "s15-BG28_814",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 42,
+          "healthBefore": 46,
+          "attackAfter": 43,
+          "healthAfter": 47
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 32,
+          "healthBefore": 32,
+          "attackAfter": 33,
+          "healthAfter": 33
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 27,
+          "healthBefore": 28,
+          "attackAfter": 28,
+          "healthAfter": 29
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 117,
+          "healthBefore": 120,
+          "attackAfter": 118,
+          "healthAfter": 121
+        }
+      ],
+      "seed": 102880022,
+      "round": 15,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 5,
+      "spellId": "tavern-spell-them-apples",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 45,
+          "healthBefore": 49,
+          "attackAfter": 46,
+          "healthAfter": 50
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 33,
+          "healthBefore": 33,
+          "attackAfter": 34,
+          "healthAfter": 34
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 28,
+          "healthBefore": 29,
+          "attackAfter": 29,
+          "healthAfter": 30
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 118,
+          "healthBefore": 121,
+          "attackAfter": 119,
+          "healthAfter": 122
+        }
+      ],
+      "seed": 102880022,
+      "round": 15,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 6,
+      "spellId": "s15-tavern-spell-natural-blessing",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 48,
+          "healthBefore": 52,
+          "attackAfter": 49,
+          "healthAfter": 53
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 34,
+          "healthBefore": 34,
+          "attackAfter": 35,
+          "healthAfter": 35
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 29,
+          "healthBefore": 30,
+          "attackAfter": 30,
+          "healthAfter": 31
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 119,
+          "healthBefore": 122,
+          "attackAfter": 120,
+          "healthAfter": 123
+        }
+      ],
+      "seed": 102880022,
+      "round": 15,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 1,
+      "spellId": "tavern-spell-knockoff-wisdomball",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 58,
+          "healthBefore": 62,
+          "attackAfter": 59,
+          "healthAfter": 63
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 43,
+          "healthBefore": 44,
+          "attackAfter": 44,
+          "healthAfter": 45
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 40,
+          "healthBefore": 40,
+          "attackAfter": 41,
+          "healthAfter": 41
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 133,
+          "healthBefore": 140,
+          "attackAfter": 134,
+          "healthAfter": 141
+        }
+      ],
+      "seed": 102880022,
+      "round": 16,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 2,
+      "spellId": "tavern-spell-reserved-corpse",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 61,
+          "healthBefore": 65,
+          "attackAfter": 62,
+          "healthAfter": 66
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 44,
+          "healthBefore": 45,
+          "attackAfter": 45,
+          "healthAfter": 46
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 41,
+          "healthBefore": 41,
+          "attackAfter": 42,
+          "healthAfter": 42
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 134,
+          "healthBefore": 141,
+          "attackAfter": 135,
+          "healthAfter": 142
+        }
+      ],
+      "seed": 102880022,
+      "round": 16,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 3,
+      "spellId": "tavern-spell-careful-investment",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 64,
+          "healthBefore": 68,
+          "attackAfter": 65,
+          "healthAfter": 69
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 45,
+          "healthBefore": 46,
+          "attackAfter": 46,
+          "healthAfter": 47
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 42,
+          "healthBefore": 42,
+          "attackAfter": 43,
+          "healthAfter": 43
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 135,
+          "healthBefore": 142,
+          "attackAfter": 136,
+          "healthAfter": 143
+        }
+      ],
+      "seed": 102880022,
+      "round": 16,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 4,
+      "spellId": "frostlamp-kindling",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 67,
+          "healthBefore": 71,
+          "attackAfter": 68,
+          "healthAfter": 72
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 46,
+          "healthBefore": 47,
+          "attackAfter": 47,
+          "healthAfter": 48
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 43,
+          "healthBefore": 43,
+          "attackAfter": 44,
+          "healthAfter": 44
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 136,
+          "healthBefore": 143,
+          "attackAfter": 137,
+          "healthAfter": 144
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 31,
+          "healthBefore": 31,
+          "attackAfter": 32,
+          "healthAfter": 32
+        }
+      ],
+      "seed": 102880022,
+      "round": 16,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 1,
+      "spellId": "tavern-spell-hubris",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 82,
+          "healthBefore": 82,
+          "attackAfter": 83,
+          "healthAfter": 83
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 57,
+          "healthBefore": 60,
+          "attackAfter": 58,
+          "healthAfter": 61
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 51,
+          "healthBefore": 60,
+          "attackAfter": 52,
+          "healthAfter": 61
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 40,
+          "healthBefore": 41,
+          "attackAfter": 41,
+          "healthAfter": 42
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 153,
+          "healthBefore": 162,
+          "attackAfter": 154,
+          "healthAfter": 163
+        }
+      ],
+      "seed": 102880022,
+      "round": 17,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 2,
+      "spellId": "tavern-spell-hostile-bounty",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 85,
+          "healthBefore": 85,
+          "attackAfter": 86,
+          "healthAfter": 86
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 58,
+          "healthBefore": 61,
+          "attackAfter": 59,
+          "healthAfter": 62
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 52,
+          "healthBefore": 61,
+          "attackAfter": 53,
+          "healthAfter": 62
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 45,
+          "healthBefore": 42,
+          "attackAfter": 46,
+          "healthAfter": 43
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 158,
+          "healthBefore": 163,
+          "attackAfter": 159,
+          "healthAfter": 164
+        }
+      ],
+      "seed": 102880022,
+      "round": 17,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 3,
+      "spellId": "tavern-spell-corrupted-cupcakes",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 88,
+          "healthBefore": 88,
+          "attackAfter": 89,
+          "healthAfter": 89
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 59,
+          "healthBefore": 62,
+          "attackAfter": 60,
+          "healthAfter": 63
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 53,
+          "healthBefore": 62,
+          "attackAfter": 54,
+          "healthAfter": 63
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 46,
+          "healthBefore": 43,
+          "attackAfter": 47,
+          "healthAfter": 44
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 187,
+          "healthBefore": 195,
+          "attackAfter": 188,
+          "healthAfter": 196
+        }
+      ],
+      "seed": 102880022,
+      "round": 17,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 1,
+      "spellId": "tavern-spell-careful-investment",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 100,
+          "healthBefore": 101,
+          "attackAfter": 101,
+          "healthAfter": 102
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 71,
+          "healthBefore": 75,
+          "attackAfter": 72,
+          "healthAfter": 76
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 61,
+          "healthBefore": 70,
+          "attackAfter": 62,
+          "healthAfter": 71
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 47,
+          "healthBefore": 44,
+          "attackAfter": 48,
+          "healthAfter": 45
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 191,
+          "healthBefore": 199,
+          "attackAfter": 192,
+          "healthAfter": 200
+        }
+      ],
+      "seed": 102880022,
+      "round": 18,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 2,
+      "spellId": "tavern-spell-eonars-favor",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 103,
+          "healthBefore": 104,
+          "attackAfter": 104,
+          "healthAfter": 105
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 72,
+          "healthBefore": 76,
+          "attackAfter": 73,
+          "healthAfter": 77
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 62,
+          "healthBefore": 71,
+          "attackAfter": 63,
+          "healthAfter": 72
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 48,
+          "healthBefore": 45,
+          "attackAfter": 49,
+          "healthAfter": 46
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 192,
+          "healthBefore": 200,
+          "attackAfter": 193,
+          "healthAfter": 201
+        }
+      ],
+      "seed": 102880022,
+      "round": 18,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 3,
+      "spellId": "tavern-spell-recruit-a-trainee",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 106,
+          "healthBefore": 107,
+          "attackAfter": 107,
+          "healthAfter": 108
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 73,
+          "healthBefore": 77,
+          "attackAfter": 74,
+          "healthAfter": 78
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 63,
+          "healthBefore": 72,
+          "attackAfter": 64,
+          "healthAfter": 73
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 49,
+          "healthBefore": 46,
+          "attackAfter": 50,
+          "healthAfter": 47
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 193,
+          "healthBefore": 201,
+          "attackAfter": 194,
+          "healthAfter": 202
+        }
+      ],
+      "seed": 102880022,
+      "round": 18,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 1,
+      "spellId": "tavern-spell-saloons-finest",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 119,
+          "healthBefore": 120,
+          "attackAfter": 120,
+          "healthAfter": 121
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 84,
+          "healthBefore": 88,
+          "attackAfter": 85,
+          "healthAfter": 89
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 72,
+          "healthBefore": 81,
+          "attackAfter": 73,
+          "healthAfter": 82
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 60,
+          "healthBefore": 60,
+          "attackAfter": 61,
+          "healthAfter": 61
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 208,
+          "healthBefore": 217,
+          "attackAfter": 209,
+          "healthAfter": 218
+        }
+      ],
+      "seed": 102880022,
+      "round": 19,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 2,
+      "spellId": "tavern-spell-wave-of-gold",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 125,
+          "healthBefore": 125,
+          "attackAfter": 126,
+          "healthAfter": 126
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 88,
+          "healthBefore": 91,
+          "attackAfter": 89,
+          "healthAfter": 92
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 76,
+          "healthBefore": 84,
+          "attackAfter": 77,
+          "healthAfter": 85
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 64,
+          "healthBefore": 63,
+          "attackAfter": 65,
+          "healthAfter": 64
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 212,
+          "healthBefore": 220,
+          "attackAfter": 213,
+          "healthAfter": 221
+        }
+      ],
+      "seed": 102880022,
+      "round": 19,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 3,
+      "spellId": "tavern-spell-selfish-bounty",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 128,
+          "healthBefore": 128,
+          "attackAfter": 129,
+          "healthAfter": 129
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 89,
+          "healthBefore": 92,
+          "attackAfter": 90,
+          "healthAfter": 93
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 77,
+          "healthBefore": 85,
+          "attackAfter": 78,
+          "healthAfter": 86
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 65,
+          "healthBefore": 64,
+          "attackAfter": 66,
+          "healthAfter": 65
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 213,
+          "healthBefore": 221,
+          "attackAfter": 214,
+          "healthAfter": 222
+        }
+      ],
+      "seed": 102880022,
+      "round": 19,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 4,
+      "spellId": "tavern-spell-back-to-back",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 131,
+          "healthBefore": 131,
+          "attackAfter": 132,
+          "healthAfter": 132
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 90,
+          "healthBefore": 93,
+          "attackAfter": 91,
+          "healthAfter": 94
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 78,
+          "healthBefore": 86,
+          "attackAfter": 79,
+          "healthAfter": 87
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 66,
+          "healthBefore": 65,
+          "attackAfter": 67,
+          "healthAfter": 66
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 214,
+          "healthBefore": 222,
+          "attackAfter": 215,
+          "healthAfter": 223
+        }
+      ],
+      "seed": 102880022,
+      "round": 19,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 5,
+      "spellId": "tavern-spell-headhunter",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 134,
+          "healthBefore": 134,
+          "attackAfter": 135,
+          "healthAfter": 135
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 91,
+          "healthBefore": 94,
+          "attackAfter": 92,
+          "healthAfter": 95
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 79,
+          "healthBefore": 87,
+          "attackAfter": 80,
+          "healthAfter": 88
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 67,
+          "healthBefore": 66,
+          "attackAfter": 68,
+          "healthAfter": 67
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 215,
+          "healthBefore": 223,
+          "attackAfter": 216,
+          "healthAfter": 224
+        }
+      ],
+      "seed": 102880022,
+      "round": 19,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 6,
+      "spellId": "tavern-spell-staff-of-enrichment",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 137,
+          "healthBefore": 137,
+          "attackAfter": 138,
+          "healthAfter": 138
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 92,
+          "healthBefore": 95,
+          "attackAfter": 93,
+          "healthAfter": 96
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 80,
+          "healthBefore": 88,
+          "attackAfter": 81,
+          "healthAfter": 89
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 68,
+          "healthBefore": 67,
+          "attackAfter": 69,
+          "healthAfter": 68
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 216,
+          "healthBefore": 224,
+          "attackAfter": 217,
+          "healthAfter": 225
+        }
+      ],
+      "seed": 102880022,
+      "round": 19,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 1,
+      "spellId": "tavern-spell-unmasked-identity",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 140,
+          "healthBefore": 140,
+          "attackAfter": 141,
+          "healthAfter": 141
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 93,
+          "healthBefore": 96,
+          "attackAfter": 94,
+          "healthAfter": 97
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 81,
+          "healthBefore": 89,
+          "attackAfter": 82,
+          "healthAfter": 90
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 69,
+          "healthBefore": 68,
+          "attackAfter": 70,
+          "healthAfter": 69
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 220,
+          "healthBefore": 228,
+          "attackAfter": 221,
+          "healthAfter": 229
+        }
+      ],
+      "seed": 102880022,
+      "round": 20,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 2,
+      "spellId": "tavern-spell-new-sprout",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 143,
+          "healthBefore": 143,
+          "attackAfter": 144,
+          "healthAfter": 144
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 94,
+          "healthBefore": 97,
+          "attackAfter": 95,
+          "healthAfter": 98
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 82,
+          "healthBefore": 90,
+          "attackAfter": 83,
+          "healthAfter": 91
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 70,
+          "healthBefore": 69,
+          "attackAfter": 71,
+          "healthAfter": 70
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 221,
+          "healthBefore": 229,
+          "attackAfter": 222,
+          "healthAfter": 230
+        }
+      ],
+      "seed": 102880022,
+      "round": 20,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 3,
+      "spellId": "tavern-spell-might-of-stormwind",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 146,
+          "healthBefore": 146,
+          "attackAfter": 147,
+          "healthAfter": 147
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 96,
+          "healthBefore": 100,
+          "attackAfter": 97,
+          "healthAfter": 101
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 84,
+          "healthBefore": 93,
+          "attackAfter": 85,
+          "healthAfter": 94
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 71,
+          "healthBefore": 70,
+          "attackAfter": 72,
+          "healthAfter": 71
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 222,
+          "healthBefore": 230,
+          "attackAfter": 223,
+          "healthAfter": 231
+        }
+      ],
+      "seed": 102880022,
+      "round": 20,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1174",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 4,
+      "spellId": "tavern-spell-shiny-ring",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-1131",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 150,
+          "healthBefore": 150,
+          "attackAfter": 151,
+          "healthAfter": 151
+        },
+        {
+          "instanceId": "minion-1126",
+          "definitionId": "BG21_005",
+          "attackBefore": 98,
+          "healthBefore": 102,
+          "attackAfter": 99,
+          "healthAfter": 103
+        },
+        {
+          "instanceId": "minion-1174",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 86,
+          "healthBefore": 95,
+          "attackAfter": 87,
+          "healthAfter": 96
+        },
+        {
+          "instanceId": "minion-1315",
+          "definitionId": "BG24_009",
+          "attackBefore": 73,
+          "healthBefore": 72,
+          "attackAfter": 74,
+          "healthAfter": 73
+        },
+        {
+          "instanceId": "minion-102",
+          "definitionId": "BG35_150",
+          "attackBefore": 224,
+          "healthBefore": 232,
+          "attackAfter": 225,
+          "healthAfter": 233
+        }
+      ],
+      "seed": 102880022,
+      "round": 20,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "sourceId": "minion-1032",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 3,
+      "spellId": "tavern-spell-leaf-through-the-pages",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-422",
+          "definitionId": "BG34_781",
+          "attackBefore": 24,
+          "healthBefore": 26,
+          "attackAfter": 25,
+          "healthAfter": 27
+        },
+        {
+          "instanceId": "minion-240",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 117,
+          "healthBefore": 114,
+          "attackAfter": 118,
+          "healthAfter": 115
+        },
+        {
+          "instanceId": "minion-1098",
+          "definitionId": "BG21_005",
+          "attackBefore": 11,
+          "healthBefore": 8,
+          "attackAfter": 12,
+          "healthAfter": 9
+        },
+        {
+          "instanceId": "minion-1032",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 16,
+          "healthBefore": 16,
+          "attackAfter": 17,
+          "healthAfter": 17
+        }
+      ],
+      "seed": 102880023,
+      "round": 11,
+      "seat": "player-4",
+      "profile": "triple"
+    },
+    {
+      "sourceId": "minion-1032",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 1,
+      "spellId": "s15-tavern-spell-natural-blessing",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-422",
+          "definitionId": "BG34_781",
+          "attackBefore": 32,
+          "healthBefore": 39,
+          "attackAfter": 33,
+          "healthAfter": 40
+        },
+        {
+          "instanceId": "minion-1032",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 24,
+          "healthBefore": 20,
+          "attackAfter": 25,
+          "healthAfter": 21
+        },
+        {
+          "instanceId": "minion-1098",
+          "definitionId": "BG21_005",
+          "attackBefore": 16,
+          "healthBefore": 18,
+          "attackAfter": 17,
+          "healthAfter": 19
+        },
+        {
+          "instanceId": "minion-240",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 127,
+          "healthBefore": 130,
+          "attackAfter": 128,
+          "healthAfter": 131
+        }
+      ],
+      "seed": 102880023,
+      "round": 12,
+      "seat": "player-4",
+      "profile": "triple"
+    },
+    {
+      "sourceId": "minion-1032",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 2,
+      "spellId": "s15-BG32_337",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-422",
+          "definitionId": "BG34_781",
+          "attackBefore": 33,
+          "healthBefore": 40,
+          "attackAfter": 34,
+          "healthAfter": 41
+        },
+        {
+          "instanceId": "minion-1032",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 25,
+          "healthBefore": 21,
+          "attackAfter": 26,
+          "healthAfter": 22
+        },
+        {
+          "instanceId": "minion-1098",
+          "definitionId": "BG21_005",
+          "attackBefore": 17,
+          "healthBefore": 19,
+          "attackAfter": 18,
+          "healthAfter": 20
+        },
+        {
+          "instanceId": "minion-240",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 131,
+          "healthBefore": 138,
+          "attackAfter": 132,
+          "healthAfter": 139
+        }
+      ],
+      "seed": 102880023,
+      "round": 12,
+      "seat": "player-4",
+      "profile": "triple"
+    },
+    {
+      "sourceId": "minion-1032",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 3,
+      "spellId": "tavern-spell-strike-oil",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-422",
+          "definitionId": "BG34_781",
+          "attackBefore": 43,
+          "healthBefore": 47,
+          "attackAfter": 44,
+          "healthAfter": 48
+        },
+        {
+          "instanceId": "minion-1032",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 35,
+          "healthBefore": 28,
+          "attackAfter": 36,
+          "healthAfter": 29
+        },
+        {
+          "instanceId": "minion-1098",
+          "definitionId": "BG21_005",
+          "attackBefore": 27,
+          "healthBefore": 26,
+          "attackAfter": 28,
+          "healthAfter": 27
+        },
+        {
+          "instanceId": "minion-240",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 141,
+          "healthBefore": 149,
+          "attackAfter": 142,
+          "healthAfter": 150
+        },
+        {
+          "instanceId": "minion-1180",
+          "definitionId": "s15-BG32_891",
+          "attackBefore": 9,
+          "healthBefore": 8,
+          "attackAfter": 10,
+          "healthAfter": 9
+        }
+      ],
+      "seed": 102880023,
+      "round": 12,
+      "seat": "player-4",
+      "profile": "triple"
+    },
+    {
+      "sourceId": "minion-1032",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 4,
+      "spellId": "tavern-spell-tavern-dish-banana",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-422",
+          "definitionId": "BG34_781",
+          "attackBefore": 44,
+          "healthBefore": 48,
+          "attackAfter": 45,
+          "healthAfter": 49
+        },
+        {
+          "instanceId": "minion-1032",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 36,
+          "healthBefore": 29,
+          "attackAfter": 37,
+          "healthAfter": 30
+        },
+        {
+          "instanceId": "minion-1098",
+          "definitionId": "BG21_005",
+          "attackBefore": 28,
+          "healthBefore": 27,
+          "attackAfter": 29,
+          "healthAfter": 28
+        },
+        {
+          "instanceId": "minion-240",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 144,
+          "healthBefore": 156,
+          "attackAfter": 145,
+          "healthAfter": 157
+        },
+        {
+          "instanceId": "minion-1180",
+          "definitionId": "s15-BG32_891",
+          "attackBefore": 10,
+          "healthBefore": 9,
+          "attackAfter": 11,
+          "healthAfter": 10
+        }
+      ],
+      "seed": 102880023,
+      "round": 12,
+      "seat": "player-4",
+      "profile": "triple"
+    },
+    {
+      "sourceId": "minion-1032",
+      "golden": false,
+      "pulse": 1,
+      "actualCast": 5,
+      "spellId": "tavern-spell-nozdormus-progeny",
+      "netArmorDamage": 0,
+      "netHealthDamage": 0,
+      "targets": [
+        {
+          "instanceId": "minion-422",
+          "definitionId": "BG34_781",
+          "attackBefore": 45,
+          "healthBefore": 49,
+          "attackAfter": 46,
+          "healthAfter": 50
+        },
+        {
+          "instanceId": "minion-1032",
+          "definitionId": "s15-BG32_892",
+          "attackBefore": 37,
+          "healthBefore": 30,
+          "attackAfter": 38,
+          "healthAfter": 31
+        },
+        {
+          "instanceId": "minion-1098",
+          "definitionId": "BG21_005",
+          "attackBefore": 29,
+          "healthBefore": 28,
+          "attackAfter": 30,
+          "healthAfter": 29
+        },
+        {
+          "instanceId": "minion-240",
+          "definitionId": "s15-BG26_174",
+          "attackBefore": 145,
+          "healthBefore": 161,
+          "attackAfter": 146,
+          "healthAfter": 162
+        },
+        {
+          "instanceId": "minion-1180",
+          "definitionId": "s15-BG32_891",
+          "attackBefore": 11,
+          "healthBefore": 10,
+          "attackAfter": 12,
+          "healthAfter": 11
+        }
+      ],
+      "seed": 102880023,
+      "round": 12,
+      "seat": "player-4",
+      "profile": "triple"
+    }
+  ],
+  "combat": [],
+  "actualGames": 2,
+  "actualWindows": 9,
+  "trajectories": [
+    {
+      "seed": 102880001,
+      "phases": 36,
+      "eligible": false,
+      "sha256": "b9319c9c2e6956d3cc18c0e7be61176be80cbe280d9fbde61a5e4467d082d5fa"
+    },
+    {
+      "seed": 102880002,
+      "phases": 36,
+      "eligible": true,
+      "sha256": "95d2642719b319233432e783930d35745290bbd5a9e2be1eb10922cdb5934e36"
+    },
+    {
+      "seed": 102880003,
+      "phases": 36,
+      "eligible": false,
+      "sha256": "95cc43cd980e616abe5d9c1278e4d83f566709aeb32e0db9b92c80db297c3034"
+    },
+    {
+      "seed": 102880004,
+      "phases": 34,
+      "eligible": true,
+      "sha256": "f570293a467e26a6602da8c4b0adef065dcd77b8a9b41a90ba5cdbf54243ef5c"
+    },
+    {
+      "seed": 102880005,
+      "phases": 38,
+      "eligible": false,
+      "sha256": "3b7c6b453bafc54ee812c2ebddb9e3eff788acb647fc0bbcc5c0b52b6e933d42"
+    },
+    {
+      "seed": 102880006,
+      "phases": 36,
+      "eligible": true,
+      "sha256": "8a0036cb55f39c0f057c577b6e70621e517d9ab2400059c7e64602c2df9e2d75"
+    },
+    {
+      "seed": 102880007,
+      "phases": 42,
+      "eligible": true,
+      "sha256": "91e5d0a7dee6173ea40ef7da4cef1182a5cc72c2bbe866721ea3ee9381e42875"
+    },
+    {
+      "seed": 102880008,
+      "phases": 36,
+      "eligible": true,
+      "sha256": "3625c6ce910234976b34295052db9c26d5ac3221dede7ad41996fb38aed9c786"
+    },
+    {
+      "seed": 102880009,
+      "phases": 38,
+      "eligible": true,
+      "sha256": "3d60bbefce722bd83634c22b41d8010624696add084fbb64832a5e355022988e"
+    },
+    {
+      "seed": 102880010,
+      "phases": 34,
+      "eligible": true,
+      "sha256": "43548925667283c76a2573216980772068f602d9d0142776bd346f55c7cfdb78"
+    },
+    {
+      "seed": 102880011,
+      "phases": 38,
+      "eligible": false,
+      "sha256": "cceb61b24d34c0475df23960687996730e89c3538ce8c0eef29de9042c6cbe86"
+    },
+    {
+      "seed": 102880012,
+      "phases": 44,
+      "eligible": true,
+      "sha256": "cace6fea374cd3901995b6dfaee61c8d6d01bcec3e3cd3961e4fb425a98d2a7e"
+    },
+    {
+      "seed": 102880013,
+      "phases": 32,
+      "eligible": true,
+      "sha256": "5cc53f86e7864a3c4b1691fd8c16f2ee023ab254ae0100cc9ed575167cc3ace8"
+    },
+    {
+      "seed": 102880014,
+      "phases": 30,
+      "eligible": false,
+      "sha256": "934a60bedf68974ab0f2711a5f235b6a8e4c60a825eca8c3f4ff3a01fa72de11"
+    },
+    {
+      "seed": 102880015,
+      "phases": 30,
+      "eligible": false,
+      "sha256": "4b92a348fc59a71d900a1e011633ddb210f278dc2287832b8e4719f598286bf7"
+    },
+    {
+      "seed": 102880016,
+      "phases": 32,
+      "eligible": false,
+      "sha256": "fd767659cffacd5fbecb555ce24472e4b397c7991156503e6353ef9a3cb7a078"
+    },
+    {
+      "seed": 102880017,
+      "phases": 36,
+      "eligible": false,
+      "sha256": "f184d415120e9051181a6fb9019eda72f5f2751ffa8bdff975c11114df1835e9"
+    },
+    {
+      "seed": 102880018,
+      "phases": 46,
+      "eligible": true,
+      "sha256": "7cc872aa31dec147a03852c0ba6b199b021fa40e55c5cb4e6003e889cbc88d15"
+    },
+    {
+      "seed": 102880019,
+      "phases": 42,
+      "eligible": true,
+      "sha256": "9655e13abc79637625b1b8aad05415fc08ccab5c7aa5a9cfd3e46a1ba136b2a9"
+    },
+    {
+      "seed": 102880020,
+      "phases": 42,
+      "eligible": false,
+      "sha256": "4fe629bc9a6a18fb8a97c432d5093610e7e4c68ceae31871251dff8192ae62d5"
+    },
+    {
+      "seed": 102880021,
+      "phases": 32,
+      "eligible": true,
+      "sha256": "809ae6341d9d7e58e6f84a0efb57b5668f8882737f825afbb128fd38afc93bde"
+    },
+    {
+      "seed": 102880022,
+      "phases": 40,
+      "eligible": true,
+      "sha256": "383302127f0e8a9acf4bd6650b18ac8a99729e0a97ab90abb1b6239058a51184"
+    },
+    {
+      "seed": 102880023,
+      "phases": 36,
+      "eligible": true,
+      "sha256": "a1ef28135e2cf8924d97482c5045b29a26ad5fd777c23ae3902d90537b07f709"
+    },
+    {
+      "seed": 102880024,
+      "phases": 34,
+      "eligible": true,
+      "sha256": "9508b3d2c65c9c95ec97942acfd5147cc926f236a1319b22bccc967bc2165f51"
+    },
+    {
+      "seed": 102880025,
+      "phases": 36,
+      "eligible": true,
+      "sha256": "789528a6dd0880619d9984bdc8999d73ac7dd592010820eb76175279f2b3cf34"
+    },
+    {
+      "seed": 102880026,
+      "phases": 32,
+      "eligible": true,
+      "sha256": "2d3c7282927661189e234e27a7784d6482bb9d81b035d7dae765067bec289bd5"
+    },
+    {
+      "seed": 102880027,
+      "phases": 34,
+      "eligible": false,
+      "sha256": "5c4ff7d13181cea1fce71284bdc15d4a04dd49f268e235462523ec1b270115e5"
+    },
+    {
+      "seed": 102880028,
+      "phases": 32,
+      "eligible": false,
+      "sha256": "285ba5a6224f581c78c847948365c55215cf952e797042dfeec553e21353b0bb"
+    },
+    {
+      "seed": 102880029,
+      "phases": 42,
+      "eligible": true,
+      "sha256": "9854a23a92038e8e1739cf1ab7c700bd11e728efa549051eb5652b0e4c0be47b"
+    },
+    {
+      "seed": 102880030,
+      "phases": 40,
+      "eligible": false,
+      "sha256": "bf921707f3dfd9f577f89cb56a5cadfb9e8c3f5db669b5f374c3a62618ed9512"
+    },
+    {
+      "seed": 102880031,
+      "phases": 34,
+      "eligible": true,
+      "sha256": "61a1d054978142366f6262ee144cc0aceded9ef785aa0fae665fcbbf371a5c5d"
+    },
+    {
+      "seed": 102880032,
+      "phases": 36,
+      "eligible": true,
+      "sha256": "236cd771ac341328a08fe06fc8b72cd44430646380056d331b10bcddb318afc1"
+    },
+    {
+      "seed": 102880033,
+      "phases": 42,
+      "eligible": true,
+      "sha256": "990f4dc80d82e59503be37a74331f9662211366e83eb8a7b1496d428196a3fdf"
+    },
+    {
+      "seed": 102880034,
+      "phases": 34,
+      "eligible": true,
+      "sha256": "68ca644bf07943bba838d88b706afee39e43ea0ae956d15aa46c8490c245d7e1"
+    },
+    {
+      "seed": 102880035,
+      "phases": 40,
+      "eligible": false,
+      "sha256": "97c41274643a93a1e8d67558f3dbdd65c9b9feb73b839415853ed4d206765a50"
+    },
+    {
+      "seed": 102880036,
+      "phases": 32,
+      "eligible": false,
+      "sha256": "c5aa77d10185abbb0aae5ab4f472e34f09699fd5005b87d424ce83284d7f322a"
+    },
+    {
+      "seed": 102880037,
+      "phases": 40,
+      "eligible": true,
+      "sha256": "1500fe2dd814ee3cb39f8c559059b70156edafd7ca5da6bf0a083720d8d25962"
+    },
+    {
+      "seed": 102880038,
+      "phases": 32,
+      "eligible": true,
+      "sha256": "04f407561c85996e3119e350be60802dba3e3d01249930f658187bfa5c9445bc"
+    },
+    {
+      "seed": 102880039,
+      "phases": 38,
+      "eligible": true,
+      "sha256": "b74c18920ef099493d7b2386c17b83cd82d5ca73f412ca058d6b4d9726d75cd5"
+    },
+    {
+      "seed": 102880040,
+      "phases": 36,
+      "eligible": true,
+      "sha256": "1e035c858ba13aa36347e6f5d0a39835fb6b3dfee5d1af07062b65e400601f8b"
+    },
+    {
+      "seed": 102880041,
+      "phases": 40,
+      "eligible": true,
+      "sha256": "0d2d26683258338d033647209632680162df58debee0cd00472fee02b277b612"
+    },
+    {
+      "seed": 102880042,
+      "phases": 28,
+      "eligible": false,
+      "sha256": "fb9064cec6765e499be4baf86e14a535ca0047b174adfc55110c5ca2ef03bcee"
+    },
+    {
+      "seed": 102880043,
+      "phases": 38,
+      "eligible": false,
+      "sha256": "116c48bc568a6218c97975dfc6fdf43b3063238a21a89b66780793b718c8a449"
+    },
+    {
+      "seed": 102880044,
+      "phases": 32,
+      "eligible": true,
+      "sha256": "9af4108c6875020da3e768b9ae239575ff7f6402ee8397a2e448cfa5cb181ca4"
+    },
+    {
+      "seed": 102880045,
+      "phases": 38,
+      "eligible": true,
+      "sha256": "01cef2323e466fdd0f451b7a525723f653df529c65af4c24907d5929f0c28197"
+    },
+    {
+      "seed": 102880046,
+      "phases": 34,
+      "eligible": true,
+      "sha256": "7ccbf0e137c07031988214cfcdf1c417019aa6e249e3ae4bee35f3897565ff3a"
+    },
+    {
+      "seed": 102880047,
+      "phases": 36,
+      "eligible": true,
+      "sha256": "6ebbcd5b6f98b358cdfc3610336dba931d8f62319e72bef459507a39d107f72e"
+    },
+    {
+      "seed": 102880048,
+      "phases": 32,
+      "eligible": false,
+      "sha256": "d8faf9b55dc2ff0e69bbb33bed19c7292092ae37a4329737707000de5c7e95b2"
+    }
+  ],
+  "compatibility": [
+    {
+      "seed": 102881001,
+      "phases": 34,
+      "sha256": "d9015ad48868d9996e8d9fe3c9b7135f67edfd3c50ac1881f2dfbe5817a05e50"
+    },
+    {
+      "seed": 102881002,
+      "phases": 38,
+      "sha256": "f72826e39bc8543b153699181aa412e3fdb5df3df8da030c63886a68853d2fb0"
+    },
+    {
+      "seed": 102881003,
+      "phases": 46,
+      "sha256": "35166d35de90b36d7de2660aa5ed849a4d0aa74dd21b353f461b0f1fbf279a78"
+    },
+    {
+      "seed": 102881004,
+      "phases": 40,
+      "sha256": "ece7c28b97e75b2630b3b3a26afe878deb052839bbb8ad1785a9da972240beb6"
+    },
+    {
+      "seed": 102881005,
+      "phases": 36,
+      "sha256": "68b933c23f3b9431834b399edf6da228e7919557f551315e1498d57ba68c732e"
+    },
+    {
+      "seed": 102881006,
+      "phases": 38,
+      "sha256": "8feb9347f047e887f72b20702e0403ed2fdb72b6b13834db938a3ee5db3c8784"
+    },
+    {
+      "seed": 102881007,
+      "phases": 38,
+      "sha256": "277ca02e547a4623849176d85377c6eab7072c68f8b2fb0731c0fac37ffe2f04"
+    },
+    {
+      "seed": 102881008,
+      "phases": 34,
+      "sha256": "99ef74947a3cad3012e69ed94fe7364335c9d2cab815b1dbf4c94543b14cda08"
+    }
+  ]
+}

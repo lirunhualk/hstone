@@ -876,6 +876,7 @@ export interface ImproveStartOfCombatBuffEffect {
 export type AfterTavernSpellCastEffect =
   | { kind: "copyPlayerCastOncePerTurn" }
   | { kind: "otherDemonConsumesShop" }
+  | { kind: "damageHeroBuffDemons" }
   | BuffEffect
   | MenagerieEndOfTurnEffect
   | BuffKeywordEffect

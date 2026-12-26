@@ -1,0 +1,88 @@
+[
+  {
+    "mode": "rewind",
+    "viewport": [
+      1368,
+      912
+    ],
+    "savedPhase": "recruit",
+    "savedHealth": 1,
+    "savedArmor": 0,
+    "visibleHealth": "1",
+    "visibleGameOver": false,
+    "actualCardStatsVerified": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "rewind",
+    "viewport": [
+      1024,
+      768
+    ],
+    "savedPhase": "recruit",
+    "savedHealth": 1,
+    "savedArmor": 0,
+    "visibleHealth": "1",
+    "visibleGameOver": false,
+    "actualCardStatsVerified": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "lethal",
+    "viewport": [
+      1368,
+      912
+    ],
+    "savedPhase": "gameOver",
+    "savedHealth": -1,
+    "savedArmor": 0,
+    "visibleHealth": "0",
+    "visibleGameOver": true,
+    "actualCardStatsVerified": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "lethal",
+    "viewport": [
+      1024,
+      768
+    ],
+    "savedPhase": "gameOver",
+    "savedHealth": -1,
+    "savedArmor": 0,
+    "visibleHealth": "0",
+    "visibleGameOver": true,
+    "actualCardStatsVerified": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "combat",
+    "viewport": [
+      1368,
+      912
+    ],
+    "actualPulseCount": 4,
+    "firstDamageMessage": "金色·梦境审判官对你造成1点伤害。",
+    "replayHealth": "40",
+    "replayArmor": "0",
+    "savedFinalHealth": 37,
+    "savedFinalArmor": 0,
+    "eventReplayVerified": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "combat",
+    "viewport": [
+      1024,
+      768
+    ],
+    "actualPulseCount": 4,
+    "firstDamageMessage": "金色·梦境审判官对你造成1点伤害。",
+    "replayHealth": "40",
+    "replayArmor": "0",
+    "savedFinalHealth": 37,
+    "savedFinalArmor": 0,
+    "eventReplayVerified": true,
+    "pageErrors": []
+  }
+]
