@@ -898,3 +898,63 @@ test("v140 dead observer cannot grow from a later Undead deathrattle in the same
   assert.ok(!battle.events.some(e=>e.type==="buff"&&e.actorInstanceId===watcher.instanceId));
   assert.deepEqual([humanPlayer(combat).board[0].attack,humanPlayer(combat).board[0].health],[1,1]);
 });
+
+test("R128 visible fixed-summon overflow model includes real learned Ritual counts and excludes mixed-effect uncertainty",async()=>{
+  const {knownRallyOverflowOptions}=await import("../lib/game/engine.ts");
+  const macaw=minion("s15-BGS_078","r128-macaw");
+  const chosen=minion("BG30_125","r128-skeleton-source");
+  const alternative=goldenMinion("s15-BG37_041","r128-more-skeletons",{learnedDeathrattles:[{sourceInstanceId:"ritual-r128-six",definitionId:"s15-BG37_900e",golden:false,count:6}]});
+  const ritual=minion("BG35_801","r128-ritual",{learnedDeathrattles:[{sourceInstanceId:"ritual-test-r128",definitionId:"s15-BG37_900e",golden:false,count:4}]});
+  const mixed=minion("BG25_806","r128-unknown-random",{learnedDeathrattles:[{sourceInstanceId:"ritual-test-r128-random",definitionId:"s15-BG37_900e",golden:false}]});
+  const typed=minion(S15_THUNDERING_ABOMINATION_ID,"r128-typed");
+  const crasher=minion(S15_TOMB_RAIDER_ID,"r128-generic");
+  const opts=knownRallyOverflowOptions([macaw,chosen,alternative,ritual,mixed,typed,crasher],macaw.instanceId);
+  assert.equal(opts.watchers.length,2);assert.equal(opts.multiplier,1);
+  assert.deepEqual(opts.candidates.map(c=>[c.id,c.known,c.attempts,c.printedPermanent]),
+    [[chosen.instanceId,true,3,159],[alternative.instanceId,true,6,318],[ritual.instanceId,true,4,212],[mixed.instanceId,false,0,0]]);
+  assert.equal(knownRallyOverflowOptions([macaw,chosen,typed],macaw.instanceId).candidates[0].printedPermanent,54);
+});
+
+test("R128 native full-board Macaw resolves actual overflow and records direct typed + warband growth without changing state",async()=>{
+  const {advanceHeadlessGame,advanceHeadlessGameWithSummonGrowthDiagnostics}=await import("../lib/game/engine.ts");
+  const s=createGame(0xfa95,undefined,undefined,S15_V140_ROSTER_VERSION);
+  s.lobbySystemsEnabled=false;s.systemEventId=null;s.round=10;
+  const p=humanPlayer(s);p.heroPowerId=null;p.trinketIds=[];p.gold=0;p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+  const macaw=minion("s15-BGS_078","r128-live-macaw",{attack:100,health:100_000});
+  const chosen=minion("s15-BG37_041","r128-live-chosen",{attack:2000,health:100_000,learnedDeathrattles:[{sourceInstanceId:"ritual-r128-live-three",definitionId:"s15-BG37_900e",golden:false,count:3}]});
+  const alternative=goldenMinion("s15-BG37_041","r128-live-alt",{attack:1,health:10,learnedDeathrattles:[{sourceInstanceId:"ritual-r128-live-six",definitionId:"s15-BG37_900e",golden:false,count:6}]});
+  const typed=minion(S15_THUNDERING_ABOMINATION_ID,"r128-live-typed",{health:100_000});
+  const crasher=minion(S15_TOMB_RAIDER_ID,"r128-live-generic",{health:100_000});
+  p.board=[macaw,chosen,alternative,typed,crasher,...fillers(2,"r128-live-filler",100_000)];
+  prepareDuel(s,[minion("defender-of-argus","r128-live-enemy",{attack:100,health:1_000_000})]);
+  for(const player of s.players){player.isHuman=false;player.heroPowerId=null;player.trinketIds=[];}
+  const growth:import("../lib/game/engine.ts").AiSummonGrowthReceipt[]=[],rallies:import("../lib/game/engine.ts").AiRallyOverflowReceipt[]=[];
+  const next=advanceHeadlessGameWithSummonGrowthDiagnostics(s,{growth:r=>growth.push(r),rally:r=>rallies.push(r)});
+  assert.deepEqual(next,advanceHeadlessGame(s));
+  const r=rallies.find(r=>r.seat==="player-0"&&r.sourceId===macaw.instanceId);
+  assert.ok(r&&r.fullLiving&&!r.auxiliary&&!r.ghost);assert.equal(r.targetId,chosen.instanceId);
+  const pulses=r.growth.filter(x=>x.retained&&x.originalRecipient);
+  assert.equal(pulses.filter(x=>x.mechanism==="typedOverflow").length,3);
+  assert.equal(pulses.filter(x=>x.mechanism==="warbandOverflow").length,21);
+  assert.equal(pulses.reduce((n,x)=>n+x.printedAttack+x.printedHealth,0),159);
+  assert.ok(r.visible.candidates.some(c=>c.id===alternative.instanceId&&c.printedPermanent===318));
+  assert.ok(growth.length>=pulses.length);
+  const {qualifyingRally,summarizeOverflowGrowth}=await import("../scripts/diagnose-ai-summon-overflow-growth-v1.ts");
+  const {knownRallyOverflowOptions}=await import("../lib/game/engine.ts");
+  const {getAiStrategyProfile}=await import("../lib/game/ai.ts");
+  const battle=next.lastRoundBattles.find(b=>b.playerAId==="player-0"||b.playerBId==="player-0");assert.ok(battle);
+  const initial=battle.initialBoards["player-0"],ids=initial.map(c=>c.instanceId);
+  assert.deepEqual(r.boardIds,ids);assert.deepEqual(r.visible,knownRallyOverflowOptions(initial,r.sourceId));
+  const observed={...r,sameInitialPublic:true};
+  const q=qualifyingRally(observed,ids);
+  assert.deepEqual(q,{sourceId:macaw.instanceId,actualId:chosen.instanceId,alternativeId:alternative.instanceId,actualPrintedGain:159,potentialGap:159});
+  assert.equal(qualifyingRally({...observed,sameInitialPublic:false},ids),null);
+  assert.equal(qualifyingRally({...observed,growth:[]},ids),null);
+  assert.equal(qualifyingRally({...observed,auxiliary:true},ids),null);
+  assert.equal(qualifyingRally({...observed,repetition:1},ids),null);
+  const game={seed:123,phases:1,trajectorySha256:"synthetic",allSides:1,rows:[{seat:"player-0",profile:getAiStrategyProfile("player-0").id,
+    round:10,initialIds:ids,afterIds:ids,growth:growth.filter(g=>g.seat==="player-0"&&!g.ghost),rallies:[observed,observed]}]};
+  const result=summarizeOverflowGrowth([game]);
+  assert.equal(result.gate.windows,1);assert.equal(result.windows[0].rallies.length,2);assert.equal(result.gate.passed,false);
+  assert.throws(()=>summarizeOverflowGrowth([game,game]),/duplicate seed/);
+});

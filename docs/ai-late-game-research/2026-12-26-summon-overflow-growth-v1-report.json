@@ -1,0 +1,441 @@
+{
+  "kind": "summary",
+  "protocol": {
+    "id": "frostlamp-v141-summon-overflow-growth-v1",
+    "startSeed": 102630001,
+    "seeds": 48,
+    "maxPhases": 80,
+    "firstRound": 6,
+    "lateRound": 9,
+    "minWindows": 12,
+    "minProfiles": 4,
+    "minGames": 8,
+    "minPrintedPermanentGap": 6
+  },
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v141",
+    "poolHash": "c9524105deabc0696debddf3318fe1b83e888150b5b9c09317cf6a762fc5d31a",
+    "initialHealth": 40
+  },
+  "source": {
+    "../lib/game/engine.ts": "646ba5823f358c9d95fd2fe6ad015277a87494e56abf4c2c0ccf8bcc56607ed4",
+    "./diagnose-ai-summon-overflow-growth-v1.ts": "59673a9364f2a0f19dbaca66ef520b2b2015e09686d02d328cabf3ce15c80354"
+  },
+  "scope": "Direct typed success/overflow, warband overflow and highest-health growth receipts; actual retained original ID and positive printed deltas; same actual unchanged full-board Rally with fixed printed/learned summons. The alternative is visible arithmetic only, not a counterfactual or strength proof.",
+  "summary": {
+    "completed": 48,
+    "phases": 1764,
+    "allSides": 3103,
+    "total": {
+      "relevantSides": 80,
+      "growthSides": 76,
+      "lateGrowthSides": 74,
+      "allRallies": 9,
+      "fullRallies": 4,
+      "fullWithWatchers": 0,
+      "initialComparable": 0,
+      "comparablePair": 0,
+      "scoreGap": 0,
+      "actualMatches": 0,
+      "growth": {
+        "typedSuccess": {
+          "count": 100,
+          "late": 100,
+          "printedStats": 600,
+          "actualHealth": 300,
+          "retainedOriginal": 99,
+          "printedRetained": 594,
+          "retainedEntityPresent": 99
+        },
+        "typedOverflow": {
+          "count": 55,
+          "late": 55,
+          "printedStats": 990,
+          "actualHealth": 495,
+          "retainedOriginal": 55,
+          "printedRetained": 990,
+          "retainedEntityPresent": 55
+        },
+        "warbandOverflow": {
+          "count": 469,
+          "late": 455,
+          "printedStats": 2345,
+          "actualHealth": 938,
+          "retainedOriginal": 344,
+          "printedRetained": 1720,
+          "retainedEntityPresent": 344
+        },
+        "highestHealthOverflow": {
+          "count": 96,
+          "late": 96,
+          "printedStats": 2304,
+          "actualHealth": 1152,
+          "retainedOriginal": 1,
+          "printedRetained": 24,
+          "retainedEntityPresent": 1
+        }
+      }
+    },
+    "perProfile": {
+      "deathrattle": {
+        "relevantSides": 23,
+        "growthSides": 23,
+        "lateGrowthSides": 23,
+        "allRallies": 0,
+        "fullRallies": 0,
+        "fullWithWatchers": 0,
+        "initialComparable": 0,
+        "comparablePair": 0,
+        "scoreGap": 0,
+        "actualMatches": 0,
+        "growth": {
+          "typedSuccess": {
+            "count": 21,
+            "late": 21,
+            "printedStats": 126,
+            "actualHealth": 63,
+            "retainedOriginal": 21,
+            "printedRetained": 126,
+            "retainedEntityPresent": 21
+          },
+          "typedOverflow": {
+            "count": 15,
+            "late": 15,
+            "printedStats": 270,
+            "actualHealth": 135,
+            "retainedOriginal": 15,
+            "printedRetained": 270,
+            "retainedEntityPresent": 15
+          },
+          "warbandOverflow": {
+            "count": 14,
+            "late": 14,
+            "printedStats": 70,
+            "actualHealth": 28,
+            "retainedOriginal": 12,
+            "printedRetained": 60,
+            "retainedEntityPresent": 12
+          },
+          "highestHealthOverflow": {
+            "count": 44,
+            "late": 44,
+            "printedStats": 1056,
+            "actualHealth": 528,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          }
+        }
+      },
+      "economy": {
+        "relevantSides": 7,
+        "growthSides": 3,
+        "lateGrowthSides": 3,
+        "allRallies": 9,
+        "fullRallies": 4,
+        "fullWithWatchers": 0,
+        "initialComparable": 0,
+        "comparablePair": 0,
+        "scoreGap": 0,
+        "actualMatches": 0,
+        "growth": {
+          "typedSuccess": {
+            "count": 10,
+            "late": 10,
+            "printedStats": 60,
+            "actualHealth": 30,
+            "retainedOriginal": 10,
+            "printedRetained": 60,
+            "retainedEntityPresent": 10
+          },
+          "typedOverflow": {
+            "count": 1,
+            "late": 1,
+            "printedStats": 18,
+            "actualHealth": 9,
+            "retainedOriginal": 1,
+            "printedRetained": 18,
+            "retainedEntityPresent": 1
+          },
+          "warbandOverflow": {
+            "count": 0,
+            "late": 0,
+            "printedStats": 0,
+            "actualHealth": 0,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          },
+          "highestHealthOverflow": {
+            "count": 1,
+            "late": 1,
+            "printedStats": 24,
+            "actualHealth": 12,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          }
+        }
+      },
+      "triple": {
+        "relevantSides": 9,
+        "growthSides": 9,
+        "lateGrowthSides": 9,
+        "allRallies": 0,
+        "fullRallies": 0,
+        "fullWithWatchers": 0,
+        "initialComparable": 0,
+        "comparablePair": 0,
+        "scoreGap": 0,
+        "actualMatches": 0,
+        "growth": {
+          "typedSuccess": {
+            "count": 29,
+            "late": 29,
+            "printedStats": 174,
+            "actualHealth": 87,
+            "retainedOriginal": 29,
+            "printedRetained": 174,
+            "retainedEntityPresent": 29
+          },
+          "typedOverflow": {
+            "count": 9,
+            "late": 9,
+            "printedStats": 162,
+            "actualHealth": 81,
+            "retainedOriginal": 9,
+            "printedRetained": 162,
+            "retainedEntityPresent": 9
+          },
+          "warbandOverflow": {
+            "count": 42,
+            "late": 42,
+            "printedStats": 210,
+            "actualHealth": 84,
+            "retainedOriginal": 32,
+            "printedRetained": 160,
+            "retainedEntityPresent": 32
+          },
+          "highestHealthOverflow": {
+            "count": 0,
+            "late": 0,
+            "printedStats": 0,
+            "actualHealth": 0,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          }
+        }
+      },
+      "balanced": {
+        "relevantSides": 14,
+        "growthSides": 14,
+        "lateGrowthSides": 12,
+        "allRallies": 0,
+        "fullRallies": 0,
+        "fullWithWatchers": 0,
+        "initialComparable": 0,
+        "comparablePair": 0,
+        "scoreGap": 0,
+        "actualMatches": 0,
+        "growth": {
+          "typedSuccess": {
+            "count": 0,
+            "late": 0,
+            "printedStats": 0,
+            "actualHealth": 0,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          },
+          "typedOverflow": {
+            "count": 0,
+            "late": 0,
+            "printedStats": 0,
+            "actualHealth": 0,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          },
+          "warbandOverflow": {
+            "count": 56,
+            "late": 42,
+            "printedStats": 280,
+            "actualHealth": 112,
+            "retainedOriginal": 56,
+            "printedRetained": 280,
+            "retainedEntityPresent": 56
+          },
+          "highestHealthOverflow": {
+            "count": 10,
+            "late": 10,
+            "printedStats": 240,
+            "actualHealth": 120,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          }
+        }
+      },
+      "powerLevel": {
+        "relevantSides": 10,
+        "growthSides": 10,
+        "lateGrowthSides": 10,
+        "allRallies": 0,
+        "fullRallies": 0,
+        "fullWithWatchers": 0,
+        "initialComparable": 0,
+        "comparablePair": 0,
+        "scoreGap": 0,
+        "actualMatches": 0,
+        "growth": {
+          "typedSuccess": {
+            "count": 5,
+            "late": 5,
+            "printedStats": 30,
+            "actualHealth": 15,
+            "retainedOriginal": 4,
+            "printedRetained": 24,
+            "retainedEntityPresent": 4
+          },
+          "typedOverflow": {
+            "count": 0,
+            "late": 0,
+            "printedStats": 0,
+            "actualHealth": 0,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          },
+          "warbandOverflow": {
+            "count": 231,
+            "late": 231,
+            "printedStats": 1155,
+            "actualHealth": 462,
+            "retainedOriginal": 180,
+            "printedRetained": 900,
+            "retainedEntityPresent": 180
+          },
+          "highestHealthOverflow": {
+            "count": 7,
+            "late": 7,
+            "printedStats": 168,
+            "actualHealth": 84,
+            "retainedOriginal": 1,
+            "printedRetained": 24,
+            "retainedEntityPresent": 1
+          }
+        }
+      },
+      "magnetic": {
+        "relevantSides": 5,
+        "growthSides": 5,
+        "lateGrowthSides": 5,
+        "allRallies": 0,
+        "fullRallies": 0,
+        "fullWithWatchers": 0,
+        "initialComparable": 0,
+        "comparablePair": 0,
+        "scoreGap": 0,
+        "actualMatches": 0,
+        "growth": {
+          "typedSuccess": {
+            "count": 33,
+            "late": 33,
+            "printedStats": 198,
+            "actualHealth": 99,
+            "retainedOriginal": 33,
+            "printedRetained": 198,
+            "retainedEntityPresent": 33
+          },
+          "typedOverflow": {
+            "count": 27,
+            "late": 27,
+            "printedStats": 486,
+            "actualHealth": 243,
+            "retainedOriginal": 27,
+            "printedRetained": 486,
+            "retainedEntityPresent": 27
+          },
+          "warbandOverflow": {
+            "count": 126,
+            "late": 126,
+            "printedStats": 630,
+            "actualHealth": 252,
+            "retainedOriginal": 64,
+            "printedRetained": 320,
+            "retainedEntityPresent": 64
+          },
+          "highestHealthOverflow": {
+            "count": 0,
+            "late": 0,
+            "printedStats": 0,
+            "actualHealth": 0,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          }
+        }
+      },
+      "tempo": {
+        "relevantSides": 12,
+        "growthSides": 12,
+        "lateGrowthSides": 12,
+        "allRallies": 0,
+        "fullRallies": 0,
+        "fullWithWatchers": 0,
+        "initialComparable": 0,
+        "comparablePair": 0,
+        "scoreGap": 0,
+        "actualMatches": 0,
+        "growth": {
+          "typedSuccess": {
+            "count": 2,
+            "late": 2,
+            "printedStats": 12,
+            "actualHealth": 6,
+            "retainedOriginal": 2,
+            "printedRetained": 12,
+            "retainedEntityPresent": 2
+          },
+          "typedOverflow": {
+            "count": 3,
+            "late": 3,
+            "printedStats": 54,
+            "actualHealth": 27,
+            "retainedOriginal": 3,
+            "printedRetained": 54,
+            "retainedEntityPresent": 3
+          },
+          "warbandOverflow": {
+            "count": 0,
+            "late": 0,
+            "printedStats": 0,
+            "actualHealth": 0,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          },
+          "highestHealthOverflow": {
+            "count": 34,
+            "late": 34,
+            "printedStats": 816,
+            "actualHealth": 408,
+            "retainedOriginal": 0,
+            "printedRetained": 0,
+            "retainedEntityPresent": 0
+          }
+        }
+      }
+    },
+    "gate": {
+      "windows": 0,
+      "profiles": 0,
+      "games": 0,
+      "passed": false
+    },
+    "windows": []
+  }
+}

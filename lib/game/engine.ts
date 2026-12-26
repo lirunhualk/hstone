@@ -29412,12 +29412,42 @@ function applyExplicitPermanentCombatStatGain(
   return { persisted: true, attackGainHealth };
 }
 
+/** Research-only direct growth receipts. The normal engine path does not
+ * allocate observers or alter events, state, target selection or RNG. */
+export interface AiSummonGrowthReceipt {
+  seat:PlayerId;round:number;observerId:string;componentId:string;recipientId:string;
+  mechanism:"typedSuccess"|"typedOverflow"|"warbandOverflow"|"highestHealthOverflow";
+  printedAttack:number;printedHealth:number;actualHealth:number;
+  retained:boolean;originalRecipient:boolean;ghost:boolean;
+}
+export interface AiRallyOverflowReceipt {
+  seat:PlayerId;round:number;sourceId:string;sourceDefinitionId:string;targetId:string;
+  repetition:number;boardIds:string[];fullLiving:boolean;ghost:boolean;auxiliary:boolean;
+  visible:ReturnType<typeof knownRallyOverflowOptions>;growth:AiSummonGrowthReceipt[];
+}
+type AiSummonGrowthObserver={growth:(r:AiSummonGrowthReceipt)=>void;rally:(r:AiRallyOverflowReceipt)=>void};
+const aiSummonGrowthObservers=new WeakMap<GameState,AiSummonGrowthObserver>();
+const aiRallyGrowthScopes=new WeakMap<CombatContext,AiSummonGrowthReceipt[]>();
+function observeActualSummonGrowth(
+  context:CombatContext,ownerId:PlayerId,watcher:MinionInstance,component:MinionEffectSource,
+  target:MinionInstance,mechanism:AiSummonGrowthReceipt["mechanism"],attack:number,health:number,
+  actualHealth:number,retained:boolean,
+):void{
+  const observe=aiSummonGrowthObservers.get(context.state);if(!observe)return;
+  const row:AiSummonGrowthReceipt={seat:ownerId,round:context.state.round,observerId:watcher.instanceId,
+    componentId:component.definitionId,recipientId:target.instanceId,mechanism,printedAttack:attack,printedHealth:health,
+    actualHealth,retained,originalRecipient:context.originalCombatMinionIds[ownerId].has(target.instanceId),
+    ghost:!persistentCombatOwner(context,ownerId)};
+  aiRallyGrowthScopes.get(context)?.push(row);
+  observe.growth(row);
+}
 function permanentSummonObserverGrowth(
   context:CombatContext,ownerId:PlayerId,watcher:MinionInstance,component:MinionEffectSource,
   baseAttack:number,baseHealth:number,overflow:boolean,
 ):Omit<BattleEvent,"index">{
   const scale=component.golden?2:1,attack=baseAttack*scale,health=baseHealth*scale;
   const gain=applyExplicitPermanentCombatStatGain(context,ownerId,watcher,{attack,health});
+  observeActualSummonGrowth(context,ownerId,watcher,component,watcher,overflow?"typedOverflow":"typedSuccess",attack,health,health+gain.attackGainHealth,gain.persisted);
   return {type:"buff",actorPlayerId:ownerId,actorInstanceId:watcher.instanceId,
     targetPlayerId:ownerId,targetInstanceId:watcher.instanceId,actorMinion:cloneMinion(watcher),
     attackDelta:attack,healthDelta:health+gain.attackGainHealth,minion:cloneMinion(watcher),
@@ -29463,6 +29493,7 @@ function rejectCombatSummonForFullBoard(
         if(target){
           const attack=highest.attack*(component.golden?2:1),health=highest.health*(component.golden?2:1);
           const gain=applyCombatEnchantingGain(context,ownerId,target,{attack,health});
+          observeActualSummonGrowth(context,ownerId,watcher,component,target,"highestHealthOverflow",attack,health,health+gain.attackGainHealth,gain.retentionMultiplier>0);
           pushBattleEvent(context.events,{type:"buff",actorPlayerId:ownerId,actorInstanceId:watcher.instanceId,
             targetPlayerId:ownerId,targetInstanceId:target.instanceId,actorMinion:cloneMinion(watcher),
             attackDelta:attack,healthDelta:health+gain.attackGainHealth,minion:cloneMinion(target),
@@ -29495,6 +29526,7 @@ function rejectCombatSummonForFullBoard(
           target,
           { attack, health },
         );
+        observeActualSummonGrowth(context,ownerId,watcher,component,target,"warbandOverflow",attack,health,health+gain.attackGainHealth,gain.persisted);
         pushBattleEvent(context.events, {
           type: "buff",
           actorPlayerId: ownerId,
@@ -34342,6 +34374,44 @@ function minionHasTriggerableDeathrattle(
   );
 }
 
+/** Visible full-board, one actual deathrattle-resolution comparison. A
+ * candidate is comparable only if all its components are fixed, ordinary
+ * summon effects; learned Ritual qualifies. No hypothetical opponent,
+ * combat reroll, random summon or unprinted extra effect. */
+export function knownRallyOverflowOptions(board:readonly MinionInstance[],attackerId:string){
+  const living=board.filter(c=>c.health>0);
+  const watchers=living.flatMap(c=>minionEffectSources(c).flatMap(part=>{
+    const d=getMinionDefinition(part.definitionId),scale=part.golden?2:1;
+    const typed=d.selfGrowthOnFriendlySummon,whole=d.onFriendlySummonOverflow,highest=d.onFriendlySummonOverflowToHighestHealth;
+    return typed||whole||highest?[{id:c.instanceId,component:part.definitionId,componentId:part.sourceInstanceId,golden:part.golden,
+      tribe:typed?.tribe??null,typed:typed?(typed.overflowAttack+typed.overflowHealth)*scale:0,
+      whole:whole?(whole.attack+whole.health)*scale:0,
+      highest:highest?(highest.attack+highest.health)*scale:0}]:[];
+  }));
+  const multiplier=1+extraDeathrattles(living);
+  const candidates=living.filter(c=>c.instanceId!==attackerId&&minionHasTriggerableDeathrattle(c)).map(c=>{
+    let known=!((c.crabDeathrattles??0)||(c.goldenCrabDeathrattles??0)||c.temporaryCrabDeathrattles||(c.temporaryGoldenCrabDeathrattles??0));
+    let attempts=0,printedPermanent=0,printedHighest=0;
+    for(const part of minionDeathrattleSources(c)){
+      const effects=getMinionDefinition(part.definitionId).deathrattle??[];
+      if(!effects.length)known=false;
+      for(const e of effects){
+        if(e.kind!=="summon"||typeof e.count!=="number"||!Number.isSafeInteger(e.count)||e.count<=0||e.immediateAttack||bloodGemsPerSummonedToken(e,part.golden)>0){known=false;continue;}
+        const n=e.count*(part.golden&&e.goldenMode==="doubleCount"?2:1)*deathrattleSourceRepetitions(c,part,multiplier);
+        if(!Number.isSafeInteger(n)||n>100){known=false;continue;}
+        const definition=getMinionDefinition(e.definitionId);
+        attempts+=n;
+        for(const watcher of watchers){
+          printedPermanent+=n*(watcher.whole*living.length+(watcher.tribe&&definitionHasTribe(definition,watcher.tribe)?watcher.typed:0));
+          printedHighest+=n*watcher.highest;
+        }
+      }
+    }
+    if(!known||attempts<=0||!Number.isSafeInteger(printedPermanent))return {id:c.instanceId,definitionId:c.definitionId,known:false,attempts:0,printedPermanent:0,printedHighest:0};
+    return {id:c.instanceId,definitionId:c.definitionId,known:true,attempts,printedPermanent,printedHighest};
+  });
+  return {watchers,candidates,multiplier};
+}
 function resolveRallyTriggerLeftmostDeathrattle(
   context: CombatContext,
   ownerId: PlayerId,
@@ -34399,6 +34469,17 @@ function resolveRallyTriggerLeftmostDeathrattle(
           repetitions > 1 ? `（第${repetition + 1}次）` : ""
         }。`,
       });
+      const observer=aiSummonGrowthObservers.get(context.state);
+      const previousScope=observer?aiRallyGrowthScopes.get(context):undefined;
+      const scope=observer?[] as AiSummonGrowthReceipt[]:undefined;
+      const snapshot=observer&&scope?{seat:ownerId,round:context.state.round,sourceId:attacker.instanceId,
+        sourceDefinitionId:component.definitionId,targetId:deathrattleSource.instanceId,repetition,
+        boardIds:board.map(c=>c.instanceId),fullLiving:board.length===MAX_BOARD_SIZE&&board.every(c=>c.health>0),
+        ghost:!persistentCombatOwner(context,ownerId),auxiliary:triggersBattlecry||!!combatTrinketByCardId(context,ownerId,COMBAT_TRINKET_CARD_IDS.deathlyPhylactery)||
+          board.some(c=>hasTrinketGrantedDeathrattle(context,ownerId,c)),
+        visible:knownRallyOverflowOptions(board,attacker.instanceId),growth:scope}:undefined;
+      if(scope)aiRallyGrowthScopes.set(context,scope);
+      try{
       resolveOneDeathrattle(context, {
         minion: deathrattleSource,
         index: (() => {
@@ -34412,6 +34493,13 @@ function resolveRallyTriggerLeftmostDeathrattle(
         })(),
         ownerId,
       });
+      }finally{
+        if(observer){
+          if(previousScope)aiRallyGrowthScopes.set(context,previousScope);
+          else aiRallyGrowthScopes.delete(context);
+        }
+      }
+      if(observer&&snapshot)observer.rally(snapshot);
       resolveCombatDeaths(context);
     }
     if (
@@ -43336,6 +43424,19 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   assertHeadlessInvariant(next,"output");
   return next;
   }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);aiFuturefinObservers.delete(next);aiBloodfinObservers.delete(next);aiBloodfinTimingObservers.delete(next);aiRitualCombatObservers.delete(next);}
+}
+
+/** Actual complete native headless phase, with only detached direct summon
+ * growth / Rally receipts. The observer cannot supply actions or scores. */
+export function advanceHeadlessGameWithSummonGrowthDiagnostics(state:GameState,observer:AiSummonGrowthObserver):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  aiSummonGrowthObservers.set(next,observer);
+  try{
+    if(next.phase==="recruit")endTurn(next,(current,player)=>{runAiRecruit(current,player);finishPlayerRecruit(current,player);});
+    else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");return next;
+  }finally{aiSummonGrowthObservers.delete(next);}
 }
 
 /** Run the genuine recruit with a detached discount trace. The ordinary

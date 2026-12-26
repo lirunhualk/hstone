@@ -1,0 +1,953 @@
+{
+  "scope": "Compare exact physical ordinary pool registry card IDs from createGame on current v141 against latest flagged HearthstoneJSON ordinary Tier1–6 non-duos, not server availability or verified effects; Aberration mechanic group separate, tier7 and Duos excluded. Existing custom mixed pool cards intentionally not counted as official matching.",
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v141",
+  "build": 260747,
+  "flaggedSoloOrdinary": 241,
+  "exactMatched": 192,
+  "missing": 49,
+  "missingAberration": 22,
+  "actualOrdinaryKeys": 479,
+  "actualNotMatchingFlaggedIds": [
+    "BG19_010t",
+    "BG20_301",
+    "BG21_005",
+    "BG21_014",
+    "BG21_018",
+    "BG23_002",
+    "BG23_004",
+    "BG23_008",
+    "BG23_009",
+    "BG23_018",
+    "BG24_009",
+    "BG24_707",
+    "BG25_008",
+    "BG25_009",
+    "BG25_010t",
+    "BG25_034",
+    "BG25_039",
+    "BG25_041",
+    "BG25_807t",
+    "BG25_807t2",
+    "BG25_807t3",
+    "BG25_807t4",
+    "BG25_HERO_100pt",
+    "BG26_149",
+    "BG26_157",
+    "BG26_162",
+    "BG26_175",
+    "BG26_199",
+    "BG26_360",
+    "BG26_501",
+    "BG26_502",
+    "BG26_505",
+    "BG26_801",
+    "BG26_HERO_101_Buddy",
+    "BG27_002",
+    "BG27_004",
+    "BG27_004t2",
+    "BG27_016",
+    "BG27_017",
+    "BG27_513",
+    "BG27_514",
+    "BG28_308",
+    "BG28_551",
+    "BG28_603t",
+    "BG28_633",
+    "BG28_741",
+    "BG28_HERO_800_Buddy",
+    "BG29_806",
+    "BG29_807",
+    "BG29_808",
+    "BG29_816",
+    "BG30_117",
+    "BG30_121",
+    "BG30_122",
+    "BG30_125",
+    "BG30_MagicItem_442t",
+    "BG31_035",
+    "BG31_171",
+    "BG31_171t",
+    "BG31_175",
+    "BG31_176",
+    "BG31_178",
+    "BG31_360",
+    "BG31_809",
+    "BG31_820",
+    "BG31_824",
+    "BG31_826",
+    "BG31_859",
+    "BG31_920",
+    "BG31_999",
+    "BG32_111",
+    "BG32_170",
+    "BG32_204",
+    "BG32_234",
+    "BG32_324",
+    "BG32_430",
+    "BG32_430t",
+    "BG32_835",
+    "BG32_841",
+    "BG32_842",
+    "BG32_846",
+    "BG32_880",
+    "BG33_140",
+    "BG33_154",
+    "BG33_155",
+    "BG33_156",
+    "BG33_318",
+    "BG33_319",
+    "BG33_323",
+    "BG33_820",
+    "BG33_890t",
+    "BG33_891",
+    "BG33_894",
+    "BG33_920",
+    "BG33_923",
+    "BG34_145",
+    "BG34_231",
+    "BG34_312",
+    "BG34_319",
+    "BG34_320",
+    "BG34_321",
+    "BG34_322",
+    "BG34_403",
+    "BG34_523",
+    "BG34_630",
+    "BG34_630t",
+    "BG34_682",
+    "BG34_683",
+    "BG34_684",
+    "BG34_731",
+    "BG34_765",
+    "BG34_781",
+    "BG34_920",
+    "BG34_921",
+    "BG34_922",
+    "BG34_925",
+    "BG34_926",
+    "BG34_950",
+    "BG34_Giant_008",
+    "BG34_Giant_015",
+    "BG34_Giant_021",
+    "BG34_Giant_024",
+    "BG34_Giant_027",
+    "BG34_Giant_031",
+    "BG34_Giant_032",
+    "BG34_Giant_034",
+    "BG34_Giant_038",
+    "BG34_Giant_042",
+    "BG34_Giant_064",
+    "BG34_Giant_065",
+    "BG34_Giant_067",
+    "BG34_Giant_068",
+    "BG34_Giant_069",
+    "BG34_Giant_072",
+    "BG34_Giant_082",
+    "BG34_Giant_088",
+    "BG34_Giant_102",
+    "BG34_Giant_105",
+    "BG34_Giant_120",
+    "BG34_Giant_204",
+    "BG34_Giant_205",
+    "BG34_Giant_208",
+    "BG34_Giant_210",
+    "BG34_Giant_211",
+    "BG34_Giant_302",
+    "BG34_Giant_304",
+    "BG34_Giant_305",
+    "BG34_Giant_306",
+    "BG34_Giant_310",
+    "BG34_Giant_311",
+    "BG34_Giant_313",
+    "BG34_Giant_314",
+    "BG34_Giant_317",
+    "BG34_Giant_319",
+    "BG34_Giant_321",
+    "BG34_Giant_323",
+    "BG34_Giant_327",
+    "BG34_Giant_332",
+    "BG34_Giant_335",
+    "BG34_Giant_336",
+    "BG34_Giant_362",
+    "BG34_Giant_370",
+    "BG34_Giant_376",
+    "BG34_Giant_582",
+    "BG34_Giant_590",
+    "BG34_Giant_599",
+    "BG34_Giant_602",
+    "BG34_Giant_603",
+    "BG34_Giant_608",
+    "BG34_Giant_609",
+    "BG34_Giant_610",
+    "BG34_Giant_610t",
+    "BG34_Giant_618",
+    "BG34_Giant_619",
+    "BG34_Giant_656",
+    "BG34_Giant_678",
+    "BG34_Giant_686",
+    "BG34_Giant_687",
+    "BG34_Giant_777",
+    "BG34_PreMadeChamp_004",
+    "BG34_PreMadeChamp_013",
+    "BG34_PreMadeChamp_020",
+    "BG34_PreMadeChamp_032",
+    "BG34_PreMadeChamp_049",
+    "BG34_PreMadeChamp_065",
+    "BG34_PreMadeChamp_083",
+    "BG34_PreMadeChamp_200",
+    "BG35_123",
+    "BG35_140",
+    "BG35_141",
+    "BG35_142",
+    "BG35_150t",
+    "BG35_151",
+    "BG35_153",
+    "BG35_334",
+    "BG35_340",
+    "BG35_342",
+    "BG35_437",
+    "BG35_601",
+    "BG35_701",
+    "BG35_702",
+    "BG35_801",
+    "BG35_890",
+    "BG35_895",
+    "BG35_921",
+    "BGS_001",
+    "BGS_002",
+    "BGS_009",
+    "BGS_010",
+    "BGS_021",
+    "BGS_022",
+    "BGS_030",
+    "BGS_034",
+    "BGS_039",
+    "BGS_049",
+    "BGS_061",
+    "BGS_061t",
+    "BGS_104",
+    "BGS_115t",
+    "BGS_116",
+    "BG_BOT_312t",
+    "BG_BOT_606",
+    "BG_CFM_315t",
+    "BG_CFM_316",
+    "BG_CFM_316t",
+    "BG_CS2_065",
+    "BG_DAL_775",
+    "BG_EX1_170",
+    "BG_EX1_507",
+    "BG_EX1_534",
+    "BG_EX1_534t",
+    "BG_EX1_554t",
+    "BG_EX1_556",
+    "BG_EX1_556t",
+    "BG_EX1_564",
+    "BG_GVG_113",
+    "BG_ICC_026t",
+    "BG_LOOT_078",
+    "BG_OG_221",
+    "BG_OG_256",
+    "BOT_218",
+    "BOT_218t",
+    "BOT_537",
+    "BOT_537t",
+    "DS1_070",
+    "EX1_093",
+    "EX1_506",
+    "EX1_506a",
+    "FP1_010",
+    "GVG_055",
+    "GVG_106",
+    "LOOT_013",
+    "LOOT_368",
+    "TB_BaconShop_HERO_10_Buddy",
+    "TB_BaconShop_HERO_27_Buddy",
+    "TB_BaconShop_HERO_33_Buddy",
+    "TB_BaconShop_HERO_34_Buddy",
+    "TB_BaconShop_HERO_49_Buddy",
+    "TB_BaconShop_HERO_52_Buddy",
+    "TB_BaconShop_HERO_53_Buddy",
+    "TB_BaconShop_HERO_57_Buddy",
+    "TB_BaconShop_HERO_60_Buddy",
+    "TB_BaconShop_HERO_74_Buddy",
+    "TB_BaconShop_HERO_75_Buddy",
+    "TB_BaconShop_HERO_76_Buddy",
+    "TB_BaconShop_HERO_78_Buddy",
+    "TB_BaconShop_HERO_95_Buddy",
+    "TB_BaconShop_HP_033t",
+    "TB_BaconShop_HP_105t",
+    "frostlamp-ember-mechanic",
+    "frostlamp-hearth-accountant",
+    "frostlamp-lantern-guide",
+    "frostlamp-lodge-warden",
+    "frostlamp-night-navigator",
+    "frostlamp-pass-quartermaster",
+    "frostlamp-snow-courier",
+    "kerrigan-zerg-larva-token",
+    "raynor-battlecruiser-token",
+    "sneed-vehicle-token"
+  ],
+  "tierSevenRegistryCount": 11,
+  "statTierMismatchScope": "Matched ordinary CardID registry rows; tuple tier/attack/health. Does not infer effect text correctness or actual availability in every lobby.",
+  "initializationOnly": {
+    "samples": 64,
+    "seedRule": "unsigned Math.imul(0x9e3779b9,i), i=1..64; no games played",
+    "lobbyCoverage": {
+      "mech": 38,
+      "demon": 37,
+      "dragon": 28,
+      "elemental": 34,
+      "quilboar": 29,
+      "beast": 32,
+      "murloc": 34,
+      "pirate": 36,
+      "naga": 22,
+      "undead": 30
+    },
+    "exactPositiveMatched": 192,
+    "presentButNeverPositive": []
+  },
+  "statTierMismatches": [
+    {
+      "key": "goldrinn",
+      "cardId": "BGS_018",
+      "name": "Goldrinn, the Great Wolf",
+      "nameZh": "巨狼戈德林",
+      "local": [
+        6,
+        8,
+        8
+      ],
+      "printed": [
+        6,
+        6,
+        6
+      ],
+      "positiveInitializationCount": 0
+    }
+  ],
+  "duplicateMatchingCardIds": [
+    {
+      "cardId": "BG_CFM_315",
+      "keys": [
+        "alleycat",
+        "s15-BG_CFM_315"
+      ],
+      "positiveInitializationCounts": [
+        0,
+        32
+      ]
+    },
+    {
+      "cardId": "BGS_004",
+      "keys": [
+        "wrath-weaver",
+        "BGS_004"
+      ],
+      "positiveInitializationCounts": [
+        0,
+        37
+      ]
+    },
+    {
+      "cardId": "BGS_071",
+      "keys": [
+        "deflect-o-bot",
+        "BGS_071"
+      ],
+      "positiveInitializationCounts": [
+        0,
+        38
+      ]
+    },
+    {
+      "cardId": "BG25_354",
+      "keys": [
+        "titus-rivendare",
+        "BG25_354"
+      ],
+      "positiveInitializationCounts": [
+        0,
+        64
+      ]
+    },
+    {
+      "cardId": "BG_LOE_077",
+      "keys": [
+        "brann-bronzebeard",
+        "BG_LOE_077"
+      ],
+      "positiveInitializationCounts": [
+        0,
+        64
+      ]
+    },
+    {
+      "cardId": "BGS_012",
+      "keys": [
+        "kangors-apprentice",
+        "BGS_012"
+      ],
+      "positiveInitializationCounts": [
+        0,
+        38
+      ]
+    },
+    {
+      "cardId": "BGS_018",
+      "keys": [
+        "goldrinn",
+        "s15-BGS_018"
+      ],
+      "positiveInitializationCounts": [
+        0,
+        32
+      ]
+    },
+    {
+      "cardId": "BG19_010",
+      "keys": [
+        "live-sewer-rat-token",
+        "s15-BG19_010"
+      ],
+      "positiveInitializationCounts": [
+        0,
+        32
+      ]
+    }
+  ],
+  "missingCards": [
+    {
+      "cardId": "BG23_016",
+      "tier": 4,
+      "tribes": [],
+      "name": "Reef Explorer",
+      "nameZh": "海礁探险者",
+      "textEn": "<b><b>Battlecry:</b> Discover</b> a minion of a type you don't control.",
+      "textZh": "<b><b>战吼：</b>发现</b>你尚未控制的一个类型的一张随从牌。"
+    },
+    {
+      "cardId": "BG24_003",
+      "tier": 5,
+      "tribes": [
+        "DRAGON"
+      ],
+      "name": "Nether Drake",
+      "nameZh": "虚空幼龙",
+      "textEn": "[x]At the end of your turn,\ngive your Dragons +2/+1\nand improve this.",
+      "textZh": "在你的回合结束时，使你的龙获得+2/+1并提升此效果。"
+    },
+    {
+      "cardId": "BG26_523",
+      "tier": 6,
+      "tribes": [
+        "DEMON"
+      ],
+      "name": "Tichondrius",
+      "nameZh": "提克迪奥斯",
+      "textEn": "[x]After your hero takes\ndamage, give your Demons\n+2/+2. At the end of\n    your turn, improve this.",
+      "textZh": "在你的英雄受到伤害后，使你的恶魔获得+2/+2。在你的回合结束时，提升此效果。"
+    },
+    {
+      "cardId": "BG28_582",
+      "tier": 3,
+      "tribes": [
+        "QUILBOAR"
+      ],
+      "name": "Mangled Bandit",
+      "nameZh": "重伤的强盗",
+      "textEn": "<b>Activate (0):</b> Discard a card to get 3 <b><b>Blood Gems</b>.</b>",
+      "textZh": "<b>发动（0）：</b>弃掉一张牌以获取3张<b><b>鲜血宝石</b>。</b>"
+    },
+    {
+      "cardId": "BG32_340",
+      "tier": 4,
+      "tribes": [
+        "UNDEAD"
+      ],
+      "name": "Maw Caster",
+      "nameZh": "噬渊施法者",
+      "textEn": "<b>Battlecry:</b> Destroy a friendly Undead to <b>Discover</b> an Undead.",
+      "textZh": "<b>战吼：</b>消灭一个\n友方亡灵以<b>发现</b>一张亡灵牌。"
+    },
+    {
+      "cardId": "BG32_892",
+      "tier": 5,
+      "tribes": [
+        "DEMON"
+      ],
+      "name": "Dream Inquisitor",
+      "nameZh": "梦境审判官",
+      "textEn": "[x]Whenever you cast a Tavern\nspell, deal 1 damage to\nyour hero and give your\nDemons +1/+1.",
+      "textZh": "每当你施放一个酒馆法术，对你的英雄造成1点伤害并使你的恶魔获得+1/+1。"
+    },
+    {
+      "cardId": "BG36_097",
+      "tier": 5,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Mindbender Ghur'sha",
+      "nameZh": "蛊心魔古厄夏",
+      "textEn": "Whenever you discard a card, give your other minions +4/+4.",
+      "textZh": "每当你弃掉一张牌，使你的其他随从获得+4/+4。"
+    },
+    {
+      "cardId": "BG36_098",
+      "tier": 1,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Zoatroid",
+      "nameZh": "虚悯者",
+      "textEn": "When you sell this, get a 1/1 Tentacle.",
+      "textZh": "当你出售本随从时，获取一张1/1的触手。"
+    },
+    {
+      "cardId": "BG36_099",
+      "tier": 2,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Brain Rotter",
+      "nameZh": "蚀脑怪",
+      "textEn": "<b>Activate (0):</b> Discard a card to give your <b>Deity</b> +2/+2.",
+      "textZh": "<b>发动（0）：</b>弃掉一张牌以使你的<b>神明</b>获得+2/+2。"
+    },
+    {
+      "cardId": "BG36_100",
+      "tier": 2,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Wandering Willbreaker",
+      "nameZh": "游荡摧心怪",
+      "textEn": "When you sell this, get 2 random Tavern spells. When you cast one, discard the other.",
+      "textZh": "当你出售本随从时，随机获取2张酒馆法术牌。当你施放其中一张时，弃掉另一张。"
+    },
+    {
+      "cardId": "BG36_106",
+      "tier": 4,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Cutthroat K'Thir",
+      "nameZh": "克熙尔割喉者",
+      "textEn": "Whenever you discard a card, give this and your <b>Deity</b> +4/+4.",
+      "textZh": "每当你弃掉一张牌，使本随从和你的<b>神明</b>获得+4/+4。"
+    },
+    {
+      "cardId": "BG36_109",
+      "tier": 6,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "The Shadow of Doubt",
+      "nameZh": "疑之影",
+      "textEn": "Whenever a card is added to your hand, give your <b>Deity</b> +5/+5.",
+      "textZh": "每当一张牌被置入你的手牌，使你的<b>神明</b>获得+5/+5。"
+    },
+    {
+      "cardId": "BG36_110",
+      "tier": 1,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Joyous",
+      "nameZh": "欢悦",
+      "textEn": "<b>Battlecry:</b> Give your\n<b>Deity</b> +2/+1.",
+      "textZh": "<b>战吼：</b>使你的<b>神明</b>获得+2/+1。"
+    },
+    {
+      "cardId": "BG36_113",
+      "tier": 3,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Drifting Sacrifice",
+      "nameZh": "飘荡祭品",
+      "textEn": "[x]<b>Taunt</b>, <b>Reborn</b>\n<b>Deathrattle:</b> Give your\n<b>Deity</b> +2/+1.",
+      "textZh": "<b>嘲讽</b>。<b>复生</b>。<b>亡语：</b>使你的<b>神明</b>获得+2/+1。"
+    },
+    {
+      "cardId": "BG36_116",
+      "tier": 2,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Underrot Spawn",
+      "nameZh": "孢林卵怪",
+      "textEn": "[x]<b>Deathrattle:</b> Summon a\n1/1 Tentacle. Give your\nminions +1 Attack.",
+      "textZh": "<b>亡语：</b>召唤一个1/1的触手。使你的随从获得+1攻击力。"
+    },
+    {
+      "cardId": "BG36_308",
+      "tier": 4,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Faceless Operative",
+      "nameZh": "无面行动者",
+      "textEn": "[x]When you sell this, get 2\nrandom Aberrations.\nWhen you play one,\ndiscard the other.",
+      "textZh": "当你出售本随从时，随机获取2张畸变怪。当你使用其中一张时，弃掉另一张。"
+    },
+    {
+      "cardId": "BG36_311",
+      "tier": 3,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Abyssal Envoy",
+      "nameZh": "深渊使者",
+      "textEn": "[x]<b>Activate (0):</b> Discard a\ncard to get a random\nTavern spell.",
+      "textZh": "<b>发动（0）：</b>弃一张牌以随机获取一张酒馆法术牌。"
+    },
+    {
+      "cardId": "BG36_312",
+      "tier": 4,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Mindbending Recruiter",
+      "nameZh": "摧心招募者",
+      "textEn": "<b>Activate (0):</b> Discard a\ncard to get a random\nAberration.",
+      "textZh": "<b>发动（0）：</b>弃一张牌以随机获取一张畸变怪。"
+    },
+    {
+      "cardId": "BG36_344",
+      "tier": 6,
+      "tribes": [
+        "PIRATE"
+      ],
+      "name": "Hooktusk, Master Marauder",
+      "nameZh": "掠夺大师钩牙",
+      "textEn": "[x]After you <b>Discover</b> a card,\ngive your other Pirates +2/+2.\n<i>(Improved by Golden minions\n   you played this game!)</i>",
+      "textZh": "在你<b>发现</b>一张牌后，使你的其他海盗获得+2/+2。<i>（在本局对战中你每使用过一张金色随从牌都会提升！）</i>"
+    },
+    {
+      "cardId": "BG36_352",
+      "tier": 6,
+      "tribes": [
+        "ELEMENTAL"
+      ],
+      "name": "Unbound Tempest",
+      "nameZh": "无羁雷暴",
+      "textEn": "[x]After you play 3 Elementals,\ngain the stats of the highest-\nHealth minion in the\nTavern. <i>(3 left!)</i>",
+      "textZh": "在你使用3张元素牌后，获得酒馆中生命值最高的随从的属性值。<i>（还剩3张！）</i>"
+    },
+    {
+      "cardId": "BG36_354",
+      "tier": 2,
+      "tribes": [],
+      "name": "Decoy Conjurer",
+      "nameZh": "迷诱咒术师",
+      "textEn": "<b>Activate (2):</b> Steal the highest-Attack minion in the Tavern.",
+      "textZh": "<b>发动（2）：</b>偷取酒馆中攻击力最高的\n随从牌。"
+    },
+    {
+      "cardId": "BG36_520",
+      "tier": 2,
+      "tribes": [
+        "PIRATE"
+      ],
+      "name": "Bilgewater Breakout",
+      "nameZh": "锈水爆破手",
+      "textEn": "[x]<b>Battlecry:</b> Get a Lockbox.\nIf you already have one,\nit opens 1 turn sooner\ninstead.",
+      "textZh": "<b>战吼：</b>获取一张上锁宝箱。如果你已有宝箱，改为使其提前1回合打开。"
+    },
+    {
+      "cardId": "BG36_521",
+      "tier": 3,
+      "tribes": [
+        "PIRATE"
+      ],
+      "name": "Locked-up Mutineer",
+      "nameZh": "铐住的哗变者",
+      "textEn": "[x]<b>Deathrattle:</b> Get a Lockbox.\nIf you already have one,\nit opens 1 turn sooner\ninstead.",
+      "textZh": "<b>亡语：</b>获取一张上锁宝箱。如果你已有宝箱，改为使其提前1回合打开。"
+    },
+    {
+      "cardId": "BG37_007",
+      "tier": 4,
+      "tribes": [
+        "DEMON"
+      ],
+      "name": "Pain Promoter",
+      "nameZh": "痛苦汇集者",
+      "textEn": "Has +1/+2 for each damage your hero has taken this game <i>(wherever this is)</i>.",
+      "textZh": "在本局对战中，你的英雄每受到过一点伤害，便拥有+1/+2<i>（无论本随从在哪）</i>。"
+    },
+    {
+      "cardId": "BG37_014",
+      "tier": 6,
+      "tribes": [
+        "ELEMENTAL"
+      ],
+      "name": "Land Upheaver",
+      "nameZh": "裂地元素",
+      "textEn": "[x]<b>Deathrattle:</b> Give your\nElementals +3/+2.\n<i>(Improved by each Elemental\n  you played this game!)</i>",
+      "textZh": "<b>亡语：</b>使你的元素获得+3/+2。<i>（在本局对战中，你每使用过一张元素牌都会提升！）</i>"
+    },
+    {
+      "cardId": "BG37_018",
+      "tier": 4,
+      "tribes": [
+        "MECHANICAL"
+      ],
+      "name": "Prototype Builder",
+      "nameZh": "原型构筑机",
+      "textEn": "[x]Once you have space each\ncombat, summon an Ancestral\nAutomaton. Give it this\n   minion's <b><b>Bonus Keyword</b>s</b>.",
+      "textZh": "每场战斗中，一旦你有空位，召唤一个星元自动机，并使其获得本随从的<b><b>额外关键词</b></b>。"
+    },
+    {
+      "cardId": "BG37_019",
+      "tier": 4,
+      "tribes": [
+        "MECHANICAL"
+      ],
+      "name": "Hammer Hero",
+      "nameZh": "硬锤英雄",
+      "textEn": "[x]After a friendly minion loses\n<b>Divine Shield</b>, give your\nminions +1/+1. After you\n       <b>Magnetize</b>, improve this.   ",
+      "textZh": "在一个友方随从失去<b>圣盾</b>后，使你的随从获得+1/+1。在你<b>磁力吸附</b>后，提升此效果。"
+    },
+    {
+      "cardId": "BG37_034",
+      "tier": 5,
+      "tribes": [
+        "QUILBOAR"
+      ],
+      "name": "Voidtouched Geopriestess",
+      "nameZh": "虚触大地祭司",
+      "textEn": "[x]Whenever a friendly minion\ngains a <b>Bonus Keyword</b>, this\nplays 2 <b>Blood Gems</b> on\nyour other minions.",
+      "textZh": "每当一个友方随从获得一个<b>额外关键词</b>，本随从对你的其他随从各使用2张<b>鲜血宝石</b>。"
+    },
+    {
+      "cardId": "BG37_035",
+      "tier": 4,
+      "tribes": [
+        "QUILBOAR"
+      ],
+      "name": "Dauntless Adventurer",
+      "nameZh": "无畏的冒险者",
+      "textEn": "[x]<b>Activate (1):</b> This plays 2\n<b>Blood Gems</b> on another minion.\n<i>(Improved by each different <b>Bonus\nKeyword</b> in your warband!)</i>",
+      "textZh": "<b>发动（1）：</b>本随从对另一个随从使用2张<b>鲜血宝石</b>。<i>（你的战队中每有一个不同的<b>额外关键词</b>都会提升！）</i>"
+    },
+    {
+      "cardId": "BG37_049",
+      "tier": 5,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Tainted Tormentor",
+      "nameZh": "污秽拷问者",
+      "textEn": "[x]Whenever you summon an\nAberration, give it +3 Attack.\n<i>(Improved by each card you've\ndiscarded this game!)</i>",
+      "textZh": "每当你召唤一个畸变怪，使其获得+3攻击力。<i>（在本局对战中你每弃掉一张牌都会提升！）</i>"
+    },
+    {
+      "cardId": "BG37_050",
+      "tier": 3,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Erupting Eyestalk",
+      "nameZh": "迸裂眼柄",
+      "textEn": "Whenever you summon an Aberration, give this and your <b>Deity</b> +2/+1.",
+      "textZh": "每当你召唤一个畸变怪，使本随从和你的<b>神明</b>获得+2/+1。"
+    },
+    {
+      "cardId": "BG37_051",
+      "tier": 4,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Underrot Infestor",
+      "nameZh": "孢林感染者",
+      "textEn": "[x]<b>Deathrattle:</b> Summon two\n1/1 Tentacles. Give them\nthis minion's Attack.",
+      "textZh": "<b>亡语：</b>召唤两个1/1的触手，并使其获得本随从的攻击力。"
+    },
+    {
+      "cardId": "BG37_052",
+      "tier": 5,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Shambling Shadowfiend",
+      "nameZh": "蹒跚的暗影魔",
+      "textEn": "[x]<b>Activate (0):</b> Discard a card\nand its neighbors. Gain 1\nGold for each discarded.",
+      "textZh": "<b>发动（0）：</b>弃一张牌以及相邻的牌。每弃掉一张，获得1枚铸币。"
+    },
+    {
+      "cardId": "BG37_054",
+      "tier": 4,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Vindictive Preacher",
+      "nameZh": "复仇的布道者",
+      "textEn": "<b>Avenge (3):</b> Give your <b>Deity</b> +7/+7.",
+      "textZh": "<b>复仇（3）：</b>使你的<b>神明</b>获得+7/+7。"
+    },
+    {
+      "cardId": "BG37_318",
+      "tier": 5,
+      "tribes": [],
+      "name": "Eclectic Musician",
+      "nameZh": "多面乐师",
+      "textEn": "At the end of your turn, give a friendly minion of each type +4/+3 and improve this.",
+      "textZh": "在你的回合结束时，使每个类型的各一个友方随从获得+4/+3并提升此效果。"
+    },
+    {
+      "cardId": "BG37_321",
+      "tier": 4,
+      "tribes": [
+        "BEAST"
+      ],
+      "name": "Cunning Chameleon",
+      "nameZh": "狡诈的变色龙",
+      "textEn": "<b>Activate (2):</b> <b>Discover</b> a <b>Deathrattle</b> minion. Copy its <b>Deathrattle</b> until next turn.",
+      "textZh": "<b>发动（2）：</b><b>发现</b>一张<b>亡语</b>随从牌。直到下回合，复制其<b>亡语</b>。"
+    },
+    {
+      "cardId": "BG37_330",
+      "tier": 4,
+      "tribes": [
+        "BEAST"
+      ],
+      "name": "U'cha the Mighty",
+      "nameZh": "强大的尤尔查",
+      "textEn": "[x]<b>Deathrattle:</b> Summon a\n2/2 Monkey. <i>(Improved\nby each Tavern spell you've\ncast this game!)</i>",
+      "textZh": "<b>亡语：</b>召唤一只2/2的猿猴。<i>（在本局对战中你每施放一个酒馆法术都会提升！）</i>"
+    },
+    {
+      "cardId": "BG37_400",
+      "tier": 1,
+      "tribes": [],
+      "name": "Patron Gatherer",
+      "nameZh": "聚集的奴隶主",
+      "textEn": "[x]<b>Mission:</b> Fill your warband\nto give your minions\n+2/+1 permanently.",
+      "textZh": "<b>使命：</b>填满你的战队，即可使你的随从永久获得+2/+1。"
+    },
+    {
+      "cardId": "BG37_510",
+      "tier": 6,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Merciless Warden",
+      "nameZh": "无情的看守",
+      "textEn": "[x]<b>Avenge (4):</b> Deal damage\nequal to this minion's\nAttack to the highest-Health\nenemy minion.",
+      "textZh": "<b>复仇（4）：</b>对生命值最高的敌方随从造成等同于本随从攻击力的伤害。"
+    },
+    {
+      "cardId": "BG37_512",
+      "tier": 3,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Faceless Necromancer",
+      "nameZh": "无面通灵师",
+      "textEn": "[x]<b>Reborn</b>\n<b>Activate (0):</b> Discard a card to\ngive your left-most Aberration\n<b>Reborn</b> until next turn.",
+      "textZh": "<b>复生</b>。<b>发动（0）：</b>弃掉一张牌，使你最左边的畸变怪获得直到下回合的<b>复生</b>。"
+    },
+    {
+      "cardId": "BG37_514",
+      "tier": 5,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Ominous Ooze",
+      "nameZh": "噩兆软泥怪",
+      "textEn": "<b>Battlecry and Deathrattle:</b> Get a Growing Ooze.",
+      "textZh": "<b>战吼，亡语：</b>获取一张成长软泥怪。"
+    },
+    {
+      "cardId": "BG37_521",
+      "tier": 4,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Sickly Ooze",
+      "nameZh": "粘稠软泥怪",
+      "textEn": "<b>Rally:</b> Get a Growing Ooze.",
+      "textZh": "<b>进击：</b>获取一张成长软泥怪。"
+    },
+    {
+      "cardId": "BG37_862",
+      "tier": 3,
+      "tribes": [
+        "MURLOC"
+      ],
+      "name": "Squirky",
+      "nameZh": "滑滑",
+      "textEn": "<b>Activate (0):</b> Choose a Tavern spell in your hand that gives stats. It gives an extra +3/+3.",
+      "textZh": "<b>发动（0）：</b>选择你手牌中一张使随从获得属性值的酒馆法术牌，使其额外获得+3/+3。"
+    },
+    {
+      "cardId": "BG37_864",
+      "tier": 4,
+      "tribes": [
+        "MURLOC"
+      ],
+      "name": "Ambitious Recruit",
+      "nameZh": "豪壮的新兵",
+      "textEn": "[x]<b>Battlecry:</b> Give a minion in\nyour hand +6/+6.\n<i>(Improved by Tavern spells\n  you've cast this turn!)</i>",
+      "textZh": "<b>战吼：</b>使你手牌中的一张随从牌获得+6/+6。<i>（在本回合中你每施放过一个酒馆法术都会提升！）</i>"
+    },
+    {
+      "cardId": "BG37_870",
+      "tier": 3,
+      "tribes": [
+        "UNDEAD"
+      ],
+      "name": "Graveyard Skulker",
+      "nameZh": "墓地潜伏者",
+      "textEn": "<b>Activate (0):</b> Destroy another friendly Undead to gain 2 Gold.",
+      "textZh": "<b>发动（0）：</b>消灭一个其他友方亡灵以获得2枚铸币。"
+    },
+    {
+      "cardId": "BG37_886",
+      "tier": 4,
+      "tribes": [
+        "ELEMENTAL"
+      ],
+      "name": "Crafty Cookfire",
+      "nameZh": "整蛊灶火",
+      "textEn": "[x]<b>Mission:</b> Once friendly\nminions gain <b><b>Bonus Keyword</b>s</b>\n8 times, get an Elemental of\nSurprise. <i>(8 left!)</i>",
+      "textZh": "<b>使命：</b>一旦友方随从获得<b><b>额外关键词</b></b>总计8次，获取一张惊喜元素。<i>（还剩8次！）</i>"
+    },
+    {
+      "cardId": "BG37_887",
+      "tier": 3,
+      "tribes": [
+        "ELEMENTAL"
+      ],
+      "name": "Driftaway Djinni",
+      "nameZh": "飘荡灯神",
+      "textEn": "Whenever a friendly minion gains a <b>Bonus Keyword</b>, gain +3/+4.",
+      "textZh": "每当一个友方随从获得一个<b>额外关键词</b>，获得+3/+4。"
+    },
+    {
+      "cardId": "BG37_888",
+      "tier": 6,
+      "tribes": [
+        "ELEMENTAL"
+      ],
+      "name": "Desert Duelist",
+      "nameZh": "沙漠决斗者",
+      "textEn": "Whenever a friendly minion gains a <b>Bonus Keyword</b>, give your minions +6/+6.",
+      "textZh": "每当一个友方随从获得一个<b>额外关键词</b>，使你的随从获得+6/+6。"
+    },
+    {
+      "cardId": "BGFYM_005",
+      "tier": 5,
+      "tribes": [
+        "ABERRATION"
+      ],
+      "name": "Harbinger Aph'lass",
+      "nameZh": "预言者阿菲拉斯",
+      "textEn": "Whenever you discard a card, give your <b>Deity</b> +1/+1 and improve this.",
+      "textZh": "每当你弃掉一张牌，使你的<b>神明</b>获得+1/+1并提升此效果。"
+    }
+  ]
+}

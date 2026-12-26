@@ -1,0 +1,24 @@
+{
+  "baseCommit": "6148de9160b7a8c28009cdf2eff117be5b21cf02",
+  "poolVersion": "battlegrounds-36.0.3-247416-s15-mix-v141",
+  "poolHash": "c9524105deabc0696debddf3318fe1b83e888150b5b9c09317cf6a762fc5d31a",
+  "policyVersion": "v6",
+  "protocol": {
+    "id": "frostlamp-v141-summon-overflow-growth-v1",
+    "startSeed": 102630001,
+    "seeds": 48,
+    "maxPhases": 80,
+    "firstRound": 6,
+    "lateRound": 9,
+    "minWindows": 12,
+    "minProfiles": 4,
+    "minGames": 8,
+    "minPrintedPermanentGap": 6
+  },
+  "gate": "R9+, actual first Rally resolution, unchanged ordered initial full living public board and identical visible fixed-summon options, no auxiliary trinket effect, strictly higher known printed permanent overflow alternative by >=6 direct stats, actual chosen retained-original growth exactly equals chosen model and positive; 12 distinct seat-rounds across >=4 profiles >=8 games. If failed do not create candidate or run confirmation. If passed later separate frozen same-pool independent seven-seat candidate with fresh seeds. No promotion on this sample.",
+  "scope": "Real non-ghost seven-seat R6+ battle sides; direct actual summon growth receipts and actual scoped Rally, only visible full board printed/learned fixed-summon counts; no policy/seed tuning, latent opponent data or counterfactual action.",
+  "source": {
+    "lib/game/engine.ts": "646ba5823f358c9d95fd2fe6ad015277a87494e56abf4c2c0ccf8bcc56607ed4",
+    "scripts/diagnose-ai-summon-overflow-growth-v1.ts": "59673a9364f2a0f19dbaca66ef520b2b2015e09686d02d328cabf3ce15c80354"
+  }
+}
