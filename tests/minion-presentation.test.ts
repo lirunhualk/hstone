@@ -88,6 +88,9 @@ test("activation readiness and visible failure labels come only from the engine 
   assert.deepEqual(minionActivationStatus({...quote,affordable:false},false),{state:"poor",label:"金币不足（需2金）"});
   assert.equal(minionActivationStatus(quote,true).state,"locked");
   assert.equal(minionActivationStatus({...quote,usable:false},false).state,"locked");
+  assert.deepEqual(minionActivationStatus({...quote,usable:false,unavailableReason:"hand-full"},false),{state:"no-target",label:"手牌已满"});
+  assert.deepEqual(minionActivationStatus({...quote,usable:false,unavailableReason:"empty-tavern"},false),{state:"no-target",label:"酒馆无随从"});
+  assert.match(minionActivationEffectLabel({kind:"stealHighestAttackMinions",cost:2}),/攻击力最高.*金色2张/);
   assert.deepEqual(minionActivationStatus({...quote,cost:0,targetInstanceIds:["other"]},false),{state:"ready",label:"可发动（0金）"});
 });
 

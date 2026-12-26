@@ -1,0 +1,2818 @@
+{
+  "range": {
+    "startSeed": 102750001,
+    "seeds": 48
+  },
+  "compatRange": {
+    "startSeed": 102751001,
+    "seeds": 8
+  },
+  "identity": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v145",
+    "poolHash": "f75ec0d159b89025d65bb693ad87c7853ea9980e5f63a0c0ab65c6d70ef9aa77",
+    "initialHealth": 40
+  },
+  "completed": 48,
+  "phases": 1730,
+  "parity": 1730,
+  "activeGames": 18,
+  "physicalSources": 27,
+  "total": {
+    "shop": 414,
+    "hand": 0,
+    "board": 268,
+    "purchases": 37,
+    "activations": 57,
+    "goldenActivations": 11,
+    "steals": 68,
+    "lateSteals": 1,
+    "emptyActivations": 0,
+    "bodyInInitialCombat": 61
+  },
+  "profiles": {
+    "balanced": {
+      "shop": 54,
+      "hand": 0,
+      "board": 40,
+      "purchases": 4,
+      "activations": 8,
+      "goldenActivations": 0,
+      "steals": 8,
+      "lateSteals": 1,
+      "emptyActivations": 0,
+      "bodyInInitialCombat": 8
+    },
+    "magnetic": {
+      "shop": 69,
+      "hand": 0,
+      "board": 75,
+      "purchases": 7,
+      "activations": 15,
+      "goldenActivations": 1,
+      "steals": 16,
+      "lateSteals": 0,
+      "emptyActivations": 0,
+      "bodyInInitialCombat": 14
+    },
+    "tempo": {
+      "shop": 63,
+      "hand": 0,
+      "board": 56,
+      "purchases": 10,
+      "activations": 14,
+      "goldenActivations": 3,
+      "steals": 17,
+      "lateSteals": 0,
+      "emptyActivations": 0,
+      "bodyInInitialCombat": 16
+    },
+    "triple": {
+      "shop": 59,
+      "hand": 0,
+      "board": 16,
+      "purchases": 3,
+      "activations": 3,
+      "goldenActivations": 0,
+      "steals": 3,
+      "lateSteals": 0,
+      "emptyActivations": 0,
+      "bodyInInitialCombat": 2
+    },
+    "powerLevel": {
+      "shop": 60,
+      "hand": 0,
+      "board": 20,
+      "purchases": 5,
+      "activations": 5,
+      "goldenActivations": 0,
+      "steals": 5,
+      "lateSteals": 0,
+      "emptyActivations": 0,
+      "bodyInInitialCombat": 5
+    },
+    "economy": {
+      "shop": 51,
+      "hand": 0,
+      "board": 55,
+      "purchases": 6,
+      "activations": 12,
+      "goldenActivations": 7,
+      "steals": 19,
+      "lateSteals": 0,
+      "emptyActivations": 0,
+      "bodyInInitialCombat": 16
+    },
+    "deathrattle": {
+      "shop": 58,
+      "hand": 0,
+      "board": 6,
+      "purchases": 2,
+      "activations": 0,
+      "goldenActivations": 0,
+      "steals": 0,
+      "lateSteals": 0,
+      "emptyActivations": 0,
+      "bodyInInitialCombat": 0
+    }
+  },
+  "receipts": [
+    {
+      "seed": 102750002,
+      "seat": "player-3",
+      "round": 4,
+      "sourceId": "minion-218",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BGS_049"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-219",
+          "definitionId": "BGS_049",
+          "attack": 3,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-214",
+              "attack": 3
+            },
+            {
+              "id": "minion-215",
+              "attack": 1
+            },
+            {
+              "id": "minion-216",
+              "attack": 1
+            },
+            {
+              "id": "minion-217",
+              "attack": 2
+            },
+            {
+              "id": "minion-219",
+              "attack": 3
+            },
+            {
+              "id": "minion-263",
+              "attack": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750002,
+      "seat": "player-3",
+      "round": 5,
+      "sourceId": "minion-218",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG35_814"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-318",
+          "definitionId": "BG35_814",
+          "attack": 3,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-315",
+              "attack": 2
+            },
+            {
+              "id": "minion-316",
+              "attack": 3
+            },
+            {
+              "id": "minion-317",
+              "attack": 2
+            },
+            {
+              "id": "minion-318",
+              "attack": 3
+            },
+            {
+              "id": "minion-319",
+              "attack": 2
+            },
+            {
+              "id": "minion-320",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750002,
+      "seat": "player-5",
+      "round": 7,
+      "sourceId": "minion-230",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG33_156"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-483",
+          "definitionId": "BG33_156",
+          "attack": 8,
+          "health": 4,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-478",
+              "attack": 4
+            },
+            {
+              "id": "minion-479",
+              "attack": 5
+            },
+            {
+              "id": "minion-480",
+              "attack": 4
+            },
+            {
+              "id": "minion-481",
+              "attack": 5
+            },
+            {
+              "id": "minion-482",
+              "attack": 3
+            },
+            {
+              "id": "minion-483",
+              "attack": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750005,
+      "seat": "player-4",
+      "round": 5,
+      "sourceId": "minion-142",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG35_801"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-225",
+          "definitionId": "BG35_801",
+          "attack": 3,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-225",
+              "attack": 3
+            },
+            {
+              "id": "minion-291",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750012,
+      "seat": "player-2",
+      "round": 4,
+      "sourceId": "minion-183",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG35_801"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-182",
+          "definitionId": "BG35_801",
+          "attack": 3,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-181",
+              "attack": 2
+            },
+            {
+              "id": "minion-182",
+              "attack": 3
+            },
+            {
+              "id": "minion-227",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750012,
+      "seat": "player-2",
+      "round": 5,
+      "sourceId": "minion-183",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG32_237"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-358",
+          "definitionId": "s15-BG32_237",
+          "attack": 4,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-358",
+              "attack": 4
+            },
+            {
+              "id": "minion-359",
+              "attack": 1
+            },
+            {
+              "id": "minion-360",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750012,
+      "seat": "player-5",
+      "round": 6,
+      "sourceId": "minion-238",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG34_682"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-342",
+          "definitionId": "BG34_682",
+          "attack": 6,
+          "health": 2,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-342",
+              "attack": 6
+            },
+            {
+              "id": "minion-343",
+              "attack": 2
+            },
+            {
+              "id": "minion-344",
+              "attack": 2
+            },
+            {
+              "id": "minion-345",
+              "attack": 2
+            },
+            {
+              "id": "minion-346",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750012,
+      "seat": "player-2",
+      "round": 6,
+      "sourceId": "minion-183",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG26_524"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-380",
+          "definitionId": "s15-BG26_524",
+          "attack": 4,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-359",
+              "attack": 1
+            },
+            {
+              "id": "minion-360",
+              "attack": 3
+            },
+            {
+              "id": "minion-380",
+              "attack": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750015,
+      "seat": "player-4",
+      "round": 5,
+      "sourceId": "minion-147",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG31_859"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-227",
+          "definitionId": "BG31_859",
+          "attack": 6,
+          "health": 7,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-225",
+              "attack": 4
+            },
+            {
+              "id": "minion-226",
+              "attack": 4
+            },
+            {
+              "id": "minion-227",
+              "attack": 6
+            },
+            {
+              "id": "minion-228",
+              "attack": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750015,
+      "seat": "player-4",
+      "round": 5,
+      "sourceId": "minion-228",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "frostlamp-snow-courier"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-225",
+          "definitionId": "frostlamp-snow-courier",
+          "attack": 5,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-225",
+              "attack": 5
+            },
+            {
+              "id": "minion-226",
+              "attack": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-2",
+      "round": 2,
+      "sourceId": "minion-43",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "frostlamp-snow-courier"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-76",
+          "definitionId": "frostlamp-snow-courier",
+          "attack": 3,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-76",
+              "attack": 3
+            },
+            {
+              "id": "minion-77",
+              "attack": 2
+            },
+            {
+              "id": "minion-78",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-6",
+      "round": 2,
+      "sourceId": "minion-66",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG32_236"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-108",
+          "definitionId": "s15-BG32_236",
+          "attack": 2,
+          "health": 2,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-107",
+              "attack": 1
+            },
+            {
+              "id": "minion-108",
+              "attack": 2
+            },
+            {
+              "id": "minion-109",
+              "attack": 2
+            },
+            {
+              "id": "minion-110",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-1",
+      "round": 2,
+      "sourceId": "minion-41",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG19_010"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-93",
+          "definitionId": "s15-BG19_010",
+          "attack": 3,
+          "health": 2,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-92",
+              "attack": 0
+            },
+            {
+              "id": "minion-93",
+              "attack": 3
+            },
+            {
+              "id": "minion-94",
+              "attack": 3
+            },
+            {
+              "id": "minion-95",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-6",
+      "round": 3,
+      "sourceId": "minion-66",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG26_963"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-131",
+          "definitionId": "s15-BG26_963",
+          "attack": 3,
+          "health": 4,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-130",
+              "attack": 2
+            },
+            {
+              "id": "minion-131",
+              "attack": 3
+            },
+            {
+              "id": "minion-132",
+              "attack": 2
+            },
+            {
+              "id": "minion-133",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-2",
+      "round": 3,
+      "sourceId": "minion-43",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG19_010"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-169",
+          "definitionId": "s15-BG19_010",
+          "attack": 3,
+          "health": 2,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-169",
+              "attack": 3
+            },
+            {
+              "id": "minion-170",
+              "attack": 1
+            },
+            {
+              "id": "minion-171",
+              "attack": 2
+            },
+            {
+              "id": "minion-172",
+              "attack": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-1",
+      "round": 3,
+      "sourceId": "minion-41",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG26_800"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-164",
+          "definitionId": "s15-BG26_800",
+          "attack": 5,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-164",
+              "attack": 5
+            },
+            {
+              "id": "minion-165",
+              "attack": 3
+            },
+            {
+              "id": "minion-166",
+              "attack": 3
+            },
+            {
+              "id": "minion-167",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-6",
+      "round": 4,
+      "sourceId": "minion-66",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG37_041"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-193",
+          "definitionId": "s15-BG37_041",
+          "attack": 3,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-190",
+              "attack": 3
+            },
+            {
+              "id": "minion-191",
+              "attack": 3
+            },
+            {
+              "id": "minion-192",
+              "attack": 2
+            },
+            {
+              "id": "minion-193",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-1",
+      "round": 5,
+      "sourceId": "minion-41",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG32_235"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-304",
+          "definitionId": "s15-BG32_235",
+          "attack": 3,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-302",
+              "attack": 1
+            },
+            {
+              "id": "minion-303",
+              "attack": 2
+            },
+            {
+              "id": "minion-304",
+              "attack": 3
+            },
+            {
+              "id": "minion-305",
+              "attack": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-6",
+      "round": 5,
+      "sourceId": "minion-66",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG37_870"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-272",
+          "definitionId": "s15-BG37_870",
+          "attack": 9,
+          "health": 9,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-271",
+              "attack": 6
+            },
+            {
+              "id": "minion-272",
+              "attack": 9
+            },
+            {
+              "id": "minion-273",
+              "attack": 6
+            },
+            {
+              "id": "minion-274",
+              "attack": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-6",
+      "round": 6,
+      "sourceId": "minion-66",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG37_322"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-396",
+          "definitionId": "s15-BG37_322",
+          "attack": 12,
+          "health": 13,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-274",
+              "attack": 9
+            },
+            {
+              "id": "minion-394",
+              "attack": 9
+            },
+            {
+              "id": "minion-395",
+              "attack": 11
+            },
+            {
+              "id": "minion-396",
+              "attack": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-1",
+      "round": 6,
+      "sourceId": "minion-41",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG37_870"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-370",
+          "definitionId": "s15-BG37_870",
+          "attack": 5,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-367",
+              "attack": 1
+            },
+            {
+              "id": "minion-368",
+              "attack": 2
+            },
+            {
+              "id": "minion-369",
+              "attack": 3
+            },
+            {
+              "id": "minion-370",
+              "attack": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750018,
+      "seat": "player-1",
+      "round": 11,
+      "sourceId": "minion-41",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG34_633"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-1005",
+          "definitionId": "BG34_633",
+          "attack": 7,
+          "health": 4,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-1002",
+              "attack": 4
+            },
+            {
+              "id": "minion-1003",
+              "attack": 3
+            },
+            {
+              "id": "minion-1004",
+              "attack": 3
+            },
+            {
+              "id": "minion-1005",
+              "attack": 7
+            },
+            {
+              "id": "minion-1006",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750019,
+      "seat": "player-3",
+      "round": 4,
+      "sourceId": "minion-154",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG26_800"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-117",
+          "definitionId": "s15-BG26_800",
+          "attack": 5,
+          "health": 2,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-116",
+              "attack": 4
+            },
+            {
+              "id": "minion-117",
+              "attack": 5
+            },
+            {
+              "id": "minion-118",
+              "attack": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750019,
+      "seat": "player-2",
+      "round": 4,
+      "sourceId": "minion-148",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG25_008"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-150",
+          "definitionId": "BG25_008",
+          "attack": 5,
+          "health": 4,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-149",
+              "attack": 2
+            },
+            {
+              "id": "minion-150",
+              "attack": 5
+            },
+            {
+              "id": "minion-151",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750019,
+      "seat": "player-3",
+      "round": 5,
+      "sourceId": "minion-154",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG31_815"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-116",
+          "definitionId": "s15-BG31_815",
+          "attack": 4,
+          "health": 4,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-116",
+              "attack": 4
+            },
+            {
+              "id": "minion-118",
+              "attack": 4
+            },
+            {
+              "id": "minion-226",
+              "attack": 2
+            },
+            {
+              "id": "minion-227",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750019,
+      "seat": "player-3",
+      "round": 6,
+      "sourceId": "minion-154",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG31_815"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-287",
+          "definitionId": "s15-BG31_815",
+          "attack": 5,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-285",
+              "attack": 3
+            },
+            {
+              "id": "minion-286",
+              "attack": 2
+            },
+            {
+              "id": "minion-287",
+              "attack": 5
+            },
+            {
+              "id": "minion-288",
+              "attack": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750019,
+      "seat": "player-3",
+      "round": 6,
+      "sourceId": "minion-308",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "s15-BG37_009",
+        "BGS_131"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-285",
+          "definitionId": "s15-BG37_009",
+          "attack": 3,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-285",
+              "attack": 3
+            },
+            {
+              "id": "minion-286",
+              "attack": 2
+            }
+          ]
+        },
+        {
+          "offerId": "minion-286",
+          "definitionId": "BGS_131",
+          "attack": 2,
+          "health": 2,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-286",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750019,
+      "seat": "player-2",
+      "round": 6,
+      "sourceId": "minion-148",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG23_009"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-224",
+          "definitionId": "BG23_009",
+          "attack": 2,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-223",
+              "attack": 1
+            },
+            {
+              "id": "minion-224",
+              "attack": 2
+            },
+            {
+              "id": "minion-284",
+              "attack": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750019,
+      "seat": "player-2",
+      "round": 7,
+      "sourceId": "minion-387",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "BG25_041",
+        "s15-BG_DEEP_015"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-319",
+          "definitionId": "BG25_041",
+          "attack": 3,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-319",
+              "attack": 3
+            },
+            {
+              "id": "minion-320",
+              "attack": 3
+            },
+            {
+              "id": "minion-321",
+              "attack": 1
+            }
+          ]
+        },
+        {
+          "offerId": "minion-320",
+          "definitionId": "s15-BG_DEEP_015",
+          "attack": 3,
+          "health": 1,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-320",
+              "attack": 3
+            },
+            {
+              "id": "minion-321",
+              "attack": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750019,
+      "seat": "player-3",
+      "round": 7,
+      "sourceId": "minion-308",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "s15-BG33_924",
+        "s15-BG37_326"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-314",
+          "definitionId": "s15-BG33_924",
+          "attack": 8,
+          "health": 12,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-312",
+              "attack": 5
+            },
+            {
+              "id": "minion-313",
+              "attack": 3
+            },
+            {
+              "id": "minion-314",
+              "attack": 8
+            },
+            {
+              "id": "minion-315",
+              "attack": 3
+            }
+          ]
+        },
+        {
+          "offerId": "minion-312",
+          "definitionId": "s15-BG37_326",
+          "attack": 5,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-312",
+              "attack": 5
+            },
+            {
+              "id": "minion-313",
+              "attack": 3
+            },
+            {
+              "id": "minion-315",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750019,
+      "seat": "player-3",
+      "round": 8,
+      "sourceId": "minion-308",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "BGS_126",
+        "BG30_117"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-440",
+          "definitionId": "BGS_126",
+          "attack": 26,
+          "health": 23,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-439",
+              "attack": 10
+            },
+            {
+              "id": "minion-440",
+              "attack": 26
+            },
+            {
+              "id": "minion-441",
+              "attack": 8
+            },
+            {
+              "id": "minion-442",
+              "attack": 11
+            },
+            {
+              "id": "minion-443",
+              "attack": 6
+            }
+          ]
+        },
+        {
+          "offerId": "minion-442",
+          "definitionId": "BG30_117",
+          "attack": 11,
+          "health": 11,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-439",
+              "attack": 10
+            },
+            {
+              "id": "minion-441",
+              "attack": 8
+            },
+            {
+              "id": "minion-442",
+              "attack": 11
+            },
+            {
+              "id": "minion-443",
+              "attack": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750022,
+      "seat": "player-6",
+      "round": 4,
+      "sourceId": "minion-229",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "s15-BG37_001",
+        "BG27_004"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-148",
+          "definitionId": "s15-BG37_001",
+          "attack": 3,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-148",
+              "attack": 3
+            },
+            {
+              "id": "minion-149",
+              "attack": 1
+            },
+            {
+              "id": "minion-208",
+              "attack": 1
+            }
+          ]
+        },
+        {
+          "offerId": "minion-149",
+          "definitionId": "BG27_004",
+          "attack": 1,
+          "health": 1,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-149",
+              "attack": 1
+            },
+            {
+              "id": "minion-208",
+              "attack": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750022,
+      "seat": "player-6",
+      "round": 5,
+      "sourceId": "minion-229",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "s15-BG30_103",
+        "BG27_002"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-277",
+          "definitionId": "s15-BG30_103",
+          "attack": 2,
+          "health": 2,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-277",
+              "attack": 2
+            },
+            {
+              "id": "minion-278",
+              "attack": 1
+            },
+            {
+              "id": "minion-279",
+              "attack": 2
+            },
+            {
+              "id": "minion-280",
+              "attack": 2
+            }
+          ]
+        },
+        {
+          "offerId": "minion-279",
+          "definitionId": "BG27_002",
+          "attack": 2,
+          "health": 2,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-278",
+              "attack": 1
+            },
+            {
+              "id": "minion-279",
+              "attack": 2
+            },
+            {
+              "id": "minion-280",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750022,
+      "seat": "player-6",
+      "round": 6,
+      "sourceId": "minion-229",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "s15-BG37_322",
+        "BG23_009"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-349",
+          "definitionId": "s15-BG37_322",
+          "attack": 4,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-349",
+              "attack": 4
+            },
+            {
+              "id": "minion-350",
+              "attack": 1
+            },
+            {
+              "id": "minion-351",
+              "attack": 2
+            },
+            {
+              "id": "minion-352",
+              "attack": 1
+            }
+          ]
+        },
+        {
+          "offerId": "minion-351",
+          "definitionId": "BG23_009",
+          "attack": 2,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-350",
+              "attack": 1
+            },
+            {
+              "id": "minion-351",
+              "attack": 2
+            },
+            {
+              "id": "minion-352",
+              "attack": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750022,
+      "seat": "player-6",
+      "round": 7,
+      "sourceId": "minion-229",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "BG34_683",
+        "s15-BG31_177"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-399",
+          "definitionId": "BG34_683",
+          "attack": 5,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-399",
+              "attack": 5
+            },
+            {
+              "id": "minion-400",
+              "attack": 1
+            },
+            {
+              "id": "minion-402",
+              "attack": 3
+            }
+          ]
+        },
+        {
+          "offerId": "minion-402",
+          "definitionId": "s15-BG31_177",
+          "attack": 3,
+          "health": 1,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-400",
+              "attack": 1
+            },
+            {
+              "id": "minion-402",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750023,
+      "seat": "player-3",
+      "round": 5,
+      "sourceId": "minion-181",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG35_814"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-283",
+          "definitionId": "BG35_814",
+          "attack": 3,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-283",
+              "attack": 3
+            },
+            {
+              "id": "minion-284",
+              "attack": 3
+            },
+            {
+              "id": "minion-285",
+              "attack": 0
+            },
+            {
+              "id": "minion-289",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750024,
+      "seat": "player-2",
+      "round": 8,
+      "sourceId": "minion-455",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG31_818"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-378",
+          "definitionId": "BG31_818",
+          "attack": 9,
+          "health": 9,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-375",
+              "attack": 4
+            },
+            {
+              "id": "minion-376",
+              "attack": 5
+            },
+            {
+              "id": "minion-377",
+              "attack": 3
+            },
+            {
+              "id": "minion-378",
+              "attack": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750031,
+      "seat": "player-5",
+      "round": 5,
+      "sourceId": "minion-190",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG28_309"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-200",
+          "definitionId": "BG28_309",
+          "attack": 5,
+          "health": 2,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-198",
+              "attack": 3
+            },
+            {
+              "id": "minion-199",
+              "attack": 3
+            },
+            {
+              "id": "minion-200",
+              "attack": 5
+            },
+            {
+              "id": "minion-201",
+              "attack": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750031,
+      "seat": "player-5",
+      "round": 6,
+      "sourceId": "minion-190",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG28_303"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-299",
+          "definitionId": "BG28_303",
+          "attack": 4,
+          "health": 4,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-299",
+              "attack": 4
+            },
+            {
+              "id": "minion-300",
+              "attack": 3
+            },
+            {
+              "id": "minion-301",
+              "attack": 3
+            },
+            {
+              "id": "minion-302",
+              "attack": 3
+            },
+            {
+              "id": "minion-303",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750035,
+      "seat": "player-6",
+      "round": 4,
+      "sourceId": "minion-220",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "frostlamp-snow-courier",
+        "BG34_920"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-166",
+          "definitionId": "frostlamp-snow-courier",
+          "attack": 4,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-165",
+              "attack": 3
+            },
+            {
+              "id": "minion-166",
+              "attack": 4
+            },
+            {
+              "id": "minion-167",
+              "attack": 3
+            }
+          ]
+        },
+        {
+          "offerId": "minion-167",
+          "definitionId": "BG34_920",
+          "attack": 3,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-165",
+              "attack": 3
+            },
+            {
+              "id": "minion-167",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750035,
+      "seat": "player-6",
+      "round": 6,
+      "sourceId": "minion-220",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "BG35_801",
+        "BG31_330"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-344",
+          "definitionId": "BG35_801",
+          "attack": 2,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-342",
+              "attack": 1
+            },
+            {
+              "id": "minion-343",
+              "attack": 2
+            },
+            {
+              "id": "minion-344",
+              "attack": 2
+            },
+            {
+              "id": "minion-345",
+              "attack": 2
+            }
+          ]
+        },
+        {
+          "offerId": "minion-343",
+          "definitionId": "BG31_330",
+          "attack": 2,
+          "health": 1,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-342",
+              "attack": 1
+            },
+            {
+              "id": "minion-343",
+              "attack": 2
+            },
+            {
+              "id": "minion-345",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750035,
+      "seat": "player-5",
+      "round": 7,
+      "sourceId": "minion-270",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG34_684"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-445",
+          "definitionId": "BG34_684",
+          "attack": 6,
+          "health": 6,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-441",
+              "attack": 4
+            },
+            {
+              "id": "minion-442",
+              "attack": 3
+            },
+            {
+              "id": "minion-443",
+              "attack": 3
+            },
+            {
+              "id": "minion-444",
+              "attack": 3
+            },
+            {
+              "id": "minion-445",
+              "attack": 6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750035,
+      "seat": "player-6",
+      "round": 7,
+      "sourceId": "minion-220",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "s15-BG32_873",
+        "s15-BG35_432"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-358",
+          "definitionId": "s15-BG32_873",
+          "attack": 8,
+          "health": 8,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-358",
+              "attack": 8
+            },
+            {
+              "id": "minion-359",
+              "attack": 3
+            },
+            {
+              "id": "minion-360",
+              "attack": 4
+            },
+            {
+              "id": "minion-361",
+              "attack": 2
+            },
+            {
+              "id": "minion-362",
+              "attack": 3
+            }
+          ]
+        },
+        {
+          "offerId": "minion-360",
+          "definitionId": "s15-BG35_432",
+          "attack": 4,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-359",
+              "attack": 3
+            },
+            {
+              "id": "minion-360",
+              "attack": 4
+            },
+            {
+              "id": "minion-361",
+              "attack": 2
+            },
+            {
+              "id": "minion-362",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750037,
+      "seat": "player-1",
+      "round": 5,
+      "sourceId": "minion-181",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG20_301"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-399",
+          "definitionId": "BG20_301",
+          "attack": 2,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-398",
+              "attack": 1
+            },
+            {
+              "id": "minion-399",
+              "attack": 2
+            },
+            {
+              "id": "minion-401",
+              "attack": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750040,
+      "seat": "player-3",
+      "round": 4,
+      "sourceId": "minion-172",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG35_801"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-123",
+          "definitionId": "BG35_801",
+          "attack": 2,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-122",
+              "attack": 1
+            },
+            {
+              "id": "minion-123",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750040,
+      "seat": "player-3",
+      "round": 5,
+      "sourceId": "minion-172",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG31_816"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-255",
+          "definitionId": "BG31_816",
+          "attack": 4,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-253",
+              "attack": 3
+            },
+            {
+              "id": "minion-254",
+              "attack": 2
+            },
+            {
+              "id": "minion-255",
+              "attack": 4
+            },
+            {
+              "id": "minion-256",
+              "attack": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750042,
+      "seat": "player-3",
+      "round": 6,
+      "sourceId": "minion-332",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG20_100"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-329",
+          "definitionId": "BG20_100",
+          "attack": 2,
+          "health": 1,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-329",
+              "attack": 2
+            },
+            {
+              "id": "minion-330",
+              "attack": 2
+            },
+            {
+              "id": "minion-331",
+              "attack": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750042,
+      "seat": "player-3",
+      "round": 7,
+      "sourceId": "minion-332",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG32_237"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-377",
+          "definitionId": "s15-BG32_237",
+          "attack": 7,
+          "health": 8,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-377",
+              "attack": 7
+            },
+            {
+              "id": "minion-378",
+              "attack": 5
+            },
+            {
+              "id": "minion-379",
+              "attack": 5
+            },
+            {
+              "id": "minion-464",
+              "attack": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750042,
+      "seat": "player-3",
+      "round": 8,
+      "sourceId": "minion-332",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG26_505"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-605",
+          "definitionId": "BG26_505",
+          "attack": 9,
+          "health": 10,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-541",
+              "attack": 8
+            },
+            {
+              "id": "minion-542",
+              "attack": 5
+            },
+            {
+              "id": "minion-543",
+              "attack": 5
+            },
+            {
+              "id": "minion-544",
+              "attack": 5
+            },
+            {
+              "id": "minion-605",
+              "attack": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750044,
+      "seat": "player-2",
+      "round": 4,
+      "sourceId": "minion-119",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG31_177"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-121",
+          "definitionId": "s15-BG31_177",
+          "attack": 4,
+          "health": 3,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-121",
+              "attack": 4
+            },
+            {
+              "id": "minion-122",
+              "attack": 3
+            },
+            {
+              "id": "minion-162",
+              "attack": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750044,
+      "seat": "player-2",
+      "round": 5,
+      "sourceId": "minion-119",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG25_022"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-210",
+          "definitionId": "BG25_022",
+          "attack": 2,
+          "health": 1,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-208",
+              "attack": 1
+            },
+            {
+              "id": "minion-209",
+              "attack": 2
+            },
+            {
+              "id": "minion-210",
+              "attack": 2
+            },
+            {
+              "id": "minion-211",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750044,
+      "seat": "player-2",
+      "round": 6,
+      "sourceId": "minion-119",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG28_303"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-278",
+          "definitionId": "BG28_303",
+          "attack": 4,
+          "health": 4,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-278",
+              "attack": 4
+            },
+            {
+              "id": "minion-279",
+              "attack": 3
+            },
+            {
+              "id": "minion-280",
+              "attack": 1
+            },
+            {
+              "id": "minion-281",
+              "attack": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750045,
+      "seat": "player-2",
+      "round": 5,
+      "sourceId": "minion-153",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG34_856"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-265",
+          "definitionId": "s15-BG34_856",
+          "attack": 4,
+          "health": 2,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-264",
+              "attack": 3
+            },
+            {
+              "id": "minion-265",
+              "attack": 4
+            },
+            {
+              "id": "minion-266",
+              "attack": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750045,
+      "seat": "player-2",
+      "round": 6,
+      "sourceId": "minion-153",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG21_015"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-308",
+          "definitionId": "BG21_015",
+          "attack": 10,
+          "health": 10,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-264",
+              "attack": 3
+            },
+            {
+              "id": "minion-266",
+              "attack": 1
+            },
+            {
+              "id": "minion-308",
+              "attack": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750046,
+      "seat": "player-2",
+      "round": 7,
+      "sourceId": "minion-336",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "BG34_682"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-441",
+          "definitionId": "BG34_682",
+          "attack": 27,
+          "health": 22,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-438",
+              "attack": 7
+            },
+            {
+              "id": "minion-439",
+              "attack": 5
+            },
+            {
+              "id": "minion-440",
+              "attack": 14
+            },
+            {
+              "id": "minion-441",
+              "attack": 27
+            },
+            {
+              "id": "minion-442",
+              "attack": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750048,
+      "seat": "player-1",
+      "round": 6,
+      "sourceId": "minion-314",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG34_856"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-338",
+          "definitionId": "s15-BG34_856",
+          "attack": 3,
+          "health": 1,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-337",
+              "attack": 2
+            },
+            {
+              "id": "minion-338",
+              "attack": 3
+            },
+            {
+              "id": "minion-339",
+              "attack": 2
+            },
+            {
+              "id": "minion-340",
+              "attack": 3
+            },
+            {
+              "id": "minion-341",
+              "attack": 2
+            },
+            {
+              "id": "minion-342",
+              "attack": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 102750048,
+      "seat": "player-1",
+      "round": 7,
+      "sourceId": "minion-314",
+      "sourceDefinitionId": "s15-BG36_354",
+      "targetId": null,
+      "targetDefinitionId": null,
+      "goldCost": 2,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "s15-BG37_322"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "decoySteals": [
+        {
+          "offerId": "minion-440",
+          "definitionId": "s15-BG37_322",
+          "attack": 4,
+          "health": 5,
+          "poolCopies": 1,
+          "candidates": [
+            {
+              "id": "minion-440",
+              "attack": 4
+            },
+            {
+              "id": "minion-441",
+              "attack": 3
+            },
+            {
+              "id": "minion-442",
+              "attack": 2
+            },
+            {
+              "id": "minion-443",
+              "attack": 3
+            },
+            {
+              "id": "minion-444",
+              "attack": 1
+            },
+            {
+              "id": "minion-445",
+              "attack": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "compatibility": [
+    {
+      "seed": 102751001,
+      "phases": 38,
+      "sha256": "f5710dcfefae7163c2f5728ba0c26ebe2f8d318a1925e26fb27bc81e02675adb"
+    },
+    {
+      "seed": 102751002,
+      "phases": 42,
+      "sha256": "8bb44a0182d952bd1e91f7387e6ec29c190689c49d246316794f26eb7d9be093"
+    },
+    {
+      "seed": 102751003,
+      "phases": 36,
+      "sha256": "26f17088dfb1c2b6d3984bce32f87af57f0399b19e0eee926749cd13e7fa677d"
+    },
+    {
+      "seed": 102751004,
+      "phases": 42,
+      "sha256": "53526ee117c965bbe74852505e504ea9f83aa82b71fae48b8e05edfd4e43b983"
+    },
+    {
+      "seed": 102751005,
+      "phases": 32,
+      "sha256": "45fee4837f2e7f8bb04971666f32b2c6f1304106ca9e416301db49822b7a8654"
+    },
+    {
+      "seed": 102751006,
+      "phases": 36,
+      "sha256": "c1483423ec331f6775338c2957a89d15556481fe731725902e593be95340e2de"
+    },
+    {
+      "seed": 102751007,
+      "phases": 34,
+      "sha256": "d3886b769230f68243b8dfaf680c43c01d931a800810c5cc6e4b1e9510bd7cad"
+    },
+    {
+      "seed": 102751008,
+      "phases": 52,
+      "sha256": "e2faa6e70b41a2d86fc83a3cf42b40d81f222f8bb1a307d36ceb663840121bff"
+    }
+  ],
+  "scope": "Fresh native shop transfer smoke; physical highest-Attack candidates, unique original offers, no paid-purchase receipt, real initial combat identity where observed, and exact v144 source compatibility. No rank or AI strength evidence."
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "golden": false,
+    "paid": 2,
+    "physicalTransfers": 1,
+    "attackGains": [
+      60
+    ],
+    "reloadPersisted": true,
+    "activationDisabled": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "golden": false,
+    "paid": 2,
+    "physicalTransfers": 1,
+    "attackGains": [
+      60
+    ],
+    "reloadPersisted": true,
+    "activationDisabled": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "golden": true,
+    "paid": 2,
+    "physicalTransfers": 2,
+    "attackGains": [
+      60,
+      40
+    ],
+    "reloadPersisted": true,
+    "activationDisabled": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "golden": true,
+    "paid": 2,
+    "physicalTransfers": 2,
+    "attackGains": [
+      60,
+      40
+    ],
+    "reloadPersisted": true,
+    "activationDisabled": true,
+    "pageErrors": []
+  }
+]

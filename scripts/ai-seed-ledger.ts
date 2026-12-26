@@ -2732,6 +2732,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102740032,
       retirementReason: "stage3-actual-direct-combat-keyword-grant-and-prior-receipt-parity-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v145-102750001-decoy-conjurer-native-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102750001,
+      endSeed: 102750048,
+      retirementReason: "native-decoy-visible-shop-transfer-and-phase-parity-not-ai-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v144-102751001-retained-source-compat-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102751001,
+      endSeed: 102751008,
+      retirementReason: "v145-update-exact-prior-v144-source-compatibility",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

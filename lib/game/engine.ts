@@ -1,4 +1,5 @@
-import { S15_V144_ROSTER_VERSION, hasV143Rules } from "./s15-rotation-v144.ts";
+import { S15_V145_ROSTER_VERSION, S15_DECOY_CONJURER_ID } from "./s15-rotation-v145.ts";
+import { hasV144MissionRules, hasV143Rules } from "./s15-rotation-v144.ts";
 import { S15_UNBOUND_TEMPEST_ID } from "./s15-rotation-v143.ts";
 import { S15_V142_ROSTER_VERSION, S15_GRAVEYARD_SKULKER_ID } from "./s15-rotation-v142.ts";
 import { S15_V141_ROSTER_VERSION, S15_SCARETAKER_ID } from "./s15-rotation-v141.ts";
@@ -8416,6 +8417,9 @@ export interface AiMinionActivationReceipt {
   ritualAddedIds?:string[];
   /** Actual native destruction, newly created board IDs and direct Gold payout. */
   destroyedId?:string;goldGained?:number;goldBefore?:number;goldAfter?:number;boardAddedIds?:string[];
+  /** Physical shop transfers for Decoy Conjurer; choose from the original displayed offers. */
+  decoySteals?:Array<{offerId:string;definitionId:string;attack:number;health:number;poolCopies:number;
+    candidates:Array<{id:string;attack:number}>}>;
 }
 /** Detached receipt of a real cheap-purchase pulse, not a projected buff. */
 export interface AiCheapPurchasePulse {
@@ -11427,6 +11431,7 @@ export interface MinionActivationQuote {
   usedThisTurn:boolean;
   /** Present only for abilities that need a distinct, currently legal board target. */
   targetInstanceIds?:string[];
+  unavailableReason?:"empty-tavern"|"hand-full";
 }
 
 function manuallyTriggerableEndOfTurn(source:BoardMinionInstance):boolean{
@@ -11454,6 +11459,10 @@ export function getMinionActivationQuote(state:GameState,playerId:PlayerId,sourc
   if(ability.kind==="grantTemporaryBonusKeywords"&&(state.contentVersion!==S15_V138_ROSTER_VERSION && (state.contentVersion !== S15_V139_ROSTER_VERSION && (state.contentVersion !== S15_V140_ROSTER_VERSION && (state.contentVersion !== S15_V141_ROSTER_VERSION && (state.contentVersion !== S15_V142_ROSTER_VERSION && !hasV143Rules(state.contentVersion)))))))return null;
   if(ability.kind==="castUnholyRitual"&&(state.contentVersion !== S15_V141_ROSTER_VERSION && (state.contentVersion !== S15_V142_ROSTER_VERSION && !hasV143Rules(state.contentVersion))))return null;
   if(ability.kind==="destroyUndeadForGold"&&(state.contentVersion !== S15_V142_ROSTER_VERSION && !hasV143Rules(state.contentVersion)))return null;
+  if(ability.kind==="stealHighestAttackMinions"&&state.contentVersion!==S15_V145_ROSTER_VERSION)return null;
+  const unavailableReason=ability.kind==="stealHighestAttackMinions"
+    ?player.hand.length>=MAX_HAND_SIZE?"hand-full" as const:player.shop.length===0?"empty-tavern" as const:undefined
+    :undefined;
   const usedThisTurn=effectCounter(source,S15_ACTIVATION_USED_ROUND_COUNTER,0)===state.round;
   const targets=ability.kind==="triggerEndOfTurn"
     ?player.board.filter(c=>c.instanceId!==sourceInstanceId&&manuallyTriggerableEndOfTurn(c)).map(c=>c.instanceId):ability.kind==="grantTemporaryBonusKeywords"
@@ -11461,12 +11470,36 @@ export function getMinionActivationQuote(state:GameState,playerId:PlayerId,sourc
         ?player.board.filter(c=>c.instanceId!==sourceInstanceId&&c.health>0&&minionHasTribe(c,"undead")).map(c=>c.instanceId):undefined;
   return {cost:ability.cost,affordable:player.gold>=ability.cost,
     usable:state.phase==="recruit"&&state.pendingInteraction===null&&player.alive&&source.health>0&&!usedThisTurn&&
-      (targets===undefined||targets.length>0),usedThisTurn,...(targets===undefined?{}:{targetInstanceIds:targets})};
+      (targets===undefined||targets.length>0)&&unavailableReason===undefined,usedThisTurn,
+    ...(targets===undefined?{}:{targetInstanceIds:targets}),...(unavailableReason?{unavailableReason}:{})};
 }
 
 function validActivationTarget(quote:MinionActivationQuote,targetInstanceId?:string):boolean{
   return quote.targetInstanceIds===undefined?targetInstanceId===undefined:
     targetInstanceId!==undefined&&quote.targetInstanceIds.includes(targetInstanceId);
+}
+
+/** Steal up to the printed count from actual original offers. Refilling a
+ * vacancy (Tavern Fan) must not introduce a new candidate to this activation.
+ * Stop when hand space runs out; a native Triple may free space between steals. */
+function stealHighestAttackMinions(state:GameState,player:PlayerState,count:number,
+  receipts?:NonNullable<AiMinionActivationReceipt["decoySteals"]>):void{
+  const eligible=new Set(player.shop.map(c=>c.instanceId));
+  for(let i=0;i<count&&player.hand.length<MAX_HAND_SIZE;i++){
+    const choices=player.shop.filter(c=>eligible.has(c.instanceId));
+    if(choices.length===0)break;
+    const maxAttack=Math.max(...choices.map(c=>c.attack));
+    const highest=choices.filter(c=>c.attack===maxAttack);
+    const selected=highest.length===1?highest[0]:highest[randomIndex(state,highest.length)];
+    eligible.delete(selected.instanceId);
+    const index=player.shop.indexOf(selected);
+    const [stolen]=player.shop.splice(index,1);
+    const receipt=receipts?{offerId:stolen.instanceId,definitionId:stolen.definitionId,attack:stolen.attack,health:stolen.health,
+      poolCopies:stolen.poolCopies+(stolen.poolCopiesOnPurchase??0),candidates:choices.map(c=>({id:c.instanceId,attack:c.attack}))}:undefined;
+    addDrawnMinionToHand(state,player,stolen);
+    if(receipt)receipts!.push(receipt);
+    if(playerHasTrinketCardId(player,TAVERN_FAN_CARD_ID))refillShopMinionSlotIfNeeded(state,player);
+  }
 }
 
 function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:string,targetInstanceId?:string):boolean{
@@ -11484,12 +11517,15 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
   const sourceDefinitionBefore=source.definitionId,sourceGoldenBefore=source.golden;
   const beforeHand=tracker?new Set(player.hand.map(c=>c.instanceId)):null;
   let skulkerGoldGained:number|undefined;
+  const decoySteals=tracker&&ability.kind==="stealHighestAttackMinions"?[] as NonNullable<AiMinionActivationReceipt["decoySteals"]>:undefined;
   const goldBeforeDestroy=player.gold;
   const beforeDestroyBoard=tracker&&ability.kind==="destroyUndeadForGold"?new Set(player.board.map(c=>c.instanceId)):undefined;
   setEffectCounter(source,S15_ACTIVATION_USED_ROUND_COUNTER,state.round);
   if(!spendGold(state,player,quote.cost,"activation"))throw Error("validated minion activation budget drift");
   if(ability.kind==="castDragonstorm"){
     for(let i=0;i<repetitions;i++)resolveTriggeredRecruitTavernSpell(state,player,S15_DRAGONSTORM_ID);
+  }else if(ability.kind==="stealHighestAttackMinions"){
+    stealHighestAttackMinions(state,player,repetitions,decoySteals);
   }else if(ability.kind==="discountCurrentTavern"){
     // Attach only to physical current offers. A refresh/new slot is a new
     // instance; a frozen, unsold offer keeps its enchantment. Health prices
@@ -11532,6 +11568,7 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
       targetId:targetInstanceId??null,targetDefinitionId:targetDefinitionBefore,goldCost:quote.cost,sourceGolden:sourceGoldenBefore,
       handAddedDefinitionIds:player.hand.filter(c=>!beforeHand.has(c.instanceId)).map(c=>c.definitionId),
       targetStatsBefore,targetStatsAfter:targetAfter?targetAfter.attack+targetAfter.health:null,
+      ...(decoySteals?{decoySteals}:{}),
       ...(skulkerGoldGained!==undefined&&beforeDestroyBoard?{destroyedId:targetInstanceId!,goldGained:skulkerGoldGained,goldBefore:goldBeforeDestroy,goldAfter:player.gold,
         boardAddedIds:player.board.filter(c=>!beforeDestroyBoard.has(c.instanceId)).map(c=>c.instanceId)}:{}),
       ...(ritualBefore?{ritualAddedIds:(targetAfter?.learnedDeathrattles??[])
@@ -11745,11 +11782,28 @@ function aiSkulkerTargetValue(state:GameState,player:PlayerState,source:BoardMin
   return Math.max(0,Math.min(24,gold*3+Math.min(10,returnStats)+Math.min(16,growth)-cost));
 }
 
+function aiDecoyActivationValue(player:PlayerState,source:BoardMinionInstance):number{
+  // No lookahead, no assumed future refresh or extra gold. At an Attack tie
+  // use the lowest actual shop valuation, not the best possible random donor.
+  const candidates=player.shop.map(c=>({card:c,value:aiShopMinionScore(player,c)}))
+    .sort((a,b)=>b.card.attack-a.card.attack||a.value-b.value||a.card.instanceId.localeCompare(b.card.instanceId));
+  const count=Math.min(source.golden?2:1,MAX_HAND_SIZE-player.hand.length,candidates.length);
+  if(count<=0||!Number.isFinite(candidates[0].value)||candidates[0].value<=0)return 0;
+  // On a full board or one remaining slot do not add two overlapping replacement values.
+  const capacity=Math.max(1,MAX_BOARD_SIZE-player.board.length);
+  return candidates.slice(0,Math.min(count,capacity)).reduce((sum,c)=>sum+Math.max(0,c.value),0);
+}
+
 function aiMinionActivationPlan(state:GameState,player:PlayerState,onlyDragonstorm=false){
   type Plan={source:BoardMinionInstance;quote:MinionActivationQuote;score:number;efficiency:number;dragons:number;targetInstanceId?:string};
   const best=player.board.flatMap<Plan>(source=>{
     const quote=getMinionActivationQuote(state,player.id,source.instanceId);
     if(!quote?.usable||!quote.affordable)return [];
+    if(getMinionDefinition(source.definitionId).activate?.kind==="stealHighestAttackMinions"){
+      if(onlyDragonstorm)return [];
+      const score=aiDecoyActivationValue(player,source);
+      return score>0?[{source,quote,score,efficiency:score/Math.max(1,quote.cost),dragons:0}]:[];
+    }
     if(getMinionDefinition(source.definitionId).activate?.kind==="discountCurrentTavern"){
       if(onlyDragonstorm)return [];
       const score=aiBankerActivationValue(state,player,source);
@@ -13447,7 +13501,7 @@ function resolveTriples(
       }
       golden.golden = true;
       golden.cardId = definition.goldenCardId ?? definition.cardId;
-      if (state.contentVersion === S15_V144_ROSTER_VERSION) {
+      if (hasV144MissionRules(state.contentVersion)) {
         retainUnfinishedMissionProgress(golden, definition, consumed);
       }
       if (
@@ -20496,6 +20550,11 @@ function baseMinionScore(
   if(purpose==="card"&&minion.definitionId===S15_SCARETAKER_ID){
     const best=Math.max(0,...player.board.map(c=>aiScaretakerTargetValue(player,minion,c)));
     score+=Math.max(0,Math.min(12,best)-2);
+  }
+
+  if(purpose==="card"&&minion.definitionId===S15_DECOY_CONJURER_ID&&player.tavernTier<=4&&player.health+player.armor>=18){
+    // One bounded prospective saving (not guaranteed repeated high-tier buys).
+    score+=minion.golden?4:2;
   }
 
   if(purpose==="card"&&minion.definitionId===S15_CROOKED_BANKER_ID){
@@ -27801,7 +27860,13 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       !needsBoardMinion ||
       aiSpellPreservesTempo(state, player, spellOffer);
     const plannedActivation=aiMinionActivationPlan(state,player);
-    if(plannedActivation&&!needsBoardMinion&&!minionCompletesTriple&&
+    const decoyPlanned=plannedActivation?.source.definitionId===S15_DECOY_CONJURER_ID;
+    // Preserve an available triple except when every highest-Attack tie is
+    // that exact triple definition: stealing it then saves a real Gold.
+    const decoyGuaranteedTriple=decoyPlanned&&minionCompletesTriple&&bestMinionOffer!==undefined&&
+      player.shop.filter(c=>c.attack===Math.max(...player.shop.map(o=>o.attack)))
+        .every(c=>c.definitionId===bestMinionOffer.definitionId);
+    if(plannedActivation&&(!needsBoardMinion||decoyPlanned)&&(!minionCompletesTriple||decoyGuaranteedTriple)&&
       (plannedActivation.source.definitionId===S15_CROOKED_BANKER_ID||plannedActivation.source.definitionId===S15_GRAVEYARD_SKULKER_ID||
         plannedActivation.efficiency>=Math.max(1.7,minionEfficiency*0.85,spellEfficiency))){
       const before=beforeBudgetAction();

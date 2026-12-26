@@ -1,3 +1,4 @@
+import {S15_V145_ROSTER_VERSION,S15_DECOY_CONJURER_ID} from "../lib/game/s15-rotation-v145.ts";
 import {S15_V144_ROSTER_VERSION} from "../lib/game/s15-rotation-v144.ts";
 import {advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
 import {S15_V143_ROSTER_VERSION,S15_UNBOUND_TEMPEST_ID} from "../lib/game/s15-rotation-v143.ts";
@@ -623,7 +624,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V144_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V145_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -9132,4 +9133,201 @@ test("v144 AI uses same purchase and natural Triple progress as player",()=>{
   assert.equal(golden.effectCounters?.[CRAWLER_DEATHS_COUNTER],13);
   assert.equal(golden.effectCounters?.missionCompleted??0,0);
   assert.ok(restoreSave(state));
+});
+
+const DECOY_DONOR="BG35_801";
+function decoyState(copies=1,offerCount=3):GameState{
+  let s=eligibleRotationState(S15_DECOY_CONJURER_ID,S15_V145_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_DECOY_CONJURER_ID,copies);
+  s=refreshOnly(s,DECOY_DONOR,offerCount,6);
+  s.players[0].gold=10;s.players[0].spellShop=null;s.players[0].additionalSpellShop=[];
+  s.round=8;
+  return s;
+}
+function decoy(s:GameState){return host136(s,S15_DECOY_CONJURER_ID);}
+function decoyActivate(s:GameState,targetInstanceId?:string){return gameReducer(s,{type:"ACTIVATE_MINION",sourceInstanceId:decoy(s).instanceId,...(targetInstanceId?{targetInstanceId}:{})});}
+
+test("v145 Decoy Conjurer print is the sole new neutral Tier 2 recruit; old v144 and v143 registries remain exact",()=>{
+  const d=getMinionDefinition(S15_DECOY_CONJURER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.tier,d.attack,d.health,d.tribe,d.tribes,d.activate,d.collectible],
+    ["BG36_354","BG36_354_G",2,3,4,"neutral",[],{kind:"stealHighestAttackMinions",cost:2},true]);
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(101,undefined,season,S15_V144_ROSTER_VERSION),now=createGame(101,undefined,season,S15_V145_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_DECOY_CONJURER_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.ok(now.pool[S15_DECOY_CONJURER_ID]>0);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V145_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V144_ROSTER_VERSION));
+    assert.ok(restoreSave(old));assert.ok(restoreSave(now));
+    old.pool[S15_DECOY_CONJURER_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  const s=eligibleRotationState(S15_DECOY_CONJURER_ID,S15_V145_ROSTER_VERSION);
+  assert.equal(refreshOnly(structuredClone(s),S15_DECOY_CONJURER_ID,1,1).players[0].shop.length,0);
+  assert.equal(refreshOnly(structuredClone(s),S15_DECOY_CONJURER_ID,1,2).players[0].shop[0]?.definitionId,S15_DECOY_CONJURER_ID);
+});
+
+test("v145 native normal and golden steal actual highest-Attack physical cards, not highest Health, do not purchase or reset within round",()=>{
+  for(const copies of [1,3]){
+    let s=decoyState(copies);
+    // Actual board purchase Mission observer must not treat the steal as a purchase.
+    s=engineerAdd(s,S15_OBSESSIVE_ARTISAN_ID);
+    s=refreshOnly(s,DECOY_DONOR,3,6);
+    const p=s.players[0];p.gold=2;p.spellShop=null;p.additionalSpellShop=[];
+    const [high,second,low]=p.shop;
+    high.attack=60;high.health=1;high.shopGoldPriceReduction=2;high.shopPriceReduction=1;
+    second.attack=40;second.health=2;low.attack=20;low.health=250;
+    const before={id:high.instanceId,gold:p.gold,spent:p.goldSpentThisTurn,pool:s.pool[DECOY_DONOR],
+      ids:p.shop.map(c=>c.instanceId),progress:host136(s,S15_OBSESSIVE_ARTISAN_ID).effectCounters?.[ARTISAN_PURCHASES_COUNTER]??0};
+    const q=getMinionActivationQuote(s,p.id,decoy(s).instanceId);
+    assert.deepEqual(q,{cost:2,affordable:true,usable:true,usedThisTurn:false});
+    assert.equal(decoyActivate(s,high.instanceId),s,"not a chosen target");
+    s=restoreSave(decoyActivate(s));
+    const owner=s.players[0],expected=copies===3?[high.instanceId,second.instanceId]:[high.instanceId];
+    assert.deepEqual(owner.hand.map(c=>c.instanceId),expected);
+    const stolen=owner.hand[0];assert.ok(stolen.kind==="minion");
+    assert.deepEqual([stolen.attack,stolen.health,stolen.poolCopies],[60,1,high.poolCopies]);
+    assert.equal(stolen.shopGoldPriceReduction,undefined);assert.equal(stolen.shopPriceReduction,undefined);
+    assert.deepEqual(owner.shop.map(c=>c.instanceId),before.ids.filter(id=>!expected.includes(id)));
+    assert.equal(s.pool[DECOY_DONOR],before.pool);
+    assert.equal(owner.gold,before.gold-2);assert.equal(owner.goldSpentThisTurn,before.spent+2);
+    assert.equal(host136(s,S15_OBSESSIVE_ARTISAN_ID).effectCounters?.[ARTISAN_PURCHASES_COUNTER]??0,before.progress);
+    assert.ok(getMinionActivationQuote(s,owner.id,decoy(s).instanceId)?.usedThisTurn);
+    owner.gold=10;assert.equal(decoyActivate(s),s);
+    s=playMinion(s,DECOY_DONOR);
+    s=gameReducer(s,{type:"SELL_MINION",boardIndex:s.players[0].board.findIndex(c=>c.instanceId===stolen.instanceId)});
+    assert.equal(restoreSave(s).pool[DECOY_DONOR],before.pool+stolen.poolCopies);
+  }
+});
+
+test("v145 normal and golden seeded ties select only highest current Attack and are deterministic; initial offer set is not refreshed by stealing",()=>{
+  for(const copies of [1,3]){
+    const s=decoyState(copies);const p=s.players[0];p.gold=2;
+    const [a,b,c]=p.shop;a.attack=30;b.attack=30;c.attack=1;c.health=300;
+    const actual=decoyActivate(s),again=decoyActivate(structuredClone(s));
+    assert.deepEqual(actual,again);
+    assert.equal(actual.players[0].hand.length,copies===3?2:1);
+    assert.ok(actual.players[0].hand.every(card=>card.instanceId===a.instanceId||card.instanceId===b.instanceId));
+    assert.ok(actual.players[0].shop.some(card=>card.instanceId===c.instanceId));
+  }
+});
+
+test("v145 no gold, empty shop, full hand and spent activation reject unchanged; Golden with one free slot steals one without burning second",()=>{
+  let s=decoyState(3);const p=s.players[0];
+  p.gold=1;assert.equal(decoyActivate(s),s);
+  p.gold=2;const empty=structuredClone(s);empty.players[0].shop=[];
+  assert.equal(getMinionActivationQuote(empty,p.id,decoy(empty).instanceId)?.unavailableReason,"empty-tavern");
+  assert.equal(decoyActivate(empty),empty);
+  const gem=(i:number)=>({kind:"bloodGem" as const,instanceId:"decoy-gem-"+i,definitionId:"blood-gem" as const,
+    cardId:"BG20_GEM" as const,name:"鲜血宝石" as const,description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem" as const});
+  p.hand=Array.from({length:10},(_,i)=>gem(i));
+  assert.equal(getMinionActivationQuote(s,p.id,decoy(s).instanceId)?.unavailableReason,"hand-full");
+  assert.equal(decoyActivate(s),s);
+  p.hand.pop();p.shop[0].attack=90;p.shop[1].attack=70;
+  const nextId=p.shop[1].instanceId;
+  s=restoreSave(decoyActivate(s));
+  assert.equal(s.players[0].hand.length,10);assert.equal(s.players[0].shop.length,2);
+  assert.equal(s.players[0].gold,0);assert.ok(s.players[0].shop.some(c=>c.instanceId===nextId));
+});
+
+test("v145 stealing a third physical copy triples in hand immediately; full hand then blocks the second transfer",()=>{
+  let s=decoyState(3);
+  s=engineerAdd(s,DECOY_DONOR);s=engineerAdd(s,DECOY_DONOR);
+  s=refreshOnly(s,DECOY_DONOR,2,6);
+  const p=s.players[0];p.gold=2;p.spellShop=null;p.additionalSpellShop=[];
+  p.board.find(c=>c.definitionId===DECOY_DONOR)!.attack+=8;
+  const [a,b]=p.shop;a.attack=30;b.attack=20;
+  const firstStats=a.attack;
+  p.hand=Array.from({length:9},(_,i)=>({kind:"bloodGem" as const,instanceId:"decoy-triple-gem-"+i,definitionId:"blood-gem" as const,
+    cardId:"BG20_GEM" as const,name:"鲜血宝石" as const,description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem" as const}));
+  // Both existing copies on board leave the original hand full after the Triple.
+  s=restoreSave(decoyActivate(s));
+  const golden=s.players[0].hand.find(c=>c.kind==="minion"&&c.golden);
+  assert.ok(golden?.kind==="minion"&&golden.definitionId===DECOY_DONOR);
+  assert.ok(golden.attack>=firstStats+8);assert.ok(golden.grantsTripleReward);
+  assert.equal(s.players[0].board.filter(c=>c.definitionId===DECOY_DONOR).length,0);
+  assert.equal(s.players[0].shop[0].instanceId,b.instanceId,"no second transfer when the hand remains full");
+});
+
+test("v145 gold activation turn counter survives restore, re-arms next turn, rejects future/old injected card state, and v144 mission rule is inherited",()=>{
+  let s=decoyState();s=restoreSave(decoyActivate(s));
+  assert.ok(getMinionActivationQuote(s,s.players[0].id,decoy(s).instanceId)?.usedThisTurn);
+  for(const x of [0,-1,s.round+1,1.5]){
+    const invalid=structuredClone(s);decoy(invalid).effectCounters={[S15_ACTIVATION_USED_ROUND_COUNTER]:x};
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  const old=structuredClone(s);old.contentVersion=S15_V144_ROSTER_VERSION;
+  assert.equal(normalizePersistedGameState(old),null);
+  isolateV57Fight(s);
+  s=restoreSave(gameReducer(gameReducer(s,{type:"END_TURN"}),{type:"CONTINUE"}));
+  assert.equal(getMinionActivationQuote(s,s.players[0].id,decoy(s).instanceId)?.usedThisTurn,false);
+  let m=missionTripleFixture(S15_CRYPT_CRAWLER_ID,S15_V145_ROSTER_VERSION);
+  m=playMinion(m,S15_CRYPT_CRAWLER_ID);crawler(m).effectCounters={[CRAWLER_DEATHS_COUNTER]:13};
+  m=restoreSave(buyCopies(m,S15_CRYPT_CRAWLER_ID));
+  const gold=m.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===S15_CRYPT_CRAWLER_ID&&c.golden);
+  assert.ok(gold?.kind==="minion");assert.equal(gold.effectCounters?.[CRAWLER_DEATHS_COUNTER],13);
+});
+
+test("v145 actual AI chooses legal native steal over unaffordable ordinary purchase, retains same physical offer and never logs a purchase",()=>{
+  let state=decoyState(1,1);
+  const p=state.players[0],offer=p.shop[0],source=decoy(state).instanceId;
+  p.gold=2;offer.attack=30;offer.health=30;p.freeRefreshes=0;
+  state=bankerAllBots(state);
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.seat==="player-1")!;
+  const receipt=row.activations?.find(r=>r.sourceId===source);
+  assert.ok(receipt);assert.equal(receipt.goldCost,2);
+  assert.deepEqual(receipt.decoySteals,[{offerId:offer.instanceId,definitionId:offer.definitionId,attack:30,health:30,poolCopies:offer.poolCopies,candidates:[{id:offer.instanceId,attack:30}]}]);
+  assert.equal(row.goldSpend.activation,2);assert.ok(!row.purchases.some(x=>x.instanceId===offer.instanceId));
+  assert.ok(next.players[1].board.some(c=>c.instanceId===offer.instanceId));
+});
+
+test("v145 Golden Decoy can steal a second when first true Triple consumes a held copy, without duplicating pool ownership",()=>{
+  let s=decoyState(3);
+  s=engineerAdd(s,DECOY_DONOR);
+  s=buyCopies(s,DECOY_DONOR,1);
+  s=refreshOnly(s,DECOY_DONOR,2,6);
+  const p=s.players[0];p.gold=2;p.spellShop=null;p.additionalSpellShop=[];
+  p.shop[0].attack=30;p.shop[1].attack=20;const secondId=p.shop[1].instanceId;
+  p.hand.push(...Array.from({length:8},(_,i)=>({kind:"bloodGem" as const,instanceId:"decoy-room-gem-"+i,definitionId:"blood-gem" as const,
+    cardId:"BG20_GEM" as const,name:"鲜血宝石" as const,description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem" as const})));
+  assert.equal(p.hand.length,9);
+  s=restoreSave(decoyActivate(s));
+  const h=s.players[0].hand.filter(c=>c.kind==="minion");
+  assert.equal(h.length,2);
+  assert.ok(h.some(c=>c.golden&&c.grantsTripleReward&&c.poolCopies===3));
+  assert.ok(h.some(c=>c.instanceId===secondId&&!c.golden&&c.poolCopies===1));
+  assert.equal(s.players[0].hand.length,10);assert.equal(s.players[0].shop.length,0);
+});
+
+test("v145 Golden Decoy does not steal a freshly refilled Tavern Fan offer in the same activation",()=>{
+  let s=decoyState(3,1);
+  const p=s.players[0],old=p.shop[0];
+  const fan=TRINKET_DEFINITIONS.find(t=>t.cardId==="BG30_MagicItem_841")!;
+  assert.ok(fan);p.trinketIds=[fan.id];p.trinketCounters={[fan.id]:0};p.gold=2;
+  // Real replacement stock; only the initial offer is eligible in this activation.
+  s.pool[DECOY_DONOR]=3;
+  s=restoreSave(decoyActivate(s));
+  const h=s.players[0].hand.filter(c=>c.kind==="minion");
+  assert.equal(h.length,1);assert.equal(h[0].instanceId,old.instanceId);
+  assert.ok(s.players[0].shop.length>0&&s.players[0].shop.every(c=>c.instanceId!==old.instanceId));
+});
+
+test("v145 actual AI chooses a guaranteed same-definition triple steal even if ordinary purchase is affordable",()=>{
+  let state=decoyState(1,1);
+  state=engineerAdd(state,DECOY_DONOR);state=engineerAdd(state,DECOY_DONOR);
+  state=refreshOnly(state,DECOY_DONOR,1,6);
+  const p=state.players[0],offer=p.shop[0],source=decoy(state).instanceId;
+  p.gold=3;offer.attack=40;offer.health=40;p.freeRefreshes=0;p.spellShop=null;p.additionalSpellShop=[];
+  state=bankerAllBots(state);
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.seat==="player-1")!;
+  const receipt=row.activations?.find(r=>r.sourceId===source);
+  assert.ok(receipt?.decoySteals?.some(r=>r.offerId===offer.instanceId));
+  assert.ok(!row.purchases.some(r=>r.instanceId===offer.instanceId));
+  assert.ok([...next.players[1].board,...next.players[1].hand].some(c=>c.kind==="minion"&&c.definitionId===DECOY_DONOR&&c.golden));
 });

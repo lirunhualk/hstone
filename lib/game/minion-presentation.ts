@@ -72,6 +72,8 @@ export function minionDescriptionWithRitual(unit:Pick<MinionInstance,"descriptio
  * from printed text, counters, or a card's tier. */
 export function minionActivationStatus(quote: MinionActivationQuote, interactionLocked: boolean) {
   if (quote.usedThisTurn) return { state: "used", label: "本回合已发动" } as const;
+  if(quote.unavailableReason==="hand-full")return {state:"no-target",label:"手牌已满"} as const;
+  if(quote.unavailableReason==="empty-tavern")return {state:"no-target",label:"酒馆无随从"} as const;
   if (quote.targetInstanceIds?.length === 0) return { state: "no-target", label: "无可用目标" } as const;
   if (!quote.affordable) return { state: "poor", label: `金币不足（需${quote.cost}金）` } as const;
   if (interactionLocked || !quote.usable) return { state: "locked", label: "暂不可发动，请先完成当前操作" } as const;
@@ -87,6 +89,7 @@ export function minionActivationEffectLabel(ability: ActivationAbility): string 
     case "grantTemporaryBonusKeywords": return "使所选随从获得随机额外关键词，直到下回合";
     case "castUnholyRitual": return "对所选另一个亡灵施放邪恶仪式";
     case "destroyUndeadForGold": return "消灭所选另一个亡灵以获得铸币";
+    case "stealHighestAttackMinions": return "偷取酒馆攻击力最高的随从（普通1张、金色2张）";
   }
 }
 export function minionActivationRefreshText(ability: ActivationAbility): string {

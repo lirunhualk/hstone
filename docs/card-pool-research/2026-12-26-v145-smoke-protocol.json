@@ -1,0 +1,28 @@
+{
+  "protocol": "s15-v145-decoy-native-transfer-smoke",
+  "baseCommit": "58d997225bb86e83724578d3667a75efb247dd49",
+  "baseTree": "1f698ef23ed622b46c9d146af36a1afcd44f64a8",
+  "range": {
+    "startSeed": 102750001,
+    "seeds": 48
+  },
+  "compatRange": {
+    "startSeed": 102751001,
+    "seeds": 8
+  },
+  "poolHash": "f75ec0d159b89025d65bb693ad87c7853ea9980e5f63a0c0ab65c6d70ef9aa77",
+  "baselineEngineSha256": "865c3f2ecd06cd0159a027a07fc04c7cc2b3b1780a92274cf39b78462895e63b",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "b2f1752f132f8b64ebd8cf0eb111f37ab061e85c2ff9bd345d6ada567b7d8543",
+    "lib/game/content.ts": "af0ea366f03c64b7142834bc36b01c2341f4715fe97db9ec665745764a65c6f4",
+    "lib/game/s15-rotation-v144.ts": "e261688d73e46cc0d6914f7ab21dbcba0fa128a0de328deadddb8056319c4bce",
+    "lib/game/s15-rotation-v145.ts": "2e6e57aa630969de69ffa91349db0325a6cca1ad8b0e697035618c03cef61d08",
+    "lib/game/save.ts": "10bd71f00d13d24062005e641d49e714a105fb5360dadb004662e379b53126ce",
+    "lib/game/types.ts": "5713270d8f8f548afa01f44aa6fe20fb8e6ff575c71c8393408a77c1d34537e0",
+    "lib/game/minion-presentation.ts": "c0e684a8a184fb558e5041e95f67a6b29dfd2ce652d280dc82ba32a2a5537836",
+    "scripts/smoke-s15-v145.ts": "fd7a6af1610117800e71c07f4e3dce7ccfe5dd011a603d50d9875e7e4ee113a9",
+    "tests/frostlamp-season.test.ts": "233a515000a83c134e021aa6cce5873c3a1ff6428c4d65e7d401221675c3760a",
+    "tests/minion-presentation.test.ts": "6693b61d4baa275500e2343c1d233232f40b07d8119baa050a1acb8685f2b59f"
+  },
+  "scope": "Native activation visible same highest Attack physical shop donor, no purchase hook, actual original boards; 48 new v145 natural full games, per-profile observation, ordinary instrumented parity; 8 separately fresh v144 exact original source compatibility, no AI rank claim. Retire both full ranges if started, no retesting spent seeds."
+}

@@ -1032,6 +1032,8 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 102720001, 102720032],
       ["consumed", 102730001, 102730016],
       ["consumed", 102740001, 102740032],
+      ["consumed", 102750001, 102750048],
+      ["consumed", 102751001, 102751008],
     ],
   );
   assert.deepEqual(

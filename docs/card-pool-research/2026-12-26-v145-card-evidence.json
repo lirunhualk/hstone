@@ -1,0 +1,150 @@
+{
+  "build": 260747,
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167",
+  "officialChinesePatch": "https://hs.blizzard.cn/news/24323167/index.html",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestETagMatchesPinned": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestETagMatchesPinned": true
+    }
+  },
+  "xml": {
+    "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+  },
+  "cards": {
+    "BG36_354": {
+      "enUS": {
+        "artist": "Anna Perci",
+        "attack": 3,
+        "battlegroundsPremiumDbfId": 133435,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 133434,
+        "health": 4,
+        "id": "BG36_354",
+        "isBattlegroundsPoolMinion": true,
+        "name": "Decoy Conjurer",
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 2,
+        "text": "<b>Activate (2):</b> Steal the highest-Attack minion in the Tavern.",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "artist": "Anna Perci",
+        "attack": 3,
+        "battlegroundsPremiumDbfId": 133435,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 133434,
+        "health": 4,
+        "id": "BG36_354",
+        "isBattlegroundsPoolMinion": true,
+        "name": "迷诱咒术师",
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 2,
+        "text": "<b>发动（2）：</b>偷取酒馆中攻击力最高的\n随从牌。",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_1": "2",
+        "HEALTH": "4",
+        "ATK": "3",
+        "CARD_SET": "1453",
+        "CLASS": "12",
+        "CARDTYPE": "4",
+        "BACON_TRIPLE_UPGRADE_MINION_ID": "133435",
+        "TECH_LEVEL": "2",
+        "IS_BACON_POOL_MINION": "1",
+        "1": "1",
+        "INTERACTABLE_OBJECT": "1",
+        "INTERACTABLE_OBJECT_COST": "2",
+        "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE": "2"
+      },
+      "art": {
+        "url": "https://art.hearthstonejson.com/v1/512x/BG36_354.webp",
+        "bytes": 30280,
+        "sha256": "328d541fb9e5185fcbdab29029e9a24587a24ea0e93b982aba6167b174900e08",
+        "dimensions": [
+          512,
+          512
+        ],
+        "verifiedGet": true
+      }
+    },
+    "BG36_354_G": {
+      "enUS": {
+        "attack": 6,
+        "battlegroundsNormalDbfId": 133434,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 133435,
+        "health": 8,
+        "id": "BG36_354_G",
+        "name": "Decoy Conjurer",
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 2,
+        "text": "<b>Activate (2):</b> Steal the 2 highest-Attack minions in the Tavern.",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 6,
+        "battlegroundsNormalDbfId": 133434,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 133435,
+        "health": 8,
+        "id": "BG36_354_G",
+        "name": "迷诱咒术师",
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 2,
+        "text": "<b>发动（2）：</b>偷取酒馆中攻击力最高的2张随从牌。",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_1": "2",
+        "PREMIUM": "1",
+        "HEALTH": "8",
+        "ATK": "6",
+        "CARD_SET": "1453",
+        "CLASS": "12",
+        "CARDTYPE": "4",
+        "TECH_LEVEL": "2",
+        "BACON_TRIPLED_BASE_MINION_ID": "133434",
+        "1": "1",
+        "INTERACTABLE_OBJECT": "1",
+        "INTERACTABLE_OBJECT_COST": "2",
+        "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE": "2"
+      },
+      "art": {
+        "url": "https://art.hearthstonejson.com/v1/512x/BG36_354_G.webp",
+        "bytes": 30280,
+        "sha256": "328d541fb9e5185fcbdab29029e9a24587a24ea0e93b982aba6167b174900e08",
+        "dimensions": [
+          512,
+          512
+        ],
+        "verifiedGet": true
+      }
+    }
+  },
+  "scope": "Current solo ordinary neutral normal 3/4, golden 6/8, tier 2. Activate 2, steal highest-Attack actual Tavern minion(s). Exact published count and cost; tied selection seeded, full-hand and refill conservative local behavior consistent with native existing transfer, not independently server-replay verified. No ordinary spell purchase or hidden AI information."
+}
