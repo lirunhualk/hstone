@@ -1,0 +1,257 @@
+{
+  "build": 260747,
+  "officialPreview": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "officialChinesePreview": "https://hs.blizzard.cn/news/24316976/index.html",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "scope": "Current solo Undead 4-star, 5/4 or 10/8. Normal or Golden pays exactly 1 Gold, targets another living owned Undead, casts one or two Unholy Rituals. Each actual cast uses the existing 37.2.2 one-Skeleton permanent Deathrattle enchantment and existing friendly-target spell repetition. No hand/spell-pool consumption, no assumed future summon or rank. Existing local physical activation-round counter and generated-copy behavior retained; original server copy/triple corner cases not independently replay-verified.",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG37_871": {
+      "enUS": {
+        "attack": 5,
+        "battlegroundsPremiumDbfId": 135239,
+        "battlegroundsRelatedCard": 135260,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 135238,
+        "health": 4,
+        "id": "BG37_871",
+        "isBattlegroundsPoolMinion": true,
+        "name": "Scaretaker",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "Cast 'Unholy Ritual' on another Undead.",
+        "techLevel": 4,
+        "text": "<b>Activate (1):</b> Cast Unholy Ritual on another Undead.",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 5,
+        "battlegroundsPremiumDbfId": 135239,
+        "battlegroundsRelatedCard": 135260,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 135238,
+        "health": 4,
+        "id": "BG37_871",
+        "isBattlegroundsPoolMinion": true,
+        "name": "惊悚管理员",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "对另一个亡灵施放邪恶仪式。",
+        "techLevel": 4,
+        "text": "<b>发动（1）：</b>对另一个亡灵施放邪恶仪式。",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_1": "1",
+        "HEALTH": "4",
+        "ATK": "5",
+        "CARD_SET": "1453",
+        "CLASS": "1",
+        "CARDRACE": "11",
+        "CARDTYPE": "4",
+        "BACON_TRIPLE_UPGRADE_MINION_ID": "135239",
+        "TECH_LEVEL": "4",
+        "IS_BACON_POOL_MINION": "1",
+        "1": "1",
+        "BACON_SUBSET_UNDEAD": "1",
+        "BACON_EVOLUTION_CARD_ID": "135260",
+        "INTERACTABLE_OBJECT": "1",
+        "INTERACTABLE_OBJECT_COST": "1",
+        "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE": "2"
+      },
+      "art": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG37_871.webp",
+          "httpStatus": 200,
+          "bytes": 10134,
+          "sha256": "ccc176525e5356f1e1aa62056498b995f05f05da00d60844cff45b018150a1df",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG37_871.webp",
+          "httpStatus": 200,
+          "bytes": 31604,
+          "sha256": "fe31b6b1403e36491006d6618ce51c10071080fba96844e2b43015ac53d095d3",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    "BG37_871_G": {
+      "enUS": {
+        "attack": 10,
+        "battlegroundsNormalDbfId": 135238,
+        "battlegroundsRelatedCard": 135260,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 135239,
+        "health": 8,
+        "id": "BG37_871_G",
+        "name": "Scaretaker",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "Cast 'Unholy Ritual' on another Undead.",
+        "techLevel": 4,
+        "text": "<b>Activate (1):</b> Cast Unholy Ritual on another Undead twice.",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 10,
+        "battlegroundsNormalDbfId": 135238,
+        "battlegroundsRelatedCard": 135260,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 135239,
+        "health": 8,
+        "id": "BG37_871_G",
+        "name": "惊悚管理员",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "对另一个亡灵施放邪恶仪式。",
+        "techLevel": 4,
+        "text": "<b>发动（1）：</b>对另一个亡灵施放邪恶仪式，触发两次。",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_1": "1",
+        "PREMIUM": "1",
+        "HEALTH": "8",
+        "ATK": "10",
+        "CARD_SET": "1453",
+        "CLASS": "1",
+        "CARDRACE": "11",
+        "CARDTYPE": "4",
+        "TECH_LEVEL": "4",
+        "BACON_TRIPLED_BASE_MINION_ID": "135238",
+        "1": "1",
+        "BACON_EVOLUTION_CARD_ID": "135260",
+        "INTERACTABLE_OBJECT": "1",
+        "INTERACTABLE_OBJECT_COST": "1",
+        "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE": "2"
+      },
+      "art": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG37_871_G.webp",
+          "httpStatus": 200,
+          "bytes": 10134,
+          "sha256": "ccc176525e5356f1e1aa62056498b995f05f05da00d60844cff45b018150a1df",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG37_871_G.webp",
+          "httpStatus": 200,
+          "bytes": 31604,
+          "sha256": "fe31b6b1403e36491006d6618ce51c10071080fba96844e2b43015ac53d095d3",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    "BG37_900": {
+      "enUS": {
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 135260,
+        "id": "BG37_900",
+        "isBattlegroundsPoolSpell": true,
+        "name": "Unholy Ritual",
+        "referencedTags": [
+          "DEATHRATTLE"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "targetingArrowText": "Give \"Deathrattle: Summon one 1/1 Skeleton.\"",
+        "techLevel": 3,
+        "text": "Give an Undead \"<b>Deathrattle:</b> Summon one 1/1 Skeleton.\"",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      "zhCN": {
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 135260,
+        "id": "BG37_900",
+        "isBattlegroundsPoolSpell": true,
+        "name": "邪恶仪式",
+        "referencedTags": [
+          "DEATHRATTLE"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "targetingArrowText": "获得“亡语：召唤一个1/1的骷髅。”",
+        "techLevel": 3,
+        "text": "使一个亡灵获得“<b>亡语：</b>召唤一个1/1的骷髅。”",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      "xmlTags": {
+        "COST": "1",
+        "CARD_SET": "1453",
+        "CLASS": "12",
+        "CARDTYPE": "42",
+        "TECH_LEVEL": "3",
+        "SPELL_SCHOOL": "9",
+        "BACON_SUBSET_UNDEAD": "1",
+        "IS_BACON_POOL_SPELL": "1",
+        "1": "1"
+      }
+    }
+  }
+}

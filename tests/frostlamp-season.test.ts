@@ -1,3 +1,4 @@
+import {S15_V141_ROSTER_VERSION,S15_SCARETAKER_ID} from "../lib/game/s15-rotation-v141.ts";
 import {S15_V140_ROSTER_VERSION,S15_THUNDERING_ABOMINATION_ID} from "../lib/game/s15-rotation-v140.ts";
 import {S15_V139_ROSTER_VERSION,S15_OSSIFIER_ID,OSSIFIER_CASTS_COUNTER} from "../lib/game/s15-rotation-v139.ts";
 import {advanceHeadlessGameWithEndTurnSourceDiagnostics} from "../lib/game/engine.ts";
@@ -618,7 +619,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V140_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V141_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -8583,4 +8584,135 @@ test("v140 AI redirects a simple spell to actual full-board Ossifier when Abomin
   assert.deepEqual(flow.find(r=>r.seat==="player-1")?.ossifierPulses,[{sourceId:source,golden:true,used:3,attempts:2,boardBefore:7,summonedIds:[]}]);
   assert.equal(next.players[1].board.find(c=>c.instanceId===watcher)?.attack,before+18);
   assert.equal(next.players[1].gold,0);
+});
+
+const RITUAL141="s15-BG37_900",RITUAL_PAYLOAD141="s15-BG37_900e",GARGOYLE141="s15-BG37_041";
+function scareFixture(copies=1):GameState{
+  let state=eligibleRotationState(S15_SCARETAKER_ID,S15_V141_ROSTER_VERSION);
+  const p=state.players[0];p.heroPowerId=null;p.trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=engineerAdd(state,S15_SCARETAKER_ID,copies);
+  state.round=10;return state;
+}
+function scareSource(state:GameState){return state.players[0].board.find(c=>c.definitionId===S15_SCARETAKER_ID)!;}
+function ritualIds141(c:BoardMinionInstance){return (c.learnedDeathrattles??[]).filter(r=>r.definitionId===RITUAL_PAYLOAD141).map(r=>r.sourceInstanceId);}
+function scareActivate(state:GameState,targetInstanceId?:string,sourceInstanceId=scareSource(state).instanceId){
+  return gameReducer(state,{type:"ACTIVATE_MINION",sourceInstanceId,targetInstanceId});
+}
+test("v141 Scaretaker exact print and one added ordinary pool key in each season, old v140 saves isolated",()=>{
+  const d=getMinionDefinition(S15_SCARETAKER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.activate],
+    ["BG37_871","BG37_871_G","惊悚管理员",4,5,4,["undead"],{kind:"castUnholyRitual",cost:1}]);
+  const seed=scareFixture().seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V140_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V141_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_SCARETAKER_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.equal(now.pool[S15_SCARETAKER_ID]>0,now.activeTribes.includes("undead"));assert.deepEqual(now.spellPool,old.spellPool);
+    assert.ok(restoreSave(now));assert.ok(restoreSave(old));
+    old.pool[S15_SCARETAKER_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+test("v141 exact distinct legal Undead target, one actual Gold, one or two real casts and no hand or pool consumption",()=>{
+  for(const copies of [1,3]){
+    let state=scareFixture(copies);
+    const source=scareSource(state);
+    assert.deepEqual(getMinionActivationQuote(state,state.players[0].id,source.instanceId),
+      {cost:1,affordable:true,usable:false,usedThisTurn:false,targetInstanceIds:[]});
+    state=engineerAdd(state,GARGOYLE141);state=engineerAdd(state,"BG35_801");
+    const p=state.players[0],target=host136(state,GARGOYLE141),other=host136(state,"BG35_801");
+    assert.deepEqual(getMinionActivationQuote(state,p.id,source.instanceId)?.targetInstanceIds,[target.instanceId]);
+    assert.equal(scareActivate(state,source.instanceId),state);assert.equal(scareActivate(state,other.instanceId),state);
+    assert.equal(scareActivate(state,"unknown"),state);assert.equal(scareActivate(state),state);
+    p.gold=0;assert.equal(scareActivate(state,target.instanceId),state);p.gold=1;
+    const casts=p.tavernSpellsCastThisTurn,spent=p.goldSpentThisTurn,hand=p.hand.map(c=>c.instanceId);
+    const stock=state.spellPool[RITUAL141];
+    state=restoreSave(scareActivate(state,target.instanceId));
+    const after=state.players[0],ids=ritualIds141(host136(state,GARGOYLE141));
+    assert.equal(after.gold,0);assert.equal(after.goldSpentThisTurn,spent+1);
+    assert.equal(after.tavernSpellsCastThisTurn,casts+(copies===3?2:1));
+    assert.equal(state.spellPool[RITUAL141],stock);assert.deepEqual(after.hand.map(c=>c.instanceId),hand);
+    assert.equal(ids.length,copies===3?2:1);assert.equal(new Set(ids).size,ids.length);
+    assert.ok(host136(state,GARGOYLE141).learnedDeathrattles?.every(r=>!r.golden));
+    assert.equal(ritualIds141(scareSource(state)).length,0);
+    after.gold=10;assert.equal(scareActivate(state,target.instanceId),state);
+  }
+});
+test("v141 Golden Scaretaker and actual Golden Balinda cast six separate Rituals on Golden target; no artificial target multiplier",()=>{
+  let state=scareFixture(3);state=engineerAdd(state,"BG35_883",3);state=engineerAdd(state,GARGOYLE141,3);
+  const target=host136(state,GARGOYLE141),p=state.players[0],casts=p.tavernSpellsCastThisTurn;
+  state=restoreSave(scareActivate(state,target.instanceId));
+  assert.equal(state.players[0].tavernSpellsCastThisTurn,casts+6);
+  const rows=host136(state,GARGOYLE141).learnedDeathrattles?.filter(r=>r.definitionId===RITUAL_PAYLOAD141)??[];
+  assert.equal(rows.length,6);assert.equal(new Set(rows.map(r=>r.sourceInstanceId)).size,6);
+  assert.ok(rows.every(r=>!r.golden));assert.equal(state.players[0].gold,9);
+});
+test("v141 actual Gold activation uses Ossifier's last pulse, one successful and one failed typed summon, and then caps",()=>{
+  let state=scareFixture(3);state=engineerAdd(state,S15_THUNDERING_ABOMINATION_ID);state=engineerAdd(state,S15_OSSIFIER_ID,3);
+  for(let i=0;i<2;i++)state=buyMissionSpell(state,"tavern-spell-pointy-arrow");
+  for(const arrow of state.players[0].hand.filter(c=>c.definitionId==="tavern-spell-pointy-arrow"))
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrow.instanceId,targetInstanceId:ossifier(state).instanceId});
+  assert.equal(state.players[0].board.length,7);assert.equal(ossifierProgress(state),2);
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:state.players[0].board.findIndex(c=>c.definitionId==="live-skeleton-token")});
+  assert.equal(state.players[0].board.length,6);
+  const before=abomination(state).attack;state.players[0].gold=1;
+  state=restoreSave(scareActivate(state,ossifier(state).instanceId));
+  assert.equal(state.players[0].gold,0);assert.equal(state.players[0].board.length,7);
+  assert.equal(ossifierProgress(state),3);assert.equal(abomination(state).attack,before+3+9);
+  assert.equal(ritualIds141(ossifier(state)).length,2);
+});
+test("v141 actual ritual learned by paid activation triggers native combat and recruit death; source refreshes next turn",()=>{
+  let state=scareFixture(3);state=engineerAdd(state,GARGOYLE141);
+  const target=host136(state,GARGOYLE141).instanceId;
+  state=scareActivate(state,target);const ids=ritualIds141(host136(state,GARGOYLE141));assert.equal(ids.length,2);
+  const combat=structuredClone(restoreSave(state));isolateV57Fight(combat);
+  combat.players[0].board.find(c=>c.instanceId===target)!.taunt=true;
+  let fought=gameReducer(combat,{type:"END_TURN"});const battle=fought.lastBattle;assert.ok(battle);
+  const tokens=battle.events.filter(e=>e.type==="summon"&&e.actorInstanceId===target&&e.minion?.definitionId==="live-skeleton-token");
+  assert.equal(tokens.length,2);assert.ok(tokens.every(e=>e.minion?.golden===false&&e.minion?.attack===1&&e.minion?.health===1));
+  fought=restoreSave(gameReducer(fought,{type:"CONTINUE"}));assert.equal(getMinionActivationQuote(fought,fought.players[0].id,scareSource(fought).instanceId)?.usedThisTurn,false);
+  assert.deepEqual(ritualIds141(host136(fought,GARGOYLE141)),ids);
+  const slaughter="tavern-spell-slaughter";state=buyMissionSpell(state,slaughter);
+  const hand=state.players[0].hand.find(c=>c.definitionId===slaughter)!;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:hand.instanceId,targetInstanceId:target});
+  assert.equal(skeletons139(state).length,2);assert.ok(restoreSave(state));
+});
+test("v141 native AI spends actual one Gold and routes Ritual through existing Ossifier to real immediate growth",()=>{
+  let state=scareFixture();state=engineerAdd(state,S15_THUNDERING_ABOMINATION_ID);
+  state=engineerAdd(state,S15_OSSIFIER_ID);
+  const p=state.players[0],source=scareSource(state).instanceId,target=ossifier(state).instanceId,before=abomination(state).attack;
+  p.gold=1;p.hand=[];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  state=bankerAllBots(state);
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.seat==="player-1")!;const receipt=row.activations?.find(a=>a.sourceId===source);
+  assert.ok(receipt);assert.equal(receipt.targetId,target);assert.equal(receipt.goldCost,1);
+  assert.equal(row.goldSpend.activation,1);assert.equal(receipt.ritualAddedIds?.length,1);
+  assert.equal(row.ossifierPulses?.[0].summonedIds.length,1);
+  assert.equal(next.players[1].board.find(c=>c.definitionId===S15_THUNDERING_ABOMINATION_ID)?.attack,before+3);
+  assert.equal(next.players[1].gold,0);
+});
+test("v141 invalid activation counters on other body or future round reject persisted saves",()=>{
+  let s=scareFixture();s=engineerAdd(s,GARGOYLE141);s=scareActivate(s,host136(s,GARGOYLE141).instanceId);
+  assert.ok(restoreSave(s));
+  for(const bad of [0,-1,s.round+1,1.5,Infinity]){
+    const invalid=structuredClone(s);scareSource(invalid).effectCounters={[S15_ACTIVATION_USED_ROUND_COUNTER]:bad};
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  const invalid=structuredClone(s);host136(invalid,GARGOYLE141).effectCounters={[S15_ACTIVATION_USED_ROUND_COUNTER]:s.round};
+  assert.equal(normalizePersistedGameState(invalid),null);
+});
+test("v141 detached combat receipt links the exact paid ritual IDs to actual normal skeletons without state drift",()=>{
+  let s=scareFixture(3);s=engineerAdd(s,GARGOYLE141);
+  const target=host136(s,GARGOYLE141).instanceId;s=scareActivate(s,target);
+  const ids=ritualIds141(host136(s,GARGOYLE141));assert.equal(ids.length,2);
+  isolateV57Fight(s);s.players[0].gold=0;s.players[0].shop=[];s.players[0].spellShop=null;s.players[0].additionalSpellShop=[];
+  s.players[0].board.find(c=>c.instanceId===target)!.taunt=true;
+  for(const p of s.players)p.isHuman=false;
+  const seen:import("../lib/game/engine.ts").AiRitualCombatReceipt[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(s,()=>{},false,false,undefined,undefined,undefined,undefined,undefined,false,r=>seen.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(s));
+  const linked=seen.filter(r=>r.seat==="player-0"&&r.hostId===target);
+  assert.deepEqual(linked.map(r=>r.ritualId).sort(),[...ids].sort());
+  assert.ok(linked.every(r=>r.summonedId&&r.originalHost&&!r.ghost&&r.boardBefore<7));
 });

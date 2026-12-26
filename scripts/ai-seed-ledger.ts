@@ -2641,6 +2641,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102600032,
       retirementReason: "abomination-actual-summon-rule-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v140-102610001-compat-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102610001,
+      endSeed: 102610003,
+      retirementReason: "scaretaker-previous-roster-compatibility-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v141-102620001-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102620001,
+      endSeed: 102620032,
+      retirementReason: "scaretaker-actual-ritual-rule-smoke-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

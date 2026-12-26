@@ -1320,7 +1320,8 @@ export interface MinionDefinition {
   activate?: { kind: "castDragonstorm"; cost: number; refreshAfterPlayedTribe?: Tribe }
     | { kind: "triggerEndOfTurn"; cost: number; refreshAfterPlayedTribe?: never }
     | { kind: "discountCurrentTavern"; cost:number; refreshAfterPlayedTribe?:never }
-    | { kind: "grantTemporaryBonusKeywords"; cost:0; refreshAfterPlayedTribe?:never };
+    | { kind: "grantTemporaryBonusKeywords"; cost:0; refreshAfterPlayedTribe?:never }
+    | { kind:"castUnholyRitual"; cost:1; refreshAfterPlayedTribe?:never };
   battlecry?: readonly MinionEffect[];
   interactiveBattlecry?: InteractiveBattlecry;
   deathrattle?: readonly MinionEffect[];

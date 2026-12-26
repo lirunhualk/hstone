@@ -1,0 +1,135 @@
+{
+  "chromium": "158.0.8127.0",
+  "basePath": "/hstone",
+  "scope": "Actual native Chromium static client click and local persistence with isolated synthetic saves; remote images mocked for UI, actual GET separately verified.",
+  "scaretaker": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "legal_targets": 2,
+      "selected": "化骨亡灵",
+      "gold_after": 0,
+      "actual_rituals": 2,
+      "actual_skeletons": 2,
+      "selected_only": true,
+      "reload_disabled_and_persisted": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "legal_targets": 2,
+      "selected": "化骨亡灵",
+      "gold_after": 0,
+      "actual_rituals": 2,
+      "actual_skeletons": 2,
+      "selected_only": true,
+      "reload_disabled_and_persisted": true,
+      "page_errors": []
+    }
+  ],
+  "abominationRegression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "actual_skeleton_counts": [
+        2,
+        4,
+        4,
+        4
+      ],
+      "watcher_stats": [
+        [
+          11,
+          15
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          35,
+          39
+        ],
+        [
+          35,
+          39
+        ]
+      ],
+      "gold_after": 0,
+      "reload_retains_cap": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "actual_skeleton_counts": [
+        2,
+        4,
+        4,
+        4
+      ],
+      "watcher_stats": [
+        [
+          11,
+          15
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          35,
+          39
+        ],
+        [
+          35,
+          39
+        ]
+      ],
+      "gold_after": 0,
+      "reload_retains_cap": true,
+      "page_errors": []
+    }
+  ],
+  "ossifierRegression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "actual_skeleton_counts": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "gold_after": 0,
+      "reload_retains_cap": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "actual_skeleton_counts": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "gold_after": 0,
+      "reload_retains_cap": true,
+      "page_errors": []
+    }
+  ]
+}
