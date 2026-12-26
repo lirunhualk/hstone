@@ -1,0 +1,139 @@
+{
+  "chromium": "158.0.8127.0",
+  "basePath": "/hstone",
+  "scope": "Actual native Chromium static browser clicks in isolated synthetic saves, real spell and local persistence; remote image GET verified independently in card evidence, mocked in this isolated UI test.",
+  "abomination": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "actual_skeleton_counts": [
+        2,
+        4,
+        4,
+        4
+      ],
+      "watcher_stats": [
+        [
+          11,
+          15
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          35,
+          39
+        ],
+        [
+          35,
+          39
+        ]
+      ],
+      "gold_after": 0,
+      "reload_retains_cap": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "actual_skeleton_counts": [
+        2,
+        4,
+        4,
+        4
+      ],
+      "watcher_stats": [
+        [
+          11,
+          15
+        ],
+        [
+          17,
+          21
+        ],
+        [
+          35,
+          39
+        ],
+        [
+          35,
+          39
+        ]
+      ],
+      "gold_after": 0,
+      "reload_retains_cap": true,
+      "page_errors": []
+    }
+  ],
+  "ossifierRegression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "actual_skeleton_counts": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "gold_after": 0,
+      "reload_retains_cap": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "actual_skeleton_counts": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "gold_after": 0,
+      "reload_retains_cap": true,
+      "page_errors": []
+    }
+  ],
+  "templeRegression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 0,
+      "temporary_keywords": [
+        "temporaryReborn",
+        "temporaryResilient"
+      ],
+      "other_target_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 0,
+      "temporary_keywords": [
+        "temporaryReborn",
+        "temporaryResilient"
+      ],
+      "other_target_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    }
+  ]
+}

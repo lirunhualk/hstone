@@ -1,3 +1,4 @@
+import {S15_V140_ROSTER_VERSION,S15_THUNDERING_ABOMINATION_ID} from "../lib/game/s15-rotation-v140.ts";
 import {S15_V139_ROSTER_VERSION,S15_OSSIFIER_ID,OSSIFIER_CASTS_COUNTER} from "../lib/game/s15-rotation-v139.ts";
 import {advanceHeadlessGameWithEndTurnSourceDiagnostics} from "../lib/game/engine.ts";
 import {S15_V138_ROSTER_VERSION,S15_TEMPLE_KEEPER_ID} from "../lib/game/s15-rotation-v138.ts";
@@ -617,7 +618,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V139_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V140_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -8510,4 +8511,76 @@ test("v139 AI still casts a legal simple spell on full-board Ossifier if actual 
   assert.equal(next.players[1].board.find(c=>c.instanceId===source)?.effectCounters?.[OSSIFIER_CASTS_COUNTER],3);
   assert.equal(next.players[1].board.length,7);
   assert.ok(next.players[1].board.reduce((sum,c)=>sum+c.attack+c.health,0)>=before+74);
+});
+
+function abominationState(copies=1):GameState{
+  let state=eligibleRotationState(S15_THUNDERING_ABOMINATION_ID,S15_V140_ROSTER_VERSION);
+  const p=state.players[0];p.heroPowerId=null;p.trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=playMinion(buyCopies(state,S15_THUNDERING_ABOMINATION_ID,copies),S15_THUNDERING_ABOMINATION_ID);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  return state;
+}
+function abomination(state:GameState){return state.players[0].board.find(c=>c.definitionId===S15_THUNDERING_ABOMINATION_ID)!;}
+test("v140 exact print, no starting self-summon, old v139 pools and old saves remain valid",()=>{
+  const d=getMinionDefinition(S15_THUNDERING_ABOMINATION_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.tribes,d.attack,d.health],
+    ["BG30_124","BG30_124_G","雷鸣憎恶",5,["undead"],2,6]);
+  for(const copies of [1,3]){
+    const s=abominationState(copies),a=abomination(s);
+    assert.deepEqual([a.attack,a.health,a.golden],copies===1?[2,6,false]:[4,12,true]);
+    for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+      const old=createGame(s.seed,undefined,season,S15_V139_ROSTER_VERSION),now=createGame(s.seed,undefined,season,S15_V140_ROSTER_VERSION);
+      assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_THUNDERING_ABOMINATION_ID]);
+      assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+      assert.deepEqual(now.spellPool,old.spellPool);assert.ok(restoreSave(now));assert.ok(restoreSave(old));
+      old.pool[S15_THUNDERING_ABOMINATION_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+    }
+  }
+});
+test("v140 actual summons and typed overflow give normal or golden growth once per attempt only to watcher",()=>{
+  for(const copies of [1,3]){
+    let state=abominationState(copies);
+    const scale=copies===3?2:1;
+    state=playMinion(buyCopies(state,S15_OSSIFIER_ID,3),S15_OSSIFIER_ID);
+    // The played Golden Undead is one actual successful summon.
+    assert.deepEqual([abomination(state).attack,abomination(state).health],[5*scale,9*scale]);
+    state=playMinion(buyCopies(state,"BG35_801"),"BG35_801");
+    assert.deepEqual([abomination(state).attack,abomination(state).health],[5*scale,9*scale]);
+    for(let i=0;i<3;i++)state=buyMissionSpell(state,"tavern-spell-pointy-arrow");
+    state=buyCopies(state,S15_OSSIFIER_ID);
+    const source=ossifier(state).instanceId,arrows=state.players[0].hand.filter(c=>c.definitionId==="tavern-spell-pointy-arrow");
+    for(let i=0;i<3;i++){
+      state=restoreSave(gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrows[i].instanceId,targetInstanceId:source}));
+      assert.equal(state.players[0].board.length,Math.min(7,3+2*(i+1)));
+      const growth=i===0?6:i===1?12:30;
+      assert.deepEqual([abomination(state).attack,abomination(state).health],[(5+growth)*scale,(9+growth)*scale]);
+      assert.ok(skeletons139(state).every(c=>c.attack===1&&c.health===1));
+    }
+    // A manual illegal hand play at capacity is not an actual summon attempt.
+    assert.equal(state.players[0].board.length,7);
+    const h=state.players[0].hand.findIndex(c=>c.definitionId===S15_OSSIFIER_ID);
+    assert.ok(h>=0);
+    const before=[abomination(state).attack,abomination(state).health];
+    const rejected=gameReducer(state,{type:"PLAY_MINION",handIndex:h});
+    assert.deepEqual([abomination(rejected).attack,abomination(rejected).health],before);
+  }
+});
+test("v140 AI redirects a simple spell to actual full-board Ossifier when Abomination can grow, no Crasher needed",()=>{
+  let state=abominationState();
+  state=playMinion(buyCopies(state,S15_OSSIFIER_ID,3),S15_OSSIFIER_ID);
+  state=playMinion(buyCopies(state,"BG35_801"),"BG35_801");
+  for(let i=0;i<3;i++)state=buyMissionSpell(state,"tavern-spell-pointy-arrow");
+  const source=ossifier(state).instanceId,arrows=state.players[0].hand.filter(c=>c.definitionId==="tavern-spell-pointy-arrow");
+  for(const arrow of arrows.slice(0,2))state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrow.instanceId,targetInstanceId:source});
+  assert.equal(state.players[0].board.length,7);
+  const p=state.players[0],watcher=abomination(state).instanceId,before=abomination(state).attack;
+  p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  p.board.find(c=>c.definitionId==="BG35_801")!.attack=80;
+  const hand=p.hand;state=bankerAllBots(state);state.players[1].hand=hand;
+  const flow:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>flow.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(state));
+  assert.deepEqual(flow.find(r=>r.seat==="player-1")?.ossifierPulses,[{sourceId:source,golden:true,used:3,attempts:2,boardBefore:7,summonedIds:[]}]);
+  assert.equal(next.players[1].board.find(c=>c.instanceId===watcher)?.attack,before+18);
+  assert.equal(next.players[1].gold,0);
 });

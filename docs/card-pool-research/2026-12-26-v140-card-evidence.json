@@ -1,0 +1,194 @@
+{
+  "build": 260747,
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "officialChinesePatch": "https://hs.blizzard.cn/news/24323167/index.html",
+  "scope": "Current solo Undead 5-star, 2/6 or 4/12; ordinary +3/+3, overflow +9/+9, Golden +6/+6 or +18/+18. Actual summoned type (including all/dual) or one real random choice, not source tribe. On-board living observers only; no self-entry trigger. Local engine keeps historical RNG for matches without typed observers, and only selects the random printed candidate when a typed observer needs it on overflow. Capacity-only checks for unactivated secrets/armed delayed effects are not a dispatched typed attempt. Exact server replay for arbitrary random overflow/hero interactions was not available.",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG30_124": {
+      "enUS": {
+        "attack": 2,
+        "battlegroundsPremiumDbfId": 113157,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 113156,
+        "health": 6,
+        "id": "BG30_124",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Thundering Abomination",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "[x]Whenever you summon an\nUndead, gain +3/+3\npermanently. <i>(+9/+9\nif it doesn't fit!)</i>",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 2,
+        "battlegroundsPremiumDbfId": 113157,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 113156,
+        "health": 6,
+        "id": "BG30_124",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "雷鸣憎恶",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "每当你召唤一个亡灵，永久获得+3/+3。<i>（如果放不下，改为+9/+9！）</i>",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_1": "3",
+        "TAG_SCRIPT_DATA_NUM_2": "3",
+        "TRIGGER_VISUAL": "1",
+        "HEALTH": "6",
+        "ATK": "2",
+        "CARD_SET": "1453",
+        "CLASS": "1",
+        "CARDRACE": "11",
+        "CARDTYPE": "4",
+        "BACON_TRIPLE_UPGRADE_MINION_ID": "113157",
+        "TECH_LEVEL": "5",
+        "IS_BACON_POOL_MINION": "1",
+        "BACON_SUBSET_UNDEAD": "1",
+        "TAG_SCRIPT_DATA_NUM_3": "9",
+        "TAG_SCRIPT_DATA_NUM_4": "9"
+      },
+      "art": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG30_124.webp",
+          "httpStatus": 200,
+          "bytes": 8086,
+          "sha256": "7f3f339527e2199c25e2caf641a33483b3424bbd9b2fab1ee7fc89a52a292a97",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG30_124.webp",
+          "httpStatus": 200,
+          "bytes": 21520,
+          "sha256": "c456105327786ba6a0b605156cd0d6a0b8d63f9f7a6fdafb028c93650717acb5",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    "BG30_124_G": {
+      "enUS": {
+        "attack": 4,
+        "battlegroundsNormalDbfId": 113156,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 113157,
+        "health": 12,
+        "id": "BG30_124_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Thundering Abomination",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "[x]Whenever you summon an\nUndead, gain +6/+6\npermanently. <i>(+18/+18\nif it doesn't fit!)</i>",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 4,
+        "battlegroundsNormalDbfId": 113156,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 113157,
+        "health": 12,
+        "id": "BG30_124_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "雷鸣憎恶",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "每当你召唤一个亡灵，永久获得+6/+6。<i>（如果放不下，改为+18/+18！）</i>",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_1": "6",
+        "TAG_SCRIPT_DATA_NUM_2": "6",
+        "PREMIUM": "1",
+        "TRIGGER_VISUAL": "1",
+        "HEALTH": "12",
+        "ATK": "4",
+        "CARD_SET": "1453",
+        "CLASS": "1",
+        "CARDRACE": "11",
+        "CARDTYPE": "4",
+        "TECH_LEVEL": "5",
+        "BACON_TRIPLED_BASE_MINION_ID": "113156",
+        "TAG_SCRIPT_DATA_NUM_3": "18",
+        "TAG_SCRIPT_DATA_NUM_4": "18",
+        "1": "1"
+      },
+      "art": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG30_124_G.webp",
+          "httpStatus": 200,
+          "bytes": 8086,
+          "sha256": "7f3f339527e2199c25e2caf641a33483b3424bbd9b2fab1ee7fc89a52a292a97",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG30_124_G.webp",
+          "httpStatus": 200,
+          "bytes": 21520,
+          "sha256": "c456105327786ba6a0b605156cd0d6a0b8d63f9f7a6fdafb028c93650717acb5",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  }
+}

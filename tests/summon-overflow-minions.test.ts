@@ -1,3 +1,4 @@
+import {S15_V140_ROSTER_VERSION,S15_THUNDERING_ABOMINATION_ID} from "../lib/game/s15-rotation-v140.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {S15_V73_ROSTER_VERSION,S15_TOMB_RAIDER_ID} from "../lib/game/s15-rotation-v73.ts";
@@ -780,4 +781,120 @@ test("v89 Colossus breaks a highest-Health tie with one real target, repeatably"
     return next;
   };
   assert.deepEqual(run(),run());
+});
+
+test("v140 actual undead combat success and overflow including failed reborn write back only original observer, once per attempt",()=>{
+  for(const golden of [false,true]){
+    const state=createGame(0xfa40,undefined,undefined,S15_V140_ROSTER_VERSION);
+    state.lobbySystemsEnabled=false;
+    const player=humanPlayer(state);player.heroPowerId=null;player.trinketIds=[];
+    const source=minion("BG30_125","v140-undead-source",{attack:1,health:1,reborn:true});
+    const watcher=(golden?goldenMinion:minion)(S15_THUNDERING_ABOMINATION_ID,"v140-observer",{health:100_000});
+    const durable=fillers(5,"v140-durable",100_000);
+    player.board=[source,watcher,...durable];
+    prepareDuel(state,[minion("defender-of-argus","v140-enemy",{attack:100,health:1_000_000,taunt:false})]);
+    const combat=gameReducer(state,{type:"END_TURN"}), battle=combat.lastBattle;
+    assert.ok(battle);
+    const buffs=battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===watcher.instanceId&&e.targetInstanceId===watcher.instanceId);
+    const scale=golden?2:1;
+    assert.deepEqual(buffs.map(e=>[e.attackDelta,e.healthDelta,e.retained]),[[3*scale,3*scale,true],[9*scale,9*scale,true],[9*scale,9*scale,true],[9*scale,9*scale,true]]);
+    assert.ok(buffs.every(isCombatPlaybackEvent));
+    const saved=humanPlayer(combat).board.find(c=>c.instanceId===watcher.instanceId);
+    assert.deepEqual([saved?.attack,saved?.health],[watcher.attack+30*scale,watcher.health+30*scale]);
+    assert.ok(durable.every(c=>humanPlayer(combat).board.find(x=>x.instanceId===c.instanceId)?.health===c.health));
+  }
+});
+
+test("v140 non-Undead actual combat summons and overflow never trigger typed observer",()=>{
+  const state=createGame(0xfa41,undefined,undefined,S15_V140_ROSTER_VERSION);
+  state.lobbySystemsEnabled=false;
+  const player=humanPlayer(state);player.heroPowerId=null;player.trinketIds=[];
+  const source=minion("rat-pack","v140-beast-source",{attack:3,health:1,reborn:true});
+  const watcher=minion(S15_THUNDERING_ABOMINATION_ID,"v140-nonundead-observer",{health:100_000});
+  player.board=[source,watcher,...fillers(5,"v140-beast-durable",100_000)];
+  prepareDuel(state,[minion("defender-of-argus","v140-beast-enemy",{attack:100,health:1_000_000,taunt:false})]);
+  const combat=gameReducer(state,{type:"END_TURN"}),battle=combat.lastBattle;
+  assert.ok(battle);
+  assert.ok(battle.events.some(e=>e.type==="summon"&&e.actorInstanceId===source.instanceId));
+  assert.ok(!battle.events.some(e=>e.type==="buff"&&e.actorInstanceId===watcher.instanceId));
+  const saved=humanPlayer(combat).board.find(c=>c.instanceId===watcher.instanceId);
+  assert.deepEqual([saved?.attack,saved?.health],[watcher.attack,watcher.health]);
+});
+
+test("v140 ghost typed growth is animated but never written to eliminated board",()=>{
+  const state=createGame(0xfa50,undefined,undefined,S15_V140_ROSTER_VERSION);
+  state.lobbySystemsEnabled=false;
+  for(const p of state.players){
+    p.alive=false;p.health=0;p.gold=0;p.hand=[];p.ghostHand=[];p.board=[];p.shop=[];p.spellShop=null;
+    p.additionalSpellShop=[];p.frozen=false;p.eliminatedRound=undefined;p.heroPowerId=null;p.trinketIds=[];
+  }
+  for(const [index,p] of state.players.slice(0,3).entries()){
+    p.alive=true;p.health=1000;p.board=[minion("defender-of-argus",`v140-ghost-enemy-${index}`,{attack:100,health:1_000_000})];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;
+  const source=minion("BG30_125","v140-ghost-source",{attack:1,health:1});
+  const watcher=minion(S15_THUNDERING_ABOMINATION_ID,"v140-ghost-watcher",{health:100_000});
+  ghost.board=[source,watcher,...fillers(5,"v140-ghost-fillers",100_000)];
+  const before=structuredClone(ghost.board);
+  const combat=gameReducer(state,{type:"END_TURN"});
+  const battle=combat.lastRoundBattles.find(b=>b.isGhost&&(b.playerAId===ghost.id||b.playerBId===ghost.id));
+  assert.ok(battle);
+  const buffs=battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===watcher.instanceId);
+  assert.deepEqual(buffs.map(e=>[e.attackDelta,e.healthDelta,e.retained]),[[3,3,false],[9,9,false],[9,9,false]]);
+  assert.deepEqual(combat.players[3].board,before);
+});
+
+test("v140 non-Undead failed recruit summons are not typed growth; a real Undead summon still triggers",()=>{
+  const s=createGame(0xfa61,undefined,undefined,S15_V140_ROSTER_VERSION);
+  const p=humanPlayer(s);p.heroPowerId=null;p.trinketIds=[];
+  const watcher=minion(S15_THUNDERING_ABOMINATION_ID,"v140-recruit-typed");
+  const source=minion("BG30_125","v140-recruit-source",{attachments:[attachment("rat-pack","v140-rat-component")]});
+  p.board=[source,watcher,...fillers(4,"v140-recruit-filler")];
+  p.hand=[minion("BG28_303","v140-recruit-grave")];
+  const next=playGraverobberAndDestroy(s,source.instanceId);
+  // One slot fits the Skeleton; two additional Skeletons overflow. Other
+  // deathrattle copies attempt non-Undead and must not contribute.
+  const grown=humanPlayer(next).board.find(c=>c.instanceId===watcher.instanceId);
+  assert.deepEqual([grown?.attack,grown?.health],[watcher.attack+3+9+9,watcher.health+3+9+9]);
+  assert.equal(humanPlayer(next).board.filter(c=>c.definitionId==="live-skeleton-token").length,1);
+});
+
+test("v140 ordinary and Golden typed observers independently scale the same actual random overflow choice and coexist with untyped Crasher",()=>{
+  const observedDeltas=new Set<number>();
+  for(let seed=0xfa70;seed<0xfa80;seed++){
+    const s=createGame(seed,undefined,undefined,S15_V140_ROSTER_VERSION);
+    const p=humanPlayer(s);p.heroPowerId=null;p.trinketIds=[];
+    const ordinary=minion(S15_THUNDERING_ABOMINATION_ID,"v140-random-ordinary");
+    const golden=goldenMinion(S15_THUNDERING_ABOMINATION_ID,"v140-random-golden");
+    const crasher=minion(S15_TOMB_RAIDER_ID,"v140-random-crasher");
+    const source=minion("BG30_125","v140-random-source",{attachments:[attachment("BG25_806","v140-random-beast-component")]});
+    p.board=[source,ordinary,golden,crasher,...fillers(2,"v140-random-filler")];
+    p.hand=[minion("BG28_303","v140-random-grave")];
+    const next=playGraverobberAndDestroy(s,source.instanceId),board=humanPlayer(next).board;
+    assert.equal(board.length,7);assert.equal(board.filter(c=>c.definitionId==="live-skeleton-token").length,1);
+    const find=(id:string)=>board.find(c=>c.instanceId===id)!;
+    const generic=find(crasher.instanceId).attack-crasher.attack;
+    // Two failed Skeletons plus one failed random Beast. If this random
+    // print also has Undead/all, both typed watchers grow, not just one.
+    assert.equal(generic,9);
+    const a=find(ordinary.instanceId).attack-ordinary.attack-generic;
+    const b=find(golden.instanceId).attack-golden.attack-generic;
+    assert.ok(a===21||a===30);assert.equal(b,2*a);
+    observedDeltas.add(a);
+  }
+  assert.ok(observedDeltas.size>=1);
+});
+
+test("v140 dead observer cannot grow from a later Undead deathrattle in the same combat",()=>{
+  const s=createGame(0xfa82,undefined,undefined,S15_V140_ROSTER_VERSION);
+  s.lobbySystemsEnabled=false;
+  const p=humanPlayer(s);p.heroPowerId=null;p.trinketIds=[];
+  const watcher=minion(S15_THUNDERING_ABOMINATION_ID,"v140-dead-watcher",{attack:1,health:1,taunt:true});
+  const source=minion("BG30_125","v140-later-source",{attack:1,health:1});
+  p.board=[watcher,source,...fillers(5,"v140-dead-fillers",100_000)];
+  prepareDuel(s,[minion("defender-of-argus","v140-dead-enemy",{attack:100,health:1_000_000})]);
+  const combat=gameReducer(s,{type:"END_TURN"}),battle=combat.lastBattle;assert.ok(battle);
+  assert.ok(battle.events.some(e=>e.type==="summon"&&e.actorInstanceId===source.instanceId));
+  assert.ok(!battle.events.some(e=>e.type==="buff"&&e.actorInstanceId===watcher.instanceId));
+  assert.deepEqual([humanPlayer(combat).board[0].attack,humanPlayer(combat).board[0].health],[1,1]);
 });

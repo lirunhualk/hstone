@@ -1341,6 +1341,8 @@ export interface MinionDefinition {
   afterMinionConsumed?: MinionConsumedTrigger;
   afterGoldSpent?: GoldSpentThresholdTrigger;
   afterFriendlySummoned?: FriendlyTribeTrigger;
+  /** Permanent observer-only growth, replacing the normal gain on a typed overflow. */
+  selfGrowthOnFriendlySummon?: {tribe:Tribe;attack:number;health:number;overflowAttack:number;overflowHealth:number};
   /** Permanently buffs the warband whenever a real summon attempt finds no board space. */
   onFriendlySummonOverflow?: {
     attack: number;
