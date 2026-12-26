@@ -1,0 +1,420 @@
+{
+  "baseCommit": "27293c4189e4910830fe723d30055cc956c1c371",
+  "contentVersion": "battlegrounds-36.0.3-247416-s15-mix-v143",
+  "type": "presentation-only",
+  "browser": "Chromium 158.0.8127.0",
+  "staticExportBasePath": "/hstone",
+  "reducedMotion": "reduce",
+  "cases": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "content_version": "battlegrounds-36.0.3-247416-s15-mix-v143",
+      "golden": false,
+      "keyboard": true,
+      "gold": [
+        8,
+        6
+      ],
+      "grants": [
+        4,
+        2
+      ],
+      "unchanged_stats_on_activate": true,
+      "reload": true,
+      "dragon_play_rearms": true,
+      "no_activation_on_recipient": true
+    },
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "content_version": "battlegrounds-36.0.3-247416-s15-mix-v143",
+      "golden": true,
+      "keyboard": true,
+      "gold": [
+        8,
+        6
+      ],
+      "grants": [
+        8,
+        4
+      ],
+      "unchanged_stats_on_activate": true,
+      "reload": true,
+      "dragon_play_rearms": true,
+      "no_activation_on_recipient": true
+    },
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "content_version": "battlegrounds-36.0.3-247416-s15-mix-v142",
+      "golden": false,
+      "keyboard": true,
+      "gold": [
+        8,
+        6
+      ],
+      "grants": [
+        4,
+        2
+      ],
+      "unchanged_stats_on_activate": true,
+      "reload": true,
+      "dragon_play_rearms": true,
+      "no_activation_on_recipient": true
+    },
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "status": "poor",
+      "no_spend": true
+    },
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "status": "no-target",
+      "no_spend": true
+    },
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "targeted": true,
+      "legal_targets": 2,
+      "generated": "BG34_634t",
+      "gold_after": 9
+    },
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "targeted_destroy": true,
+      "gold_after": 4,
+      "source_index": [
+        3,
+        2
+      ],
+      "same_source_selected": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "content_version": "battlegrounds-36.0.3-247416-s15-mix-v143",
+      "golden": false,
+      "keyboard": true,
+      "gold": [
+        8,
+        6
+      ],
+      "grants": [
+        4,
+        2
+      ],
+      "unchanged_stats_on_activate": true,
+      "reload": true,
+      "dragon_play_rearms": true,
+      "no_activation_on_recipient": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "content_version": "battlegrounds-36.0.3-247416-s15-mix-v143",
+      "golden": true,
+      "keyboard": true,
+      "gold": [
+        8,
+        6
+      ],
+      "grants": [
+        8,
+        4
+      ],
+      "unchanged_stats_on_activate": true,
+      "reload": true,
+      "dragon_play_rearms": true,
+      "no_activation_on_recipient": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "content_version": "battlegrounds-36.0.3-247416-s15-mix-v142",
+      "golden": false,
+      "keyboard": true,
+      "gold": [
+        8,
+        6
+      ],
+      "grants": [
+        4,
+        2
+      ],
+      "unchanged_stats_on_activate": true,
+      "reload": true,
+      "dragon_play_rearms": true,
+      "no_activation_on_recipient": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "status": "poor",
+      "no_spend": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "status": "no-target",
+      "no_spend": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "targeted": true,
+      "legal_targets": 2,
+      "generated": "BG34_634t",
+      "gold_after": 9
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "targeted_destroy": true,
+      "gold_after": 4,
+      "source_index": [
+        3,
+        2
+      ],
+      "same_source_selected": true
+    }
+  ],
+  "imageTransport": "synthetic placeholder art in isolated localhost tests; no card-art claims",
+  "visualReview": "1024x768 v142 used-state screenshot: activation and passive growth both above artwork; no image binaries committed",
+  "existingBoardRowRegression": {
+    "activation": [
+      {
+        "viewport": [
+          1368,
+          912
+        ],
+        "first_activation_gold": 8,
+        "reload_disabled": true,
+        "dragon_play_refresh": true,
+        "second_activation_gold": 6,
+        "actual_effects": [
+          4,
+          2
+        ],
+        "page_errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "first_activation_gold": 8,
+        "reload_disabled": true,
+        "dragon_play_refresh": true,
+        "second_activation_gold": 6,
+        "actual_effects": [
+          4,
+          2
+        ],
+        "page_errors": []
+      }
+    ],
+    "banker": [
+      {
+        "viewport": [
+          1368,
+          912
+        ],
+        "activation_gold": 1,
+        "minion_price_before_after": [
+          3,
+          2
+        ],
+        "spell_price_before_after": [
+          2,
+          1
+        ],
+        "gold_after_both_purchases": 6,
+        "same_physical_offers": true,
+        "reload_disabled": true,
+        "purchased_offer_fields_cleared": true,
+        "page_errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "activation_gold": 1,
+        "minion_price_before_after": [
+          3,
+          2
+        ],
+        "spell_price_before_after": [
+          2,
+          1
+        ],
+        "gold_after_both_purchases": 6,
+        "same_physical_offers": true,
+        "reload_disabled": true,
+        "purchased_offer_fields_cleared": true,
+        "page_errors": []
+      }
+    ],
+    "engineer": [
+      {
+        "viewport": [
+          1368,
+          912
+        ],
+        "legal_targets": 2,
+        "selected": "暮光截击飞龙",
+        "gold_after": 9,
+        "real_generated_id": "BG34_634t",
+        "other_target_credit_unchanged": true,
+        "reload_disabled": true,
+        "page_errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "legal_targets": 2,
+        "selected": "暮光截击飞龙",
+        "gold_after": 9,
+        "real_generated_id": "BG34_634t",
+        "other_target_credit_unchanged": true,
+        "reload_disabled": true,
+        "page_errors": []
+      }
+    ],
+    "temple": [
+      {
+        "viewport": [
+          1368,
+          912
+        ],
+        "legal_targets": 2,
+        "selected": "暮光截击飞龙",
+        "gold_after": 0,
+        "temporary_keywords": [
+          "temporaryReborn",
+          "temporaryResilient"
+        ],
+        "other_target_unchanged": true,
+        "reload_disabled": true,
+        "page_errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "legal_targets": 2,
+        "selected": "暮光截击飞龙",
+        "gold_after": 0,
+        "temporary_keywords": [
+          "temporaryReborn",
+          "temporaryResilient"
+        ],
+        "other_target_unchanged": true,
+        "reload_disabled": true,
+        "page_errors": []
+      }
+    ],
+    "scaretaker": [
+      {
+        "viewport": [
+          1368,
+          912
+        ],
+        "legal_targets": 2,
+        "selected": "化骨亡灵",
+        "gold_after": 0,
+        "actual_rituals": 2,
+        "actual_skeletons": 2,
+        "selected_only": true,
+        "reload_disabled_and_persisted": true,
+        "page_errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "legal_targets": 2,
+        "selected": "化骨亡灵",
+        "gold_after": 0,
+        "actual_rituals": 2,
+        "actual_skeletons": 2,
+        "selected_only": true,
+        "reload_disabled_and_persisted": true,
+        "page_errors": []
+      }
+    ],
+    "skulker": [
+      {
+        "viewport": [
+          1368,
+          912
+        ],
+        "legal_targets": 2,
+        "selected": "巡逻石像鬼",
+        "gold_after": 4,
+        "actual_destroyed": 1,
+        "actual_skeletons": 1,
+        "actual_abomination_growth": [
+          3,
+          3
+        ],
+        "reload_disabled_and_persisted": true,
+        "page_errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "legal_targets": 2,
+        "selected": "巡逻石像鬼",
+        "gold_after": 4,
+        "actual_destroyed": 1,
+        "actual_skeletons": 1,
+        "actual_abomination_growth": [
+          3,
+          3
+        ],
+        "reload_disabled_and_persisted": true,
+        "page_errors": []
+      }
+    ]
+  }
+}

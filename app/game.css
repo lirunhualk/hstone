@@ -13570,3 +13570,70 @@ button.battle-log-event[aria-current="step"] {
   padding: 4px 10px;
   font-size: 12px;
 }
+
+/* Select a recruit minion to discover its actual paid action before the tall
+   artwork. Passive enchantments have a distinct, non-interactive treatment. */
+.selected-minion-activation,
+.selected-minion-growth {
+  display: grid;
+  flex: 0 0 auto;
+  min-width: 0;
+  gap: 6px;
+  padding: 9px;
+  border: 1px solid rgb(57 221 202 / 42%);
+  border-radius: 10px;
+  background: rgb(16 73 74 / 24%);
+  color: var(--text-soft);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.selected-minion-activation {
+  margin-bottom: 7px;
+}
+.selected-minion-growth {
+  margin-bottom: 7px;
+  border-color: rgb(155 140 255 / 42%);
+  background: rgb(99 78 160 / 16%);
+}
+.selected-minion-activation h3,
+.selected-minion-growth h3,
+.selected-minion-activation p,
+.selected-minion-growth p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.selected-minion-activation h3,
+.selected-minion-growth h3 {
+  color: var(--text);
+  font-size: 13px;
+}
+.selected-minion-activation .activation-status {
+  font-weight: 750;
+  color: #e8c88c;
+}
+.selected-minion-activation .activation-status[data-state="ready"] {
+  color: #8aebd9;
+}
+.selected-minion-activation .activation-rearm {
+  font-size: 11px;
+}
+.selected-minion-growth strong {
+  color: #ddd7ff;
+}
+.activation-targets {
+  display: grid;
+  gap: 5px;
+}
+.activation-targets:empty {
+  display: none;
+}
+.activation-targets .action-button {
+  width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.activation-targets .action-button:focus-visible {
+  outline: 2px solid #fde8a6;
+  outline-offset: 2px;
+}

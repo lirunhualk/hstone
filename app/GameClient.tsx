@@ -189,6 +189,10 @@ import {
 import {
   activeMinionKeywordVisuals,
   minionDescriptionWithRitual,
+  minionActivationStatus,
+  minionActivationEffectLabel,
+  minionActivationRefreshText,
+  minionDetailRules,
   type MinionKeywordVisual,
 } from "../lib/game/minion-presentation";
 import { projectCombatBoard } from "../lib/game/playback";
@@ -6225,6 +6229,30 @@ export default function GameClient() {
       : playbackEvents.slice(0, furthestRevealedBattleEventCount)
     : [];
   const selectedUnit = selectionUnit(selection, human);
+  const selectedMinionRules = selectedUnit ? minionDetailRules(selectedUnit) : null;
+  const selectedMinionActivationQuote =
+    game.phase === "recruit" && selection?.zone === "board" && selectedUnit
+      ? getMinionActivationQuote(game, human.id, selectedUnit.instanceId)
+      : null;
+  const selectedMinionActivationAbility = selectedMinionActivationQuote && selectedUnit
+    ? getMinionDefinition(selectedUnit.definitionId).activate : undefined;
+  const selectedMinionActivationStatus = selectedMinionActivationQuote
+    ? minionActivationStatus(selectedMinionActivationQuote, interactionLocked) : null;
+  const activateInspectedMinion = (targetInstanceId?: string) => {
+    if (interactionLocked || !selectedUnit || selection?.zone !== "board") return;
+    const sourceInstanceId = selectedUnit.instanceId;
+    const quote = getMinionActivationQuote(gameRef.current, human.id, sourceInstanceId);
+    if (!quote?.usable || !quote.affordable ||
+      (quote.targetInstanceIds === undefined
+        ? targetInstanceId !== undefined
+        : targetInstanceId === undefined || !quote.targetInstanceIds.includes(targetInstanceId))) return;
+    const {transition} = send({type: "ACTIVATE_MINION", sourceInstanceId, targetInstanceId});
+    // A target destruction/summon can change indices. Keep inspecting the same
+    // physical source only if it still exists, not whatever now occupies its slot.
+    const nextIndex = transition.state.players.find(player => player.id === human.id)
+      ?.board.findIndex(card => card.instanceId === sourceInstanceId) ?? -1;
+    if (nextIndex !== -1) setSelection({zone:"board", index:nextIndex});
+  };
   const selectedHandCard =
     selection?.zone === "hand"
       ? human.hand[selection.index]
@@ -9656,25 +9684,28 @@ export default function GameClient() {
                 {human.board.flatMap((minion,index)=>{
                   const quote=getMinionActivationQuote(game,human.id,minion.instanceId);
                   if(!quote)return [];
+                  const ability=getMinionDefinition(minion.definitionId).activate!;
+                  const status=minionActivationStatus(quote,interactionLocked);
+                  const disabled=status.state!=="ready";
+                  const title=disabled?status.label:minionActivationEffectLabel(ability);
+                  const label=quote.usedThisTurn?"已发动":status.state==="ready"?`发动（${quote.cost}金）`:status.label;
                   if(quote.targetInstanceIds!==undefined){
                     const targets=human.board.filter(c=>quote.targetInstanceIds!.includes(c.instanceId));
-                    if(quote.usedThisTurn||targets.length===0)return [<button key={minion.instanceId} type="button"
-                      className="action-button secondary" data-testid="minion-activate" disabled>
-                      {index+1}. {minion.name} · {quote.usedThisTurn?"已发动":"无可用目标"}
+                    if(quote.usedThisTurn||targets.length===0||disabled)return [<button key={minion.instanceId} type="button"
+                      className="action-button secondary" data-testid="minion-activate" disabled title={title}>
+                      {index+1}. {minion.name} · {label}
                     </button>];
                     return targets.map(target=><button key={minion.instanceId+":"+target.instanceId} type="button"
                       className="action-button secondary" data-testid="minion-activate-target"
-                      disabled={interactionLocked||!quote.usable||!quote.affordable}
-                      title={quote.affordable?(minion.definitionId==="s15-BG37_312"?"使所选随从获得随机额外关键词，直到下回合":minion.definitionId==="s15-BG37_871"?"对所选另一个亡灵施放邪恶仪式":minion.definitionId==="s15-BG37_870"?"消灭所选另一个亡灵以获得铸币":"触发所选随从的回合结束时效果"):"铸币不足"}
+                      disabled={disabled} title={title}
                       onClick={()=>send({type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId,targetInstanceId:target.instanceId})}>
                       {index+1}. {minion.name} → {human.board.indexOf(target)+1}. {target.name}（{quote.cost}金）
                     </button>);
                   }
                   return [<button key={minion.instanceId} type="button" className="action-button secondary"
-                    data-testid="minion-activate" disabled={interactionLocked||!quote.usable||!quote.affordable}
-                    title={quote.usedThisTurn?(minion.definitionId==="s15-BG37_231"?"本回合已发动":"本回合已发动；使用龙牌可复原"):quote.affordable?(minion.definitionId==="s15-BG37_231"?"降低当前酒馆卡牌的铸币价格":"施放巨龙风暴"):"铸币不足"}
+                    data-testid="minion-activate" disabled={disabled} title={title}
                     onClick={()=>send({type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId})}>
-                    {index+1}. {minion.name} · {quote.usedThisTurn?"已发动":`发动（${quote.cost}金）`}
+                    {index+1}. {minion.name} · {label}
                   </button>];
                 })}
               </div>
@@ -10897,6 +10928,39 @@ export default function GameClient() {
                   </>
                 ) : selectedUnit ? (
                   <>
+                    {selectedMinionActivationQuote && selectedMinionActivationStatus && selectedMinionActivationAbility && (
+                      <section className="selected-minion-activation" aria-label="随从发动技能" data-testid="selected-minion-activation">
+                        <h3>{selectedUnit.name} · 发动</h3>
+                        <p className="activation-status" data-state={selectedMinionActivationStatus.state} data-testid="selected-minion-activation-status" role="status">
+                          {selectedMinionActivationStatus.label}
+                        </p>
+                        <p>{minionActivationEffectLabel(selectedMinionActivationAbility)}。
+                          {selectedMinionActivationAbility.kind === "castDragonstorm" && "使当前场上的龙获得持续成长附魔；巨龙风暴本身不直接增加身材。"}
+                        </p>
+                        <div className="activation-targets">
+                          {selectedMinionActivationQuote.targetInstanceIds === undefined ? (
+                            <button type="button" className="action-button primary" data-testid="activate-selected-minion"
+                              disabled={selectedMinionActivationStatus.state !== "ready"}
+                              onClick={()=>activateInspectedMinion()}>
+                              发动（{selectedMinionActivationQuote.cost}金）
+                            </button>
+                          ) : human.board.filter(target => selectedMinionActivationQuote.targetInstanceIds?.includes(target.instanceId)).map(target => (
+                            <button key={target.instanceId} type="button" className="action-button primary" data-testid="activate-selected-minion-target"
+                              disabled={selectedMinionActivationStatus.state !== "ready"}
+                              onClick={()=>activateInspectedMinion(target.instanceId)}>
+                              {selectedMinionActivationAbility.kind === "destroyUndeadForGold" ? "消灭" : "对"} {human.board.indexOf(target)+1}. {target.name}{selectedMinionActivationAbility.kind === "destroyUndeadForGold" ? "" : " 发动"}（{selectedMinionActivationQuote.cost}金）
+                            </button>
+                          ))}
+                        </div>
+                        <p className="activation-rearm" data-testid="selected-minion-activation-rearm">{minionActivationRefreshText(selectedMinionActivationAbility)}</p>
+                      </section>
+                    )}
+                    {selectedMinionRules?.grantedGrowth && (
+                      <section className="selected-minion-growth" aria-label="持续成长附魔" data-testid="selected-minion-recurring-growth">
+                        <h3>附魔 · 自动生效</h3>
+                        <p>该随从在战场上时，每次触发回合结束时效果，永久获得 <strong>+{selectedMinionRules.grantedGrowth.attack}/+{selectedMinionRules.grantedGrowth.health}</strong>。无需额外花金币。</p>
+                      </section>
+                    )}
                     <CardArtwork
                       key={`${selectedUnit.instanceId}-${selectedUnit.golden}`}
                       unit={selectedUnit}
@@ -10908,7 +10972,7 @@ export default function GameClient() {
                       {printedTribeLabel(selectedUnit)} · ATK{" "}
                       {selectedUnit.attack} / HP {selectedUnit.health}
                     </p>
-                    <p>{minionDescriptionWithRitual(selectedUnit)}</p>
+                    <p>{selectedMinionRules?.description}</p>
                     {(selectedUnit.playableFromRound ?? 0) >
                       game.round && (
                       <p

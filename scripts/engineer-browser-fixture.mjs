@@ -19,8 +19,11 @@ function buy(id){
   return state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===id).instanceId;
 }
 const engineer=buy(S15_EFFICIENT_ENGINEER_ID);state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:engineer});
-const traverser=buy("s15-BG37_012");state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:traverser});
-const fighter=buy("s15-BG37_009");state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:fighter});
+let traverser=null,fighter=null;
+if(!process.argv.includes("--no-target")){
+  traverser=buy("s15-BG37_012");state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:traverser});
+  fighter=buy("s15-BG37_009");state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:fighter});
+}
 state.players[0].gold=10;state.players[0].maxGold=10;state.round=10;
 const normalized=normalizePersistedGameState(JSON.parse(JSON.stringify(state)));assert.ok(normalized);
 console.log(JSON.stringify({key:ACTIVE_GAME_SAVE_KEY,game:normalized,engineer,traverser,fighter}));

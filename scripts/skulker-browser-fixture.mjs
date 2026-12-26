@@ -29,6 +29,7 @@ const ritual=state.players[0].hand.find(c=>c.definitionId==="tavern-spell-unholy
 assert.ok(ritual);
 state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:ritual.instanceId,targetInstanceId:gargoyle});
 state.players[0].gold=0;state.players[0].maxGold=10;state.round=10;
+if(process.argv.includes("--source-last"))state=gameReducer(state,{type:"MOVE_MINION",fromIndex:0,toIndex:3});
 const game=normalizePersistedGameState(JSON.parse(JSON.stringify(state)));assert.ok(game);
-assert.equal(game.players[0].board.length,4);assert.ok(game.players[0].board[0].golden);
+assert.equal(game.players[0].board.length,4);assert.ok(game.players[0].board.find(c=>c.instanceId===skulker)?.golden);
 console.log(JSON.stringify({key:ACTIVE_GAME_SAVE_KEY,game,skulker,abomination,gargoyle,other}));
