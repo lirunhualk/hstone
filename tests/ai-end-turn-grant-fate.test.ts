@@ -1,3 +1,4 @@
+import {expectedNewDistinct} from "../scripts/diagnose-ai-temple-keyword-growth.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {summarizeGrantFate} from "../scripts/diagnose-ai-end-turn-grant-fate.ts";
@@ -56,5 +57,14 @@ test("spent diagnostic and unrun sealed confirmation cannot be used by benchmark
   assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102530048,seeds:1}).allowed,false);
   assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102540001,seeds:3}).allowed,false);
   assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102550001,seeds:24}).allowed,false);
-  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102560001,seeds:1}).allowed,true);
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102560001,seeds:48}).allowed,false);
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102570001,seeds:1}).allowed,true);
+});
+
+test("Temple expected new distinct keywords uses missing-target denominator, caps without replacement",()=>{
+  assert.equal(expectedNewDistinct(["taunt","reborn","windfury"],[],2),1);
+  assert.equal(expectedNewDistinct(["taunt","reborn","windfury"],["taunt","reborn","windfury"],2),2);
+  assert.equal(expectedNewDistinct(["taunt","reborn","windfury"],["taunt","reborn","windfury"],4),3);
+  assert.equal(expectedNewDistinct(["taunt","reborn","windfury","venomous","divineShield","resilient"],["taunt"],4),0);
+  assert.throws(()=>expectedNewDistinct(["taunt"],["reborn"],2));
 });

@@ -2606,6 +2606,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102550024,
       retirementReason: "temple-zero-gold-activation-rule-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v138-102560001-temple-keyword-growth-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102560001,
+      endSeed: 102560048,
+      retirementReason: "actual-temple-keyword-growth-observation-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

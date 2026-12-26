@@ -1,3 +1,4 @@
+import {advanceHeadlessGameWithEndTurnSourceDiagnostics} from "../lib/game/engine.ts";
 import {S15_V138_ROSTER_VERSION,S15_TEMPLE_KEEPER_ID} from "../lib/game/s15-rotation-v138.ts";
 import {S15_V137_ROSTER_VERSION,S15_CROOKED_BANKER_ID} from "../lib/game/s15-rotation-v137.ts";
 import {S15_V136_ROSTER_VERSION,S15_REVERBER_DRAKE_ID} from "../lib/game/s15-rotation-v136.ts";
@@ -8300,4 +8301,30 @@ test("v138 Temple temporary keywords count in the actual Wave Watcher end-of-tur
   state=gameReducer(state,{type:"END_TURN"});
   const resolved=state.players[0].board.find(c=>c.instanceId===watcher.instanceId)!;
   assert.deepEqual([resolved.attack,resolved.health],[stats[0]+12,stats[1]+9]);
+});
+
+test("Temple keyword receipt tracks actual legal targets and Wave Watcher pulse without changing native game",()=>{
+  let state=eligibleRotationState("s15-BG37_883",S15_V138_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  for(const id of [S15_TEMPLE_KEEPER_ID,"s15-BG37_883","BG35_801"])state=playMinion(buyCopies(state,id),id);
+  const p=state.players[0];p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;state.round=10;
+  for(const c of p.board)for(const [key,marker] of V117_KEYWORDS){c[key]=false;delete c[marker];}
+  const watcher=p.board.find(c=>c.definitionId==="s15-BG37_883")!;
+  watcher.divineShield=true;watcher.reborn=true;watcher.windfury=true;
+  const source=templeSource(state).instanceId,watcherId=watcher.instanceId;
+  state=bankerAllBots(state);
+  const rows:import("../lib/game/engine.ts").AiEndTurnSourceRow[]=[];
+  const observed=advanceHeadlessGameWithEndTurnSourceDiagnostics(state,r=>rows.push(r),true,true);
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.seat==="player-1")!;
+  assert.equal(row.templeKeywords?.length,1);
+  const a=row.templeKeywords![0];assert.equal(a.sourceId,source);assert.equal(a.count,2);
+  assert.deepEqual(a.watcherIds,[watcherId]);assert.equal(a.legalTargets.length,2);
+  assert.ok(!a.legalTargets.some(t=>t.id===source));assert.ok(a.legalTargets.some(t=>t.id===a.targetId));
+  assert.equal(a.targetKeywordsAfter.length-a.targetKeywordsBefore.length,2);
+  const wave=row.events.find(e=>e.mechanic==="buffPerDistinctBonusKeyword"&&e.hostId===watcherId);
+  assert.ok(wave?.visible);assert.ok(wave.retained.some(c=>c.id===watcherId&&c.delta>0));
+  const disabled:import("../lib/game/engine.ts").AiEndTurnSourceRow[]=[];
+  assert.deepEqual(advanceHeadlessGameWithEndTurnSourceDiagnostics(state,r=>disabled.push(r),true),observed);
+  assert.ok(disabled.every(r=>r.templeKeywords===undefined));
 });

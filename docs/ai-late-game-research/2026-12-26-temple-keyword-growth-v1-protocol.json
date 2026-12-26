@@ -1,0 +1,22 @@
+{
+  "id": "frostlamp-v138-temple-keyword-growth-v1",
+  "baseCommit": "493b425214381c1ab80282d8dd9e13f39739ab44",
+  "poolHash": "94c4866a42c4c91c348c03c130ed166a26ffcb3919a8eb7a591b81623d0d2cec",
+  "startSeed": 102560001,
+  "seeds": 48,
+  "lateRound": 9,
+  "maxPhases": 80,
+  "gate": {
+    "minWindows": 12,
+    "minProfiles": 4,
+    "minGames": 8,
+    "minRetainedRecipients": 2,
+    "minExpectedDelta": 0.5,
+    "definition": "R9+ actual Temple activation whose legal different target improves expected new global distinct keyword count by >=0.5 vs actual target; same-turn actual previously visible Wave-type end-turn host positive stat recipients include >=2 physically present initial combat IDs. Independent seat-turn counts. This gates pursuing a fresh candidate, never promotion."
+  },
+  "source": {
+    "lib/game/engine.ts": "257a1038d8aa60af3cce7456995a7691c430399196b8b2ff7921f81214643a78",
+    "scripts/diagnose-ai-temple-keyword-growth.ts": "823a0b82ad7d3305daab51c385f0a7a28ecbe976a48a0161e3341aaf5deb9fb3"
+  },
+  "scope": "No policy intervention or hidden data, exact entire-phase equality, uniform distinct missing keyword expectation is not an alternative replay."
+}

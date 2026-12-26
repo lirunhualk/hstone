@@ -11339,7 +11339,9 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
       offer.shopGoldPriceReduction=Math.min(Number.MAX_SAFE_INTEGER,(offer.shopGoldPriceReduction??0)+repetitions);
   }else if(ability.kind==="grantTemporaryBonusKeywords"){
     const target=player.board.find(c=>c.instanceId===targetInstanceId)!;
+    const finishKeywordTrace=beginTempleKeywordObservation(state,player,source,target,quote.targetInstanceIds!,2*repetitions);
     grantRandomRecruitBonusKeywords(state,target,2*repetitions,true);
+    finishKeywordTrace?.();
   }else{
     // This does not advance the recruit phase, other minions, trinkets or the
     // round-based timer. A ready periodic payoff is repeatable without resetting.
@@ -43223,10 +43225,31 @@ export interface AiEndTurnSourceEvent {
   handAdded:EndTurnSnapshot["hand"];handRemoved:EndTurnSnapshot["hand"];
   stats:number;gold:number;maxGold:number;pendingGold:number;hp:number;tavernStats:number;queued:number;
 }
+/** Optional private diagnostic of actual legal activation, not a policy.
+ * Targets come from the validated action quote. No lookahead or RNG preview. */
+export interface AiTempleKeywordReceipt {
+  sourceId:string;targetId:string;golden:boolean;count:number;
+  boardKeywordsBefore:string[];boardKeywordsAfter:string[];targetKeywordsBefore:string[];targetKeywordsAfter:string[];
+  legalTargets:Array<{id:string;definitionId:string;keywords:string[]}>;
+  watcherIds:string[];
+}
+const aiTempleKeywordTrackers=new WeakMap<GameState,{player:PlayerState;receipts:AiTempleKeywordReceipt[]}>();
+function beginTempleKeywordObservation(state:GameState,player:PlayerState,source:BoardMinionInstance,
+  target:BoardMinionInstance,legalIds:readonly string[],count:number):(()=>void)|undefined{
+  const tracker=aiTempleKeywordTrackers.get(state);
+  if(tracker?.player!==player)return;
+  const keys=(card:BoardMinionInstance)=>S15_RANDOM_BONUS_KEYWORDS.filter(k=>card[k]===true);
+  const visibleBefore=visibleGrowthEngineInputs(player),targetBefore=keys(target);
+  const legalTargets=player.board.filter(c=>legalIds.includes(c.instanceId)).map(c=>({id:c.instanceId,definitionId:c.definitionId,keywords:keys(c)}));
+  return ()=>tracker.receipts.push({sourceId:source.instanceId,targetId:target.instanceId,golden:source.golden,count,
+    boardKeywordsBefore:visibleBefore.keywords,boardKeywordsAfter:visibleGrowthEngineInputs(player).keywords,
+    targetKeywordsBefore:targetBefore,targetKeywordsAfter:keys(target),legalTargets,watcherIds:visibleBefore.watcherIds});
+}
 export interface AiEndTurnSourceRow {
   seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];round:number;
   before:EndTurnSnapshot;after:EndTurnSnapshot;events:AiEndTurnSourceEvent[];
   growth?:GrowthEngineInputs;
+  templeKeywords?:AiTempleKeywordReceipt[];
 }
 const aiEndTurnSourceTrackers=new WeakMap<GameState,{player:PlayerState;events:AiEndTurnSourceEvent[];captureVisibleGrowth:boolean}>();
 function endTurnSnapshot(player:PlayerState):EndTurnSnapshot {
@@ -43261,17 +43284,19 @@ function beginEndTurnSource(state:GameState,player:PlayerState,kind:EndTurnSourc
       [event.stats,event.gold,event.maxGold,event.pendingGold,event.hp,event.tavernStats,event.queued].some(x=>x!==0))tracker.events.push(event);
   };
 }
-export function advanceHeadlessGameWithEndTurnSourceDiagnostics(state:GameState,observe:(row:AiEndTurnSourceRow)=>void,captureVisibleGrowth=false):GameState {
+export function advanceHeadlessGameWithEndTurnSourceDiagnostics(state:GameState,observe:(row:AiEndTurnSourceRow)=>void,captureVisibleGrowth=false,captureTempleKeywords=false):GameState {
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       const beforeRecruit=captureVisibleGrowth?visibleGrowthEngineInputs(player):undefined;
       const sales:VisibleGrowthSale[]=[];
+      const templeKeywords:AiTempleKeywordReceipt[]=[];
       let stop:AiRecruitStopDiagnostic|undefined;
       if(captureVisibleGrowth)aiVisibleGrowthSaleTrackers.set(current,{player,sales});
+      if(captureTempleKeywords)aiTempleKeywordTrackers.set(current,{player,receipts:templeKeywords});
       try{runAiRecruit(current,player,captureVisibleGrowth?row=>{stop=row;}:undefined);}
-      finally{aiVisibleGrowthSaleTrackers.delete(current);}
+      finally{aiVisibleGrowthSaleTrackers.delete(current);aiTempleKeywordTrackers.delete(current);}
       const growth=beforeRecruit&&stop?{before:beforeRecruit,afterActions:visibleGrowthEngineInputs(player),stop,refresh:getTavernRefreshQuote(current,player.id),sales}:undefined;
       const before=endTurnSnapshot(player),events:AiEndTurnSourceEvent[]=[];
       aiEndTurnSourceTrackers.set(current,{player,events,captureVisibleGrowth});
@@ -43282,7 +43307,7 @@ export function advanceHeadlessGameWithEndTurnSourceDiagnostics(state:GameState,
         sum(e=>e.handAdded.length-e.handRemoved.length)!==after.hand.length-before.hand.length||
         (["gold","maxGold","pendingGold","hp","tavernStats","queued"] as const).some(k=>sum(e=>e[k])!==after[k]-before[k]))
         throw Error("unattributed end-turn delta");
-      observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,after,events,...(growth?{growth}:{})});
+      observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,after,events,...(growth?{growth}:{}),...(captureTempleKeywords?{templeKeywords}:{})});
     });
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
