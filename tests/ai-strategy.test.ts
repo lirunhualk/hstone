@@ -1,3 +1,4 @@
+import {addedReceipts as addedCombatReceipts} from "../scripts/diagnose-ai-bonus-keyword-gain-v3.ts";
 import {auditBonusKeywordSites} from "../scripts/audit-s15-bonus-keyword-sites.ts";
 import {auditBonusKeywordSitesStage2} from "../scripts/audit-s15-bonus-keyword-sites-v2.ts";
 import {addedReceipts} from "../scripts/diagnose-ai-bonus-keyword-gain-v2.ts";
@@ -1030,6 +1031,7 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 102710001, 102710048],
       ["consumed", 102720001, 102720032],
       ["consumed", 102730001, 102730016],
+      ["consumed", 102740001, 102740032],
     ],
   );
   assert.deepEqual(
@@ -3915,4 +3917,23 @@ test("stage2 ordered delta retains repeated prior events, rejects missing or new
   assert.throws(()=>addedReceipts([base],[base,{...extra,phase:"combat"}]),/unclassified additional receipt/);
   assert.throws(()=>addedReceipts([base],[base,{...extra,origin:"unverified-route"}]),/unclassified additional receipt/);
   assert.throws(()=>addedReceipts([base,{...base,keyword:"reborn"}],[{...base,keyword:"reborn"},base]),/unclassified additional receipt/);
+});
+
+test("stage3 ordered combat receipt delta preserves prior duplicates and rejects unclassified or invalid writeback evidence",()=>{
+  const prior:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt={seat:"player-1",round:9,phase:"combat",origin:"combat-enchanting",
+    targetId:"original",targetDefinitionId:"BG35_801",sourceId:null,keyword:"divineShield",temporary:false,originalRecipient:true,
+    ghost:false,retentionMultiplier:1,livingBoardSize:3};
+  const rally={...prior,origin:"combat-rally-shield",sourceId:"bodyguard"};
+  const matrix={...prior,origin:"combat-secret-matrix",sourceId:"matrix",retentionMultiplier:0 as const};
+  const spawned={...matrix,origin:"combat-timewarp-reborn-summon",sourceId:"embalmer",keyword:"reborn" as const,originalRecipient:false};
+  const ghost={...rally,ghost:true,retentionMultiplier:0 as const};
+  const apple={...spawned,origin:"combat-deathtouch-apple",sourceId:"trinket"};
+  assert.deepEqual(addedCombatReceipts([prior,prior],[rally,prior,matrix,spawned,prior,ghost,apple]),[rally,matrix,spawned,ghost,apple]);
+  assert.throws(()=>addedCombatReceipts([prior,prior],[rally,prior]),/prior ordered receipt missing/);
+  for(const invalid of [{...rally,origin:"unverified-route"},{...rally,phase:"recruit" as const},{...rally,sourceId:null},
+    {...rally,ghost:true},{...rally,retentionMultiplier:2 as const},{...rally,originalRecipient:false},
+    {...rally,transaction:"heroPower" as const},{...matrix,retentionMultiplier:1 as const},
+    {...matrix,ghost:true},{...spawned,originalRecipient:true},{...apple,retentionMultiplier:1 as const}]){
+    assert.throws(()=>addedCombatReceipts([prior],[prior,invalid]),/unclassified additional receipt/);
+  }
 });

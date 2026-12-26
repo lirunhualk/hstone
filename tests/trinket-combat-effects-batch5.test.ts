@@ -5,6 +5,9 @@ import { getMinionDefinition } from "../lib/game/content.ts";
 import {
   createGame,
   gameReducer,
+  gameTransition,
+  gameTransitionWithBonusKeywordGainDiagnostics,
+  type AiBonusKeywordGainReceipt,
   trinketsForTier,
   type BattleSummary,
   type BoardMinionInstance,
@@ -115,6 +118,17 @@ function fight(state: GameState): { state: GameState; battle: BattleSummary } {
   assert.equal(combat.phase, "combat");
   assert.ok(combat.lastBattle);
   return { state: combat, battle: combat.lastBattle };
+}
+
+function observedFight(state: GameState) {
+  const rows: AiBonusKeywordGainReceipt[]=[];
+  const before=JSON.stringify(state);
+  const action={type:"END_TURN"} as const;
+  const result=gameTransitionWithBonusKeywordGainDiagnostics(state,action,row=>rows.push(row));
+  assert.deepEqual(result,gameTransition(state,action));
+  assert.equal(JSON.stringify(state),before);
+  assert.ok(result.accepted&&result.state.lastBattle);
+  return {state:result.state,battle:result.state.lastBattle,rows};
 }
 
 function passiveWall(
@@ -235,8 +249,14 @@ test("Deathtouch Apple restores Reborn only three times per combat and resets ne
   human.board = [minion("BG25_001", "apple-undead")];
   enemy.board = [passiveWall("apple-wall")];
 
-  let result = fight(state);
+  let result = observedFight(state);
   for (let combatNumber = 1; combatNumber <= 2; combatNumber += 1) {
+    const grants=result.rows.filter(r=>r.origin==="combat-deathtouch-apple");
+    const events=result.battle.events.filter(event=>event.type==="buff"&&event.actorInstanceId===trinketId);
+    assert.deepEqual(grants.map(r=>r.targetId),events.map(e=>e.targetInstanceId));
+    assert.equal(new Set(grants.map(r=>r.targetId)).size,3);
+    assert.ok(grants.every(r=>r.keyword==="reborn"&&r.sourceId===trinketId&&r.phase==="combat"&&
+      r.seat===human.id&&r.originalRecipient===false&&!r.ghost&&r.retentionMultiplier===0));
     assert.equal(
       result.battle.events.filter(
         (event) => event.type === "buff" && event.actorInstanceId === trinketId,
@@ -254,7 +274,7 @@ test("Deathtouch Apple restores Reborn only three times per combat and resets ne
     if (combatNumber === 1) {
       state = gameReducer(result.state, { type: "CONTINUE" });
       assert.equal(state.phase, "recruit");
-      result = fight(state);
+      result = observedFight(state);
     }
   }
 });
@@ -272,7 +292,8 @@ test("Deathtouch Apple ignores a non-Undead that Reborns", () => {
   ];
   enemy.board = [passiveWall("apple-non-undead-wall")];
 
-  const { battle } = fight(state);
+  const { battle,rows } = observedFight(state);
+  assert.equal(rows.filter(r=>r.origin==="combat-deathtouch-apple").length,0);
   assert.equal(
     battle.events.filter(
       (event) => event.type === "buff" && event.actorInstanceId === trinketId,

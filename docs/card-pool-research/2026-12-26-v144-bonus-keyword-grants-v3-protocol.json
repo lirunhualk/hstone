@@ -1,0 +1,22 @@
+{
+  "protocol": "audited-bonus-keyword-grants-v3",
+  "baseCommit": "16185e24f51bc575f0e4a3cbcd90e9c00781d754",
+  "baseTree": "10235af873ef1b7e59d7128d9190f341a2a567d1",
+  "poolHash": "a336ffc31a1fb23bd9a49195f8f90db2f43afdb2c0b1a8283fc0bbeb6bbe4f0b",
+  "startSeed": 102740001,
+  "seeds": 32,
+  "maxPhases": 80,
+  "lateRound": 9,
+  "baselineEngineSha256": "9cbbf054475211e1adb8366a3c25d09b85d8457959b41a0b8704a3ae612d17cd",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "865c3f2ecd06cd0159a027a07fc04c7cc2b3b1780a92274cf39b78462895e63b",
+    "lib/game/s15-bonus-keywords.ts": "df9801c247babc174659905ad4c7bc7fd27dc6acd23db9949232b16a9e043e5e",
+    "scripts/diagnose-ai-bonus-keyword-gain-v1.ts": "031748863586a367aad908225b73f0e523ed11459f3a57bcaeee9c8810afc312",
+    "scripts/diagnose-ai-bonus-keyword-gain-v2.ts": "1bbc0ffbff11346d6a73682b3a5cff23ab5bdf36bf710e9ea3abcdb01133a138",
+    "scripts/diagnose-ai-bonus-keyword-gain-v3.ts": "db38ff020d234c6911dd6237c53da9e556b2315a0481f349c59f8d29c3ec5737",
+    "tests/timewarp-remaining-combat.test.ts": "bac5dfd967adad13a74244144ca6999867ce872f51418604063cb1dd4d6ddfa1",
+    "tests/trinket-combat-effects-batch5.test.ts": "2cdcb038db56fa9204e471316777303a4e83948b027f2205c984a06f90c19212"
+  },
+  "scope": "Four direct combat actual native grant routes, exactly same v144 rule and card pool. Ordered prior receipts and every phase state hash exact. No new abilities, strength, or full trigger coverage claim.",
+  "extras": "Only Matrix, Rally shield, Embalmer post-insert Reborn, Deathtouch Apple; validate owner, source, recipient, phase and native retention. Any truncation or drift fails and retires entire range; no repeated seeds."
+}

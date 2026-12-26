@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { getMinionDefinition } from "../lib/game/content.ts";
-import { createGame, gameReducer, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
+import { createGame, gameReducer, gameTransition, gameTransitionWithBonusKeywordGainDiagnostics, type AiBonusKeywordGainReceipt, getScheduledPairings, getTavernSpellDefinition } from "../lib/game/engine.ts";
 import { normalizePersistedGameState } from "../lib/game/save.ts";
 import type { BattleSummary, BoardMinionInstance, GameState, PlayerState, TavernSpellInstance } from "../lib/game/types.ts";
 
@@ -43,6 +43,16 @@ function setup(seed = 0x9900): GameState {
   return state;
 }
 
+function observedFight(state: GameState) {
+  const rows: AiBonusKeywordGainReceipt[]=[];
+  const before=JSON.stringify(state);
+  const action={type:"END_TURN"} as const;
+  const result=gameTransitionWithBonusKeywordGainDiagnostics(state,action,row=>rows.push(row));
+  assert.deepEqual(result,gameTransition(state,action));
+  assert.equal(JSON.stringify(state),before);
+  assert.ok(result.accepted);
+  return {next:result.state,rows};
+}
 function human(state: GameState): PlayerState { return state.players[0]; }
 function battle(state: GameState): BattleSummary { assert.ok(state.lastBattle); return state.lastBattle; }
 function owned(state: GameState, id: string): BoardMinionInstance {
@@ -97,13 +107,18 @@ for (const golden of [false, true]) {
   test(`Timewarp Bodyguard grants permanent Shield to different other friendlies (${label})`, () => {
     const state = setup();
     human(state).board = [minion("BG34_Giant_068", "bodyguard", { golden, attack: 1, health: 1, taunt: true }), inert("shield-a"), inert("shield-b")];
-    const next = gameReducer(state, { type: "END_TURN" });
+    const {next,rows}=observedFight(state);
     const targets = [owned(next, "shield-a"), owned(next, "shield-b")];
     assert.equal(targets.filter((m) => m.divineShield).length, scale);
     assert.ok(targets.every((m) => !m.temporaryDivineShield));
     const events = battle(next).events.filter((e) => e.type === "buff" && e.actorInstanceId === "bodyguard");
     assert.equal(new Set(events.map((e) => e.targetInstanceId)).size, scale);
     assert.ok(events.every((e) => e.targetInstanceId !== "bodyguard"));
+    const grants=rows.filter(r=>r.origin==="combat-rally-shield");
+    assert.deepEqual(grants.map(r=>r.targetId),events.map(e=>e.targetInstanceId));
+    assert.equal(grants.length,scale);
+    assert.ok(grants.every(r=>r.keyword==="divineShield"&&r.sourceId==="bodyguard"&&r.phase==="combat"&&
+      r.seat===human(state).id&&r.originalRecipient===true&&!r.ghost&&r.retentionMultiplier===1&&!r.temporary));
   });
 
   test(`Timewarp Piper counts real damage at most three times and resets next combat (${label})`, () => {
@@ -151,9 +166,13 @@ for (const golden of [false, true]) {
     human(state).hand = [minion("harvest-golem", "golem", { attack: 0, health: 1, taunt: true })];
     state = gameReducer(state, { type: "PLAY_MINION", handIndex: 0 });
     assert.equal(owned(state, "golem").reborn, true);
-    state = gameReducer(roundTrip(state), { type: "END_TURN" });
+    const {next,rows}=observedFight(roundTrip(state));state=next;
     const summon = battle(state).events.find((e) => e.type === "summon" && e.minion?.definitionId === "damaged-golem-token");
     assert.ok(summon?.minion); assert.equal(summon.minion.reborn, golden);
+    const grants=rows.filter(r=>r.origin==="combat-timewarp-reborn-summon");
+    assert.equal(grants.length,golden?1:0);
+    if(golden)assert.deepEqual(grants.map(r=>[r.targetId,r.sourceId,r.keyword,r.originalRecipient,r.retentionMultiplier,r.phase]),
+      [[summon.minion.instanceId,"embalmer","reborn",false,0,"combat"]]);
     assert.equal(owned(state, "golem").reborn, true, "combat tokens cannot overwrite the original body");
   });
 
@@ -489,3 +508,57 @@ for (const golden of [false, true]) {
     assert.equal(human(next).beastArmyAttackBonus, 4 * scale);
   });
 }
+
+test("stage3 actual Auto-Defense Matrix grants shield exactly once, not the printed initial shield or a combat loss",()=>{
+  const secret="hero-secret-tb_bacon_secrets_07";
+  for(const initialShield of [false,true]){
+    const state=setup();
+    human(state).secretIds=[secret];
+    human(state).board=[inert("matrix-target",{attack:0,health:10,taunt:true,divineShield:initialShield})];
+    const {next,rows}=observedFight(state);
+    const grants=rows.filter(r=>r.origin==="combat-secret-matrix");
+    assert.equal(grants.length,1);
+    assert.deepEqual(grants.map(r=>[r.targetId,r.keyword,r.sourceId,r.originalRecipient,r.retentionMultiplier,r.phase,r.ghost]),
+      [["matrix-target","divineShield",secret,true,0,"combat",false]]);
+    const combat=battle(next);
+    const trigger=combat.events.find(e=>e.type==="trigger"&&e.targetInstanceId==="matrix-target"&&e.message.includes("自动防御矩阵"));
+    assert.ok(trigger?.minion?.divineShield);
+    assert.equal(human(next).secretIds.length,0);
+    assert.equal(owned(next,"matrix-target").divineShield,initialShield,"combat secret is not permanent");
+  }
+});
+
+test("stage3 two Embalmers processing one inserted summon do not duplicate a single Reborn gain",()=>{
+  const state=setup();
+  human(state).board=[
+    minion("BG34_Giant_332","first-embalmer",{attack:0,health:1_000_000}),
+    minion("BG34_Giant_332","second-embalmer",{attack:0,health:1_000_000}),
+    minion("harvest-golem","victim",{attack:0,health:1,taunt:true}),
+  ];
+  const {next,rows}=observedFight(state);
+  const grants=rows.filter(r=>r.origin==="combat-timewarp-reborn-summon");
+  assert.equal(grants.length,1);
+  const token=battle(next).events.find(e=>e.type==="summon"&&e.minion?.definitionId==="damaged-golem-token");
+  assert.ok(token?.minion?.reborn);
+  assert.deepEqual(grants.map(r=>[r.targetId,r.sourceId,r.keyword,r.originalRecipient,r.retentionMultiplier]),
+    [[token.minion.instanceId,"first-embalmer","reborn",false,0]]);
+  assert.equal(owned(next,"first-embalmer").effectCounters?.timewarpSummons,state.round*100+1);
+  assert.equal(owned(next,"second-embalmer").effectCounters?.timewarpSummons,state.round*100+1);
+});
+
+test("stage3 real ghost Bodyguard grants combat Shield without persistent mirror or duplicate receipt",()=>{
+  const state=setup();
+  for(const [index,p] of state.players.entries()){
+    p.alive=index<3;p.health=index<3?10000:0;p.board=index<3?[inert("living-"+index,{attack:1000})]:[];
+    p.heroPowerId=null;p.trinketIds=[];p.secretIds=[];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;
+  ghost.board=[minion("BG34_Giant_068","ghost-bodyguard",{attack:1,health:1,taunt:true}),inert("ghost-ally")];
+  assert.equal(getScheduledPairings(state).find(pair=>pair.isGhost)?.playerBId,ghost.id);
+  const {next,rows}=observedFight(state);
+  const grants=rows.filter(r=>r.origin==="combat-rally-shield");
+  assert.equal(grants.length,1);
+  assert.deepEqual(grants.map(r=>[r.seat,r.sourceId,r.targetId,r.keyword,r.originalRecipient,r.ghost,r.retentionMultiplier]),
+    [[ghost.id,"ghost-bodyguard","ghost-ally","divineShield",true,true,0]]);
+  assert.equal(next.players[3].board.find(c=>c.instanceId==="ghost-ally")?.divineShield,false);
+});

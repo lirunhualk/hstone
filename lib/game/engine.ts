@@ -28600,6 +28600,7 @@ function resolveFriendlyAttackedHeroSecrets(
         continue;
       }
       target.divineShield = true;
+      observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-secret-matrix",0,secret.id);
       removeHeroSecret(owner, secret.id);
       pushBattleEvent(context.events, {
         type: "trigger",
@@ -31662,7 +31663,12 @@ function observeTimewarpCombatSummon(context: CombatContext, ownerId: PlayerId, 
     for (const component of minionEffectSources(watcher)) {
       const mechanic = getMinionDefinition(component.definitionId).timewarp;
       const scale = component.golden ? 2 : 1;
-      if (mechanic === "rebornSummons" && spendTimewarpCombatTurnTrigger(context, ownerId, watcher, "timewarpSummons", scale)) summoned.reborn = true;
+      if (mechanic === "rebornSummons" && spendTimewarpCombatTurnTrigger(context, ownerId, watcher, "timewarpSummons", scale)) {
+        const fresh=summoned.reborn!==true;
+        summoned.reborn=true;
+        // Summon is already inserted into the actual combat board, not a printed keyword.
+        if(fresh)observeCombatBonusKeywordGain(context,ownerId,summoned,"reborn","combat-timewarp-reborn-summon",0,watcher.instanceId);
+      }
       if (mechanic === "growingBeastSummon" && minionHasTribe(summoned, "beast")) {
         growers.push({ watcher, component });
       }
@@ -37294,6 +37300,8 @@ function triggerRallyOnce(
         const owner = persistentCombatOwner(context, ownerId);
         const persistent = owner && context.originalCombatMinionIds[ownerId].has(target.instanceId) ? findCombatWritebackMinion(context, owner, ownerId, target.instanceId) : undefined;
         if (persistent) { persistent.divineShield = true; persistent.temporaryDivineShield = false; }
+        // Native permanent writeback happened at most once; it is not a second gain.
+        observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-rally-shield",persistent?1:0,attacker.instanceId);
         pushBattleEvent(context.events, { type: "buff", actorPlayerId: ownerId, actorInstanceId: attacker.instanceId,
           targetPlayerId: ownerId, targetInstanceId: target.instanceId, minion: cloneMinion(target), retained: !!persistent,
           message: `${attacker.name}的进击使${target.name}永久获得圣盾。` });
@@ -40393,6 +40401,7 @@ function restoreRebornWithDeathtouchApple(
     continue;
   }
   reborn.reborn = true;
+  observeCombatBonusKeywordGain(context,ownerId,reborn,"reborn","combat-deathtouch-apple",0,trinket.id);
   setTrinketCombatCounter(
     context,
     ownerId,
