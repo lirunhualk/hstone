@@ -1,0 +1,121 @@
+{
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v139",
+  "poolHash": "0f4f2c4fe47acba5035aec117eb05aeb6edb7cec265a6ce0a1df5f29873266ee",
+  "range": {
+    "startSeed": 102580001,
+    "seeds": 32
+  },
+  "completed": 32,
+  "phases": 1132,
+  "parity": 1132,
+  "undeadLobbies": 16,
+  "activeGames": 0,
+  "total": {
+    "shop": 53,
+    "hand": 18,
+    "board": 35,
+    "purchases": 6,
+    "pulses": 0,
+    "latePulses": 0,
+    "goldenPulses": 0,
+    "attempts": 0,
+    "actualTokens": 0,
+    "fullBoardPulses": 0,
+    "combatSummons": 0
+  },
+  "perProfile": {
+    "balanced": {
+      "shop": 14,
+      "hand": 0,
+      "board": 2,
+      "purchases": 1,
+      "pulses": 0,
+      "latePulses": 0,
+      "goldenPulses": 0,
+      "attempts": 0,
+      "actualTokens": 0,
+      "fullBoardPulses": 0,
+      "combatSummons": 0
+    },
+    "magnetic": {
+      "shop": 17,
+      "hand": 18,
+      "board": 10,
+      "purchases": 2,
+      "pulses": 0,
+      "latePulses": 0,
+      "goldenPulses": 0,
+      "attempts": 0,
+      "actualTokens": 0,
+      "fullBoardPulses": 0,
+      "combatSummons": 0
+    },
+    "tempo": {
+      "shop": 1,
+      "hand": 0,
+      "board": 17,
+      "purchases": 1,
+      "pulses": 0,
+      "latePulses": 0,
+      "goldenPulses": 0,
+      "attempts": 0,
+      "actualTokens": 0,
+      "fullBoardPulses": 0,
+      "combatSummons": 0
+    },
+    "triple": {
+      "shop": 10,
+      "hand": 0,
+      "board": 4,
+      "purchases": 1,
+      "pulses": 0,
+      "latePulses": 0,
+      "goldenPulses": 0,
+      "attempts": 0,
+      "actualTokens": 0,
+      "fullBoardPulses": 0,
+      "combatSummons": 0
+    },
+    "powerLevel": {
+      "shop": 4,
+      "hand": 0,
+      "board": 2,
+      "purchases": 1,
+      "pulses": 0,
+      "latePulses": 0,
+      "goldenPulses": 0,
+      "attempts": 0,
+      "actualTokens": 0,
+      "fullBoardPulses": 0,
+      "combatSummons": 0
+    },
+    "economy": {
+      "shop": 4,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "pulses": 0,
+      "latePulses": 0,
+      "goldenPulses": 0,
+      "attempts": 0,
+      "actualTokens": 0,
+      "fullBoardPulses": 0,
+      "combatSummons": 0
+    },
+    "deathrattle": {
+      "shop": 3,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "pulses": 0,
+      "latePulses": 0,
+      "goldenPulses": 0,
+      "attempts": 0,
+      "actualTokens": 0,
+      "fullBoardPulses": 0,
+      "combatSummons": 0
+    }
+  },
+  "receipts": [],
+  "scope": "Actual recruit source pulses and immediate physical Skeleton additions; full board is an attempted summon, not an actual token. Combat event count is separate and only if event actor print is explicit. No strength claim."
+}

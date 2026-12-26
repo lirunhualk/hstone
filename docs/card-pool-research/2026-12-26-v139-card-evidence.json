@@ -1,0 +1,194 @@
+{
+  "build": 260747,
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "officialPreview": "https://hearthstone.blizzard.com/en-us/news/24316976",
+  "officialChinesePreview": "https://hs.blizzard.cn/news/24316976/index.html",
+  "scope": "Ordinary solo active Undead. Normal four-star 4/4, Golden 8/8. One/two ordinary 1/1 Skeletons per actual direct targeted spell, cap three actual trigger attempts per turn for either print confirmed XML NUM1/NUM2=3. Full board still attempts and follows existing overflow mechanics. Same turn recruit and combat clone cap; next Recruit resets. Physical generated copies start fresh; natural Triple conservatively retains maximum prior same-turn count, consistent with local once-per-turn anti-reuse convention; not independently server-replay verified. No art binaries committed.",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG37_110": {
+      "enUS": {
+        "artist": "Ivo Campelo da Silva",
+        "attack": 4,
+        "battlegroundsPremiumDbfId": 136592,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 136591,
+        "health": 4,
+        "id": "BG37_110",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Ossifier",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "[x]Whenever you cast a spell\non this, summon a 1/1\nSkeleton. <i>(3 times\nper turn.)</i>",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "artist": "Ivo Campelo da Silva",
+        "attack": 4,
+        "battlegroundsPremiumDbfId": 136592,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 136591,
+        "health": 4,
+        "id": "BG37_110",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "化骨亡灵",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "每当你对本随从施放法术，召唤一个1/1的骷髅<i>（每回合限3次。）</i>",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_1": "3",
+        "TAG_SCRIPT_DATA_NUM_2": "3",
+        "TRIGGER_VISUAL": "1",
+        "HEALTH": "4",
+        "ATK": "4",
+        "CARD_SET": "1453",
+        "CLASS": "1",
+        "CARDRACE": "11",
+        "CARDTYPE": "4",
+        "BACON_TRIPLE_UPGRADE_MINION_ID": "136592",
+        "TECH_LEVEL": "4",
+        "IS_BACON_POOL_MINION": "1",
+        "1": "1",
+        "BACON_SUBSET_UNDEAD": "1"
+      },
+      "art": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG37_110.webp",
+          "httpStatus": 200,
+          "bytes": 10240,
+          "sha256": "6e7d84eb1604ef2d06483906e357e27695a7df52dbaa0eb9d736905723b4682d",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG37_110.webp",
+          "httpStatus": 200,
+          "bytes": 29854,
+          "sha256": "3fa6bc31ae22ff9fcaa3d4aed12ceda042fb6380de9e0d19cab5e326dd6b79b9",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    "BG37_110_G": {
+      "enUS": {
+        "attack": 8,
+        "battlegroundsNormalDbfId": 136591,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 136592,
+        "health": 8,
+        "id": "BG37_110_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Ossifier",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "[x]Whenever you cast a spell\non this, summon two 1/1\nSkeletons. <i>(3 times\nper turn.)</i>",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 8,
+        "battlegroundsNormalDbfId": 136591,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 136592,
+        "health": 8,
+        "id": "BG37_110_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "化骨亡灵",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "每当你对本随从施放法术，召唤两个1/1的骷髅<i>（每回合限3次。）</i>",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_1": "3",
+        "TAG_SCRIPT_DATA_NUM_2": "3",
+        "PREMIUM": "1",
+        "TRIGGER_VISUAL": "1",
+        "HEALTH": "8",
+        "ATK": "8",
+        "CARD_SET": "1453",
+        "CLASS": "1",
+        "CARDRACE": "11",
+        "CARDTYPE": "4",
+        "TECH_LEVEL": "4",
+        "BACON_TRIPLED_BASE_MINION_ID": "136591",
+        "1": "1"
+      },
+      "art": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG37_110_G.webp",
+          "httpStatus": 200,
+          "bytes": 10240,
+          "sha256": "6e7d84eb1604ef2d06483906e357e27695a7df52dbaa0eb9d736905723b4682d",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG37_110_G.webp",
+          "httpStatus": 200,
+          "bytes": 29854,
+          "sha256": "3fa6bc31ae22ff9fcaa3d4aed12ceda042fb6380de9e0d19cab5e326dd6b79b9",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  }
+}

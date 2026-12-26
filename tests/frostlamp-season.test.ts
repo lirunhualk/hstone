@@ -1,3 +1,4 @@
+import {S15_V139_ROSTER_VERSION,S15_OSSIFIER_ID,OSSIFIER_CASTS_COUNTER} from "../lib/game/s15-rotation-v139.ts";
 import {advanceHeadlessGameWithEndTurnSourceDiagnostics} from "../lib/game/engine.ts";
 import {S15_V138_ROSTER_VERSION,S15_TEMPLE_KEEPER_ID} from "../lib/game/s15-rotation-v138.ts";
 import {S15_V137_ROSTER_VERSION,S15_CROOKED_BANKER_ID} from "../lib/game/s15-rotation-v137.ts";
@@ -616,7 +617,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V138_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V139_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -8327,4 +8328,186 @@ test("Temple keyword receipt tracks actual legal targets and Wave Watcher pulse 
   const disabled:import("../lib/game/engine.ts").AiEndTurnSourceRow[]=[];
   assert.deepEqual(advanceHeadlessGameWithEndTurnSourceDiagnostics(state,r=>disabled.push(r),true),observed);
   assert.ok(disabled.every(r=>r.templeKeywords===undefined));
+});
+
+function ossifierState(copies=1):GameState{
+  let state=eligibleRotationState(S15_OSSIFIER_ID,S15_V139_ROSTER_VERSION);
+  const p=state.players[0];p.heroPowerId=null;p.trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=playMinion(buyCopies(state,S15_OSSIFIER_ID,copies),S15_OSSIFIER_ID);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  return state;
+}
+function ossifier(state:GameState){return state.players[0].board.find(c=>c.definitionId===S15_OSSIFIER_ID)!;}
+function ossifierProgress(state:GameState){return ossifier(state).effectCounters?.[OSSIFIER_CASTS_COUNTER]??0;}
+function skeletons139(state:GameState){return state.players[0].board.filter(c=>c.definitionId==="live-skeleton-token");}
+function ossifierArrow(state:GameState,target=ossifier(state).instanceId){return castMissionSpell(state,"tavern-spell-pointy-arrow",target);}
+test("v139 Ossifier normal/Golden fixed print and ordinary Undead pool eligibility",()=>{
+  const d=getMinionDefinition(S15_OSSIFIER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.tribes,d.attack,d.health],
+    ["BG37_110","BG37_110_G","化骨亡灵",4,["undead"],4,4]);
+  const seed=ossifierState().seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V138_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V139_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_OSSIFIER_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.equal(now.pool[S15_OSSIFIER_ID]>0,now.activeTribes.includes("undead"));assert.deepEqual(now.spellPool,old.spellPool);
+    assert.ok(restoreSave(now));assert.ok(restoreSave(old));
+    old.pool[S15_OSSIFIER_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+test("v139 actual targeted Tavern spell produces one/two ordinary Skeletons, cap three actual casts, no fourth",()=>{
+  for(const copies of [1,3]){
+    let state=ossifierState(copies);
+    assert.deepEqual([ossifier(state).attack,ossifier(state).health,ossifier(state).golden],[copies===3?8:4,copies===3?8:4,copies===3]);
+    for(let i=1;i<=4;i++){
+      state=restoreSave(ossifierArrow(state));
+      assert.equal(ossifierProgress(state),Math.min(i,3));
+      assert.equal(skeletons139(state).length,Math.min(i,3)*(copies===3?2:1));
+      assert.ok(skeletons139(state).every(c=>!c.golden&&c.poolCopies===0&&c.attack===1&&c.health===1));
+      assert.match(ossifier(state).description,new RegExp(`本回合剩余${Math.max(0,3-i)}次`));
+    }
+  }
+});
+test("v139 targets only the actual friendly source, non-targeted spells and shop cards do not summon",()=>{
+  let state=ossifierState();state=playMinion(buyCopies(state,"BG35_801"),"BG35_801");
+  const other=state.players[0].board.find(c=>c.definitionId==="BG35_801")!;
+  state=ossifierArrow(state,other.instanceId);assert.equal(ossifierProgress(state),0);
+  state=buyMissionSpell(state,"tavern-spell-tavern-coin");const coin=state.players[0].hand.find(c=>c.definitionId==="tavern-spell-tavern-coin")!;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:coin.instanceId});assert.equal(ossifierProgress(state),0);
+  state=buyMissionSpell(state,"tavern-spell-pointy-arrow");const arrow=state.players[0].hand.find(c=>c.definitionId==="tavern-spell-pointy-arrow")!;
+  assert.equal(gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrow.instanceId,targetInstanceId:"wrong"}),state);
+  state=refreshOnly(state,S15_OSSIFIER_ID,1,6);
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrow.instanceId,targetInstanceId:state.players[0].shop[0].instanceId});
+  assert.equal(ossifierProgress(state),0);assert.equal(skeletons139(state).length,0);
+  assert.equal(state.players[0].shop[0].effectCounters?.[OSSIFIER_CASTS_COUNTER],undefined);
+  assert.ok(ossifier(state));
+});
+test("v139 full board consumes finite trigger on actual failed summon, does not add a body; next recruit refreshes",()=>{
+  let state=ossifierState(3);
+  for(let i=0;i<3;i++)state=ossifierArrow(state);
+  for(const [k,v] of Object.entries(state.pool))if(v>0)state.pool[k]=0;
+  assert.equal(state.players[0].board.length,7);
+  const sold=state.players[0].board.findIndex(c=>c.definitionId==="live-skeleton-token");
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:sold});
+  state=ossifierArrow(state);assert.equal(state.players[0].board.length,6);
+  // Fill using native summons from the Golden source and then add another
+  // independent normal Ossifier which will attempt a summon when full.
+  let s=ossifierState(3);s=playMinion(buyCopies(s,S15_OSSIFIER_ID),S15_OSSIFIER_ID);
+  s=playMinion(buyCopies(s,"BG35_801"),"BG35_801");
+  // Buy the spells before token summoning (a purchase runs normal Triple checking).
+  s=buyMissionSpell(s,"tavern-spell-pointy-arrow");s=buyMissionSpell(s,"tavern-spell-pointy-arrow");
+  const arrows=s.players[0].hand.filter(c=>c.definitionId==="tavern-spell-pointy-arrow");
+  for(const arrow of arrows)s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrow.instanceId,targetInstanceId:ossifier(s).instanceId});
+  assert.equal(s.players[0].board.length,7);
+  const normal=s.players[0].board.find(c=>c.definitionId===S15_OSSIFIER_ID&&!c.golden)!;
+  s=ossifierArrow(s,normal.instanceId);assert.equal(s.players[0].board.length,7);
+  assert.equal(s.players[0].board.find(c=>c.instanceId===normal.instanceId)?.effectCounters?.[OSSIFIER_CASTS_COUNTER],1);
+  const human=s.players[0],enemy=s.players[1];enemy.board=[human.board.pop()!];
+  prepareTravelFight(s,1,1);human.gold=0;
+  s=gameReducer(s,{type:"END_TURN"});s=restoreSave(gameReducer(s,{type:"CONTINUE"}));
+  assert.equal(s.players[0].board.find(c=>c.instanceId===normal.instanceId)?.effectCounters?.[OSSIFIER_CASTS_COUNTER],0);
+  assert.match(s.players[0].board.find(c=>c.instanceId===normal.instanceId)!.description,/本回合剩余3次/);
+});
+test("v139 actual combat rally Blood Gem pulse is capped across the same turn, summoned tokens stay combat-only",()=>{
+  for(const copies of [1,3]){
+    let state=ossifierState(copies);
+    // One genuine summon per remaining slot, then sell to provide combat space.
+    state=ossifierArrow(state);state=ossifierArrow(state);
+    while(skeletons139(state).length)state=gameReducer(state,{type:"SELL_MINION",boardIndex:state.players[0].board.findIndex(c=>c.definitionId==="live-skeleton-token")});
+    state=playMinion(buyCopies(state,"s15-BG20_104"),"s15-BG20_104",0);
+    state=playMinion(buyCopies(state,"BG35_801"),"BG35_801");
+    const human=state.players[0];state.players[1].board=[human.board.pop()!];
+    const bonker=human.board[0],source=ossifier(state);bonker.attack=100;bonker.health=100;source.attack=1;source.health=30;
+    prepareTravelFight(state,1,150);human.gold=0;
+    state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+    const events=state.lastBattle?.events??[];
+    const summoned=events.filter(e=>e.type==="summon"&&e.targetPlayerId===human.id&&e.minion?.definitionId==="live-skeleton-token");
+    assert.equal(summoned.length,copies===3?2:1);
+    assert.ok(summoned.every(e=>!e.minion?.golden));
+    assert.equal(skeletons139(state).length,0);
+    state=restoreSave(gameReducer(state,{type:"CONTINUE"}));assert.equal(ossifierProgress(state),0);
+  }
+});
+test("v139 actual new natural Triple retains current-turn cap and invalid counter rejected",()=>{
+  let state=ossifierState();state=ossifierArrow(state);
+  state=playMinion(buyCopies(state,S15_OSSIFIER_ID,2),S15_OSSIFIER_ID);
+  assert.ok(ossifier(state).golden);assert.equal(ossifierProgress(state),1);
+  for(const bad of [-1,4,1.5,Infinity]){
+    const invalid=structuredClone(state);ossifier(invalid).effectCounters={[OSSIFIER_CASTS_COUNTER]:bad};
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+  const invalid=structuredClone(state);skeletons139(invalid)[0].effectCounters={[OSSIFIER_CASTS_COUNTER]:1};
+  assert.equal(normalizePersistedGameState(invalid),null);
+});
+test("v139 native AI directs actual simple buff into an available Ossifier and creates a real token without extra gold",()=>{
+  let state=ossifierState();state=playMinion(buyCopies(state,"BG35_801"),"BG35_801");
+  state.players[0].board.find(c=>c.definitionId==="BG35_801")!.attack=20;
+  state=buyMissionSpell(state,"tavern-spell-pointy-arrow");
+  const hand=state.players[0].hand;const p=state.players[0];p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  state=bankerAllBots(state);state.players[1].hand=hand;
+  const sourceId=state.players[1].board.find(c=>c.definitionId===S15_OSSIFIER_ID)!.instanceId;
+  const flow:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>flow.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const receipt=flow.find(r=>r.seat==="player-1")?.ossifierPulses?.[0];
+  assert.equal(receipt?.sourceId,sourceId);assert.equal(receipt?.attempts,1);assert.equal(receipt?.summonedIds.length,1);
+  assert.equal(observed.players[1].board.find(c=>c.instanceId===sourceId)?.effectCounters?.[OSSIFIER_CASTS_COUNTER],1);
+  assert.equal(observed.players[1].board.filter(c=>c.definitionId==="live-skeleton-token").length,1);
+  assert.equal(observed.players[1].gold,0);
+});
+
+test("v139 two real failed Skeleton attempts from Golden Ossifier trigger actual Crasher warband growth twice",()=>{
+  let state=ossifierState(3);
+  state=playMinion(buyCopies(state,S15_TOMB_RAIDER_ID),S15_TOMB_RAIDER_ID);
+  state=playMinion(buyCopies(state,"BG35_801"),"BG35_801");
+  for(let i=0;i<3;i++)state=buyMissionSpell(state,"tavern-spell-pointy-arrow");
+  const source=ossifier(state).instanceId;
+  const arrows=state.players[0].hand.filter(c=>c.definitionId==="tavern-spell-pointy-arrow");
+  for(const arrow of arrows.slice(0,2))state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrow.instanceId,targetInstanceId:source});
+  assert.equal(state.players[0].board.length,7);
+  const before=new Map(state.players[0].board.map(c=>[c.instanceId,[c.attack,c.health]] as const));
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrows[2].instanceId,targetInstanceId:source});
+  assert.equal(ossifierProgress(state),3);assert.equal(state.players[0].board.length,7);
+  for(const c of state.players[0].board){
+    const prior=before.get(c.instanceId)!;
+    assert.deepEqual([c.attack,c.health],[prior[0]+6+(c.instanceId===source?4:0),prior[1]+4]);
+  }
+  assert.ok(restoreSave(state));
+});
+test("v139 actual generated Spellcraft and Blood Gem each count one targeted cast and add one Skeleton",()=>{
+  let s:GameState|undefined;
+  const ids=[S15_OSSIFIER_ID,"BG27_002","BG20_100"];
+  for(let seed=0x54a00;seed<0x54b00;seed++){
+    const state=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V139_ROSTER_VERSION);
+    if(ids.every(id=>state.pool[id]>0)){s=state;break;}
+  }
+  assert.ok(s);s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  for(const id of ids)s=playMinion(buyCopies(s,id),id);
+  const spell=s.players[0].hand.find(c=>c.definitionId==="generated-slimy-shield")!,gem=s.players[0].hand.find(c=>c.kind==="bloodGem")!;
+  assert.ok(spell&&gem);const target=ossifier(s).instanceId;
+  s=gameReducer(s,{type:"CAST_SPELLCRAFT",cardInstanceId:spell.instanceId,targetInstanceId:target});
+  assert.equal(ossifierProgress(s),1);
+  s=gameReducer(s,{type:"CAST_BLOOD_GEM",cardInstanceId:gem.instanceId,targetInstanceId:target});
+  assert.equal(ossifierProgress(s),2);assert.equal(skeletons139(s).length,2);assert.ok(restoreSave(s));
+});
+
+test("v139 AI still casts a legal simple spell on full-board Ossifier if actual Crasher overflow is valuable",()=>{
+  let state=ossifierState(3);
+  state=playMinion(buyCopies(state,S15_TOMB_RAIDER_ID),S15_TOMB_RAIDER_ID);
+  state=playMinion(buyCopies(state,"BG35_801"),"BG35_801");
+  for(let i=0;i<3;i++)state=buyMissionSpell(state,"tavern-spell-pointy-arrow");
+  const source=ossifier(state).instanceId,arrows=state.players[0].hand.filter(c=>c.definitionId==="tavern-spell-pointy-arrow");
+  for(const arrow of arrows.slice(0,2))state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:arrow.instanceId,targetInstanceId:source});
+  assert.equal(state.players[0].board.length,7);
+  const p=state.players[0];p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  p.board.find(c=>c.definitionId==="BG35_801")!.attack=80;
+  const hand=p.hand;state=bankerAllBots(state);state.players[1].hand=hand;
+  const before=state.players[1].board.reduce((sum,c)=>sum+c.attack+c.health,0);
+  const flow:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>flow.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(state));
+  assert.deepEqual(flow.find(r=>r.seat==="player-1")?.ossifierPulses,[{sourceId:source,golden:true,used:3,attempts:2,boardBefore:7,summonedIds:[]}]);
+  assert.equal(next.players[1].board.find(c=>c.instanceId===source)?.effectCounters?.[OSSIFIER_CASTS_COUNTER],3);
+  assert.equal(next.players[1].board.length,7);
+  assert.ok(next.players[1].board.reduce((sum,c)=>sum+c.attack+c.health,0)>=before+74);
 });

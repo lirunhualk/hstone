@@ -1,0 +1,71 @@
+{
+  "browser": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "actual_skeleton_counts": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "gold_after": 0,
+      "reload_retains_cap": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "actual_skeleton_counts": [
+        1,
+        2,
+        3,
+        3
+      ],
+      "gold_after": 0,
+      "reload_retains_cap": true,
+      "page_errors": []
+    }
+  ],
+  "browser-temple-regression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 0,
+      "temporary_keywords": [
+        "temporaryReborn",
+        "temporaryResilient"
+      ],
+      "other_target_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 0,
+      "temporary_keywords": [
+        "temporaryReborn",
+        "temporaryResilient"
+      ],
+      "other_target_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    }
+  ],
+  "chromium": "158.0.8127.0",
+  "basePath": "/hstone",
+  "scope": "Synthetic actual native static browser with test art placeholders; real CDN artwork GET separately verified. No Surface FPS claim."
+}
