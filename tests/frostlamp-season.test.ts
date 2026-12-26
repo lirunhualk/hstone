@@ -1,3 +1,4 @@
+import {S15_V157_ROSTER_VERSION,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "../lib/game/s15-rotation-v157.ts";
 import {S15_V156_ROSTER_VERSION,S15_PAIN_PROMOTER_ID} from "../lib/game/s15-rotation-v156.ts";
 import {S15_V155_ROSTER_VERSION} from "../lib/game/s15-rotation-v155.ts";
 import {S15_V154_ROSTER_VERSION,S15_DREAM_INQUISITOR_ID} from "../lib/game/s15-rotation-v154.ts";
@@ -635,7 +636,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V156_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V157_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -10794,4 +10795,192 @@ test("R154 actual low-health Hasty Excavation floor blocks native buy; healthy p
       assert.equal(row.purchases.some(p=>p.instanceId===offer.instanceId),true);
     }
   }
+});
+
+function squirkyFixture(copies=1):GameState{
+  let s=Array.from({length:40},(_,i)=>createGame(0x157+i,undefined,FROSTLAMP_SEASON_ID,S15_V157_ROSTER_VERSION)).find(g=>g.pool[S15_SQUIRKY_ID]>0&&g.pool["BG35_801"]>0&&g.activeTribes.includes("dragon"))!;assert.ok(s);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_SQUIRKY_ID,copies);
+  s=engineerAdd(s,"BG35_801");
+  s.round=10;s.players[0].gold=10;
+  return s;
+}
+function squirkySource(s:GameState){return s.players[0].board.find(c=>c.definitionId===S15_SQUIRKY_ID)!;}
+function firstHeldSpell(s:GameState,id:string){
+  const c=s.players[0].hand.find(c=>c.kind==="tavernSpell"&&c.definitionId===id);
+  assert.ok(c?.kind==="tavernSpell");return c;
+}
+function activateSquirky(s:GameState,targetInstanceId:string,sourceInstanceId=squirkySource(s).instanceId){
+  return gameReducer(s,{type:"ACTIVATE_MINION",sourceInstanceId,targetInstanceId});
+}
+function squirkyCast(s:GameState,spellId:string,targetInstanceId?:string){
+  return gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spellId,...(targetInstanceId?{targetInstanceId}:{})});
+}
+test("v157 Squirky actual print, one new recruit ID, old v156 and fixed spell pools preserved",()=>{
+  const d=getMinionDefinition(S15_SQUIRKY_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.activate],
+    ["BG37_862","BG37_862_G","滑滑",3,4,3,["murloc"],{kind:"improveHeldTavernSpell",cost:0}]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(157,undefined,season,S15_V156_ROSTER_VERSION),now=createGame(157,undefined,season,S15_V157_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_SQUIRKY_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);assert.ok(restoreSave(now));assert.ok(restoreSave(old));
+    old.pool[S15_SQUIRKY_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(squirkyCanImproveSpell(getTavernSpellDefinition("tavern-spell-pointy-arrow")),true);
+  for(const id of ["tavern-spell-tavern-coin","tavern-spell-hasty-excavation","tavern-spell-friendly-bounty","s15-BG36_880"])
+    assert.equal(squirkyCanImproveSpell(getTavernSpellDefinition(id)),false);
+});
+test("v157 Squirky normal and golden enhance only one real held card; actual stat cast, once per round and save",()=>{
+  for(const copies of [1,3]){
+    let s=squirkyFixture(copies);
+    s=buyMissionSpell(s,"tavern-spell-pointy-arrow");s=buyMissionSpell(s,"tavern-spell-pointy-arrow");
+    s=buyMissionSpell(s,"tavern-spell-tavern-coin");
+    const p=s.players[0],source=squirkySource(s),b=p.hand.filter(c=>c.kind==="tavernSpell"&&c.definitionId==="tavern-spell-pointy-arrow");
+    assert.equal(b.length,2);const [first,second]=b,coin=firstHeldSpell(s,"tavern-spell-tavern-coin"),stats=copies===3?6:3;
+    const quote=getMinionActivationQuote(s,p.id,source.instanceId)!;
+    assert.deepEqual(quote.targetInstanceIds,[first.instanceId,second.instanceId]);assert.ok(quote.usable&&quote.affordable);
+    assert.equal(activateSquirky(s,coin.instanceId),s);assert.equal(activateSquirky(s,source.instanceId),s);
+    assert.equal(activateSquirky(s,p.spellShop?.instanceId??"missing"),s);
+    const gold=p.gold,castCount=p.tavernSpellsCastThisTurn,rng=s.rngState,spent=p.goldSpentThisTurn;
+    s=activateSquirky(s,first.instanceId);
+    assert.equal(s.players[0].gold,gold);assert.equal(s.players[0].goldSpentThisTurn,spent);assert.equal(s.rngState,rng);
+    assert.equal(s.players[0].tavernSpellsCastThisTurn,castCount);
+    assert.equal(firstHeldSpell(s,"tavern-spell-pointy-arrow").squirkyStatBonus,stats);
+    assert.equal(s.players[0].hand.find(c=>c.instanceId===second.instanceId)?.kind,"tavernSpell");
+    const unbuffed=s.players[0].hand.find(c=>c.instanceId===second.instanceId);
+    assert.ok(unbuffed?.kind==="tavernSpell"&&unbuffed.squirkyStatBonus===undefined);
+    assert.equal(activateSquirky(s,second.instanceId),s);s=restoreSave(s);assert.equal(activateSquirky(s,second.instanceId),s);
+    const target=s.players[0].board.find(c=>c.definitionId==="BG35_801")!,attack=target.attack,health=target.health;
+    s=squirkyCast(s,first.instanceId,target.instanceId);
+    const updated=s.players[0].board.find(c=>c.instanceId===target.instanceId)!;
+    assert.deepEqual([updated.attack-attack,updated.health-health],[4+stats,stats]);
+    s=squirkyCast(s,second.instanceId,target.instanceId);
+    const after=s.players[0].board.find(c=>c.instanceId===target.instanceId)!;
+    assert.deepEqual([after.attack-updated.attack,after.health-updated.health],[4,0]);
+    assert.equal(s.players[0].tavernSpellAttackBonus,0);assert.equal(s.players[0].tavernSpellHealthBonus,0);
+  }
+});
+test("v157 physical independent Squirkies stack and hand bonus is carried by actual Bloodfin spell copy",()=>{
+  let s=squirkyFixture();
+  s=engineerAdd(s,S15_SQUIRKY_ID);s=engineerAdd(s,S15_BLOODFIN_SCHOLAR_ID);
+  s=buyMissionSpell(s,"tavern-spell-pointy-arrow");const spell=firstHeldSpell(s,"tavern-spell-pointy-arrow"),sources=s.players[0].board.filter(c=>c.definitionId===S15_SQUIRKY_ID);
+  for(const source of sources)s=activateSquirky(s,spell.instanceId,source.instanceId);
+  assert.equal(firstHeldSpell(s,"tavern-spell-pointy-arrow").squirkyStatBonus,6);
+  const scholar=s.players[0].board.find(c=>c.definitionId===S15_BLOODFIN_SCHOLAR_ID)!;
+  const foe=s.players[0].board.find(c=>c.definitionId==="BG35_801")!;
+  s.players[1].board=[foe];s.players[0].board=s.players[0].board.filter(c=>c!==foe);
+  prepareTravelFight(s,1,1);s.round=10;
+  const after=gameReducer(s,{type:"END_TURN"}),updated=after.players[0].board.find(c=>c.instanceId===scholar.instanceId)!;
+  assert.deepEqual([updated.attack-scholar.attack,updated.health-scholar.health],[10,6]);
+  assert.equal(firstHeldSpell(after,"tavern-spell-pointy-arrow").squirkyStatBonus,6);
+  assert.ok(restoreSave(after));
+});
+test("v157 Squirky warband pulses, recurring spell, shop permanent bonus, delayed choice settle with additive stats",()=>{
+  let s=squirkyFixture();
+  s=buyMissionSpell(s,"tavern-spell-azerite-empowerment");let spell=firstHeldSpell(s,"tavern-spell-azerite-empowerment");
+  s=activateSquirky(s,spell.instanceId);
+  const before=s.players[0].board.map(c=>[c.attack,c.health]);
+  s=squirkyCast(s,spell.instanceId);
+  assert.deepEqual(s.players[0].board.map((c,i)=>[c.attack-before[i][0],c.health-before[i][1]]),[[10,10],[10,10]]);
+  s.round++;s=buyMissionSpell(s,S15_ECHOING_ROAR_ID);spell=firstHeldSpell(s,S15_ECHOING_ROAR_ID);
+  s=activateSquirky(s,spell.instanceId);
+  const source=squirkySource(s);
+  s=squirkyCast(s,spell.instanceId,source.instanceId);
+  assert.deepEqual(recurringGrowthStats(squirkySource(s)),{attack:6,health:6});
+  s.round++;s=buyMissionSpell(s,"tavern-spell-staff-of-enrichment");spell=firstHeldSpell(s,"tavern-spell-staff-of-enrichment");
+  s=activateSquirky(s,spell.instanceId);
+  const oldShop=[s.players[0].tavernMinionAttackBonus,s.players[0].tavernMinionHealthBonus];
+  s=squirkyCast(s,spell.instanceId);
+  assert.deepEqual([s.players[0].tavernMinionAttackBonus-oldShop[0],s.players[0].tavernMinionHealthBonus-oldShop[1]],[5,5]);
+  s.round++;s=buyMissionSpell(s,"tavern-spell-time-management");spell=firstHeldSpell(s,"tavern-spell-time-management");
+  s=activateSquirky(s,spell.instanceId);s=squirkyCast(s,spell.instanceId);
+  assert.equal(s.pendingInteraction?.kind,"tavernSpellChoice");
+  assert.equal(s.pendingInteraction.squirkyStatBonus,3);
+  s=restoreSave(s);const pending=s.pendingInteraction!;assert.equal(pending.kind,"tavernSpellChoice");
+  const delayed=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:"timeManagementNextTurn"});
+  assert.deepEqual([delayed.players[0].nextTurnBoardAttackBonus,delayed.players[0].nextTurnBoardHealthBonus,delayed.players[0].nextTurnBoardBuffPulses],[10,10,2]);
+  const now=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:"timeManagementNow"});
+  assert.deepEqual(now.players[0].board.map((c,i)=>[c.attack-s.players[0].board[i].attack,c.health-s.players[0].board[i].health]),[[5,5],[5,5]]);
+});
+test("v157 typed hand activation is authorized to the real physical spell in opaque AI training, not shop/opponent ids",()=>{
+  let s=squirkyFixture();s=buyMissionSpell(s,"tavern-spell-pointy-arrow");s=buyMissionSpell(s,"tavern-spell-tavern-coin");
+  for(const p of s.players)p.isHuman=false;
+  const env=AiTrainingEnvironment.fromHeadlessState(s,0),a=env.legalActions().filter(x=>x.type==="ACTIVATE_MINION");
+  assert.equal(a.length,1);assert.deepEqual(a[0].source,{zone:"board",index:0});
+  assert.deepEqual(a[0].target,{zone:"hand",index:0});
+  assert.doesNotMatch(JSON.stringify(a[0]),/sourceInstanceId|player-|rngState|spellPool/);
+  const result=env.step(a[0].token);assert.ok(result.accepted);
+  assert.equal(firstHeldSpell(env.snapshotForBenchmark(),"tavern-spell-pointy-arrow").squirkyStatBonus,3);
+  assert.ok(!result.legalActions.some(x=>x.type==="ACTIVATE_MINION"));
+});
+test("v157 Squirky actual native AI activates before paying out a held stat spell",()=>{
+  let s=squirkyFixture();s=buyMissionSpell(s,"tavern-spell-pointy-arrow");
+  const h=s.players[0],ai=s.players[1],source=squirkySource(s),foe=h.board.find(c=>c.definitionId==="BG35_801")!;
+  ai.board=[source];h.board=[foe];prepareTravelFight(s,1,1);ai.hand=h.hand;h.hand=[];
+  ai.gold=0;ai.tavernTier=6;ai.heroPowerId=null;ai.trinketIds=[];ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];
+  h.gold=0;h.freeRefreshes=0;
+  s.round=10;for(const p of s.players)p.isHuman=false;
+  const rows:ImportHealthRow[]=[];
+  const result=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r));
+  assert.deepEqual(result,advanceHeadlessGame(s));
+  const row=rows.find(r=>r.seat===ai.id)!;
+  assert.equal(row.activations?.filter(a=>a.sourceId===source.instanceId).length,1);
+  assert.equal(row.activations?.find(a=>a.sourceId===source.instanceId)?.targetDefinitionId,"tavern-spell-pointy-arrow");
+  const grown=row.afterActions.board.find(c=>c.instanceId===source.instanceId)!;
+  assert.equal(grown.stats,row.before.board.find(c=>c.instanceId===source.instanceId)!.stats+10);
+});
+
+test("v157 Squirky rejects forged enhancement fields in old versions, non-stat cards, shop, and invalid amounts",()=>{
+  let s=squirkyFixture();s=buyMissionSpell(s,"tavern-spell-pointy-arrow");s=buyMissionSpell(s,"tavern-spell-tavern-coin");
+  const arrow=firstHeldSpell(s,"tavern-spell-pointy-arrow"),coin=firstHeldSpell(s,"tavern-spell-tavern-coin");
+  s=activateSquirky(s,arrow.instanceId);
+  for(const bad of [-3,0,2,1.5,Number.MAX_SAFE_INTEGER]){
+    const state=structuredClone(s);
+    firstHeldSpell(state,"tavern-spell-pointy-arrow").squirkyStatBonus=bad;
+    assert.equal(normalizePersistedGameState(state),null);
+  }
+  const badCoin=structuredClone(s);firstHeldSpell(badCoin,coin.definitionId).squirkyStatBonus=3;
+  assert.equal(normalizePersistedGameState(badCoin),null);
+  const shop=structuredClone(s);
+  const moved=firstHeldSpell(shop,"tavern-spell-pointy-arrow");
+  shop.players[0].hand=shop.players[0].hand.filter(c=>c.instanceId!==moved.instanceId);
+  shop.players[0].spellShop=moved;assert.equal(normalizePersistedGameState(shop),null);
+  const old=createGame(0x157,undefined,FROSTLAMP_SEASON_ID,S15_V156_ROSTER_VERSION);
+  const oldSpell=structuredClone(moved);old.players[0].hand.push(oldSpell);
+  assert.equal(normalizePersistedGameState(old),null);
+});
+test("v157 Squirky direct temporary bonuses, fixed setting, and multipulse target bonus never leaks to another cast",()=>{
+  let s=squirkyFixture();
+  s=buyMissionSpell(s,"tavern-spell-fleeting-vigor");let spell=firstHeldSpell(s,"tavern-spell-fleeting-vigor");
+  s=activateSquirky(s,spell.instanceId);s=squirkyCast(s,spell.instanceId);
+  assert.deepEqual([s.players[0].nextCombatAttackBonus,s.players[0].nextCombatHealthBonus],[5,4]);
+  s.round++;s=buyMissionSpell(s,S15_PERFECT_VISION_ID);spell=firstHeldSpell(s,S15_PERFECT_VISION_ID);
+  s=activateSquirky(s,spell.instanceId);s=squirkyCast(s,spell.instanceId,squirkySource(s).instanceId);
+  assert.deepEqual([squirkySource(s).attack,squirkySource(s).health],[23,23]);
+  s.round++;s=buyMissionSpell(s,"s15-BG32_337");spell=firstHeldSpell(s,"s15-BG32_337");
+  s=activateSquirky(s,spell.instanceId);
+  const source=squirkySource(s),before=[source.attack,source.health];
+  const keywords=new Set(s.players[0].board.flatMap(c=>[...(c.taunt?["taunt"]:[]),...(c.divineShield?["divineShield"]:[]),...(c.reborn?["reborn"]:[]),...(c.resilient?["resilient"]:[]),...(c.venomous?["venomous"]:[]),...(c.windfury?["windfury"]:[])]));
+  s=squirkyCast(s,spell.instanceId,source.instanceId);
+  assert.deepEqual([squirkySource(s).attack-before[0],squirkySource(s).health-before[1]],[4*(1+keywords.size),4*(1+keywords.size)]);
+  assert.equal(s.players[0].tavernSpellAttackBonus,0);
+});
+
+test("v157 Squirky uses actual reserved leftmost Bloodfin spell, not a larger one-off hand buff",()=>{
+  let s=squirkyFixture();s=engineerAdd(s,S15_BLOODFIN_SCHOLAR_ID);
+  s=buyMissionSpell(s,"tavern-spell-pointy-arrow");s=buyMissionSpell(s,"tavern-spell-azerite-empowerment");
+  const h=s.players[0],ai=s.players[1],source=squirkySource(s),scholar=h.board.find(c=>c.definitionId===S15_BLOODFIN_SCHOLAR_ID)!,foe=h.board.find(c=>c.definitionId==="BG35_801")!;
+  const arrow=firstHeldSpell(s,"tavern-spell-pointy-arrow").instanceId;
+  ai.board=[source,scholar];h.board=[foe];prepareTravelFight(s,1,1);ai.hand=h.hand;h.hand=[];
+  ai.gold=0;ai.tavernTier=6;ai.heroPowerId=null;ai.trinketIds=[];ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];
+  h.gold=0;h.freeRefreshes=0;s.round=10;for(const p of s.players)p.isHuman=false;
+  const rows:ImportHealthRow[]=[];
+  const n=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r));
+  assert.deepEqual(n,advanceHeadlessGame(s));
+  const row=rows.find(r=>r.seat===ai.id)!;
+  assert.equal(row.activations?.find(a=>a.sourceId===source.instanceId)?.targetId,arrow);
+  const copy=row.squirkyCasts?.find(c=>c.kind==="copy");assert.ok(copy);
+  assert.deepEqual([copy.physicalHeldId,copy.bonus],[arrow,3]);
+  assert.ok(n.players[1].hand.some(c=>c.instanceId===arrow&&c.kind==="tavernSpell"&&c.squirkyStatBonus===3));
 });

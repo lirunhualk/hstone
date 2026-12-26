@@ -1,0 +1,690 @@
+{
+  "build": 260747,
+  "officialCN": "https://hs.blizzard.cn/news/24316976/",
+  "officialEN": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "patch": "https://hearthstone.blizzard.com/en-us/news/24323167",
+  "hearthstonejson": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "size": 10035095,
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "attack": 4,
+          "battlegroundsPremiumDbfId": 135480,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 135479,
+          "elite": true,
+          "health": 3,
+          "id": "BG37_862",
+          "isBattlegroundsPoolMinion": true,
+          "name": "Squirky",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "referencedTags": [
+            "BACON_ACTIVATE_TOOLTIP"
+          ],
+          "set": "BATTLEGROUNDS",
+          "targetingArrowText": "Improve a Tavern spell in hand.",
+          "techLevel": 3,
+          "text": "<b>Activate (0):</b> Choose a Tavern spell in your hand that gives stats. It gives an extra +3/+3.",
+          "type": "MINION"
+        },
+        {
+          "attack": 8,
+          "battlegroundsNormalDbfId": 135479,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 135480,
+          "elite": true,
+          "health": 6,
+          "id": "BG37_862_G",
+          "name": "Squirky",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "referencedTags": [
+            "BACON_ACTIVATE_TOOLTIP"
+          ],
+          "set": "BATTLEGROUNDS",
+          "targetingArrowText": "Improve a Tavern spell in hand.",
+          "techLevel": 3,
+          "text": "<b>Activate (0):</b> Choose a Tavern spell in your hand that gives stats. It gives an extra +6/+6.",
+          "type": "MINION"
+        }
+      ]
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "size": 10268119,
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "attack": 4,
+          "battlegroundsPremiumDbfId": 135480,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 135479,
+          "elite": true,
+          "health": 3,
+          "id": "BG37_862",
+          "isBattlegroundsPoolMinion": true,
+          "name": "滑滑",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "referencedTags": [
+            "BACON_ACTIVATE_TOOLTIP"
+          ],
+          "set": "BATTLEGROUNDS",
+          "targetingArrowText": "提升手牌中一张酒馆法术牌的效果。",
+          "techLevel": 3,
+          "text": "<b>发动（0）：</b>选择你手牌中一张使随从获得属性值的酒馆法术牌，使其额外获得+3/+3。",
+          "type": "MINION"
+        },
+        {
+          "attack": 8,
+          "battlegroundsNormalDbfId": 135479,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 135480,
+          "elite": true,
+          "health": 6,
+          "id": "BG37_862_G",
+          "name": "滑滑",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "referencedTags": [
+            "BACON_ACTIVATE_TOOLTIP"
+          ],
+          "set": "BATTLEGROUNDS",
+          "targetingArrowText": "提升手牌中一张酒馆法术牌的效果。",
+          "techLevel": 3,
+          "text": "<b>发动（0）：</b>选择你手牌中一张使随从获得属性值的酒馆法术牌，使其额外获得+6/+6。",
+          "type": "MINION"
+        }
+      ]
+    }
+  },
+  "xml": {
+    "source": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "size": 17364420,
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "script": {
+      "BG37_862": {
+        "2": "3",
+        "3": "3",
+        "1508": "1"
+      },
+      "BG37_862_G": {
+        "2": "6",
+        "3": "6",
+        "1508": "1"
+      }
+    }
+  },
+  "localV156SpellAudit": [
+    {
+      "id": "tavern-spell-new-sprout",
+      "cardId": "BG33_101",
+      "effect": "discoverTierOne",
+      "description": "发现一个等级1的随从。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-enchanted-lasso",
+      "cardId": "BG28_512",
+      "effect": "stealRandomShopMinion",
+      "description": "随机偷取酒馆中的一个随从。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-fortify",
+      "cardId": "BG28_503",
+      "effect": "fortify",
+      "description": "使一个随从获得+3生命值和嘲讽。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-pointy-arrow",
+      "cardId": "EBG_Spell_014",
+      "effect": "pointyArrow",
+      "description": "使一个随从获得+4攻击力。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-recruit-a-trainee",
+      "cardId": "BG28_504",
+      "effect": "recruitTrainee",
+      "description": "随机获取一张等级1的随从牌。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-tavern-coin",
+      "cardId": "BG28_810",
+      "effect": "gainOneGold",
+      "description": "获得1枚铸币。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-tavern-dish-banana",
+      "cardId": "BG28_897",
+      "effect": "tavernDishBanana",
+      "description": "使一个随从获得+2/+2。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-them-apples",
+      "cardId": "BG28_966",
+      "effect": "themApples",
+      "description": "使酒馆中的随从获得+1/+2。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-chefs-choice",
+      "cardId": "BG28_518",
+      "effect": "chefsChoice",
+      "description": "选择一个随从。获取相同类型的另一张随从牌。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-hasty-excavation",
+      "cardId": "BG28_571",
+      "effect": "hastyExcavation",
+      "description": "获得1枚铸币。购买本牌会消耗生命值，而非铸币。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-leaf-through-the-pages",
+      "cardId": "BG28_827",
+      "effect": "freeRefreshes",
+      "description": "获得2次免费的刷新。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-might-of-stormwind",
+      "cardId": "BG35_951",
+      "effect": "mightOfStormwind",
+      "description": "随机使四个友方随从获得+1/+2。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-strike-oil",
+      "cardId": "BG28_805",
+      "effect": "increaseMaxGold",
+      "description": "你的铸币上限提高1枚。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-search-the-past",
+      "cardId": "BG34_330",
+      "effect": "searchThePast",
+      "description": "发现一张你当前等级的随从牌，将其锁入你的手牌1个回合。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-careful-investment",
+      "cardId": "BG28_800",
+      "effect": "carefulInvestment",
+      "description": "下回合获得2枚铸币。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-fleeting-vigor",
+      "cardId": "BG28_519",
+      "effect": "fleetingVigor",
+      "description": "战斗开始时：使你的随从获得+2/+1。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-friendly-bounty",
+      "cardId": "BG33_814",
+      "effect": "friendlyBounty",
+      "description": "随机获取一张你的多数随从的类型的随从牌",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-healthy-bounty",
+      "cardId": "BG33_811",
+      "effect": "healthyBounty",
+      "description": "使四个友方随从获得+4生命值。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-hostile-bounty",
+      "cardId": "BG33_812",
+      "effect": "hostileBounty",
+      "description": "使四个友方随从获得+4攻击力。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-selfish-bounty",
+      "cardId": "BG33_813",
+      "effect": "selfishBounty",
+      "description": "使你最左边的随从获得+6/+6。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-shiny-ring",
+      "cardId": "BG28_168",
+      "effect": "shinyRing",
+      "description": "使你的随从获得+1/+1。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-staff-of-enrichment",
+      "cardId": "BG28_886",
+      "effect": "staffOfEnrichment",
+      "description": "使酒馆中的随从在本局对战中获得+2/+2。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-tricky-trousers",
+      "cardId": "BG28_520",
+      "effect": "trickyTrousers",
+      "description": "使一个随从获得+1/+2和嘲讽。如果它已经拥有嘲讽，则移除。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-wealthy-bounty",
+      "cardId": "BG33_815",
+      "effect": "gainTwoGold",
+      "description": "获得2枚铸币。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-planar-telescope",
+      "cardId": "BG28_521",
+      "effect": "planarTelescope",
+      "description": "发现一个你的多数随从的类型的随从。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-hubris",
+      "cardId": "BG28_884",
+      "effect": "hubris",
+      "description": "如果你在你下一场战斗中获胜，获得3枚铸币。如果平局，获得1枚。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-careful-mutation",
+      "cardId": "BG30_804",
+      "effect": "carefulMutation",
+      "description": "选择一个随从，随机将其变形成为高一级的随从并保留其属性值。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-time-management",
+      "cardId": "BG31_881",
+      "effect": "timeManagement",
+      "description": "抉择：使你的随从获得+2/+2；或者在你的下个回合开始时，使你的随从获得+2/+2，触发两次。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-stacked-avalanche",
+      "cardId": "BG33_899",
+      "effect": "stackedAvalanche",
+      "description": "出售一个友方随从，使你最左边的元素获得其属性值。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-clone-horn",
+      "cardId": "BG28_601",
+      "effect": "cloneHorn",
+      "description": "随机获取一张鱼人牌和一张它的复制。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-slimy-seafood",
+      "cardId": "BG28_606",
+      "effect": "slimySeafood",
+      "description": "随机获取3张塑造法术的法术牌。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-gem-confiscation",
+      "cardId": "BG28_698",
+      "effect": "gemConfiscation",
+      "description": "本牌对一个随从使用2张鲜血宝石，并使其偷取相邻随从的所有鲜血宝石。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-back-to-back",
+      "cardId": "BG35_952",
+      "effect": "backToBack",
+      "description": "使一个随从获得+4/+4。你此后的背靠背使随从额外获得+4/+4。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-deepwater-clan",
+      "cardId": "BG35_149",
+      "effect": "deepwaterClan",
+      "description": "使一个随从获得+2/+2。使你的鱼人获得+2/+2。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-defenders-rites",
+      "cardId": "BG28_825",
+      "effect": "defendersRites",
+      "description": "使一个友方随从获得+6/+6和嘲讽。",
+      "client4254": true
+    },
+    {
+      "id": "s15-tavern-spell-misplaced-tea-set",
+      "cardId": "BG28_888",
+      "effect": "misplacedTeaSet",
+      "description": "使每个类型的各一个友方随从获得+3/+3。",
+      "client4254": true
+    },
+    {
+      "id": "s15-tavern-spell-natural-blessing",
+      "cardId": "BG28_845",
+      "effect": "naturalBlessing",
+      "description": "选择一个随从，使所有该类型的随从获得+2/+2。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-shifting-tide",
+      "cardId": "BG32_815",
+      "effect": "shiftingTide",
+      "description": "使一个随从获得+1/+1，触发两次。如果该随从是纳迦，重复此效果。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-temperature-shift",
+      "cardId": "BG31_819",
+      "effect": "temperatureShift",
+      "description": "获取一张火焰投球手和一张冰雪投球手。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-ride-the-wind",
+      "cardId": "BG34_444",
+      "effect": "rideTheWind",
+      "description": "在本局对战中，在酒馆刷新后，使酒馆中一个随机随从获得+6/+6。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-stir-the-graveyard",
+      "cardId": "BG34_888",
+      "effect": "stirTheGraveyard",
+      "description": "发现一张亡灵牌。如果你在本回合中使用发现的这张牌，则该随从会死亡。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-blazing-inferno",
+      "cardId": "BG35_910",
+      "effect": "blazingInferno",
+      "description": "使一个随从获得+4/+4。（在本回合中，你每使用过一张元素牌都会提升！）",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-arcane-absorption",
+      "cardId": "BG35_911",
+      "effect": "arcaneAbsorption",
+      "description": "使一个友方元素获得酒馆中生命值最高的随从的一半属性值。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-eonars-favor",
+      "cardId": "BG35_912",
+      "effect": "eonarsFavor",
+      "description": "选择一个随从。在本局对战中，使酒馆中该类型的随从获得+3/+3。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-armor-stash",
+      "cardId": "BG28_500",
+      "effect": "armorStash",
+      "description": "将你的护甲值变为5点。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-overpowered",
+      "cardId": "BG28_573",
+      "effect": "overpowered",
+      "description": "战斗开始时：随机将一个敌方随从的生命值变为1。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-corrupted-cupcakes",
+      "cardId": "BG28_607",
+      "effect": "corruptedCupcakes",
+      "description": "选择一个友方恶魔，使其吞食酒馆中的3个随机随从，获得其属性值。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-golden-touch",
+      "cardId": "BG28_830",
+      "effect": "goldenTouch",
+      "description": "随机使酒馆中的一个随从变为金色。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-saloons-finest",
+      "cardId": "BG28_849",
+      "effect": "saloonsFinest",
+      "description": "刷新酒馆，使其中变为酒馆法术牌。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-reserved-corpse",
+      "cardId": "BG28_882",
+      "effect": "reservedCorpse",
+      "description": "发现一张亡语随从牌。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-headhunter",
+      "cardId": "BG28_GIL_836",
+      "effect": "headhunter",
+      "description": "发现一张战吼随从牌。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-nozdormus-progeny",
+      "cardId": "BG34_889",
+      "effect": "nozdormusProgeny",
+      "description": "战斗开始时：使你最左边的随从的攻击力翻倍。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-invoke-the-devourer",
+      "cardId": "EBG_Spell_032",
+      "effect": "invokeTheDevourer",
+      "description": "出售一个友方随从，使一个随机友方随从获得其属性值。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-unmasked-identity",
+      "cardId": "EBG_Spell_037",
+      "effect": "unmaskedIdentity",
+      "description": "发现一个新的英雄技能。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-queens-command",
+      "cardId": "BG35_922",
+      "effect": "queensCommand",
+      "description": "使你的随从获得+2/+2。使你的所有纳迦额外获得+2/+2。",
+      "client4254": true
+    },
+    {
+      "id": "s15-tavern-spell-sanctify",
+      "cardId": "BG33_817",
+      "effect": "sanctify",
+      "description": "使你具有圣盾的随从获得+4/+2。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-wave-of-gold",
+      "cardId": "BG34_990",
+      "effect": "waveOfGold",
+      "description": "使你的随从获得+3/+2。使你的金色随从额外获得+3/+2。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-azerite-empowerment",
+      "cardId": "BG28_169",
+      "effect": "azeriteEmpowerment",
+      "description": "使你的随从获得+2/+2，触发两次。",
+      "client4254": true
+    },
+    {
+      "id": "s15-tavern-spell-perfect-vision",
+      "cardId": "BG28_838",
+      "effect": "perfectVision",
+      "description": "将一个随从的属性值变为20/20。",
+      "client4254": true
+    },
+    {
+      "id": "tavern-spell-knockoff-wisdomball",
+      "cardId": "BG30_802",
+      "effect": "knockoffWisdomball",
+      "description": "你的下2次刷新均为有用的刷新！（还剩2次！）",
+      "client4254": false
+    },
+    {
+      "id": "s15-tavern-spell-eyes-of-earth-mother",
+      "cardId": "EBG_Spell_017",
+      "effect": "eyesOfTheEarthMother",
+      "description": "选择一个等级4或以下的友方随从，将其变为金色。",
+      "client4254": false
+    },
+    {
+      "id": "tavern-spell-lost-staff-of-hamuul",
+      "cardId": "EBG_Spell_038",
+      "effect": "lostStaffOfHamuul",
+      "description": "选择一个随从。刷新酒馆，使其中的牌变为该类型的随从。",
+      "client4254": false
+    },
+    {
+      "id": "frostlamp-kindling",
+      "cardId": "frostlamp-kindling",
+      "effect": "frostlampKindling",
+      "description": "使一个友方随从获得+2/+2。",
+      "client4254": false
+    },
+    {
+      "id": "s15-BG37_320",
+      "cardId": "BG37_320",
+      "effect": "goldrinnBlessing",
+      "description": "在本局对战中，你的野兽拥有+2/+2（无论它们在哪）。",
+      "client4254": true
+    },
+    {
+      "id": "s15-BG37_900",
+      "cardId": "BG37_900",
+      "effect": "unholyRitual",
+      "description": "使一个亡灵获得“亡语：召唤一个1/1的骷髅。”",
+      "client4254": false
+    },
+    {
+      "id": "s15-BG36_624",
+      "cardId": "BG36_624",
+      "effect": "repairJob",
+      "description": "使一个随从获得+4/+8。",
+      "client4254": true
+    },
+    {
+      "id": "s15-BG32_337",
+      "cardId": "BG32_337",
+      "effect": "seafoodStew",
+      "description": "使一个随从获得+1/+1。你的战队中每有一个不同的额外关键词，重复一次。",
+      "client4254": true
+    },
+    {
+      "id": "s15-BG36_880",
+      "cardId": "BG36_880",
+      "effect": "methodicalMadness",
+      "description": "选择一个友方恶魔，使其吞食酒馆中的2个随机随从并获得其属性值和额外关键词。",
+      "client4254": false
+    },
+    {
+      "id": "s15-BG36_884",
+      "cardId": "BG36_884",
+      "effect": "weaponsForge",
+      "description": "获取3张尖利箭矢。",
+      "client4254": false
+    },
+    {
+      "id": "s15-BG37_891",
+      "cardId": "BG37_891",
+      "effect": "invocationEarth",
+      "description": "使一个随从获得+3/+3。如果该随从是元素，还会使其获得直到下回合的嘲讽。",
+      "client4254": true
+    },
+    {
+      "id": "s15-BG37_890",
+      "cardId": "BG37_890",
+      "effect": "invocationWater",
+      "description": "使一个随从获得+6/+6。如果该随从是元素，还会使其获得直到下回合的圣盾。",
+      "client4254": true
+    },
+    {
+      "id": "s15-BG37_892",
+      "cardId": "BG37_892",
+      "effect": "invocationFire",
+      "description": "使一个随从获得+4/+4。如果该随从是元素，还会使其获得直到下回合的复生。",
+      "client4254": true
+    },
+    {
+      "id": "s15-BG37_893",
+      "cardId": "BG37_893",
+      "effect": "invocationAir",
+      "description": "使一个随从获得+5/+5。如果该随从是元素，还会使其获得直到下回合的风怒。",
+      "client4254": true
+    },
+    {
+      "id": "s15-BG37_894",
+      "cardId": "BG37_894",
+      "effect": "commandTheElements",
+      "description": "获取全部4张元素祈咒。",
+      "client4254": false
+    },
+    {
+      "id": "s15-BG28_814",
+      "cardId": "BG28_814",
+      "effect": "echoingRoar",
+      "description": "使一个友方随从获得“在你的回合结束时，获得+3/+3。”",
+      "client4254": true
+    },
+    {
+      "id": "s15-BG37_311",
+      "cardId": "BG37_311",
+      "effect": "dragonstorm",
+      "description": "使你的龙获得“在你的回合结束时，获得+2/+2。”",
+      "client4254": true
+    }
+  ],
+  "limitations": "4254 is an inferred stat-modifier marker, cross checked by printed payloads; no live Hearthstone targeting replay. Old mixed pool uses actual local effects and explicit local Kindling. Methodical Madness, Butchering, Blood Gem Barrage lack 4254 and are excluded for this card.",
+  "strategyCorroboration": {
+    "guide": "https://bg-lab.jp/en/decks/bloodfin-scholar",
+    "version": "Season 15, latest update banner patch 37.2.2 Dec 11",
+    "finding": "Keep the actual leftmost held stat spell, improve with Squirky, Bloodfin casts copies while original remains; Drakkari adds end-of-turn triggers. This is public text strategy, not a video or win-rate proof.",
+    "unverifiedAnecdote": "https://www.reddit.com/r/BobsTavern/comments/1yec3yo/i_won_but_wait_i_didnt/ reports Nobundo last-cast copy returns plain spell; no direct replay, consistent with preserving local definition-only last-cast copies and physical held copies separately.",
+    "bilibili": "Search for current S15 滑滑/血鳍学者 returned older videos and generic S15 fish content; no independently verified direct timing/action evidence."
+  },
+  "actualArtwork": {
+    "normal": {
+      "url": "https://art.hearthstonejson.com/v1/512x/BG37_862.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 31003
+    },
+    "golden": {
+      "url": "https://art.hearthstonejson.com/v1/512x/BG37_862_G.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "bytes": 31003
+    },
+    "noImageBinariesStored": true
+  }
+}

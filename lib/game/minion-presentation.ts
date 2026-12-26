@@ -90,6 +90,7 @@ export function minionActivationEffectLabel(ability: ActivationAbility): string 
     case "castUnholyRitual": return "对所选另一个亡灵施放邪恶仪式";
     case "destroyUndeadForGold": return "消灭所选另一个亡灵以获得铸币";
     case "stealHighestAttackMinions": return "偷取酒馆攻击力最高的随从（普通1张、金色2张）";
+    case "improveHeldTavernSpell": return "强化所选手牌酒馆法术（普通+3/+3，金色+6/+6）";
   }
 }
 export function minionActivationRefreshText(ability: ActivationAbility): string {

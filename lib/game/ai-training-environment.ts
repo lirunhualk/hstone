@@ -513,12 +513,14 @@ function recruitCandidates(state: GameState): CandidateAction[] {
     if(quote.targetInstanceIds===undefined)candidates.push(candidate(
       {type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId},{source,cost},
     ));
-    else player.board.forEach((target,targetIndex)=>{
-      if(quote.targetInstanceIds!.includes(target.instanceId))candidates.push(candidate(
-        {type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId,targetInstanceId:target.instanceId},
-        {source,target:reference("board",targetIndex),cost},
-      ));
-    });
+    else {
+      for(const zone of ["board","hand"] as const)player[zone].forEach((target,targetIndex)=>{
+        if(quote.targetInstanceIds!.includes(target.instanceId))candidates.push(candidate(
+          {type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId,targetInstanceId:target.instanceId},
+          {source,target:reference(zone,targetIndex),cost},
+        ));
+      });
+    }
   });
   const heroPowerQuote = getHeroPowerActivationQuote(
     state,

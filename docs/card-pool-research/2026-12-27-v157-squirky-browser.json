@@ -1,0 +1,66 @@
+[
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "golden": false,
+    "noticeableBonus": 3,
+    "heldTargetButtons": 2,
+    "goldSpent": 0,
+    "reloadUsedAndSettled": true,
+    "actualAttackAndHealthGain": [
+      7,
+      3
+    ],
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "golden": false,
+    "noticeableBonus": 3,
+    "heldTargetButtons": 2,
+    "goldSpent": 0,
+    "reloadUsedAndSettled": true,
+    "actualAttackAndHealthGain": [
+      7,
+      3
+    ],
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "golden": true,
+    "noticeableBonus": 6,
+    "heldTargetButtons": 2,
+    "goldSpent": 0,
+    "reloadUsedAndSettled": true,
+    "actualAttackAndHealthGain": [
+      10,
+      6
+    ],
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "golden": true,
+    "noticeableBonus": 6,
+    "heldTargetButtons": 2,
+    "goldSpent": 0,
+    "reloadUsedAndSettled": true,
+    "actualAttackAndHealthGain": [
+      10,
+      6
+    ],
+    "pageErrors": []
+  }
+]

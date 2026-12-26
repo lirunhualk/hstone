@@ -1,10 +1,11 @@
+import {hasV157Rules} from "./s15-rotation-v157.ts";
 import type { MinionDefinition } from "./types.ts";
 
 /** S15 build 260747: the player's actual damage history is versioned from new-game start. */
 export const S15_V156_ROSTER_VERSION = "battlegrounds-36.0.3-247416-s15-mix-v156";
 export const S15_PAIN_PROMOTER_ID = "s15-BG37_007";
 export function hasV156Rules(version: unknown): boolean {
-  return version === S15_V156_ROSTER_VERSION;
+  return version === S15_V156_ROSTER_VERSION || hasV157Rules(version);
 }
 export const S15_V156_ADDITIONS = Object.freeze<readonly MinionDefinition[]>([
   {

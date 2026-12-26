@@ -2963,6 +2963,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102910048,
       retirementReason: "frozen-native-health-resource-diagnostic-only-no-policy-candidate",
     }),
+    Object.freeze({
+      id: "frostlamp-v157-102920001-squirky-native-smoke-consumed",
+      disposition: "consumed",
+      startSeed: 102920001,
+      endSeed: 102920032,
+      retirementReason: "frozen-actual-new-card-rule-smoke-no-ai-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v156-102921001-squirky-compatibility-consumed",
+      disposition: "consumed",
+      startSeed: 102921001,
+      endSeed: 102921008,
+      retirementReason: "exact-prior-v156-compatibility",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

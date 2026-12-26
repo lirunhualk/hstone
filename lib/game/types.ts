@@ -1334,7 +1334,8 @@ export interface MinionDefinition {
     | { kind: "grantTemporaryBonusKeywords"; cost:0; refreshAfterPlayedTribe?:never }
     | { kind:"castUnholyRitual"; cost:1; refreshAfterPlayedTribe?:never }
     | { kind:"destroyUndeadForGold"; cost:0; refreshAfterPlayedTribe?:never }
-    | { kind:"stealHighestAttackMinions"; cost:2; refreshAfterPlayedTribe?:never };
+    | { kind:"stealHighestAttackMinions"; cost:2; refreshAfterPlayedTribe?:never }
+    | { kind:"improveHeldTavernSpell"; cost:0; refreshAfterPlayedTribe?:never };
   battlecry?: readonly MinionEffect[];
   interactiveBattlecry?: InteractiveBattlecry;
   deathrattle?: readonly MinionEffect[];
@@ -1836,6 +1837,8 @@ export interface TavernSpellDefinition {
 }
 
 export interface TavernSpellInstance {
+  /** Owning physical hand card: extra attack and health per printed stat grant. */
+  squirkyStatBonus?: number;
   /** Shop-instance price reduction; printed spell cost remains unchanged. */
   shopPriceReduction?: number;
   /** Gold-only reduction attached to the current Tavern offer. */
@@ -2433,6 +2436,7 @@ export interface PendingTavernSpellChoiceInteraction
   extends PendingInteractionBase {
   kind: "tavernSpellChoice";
   definitionId: string;
+  squirkyStatBonus?: number;
   optionIds: TavernSpellChoiceId[];
 }
 

@@ -157,6 +157,7 @@ export interface AiTrainingSpellcraftObservation {
 }
 
 export interface AiTrainingTavernSpellObservation {
+  squirkyStatBonus?: number;
   shopPriceReduction?: number;
   shopGoldPriceReduction?: number;
   kind: "tavernSpell";
@@ -225,6 +226,7 @@ export type AiTrainingDiscoverDestinationObservation =
  * with controlled-player zone references; content definition IDs remain.
  */
 export interface AiTrainingPendingInteractionObservation {
+  squirkyStatBonus?: number;
   kind: PendingInteraction["kind"];
   source: AiTrainingCardReference | null;
   optionReferences: Array<AiTrainingCardReference | null>;
@@ -586,6 +588,7 @@ function observeTavernSpell(
 ): AiTrainingTavernSpellObservation {
   return {
     kind: spell.kind,
+    ...(spell.squirkyStatBonus===undefined?{}:{squirkyStatBonus:spell.squirkyStatBonus}),
     ...(spell.shopPriceReduction===undefined?{}:{shopPriceReduction:spell.shopPriceReduction}),
     ...(spell.shopGoldPriceReduction===undefined?{}:{shopGoldPriceReduction:spell.shopGoldPriceReduction}),
     definitionId: spell.definitionId,
@@ -849,6 +852,7 @@ function observePendingInteraction(
       observation.completionSource = interaction.completionSource ?? null;
       return observation;
     case "tavernSpellChoice":
+      if(interaction.squirkyStatBonus!==undefined)observation.squirkyStatBonus=interaction.squirkyStatBonus;
       observation.definitionId = interaction.definitionId;
       observation.optionIds = [...interaction.optionIds];
       return observation;

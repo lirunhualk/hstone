@@ -1,0 +1,38 @@
+{
+  "protocol": "v157-squirky-native-held-spell-v1",
+  "baseCommit": "96147e20811bb076e1f2d74f79d3f140673fa016",
+  "range": {
+    "startSeed": 102920001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102921001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "poolHash": "e7b710b30a4e948293d93aa5885cf1374de7182c6bdeb501d801214f1ceaebe6",
+  "baselinePoolHash": "f021220ebd2d952fda1989412008f4454b60ace740bd245e37186befdb921db2",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "8de98b33f2763ab9a17c8bf6b2a22e8cc1b340a807250db2dafb4ff09fc0f27e",
+    "lib/game/engine.ts": "03845f34410880c5b85c50512e5507a84ba3e260aa92a108b3335c44f9bbca88",
+    "lib/game/types.ts": "5b787da859c43e451283e211782d7222637cad05c967d1b314e98a6e72be49cc",
+    "lib/game/save.ts": "10282b8f5012fdf1e3ed3286a77c01627ab86f8e700c81198a0479ae38c307ca",
+    "lib/game/s15-rotation-v156.ts": "986a0ea8dd81a43b4457c87d4c6651318940392f64cb1049a2ce19fcd4570878",
+    "lib/game/s15-rotation-v157.ts": "6c28fee0d8dded6be2cc60d6a42b403b30cd9d1695e6673beabd63855f796567",
+    "lib/game/ai-training.ts": "3ce46a18e4da6b4b7b6ca2b11907a546d58c4e22c61ed616faaf81535bfc7bef",
+    "lib/game/ai-training-environment.ts": "f6c5e820821f2559e0f40f27fa155e03939b9ebd15f7ab1491f27c2886a98fdd",
+    "lib/game/minion-presentation.ts": "cc6fe5ef2d69aec6332cc4318d170569f9c680a1741c8086c255db87112d7f57",
+    "app/GameClient.tsx": "ef91257a2786ec70797d14dc6b5c60e413e7e80f0eb4b18a4ab40806b2ff4475",
+    "scripts/smoke-s15-v157.ts": "3279236b33b4bb3c866aaf86bb7b39bcac49a2508e02650113d66dffced7b9a6",
+    "scripts/ai-seed-ledger.ts": "129248a12b1882f4a15a36f33ac1d4b6f694a89f1ddeff5a0a21c57f68dcda15",
+    "tests/frostlamp-season.test.ts": "1df73464e2df429c98f8b5a7c88a8a552f80e6f609c1f77968a7bab17776bdf8"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "9671a627a2940431478865a2fddb9091875a0278d301e1ca65619cdd5f4a08d3",
+    "lib/game/engine.ts": "bb9e4ba6a299e9ff8163dafd542c6230260f902eef212ecbf9cde5a6d8ae111c",
+    "lib/game/save.ts": "378e5343fbbbeafb9e67dceca3834e70839cbc3628db82c113b2c5719e668d00",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "d5afaa4ba0702c1df9b1c0ffcb623ac09ecc7d6d741ed26f39e1c69e2d11468d"
+  },
+  "gate": "32 complete native current-pool natural games, identical observer vs plain state per phase, real source/target/bonus/cast receipts and save round-trip; 8 separate old v156 games exact deployed source phase parity. No cross-pool strength claim, no seed replay. At least one actual formal new-card activation and cast; otherwise no deployment until independent evidence."
+}

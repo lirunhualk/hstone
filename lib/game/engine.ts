@@ -1,3 +1,4 @@
+import {hasV157Rules,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "./s15-rotation-v157.ts";
 import { hasV156Rules, S15_PAIN_PROMOTER_ID } from "./s15-rotation-v156.ts";
 import { hasV154Rules, S15_DREAM_INQUISITOR_ID } from "./s15-rotation-v154.ts";
 import { hasV153Rules } from "./s15-rotation-v153.ts";
@@ -8563,7 +8564,13 @@ export interface AiFixedBattlecrySpellReceipt {
   sourceId:string;sourceDefinitionId:string;targetId:string;targetDefinitionId:string;
   definitionId:string;actualCasts:number;attackGrowth:number;healthGrowth:number;
 }
+export interface AiSquirkyCastReceipt {
+  physicalHeldId:string; definitionId:string; bonus:number; kind:"hand"|"copy";
+  historyBefore:number; historyAfter:number;
+}
+
 export interface AiMinionActivationReceipt {
+  squirky?:{before:number;after:number};
   sourceId:string;sourceDefinitionId:string;targetId:string|null;targetDefinitionId:string|null;
   goldCost:number;sourceGolden:boolean;handAddedDefinitionIds:string[];
   targetStatsBefore:number|null;targetStatsAfter:number|null;
@@ -8633,6 +8640,7 @@ export interface AiDreamAcquisitionState {
   liveRewinderIds:string[];heldRewinderIds:string[];dreamBoardIds:string[];dreamHandIds:string[];dreamShopIds:string[];
 }
 type AiRecruitFlowTracker = {
+  squirkyCasts?:AiSquirkyCastReceipt[];
   healthWindows?:AiHealthResourceWindow[];
   healthPayments?:AiHealthPaymentReceipt[];
   dreamAcquisition?:AiDreamAcquisitionDecision[];
@@ -11698,11 +11706,14 @@ export function getMinionActivationQuote(state:GameState,playerId:PlayerId,sourc
   if(ability.kind==="castUnholyRitual"&&(state.contentVersion !== S15_V141_ROSTER_VERSION && (state.contentVersion !== S15_V142_ROSTER_VERSION && !hasV143Rules(state.contentVersion))))return null;
   if(ability.kind==="destroyUndeadForGold"&&(state.contentVersion !== S15_V142_ROSTER_VERSION && !hasV143Rules(state.contentVersion)))return null;
   if(ability.kind==="stealHighestAttackMinions"&&!hasV145Rules(state.contentVersion))return null;
+  if(ability.kind==="improveHeldTavernSpell"&&!hasV157Rules(state.contentVersion))return null;
   const unavailableReason=ability.kind==="stealHighestAttackMinions"
     ?player.hand.length>=MAX_HAND_SIZE?"hand-full" as const:player.shop.length===0?"empty-tavern" as const:undefined
     :undefined;
   const usedThisTurn=effectCounter(source,S15_ACTIVATION_USED_ROUND_COUNTER,0)===state.round;
-  const targets=ability.kind==="triggerEndOfTurn"
+  const targets=ability.kind==="improveHeldTavernSpell"
+    ?player.hand.filter((c):c is TavernSpellInstance=>c.kind==="tavernSpell"&&squirkyCanImproveSpell(getTavernSpellDefinition(c.definitionId))).map(c=>c.instanceId)
+    :ability.kind==="triggerEndOfTurn"
     ?player.board.filter(c=>c.instanceId!==sourceInstanceId&&manuallyTriggerableEndOfTurn(c)).map(c=>c.instanceId):ability.kind==="grantTemporaryBonusKeywords"
       ?player.board.filter(c=>c.instanceId!==sourceInstanceId&&c.health>0).map(c=>c.instanceId):(ability.kind==="castUnholyRitual"||ability.kind==="destroyUndeadForGold")
         ?player.board.filter(c=>c.instanceId!==sourceInstanceId&&c.health>0&&minionHasTribe(c,"undead")).map(c=>c.instanceId):undefined;
@@ -11751,8 +11762,12 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
   const targetStatsBefore=targetBefore?targetBefore.attack+targetBefore.health:null;
   const ritualBefore=tracker&&ability.kind==="castUnholyRitual"?new Set(
     (targetBefore?.learnedDeathrattles??[]).filter(r=>r.definitionId===S15_UNHOLY_RITUAL_DEATHRATTLE_ID).map(r=>r.sourceInstanceId)):undefined;
-  const targetDefinitionBefore=targetBefore?.definitionId??null;
+  const targetDefinitionBefore=targetBefore?.definitionId??(ability.kind==="improveHeldTavernSpell"?player.hand.find(c=>c.instanceId===targetInstanceId)?.definitionId:null)??null;
   const sourceDefinitionBefore=source.definitionId,sourceGoldenBefore=source.golden;
+  const squirkyBefore=tracker&&ability.kind==="improveHeldTavernSpell"
+    ?player.hand.find((c):c is TavernSpellInstance=>c.kind==="tavernSpell"&&c.instanceId===targetInstanceId):undefined;
+  const squirkyBeforeBonus=squirkyBefore?.squirkyStatBonus??0;
+
   const beforeHand=tracker?new Set(player.hand.map(c=>c.instanceId)):null;
   let skulkerGoldGained:number|undefined;
   const decoySteals=tracker&&ability.kind==="stealHighestAttackMinions"?[] as NonNullable<AiMinionActivationReceipt["decoySteals"]>:undefined;
@@ -11762,6 +11777,10 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
   if(!spendGold(state,player,quote.cost,"activation"))throw Error("validated minion activation budget drift");
   if(ability.kind==="castDragonstorm"){
     for(let i=0;i<repetitions;i++)resolveTriggeredRecruitTavernSpell(state,player,S15_DRAGONSTORM_ID);
+  }else if(ability.kind==="improveHeldTavernSpell"){
+    const held=player.hand.find((c):c is TavernSpellInstance=>c.kind==="tavernSpell"&&c.instanceId===targetInstanceId);
+    if(!held)throw Error("validated held spell disappeared");
+    held.squirkyStatBonus=Math.min(Number.MAX_SAFE_INTEGER-Number.MAX_SAFE_INTEGER%3,(held.squirkyStatBonus??0)+3*repetitions);
   }else if(ability.kind==="stealHighestAttackMinions"){
     stealHighestAttackMinions(state,player,repetitions,decoySteals);
   }else if(ability.kind==="discountCurrentTavern"){
@@ -11806,6 +11825,7 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
       targetId:targetInstanceId??null,targetDefinitionId:targetDefinitionBefore,goldCost:quote.cost,sourceGolden:sourceGoldenBefore,
       handAddedDefinitionIds:player.hand.filter(c=>!beforeHand.has(c.instanceId)).map(c=>c.definitionId),
       targetStatsBefore,targetStatsAfter:targetAfter?targetAfter.attack+targetAfter.health:null,
+      ...(squirkyBefore?{squirky:{before:squirkyBeforeBonus,after:squirkyBefore.squirkyStatBonus??0}}:{}),
       ...(decoySteals?{decoySteals}:{}),
       ...(skulkerGoldGained!==undefined&&beforeDestroyBoard?{destroyedId:targetInstanceId!,goldGained:skulkerGoldGained,goldBefore:goldBeforeDestroy,goldAfter:player.gold,
         boardAddedIds:player.board.filter(c=>!beforeDestroyBoard.has(c.instanceId)).map(c=>c.instanceId)}:{}),
@@ -12048,7 +12068,7 @@ function aiMinionActivationPlan(state:GameState,player:PlayerState,onlyDragonsto
       return score>0?[{source,quote,score,efficiency:score/Math.max(1,quote.cost),dragons:0}]:[];
     }
     if(quote.targetInstanceIds!==undefined){
-      if(onlyDragonstorm||source.definitionId===S15_TEMPLE_KEEPER_ID)return [];
+      if(onlyDragonstorm||source.definitionId===S15_TEMPLE_KEEPER_ID||source.definitionId===S15_SQUIRKY_ID)return [];
       return player.board.filter(c=>quote.targetInstanceIds!.includes(c.instanceId)).flatMap(target=>{
         const score=source.definitionId===S15_SCARETAKER_ID?aiScaretakerTargetValue(player,source,target):source.definitionId===S15_GRAVEYARD_SKULKER_ID?aiSkulkerTargetValue(state,player,source,target):aiEngineerTargetValue(player,target,source.golden?2:1);
         return score>0?[{source,quote,score,efficiency:score/Math.max(1,quote.cost),dragons:0,targetInstanceId:target.instanceId}]:[];
@@ -12927,7 +12947,7 @@ function resolveBloodfinEndTurnCopies(state:GameState,player:PlayerState,source:
           // A real effect may remove or transform its target. Do not spend an
           // extra cast on a stale target that is no longer legal.
           if(target&&!tavernSpellLegalTargets(player,definition).some(c=>c===target&&c.health>0))break;
-          resolveTaughtTavernSpellBattlecryCast(state,player,definition,target);
+          resolveTaughtTavernSpellBattlecryCast(state,player,definition,target,held);
         }
       }
     }
@@ -16843,6 +16863,7 @@ function tavernSpellTargetBuffPulses(
 function applyTavernSpellWarbandBuffPulses(
   player: PlayerState,
   effect: TavernSpellEffect,
+  statExtra=0,
 ): void {
   const pulses = tavernSpellWarbandBuffPulses(effect);
   if (!pulses) {
@@ -16858,6 +16879,8 @@ function applyTavernSpellWarbandBuffPulses(
         : player.board,
       pulse.attack,
       pulse.health,
+      1,
+      statExtra?addSquirkyStatBonus(recruitTavernSpellBuffBonus(player),statExtra):undefined,
     );
   }
 }
@@ -19107,6 +19130,10 @@ function naturalBlessingMatches(target:BoardMinionInstance,minion:BoardMinionIns
     : targetTribes.some(tribe=>minionHasTribe(minion,tribe));
 }
 
+function addSquirkyStatBonus(bonus:CombatStatBuff,extra:number):CombatStatBuff {
+  return extra?{attack:bonus.attack+extra,health:bonus.health+extra}:bonus;
+}
+
 function applyTavernSpellEffect(
   state: GameState,
   player: PlayerState,
@@ -19116,6 +19143,13 @@ function applyTavernSpellEffect(
   bonusAtCast = recruitTavernSpellBuffBonus(player),
   nonHumanSelectionMode: NonHumanChoiceMode = "best",
 ): boolean {
+  const extra=hasV157Rules(state.contentVersion)&&squirkyCanImproveSpell(definition)?spell.squirkyStatBonus??0:0;
+  bonusAtCast=addSquirkyStatBonus(bonusAtCast,extra);
+  const currentBonus=()=>addSquirkyStatBonus(recruitTavernSpellBuffBonus(player),extra);
+  // Preserve each old branch's live-versus-snapshotted bonus semantics.
+  const spellBuff=(owner:PlayerState,minions:readonly BoardMinionInstance[],attack:number,health:number,
+    repetitions=1,bonusOverride?:CombatStatBuff)=>
+    buffMinionsFromTavernSpell(owner,minions,attack,health,repetitions,bonusOverride??(extra?currentBonus():undefined));
   switch (definition.effect) {
     case "discoverTierOne":
       beginDiscoverInteraction(
@@ -19154,10 +19188,10 @@ function applyTavernSpellEffect(
       }
       break;
     case "seafoodStew":
-      if(target)buffMinionsFromTavernSpell(player,[target],1,1,1+countS15DistinctBonusKeywords(player.board));
+      if(target)spellBuff(player,[target],1,1,1+countS15DistinctBonusKeywords(player.board));
       break;
     case "repairJob":
-      if(target)buffMinionsFromTavernSpell(player,[target],4,8);
+      if(target)spellBuff(player,[target],4,8);
       break;
     case "invocationEarth":
     case "invocationWater":
@@ -19165,14 +19199,14 @@ function applyTavernSpellEffect(
     case "invocationAir":
       if(target){
         const amount=definition.effect==="invocationEarth"?3:definition.effect==="invocationFire"?4:definition.effect==="invocationAir"?5:6;
-        buffMinionsFromTavernSpell(player,[target],amount,amount);
+        spellBuff(player,[target],amount,amount);
         const keyword=grantInvocationKeyword(target,definition.effect);
         if(keyword)observeRecruitBonusKeywordGain(player,target,keyword,true,"invocation");
       }
       break;
     case "fortify":
       if (target) {
-        buffMinionsFromTavernSpell(player, [target], 0, 3);
+        spellBuff(player, [target], 0, 3);
         const fresh=setS15BonusKeywordPresent(target,"taunt");
         target.temporaryTaunt = false;
         observeRecruitBonusKeywordGain(player,target,"taunt",fresh,"fortify");
@@ -19188,7 +19222,7 @@ function applyTavernSpellEffect(
       break;
     case "pointyArrow":
       if (target) {
-        buffMinionsFromTavernSpell(player, [target], 4, 0);
+        spellBuff(player, [target], 4, 0);
       }
       break;
     case "recruitTrainee":
@@ -19204,11 +19238,11 @@ function applyTavernSpellEffect(
     case "tavernDishBanana":
     case "frostlampKindling":
       if (target) {
-        buffMinionsFromTavernSpell(player, [target], 2, 2);
+        spellBuff(player, [target], 2, 2);
       }
       break;
     case "themApples":
-      buffMinionsFromTavernSpell(player, player.shop, 1, 2);
+      spellBuff(player, player.shop, 1, 2);
       break;
     case "chefsChoice": {
       if (!target) {
@@ -19253,7 +19287,7 @@ function applyTavernSpellEffect(
       player.freeRefreshes += 2;
       break;
     case "mightOfStormwind":
-      buffMinionsFromTavernSpell(
+      spellBuff(
         player,
         randomBoardSubset(state, player.board, 4),
         1,
@@ -19268,9 +19302,9 @@ function applyTavernSpellEffect(
       break;
     case "fleetingVigor":
       player.nextCombatAttackBonus +=
-        2 + recruitTavernSpellBuffBonus(player).attack;
+        2 + currentBonus().attack;
       player.nextCombatHealthBonus +=
-        1 + recruitTavernSpellBuffBonus(player).health;
+        1 + currentBonus().health;
       break;
     case "friendlyBounty": {
       const tribe = mostCommonBoardTribe(player);
@@ -19288,7 +19322,7 @@ function applyTavernSpellEffect(
       break;
     }
     case "healthyBounty":
-      buffMinionsFromTavernSpell(
+      spellBuff(
         player,
         randomBoardSubset(state, player.board, 4),
         0,
@@ -19296,7 +19330,7 @@ function applyTavernSpellEffect(
       );
       break;
     case "hostileBounty":
-      buffMinionsFromTavernSpell(
+      spellBuff(
         player,
         randomBoardSubset(state, player.board, 4),
         4,
@@ -19305,7 +19339,7 @@ function applyTavernSpellEffect(
       break;
     case "selfishBounty":
       if (player.board[0]) {
-        buffMinionsFromTavernSpell(
+        spellBuff(
           player,
           [player.board[0]],
           6,
@@ -19317,10 +19351,11 @@ function applyTavernSpellEffect(
       applyTavernSpellWarbandBuffPulses(
         player,
         definition.effect,
+        extra,
       );
       break;
     case "staffOfEnrichment": {
-      const bonus = recruitTavernSpellBuffBonus(player);
+      const bonus = currentBonus();
       const attack = 2 + bonus.attack;
       const health = 2 + bonus.health;
       player.tavernMinionAttackBonus += attack;
@@ -19330,7 +19365,7 @@ function applyTavernSpellEffect(
     }
     case "trickyTrousers":
       if (target) {
-        buffMinionsFromTavernSpell(player, [target], 1, 2);
+        spellBuff(player, [target], 1, 2);
         target.taunt = !target.taunt;
         target.temporaryTaunt = false;
         observeRecruitBonusKeywordGain(player,target,"taunt",target.taunt,"tricky-trousers");
@@ -19377,6 +19412,7 @@ function applyTavernSpellEffect(
           playerId: player.id,
           sourceInstanceId: spell.instanceId,
           definitionId: definition.id,
+          ...(extra?{squirkyStatBonus:extra}:{}),
           optionIds: [
             "timeManagementNow",
             "timeManagementNextTurn",
@@ -19397,7 +19433,7 @@ function applyTavernSpellEffect(
                 );
               })();
         if (chooseImmediate) {
-          buffMinionsFromTavernSpell(
+          spellBuff(
             player,
             player.board,
             2,
@@ -19405,9 +19441,9 @@ function applyTavernSpellEffect(
           );
         } else {
           player.nextTurnBoardAttackBonus +=
-            (2 + recruitTavernSpellBuffBonus(player).attack) * 2;
+            (2 + currentBonus().attack) * 2;
           player.nextTurnBoardHealthBonus +=
-            (2 + recruitTavernSpellBuffBonus(player).health) * 2;
+            (2 + currentBonus().health) * 2;
           player.nextTurnBoardBuffPulses += 2;
         }
       }
@@ -19424,7 +19460,7 @@ function applyTavernSpellEffect(
         minionHasTribe(minion, "elemental"),
       );
       if (sold && leftmostElemental) {
-        buffMinionsFromTavernSpell(
+        spellBuff(
           player,
           [leftmostElemental],
           sold.attack,
@@ -19439,9 +19475,9 @@ function applyTavernSpellEffect(
       const printedExtra = definition.id === S15_BLOOD_GEM_BARRAGE_ID ? 1 : 0;
       player.tavernBloodGemBarrageCount += 1;
       player.tavernBloodGemBarrageAttack +=
-        recruitTavernSpellBuffBonus(player).attack + printedExtra;
+        currentBonus().attack + printedExtra;
       player.tavernBloodGemBarrageHealth +=
-        recruitTavernSpellBuffBonus(player).health + printedExtra;
+        currentBonus().health + printedExtra;
       break;
     }
     case "cloneHorn": {
@@ -19513,7 +19549,7 @@ function applyTavernSpellEffect(
       if (target) {
         const repetitions =
           1 + Math.floor(player.backToBackBonus / 4);
-        buffMinionsFromTavernSpell(
+        spellBuff(
           player,
           [target],
           4,
@@ -19525,8 +19561,8 @@ function applyTavernSpellEffect(
       break;
     case "deepwaterClan":
       if (target) {
-        buffMinionsFromTavernSpell(player, [target], 2, 2);
-        buffMinionsFromTavernSpell(
+        spellBuff(player, [target], 2, 2);
+        spellBuff(
           player,
           player.board.filter((minion) =>
             minionHasTribe(minion, "murloc"),
@@ -19538,7 +19574,7 @@ function applyTavernSpellEffect(
       break;
     case "defendersRites":
       if (target) {
-        buffMinionsFromTavernSpell(player, [target], 6, 6);
+        spellBuff(player, [target], 6, 6);
         const fresh=setS15BonusKeywordPresent(target,"taunt");
         target.temporaryTaunt = false;
         observeRecruitBonusKeywordGain(player,target,"taunt",fresh,"defenders-rites");
@@ -19550,7 +19586,7 @@ function applyTavernSpellEffect(
         player.board,
       );
       const amount=definition.id===S15_MISPLACED_TEA_SET_ID?3:2;
-      buffMinionsFromTavernSpell(player, selected, amount, amount);
+      spellBuff(player, selected, amount, amount);
       break;
     }
     case "unholyRitual":
@@ -19585,13 +19621,13 @@ function applyTavernSpellEffect(
         ];
         const matches = allRecruitMinions.filter(minion=>naturalBlessingMatches(target,minion));
         const amount=definition.id===S15_NATURAL_BLESSING_ID?2:3;
-        buffMinionsFromTavernSpell(player, matches, amount, amount);
+        spellBuff(player, matches, amount, amount);
       }
       break;
     case "shiftingTide":
       if (target) {
         const repetitions = minionHasTribe(target, "naga") ? 4 : 2;
-        buffMinionsFromTavernSpell(
+        spellBuff(
           player,
           [target],
           1,
@@ -19642,7 +19678,7 @@ function applyTavernSpellEffect(
     case "blazingInferno":
       if (target) {
         const amount = 4 + player.elementalsPlayedThisTurn;
-        buffMinionsFromTavernSpell(
+        spellBuff(
           player,
           [target],
           amount,
@@ -19659,7 +19695,7 @@ function applyTavernSpellEffect(
           (minion) => minion.health === highestHealth,
         );
         const source = sources[randomIndex(state, sources.length)];
-        buffMinionsFromTavernSpell(
+        spellBuff(
           player,
           [target],
           Math.floor(source.attack / 2),
@@ -19676,8 +19712,8 @@ function applyTavernSpellEffect(
             );
         const buff = {
           tribes,
-          attack: 3 + recruitTavernSpellBuffBonus(player).attack,
-          health: 3 + recruitTavernSpellBuffBonus(player).health,
+          attack: 3 + currentBonus().attack,
+          health: 3 + currentBonus().health,
         };
         player.tavernTypeBuffs.push(buff);
         buffMinions(
@@ -19752,7 +19788,7 @@ function applyTavernSpellEffect(
           if(keyword==="resilient")delete target.temporaryResilient;
           observeRecruitBonusKeywordGain(player,target,keyword,fresh,"methodical-madness");
         }
-        buffMinionsFromTavernSpell(player,[target],attack,health,1,bonusAtCast);
+        spellBuff(player,[target],attack,health,1,bonusAtCast);
       }
       break;
     case "corruptedCupcakes":
@@ -19772,7 +19808,7 @@ function applyTavernSpellEffect(
           health += consumed.health;
           finishConsumedShopMinion(state, player, consumed);
         }
-        buffMinionsFromTavernSpell(
+        spellBuff(
           player,
           [target],
           attack,
@@ -19845,8 +19881,8 @@ function applyTavernSpellEffect(
       break;
     case "nozdormusProgeny":
       player.nextCombatDoubleLeftmostAttack.push({
-        attack: recruitTavernSpellBuffBonus(player).attack,
-        health: recruitTavernSpellBuffBonus(player).health,
+        attack: currentBonus().attack,
+        health: currentBonus().health,
       });
       break;
     case "invokeTheDevourer":
@@ -19862,7 +19898,7 @@ function applyTavernSpellEffect(
         if (sold && player.board.length > 0) {
           const recipient =
             player.board[randomIndex(state, player.board.length)];
-          buffMinionsFromTavernSpell(
+          spellBuff(
             player,
             [recipient],
             sold.attack,
@@ -19890,10 +19926,11 @@ function applyTavernSpellEffect(
       applyTavernSpellWarbandBuffPulses(
         player,
         definition.effect,
+        extra,
       );
       break;
     case "sanctify":
-      buffMinionsFromTavernSpell(
+      spellBuff(
         player,
         player.board.filter((minion) => minion.divineShield),
         definition.id===S15_SANCTIFY_ID ? 4 : 6,
@@ -19901,8 +19938,8 @@ function applyTavernSpellEffect(
       );
       break;
     case "waveOfGold":
-      buffMinionsFromTavernSpell(player, player.board, 3, 2);
-      buffMinionsFromTavernSpell(
+      spellBuff(player, player.board, 3, 2);
+      spellBuff(
         player,
         player.board.filter((minion) => minion.golden),
         3,
@@ -19910,7 +19947,7 @@ function applyTavernSpellEffect(
       );
       break;
     case "azeriteEmpowerment":
-      buffMinionsFromTavernSpell(player, player.board, 2, 2, 2);
+      spellBuff(player, player.board, 2, 2, 2);
       break;
     case "perfectVision":
       if (target) {
@@ -19918,10 +19955,10 @@ function applyTavernSpellEffect(
         const previousHealth = target.health;
         const attack =
           20 +
-          recruitTavernSpellBuffBonus(player).attack;
+          currentBonus().attack;
         const health =
           20 +
-          recruitTavernSpellBuffBonus(player).health;
+          currentBonus().health;
         const triggeredHealth = healthGainedFromExternalAttack(
           target,
           attack - target.attack,
@@ -20012,8 +20049,10 @@ function resolveTaughtTavernSpellBattlecryCast(
   player: PlayerState,
   definition: TavernSpellDefinition,
   target: BoardMinionInstance | undefined,
+  originalHeldSpell?:TavernSpellInstance,
 ): boolean {
   const spell = createTavernSpell(state, definition);
+  if(originalHeldSpell?.squirkyStatBonus)spell.squirkyStatBonus=originalHeldSpell.squirkyStatBonus;
   const previousHumanFlag = player.isHuman;
   const previousPendingInteraction = state.pendingInteraction;
   let finished = false;
@@ -20040,6 +20079,7 @@ function resolveTaughtTavernSpellBattlecryCast(
   if (target) {
     triggerRecruitTargetedSpellCast(state, player, target);
   }
+  const historyBefore=player.tavernSpellsCastThisTurn;
   recordRecruitTavernSpellCast(
     state,
     player,
@@ -20047,6 +20087,10 @@ function resolveTaughtTavernSpellBattlecryCast(
     false,
     false,
   );
+  const track=aiRecruitFlowTrackers.get(state);
+  if(track?.player===player&&originalHeldSpell?.squirkyStatBonus)
+    (track.squirkyCasts??=[]).push({physicalHeldId:originalHeldSpell.instanceId,definitionId:definition.id,
+      bonus:originalHeldSpell.squirkyStatBonus,kind:"copy",historyBefore,historyAfter:player.tavernSpellsCastThisTurn});
   return true;
 }
 
@@ -20205,6 +20249,7 @@ function castTavernSpell(
       triggerRecruitTargetedSpellCast(state, player, target);
     }
     if (!isSystemSpell) {
+      const historyBefore=player.tavernSpellsCastThisTurn;
       recordRecruitTavernSpellCast(
         state,
         player,
@@ -20212,6 +20257,10 @@ function castTavernSpell(
         cast === 0,
         true,
       );
+      const track=aiRecruitFlowTrackers.get(state);
+      if(track?.player===player&&card.squirkyStatBonus)
+        (track.squirkyCasts??=[]).push({physicalHeldId:card.instanceId,definitionId:definition.id,
+          bonus:card.squirkyStatBonus,kind:"hand",historyBefore,historyAfter:player.tavernSpellsCastThisTurn});
     } else {
       triggerRecruitAfterSpellCast(state, player, true);
     }
@@ -21902,6 +21951,13 @@ function baseMinionScore(
   for (const component of minionEffectSources(minion)) {
     const definition = getMinionDefinition(component.definitionId);
     const scale = component.golden ? 2 : 1;
+    if(definition.id===S15_SQUIRKY_ID){
+      const value=player.hand.reduce((best,c)=>c.kind==="tavernSpell"&&squirkyCanImproveSpell(getTavernSpellDefinition(c.definitionId))
+        ?Math.max(best,squirkyAiTargetValue(player,c)):best,0);
+      // Estimate one real current hand enhancement, capped as an engine role
+      // rather than valuing speculative future draws.
+      score+=Math.min(12,6*scale*value)*0.6;
+    }
     if (definition.tavernSpellBuffAura) {
       const expectedCasts = Math.max(1, handTavernStatSpells);
       const growsThisTurn = definition.afterCardPlayed?.effects.some(
@@ -24078,18 +24134,22 @@ function resolvePendingInteraction(
     ) {
       return state;
     }
+    const extra=nextPending.squirkyStatBonus??0;
+    const choiceBonus=addSquirkyStatBonus(recruitTavernSpellBuffBonus(nextPlayer),extra);
     if (action.optionInstanceId === "timeManagementNow") {
       buffMinionsFromTavernSpell(
         nextPlayer,
         nextPlayer.board,
         2,
         2,
+        1,
+        extra?choiceBonus:undefined,
       );
     } else {
       nextPlayer.nextTurnBoardAttackBonus +=
-        (2 + recruitTavernSpellBuffBonus(nextPlayer).attack) * 2;
+        (2 + choiceBonus.attack) * 2;
       nextPlayer.nextTurnBoardHealthBonus +=
-        (2 + recruitTavernSpellBuffBonus(nextPlayer).health) * 2;
+        (2 + choiceBonus.health) * 2;
       nextPlayer.nextTurnBoardBuffPulses += 2;
     }
     next.pendingInteraction = null;
@@ -25144,11 +25204,49 @@ function bestAiFriendlyTribeSpellTarget(player:PlayerState,original:BoardMinionI
   return best??original;
 }
 
+function squirkyAiTargetValue(player:PlayerState,spell:TavernSpellInstance):number{
+  const d=getTavernSpellDefinition(spell.definitionId),living=player.board.filter(c=>c.health>0);
+  if(d.effect==="dragonstorm")return living.filter(c=>minionHasTribe(c,"dragon")).length;
+  if(d.effect==="goldrinnBlessing")return living.filter(c=>minionHasTribe(c,"beast")).length;
+  if(d.effect==="sanctify")return living.filter(c=>c.divineShield).length;
+  if(d.effect==="perfectVision"){
+    const t=bestNewPerfectVisionTarget(player,spell.squirkyStatBonus??0);
+    return t?1:0;
+  }
+  if(d.effect==="seafoodStew")return 1+countS15DistinctBonusKeywords(living);
+  if(d.effect==="azeriteEmpowerment")return living.length*2;
+  if(["shinyRing","queensCommand","waveOfGold","misplacedTeaSet","fleetingVigor","timeManagement","healthyBounty","hostileBounty","mightOfStormwind"].includes(d.effect))return living.length;
+  if(d.effect==="staffOfEnrichment"||d.effect==="themApples"||d.effect==="rideTheWind")return Math.max(1,player.shop.length);
+  return tavernSpellNeedsTarget(d)?(tavernSpellLegalTargets(player,d).length?1:0):1;
+}
+
 function playBestAiTavernSpell(
   state: GameState,
   player: PlayerState,
   observeBlessing?:AiBlessingTargetObserver,
 ): boolean {
+  if(hasV157Rules(state.contentVersion)){
+    for(const source of [...player.board]){
+      if(source.definitionId!==S15_SQUIRKY_ID)continue;
+      const quote=getMinionActivationQuote(state,player.id,source.instanceId);
+      if(!quote?.usable||!quote.affordable)continue;
+      const options=player.hand.filter((c):c is TavernSpellInstance=>c.kind==="tavernSpell"&&!!quote.targetInstanceIds?.includes(c.instanceId))
+        .filter(c=>{
+          const def=getTavernSpellDefinition(c.definitionId);
+          return aiDreamSpellSafe(player,def)&&(!tavernSpellNeedsTarget(def)||tavernSpellLegalTargets(player,def).some(t=>aiDreamSpellSafe(player,def,t)));
+        });
+      // The actual leftmost held spell is reserved by the existing Bloodfin AI
+      // when a deterministic legal spell and a living Scholar are present.
+      // Improve that same physical spell before one-off casts, not a future draw.
+      const reserved=leftmostCopyableTavernSpell(player);
+      const preferred=state.round>=6&&player.hand.length<=8&&bloodfinReservableSpell(reserved)&&
+        player.board.some(c=>c.definitionId===S15_BLOODFIN_SCHOLAR_ID&&c.health>0)
+        ?options.find(c=>c===reserved):undefined;
+      options.sort((a,b)=>squirkyAiTargetValue(player,b)-squirkyAiTargetValue(player,a)||a.instanceId.localeCompare(b.instanceId));
+      const selected=preferred??options[0];
+      if(selected&&squirkyAiTargetValue(player,selected)>0)activateMinion(state,player,source.instanceId,selected.instanceId);
+    }
+  }
   const spells = player.hand.filter(
     (card): card is TavernSpellInstance => card.kind === "tavernSpell",
   ).sort((left, right) => {
@@ -25172,7 +25270,7 @@ function playBestAiTavernSpell(
     if (tavernSpellNeedsTarget(definition)) {
       const legalTargets = tavernSpellLegalTargets(player, definition).filter(target => aiDreamSpellSafe(player, definition, target));
       if(definition.id===S15_PERFECT_VISION_ID){
-        const target=bestNewPerfectVisionTarget(player);
+        const target=bestNewPerfectVisionTarget(player,spell.squirkyStatBonus??0);
         if(!target)continue;
         return castTavernSpell(state,player,spell.instanceId,target.instanceId);
       }
@@ -26285,8 +26383,8 @@ function canAiPurchaseTavernSpell(
 
 /** The new low-price print sets stats rather than adding them. Never shrink an
  * existing friendly board minion or waste the spell on an unchanged body. */
-function bestNewPerfectVisionTarget(player:PlayerState):BoardMinionInstance|undefined{
-  const bonus=recruitTavernSpellBuffBonus(player);
+function bestNewPerfectVisionTarget(player:PlayerState,spellExtra=0):BoardMinionInstance|undefined{
+  const bonus=addSquirkyStatBonus(recruitTavernSpellBuffBonus(player),spellExtra);
   const attack=20+bonus.attack,health=20+bonus.health;
   return player.board.filter(target=>target.attack<=attack&&target.health<=health&&
       (target.attack<attack||target.health<health))
@@ -26300,7 +26398,7 @@ function baseTavernSpellAiScore(
   const effect = getTavernSpellDefinition(spell.definitionId).effect;
   const boardSize = player.board.length;
   const targetCount = tavernSpellLegalTargets(player, spell).length;
-  if(spell.definitionId===S15_PERFECT_VISION_ID)return bestNewPerfectVisionTarget(player)?10:0;
+  if(spell.definitionId===S15_PERFECT_VISION_ID)return bestNewPerfectVisionTarget(player,spell.squirkyStatBonus??0)?10:0;
   if(spell.definitionId===S15_NATURAL_BLESSING_ID)return targetCount>0?8:0;
   switch (effect) {
     case "echoingRoar": {
@@ -26557,7 +26655,7 @@ function tavernSpellAiScore(
     baseTavernSpellAiScore(player, spell) *
       profile.spellValueMultiplier +
     economyBonus +
-    permanentGrowingBuffBonus + consumeBonus + dreamBonus
+    permanentGrowingBuffBonus + consumeBonus + dreamBonus + (spell.squirkyStatBonus ? spell.squirkyStatBonus*2*squirkyAiTargetValue(player,spell) : 0)
   );
 }
 
@@ -44713,6 +44811,7 @@ export interface AiRecruitFlowSnapshot {
   board:Array<{instanceId:string;definitionId:string;golden:boolean;stats:number;recurring:boolean}>;
 }
 export interface AiRecruitFlowRow {
+  squirkyCasts?:AiSquirkyCastReceipt[];
   healthWindows?:AiHealthResourceWindow[];
   healthPayments?:AiHealthPaymentReceipt[];
   dreamAcquisition?:{before:AiDreamAcquisitionState;afterActions:AiDreamAcquisitionState;afterEndTurn:AiDreamAcquisitionState;decisions:AiDreamAcquisitionDecision[]};
@@ -44815,7 +44914,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         const afterEndTurn=flowSnapshot(player);
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
-          goldSpend:{...tracked.gold},...(trackHealthResources?{healthWindows:tracked.healthWindows,healthPayments:tracked.healthPayments}:{}),...(dreamBefore&&dreamAfterActions&&tracked.dreamAcquisition?{dreamAcquisition:{before:dreamBefore,afterActions:dreamAfterActions,afterEndTurn:aiDreamAcquisitionState(player),decisions:tracked.dreamAcquisition}}:{}),...(tracked.dreamPulses?{dreamPulses:tracked.dreamPulses}:{}),...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
+          goldSpend:{...tracked.gold},...(tracked.squirkyCasts?{squirkyCasts:tracked.squirkyCasts}:{}),...(trackHealthResources?{healthWindows:tracked.healthWindows,healthPayments:tracked.healthPayments}:{}),...(dreamBefore&&dreamAfterActions&&tracked.dreamAcquisition?{dreamAcquisition:{before:dreamBefore,afterActions:dreamAfterActions,afterEndTurn:aiDreamAcquisitionState(player),decisions:tracked.dreamAcquisition}}:{}),...(tracked.dreamPulses?{dreamPulses:tracked.dreamPulses}:{}),...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,
           ...(trackCheapPurchasePulses?{cheapPurchasePulses:tracked.cheapPurchasePulses}:{}),...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),

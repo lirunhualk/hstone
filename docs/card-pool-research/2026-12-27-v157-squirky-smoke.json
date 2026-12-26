@@ -1,0 +1,330 @@
+{
+  "protocol": "v157-squirky-native-held-spell-v1",
+  "range": {
+    "startSeed": 102920001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102921001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v157",
+    "poolHash": "e7b710b30a4e948293d93aa5885cf1374de7182c6bdeb501d801214f1ceaebe6",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v156",
+    "poolHash": "f021220ebd2d952fda1989412008f4454b60ace740bd245e37186befdb921db2",
+    "initialHealth": 40
+  },
+  "completed": 32,
+  "phases": 1154,
+  "eligibleGames": 18,
+  "allFormalTurns": 3150,
+  "lateFormalTurns": 1358,
+  "verifiedSaves": 1,
+  "heldChecks": 0,
+  "activationCount": 1,
+  "castCount": 1,
+  "activatedGames": 1,
+  "activatedProfiles": [
+    "triple"
+  ],
+  "castProfiles": [
+    "triple"
+  ],
+  "lateActivations": 0,
+  "lateCasts": 0,
+  "copyCasts": 0,
+  "goldenActivations": 0,
+  "distinctEnhancedSpells": 1,
+  "activations": [
+    {
+      "sourceId": "minion-369",
+      "sourceDefinitionId": "s15-BG37_862",
+      "targetId": "card-557",
+      "targetDefinitionId": "tavern-spell-tavern-dish-banana",
+      "goldCost": 0,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "squirky": {
+        "before": 0,
+        "after": 3
+      },
+      "seed": 102920027,
+      "round": 8,
+      "seat": "player-4",
+      "profile": "triple"
+    }
+  ],
+  "casts": [
+    {
+      "physicalHeldId": "card-557",
+      "definitionId": "tavern-spell-tavern-dish-banana",
+      "bonus": 3,
+      "kind": "hand",
+      "historyBefore": 0,
+      "historyAfter": 1,
+      "seed": 102920027,
+      "round": 8,
+      "seat": "player-4",
+      "profile": "triple"
+    }
+  ],
+  "purchases": [
+    {
+      "seed": 102920027,
+      "round": 7,
+      "seat": "player-4",
+      "profile": "triple",
+      "instanceId": "minion-369",
+      "currency": "gold",
+      "cost": 3,
+      "boardAfterActions": true
+    }
+  ],
+  "trajectories": [
+    {
+      "seed": 102920001,
+      "eligible": false,
+      "steps": 34,
+      "sha256": "b20c63945e130804d106d24b0973594dcd8147b439c102a25864ab518647f88c"
+    },
+    {
+      "seed": 102920002,
+      "eligible": false,
+      "steps": 48,
+      "sha256": "db3b7c5af582e2976d306be03fa466560c7935e128e507cabd949652dee794ac"
+    },
+    {
+      "seed": 102920003,
+      "eligible": true,
+      "steps": 40,
+      "sha256": "78e3481d1ad5b5d6141bd14dc2f06ee7ee1fbc15d33fcbd4c0851cb75e35b1c4"
+    },
+    {
+      "seed": 102920004,
+      "eligible": false,
+      "steps": 34,
+      "sha256": "e57c3ebc6684a985cc333eed5e1e6e803b26f6b74e4569591d8dbfd9551713db"
+    },
+    {
+      "seed": 102920005,
+      "eligible": false,
+      "steps": 32,
+      "sha256": "9be01f5becd5198120621a8187170fbcceec7415f943751e2f89ed44745f478d"
+    },
+    {
+      "seed": 102920006,
+      "eligible": false,
+      "steps": 38,
+      "sha256": "a56eb445d499845867b8e63b9a6597b212cc3d03c143827054749a47ba404a43"
+    },
+    {
+      "seed": 102920007,
+      "eligible": false,
+      "steps": 32,
+      "sha256": "356b8b8d9eef1179fd7e75b79971b539ece7fdfedd85259f5f3adc4613c28f7e"
+    },
+    {
+      "seed": 102920008,
+      "eligible": false,
+      "steps": 30,
+      "sha256": "368c00346e87d5a7944446e20db64d7289359da8798371aa7e72769a0b6a024f"
+    },
+    {
+      "seed": 102920009,
+      "eligible": false,
+      "steps": 36,
+      "sha256": "8002099f42a2b0288081edf01e36865e9ee930b9c1786d639046a056f689f70e"
+    },
+    {
+      "seed": 102920010,
+      "eligible": true,
+      "steps": 38,
+      "sha256": "a331d7eb8acb6e78251ff75415c92b1cdc3685f0e3b5707c3be520f8311a08f0"
+    },
+    {
+      "seed": 102920011,
+      "eligible": false,
+      "steps": 34,
+      "sha256": "24f7eac6e657125c18917a7f589d4a3de5f7f9c9ad06b232c6b51c48e69f669d"
+    },
+    {
+      "seed": 102920012,
+      "eligible": true,
+      "steps": 38,
+      "sha256": "c5b9c5d114f664a30b699a41a6e4032b95f3b04d0fcd4acb1acba972000f56f1"
+    },
+    {
+      "seed": 102920013,
+      "eligible": true,
+      "steps": 32,
+      "sha256": "4ccd63092633a39d1a5ef66b361b2746719e959a69dfac4bfb6879da472ecc9a"
+    },
+    {
+      "seed": 102920014,
+      "eligible": true,
+      "steps": 36,
+      "sha256": "96ad4f77ce225c60c96328c65acf8e10434ccadcfdf7cc75067202fcbd900d6a"
+    },
+    {
+      "seed": 102920015,
+      "eligible": true,
+      "steps": 32,
+      "sha256": "4c0f29f1eb521e878a7974cb2559fe0d670760fe53802ec896eead69cda8c362"
+    },
+    {
+      "seed": 102920016,
+      "eligible": true,
+      "steps": 32,
+      "sha256": "cad7961cd1a6e830b3d57924fbd79f5a460073c9f998a8e15c8445e22fa1c196"
+    },
+    {
+      "seed": 102920017,
+      "eligible": false,
+      "steps": 40,
+      "sha256": "7189c585318680e7b2fd2ab52679e0c2d198741aeb128ca3d67832a5830cd7ae"
+    },
+    {
+      "seed": 102920018,
+      "eligible": true,
+      "steps": 34,
+      "sha256": "1afaeecd5e233cf096bf19f9f2cc4cf0a7d07e8c12b3ad68846690ea87e3bc24"
+    },
+    {
+      "seed": 102920019,
+      "eligible": true,
+      "steps": 40,
+      "sha256": "c5dc125d3136a1f3a06d3c48c4f05a6af6740a36f747363c415f7e3d7e58babf"
+    },
+    {
+      "seed": 102920020,
+      "eligible": true,
+      "steps": 32,
+      "sha256": "99d97a4c6f14cc7f93bbff3f7f6df0b29039be0b5d053615c5cda24c60952bc3"
+    },
+    {
+      "seed": 102920021,
+      "eligible": false,
+      "steps": 32,
+      "sha256": "6edb8ae84dd2bad63ec6b6f58a4b20e48869be6bda76ed95f21a5f54d9d149f5"
+    },
+    {
+      "seed": 102920022,
+      "eligible": false,
+      "steps": 38,
+      "sha256": "4e878ce870517716708fab501aad233137178543fcb020da44a22bc3f1b04adb"
+    },
+    {
+      "seed": 102920023,
+      "eligible": true,
+      "steps": 40,
+      "sha256": "dbc3309ac8c3c32578d6840923ec8a83131780c592b06d30813854249312b13c"
+    },
+    {
+      "seed": 102920024,
+      "eligible": true,
+      "steps": 38,
+      "sha256": "0b99a4424f954c2a3d2f8763fbd53901c5c9ef9055817de3c38c9f426b5e8081"
+    },
+    {
+      "seed": 102920025,
+      "eligible": true,
+      "steps": 30,
+      "sha256": "f770c550067cae6cdf359cae15dd21401ca2dd189ffa0ee77c220078eaa89ff8"
+    },
+    {
+      "seed": 102920026,
+      "eligible": false,
+      "steps": 32,
+      "sha256": "a25aa3af35073080eb78ff5ec721fb304b8684ca598342ef59c61bc5171aefb2"
+    },
+    {
+      "seed": 102920027,
+      "eligible": true,
+      "steps": 40,
+      "sha256": "4c4d3c27abbaa2ee5953e246551f229ae5bb0ab6b58aeaf68200ce3b31a49c98"
+    },
+    {
+      "seed": 102920028,
+      "eligible": true,
+      "steps": 30,
+      "sha256": "5617243fa57a25bd0a2dc49899b3d9350897a85b112be495f388305972ae7bf1"
+    },
+    {
+      "seed": 102920029,
+      "eligible": true,
+      "steps": 42,
+      "sha256": "06433c2bcf910fd12e1b467217afdd405ba39210919ea568d5415d4c1675dbc9"
+    },
+    {
+      "seed": 102920030,
+      "eligible": false,
+      "steps": 40,
+      "sha256": "b457dfb64a1771b35f7c8ec75208085dc9fe0fc974178013158f301369180f8b"
+    },
+    {
+      "seed": 102920031,
+      "eligible": true,
+      "steps": 36,
+      "sha256": "1dc74577eb32422eaf2e2178624da270f354472099fed6150ca8b3f904306114"
+    },
+    {
+      "seed": 102920032,
+      "eligible": true,
+      "steps": 44,
+      "sha256": "ebe236d997c01f956feacc7f9223aaf72ec2e7afe8e1dd78094086914ae9642a"
+    }
+  ],
+  "compatibility": [
+    {
+      "seed": 102921001,
+      "steps": 38,
+      "sha256": "17afde2003bd358ab4216b06fb82052b377d244b0e909e02f5c246dd9fce4949"
+    },
+    {
+      "seed": 102921002,
+      "steps": 38,
+      "sha256": "eaed4487af2c64517c0a89b50fa4d0d765d2c0060552886eb2e562cebd80e306"
+    },
+    {
+      "seed": 102921003,
+      "steps": 34,
+      "sha256": "84aeb889c8d2bd2a0948c2820d7eea7700e94c2b2e55aa388543807139ec63dd"
+    },
+    {
+      "seed": 102921004,
+      "steps": 34,
+      "sha256": "f8e722288ed423e7312335c8bfba5f561690e511b4ed2eeb2944dd259575592c"
+    },
+    {
+      "seed": 102921005,
+      "steps": 32,
+      "sha256": "2e11611420436b4e0260845c6c7340ca53da88d5fb86f3c1debf806f0ea859eb"
+    },
+    {
+      "seed": 102921006,
+      "steps": 42,
+      "sha256": "9f53a6a59f9b14b624a91d97d1fa3899548284e29fdaedf849ac694961627f52"
+    },
+    {
+      "seed": 102921007,
+      "steps": 34,
+      "sha256": "01e273ebaa351d474725d6b79187974117e03aff916f9b5a273013166c87b421"
+    },
+    {
+      "seed": 102921008,
+      "steps": 38,
+      "sha256": "85aa9cbf89dc076a956134879b399b089743ff718c60a226c5e70c7cfd0c64d9"
+    }
+  ],
+  "rawSha256": "17a82169a89015df8dcf1b3f1c68c91f284497cf7d6ab696726deebc3ba7de40"
+}

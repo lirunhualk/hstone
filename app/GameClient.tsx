@@ -3217,7 +3217,7 @@ function TavernSpellCardFace({
       </span>
       <span className="tavern-spell-tier">{card.tier}</span>
       <span className="tavern-spell-name">{card.name}</span>
-      <span className="tavern-spell-copy">{card.description}</span>
+      <span className="tavern-spell-copy">{card.description}{card.squirkyStatBonus?`（强化 +${card.squirkyStatBonus}/+${card.squirkyStatBonus}）`:""}</span>
       <span className="tavern-spell-hint">
         {inShop
           ? displayedPurchaseCurrency === "health"
@@ -9676,7 +9676,8 @@ export default function GameClient() {
                   const title=disabled?status.label:minionActivationEffectLabel(ability);
                   const label=quote.usedThisTurn?"已发动":status.state==="ready"?`发动（${quote.cost}金）`:status.label;
                   if(quote.targetInstanceIds!==undefined){
-                    const targets=human.board.filter(c=>quote.targetInstanceIds!.includes(c.instanceId));
+                    const targetZone=ability.kind==="improveHeldTavernSpell"?human.hand:human.board;
+                    const targets=targetZone.filter(c=>quote.targetInstanceIds!.includes(c.instanceId));
                     if(quote.usedThisTurn||targets.length===0||disabled)return [<button key={minion.instanceId} type="button"
                       className="action-button secondary" data-testid="minion-activate" disabled title={title}>
                       {index+1}. {minion.name} · {label}
@@ -9685,7 +9686,7 @@ export default function GameClient() {
                       className="action-button secondary" data-testid="minion-activate-target"
                       disabled={disabled} title={title}
                       onClick={()=>send({type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId,targetInstanceId:target.instanceId})}>
-                      {index+1}. {minion.name} → {human.board.indexOf(target)+1}. {target.name}（{quote.cost}金）
+                      {index+1}. {minion.name} → {targetZone.findIndex(c=>c.instanceId===target.instanceId)+1}. {target.name}（{quote.cost}金）
                     </button>);
                   }
                   return [<button key={minion.instanceId} type="button" className="action-button secondary"
@@ -10803,7 +10804,7 @@ export default function GameClient() {
                         ? "点生命"
                         : "枚金币"}
                     </p>
-                    <p>{selectedTavernSpell.description}</p>
+                    <p>{selectedTavernSpell.description}{selectedTavernSpell.squirkyStatBonus?`（强化 +${selectedTavernSpell.squirkyStatBonus}/+${selectedTavernSpell.squirkyStatBonus}）`:""}</p>
                     {selectedTavernSpellDefinition?.effectSupport ===
                       "partial" && (
                       <p
@@ -10936,11 +10937,11 @@ export default function GameClient() {
                               onClick={()=>activateInspectedMinion()}>
                               发动（{selectedMinionActivationQuote.cost}金）
                             </button>
-                          ) : human.board.filter(target => selectedMinionActivationQuote.targetInstanceIds?.includes(target.instanceId)).map(target => (
+                          ) : (selectedMinionActivationAbility.kind==="improveHeldTavernSpell"?human.hand:human.board).filter(target => selectedMinionActivationQuote.targetInstanceIds?.includes(target.instanceId)).map(target => (
                             <button key={target.instanceId} type="button" className="action-button primary" data-testid="activate-selected-minion-target"
                               disabled={selectedMinionActivationStatus.state !== "ready"}
                               onClick={()=>activateInspectedMinion(target.instanceId)}>
-                              {selectedMinionActivationAbility.kind === "destroyUndeadForGold" ? "消灭" : "对"} {human.board.indexOf(target)+1}. {target.name}{selectedMinionActivationAbility.kind === "destroyUndeadForGold" ? "" : " 发动"}（{selectedMinionActivationQuote.cost}金）
+                              {selectedMinionActivationAbility.kind === "destroyUndeadForGold" ? "消灭" : "对"} {(selectedMinionActivationAbility.kind==="improveHeldTavernSpell"?human.hand:human.board).findIndex(c=>c.instanceId===target.instanceId)+1}. {target.name}{selectedMinionActivationAbility.kind === "destroyUndeadForGold" ? "" : " 发动"}（{selectedMinionActivationQuote.cost}金）
                             </button>
                           ))}
                         </div>
@@ -12960,7 +12961,7 @@ export default function GameClient() {
                 }
               >
                 <strong>立即生效</strong>
-                <span>使你当前的所有随从获得 +2/+2。</span>
+                <span>使你当前的所有随从获得 +{2+(tavernSpellChoiceInteraction.squirkyStatBonus??0)}/+{2+(tavernSpellChoiceInteraction.squirkyStatBonus??0)}。</span>
                 <small>现在提高下一场战斗的战力</small>
               </button>
               <button
@@ -12980,9 +12981,9 @@ export default function GameClient() {
                 <strong>留到下回合</strong>
                 <span>
                   下个招募回合开始时，使届时场上的所有随从获得
-                  +2/+2，触发两次。
+                  +{2+(tavernSpellChoiceInteraction.squirkyStatBonus??0)}/+{2+(tavernSpellChoiceInteraction.squirkyStatBonus??0)}，触发两次。
                 </span>
-                <small>合计 +4/+4，但本场战斗不生效</small>
+                <small>合计 +{4+2*(tavernSpellChoiceInteraction.squirkyStatBonus??0)}/+{4+2*(tavernSpellChoiceInteraction.squirkyStatBonus??0)}，但本场战斗不生效</small>
               </button>
             </div>
           </div>
