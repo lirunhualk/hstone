@@ -1,0 +1,790 @@
+{
+  "build": 260747,
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167",
+  "officialPreview": "https://hs.blizzard.cn/news/24316976/index.html",
+  "activateRules": "https://hearthstone.blizzard.com/en-us/news/24290433/announcing-battlegrounds-season-14-dark-gifts-of-dalaran",
+  "retirementNotice": "https://hearthstone.blizzard.com/en-us/news/24244423/34-2-patch-notes-battlegrounds-arena-and-gameplay-updates",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG37_011": {
+      "enUS": {
+        "id": "BG37_011",
+        "dbfId": 134533,
+        "name": "Scaled Sovereign",
+        "techLevel": 6,
+        "cost": 0,
+        "attack": 5,
+        "health": 7,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 134534,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "75ee88eaad4018fb33ee5d987de859f22adae6baaf51d2f71874db3757bdcb82"
+      },
+      "zhCN": {
+        "id": "BG37_011",
+        "dbfId": 134533,
+        "name": "鳞甲龙君",
+        "techLevel": 6,
+        "cost": 0,
+        "attack": 5,
+        "health": 7,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 134534,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "23d0623d87819ad352ff36fb39af7c82206081fc26244f3f1b5270846327895b"
+      },
+      "numericClientTags": {
+        "2": {
+          "name": "TAG_SCRIPT_DATA_NUM_1",
+          "value": "2"
+        },
+        "32": {
+          "name": "TRIGGER_VISUAL",
+          "value": "1"
+        },
+        "45": {
+          "name": "HEALTH",
+          "value": "7"
+        },
+        "47": {
+          "name": "ATK",
+          "value": "5"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "10"
+        },
+        "200": {
+          "name": "CARDRACE",
+          "value": "24"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "4"
+        },
+        "1429": {
+          "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+          "value": "134534"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "6"
+        },
+        "1456": {
+          "name": "IS_BACON_POOL_MINION",
+          "value": "1"
+        },
+        "1591": {
+          "name": "BACON_SUBSET_DRAGON",
+          "value": "1"
+        },
+        "1724": {
+          "name": "1",
+          "value": "1"
+        },
+        "2519": {
+          "name": "BACON_EVOLUTION_CARD_ID",
+          "value": "136015"
+        },
+        "4089": {
+          "name": "INTERACTABLE_OBJECT",
+          "value": "1"
+        },
+        "4090": {
+          "name": "INTERACTABLE_OBJECT_COST",
+          "value": "2"
+        },
+        "4839": {
+          "name": "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE",
+          "value": "2"
+        },
+        "4867": {
+          "name": "BACON_ACTIVATE_TOOLTIP",
+          "value": "1"
+        }
+      }
+    },
+    "BG37_011_G": {
+      "enUS": {
+        "id": "BG37_011_G",
+        "dbfId": 134534,
+        "name": "Scaled Sovereign",
+        "techLevel": 6,
+        "cost": 0,
+        "attack": 10,
+        "health": 14,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": 134533,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "3aad67aae0ee6d7e0b2196e1ee2e13eadef4ba532ba7eaa96d9b6aeabde2c990"
+      },
+      "zhCN": {
+        "id": "BG37_011_G",
+        "dbfId": 134534,
+        "name": "鳞甲龙君",
+        "techLevel": 6,
+        "cost": 0,
+        "attack": 10,
+        "health": 14,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": 134533,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "69538cfbc5d366bafc86c9f0f8ae246f2587f88993c6506f83634bd395e6c66b"
+      },
+      "numericClientTags": {
+        "2": {
+          "name": "TAG_SCRIPT_DATA_NUM_1",
+          "value": "2"
+        },
+        "12": {
+          "name": "PREMIUM",
+          "value": "1"
+        },
+        "32": {
+          "name": "TRIGGER_VISUAL",
+          "value": "1"
+        },
+        "45": {
+          "name": "HEALTH",
+          "value": "14"
+        },
+        "47": {
+          "name": "ATK",
+          "value": "10"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "10"
+        },
+        "200": {
+          "name": "CARDRACE",
+          "value": "24"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "4"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "6"
+        },
+        "1471": {
+          "name": "BACON_TRIPLED_BASE_MINION_ID",
+          "value": "134533"
+        },
+        "1724": {
+          "name": "1",
+          "value": "1"
+        },
+        "2519": {
+          "name": "BACON_EVOLUTION_CARD_ID",
+          "value": "136015"
+        },
+        "4089": {
+          "name": "INTERACTABLE_OBJECT",
+          "value": "1"
+        },
+        "4090": {
+          "name": "INTERACTABLE_OBJECT_COST",
+          "value": "2"
+        },
+        "4839": {
+          "name": "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE",
+          "value": "2"
+        },
+        "4867": {
+          "name": "BACON_ACTIVATE_TOOLTIP",
+          "value": "1"
+        }
+      }
+    },
+    "BG33_240": {
+      "enUS": {
+        "id": "BG33_240",
+        "dbfId": 122086,
+        "name": "Charmwing",
+        "techLevel": 6,
+        "cost": 0,
+        "attack": 3,
+        "health": 10,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "BACON_RALLY"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 122087,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "7a6c161c19e21649dd29e44899db25fa1e47c9e4471b4f2cb41d442dd8d6d2c4"
+      },
+      "zhCN": {
+        "id": "BG33_240",
+        "dbfId": 122086,
+        "name": "魅惑之翼",
+        "techLevel": 6,
+        "cost": 0,
+        "attack": 3,
+        "health": 10,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "BACON_RALLY"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 122087,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "97f1aeb3b12613d1788700d6d460ed7f9dc8d7c69a318dd57e85c27316ba2cf5"
+      },
+      "numericClientTags": {
+        "2": {
+          "name": "TAG_SCRIPT_DATA_NUM_1",
+          "value": "2"
+        },
+        "45": {
+          "name": "HEALTH",
+          "value": "10"
+        },
+        "47": {
+          "name": "ATK",
+          "value": "3"
+        },
+        "114": {
+          "name": "ELITE",
+          "value": "1"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "10"
+        },
+        "200": {
+          "name": "CARDRACE",
+          "value": "24"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "4"
+        },
+        "1429": {
+          "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+          "value": "122087"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "6"
+        },
+        "1591": {
+          "name": "BACON_SUBSET_DRAGON",
+          "value": "1"
+        },
+        "4204": {
+          "name": "BACON_RALLY",
+          "value": "1"
+        }
+      }
+    },
+    "BG33_240_G": {
+      "enUS": {
+        "id": "BG33_240_G",
+        "dbfId": 122087,
+        "name": "Charmwing",
+        "techLevel": 6,
+        "cost": 0,
+        "attack": 6,
+        "health": 20,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "BACON_RALLY"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": 122086,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "a7189ffdea699d258b4cf29b2960e246e6277577e9239c2d1d4b1dbb88f317c2"
+      },
+      "zhCN": {
+        "id": "BG33_240_G",
+        "dbfId": 122087,
+        "name": "魅惑之翼",
+        "techLevel": 6,
+        "cost": 0,
+        "attack": 6,
+        "health": 20,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": [
+          "BACON_RALLY"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": 122086,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "893140c030b3ea82be37bfb9f2deb87522dd3ec74d76a223177867d3f4fe73f1"
+      },
+      "numericClientTags": {
+        "2": {
+          "name": "TAG_SCRIPT_DATA_NUM_1",
+          "value": "2"
+        },
+        "12": {
+          "name": "PREMIUM",
+          "value": "1"
+        },
+        "45": {
+          "name": "HEALTH",
+          "value": "20"
+        },
+        "47": {
+          "name": "ATK",
+          "value": "6"
+        },
+        "114": {
+          "name": "ELITE",
+          "value": "1"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "10"
+        },
+        "200": {
+          "name": "CARDRACE",
+          "value": "24"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "4"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "6"
+        },
+        "1471": {
+          "name": "BACON_TRIPLED_BASE_MINION_ID",
+          "value": "122086"
+        },
+        "4204": {
+          "name": "BACON_RALLY",
+          "value": "1"
+        }
+      }
+    },
+    "BG37_311": {
+      "enUS": {
+        "id": "BG37_311",
+        "dbfId": 136015,
+        "name": "Dragonstorm",
+        "techLevel": 6,
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "races": null,
+        "mechanics": null,
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": "TAVERN",
+        "cardTextSha256": "15c6b454c8ac5af40b68478cfca729f2d3c5aab7aeb30eeaf0ee4e122daab5b3"
+      },
+      "zhCN": {
+        "id": "BG37_311",
+        "dbfId": 136015,
+        "name": "巨龙风暴",
+        "techLevel": 6,
+        "cost": 3,
+        "attack": null,
+        "health": null,
+        "races": null,
+        "mechanics": null,
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": "TAVERN",
+        "cardTextSha256": "58c825d5ee7ce109f87002dcfb50e2b06d37a3f63b098a2b4cf4887f8db08420"
+      },
+      "numericClientTags": {
+        "2": {
+          "name": "TAG_SCRIPT_DATA_NUM_1",
+          "value": "2"
+        },
+        "3": {
+          "name": "TAG_SCRIPT_DATA_NUM_2",
+          "value": "2"
+        },
+        "48": {
+          "name": "COST",
+          "value": "3"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "12"
+        },
+        "201": {
+          "name": "FACTION",
+          "value": "3"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "42"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "6"
+        },
+        "1591": {
+          "name": "BACON_SUBSET_DRAGON",
+          "value": "1"
+        },
+        "1635": {
+          "name": "SPELL_SCHOOL",
+          "value": "9"
+        },
+        "1724": {
+          "name": "1",
+          "value": "1"
+        },
+        "3081": {
+          "name": "IS_BACON_POOL_SPELL",
+          "value": "1"
+        },
+        "3391": {
+          "name": "1",
+          "value": "1"
+        },
+        "4254": {
+          "name": "1",
+          "value": "1"
+        }
+      }
+    },
+    "BG31_301": {
+      "enUS": {
+        "id": "BG31_301",
+        "dbfId": 116025,
+        "name": "Efficient Engineer",
+        "techLevel": 5,
+        "cost": 0,
+        "attack": 5,
+        "health": 6,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": null,
+        "isBattlegroundsPoolMinion": true,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 116026,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "fd4b417a7b312b02ac81b72adca2b8831eae773a40b99ec0bb04d1f88ac7eca0"
+      },
+      "zhCN": {
+        "id": "BG31_301",
+        "dbfId": 116025,
+        "name": "高效机师",
+        "techLevel": 5,
+        "cost": 0,
+        "attack": 5,
+        "health": 6,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": null,
+        "isBattlegroundsPoolMinion": true,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 116026,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "93d512e7ddef99aaf56dc70790be0d81c61c82a7f200fed529a196cb43d6d68a"
+      },
+      "numericClientTags": {
+        "3": {
+          "name": "TAG_SCRIPT_DATA_NUM_2",
+          "value": "1"
+        },
+        "45": {
+          "name": "HEALTH",
+          "value": "6"
+        },
+        "47": {
+          "name": "ATK",
+          "value": "5"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "10"
+        },
+        "200": {
+          "name": "CARDRACE",
+          "value": "24"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "4"
+        },
+        "1429": {
+          "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+          "value": "116026"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "5"
+        },
+        "1456": {
+          "name": "IS_BACON_POOL_MINION",
+          "value": "1"
+        },
+        "1591": {
+          "name": "BACON_SUBSET_DRAGON",
+          "value": "1"
+        },
+        "4089": {
+          "name": "INTERACTABLE_OBJECT",
+          "value": "1"
+        },
+        "4090": {
+          "name": "INTERACTABLE_OBJECT_COST",
+          "value": "1"
+        },
+        "4839": {
+          "name": "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE",
+          "value": "2"
+        },
+        "4867": {
+          "name": "BACON_ACTIVATE_TOOLTIP",
+          "value": "1"
+        }
+      }
+    },
+    "BG31_301_G": {
+      "enUS": {
+        "id": "BG31_301_G",
+        "dbfId": 116026,
+        "name": "Efficient Engineer",
+        "techLevel": 5,
+        "cost": 0,
+        "attack": 10,
+        "health": 12,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": null,
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": 116025,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "00e2d778a372a1040a1414df3a08ce5cca6128ac1965316e5a1ac1fccda3828f"
+      },
+      "zhCN": {
+        "id": "BG31_301_G",
+        "dbfId": 116026,
+        "name": "高效机师",
+        "techLevel": 5,
+        "cost": 0,
+        "attack": 10,
+        "health": 12,
+        "races": [
+          "DRAGON"
+        ],
+        "mechanics": null,
+        "isBattlegroundsPoolMinion": null,
+        "isBattlegroundsPoolSpell": null,
+        "battlegroundsNormalDbfId": 116025,
+        "battlegroundsPremiumDbfId": null,
+        "associatedRaces": null,
+        "spellSchool": null,
+        "cardTextSha256": "357540844e79596f4c1c09eb7e010c1962723160e844c0e68fc8aa15bc36f179"
+      },
+      "numericClientTags": {
+        "3": {
+          "name": "TAG_SCRIPT_DATA_NUM_2",
+          "value": "1"
+        },
+        "12": {
+          "name": "PREMIUM",
+          "value": "1"
+        },
+        "45": {
+          "name": "HEALTH",
+          "value": "12"
+        },
+        "47": {
+          "name": "ATK",
+          "value": "10"
+        },
+        "183": {
+          "name": "CARD_SET",
+          "value": "1453"
+        },
+        "199": {
+          "name": "CLASS",
+          "value": "10"
+        },
+        "200": {
+          "name": "CARDRACE",
+          "value": "24"
+        },
+        "202": {
+          "name": "CARDTYPE",
+          "value": "4"
+        },
+        "1440": {
+          "name": "TECH_LEVEL",
+          "value": "5"
+        },
+        "1471": {
+          "name": "BACON_TRIPLED_BASE_MINION_ID",
+          "value": "116025"
+        },
+        "3770": {
+          "name": "1",
+          "value": "1"
+        },
+        "4089": {
+          "name": "INTERACTABLE_OBJECT",
+          "value": "1"
+        },
+        "4090": {
+          "name": "INTERACTABLE_OBJECT_COST",
+          "value": "1"
+        },
+        "4839": {
+          "name": "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE",
+          "value": "2"
+        },
+        "4867": {
+          "name": "BACON_ACTIVATE_TOOLTIP",
+          "value": "1"
+        }
+      }
+    }
+  },
+  "art": {
+    "BG37_011": {
+      "256": {
+        "url": "https://art.hearthstonejson.com/v1/256x/BG37_011.webp",
+        "bytes": 9356,
+        "sha256": "b9a20cc67de5ce6138f52e896a7f9a63e24dc9f02de0239e24fed946bf240dde"
+      },
+      "512": {
+        "url": "https://art.hearthstonejson.com/v1/512x/BG37_011.webp",
+        "bytes": 26886,
+        "sha256": "57858ae59e36f08891a6e8b70b334a9592e7acece4be66d3ad8e11b2168c2bfe"
+      }
+    },
+    "BG37_011_G": {
+      "256": {
+        "url": "https://art.hearthstonejson.com/v1/256x/BG37_011_G.webp",
+        "bytes": 9356,
+        "sha256": "b9a20cc67de5ce6138f52e896a7f9a63e24dc9f02de0239e24fed946bf240dde"
+      },
+      "512": {
+        "url": "https://art.hearthstonejson.com/v1/512x/BG37_011_G.webp",
+        "bytes": 26886,
+        "sha256": "57858ae59e36f08891a6e8b70b334a9592e7acece4be66d3ad8e11b2168c2bfe"
+      }
+    }
+  },
+  "interpretation": {
+    "activation": "Official Season 14 keyword: one paid recruit activation per turn. BG37_011 both prints 4090=2 (cost), 4089 interactable and 4867 tooltip. XML 2519=136015 matches Dragonstorm. Card text explicitly refreshes after playing a Dragon; not paying for a card in hand, not summoning. Golden casts twice for a single payment.",
+    "copies": "Charge follows existing physical minion; separately generated raw copies start ready. Replaying a physically returned minion does not by itself reset it; other actual Dragon plays restore. Exact official unusual copy/return interaction not independently observed.",
+    "retired": "BG33_240 no pool flag (official 34.2 removal) retained historical registered.",
+    "deferred": "BG31_301/Efficient Engineer verified present but not inserted; targeted Activate and repeated end-turn semantics require separate implementation. Twilight Traverser already active since v108.",
+    "strategyGuide": "https://note.com/itosaki/n/n651e3936f656?hl=en"
+  }
+}

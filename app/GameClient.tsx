@@ -32,6 +32,7 @@ import {
   getLegalTavernSpellTargetIds,
   getAiStrategyProfile,
   getHeroPowerActivationQuote,
+  getMinionActivationQuote,
   heroPowerHasAvailableUse,
   getScheduledOpponent,
   getMinionPurchaseCost,
@@ -9642,6 +9643,20 @@ export default function GameClient() {
               </span>
               <span>{human.board.length} / 7</span>
             </div>
+            {game.phase==="recruit" && human.board.some(minion=>getMinionActivationQuote(game,human.id,minion.instanceId)!==null) && (
+              <div className="minion-activate-row" aria-label="随从发动能力">
+                {human.board.flatMap((minion,index)=>{
+                  const quote=getMinionActivationQuote(game,human.id,minion.instanceId);
+                  if(!quote)return [];
+                  return [<button key={minion.instanceId} type="button" className="action-button secondary"
+                    data-testid="minion-activate" disabled={interactionLocked||!quote.usable||!quote.affordable}
+                    title={quote.usedThisTurn?"本回合已发动；使用龙牌可复原":quote.affordable?"施放巨龙风暴":"铸币不足"}
+                    onClick={()=>send({type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId})}>
+                    {index+1}. {minion.name} · {quote.usedThisTurn?"已发动":`发动（${quote.cost}金）`}
+                  </button>];
+                })}
+              </div>
+            )}
             <div className="board">
               {game.phase === "combat" && (
                 <BoardRow

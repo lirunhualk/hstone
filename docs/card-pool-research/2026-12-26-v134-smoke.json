@@ -1,0 +1,128 @@
+{
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v134",
+  "poolHash": "8474d6efae1b068c262f00e70dc5a93f9c7fee6e1e4b4320506250089d31d388",
+  "seedRanges": [
+    {
+      "startSeed": 102380001,
+      "seeds": 6
+    },
+    {
+      "startSeed": 102390001,
+      "seeds": 6
+    }
+  ],
+  "completed": 12,
+  "truncated": 0,
+  "phases": 432,
+  "parity": 432,
+  "dragonLobbies": 6,
+  "activatedGames": 2,
+  "observedSources": 1,
+  "total": {
+    "shop": 6,
+    "hand": 0,
+    "board": 2,
+    "purchases": 2,
+    "latePurchases": 2,
+    "paidActivations": 2,
+    "lateActivations": 2,
+    "activationGold": 4,
+    "activatedRecruitTurns": 2,
+    "multiplePaidRecruitTurns": 0,
+    "growthEvents": 214
+  },
+  "perProfile": {
+    "powerLevel": {
+      "shop": 1,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "latePurchases": 0,
+      "paidActivations": 0,
+      "lateActivations": 0,
+      "activationGold": 0,
+      "activatedRecruitTurns": 0,
+      "multiplePaidRecruitTurns": 0,
+      "growthEvents": 22
+    },
+    "balanced": {
+      "shop": 3,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "latePurchases": 0,
+      "paidActivations": 0,
+      "lateActivations": 0,
+      "activationGold": 0,
+      "activatedRecruitTurns": 0,
+      "multiplePaidRecruitTurns": 0,
+      "growthEvents": 72
+    },
+    "economy": {
+      "shop": 2,
+      "hand": 0,
+      "board": 2,
+      "purchases": 2,
+      "latePurchases": 2,
+      "paidActivations": 2,
+      "lateActivations": 2,
+      "activationGold": 4,
+      "activatedRecruitTurns": 2,
+      "multiplePaidRecruitTurns": 0,
+      "growthEvents": 22
+    },
+    "tempo": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "latePurchases": 0,
+      "paidActivations": 0,
+      "lateActivations": 0,
+      "activationGold": 0,
+      "activatedRecruitTurns": 0,
+      "multiplePaidRecruitTurns": 0,
+      "growthEvents": 36
+    },
+    "triple": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "latePurchases": 0,
+      "paidActivations": 0,
+      "lateActivations": 0,
+      "activationGold": 0,
+      "activatedRecruitTurns": 0,
+      "multiplePaidRecruitTurns": 0,
+      "growthEvents": 23
+    },
+    "magnetic": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "latePurchases": 0,
+      "paidActivations": 0,
+      "lateActivations": 0,
+      "activationGold": 0,
+      "activatedRecruitTurns": 0,
+      "multiplePaidRecruitTurns": 0,
+      "growthEvents": 33
+    },
+    "deathrattle": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "latePurchases": 0,
+      "paidActivations": 0,
+      "lateActivations": 0,
+      "activationGold": 0,
+      "activatedRecruitTurns": 0,
+      "multiplePaidRecruitTurns": 0,
+      "growthEvents": 6
+    }
+  },
+  "scope": "Actual activation Gold receipts at exactly 2 Gold; multiple per recruit turn can come from multiple physical sources, not evidence of refresh alone. Growth receipt includes all recurring enchantments. Not rank evidence."
+}

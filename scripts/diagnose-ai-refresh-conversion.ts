@@ -7,7 +7,7 @@ import {S15_V67_ROSTER_VERSION} from "../lib/game/content.ts";
 import {advanceHeadlessGameWithRefreshConversionDiagnostics,type AiRefreshConversionDiagnostic} from "../lib/game/engine.ts";
 const startSeed=98_965_001,seeds=24;
 let completed=0,truncated=0;
-type Bucket={offers:number;pulses:number;actualPulseStats:number;outcomes:Record<AiRefreshConversionDiagnostic["outcome"],number>;purchasedPulseStats:number;safeCertifiedRefreshAway:number;safeCertifiedUnfrozen:number;everCertifiedButNotBought:number;everCertifiedLaterUnaffordable:number;firstBudgetBlockNotBought:Record<"other-minion"|"spell"|"upgrade"|"unknown",number>};
+type Bucket={offers:number;pulses:number;actualPulseStats:number;outcomes:Record<AiRefreshConversionDiagnostic["outcome"],number>;purchasedPulseStats:number;safeCertifiedRefreshAway:number;safeCertifiedUnfrozen:number;everCertifiedButNotBought:number;everCertifiedLaterUnaffordable:number;firstBudgetBlockNotBought:Record<"other-minion"|"spell"|"upgrade"|"unknown",number>&{activation?:number}};
 const make=():Bucket=>({offers:0,pulses:0,actualPulseStats:0,outcomes:{bought:0,"refreshed-away":0,"unfrozen-end":0,"frozen-end":0,"removed-other":0},purchasedPulseStats:0,safeCertifiedRefreshAway:0,safeCertifiedUnfrozen:0,everCertifiedButNotBought:0,everCertifiedLaterUnaffordable:0,firstBudgetBlockNotBought:{"other-minion":0,spell:0,upgrade:0,unknown:0}});
 const total=make(),byProfile:Record<string,Bucket>={};
 for(let seed=startSeed;seed<startSeed+seeds;seed++){
@@ -20,7 +20,7 @@ for(let seed=startSeed;seed<startSeed+seeds;seed++){
     b.outcomes[obs.outcome]++;
     if(obs.outcome==="bought")b.purchasedPulseStats+=obs.pulseAttack+obs.pulseHealth;
     if(obs.everCertifiedAffordable&&obs.outcome!=="bought"){
-      b.everCertifiedButNotBought++;b.firstBudgetBlockNotBought[obs.firstBudgetBlockBy??"unknown"]++;
+      b.everCertifiedButNotBought++;const cause=obs.firstBudgetBlockBy??"unknown";b.firstBudgetBlockNotBought[cause]=(b.firstBudgetBlockNotBought[cause]??0)+1;
       if(obs.visibleAttack!==null&&!obs.affordableSafe)b.everCertifiedLaterUnaffordable++;
     }
     if(obs.affordableSafe&&obs.certifiedImmediate){

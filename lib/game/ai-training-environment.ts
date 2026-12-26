@@ -5,6 +5,7 @@ import {
   createGame,
   gameTransition,
   getHeroPowerActivationQuote,
+  getMinionActivationQuote,
   getLegalSpellcraftTargetIds,
   getLegalTavernSpellTargetIds,
   getMinionPurchaseQuote,
@@ -505,6 +506,13 @@ function recruitCandidates(state: GameState): CandidateAction[] {
     }
   });
 
+  player.board.forEach((minion,index)=>{
+    const quote=getMinionActivationQuote(state,player.id,minion.instanceId);
+    if(quote?.usable&&quote.affordable)candidates.push(candidate(
+      {type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId},
+      {source:reference("board",index),cost:{currency:"gold",amount:quote.cost}},
+    ));
+  });
   const heroPowerQuote = getHeroPowerActivationQuote(
     state,
     player.id,

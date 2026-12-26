@@ -1,0 +1,37 @@
+{
+  "browser": "Chromium headless 158.0.8127.0 (@sparticuz/chromium 158.0.1, temporary free test dependency)",
+  "basePath": "/hstone",
+  "scope": "Actual static Pages export, isolated synthetic native game save, local test server, art stubbed. Does not assert Surface hardware performance.",
+  "results": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "first_activation_gold": 8,
+      "reload_disabled": true,
+      "dragon_play_refresh": true,
+      "second_activation_gold": 6,
+      "actual_effects": [
+        4,
+        2
+      ],
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "first_activation_gold": 8,
+      "reload_disabled": true,
+      "dragon_play_refresh": true,
+      "second_activation_gold": 6,
+      "actual_effects": [
+        4,
+        2
+      ],
+      "page_errors": []
+    }
+  ]
+}

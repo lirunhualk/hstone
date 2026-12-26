@@ -1,3 +1,6 @@
+import {AiTrainingEnvironment} from "../lib/game/ai-training-environment.ts";
+import {S15_V134_ROSTER_VERSION,S15_SCALED_SOVEREIGN_ID,S15_ACTIVATION_USED_ROUND_COUNTER} from "../lib/game/s15-rotation-v134.ts";
+import {getMinionActivationQuote} from "../lib/game/engine.ts";
 import { ACTIVE_TRINKET_DEFINITIONS } from "../lib/game/engine.ts";
 import { S15_V133_ROSTER_VERSION,S15_TIMELESS_MOUNT_ID,S15_ECHOING_ROAR_ID,S15_DRAGONSTORM_ID } from "../lib/game/s15-rotation-v133.ts";
 import { recurringGrowthStats, RECURRING_GROWTH_ATTACK_COUNTER, RECURRING_GROWTH_HEALTH_COUNTER } from "../lib/game/recurring-growth.ts";
@@ -608,7 +611,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V133_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V134_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -7523,4 +7526,138 @@ test("v133 native AI purchases and casts Dragonstorm when three Dragons can real
   }
   const retained=after.board.find(c=>c.instanceId===mount.instanceId)!;
   assert.deepEqual([retained.attack,retained.health],[before[0]+2,before[1]+2]);
+});
+
+function sovereignFixture(copies=1){
+  let state=eligibleRotationState(S15_SCALED_SOVEREIGN_ID,S15_V134_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=buyCopies(state,S15_SCALED_SOVEREIGN_ID,copies);state=playMinion(state,S15_SCALED_SOVEREIGN_ID);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  state.players[0].gold=10;state.round=10;
+  return state;
+}
+function sovereign(state:GameState){return state.players[0].board.find(c=>c.definitionId===S15_SCALED_SOVEREIGN_ID)!;}
+function activateSovereign(state:GameState,sourceInstanceId=sovereign(state).instanceId){return gameReducer(state,{type:"ACTIVATE_MINION",sourceInstanceId});}
+test("v134 Scaled Sovereign exact verified print and pool with historical Charmwing retained",()=>{
+  const current=getMinionDefinition(S15_SCALED_SOVEREIGN_ID);
+  assert.deepEqual([current.cardId,current.goldenCardId,current.name,current.tier,current.attack,current.health,current.tribes,current.activate],
+    ["BG37_011","BG37_011_G","鳞甲龙君",6,5,7,["dragon"],{kind:"castDragonstorm",cost:2,refreshAfterPlayedTribe:"dragon"}]);
+  const seed=sovereignFixture().seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V133_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V134_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_SCALED_SOVEREIGN_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),["BG33_240"]);
+    assert.deepEqual(old.spellPool,now.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V133_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V134_ROSTER_VERSION));
+    assert.ok(old.pool.BG33_240>0&&now.pool[S15_SCALED_SOVEREIGN_ID]>0);assert.ok(restoreSave(old));assert.ok(restoreSave(now));
+  }
+  assert.equal(createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V134_ROSTER_VERSION).pool[S15_SCALED_SOVEREIGN_ID],0);
+  assert.equal(getMinionDefinition("BG33_240").cardId,"BG33_240");
+});
+test("v134 native activation pays two Gold once, records an actual spell, rejects repeated/foreign use",()=>{
+  let state=sovereignFixture();
+  const original=state,source=sovereign(state),p=state.players[0],gold=p.gold,spends=p.goldSpentThisTurn,cast=p.tavernSpellsCastThisTurn,stock=state.spellPool[S15_DRAGONSTORM_ID];
+  assert.deepEqual(getMinionActivationQuote(state,p.id,source.instanceId),{cost:2,affordable:true,usable:true,usedThisTurn:false});
+  assert.equal(activateSovereign(state,"opponent-unknown"),state);
+  state=activateSovereign(state);const after=state.players[0];
+  assert.equal(after.gold,gold-2);assert.equal(after.goldSpentThisTurn,spends+2);
+  assert.equal(after.tavernSpellsCastThisTurn,cast+1);assert.equal(after.lastTavernSpellDefinitionId,S15_DRAGONSTORM_ID);
+  assert.equal(state.spellPool[S15_DRAGONSTORM_ID],stock);assert.deepEqual(recurringGrowthStats(sovereign(state)),{attack:2,health:2});
+  assert.equal(sovereign(state).effectCounters?.[S15_ACTIVATION_USED_ROUND_COUNTER],state.round);
+  assert.deepEqual(getMinionActivationQuote(state,p.id,source.instanceId),{cost:2,affordable:true,usable:false,usedThisTurn:true});
+  assert.equal(activateSovereign(state),state);assert.equal(original.players[0].gold,gold);
+  state=restoreSave(state);assert.equal(activateSovereign(state),state);
+});
+test("v134 real Dragon play refreshes the spent physical source; purchase or other tribe does not",()=>{
+  let state=activateSovereign(sovereignFixture());const source=sovereign(state),sourceId=source.instanceId;
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");
+  assert.ok(getMinionActivationQuote(state,state.players[0].id,sourceId)?.usedThisTurn);
+  state=buyCopies(state,"s15-BG37_009");assert.ok(getMinionActivationQuote(state,state.players[0].id,sourceId)?.usedThisTurn);
+  state=playMinion(state,"s15-BG37_009");const p=state.players[0],dragon=p.board.find(c=>c.definitionId==="s15-BG37_009")!;
+  assert.ok(getMinionActivationQuote(state,p.id,sourceId)?.usable);assert.deepEqual(recurringGrowthStats(dragon),{attack:0,health:0});
+  const gold=p.gold;state=activateSovereign(state,sourceId);
+  assert.equal(state.players[0].gold,gold-2);assert.deepEqual(recurringGrowthStats(sovereign(state)),{attack:4,health:4});
+  assert.deepEqual(recurringGrowthStats(state.players[0].board.find(c=>c.instanceId===dragon.instanceId)!),{attack:2,health:2});
+  assert.deepEqual(recurringGrowthStats(state.players[0].board.find(c=>c.definitionId==="BG35_801")!),{attack:0,health:0});
+});
+test("v134 Golden activation repeats real spell twice without doubling the Gold price; bonuses sampled",()=>{
+  let state=sovereignFixture(3);const p=state.players[0],cast=p.tavernSpellsCastThisTurn;p.tavernSpellAttackBonus=1;p.tavernSpellHealthBonus=2;
+  assert.equal(sovereign(state).cardId,"BG37_011_G");assert.deepEqual([sovereign(state).attack,sovereign(state).health],[10,14]);
+  state=activateSovereign(state);assert.equal(state.players[0].gold,8);assert.equal(state.players[0].tavernSpellsCastThisTurn,cast+2);
+  assert.deepEqual(recurringGrowthStats(sovereign(state)),{attack:6,health:8});
+  state=restoreSave(state);assert.equal(activateSovereign(state),state);
+});
+test("v134 insufficient gold, invalid phase, hand card and pending interaction do not spend",()=>{
+  const state=sovereignFixture();const p=state.players[0],source=sovereign(state);p.gold=1;
+  assert.equal(getMinionActivationQuote(state,p.id,source.instanceId)?.affordable,false);assert.equal(activateSovereign(state),state);
+  p.gold=10;state.phase="combat";assert.equal(activateSovereign(state),state);
+  state.phase="recruit";state.pendingInteraction={kind:"target",interactionId:"v134-blocked",playerId:p.id,sourceInstanceId:source.instanceId,optionInstanceIds:[source.instanceId],attack:1,health:1,repetitions:1};
+  assert.equal(activateSovereign(state),state);state.pendingInteraction=null;
+  p.board=[];p.hand=[source];assert.equal(activateSovereign(state,source.instanceId),state);
+});
+test("v134 each physical source resets on the next recruit round, not on save reload",()=>{
+  let state=activateSovereign(sovereignFixture());
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801");state.players[1].board=[state.players[0].board.pop()!];
+  prepareTravelFight(state,100,100);state.round=10;const id=sovereign(state).instanceId;
+  state=gameReducer(state,{type:"END_TURN"});assert.equal(activateSovereign(state,id),state);state=gameReducer(state,{type:"CONTINUE"});
+  assert.ok(state.round>10&&getMinionActivationQuote(state,state.players[0].id,id)?.usable);
+  assert.ok(restoreSave(state));
+});
+test("v134 activation counter save validation rejects future or non-source spent markers",()=>{
+  const state=activateSovereign(sovereignFixture()),id=sovereign(state).instanceId;
+  for(const invalid of [-1,0,11,1.5]){
+    const copy=structuredClone(state);copy.players[0].board.find(c=>c.instanceId===id)!.effectCounters![S15_ACTIVATION_USED_ROUND_COUNTER]=invalid;
+    assert.equal(normalizePersistedGameState(copy),null);
+  }
+  let non=buyCopies(state,"BG35_801");non=playMinion(non,"BG35_801");
+  non.players[0].board.find(c=>c.definitionId==="BG35_801")!.effectCounters![S15_ACTIVATION_USED_ROUND_COUNTER]=10;
+  assert.equal(normalizePersistedGameState(non),null);
+});
+test("v134 AI uses real activation before playing a Dragon and again after refresh",()=>{
+  let state=sovereignFixture();
+  state=buyCopies(state,"s15-BG28_595");state=playMinion(state,"s15-BG28_595");
+  state=buyCopies(state,"s15-BG37_009");
+  const human=state.players[0],ai=state.players[1],beforeIds=human.board.map(c=>c.instanceId),entry=human.hand.find(c=>c.definitionId==="s15-BG37_009")!;
+  ai.board=human.board;human.board=[];ai.hand=[entry];human.hand=[];ai.gold=4;ai.tavernTier=6;ai.heroPowerId=null;ai.trinketIds=[];ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  for(const other of state.players.slice(2)){other.alive=false;other.health=0;other.board=[];other.hand=[];other.shop=[];other.gold=0;}
+  const initialCasts=ai.tavernSpellsCastThisTurn;
+  const allBots=structuredClone(state);for(const bot of allBots.players)bot.isHuman=false;
+  Object.assign(allBots.players[0],{gold:0,freeRefreshes:0,shop:[],spellShop:null,additionalSpellShop:[]});
+  const flow:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(allBots,row=>flow.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(allBots));
+  assert.equal(flow.find(r=>r.seat===ai.id)?.goldSpend.activation,4);
+  state=gameReducer(state,{type:"END_TURN"});const after=state.players[1];
+  assert.equal(after.gold,0);assert.equal(after.tavernSpellsCastThisTurn-initialCasts,2);
+  for(const id of beforeIds){const c=after.board.find(c=>c.instanceId===id)!;assert.ok(c);assert.deepEqual(recurringGrowthStats(c),{attack:4,health:4});}
+  assert.deepEqual(recurringGrowthStats(after.board.find(c=>c.instanceId===entry.instanceId)!),{attack:2,health:2});
+});
+test("v134 public training action uses opaque own-board reference and masks already used ability",()=>{
+  const state=sovereignFixture();for(const p of state.players)p.isHuman=false;
+  const environment=AiTrainingEnvironment.fromHeadlessState(state,0);
+  const action=environment.legalActions().find(a=>a.type==="ACTIVATE_MINION")!;
+  assert.ok(action);assert.deepEqual(action.source,{zone:"board",index:0});assert.deepEqual(action.cost,{currency:"gold",amount:2});
+  assert.doesNotMatch(JSON.stringify(action),/sourceInstanceId|player-|rngState|spellPool/);
+  const result=environment.step(action.token);assert.equal(result.accepted,true);assert.equal(result.observation.own.gold,8);
+  assert.ok(!result.legalActions.some(a=>a.type==="ACTIVATE_MINION"));
+  assert.deepEqual(recurringGrowthStats(sovereign(environment.snapshotForBenchmark())),{attack:2,health:2});
+});
+test("v134 two owned Sovereigns each have their own charge and the actual second Dragon played refreshes the first",()=>{
+  let state=activateSovereign(sovereignFixture());const first=sovereign(state).instanceId;
+  state=buyCopies(state,S15_SCALED_SOVEREIGN_ID);state=playMinion(state,S15_SCALED_SOVEREIGN_ID);
+  const p=state.players[0],second=p.board.find(c=>c.definitionId===S15_SCALED_SOVEREIGN_ID&&c.instanceId!==first)!.instanceId;
+  assert.equal(getMinionActivationQuote(state,p.id,first)?.usable,true);assert.equal(getMinionActivationQuote(state,p.id,second)?.usable,true);
+  state=activateSovereign(state,first);assert.equal(getMinionActivationQuote(state,p.id,first)?.usable,false);assert.equal(getMinionActivationQuote(state,p.id,second)?.usable,true);
+  state=activateSovereign(state,second);assert.equal(getMinionActivationQuote(state,p.id,second)?.usable,false);
+  assert.deepEqual(recurringGrowthStats(state.players[0].board.find(c=>c.instanceId===first)!),{attack:6,health:6});
+  assert.deepEqual(recurringGrowthStats(state.players[0].board.find(c=>c.instanceId===second)!),{attack:4,health:4});
+});
+test("v134 a raw copy is separately ready, original physical source remains spent",()=>{
+  let state=activateSovereign(sovereignFixture());const source=sovereign(state),human=state.players[0],other=state.players[1];
+  other.board=[source];human.board=[];human.heroPowerId="hero-power-tb_baconshop_hp_077";human.lastOpponentId=other.id;human.gold=10;
+  state=gameReducer(state,{type:"ACTIVATE_HERO_POWER"});
+  const copy=state.players[0].shop.find(c=>c.definitionId===S15_SCALED_SOVEREIGN_ID)!;
+  assert.ok(copy);assert.notEqual(copy.instanceId,source.instanceId);assert.equal(copy.effectCounters?.[S15_ACTIVATION_USED_ROUND_COUNTER],undefined);
+  assert.equal(state.players[1].board[0].effectCounters?.[S15_ACTIVATION_USED_ROUND_COUNTER],state.round);
+  assert.deepEqual(recurringGrowthStats(copy),{attack:0,health:0});
 });

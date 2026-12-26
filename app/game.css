@@ -13555,3 +13555,18 @@ button.battle-log-event[aria-current="step"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* Recruit-only, physical minion ability controls remain separate from drag
+   targets and don't consume space in card portraits or the combat board. */
+.minion-activate-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+}
+.minion-activate-row .action-button {
+  min-height: 28px;
+  padding: 4px 10px;
+  font-size: 12px;
+}
