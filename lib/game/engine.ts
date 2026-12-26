@@ -28420,7 +28420,12 @@ export interface AiSquirkyShopWindow {
   boardSize:number;handSize:number;ownedSourceIds:string[];heldStatIds:string[];
   bestMinionId:string|null;protectedShopId:string|null;affordableTripleIds:string[];
   purchasesBefore:number;
-  sources:Array<{id:string;cost:number|null;currency:"gold"|"health"|null;canBuy:boolean;copies:number;rawPlayDamage:number}>;
+  sources:Array<{id:string;cost:number|null;currency:"gold"|"health"|null;canBuy:boolean;copies:number;rawPlayDamage:number;
+    fullBoard?:{margin:number;statWeight:number;acquiredStats:number;golden:boolean;options:Array<{
+      soldId:string;soldDefinitionId:string;soldStats:number;golden:boolean;gain:number;growthLoss:number;
+      recurring:boolean;saleTrigger:boolean;keywordCount:number;refund:number;hasAttachments:boolean;hasCombatRole:boolean;
+    }>}
+  }>;
   spells:Array<{id:string;definitionId:string;cost:number|null;currency:"gold"|"health"|null;canBuy:boolean;safeSimpleTargetIds:string[]}>;
 }
 function observeAiSquirkyShopWindow(state:GameState,player:PlayerState,actions:number,refreshes:number,bestMinionId:string|null,protectedShopId:string|null):void{
@@ -28438,8 +28443,24 @@ function observeAiSquirkyShopWindow(state:GameState,player:PlayerState,actions:n
     affordableTripleIds:player.shop.filter((c,i)=>tripleProgressForCandidate(player,c)>=2&&canAiPurchaseMinion(state,player,i)).map(c=>c.instanceId),
     sources:sources.map(c=>{
       const index=player.shop.indexOf(c),q=getMinionPurchaseQuote(state,player.id,index);
+      const profile=getAiStrategyProfile(player.id);
+      const fullBoard=player.board.length===MAX_BOARD_SIZE&&q?.currency==="gold"&&q.affordable
+        ?{margin:profile.replacementMargin,statWeight:profile.statWeight,acquiredStats:flowStats(aiAcquisitionView(player,c)),golden:c.golden,
+          options:aiReplacementOptions(player,c).map(o=>{
+            const sold=player.board[o.boardIndex];
+            return {soldId:sold.instanceId,soldDefinitionId:sold.definitionId,soldStats:flowStats(sold),golden:sold.golden,
+              gain:o.gain,growthLoss:o.growthLoss,recurring:flowRecurringSource(sold)||recurringRecruitGrowthSource(sold),
+              saleTrigger:minionEffectSources(sold).some(x=>(getMinionDefinition(x.definitionId).afterSold?.length??0)>0),
+              keywordCount:countS15DistinctBonusKeywords([sold])+Number(sold.poisonous)+Number(Boolean(sold.stealth))+Number(sold.cleave)+Number(sold.alwaysAttacksLowestAttack),
+              refund:getMinionSellValue(state,player.id,sold),
+              hasAttachments:sold.attachments.length>0||Boolean(sold.learnedDeathrattles?.length),
+              hasCombatRole:definitionHasDeathrattle(sold.definitionId)||minionEffectSources(sold).some(x=>{
+                const d=getMinionDefinition(x.definitionId);return Boolean(d.avenge||d.rally?.length||d.startOfCombat?.length||d.aura||d.extraDeathrattles);
+              })};
+          })}:undefined;
       return {id:c.instanceId,cost:q?.cost??null,currency:q?.currency??null,canBuy:canAiPurchaseMinion(state,player,index),
-        copies:tripleProgressForCandidate(player,c),rawPlayDamage:projectedAiMinionPlayDamage(state,player,c).rawDamage};
+        copies:tripleProgressForCandidate(player,c),rawPlayDamage:projectedAiMinionPlayDamage(state,player,c).rawDamage,
+        ...(fullBoard?{fullBoard}:{})};
     }),
     spells:tavernSpellShopOffers(player).filter(c=>squirkyCanImproveSpell(getTavernSpellDefinition(c.definitionId))).map(c=>{
       const d=getTavernSpellDefinition(c.definitionId),q=getTavernSpellPurchaseQuote(state,player.id,c.instanceId);
