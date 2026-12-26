@@ -50,5 +50,7 @@ test("spent diagnostic and unrun sealed confirmation cannot be used by benchmark
   for(const [startSeed,seeds] of [[102480001,32],[102480032,1],[102490001,200],[102490200,1]]) {
     assert.equal(evaluateAiBenchmarkSeedAccess({startSeed,seeds}).allowed,false);
   }
-  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102500001,seeds:1}).allowed,true);
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102500001,seeds:1}).allowed,false);
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102520001,seeds:1}).allowed,false);
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102530001,seeds:1}).allowed,true);
 });

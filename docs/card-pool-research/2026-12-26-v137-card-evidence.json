@@ -1,0 +1,160 @@
+{
+  "build": 260747,
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "officialPreview": "https://hearthstone.blizzard.com/en-us/news/24316976",
+  "officialChinesePreview": "https://hs.blizzard.cn/news/24316976/index.html",
+  "scope": "Ordinary solo active Pirate. Normal and golden cost 1, reduce current physical Tavern cards by 1/2; no replacement/retirement. Gold-only quote reduction in mixed rules, existing frozen offer keeps own enchantment but refreshed/replenished offers have no reduction. No direct official server replay for frozen carry or mixed custom health pricing; follows current-offer enchantment semantics already implemented in v94. Same portrait bytes normal/golden are returned by CDN; no binaries committed.",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG37_231": {
+      "enUS": {
+        "id": "BG37_231",
+        "dbfId": 135703,
+        "name": "Crooked Banker",
+        "techLevel": 4,
+        "attack": 5,
+        "health": 6,
+        "races": [
+          "PIRATE"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 135704,
+        "mechanics": null,
+        "cardTextSha256": "57ea3880228d16cb2272356c13dc43ec97f6aff5857d69189e715d04e1c19d36"
+      },
+      "zhCN": {
+        "id": "BG37_231",
+        "dbfId": 135703,
+        "name": "违规的银行职员",
+        "techLevel": 4,
+        "attack": 5,
+        "health": 6,
+        "races": [
+          "PIRATE"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 135704,
+        "mechanics": null,
+        "cardTextSha256": "8d62e96845ff332fc2229d0eb98af61790bb2296e2b697a9994cba0fdcdaa589"
+      },
+      "xml": {
+        "TAG_SCRIPT_DATA_NUM_1": "1",
+        "TAG_SCRIPT_DATA_NUM_2": "1",
+        "HEALTH": "6",
+        "ATK": "5",
+        "BACON_TRIPLE_UPGRADE_MINION_ID": "135704",
+        "TECH_LEVEL": "4",
+        "IS_BACON_POOL_MINION": "1",
+        "BACON_SUBSET_PIRATE": "1",
+        "INTERACTABLE_OBJECT": "1",
+        "INTERACTABLE_OBJECT_COST": "1"
+      },
+      "portraitGET": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG37_231.webp",
+          "status": 200,
+          "bytes": 9912,
+          "sha256": "af6994e8e2a4d45b74a693bede967811c9f685d4b2d4d965677f4c76557caab6",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG37_231.webp",
+          "status": 200,
+          "bytes": 28096,
+          "sha256": "5c3594f2918ab91d44121ae56efa8df04bd7abe5dee2e83c95f806ff1cdd6be7",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    "BG37_231_G": {
+      "enUS": {
+        "id": "BG37_231_G",
+        "dbfId": 135704,
+        "name": "Crooked Banker",
+        "techLevel": 4,
+        "attack": 10,
+        "health": 12,
+        "races": [
+          "PIRATE"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsNormalDbfId": 135703,
+        "battlegroundsPremiumDbfId": null,
+        "mechanics": null,
+        "cardTextSha256": "1cb1408847f25c48674af9b4fe75dabc0dac9e35121f30fafc941d3ec2ff008c"
+      },
+      "zhCN": {
+        "id": "BG37_231_G",
+        "dbfId": 135704,
+        "name": "违规的银行职员",
+        "techLevel": 4,
+        "attack": 10,
+        "health": 12,
+        "races": [
+          "PIRATE"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsNormalDbfId": 135703,
+        "battlegroundsPremiumDbfId": null,
+        "mechanics": null,
+        "cardTextSha256": "dd7b78d1d35647b9818d46d86cfe8d69f5b143592566165dc72c0e216143d0bd"
+      },
+      "xml": {
+        "TAG_SCRIPT_DATA_NUM_1": "1",
+        "TAG_SCRIPT_DATA_NUM_2": "2",
+        "HEALTH": "12",
+        "ATK": "10",
+        "TECH_LEVEL": "4",
+        "INTERACTABLE_OBJECT": "1",
+        "INTERACTABLE_OBJECT_COST": "1"
+      },
+      "portraitGET": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG37_231_G.webp",
+          "status": 200,
+          "bytes": 9912,
+          "sha256": "af6994e8e2a4d45b74a693bede967811c9f685d4b2d4d965677f4c76557caab6",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG37_231_G.webp",
+          "status": 200,
+          "bytes": 28096,
+          "sha256": "5c3594f2918ab91d44121ae56efa8df04bd7abe5dee2e83c95f806ff1cdd6be7",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  }
+}

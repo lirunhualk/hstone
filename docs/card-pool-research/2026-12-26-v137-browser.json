@@ -1,0 +1,111 @@
+{
+  "chromium": "158.0.8127.0",
+  "distribution": "@sparticuz/chromium 158.0.1, isolated temporary installation, no binary included in repo",
+  "scope": "Actual /hstone production static export and synthetic, isolated saved-state fixture. Browser clicked native paid activation, observed real quotes, bought same physical minion and spell, reloaded; card art requests stubbed only for UI test, real CDN GET validation separately recorded. No Surface hardware/performance claim.",
+  "banker": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "activation_gold": 1,
+      "minion_price_before_after": [
+        3,
+        2
+      ],
+      "spell_price_before_after": [
+        2,
+        1
+      ],
+      "gold_after_both_purchases": 6,
+      "same_physical_offers": true,
+      "reload_disabled": true,
+      "purchased_offer_fields_cleared": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "activation_gold": 1,
+      "minion_price_before_after": [
+        3,
+        2
+      ],
+      "spell_price_before_after": [
+        2,
+        1
+      ],
+      "gold_after_both_purchases": 6,
+      "same_physical_offers": true,
+      "reload_disabled": true,
+      "purchased_offer_fields_cleared": true,
+      "page_errors": []
+    }
+  ],
+  "reverberRegression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "actual_play_from_hand": true,
+      "pending_reload_choices": 2,
+      "selected_friendly_non_dragon": true,
+      "gold_unchanged": 10,
+      "real_roar_count": 1,
+      "growth": [
+        3,
+        3
+      ],
+      "reloaded_resolved": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "actual_play_from_hand": true,
+      "pending_reload_choices": 2,
+      "selected_friendly_non_dragon": true,
+      "gold_unchanged": 10,
+      "real_roar_count": 1,
+      "growth": [
+        3,
+        3
+      ],
+      "reloaded_resolved": true,
+      "page_errors": []
+    }
+  ],
+  "engineerRegression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 9,
+      "real_generated_id": "BG34_634t",
+      "other_target_credit_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 9,
+      "real_generated_id": "BG34_634t",
+      "other_target_credit_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    }
+  ]
+}

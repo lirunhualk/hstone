@@ -1318,7 +1318,8 @@ export interface MinionDefinition {
   alwaysAttacksLowestAttack?: boolean;
   /** Paid once per recruit turn unless the card itself explicitly refreshes. */
   activate?: { kind: "castDragonstorm"; cost: number; refreshAfterPlayedTribe?: Tribe }
-    | { kind: "triggerEndOfTurn"; cost: number; refreshAfterPlayedTribe?: never };
+    | { kind: "triggerEndOfTurn"; cost: number; refreshAfterPlayedTribe?: never }
+    | { kind: "discountCurrentTavern"; cost:number; refreshAfterPlayedTribe?:never };
   battlecry?: readonly MinionEffect[];
   interactiveBattlecry?: InteractiveBattlecry;
   deathrattle?: readonly MinionEffect[];
@@ -1462,6 +1463,8 @@ export interface MinionDefinition {
 export interface MinionInstance {
   /** Shop-instance price reduction; never retained in hand/on board. */
   shopPriceReduction?: number;
+  /** Gold-only reduction attached to the current Tavern offer. */
+  shopGoldPriceReduction?: number;
   kind: "minion" | "tripleReward";
   instanceId: string;
   definitionId: string;
@@ -1818,6 +1821,8 @@ export interface TavernSpellDefinition {
 export interface TavernSpellInstance {
   /** Shop-instance price reduction; printed spell cost remains unchanged. */
   shopPriceReduction?: number;
+  /** Gold-only reduction attached to the current Tavern offer. */
+  shopGoldPriceReduction?: number;
   kind: "tavernSpell";
   instanceId: string;
   definitionId: string;

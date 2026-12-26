@@ -67,6 +67,7 @@ export interface AiTrainingLearnedDeathrattleObservation {
  */
 export interface AiTrainingMinionObservation {
   shopPriceReduction?: number;
+  shopGoldPriceReduction?: number;
   kind: MinionInstance["kind"];
   definitionId: string;
   cardId: string;
@@ -157,6 +158,7 @@ export interface AiTrainingSpellcraftObservation {
 
 export interface AiTrainingTavernSpellObservation {
   shopPriceReduction?: number;
+  shopGoldPriceReduction?: number;
   kind: "tavernSpell";
   definitionId: string;
   cardId: string;
@@ -518,6 +520,7 @@ function observeMinion(
   return {
     kind: minion.kind,
     ...(minion.shopPriceReduction===undefined?{}:{shopPriceReduction:minion.shopPriceReduction}),
+    ...(minion.shopGoldPriceReduction===undefined?{}:{shopGoldPriceReduction:minion.shopGoldPriceReduction}),
     definitionId: minion.definitionId,
     cardId: minion.cardId,
     name: minion.name,
@@ -580,6 +583,7 @@ function observeTavernSpell(
   return {
     kind: spell.kind,
     ...(spell.shopPriceReduction===undefined?{}:{shopPriceReduction:spell.shopPriceReduction}),
+    ...(spell.shopGoldPriceReduction===undefined?{}:{shopGoldPriceReduction:spell.shopGoldPriceReduction}),
     definitionId: spell.definitionId,
     cardId: spell.cardId,
     name: spell.name,

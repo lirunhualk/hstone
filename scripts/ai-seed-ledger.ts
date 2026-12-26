@@ -2564,6 +2564,27 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       startSeed: 102490001,
       endSeed: 102490200,
     }),
+    Object.freeze({
+      id: "frostlamp-v137-102500001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102500001,
+      endSeed: 102500003,
+      retirementReason: "banker-previous-roster-compatibility-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v137-102510001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102510001,
+      endSeed: 102510024,
+      retirementReason: "banker-native-offer-discount-rule-smoke-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v137-102520001-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102520001,
+      endSeed: 102520008,
+      retirementReason: "banker-final-overflow-guard-rule-smoke-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,3 +1,4 @@
+import {S15_V137_ROSTER_VERSION,S15_CROOKED_BANKER_ID} from "../lib/game/s15-rotation-v137.ts";
 import {S15_V136_ROSTER_VERSION,S15_REVERBER_DRAKE_ID} from "../lib/game/s15-rotation-v136.ts";
 import {S15_V135_ROSTER_VERSION,S15_EFFICIENT_ENGINEER_ID} from "../lib/game/s15-rotation-v135.ts";
 import {AiTrainingEnvironment} from "../lib/game/ai-training-environment.ts";
@@ -613,7 +614,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V136_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V137_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -8017,4 +8018,174 @@ test("v136 selected target receives the natural first end-of-turn pulse exactly 
   const actual=state.players[0].board.find(c=>c.instanceId===id)!;
   assert.deepEqual([actual.attack,actual.health],[before[0]+3,before[1]+3]);assert.deepEqual(recurringGrowthStats(actual),{attack:3,health:3});
   assert.ok(restoreSave(state));
+});
+
+function bankerFixture(copies=1,secondSource=false):GameState{
+  let state=createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V137_ROSTER_VERSION);assert.ok(state.pool[S15_CROOKED_BANKER_ID]>0);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=playMinion(buyCopies(state,S15_CROOKED_BANKER_ID,copies),S15_CROOKED_BANKER_ID);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  if(secondSource)state=playMinion(buyCopies(state,S15_CROOKED_BANKER_ID,1),S15_CROOKED_BANKER_ID);
+  state=refreshOnly(state,S15_CROOKED_BANKER_ID,2,4);
+  const p=state.players[0];p.gold=10;state.round=10;
+  return state;
+}
+function bankerCast(state:GameState,sourceId=state.players[0].board.find(c=>c.definitionId===S15_CROOKED_BANKER_ID)!.instanceId){
+  return gameReducer(state,{type:"ACTIVATE_MINION",sourceInstanceId:sourceId});
+}
+function bankerSpell(state:GameState,id:string,ordinal=0){
+  const d=getTavernSpellDefinition(id),p=state.players[0];
+  const card={kind:"tavernSpell" as const,instanceId:"banker-test-spell-"+ordinal,definitionId:d.id,cardId:d.cardId,name:d.name,tier:d.tier,
+    cost:d.cost,description:d.description,spellFamily:"tavern" as const,target:d.target};
+  if(ordinal===0)p.spellShop=card;else p.additionalSpellShop.push(card);
+  return card.instanceId;
+}
+test("v137 Banker ordinary/golden fixed print is the sole new pool entrant in supported modes",()=>{
+  const d=getMinionDefinition(S15_CROOKED_BANKER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.activate],
+    ["BG37_231","BG37_231_G","违规的银行职员",4,5,6,["pirate"],{kind:"discountCurrentTavern",cost:1}]);
+  const seed=bankerFixture().seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V136_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V137_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_CROOKED_BANKER_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);assert.ok(now.pool[S15_CROOKED_BANKER_ID]>0);
+    assert.ok(restoreSave(now));assert.ok(restoreSave(old));
+    old.pool[S15_CROOKED_BANKER_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+test("v137 ordinary Banker pays one Gold for every current minion and spell, exact quote savings and no carry to bought cards",()=>{
+  let state=bankerFixture();const p=state.players[0];
+  const spell=bankerSpell(state,"tavern-spell-fortify"),second=bankerSpell(state,"tavern-spell-fortify",1);
+  const initial=getMinionPurchaseQuote(state,p.id,0)!;
+  const first=getTavernSpellPurchaseQuote(state,p.id,spell)!;
+  const source=p.board[0],beforeGold=p.gold,beforeSpent=p.goldSpentThisTurn,beforeRng=state.rngState;
+  assert.ok(initial.cost>=1&&first.cost>=1);
+  assert.deepEqual(getMinionActivationQuote(state,p.id,source.instanceId),{cost:1,affordable:true,usable:true,usedThisTurn:false});
+  assert.equal(gameReducer(state,{type:"ACTIVATE_MINION",sourceInstanceId:source.instanceId,targetInstanceId:source.instanceId}),state);
+  state=bankerCast(state);const n=state.players[0];
+  assert.equal(n.gold,beforeGold-1);assert.equal(n.goldSpentThisTurn,beforeSpent+1);assert.equal(state.rngState,beforeRng);
+  assert.ok([...n.shop,n.spellShop!,...n.additionalSpellShop].every(c=>c.shopGoldPriceReduction===1));
+  assert.deepEqual(getMinionPurchaseQuote(state,n.id,0),{currency:"gold",cost:initial.cost-1,affordable:true,bankerGoldSaved:1});
+  assert.deepEqual(getTavernSpellPurchaseQuote(state,n.id,spell),{currency:"gold",cost:first.cost-1,affordable:true,bankerGoldSaved:1});
+  assert.equal(bankerCast(state),state);state=restoreSave(state);assert.equal(bankerCast(state),state);
+  const picked=state.players[0].shop[0].instanceId;
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  assert.equal(state.players[0].gold,beforeGold-1-(initial.cost-1));
+  const acquired=state.players[0].hand.find(c=>c.instanceId===picked);assert.ok(acquired?.kind==="minion");assert.equal(acquired.shopGoldPriceReduction,undefined);
+  state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:spell});
+  assert.equal(state.players[0].gold,beforeGold-1-(initial.cost-1)-(first.cost-1));
+  const acquiredSpell=state.players[0].hand.find(c=>c.instanceId===spell);assert.ok(acquiredSpell?.kind==="tavernSpell");assert.equal(acquiredSpell.shopGoldPriceReduction,undefined);
+  assert.equal(state.players[0].spellShop?.instanceId,second);
+  assert.ok(restoreSave(state));
+});
+test("v137 Golden Banker applies two Gold reduction for one Gold, health quotes remain untouched; no negative quote",()=>{
+  let state=bankerFixture(3);let p=state.players[0];
+  assert.ok(p.board[0].golden);assert.deepEqual([p.board[0].attack,p.board[0].health],[10,12]);
+  const health=bankerSpell(state,"tavern-spell-hasty-excavation"),gold=bankerSpell(state,"tavern-spell-fortify",1);
+  const healthBefore=getTavernSpellPurchaseQuote(state,p.id,health),goldBefore=getTavernSpellPurchaseQuote(state,p.id,gold)!;
+  p.shop[0].shopPriceReduction=3;
+  // A mixed-mode Health-priced offer is not a Gold purchase.
+  p.shop[1].effectCounters={...p.shop[1].effectCounters,demonicTapestryHealthPrice:1};
+  const healthMinionBefore=getMinionPurchaseQuote(state,p.id,1);
+  assert.equal(healthMinionBefore?.currency,"health");
+  state=bankerCast(state);p=state.players[0];
+  assert.deepEqual(getMinionPurchaseQuote(state,p.id,1),healthMinionBefore);
+  assert.equal(p.gold,9);assert.ok([...p.shop,p.spellShop!,...p.additionalSpellShop].every(c=>c.shopGoldPriceReduction===2));
+  assert.deepEqual(getTavernSpellPurchaseQuote(state,p.id,health),healthBefore);
+  assert.equal(getTavernSpellPurchaseQuote(state,p.id,gold)?.cost,Math.max(0,goldBefore.cost-2));
+  assert.deepEqual(getMinionPurchaseQuote(state,p.id,0),{currency:"gold",cost:0,affordable:true});
+  assert.ok(restoreSave(state));
+});
+test("v137 independent physical Bankers stack; frozen existing offers keep the reduction, refreshed ones do not",()=>{
+  let state=bankerFixture(1,true);const ids=state.players[0].board.map(c=>c.instanceId);
+  bankerSpell(state,"tavern-spell-fortify");
+  state=bankerCast(state,ids[0]);state=bankerCast(state,ids[1]);
+  let p=state.players[0];assert.equal(p.gold,8);assert.ok([...p.shop,p.spellShop!].every(c=>c.shopGoldPriceReduction===2));
+  assert.equal(bankerCast(state,ids[0]),state);
+  const old=Object.fromEntries([...p.shop,p.spellShop!].map(c=>[c.instanceId,c.shopGoldPriceReduction]));
+  state=gameReducer(state,{type:"TOGGLE_FREEZE"});state=beforeRecruit(state,11);state=gameReducer(state,{type:"CONTINUE"});
+  p=state.players[0];for(const offer of [...p.shop,...(p.spellShop?[p.spellShop]:[]),...p.additionalSpellShop]){
+    assert.equal(offer.shopGoldPriceReduction,old[offer.instanceId]);
+  }
+  assert.ok(getMinionActivationQuote(state,p.id,ids[0])?.usable);
+  p.gold=10;state=bankerCast(state,ids[0]);p=state.players[0];assert.ok(p.shop.filter(c=>c.instanceId in old).every(c=>c.shopGoldPriceReduction===3));
+  state=gameReducer(state,{type:"REFRESH_SHOP"});p=state.players[0];
+  assert.ok([...p.shop,...(p.spellShop?[p.spellShop]:[]),...p.additionalSpellShop].every(c=>c.shopGoldPriceReduction===undefined));
+  assert.ok(restoreSave(state));
+});
+test("v137 Banker failed activation is inert, and public observation/save validate only current offer enchantments",()=>{
+  let state=bankerFixture();const p=state.players[0];p.gold=0;assert.equal(bankerCast(state),state);
+  p.gold=10;state=bankerCast(state);const o=createAiTrainingObservation(state,0);
+  assert.equal(o.own.shop[0].shopGoldPriceReduction,1);assert.equal(o.own.board[0].shopGoldPriceReduction,undefined);
+  const corrupted=structuredClone(state);corrupted.players[0].board[0].shopGoldPriceReduction=1;
+  assert.equal(normalizePersistedGameState(corrupted),null);
+  const bad=structuredClone(state);bad.players[0].shop[0].shopGoldPriceReduction=-1;
+  assert.equal(normalizePersistedGameState(bad),null);
+  const old=createGame(state.seed,undefined,FROSTLAMP_SEASON_ID,S15_V136_ROSTER_VERSION);
+  old.players[0].shop[0].shopGoldPriceReduction=1;assert.equal(normalizePersistedGameState(old),null);
+});
+
+function bankerAllBots(state:GameState):GameState{
+  const human=state.players[0],ai=state.players[1];
+  Object.assign(ai,{board:human.board,hand:[],shop:human.shop,spellShop:human.spellShop,additionalSpellShop:human.additionalSpellShop,
+    gold:human.gold,tavernTier:6,heroPowerId:null,trinketIds:[],freeRefreshes:0});
+  Object.assign(human,{board:[],hand:[],gold:0,freeRefreshes:0,shop:[],spellShop:null,additionalSpellShop:[]});
+  for(const other of state.players.slice(2))Object.assign(other,{alive:false,health:0,board:[],hand:[],shop:[],gold:0});
+  for(const p of state.players)p.isHuman=false;
+  return state;
+}
+test("v137 Golden Banker's native AI pays one real Gold and buys the same discounted two-Gold spell at zero",()=>{
+  let state=bankerFixture(3);const p=state.players[0];p.shop=[];p.additionalSpellShop=[];p.gold=2;
+  const id=bankerSpell(state,"tavern-spell-might-of-stormwind");
+  state=bankerAllBots(state);
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.seat==="player-1")!;
+  assert.equal(row.activations?.filter(r=>r.sourceDefinitionId===S15_CROOKED_BANKER_ID).length,1);
+  assert.equal(row.goldSpend.activation,1);
+  assert.deepEqual(row.purchases.find(x=>x.instanceId===id),
+    {kind:"tavernSpell",instanceId:id,definitionId:"tavern-spell-might-of-stormwind",currency:"gold",cost:0,bankerGoldSaved:2});
+});
+test("v137 native AI buys one useful replacement and one real spell with ordinary Banker's same-offer rebates",()=>{
+  let state=bankerFixture();
+  for(const id of ["BG29_611","BGS_119","s15-BG31_815","s15-BG37_238","BG35_801","BG24_009"]){
+    state=playMinion(buyCopies(state,id),id);
+  }
+  state=refreshOnly(state,S15_CROOKED_BANKER_ID,1,4);
+  const p=state.players[0];assert.equal(p.board.length,7);p.shop[0].attack=30;p.shop[0].health=30;
+  p.board[0].attack=45;p.board[0].health=45;
+  p.gold=4;p.additionalSpellShop=[];
+  const soldOffer=p.shop[0].instanceId,spell=bankerSpell(state,"tavern-spell-might-of-stormwind");
+  state=bankerAllBots(state);
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const actual=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(actual,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.seat==="player-1")!;
+  assert.equal(row.goldSpend.activation,1);
+  assert.equal(row.purchases.find(x=>x.instanceId===soldOffer)?.bankerGoldSaved,1);
+  assert.equal(row.purchases.find(x=>x.instanceId===spell)?.bankerGoldSaved,1);
+});
+test("v137 regular Banker does not pay to reduce a sole one-Gold spell; training action is legal and opaque",()=>{
+  let state=bankerFixture();const p=state.players[0];p.shop=[];p.additionalSpellShop=[];p.gold=1;
+  bankerSpell(state,"tavern-spell-fortify");state=bankerAllBots(state);
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>rows.push(r));
+  assert.equal(rows.find(r=>r.seat==="player-1")?.goldSpend.activation,undefined);
+  const env=AiTrainingEnvironment.fromHeadlessState(state,1);
+  const action=env.legalActions().find(a=>a.type==="ACTIVATE_MINION")!;
+  assert.ok(action);assert.deepEqual(action.source,{zone:"board",index:0});assert.deepEqual(action.cost,{currency:"gold",amount:1});
+  assert.doesNotMatch(JSON.stringify(action),/sourceInstanceId|player-|rngState|spellPool/);
+  const stepped=env.step(action.token);
+  assert.equal(stepped.accepted,true);assert.equal(stepped.observation.own.gold,0);
+  assert.equal(stepped.observation.own.spellShop?.shopGoldPriceReduction,1);
+  assert.ok(!stepped.legalActions.some(a=>a.type==="ACTIVATE_MINION"));
+});
+
+test("v137 Banker cannot overflow a valid saved offer reduction",()=>{
+  let state=bankerFixture(3);state.players[0].shop[0].shopGoldPriceReduction=Number.MAX_SAFE_INTEGER;
+  assert.ok(restoreSave(state));state=bankerCast(state);
+  assert.equal(state.players[0].shop[0].shopGoldPriceReduction,Number.MAX_SAFE_INTEGER);
+  assert.equal(getMinionPurchaseQuote(state,state.players[0].id,0)?.cost,0);assert.ok(restoreSave(state));
 });

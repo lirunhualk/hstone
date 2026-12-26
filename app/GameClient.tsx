@@ -9672,7 +9672,7 @@ export default function GameClient() {
                   }
                   return [<button key={minion.instanceId} type="button" className="action-button secondary"
                     data-testid="minion-activate" disabled={interactionLocked||!quote.usable||!quote.affordable}
-                    title={quote.usedThisTurn?"本回合已发动；使用龙牌可复原":quote.affordable?"施放巨龙风暴":"铸币不足"}
+                    title={quote.usedThisTurn?(minion.definitionId==="s15-BG37_231"?"本回合已发动":"本回合已发动；使用龙牌可复原"):quote.affordable?(minion.definitionId==="s15-BG37_231"?"降低当前酒馆卡牌的铸币价格":"施放巨龙风暴"):"铸币不足"}
                     onClick={()=>send({type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId})}>
                     {index+1}. {minion.name} · {quote.usedThisTurn?"已发动":`发动（${quote.cost}金）`}
                   </button>];
