@@ -9648,6 +9648,20 @@ export default function GameClient() {
                 {human.board.flatMap((minion,index)=>{
                   const quote=getMinionActivationQuote(game,human.id,minion.instanceId);
                   if(!quote)return [];
+                  if(quote.targetInstanceIds!==undefined){
+                    const targets=human.board.filter(c=>quote.targetInstanceIds!.includes(c.instanceId));
+                    if(quote.usedThisTurn||targets.length===0)return [<button key={minion.instanceId} type="button"
+                      className="action-button secondary" data-testid="minion-activate" disabled>
+                      {index+1}. {minion.name} · {quote.usedThisTurn?"已发动":"无可用目标"}
+                    </button>];
+                    return targets.map(target=><button key={minion.instanceId+":"+target.instanceId} type="button"
+                      className="action-button secondary" data-testid="minion-activate-target"
+                      disabled={interactionLocked||!quote.usable||!quote.affordable}
+                      title={quote.affordable?"触发所选随从的回合结束时效果":"铸币不足"}
+                      onClick={()=>send({type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId,targetInstanceId:target.instanceId})}>
+                      {index+1}. {minion.name} → {human.board.indexOf(target)+1}. {target.name}（{quote.cost}金）
+                    </button>);
+                  }
                   return [<button key={minion.instanceId} type="button" className="action-button secondary"
                     data-testid="minion-activate" disabled={interactionLocked||!quote.usable||!quote.affordable}
                     title={quote.usedThisTurn?"本回合已发动；使用龙牌可复原":quote.affordable?"施放巨龙风暴":"铸币不足"}

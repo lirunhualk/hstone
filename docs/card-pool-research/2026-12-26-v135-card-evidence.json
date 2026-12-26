@@ -1,0 +1,158 @@
+{
+  "build": 260747,
+  "officialPreview": "https://hearthstone.blizzard.com/en-gb/news/24316976",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "activateRules": "https://hearthstone.blizzard.com/en-us/news/24290432/36-2-patch-notes",
+  "historicalEnchantFix": "https://hearthstone.blizzard.com/en-gb/news/24166286/31-4-patch-notes/",
+  "conflictingLiveCardLibrary": "https://hearthstone.blizzard.com/en-us/battlegrounds/116025-efficient-engineer/",
+  "scope": "Verified fixed and latest build 260747 XML cost=1 and official S15 preview, not stale card-library Activate(0) or historical Battlecry. No evidence of later live patch. No new retirement in this batch.",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG31_301": {
+      "enUS": {
+        "id": "BG31_301",
+        "dbfId": 116025,
+        "name": "Efficient Engineer",
+        "techLevel": 5,
+        "attack": 5,
+        "health": 6,
+        "races": [
+          "DRAGON"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 116026,
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "cardTextSha256": "fd4b417a7b312b02ac81b72adca2b8831eae773a40b99ec0bb04d1f88ac7eca0"
+      },
+      "zhCN": {
+        "id": "BG31_301",
+        "dbfId": 116025,
+        "name": "高效机师",
+        "techLevel": 5,
+        "attack": 5,
+        "health": 6,
+        "races": [
+          "DRAGON"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 116026,
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "cardTextSha256": "93d512e7ddef99aaf56dc70790be0d81c61c82a7f200fed529a196cb43d6d68a"
+      },
+      "xml": {
+        "INTERACTABLE_OBJECT": 1,
+        "INTERACTABLE_OBJECT_COST": 1
+      },
+      "portraitGET": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG31_301.webp",
+          "status": 200,
+          "bytes": 11458,
+          "sha256": "4d80d2fb30d9b5207ad4a09c8b692f2dd8159b043fe758a8d52549ac7a152f69",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG31_301.webp",
+          "status": 200,
+          "bytes": 34268,
+          "sha256": "b4c4324e90dfb91c3221bfdf7a627bb895ec80103e88c7cb5547d9cf4e8fdb55",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    "BG31_301_G": {
+      "enUS": {
+        "id": "BG31_301_G",
+        "dbfId": 116026,
+        "name": "Efficient Engineer",
+        "techLevel": 5,
+        "attack": 10,
+        "health": 12,
+        "races": [
+          "DRAGON"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsNormalDbfId": 116025,
+        "battlegroundsPremiumDbfId": null,
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "cardTextSha256": "00e2d778a372a1040a1414df3a08ce5cca6128ac1965316e5a1ac1fccda3828f"
+      },
+      "zhCN": {
+        "id": "BG31_301_G",
+        "dbfId": 116026,
+        "name": "高效机师",
+        "techLevel": 5,
+        "attack": 10,
+        "health": 12,
+        "races": [
+          "DRAGON"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsNormalDbfId": 116025,
+        "battlegroundsPremiumDbfId": null,
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "cardTextSha256": "357540844e79596f4c1c09eb7e010c1962723160e844c0e68fc8aa15bc36f179"
+      },
+      "xml": {
+        "INTERACTABLE_OBJECT": 1,
+        "INTERACTABLE_OBJECT_COST": 1
+      },
+      "portraitGET": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG31_301_G.webp",
+          "status": 200,
+          "bytes": 11458,
+          "sha256": "4d80d2fb30d9b5207ad4a09c8b692f2dd8159b043fe758a8d52549ac7a152f69",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG31_301_G.webp",
+          "status": 200,
+          "bytes": 34268,
+          "sha256": "b4c4324e90dfb91c3221bfdf7a627bb895ec80103e88c7cb5547d9cf4e8fdb55",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  },
+  "registeredGameplayArtIds": 1002
+}

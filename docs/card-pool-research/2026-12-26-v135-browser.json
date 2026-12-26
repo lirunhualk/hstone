@@ -1,0 +1,63 @@
+{
+  "scope": "Actual Chromium static Pages local build, synthetic isolated saved game; artwork requests mocked in browser, actual new card portraits verified separately. Not hardware performance evidence.",
+  "engineer": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 9,
+      "real_generated_id": "BG34_634t",
+      "other_target_credit_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 9,
+      "real_generated_id": "BG34_634t",
+      "other_target_credit_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    }
+  ],
+  "sovereignRegression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "first_activation_gold": 8,
+      "reload_disabled": true,
+      "dragon_play_refresh": true,
+      "second_activation_gold": 6,
+      "actual_effects": [
+        4,
+        2
+      ],
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "first_activation_gold": 8,
+      "reload_disabled": true,
+      "dragon_play_refresh": true,
+      "second_activation_gold": 6,
+      "actual_effects": [
+        4,
+        2
+      ],
+      "page_errors": []
+    }
+  ]
+}

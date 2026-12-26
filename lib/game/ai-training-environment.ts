@@ -508,10 +508,17 @@ function recruitCandidates(state: GameState): CandidateAction[] {
 
   player.board.forEach((minion,index)=>{
     const quote=getMinionActivationQuote(state,player.id,minion.instanceId);
-    if(quote?.usable&&quote.affordable)candidates.push(candidate(
-      {type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId},
-      {source:reference("board",index),cost:{currency:"gold",amount:quote.cost}},
+    if(!quote?.usable||!quote.affordable)return;
+    const source=reference("board",index),cost={currency:"gold" as const,amount:quote.cost};
+    if(quote.targetInstanceIds===undefined)candidates.push(candidate(
+      {type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId},{source,cost},
     ));
+    else player.board.forEach((target,targetIndex)=>{
+      if(quote.targetInstanceIds!.includes(target.instanceId))candidates.push(candidate(
+        {type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId,targetInstanceId:target.instanceId},
+        {source,target:reference("board",targetIndex),cost},
+      ));
+    });
   });
   const heroPowerQuote = getHeroPowerActivationQuote(
     state,

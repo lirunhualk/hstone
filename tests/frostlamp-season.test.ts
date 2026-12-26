@@ -1,3 +1,4 @@
+import {S15_V135_ROSTER_VERSION,S15_EFFICIENT_ENGINEER_ID} from "../lib/game/s15-rotation-v135.ts";
 import {AiTrainingEnvironment} from "../lib/game/ai-training-environment.ts";
 import {S15_V134_ROSTER_VERSION,S15_SCALED_SOVEREIGN_ID,S15_ACTIVATION_USED_ROUND_COUNTER} from "../lib/game/s15-rotation-v134.ts";
 import {getMinionActivationQuote} from "../lib/game/engine.ts";
@@ -611,7 +612,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V134_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V135_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -7660,4 +7661,194 @@ test("v134 a raw copy is separately ready, original physical source remains spen
   assert.ok(copy);assert.notEqual(copy.instanceId,source.instanceId);assert.equal(copy.effectCounters?.[S15_ACTIVATION_USED_ROUND_COUNTER],undefined);
   assert.equal(state.players[1].board[0].effectCounters?.[S15_ACTIVATION_USED_ROUND_COUNTER],state.round);
   assert.deepEqual(recurringGrowthStats(copy),{attack:0,health:0});
+});
+
+function engineerFixture(copies=1,extraTribe?:"murloc"|"mech",thirdTribe?:"demon"){
+  let state=eligibleRotationState(S15_EFFICIENT_ENGINEER_ID,S15_V135_ROSTER_VERSION);
+  if(extraTribe){
+    const found=Array.from({length:30},(_,i)=>createGame(i+1,undefined,FROSTLAMP_SEASON_ID,S15_V135_ROSTER_VERSION))
+      .find(s=>s.activeTribes.includes("dragon")&&s.activeTribes.includes(extraTribe)&&(!thirdTribe||s.activeTribes.includes(thirdTribe)));
+    assert.ok(found);state=found;
+  }
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=buyCopies(state,S15_EFFICIENT_ENGINEER_ID,copies);state=playMinion(state,S15_EFFICIENT_ENGINEER_ID);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  state.round=10;state.players[0].gold=10;return state;
+}
+function engineerAdd(state:GameState,id:string,copies=1,boardIndex?:number){
+  const next=playMinion(buyCopies(state,id,copies),id,boardIndex);
+  next.players[0].hand=next.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  next.players[0].gold=10;return next;
+}
+function engineerHost(state:GameState,id=S15_EFFICIENT_ENGINEER_ID){return state.players[0].board.find(c=>c.definitionId===id)!;}
+function triggerEngineer(state:GameState,targetInstanceId?:string){
+  return gameReducer(state,{type:"ACTIVATE_MINION",sourceInstanceId:engineerHost(state).instanceId,targetInstanceId});
+}
+
+test("v135 Efficient Engineer verified ordinary/golden print, versioned active pool and save validation",()=>{
+  const d=getMinionDefinition(S15_EFFICIENT_ENGINEER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.activate],
+    ["BG31_301","BG31_301_G","高效机师",5,5,6,["dragon"],{kind:"triggerEndOfTurn",cost:1}]);
+  const seed=engineerFixture().seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V134_ROSTER_VERSION),current=createGame(seed,undefined,season,S15_V135_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_EFFICIENT_ENGINEER_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(current.pool,k)),[]);
+    assert.deepEqual(current.spellPool,old.spellPool);assert.ok(current.pool[S15_EFFICIENT_ENGINEER_ID]>0);
+    assert.ok(restoreSave(current));assert.ok(restoreSave(old));
+    old.pool[S15_EFFICIENT_ENGINEER_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V135_ROSTER_VERSION).pool[S15_EFFICIENT_ENGINEER_ID],0);
+});
+
+test("v135 Engineer targets another actual minion, pays one Gold, and creates only that host's Chromadrake",()=>{
+  const TRAVERSER="s15-BG37_012";
+  let state=engineerFixture();
+  const source=engineerHost(state);
+  assert.deepEqual(getMinionActivationQuote(state,state.players[0].id,source.instanceId),
+    {cost:1,affordable:true,usable:false,usedThisTurn:false,targetInstanceIds:[]});
+  assert.equal(triggerEngineer(state,source.instanceId),state);
+  state=engineerAdd(state,TRAVERSER);state=engineerAdd(state,TRAVERSER);
+  const p=state.players[0],targets=p.board.filter(c=>c.definitionId===TRAVERSER),hand=p.hand.length,round=state.round;
+  assert.equal(triggerEngineer(state),state);assert.equal(triggerEngineer(state,"foreign-id"),state);
+  assert.equal(triggerEngineer(state,source.instanceId),state);
+  state=triggerEngineer(state,targets[1].instanceId);
+  const after=state.players[0];
+  assert.equal(after.gold,9);assert.equal(after.goldSpentThisTurn,p.goldSpentThisTurn+1);
+  assert.equal(after.hand.length,hand+1);assert.match(after.hand.at(-1)!.definitionId,/^BG34_63[4-8]t$/);
+  assert.equal(state.round,round);assert.equal(state.phase,"recruit");
+  assert.equal(triggerEngineer(state,targets[0].instanceId),state);
+  state=restoreSave(state);assert.equal(triggerEngineer(state,targets[0].instanceId),state);
+  assert.equal(p.gold,10);
+});
+
+test("v135 Golden Engineer with Drakkari triggers the target's printed and recurring effects four times, not other hosts",()=>{
+  let state=engineerFixture(3);state=engineerAdd(state,"BG26_ICC_901");
+  state=engineerAdd(state,"s15-BG37_012");state=engineerAdd(state,"s15-BG37_009");
+  const target=engineerHost(state,"s15-BG37_012").instanceId,other=engineerHost(state,"s15-BG37_009").instanceId;
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,target);
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,other);
+  const p=state.players[0],t=p.board.find(c=>c.instanceId===target)!,o=p.board.find(c=>c.instanceId===other)!;
+  const before=[t.attack,t.health],otherStats=[o.attack,o.health],hand=p.hand.length,credits=p.nextBattlecryMinionDiscounts??0;
+  p.gold=10;assert.ok(engineerHost(state).golden);
+  state=triggerEngineer(state,target);const after=state.players[0],got=after.board.find(c=>c.instanceId===target)!;
+  assert.equal(after.gold,9);assert.equal(after.hand.length,hand+4);
+  assert.deepEqual([got.attack,got.health],[before[0]+12,before[1]+12]);
+  assert.deepEqual([after.board.find(c=>c.instanceId===other)!.attack,after.board.find(c=>c.instanceId===other)!.health],otherStats);
+  assert.equal(after.nextBattlecryMinionDiscounts??0,credits);
+  assert.deepEqual(recurringGrowthStats(got),{attack:3,health:3});
+  assert.ok(restoreSave(state));
+});
+
+test("v135 naturally timed periodic effects do not advance or reset from manual activation, but Echoing Roar still triggers off-turn",()=>{
+  let state=engineerFixture();state=engineerAdd(state,"BG26_199");
+  const target=engineerHost(state,"BG26_199");
+  const p=state.players[0],source=engineerHost(state).instanceId;
+  assert.equal(target.effectCounters?.periodicEndOfTurn,2);
+  assert.equal(getMinionActivationQuote(state,p.id,source)?.usable,false);
+  assert.equal(triggerEngineer(state,target.instanceId),state);
+  state=castMissionSpell(state,S15_ECHOING_ROAR_ID,target.instanceId);
+  const clone=structuredClone(state);
+  const t=engineerHost(state,"BG26_199"),stats=[t.attack,t.health],hand=state.players[0].hand.length;
+  state.players[0].gold=10;state=triggerEngineer(state,t.instanceId);
+  assert.equal(engineerHost(state,"BG26_199").effectCounters?.periodicEndOfTurn,2);
+  assert.deepEqual([engineerHost(state,"BG26_199").attack,engineerHost(state,"BG26_199").health],[stats[0]+3,stats[1]+3]);
+  assert.equal(state.players[0].hand.length,hand);
+  const ready=engineerHost(clone,"BG26_199");ready.effectCounters!.periodicEndOfTurn=1;clone.players[0].gold=10;
+  const triggered=triggerEngineer(clone,ready.instanceId);
+  assert.equal(engineerHost(triggered,"BG26_199").effectCounters?.periodicEndOfTurn,1);
+  assert.equal(triggered.players[0].hand.length,clone.players[0].hand.length+1);
+});
+
+test("v135 training legal mask exposes separate opaque targets and consumes exactly one",()=>{
+  let state=engineerFixture();state=engineerAdd(state,"s15-BG37_012");state=engineerAdd(state,"s15-BG37_009");
+  for(const p of state.players)p.isHuman=false;
+  const env=AiTrainingEnvironment.fromHeadlessState(state,0),actions=env.legalActions().filter(a=>a.type==="ACTIVATE_MINION");
+  assert.equal(actions.length,2);
+  assert.deepEqual(actions.map(a=>a.target?.index).sort(),[1,2]);
+  assert.ok(actions.every(a=>a.source?.index===0&&a.cost?.amount===1));
+  for(const a of actions)assert.doesNotMatch(JSON.stringify(a),/sourceInstanceId|targetInstanceId|rngState|spellPool/);
+  const picked=actions.find(a=>a.target?.index===2)!;
+  const result=env.step(picked.token);assert.equal(result.accepted,true);assert.equal(result.observation.own.gold,9);
+  assert.equal(env.snapshotForBenchmark().players[0].nextBattlecryMinionDiscounts,1);
+  assert.ok(!result.legalActions.some(a=>a.type==="ACTIVATE_MINION"));
+});
+
+test("v135 native AI pays for a real resource pulse on Twilight Traverser",()=>{
+  let state=engineerFixture();state=engineerAdd(state,"s15-BG37_012");
+  const human=state.players[0],ai=state.players[1];
+  ai.board=human.board;human.board=[];ai.hand=[];human.hand=[];ai.gold=1;ai.tavernTier=6;ai.heroPowerId=null;
+  ai.trinketIds=[];ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  for(const other of state.players.slice(2)){other.alive=false;other.health=0;other.board=[];other.hand=[];other.shop=[];other.gold=0;}
+  const allBots=structuredClone(state);for(const bot of allBots.players)bot.isHuman=false;
+  Object.assign(allBots.players[0],{gold:0,freeRefreshes:0,shop:[],spellShop:null,additionalSpellShop:[]});
+  const flow:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(allBots,row=>flow.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(allBots));
+  assert.equal(flow.find(r=>r.seat===ai.id)?.goldSpend.activation,1);
+  const activation=flow.find(r=>r.seat===ai.id)?.activations?.[0];
+  assert.equal(activation?.sourceDefinitionId,S15_EFFICIENT_ENGINEER_ID);
+  assert.equal(activation?.targetDefinitionId,"s15-BG37_012");
+  assert.equal(activation?.goldCost,1);
+  assert.match(activation!.handAddedDefinitionIds[0],/^BG34_63[4-8]t$/);
+
+  state=gameReducer(state,{type:"END_TURN"});
+  const after=state.players[1];assert.equal(after.gold,0);
+  // AI can immediately play its generated Dragon; verify the paid physical source.
+  assert.equal(after.board.find(c=>c.definitionId===S15_EFFICIENT_ENGINEER_ID)?.effectCounters?.[S15_ACTIVATION_USED_ROUND_COUNTER],10);
+  assert.ok(after.cardsPlayedThisTurn>0||after.hand.length>=2);
+});
+
+test("v135 Engineer can select Young Murk-Eye and replay only its current adjacent Battlecries",()=>{
+  let state=engineerFixture(1,"murloc");
+  const MURK="s15-BG22_403",REWARD="frostlamp-pass-quartermaster";
+  state=engineerAdd(state,MURK);state=engineerAdd(state,REWARD);
+  assert.deepEqual(state.players[0].board.map(c=>c.definitionId),[S15_EFFICIENT_ENGINEER_ID,MURK,REWARD]);
+  const p=state.players[0],hand=p.hand.length,triggered=p.battlecriesTriggered??0;
+  state=triggerEngineer(state,engineerHost(state,MURK).instanceId);
+  assert.equal(state.players[0].gold,9);
+  assert.equal(state.players[0].hand.length,hand+1);
+  assert.ok((state.players[0].battlecriesTriggered??0)>triggered);
+});
+
+test("v135 targeted activation rejects sold target, low Gold, non-recruit and pending action without charging",()=>{
+  let state=engineerFixture();state=engineerAdd(state,"s15-BG37_012");
+  const target=engineerHost(state,"s15-BG37_012").instanceId;
+  const p=state.players[0];p.gold=0;assert.equal(triggerEngineer(state,target),state);
+  p.gold=10;state.phase="combat";assert.equal(triggerEngineer(state,target),state);state.phase="recruit";
+  state.pendingInteraction={kind:"target",interactionId:"engineer-pending",playerId:p.id,sourceInstanceId:target,optionInstanceIds:[target],attack:1,health:1,repetitions:1};
+  assert.equal(triggerEngineer(state,target),state);state.pendingInteraction=null;
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:1});
+  assert.equal(triggerEngineer(state,target),state);
+});
+
+test("v135 Engineer does not refresh from actually playing a Dragon, but v134 Sovereign still does in the new version",()=>{
+  let state=engineerFixture();state=engineerAdd(state,"s15-BG37_009");state=engineerAdd(state,S15_SCALED_SOVEREIGN_ID);
+  const source=engineerHost(state).instanceId,sovereign=engineerHost(state,S15_SCALED_SOVEREIGN_ID).instanceId;
+  state=triggerEngineer(state,engineerHost(state,"s15-BG37_009").instanceId);
+  state=gameReducer(state,{type:"ACTIVATE_MINION",sourceInstanceId:sovereign});
+  assert.equal(getMinionActivationQuote(state,state.players[0].id,sovereign)?.usedThisTurn,true);
+  state=engineerAdd(state,"s15-BG37_012");
+  assert.equal(getMinionActivationQuote(state,state.players[0].id,source)?.usedThisTurn,true);
+  assert.equal(getMinionActivationQuote(state,state.players[0].id,sovereign)?.usedThisTurn,false);
+  assert.ok(restoreSave(state));
+});
+
+test("v135 benchmark guard rejects a known damaging Murk-Eye target without changing human legality",async()=>{
+  const {headlessRecruitActionIsSafe}=await import("../lib/game/engine.ts");
+  let state=engineerFixture(1,"murloc","demon");
+  const MURK="s15-BG22_403";
+  state=engineerAdd(state,MURK);state=buyCopies(state,"BG26_525");
+  state.pool.BG24_009=5;state=playMinion(state,"BG26_525");
+  const pending=state.pendingInteraction;assert.ok(pending?.kind==="discover");
+  const option=pending.options.find(c=>c.definitionId==="BG24_009");assert.ok(option);
+  state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:option.instanceId});
+  state.players[0].gold=10;state.pool.BG24_009=4;
+  const p=state.players[0],source=engineerHost(state),target=engineerHost(state,MURK);
+  const action={type:"ACTIVATE_MINION" as const,sourceInstanceId:source.instanceId,targetInstanceId:target.instanceId};
+  assert.ok(getMinionActivationQuote(state,p.id,source.instanceId)?.targetInstanceIds?.includes(target.instanceId));
+  assert.equal(headlessRecruitActionIsSafe(state,p.id,action),false);
+  const next=gameReducer(state,action);
+  assert.equal(next.players[0].gold,9);
+  assert.ok(next.players[0].health+next.players[0].armor<p.health+p.armor);
 });

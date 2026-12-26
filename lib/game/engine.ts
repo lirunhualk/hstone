@@ -1,3 +1,4 @@
+import { S15_V135_ROSTER_VERSION, S15_EFFICIENT_ENGINEER_ID } from "./s15-rotation-v135.ts";
 import { S15_V134_ROSTER_VERSION, S15_SCALED_SOVEREIGN_ID, S15_ACTIVATION_USED_ROUND_COUNTER } from "./s15-rotation-v134.ts";
 import { S15_DRAGONSTORM_ID } from "./s15-rotation-v133.ts";
 import { recurringGrowthStats, recurringGrowthDescription, addRecurringGrowth, hasRecurringGrowth, clearRecurringGrowth } from "./recurring-growth.ts";
@@ -3381,7 +3382,7 @@ function applyOfficialTrinketOnAcquire(
       addGeneratedMinionCopyToHand(
         state,
         player,
-        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || (state.contentVersion === S15_V104_ROSTER_VERSION || (state.contentVersion === S15_V105_ROSTER_VERSION || (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || state.contentVersion === S15_V134_ROSTER_VERSION))))))))))))))))))))))))))))))))))))))))))))))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
+        (state.contentVersion===S15_V72_ROSTER_VERSION||(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || (state.contentVersion === S15_V104_ROSTER_VERSION || (state.contentVersion === S15_V105_ROSTER_VERSION || (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || state.contentVersion === S15_V135_ROSTER_VERSION)))))))))))))))))))))))))))))))))))))))))))))))))?S15_REWINDER_ID:SOUL_REWINDER_DEFINITION_ID,
       );
       addGeneratedMinionCopyToHand(state, player, "BGS_004");
       break;
@@ -3483,7 +3484,7 @@ function applyOfficialTrinketOnAcquire(
       addGeneratedMinionCopyToHand(
         state,
         player,
-        (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || state.contentVersion === S15_V134_ROSTER_VERSION)))))))))))))))))))))))))))) ? S15_BALLADIST_ID : LOVESICK_BALLADIST_DEFINITION_ID,
+        (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || state.contentVersion === S15_V135_ROSTER_VERSION))))))))))))))))))))))))))))) ? S15_BALLADIST_ID : LOVESICK_BALLADIST_DEFINITION_ID,
       );
       break;
     case FLAMING_PORTRAIT_CARD_ID:
@@ -3749,7 +3750,7 @@ function applyOfficialTrinketAtStartOfTurn(
       addGeneratedMinionCopyToHand(
         state,
         player,
-        (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || state.contentVersion === S15_V134_ROSTER_VERSION)))))))))))))))))))))))))))) ? S15_BALLADIST_ID : LOVESICK_BALLADIST_DEFINITION_ID,
+        (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || state.contentVersion === S15_V135_ROSTER_VERSION))))))))))))))))))))))))))))) ? S15_BALLADIST_ID : LOVESICK_BALLADIST_DEFINITION_ID,
       );
       return;
     case GUIDING_CANDLE_CARD_ID:
@@ -8310,9 +8311,15 @@ export interface AiTargetedBuffCast {
   salesBefore:number;salesAfter:number;purchaseCount:number;
   trackedOtherChange:boolean;targetStructureChanged:boolean;
 }
+export interface AiMinionActivationReceipt {
+  sourceId:string;sourceDefinitionId:string;targetId:string|null;targetDefinitionId:string|null;
+  goldCost:number;sourceGolden:boolean;handAddedDefinitionIds:string[];
+  targetStatsBefore:number|null;targetStatsAfter:number|null;
+}
 type AiRecruitFlowTracker = {
   player:PlayerState;
   targetedBuffs?:AiTargetedBuffCast[];
+  activations?:AiMinionActivationReceipt[];
   gold:AiRecruitGoldTotals;
   freshPurchases:RecruitCardPurchase[];
   sales:Array<{definitionId:string;instanceId:string;stats:number;recurring:boolean;refund:number}>;
@@ -11230,46 +11237,156 @@ export interface MinionActivationQuote {
   affordable:boolean;
   usable:boolean;
   usedThisTurn:boolean;
+  /** Present only for abilities that need a distinct, currently legal board target. */
+  targetInstanceIds?:string[];
+}
+
+function manuallyTriggerableEndOfTurn(source:BoardMinionInstance):boolean{
+  if(source.health<=0)return false;
+  if(hasRecurringGrowth(source))return true;
+  return minionEffectSources(source).some(component=>{
+    const definition=getMinionDefinition(component.definitionId),effect=definition.endOfTurn;
+    if(definition.sellDiscover||definition.spellcraft?.evolvingRewardTier||
+      definition.timewarp==="growingCombatBuff"||definition.timewarp==="extraDemons"||definition.timewarp==="growingPainter")return true;
+    if(!effect)return false;
+    if(effect.kind==="periodicGainRandomMinion"||effect.kind==="copyLeftOriginal")
+      return effectCounter(source,PERIODIC_TURN_COUNTER,effect.everyTurns)===1;
+    return true;
+  });
 }
 
 export function getMinionActivationQuote(state:GameState,playerId:PlayerId,sourceInstanceId:string):MinionActivationQuote|null{
-  if(state.contentVersion!==S15_V134_ROSTER_VERSION)return null;
+  if(state.contentVersion!==S15_V134_ROSTER_VERSION&&state.contentVersion!==S15_V135_ROSTER_VERSION)return null;
   const player=findPlayer(state,playerId);
   const source=player?.board.find(c=>c.instanceId===sourceInstanceId);
   if(!player||!source)return null;
   const ability=getMinionDefinition(source.definitionId).activate;
-  if(!ability)return null;
+  if(!ability||(ability.kind==="triggerEndOfTurn"&&state.contentVersion!==S15_V135_ROSTER_VERSION))return null;
   const usedThisTurn=effectCounter(source,S15_ACTIVATION_USED_ROUND_COUNTER,0)===state.round;
+  const targets=ability.kind==="triggerEndOfTurn"
+    ?player.board.filter(c=>c.instanceId!==sourceInstanceId&&manuallyTriggerableEndOfTurn(c)).map(c=>c.instanceId):undefined;
   return {cost:ability.cost,affordable:player.gold>=ability.cost,
-    usable:state.phase==="recruit"&&state.pendingInteraction===null&&player.alive&&source.health>0&&!usedThisTurn,
-    usedThisTurn};
+    usable:state.phase==="recruit"&&state.pendingInteraction===null&&player.alive&&source.health>0&&!usedThisTurn&&
+      (targets===undefined||targets.length>0),usedThisTurn,...(targets===undefined?{}:{targetInstanceIds:targets})};
 }
 
-function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:string):boolean{
+function validActivationTarget(quote:MinionActivationQuote,targetInstanceId?:string):boolean{
+  return quote.targetInstanceIds===undefined?targetInstanceId===undefined:
+    targetInstanceId!==undefined&&quote.targetInstanceIds.includes(targetInstanceId);
+}
+
+function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:string,targetInstanceId?:string):boolean{
   const quote=getMinionActivationQuote(state,player.id,sourceInstanceId);
-  if(!quote?.usable||!quote.affordable)return false;
+  if(!quote?.usable||!quote.affordable||!validActivationTarget(quote,targetInstanceId))return false;
   const source=player.board.find(c=>c.instanceId===sourceInstanceId)!;
   const ability=getMinionDefinition(source.definitionId).activate!;
-  // Mark the physical source before processing spend observers, so it cannot
-  // recursively reuse the same ability. One payment, one or two complete casts.
   const repetitions=source.golden?2:1;
+  const tracker=state.contentVersion===S15_V135_ROSTER_VERSION?aiRecruitFlowTrackers.get(state):undefined;
+  const targetBefore=tracker&&targetInstanceId?player.board.find(c=>c.instanceId===targetInstanceId):undefined;
+  const targetStatsBefore=targetBefore?targetBefore.attack+targetBefore.health:null;
+  const targetDefinitionBefore=targetBefore?.definitionId??null;
+  const sourceDefinitionBefore=source.definitionId,sourceGoldenBefore=source.golden;
+  const beforeHand=tracker?new Set(player.hand.map(c=>c.instanceId)):null;
   setEffectCounter(source,S15_ACTIVATION_USED_ROUND_COUNTER,state.round);
   if(!spendGold(state,player,quote.cost,"activation"))throw Error("validated minion activation budget drift");
-  if(ability.kind==="castDragonstorm")for(let i=0;i<repetitions;i++){
-    resolveTriggeredRecruitTavernSpell(state,player,S15_DRAGONSTORM_ID);
+  if(ability.kind==="castDragonstorm"){
+    for(let i=0;i<repetitions;i++)resolveTriggeredRecruitTavernSpell(state,player,S15_DRAGONSTORM_ID);
+  }else{
+    // This does not advance the recruit phase, other minions, trinkets or the
+    // round-based timer. A ready periodic payoff is repeatable without resetting.
+    const multiplier=endOfTurnTriggerCount(player);
+    for(let i=0;i<repetitions;i++){
+      const target=player.board.find(c=>c.instanceId===targetInstanceId);
+      if(!target||target.health<=0)break;
+      applyMinionEndOfTurnEffects(state,player,target,multiplier,
+        hasRecurringGrowth(target)?recurringGrowthStats(target):undefined,true);
+    }
+  }
+  if(tracker?.player===player&&beforeHand){
+    const targetAfter=targetInstanceId?player.board.find(c=>c.instanceId===targetInstanceId):undefined;
+    (tracker.activations??=[]).push({sourceId:source.instanceId,sourceDefinitionId:sourceDefinitionBefore,
+      targetId:targetInstanceId??null,targetDefinitionId:targetDefinitionBefore,goldCost:quote.cost,sourceGolden:sourceGoldenBefore,
+      handAddedDefinitionIds:player.hand.filter(c=>!beforeHand.has(c.instanceId)).map(c=>c.definitionId),
+      targetStatsBefore,targetStatsAfter:targetAfter?targetAfter.attack+targetAfter.health:null});
   }
   return true;
 }
 
-function aiMinionActivationPlan(state:GameState,player:PlayerState){
-  const best=player.board.flatMap(source=>{
+/** Deliberately conservative current-board estimate, not simulated hidden outcomes. */
+function aiEngineerTargetValue(player:PlayerState,target:BoardMinionInstance,repetitions=1):number{
+  const pulses=endOfTurnTriggerCount(player)*repetitions;
+  let score=0;
+  const growth=recurringGrowthStats(target);
+  score+=(growth.attack+growth.health)*pulses;
+  let handRoom=Math.max(0,MAX_HAND_SIZE-player.hand.length);
+  const valueGrants=(count:number,unitValue:number)=>{
+    const retained=Math.min(handRoom,count*pulses);
+    handRoom-=retained;score+=retained*unitValue;
+  };
+  for(const component of minionEffectSources(target)){
+    const effect=getMinionDefinition(component.definitionId).endOfTurn,scale=component.golden?2:1;
+    if(!effect)continue;
+    if(effect.kind==="gainRandomGeneratedMinion"||effect.kind==="gainMinion"||effect.kind==="gainTavernSpell"||effect.kind==="gainRandomTavernSpell"){
+      valueGrants(effect.count*(effect.goldenMode==="doubleCount"?scale:1),5);
+    }else if(effect.kind==="gainBloodGems"){
+      valueGrants(component.golden?(effect.goldenCount??effect.count):effect.count,3);
+    }else if(effect.kind==="buff"){
+      const index=player.board.indexOf(target);
+      const count=effect.target==="self"?1:Number(index>0)+Number(index<player.board.length-1);
+      score+=(effect.attack+effect.health)*scale*count*pulses*(1+(effect.repeatPerGoldenFriendly?player.board.filter(c=>c.golden).length:0));
+    }else if(effect.kind==="dynamicWarbandEndOfTurn"){
+      score+=pulses*player.board.length*(effect.attack*scale+effect.health*scale+
+        effectCounter(target,DYNAMIC_END_OF_TURN_ATTACK_COUNTER,0)+effectCounter(target,DYNAMIC_END_OF_TURN_HEALTH_COUNTER,0));
+    }else if(effect.kind==="discountNextBattlecryMinions"){
+      const visible=player.shop.filter(minionHasPrintedBattlecry).length;
+      score+=Math.min(effect.count*scale*pulses,Math.max(0,visible-(player.nextBattlecryMinionDiscounts??0)))*2;
+    }else if(effect.kind==="triggerBothAdjacentBattlecries"){
+      const at=player.board.indexOf(target);
+      // Only value current adjacent, explicitly safe resource Battlecries.
+      // Do not move another card, use hidden random choices, or estimate a
+      // destructive/interactive Battlecry as free growth.
+      const neighbors=[player.board[at-1],player.board[at+1]].filter(Boolean);
+      let grants=0;
+      for(const neighbor of neighbors){
+        if(aiMurkEyeTargetValue(neighbor)<0)return 0;
+        for(const component of minionEffectSources(neighbor)){
+          const definition=getMinionDefinition(component.definitionId);
+          if(definition.interactiveBattlecry)return 0;
+          for(const bc of definition.battlecry??[]){
+            if(bc.kind==="gainTavernSpell"||bc.kind==="gainMinion"||bc.kind==="gainRandomGeneratedMinion"||bc.kind==="gainRandomTavernSpell")
+              grants+=bc.count*(component.golden&&bc.goldenMode==="doubleCount"?2:1);
+            else return 0;
+          }
+        }
+      }
+      valueGrants(grants*scale*battlecryTriggerCount(player),5);
+    }else{
+      // Native AI should not deliberately replay unknown/self-damaging Battlecries
+      // through a shortcut. Such effects remain legal for the human.
+      return 0;
+    }
+  }
+  return Math.max(0,score);
+}
+
+function aiMinionActivationPlan(state:GameState,player:PlayerState,onlyDragonstorm=false){
+  type Plan={source:BoardMinionInstance;quote:MinionActivationQuote;score:number;efficiency:number;dragons:number;targetInstanceId?:string};
+  const best=player.board.flatMap<Plan>(source=>{
     const quote=getMinionActivationQuote(state,player.id,source.instanceId);
     if(!quote?.usable||!quote.affordable)return [];
+    if(quote.targetInstanceIds!==undefined){
+      if(onlyDragonstorm)return [];
+      return player.board.filter(c=>quote.targetInstanceIds!.includes(c.instanceId)).flatMap(target=>{
+        const score=aiEngineerTargetValue(player,target,source.golden?2:1);
+        return score>0?[{source,quote,score,efficiency:score/Math.max(1,quote.cost),dragons:0,targetInstanceId:target.instanceId}]:[];
+      });
+    }
     const dragons=player.board.filter(c=>minionHasTribe(c,"dragon")).length;
     const bonus=recruitTavernSpellBuffBonus(player);
     const score=dragons*(4+bonus.attack+bonus.health)*(source.golden?2:1);
     return score>0?[{source,quote,score,efficiency:score/Math.max(1,quote.cost),dragons}]:[];
-  }).sort((a,b)=>b.efficiency-a.efficiency||a.source.instanceId.localeCompare(b.source.instanceId))[0];
+  }).sort((a,b)=>b.efficiency-a.efficiency||a.source.instanceId.localeCompare(b.source.instanceId)||
+    (a.targetInstanceId??"").localeCompare(b.targetInstanceId??""))[0];
   return best;
 }
 
@@ -11278,7 +11395,7 @@ function applyAfterFriendlyPlayed(
   player: PlayerState,
   played: Pick<MinionInstance, "instanceId" | "tribe" | "tribes">,
 ): void {
-  if(state.contentVersion===S15_V134_ROSTER_VERSION&&minionHasTribe(played,"dragon")){
+  if((state.contentVersion===S15_V134_ROSTER_VERSION || state.contentVersion===S15_V135_ROSTER_VERSION)&&minionHasTribe(played,"dragon")){
     for(const watcher of player.board){
       if(watcher.instanceId!==played.instanceId&&getMinionDefinition(watcher.definitionId).activate?.refreshAfterPlayedTribe==="dragon"&&watcher.effectCounters){
         delete watcher.effectCounters[S15_ACTIVATION_USED_ROUND_COUNTER];
@@ -11517,7 +11634,7 @@ function resolveTimewarpRecruitDeathrattle(state: GameState, player: PlayerState
     player.beastArmyAttackBonus = (player.beastArmyAttackBonus ?? 0) + amount;
     player.beastArmyHealthBonus = (player.beastArmyHealthBonus ?? 0) + amount;
     // New-version army bonus is applied on acquisition, not to unowned shop cards.
-    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || (state.contentVersion === S15_V104_ROSTER_VERSION || (state.contentVersion === S15_V105_ROSTER_VERSION || (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || state.contentVersion === S15_V134_ROSTER_VERSION)))))))))))))))))))))))))))))))))))))))))))))))
+    const targets=(state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || (state.contentVersion === S15_V104_ROSTER_VERSION || (state.contentVersion === S15_V105_ROSTER_VERSION || (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || state.contentVersion === S15_V135_ROSTER_VERSION))))))))))))))))))))))))))))))))))))))))))))))))
       ? [...player.board,...player.hand.filter((card):card is BoardMinionInstance=>card.kind==="minion")]
       : ownedMinionCards(player);
     buffMinions(targets.filter((m) => minionHasTribe(m, "beast")), amount, amount, player.board, player);
@@ -12142,6 +12259,7 @@ function applyOneEndOfTurnEffect(
   effect: EndOfTurnEffect,
   scale: number,
   payoffRepetitions = 1,
+  manual = false,
 ): void {
   const trace = currentGameActionTrace();
   if (effect.kind === "discountNextBattlecryMinions") {
@@ -12197,6 +12315,7 @@ function applyOneEndOfTurnEffect(
   }
 
   if (effect.kind === "periodicGainRandomMinion") {
+    if(manual&&effectCounter(source,PERIODIC_TURN_COUNTER,effect.everyTurns)!==1)return;
     const remaining =
       effectCounter(
         source,
@@ -12220,7 +12339,7 @@ function applyOneEndOfTurnEffect(
           ),
         );
       }
-      setEffectCounter(
+      if(!manual)setEffectCounter(
         source,
         PERIODIC_TURN_COUNTER,
         effect.everyTurns,
@@ -12237,6 +12356,7 @@ function applyOneEndOfTurnEffect(
   }
 
   if (effect.kind === "copyLeftOriginal") {
+    if(manual&&effectCounter(source,PERIODIC_TURN_COUNTER,effect.everyTurns)!==1)return;
     const remaining =
       effectCounter(
         source,
@@ -12251,7 +12371,7 @@ function applyOneEndOfTurnEffect(
         effect.goldenMode === "adjacent" && scale > 1,
         payoffRepetitions,
       );
-      setEffectCounter(
+      if(!manual)setEffectCounter(
         source,
         PERIODIC_TURN_COUNTER,
         effect.everyTurns,
@@ -12480,14 +12600,17 @@ function applyOneEndOfTurnEffect(
   }
 }
 
-function applyEndOfTurnEffects(
-  state: GameState,
-  player: PlayerState,
-): void {
-  const triggerCount = endOfTurnTriggerCount(player);
-  const growthAtBoundary = new Map(player.board.flatMap(c=>hasRecurringGrowth(c)?[[c.instanceId,recurringGrowthStats(c)] as const]:[]));
-  for (const source of [...player.board]) {
+function applyEndOfTurnEffects(state: GameState,player: PlayerState):void{
+  const triggerCount=endOfTurnTriggerCount(player);
+  const growthAtBoundary=new Map(player.board.flatMap(c=>hasRecurringGrowth(c)?[[c.instanceId,recurringGrowthStats(c)] as const]:[]));
+  for(const source of [...player.board])
+    applyMinionEndOfTurnEffects(state,player,source,triggerCount,growthAtBoundary.get(source.instanceId));
+}
+
+function applyMinionEndOfTurnEffects(state:GameState,player:PlayerState,source:BoardMinionInstance,
+  triggerCount:number,growth:{attack:number;health:number}|undefined,manual=false):void{
     for (const component of minionEffectSources(source)) {
+      if(manual&&(source.health<=0||!player.board.includes(source)))break;
       const definition = getMinionDefinition(component.definitionId);
       const record = beginEndTurnSource(state,player,"minion",component.definitionId,
         source.instanceId,component.sourceInstanceId,component.golden,triggerCount,
@@ -12535,6 +12658,7 @@ function applyEndOfTurnEffects(
           effect.kind === "periodicGainRandomMinion" ||
           effect.kind === "copyLeftOriginal"
         ) {
+          if(manual&&(source.health<=0||!player.board.includes(source)))break;
           applyOneEndOfTurnEffect(
             state,
             player,
@@ -12542,6 +12666,7 @@ function applyEndOfTurnEffects(
             effect,
             scale,
             triggerCount,
+            manual,
           );
           continue;
         }
@@ -12550,6 +12675,7 @@ function applyEndOfTurnEffects(
           repetition < triggerCount;
           repetition += 1
         ) {
+          if(manual&&(source.health<=0||!player.board.includes(source)))break;
           applyOneEndOfTurnEffect(
             state,
             player,
@@ -12560,7 +12686,6 @@ function applyEndOfTurnEffects(
         }
       } finally { record?.(); }
     }
-    const growth=growthAtBoundary.get(source.instanceId);
     if(growth&&source.health>0&&player.board.includes(source)){
       const record=beginEndTurnSource(state,player,"minion",source.definitionId,source.instanceId,source.instanceId,source.golden,triggerCount,"recurringGrowthEnchantment");
       try {
@@ -12570,7 +12695,6 @@ function applyEndOfTurnEffects(
         }
       } finally { record?.(); }
     }
-  }
 }
 
 function applyAfterMagnetizedEffects(
@@ -12819,9 +12943,9 @@ function resolveTriples(
         definitionHasTribe(definition, "undead")
           ? player.undeadArmyHealthBonus
           : 0;
-      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || (state.contentVersion === S15_V104_ROSTER_VERSION || (state.contentVersion === S15_V105_ROSTER_VERSION || (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || state.contentVersion === S15_V134_ROSTER_VERSION))))))))))))))))))))))))))))))))))))))))))))))) && definitionHasTribe(definition,"beast")
+      const beastArmyAttack = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || (state.contentVersion === S15_V104_ROSTER_VERSION || (state.contentVersion === S15_V105_ROSTER_VERSION || (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || state.contentVersion === S15_V135_ROSTER_VERSION)))))))))))))))))))))))))))))))))))))))))))))))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyAttackBonus??0:0;
-      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || (state.contentVersion === S15_V104_ROSTER_VERSION || (state.contentVersion === S15_V105_ROSTER_VERSION || (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || state.contentVersion === S15_V134_ROSTER_VERSION))))))))))))))))))))))))))))))))))))))))))))))) && definitionHasTribe(definition,"beast")
+      const beastArmyHealth = (state.contentVersion===S15_V73_ROSTER_VERSION||(state.contentVersion===S15_V74_ROSTER_VERSION||(state.contentVersion===S15_V75_ROSTER_VERSION||(state.contentVersion===S15_V76_ROSTER_VERSION||state.contentVersion===S15_V77_ROSTER_VERSION||state.contentVersion===S15_V78_ROSTER_VERSION||state.contentVersion===S15_V79_ROSTER_VERSION||state.contentVersion===S15_V80_ROSTER_VERSION||(state.contentVersion===S15_V81_ROSTER_VERSION||(state.contentVersion===S15_V82_ROSTER_VERSION||(state.contentVersion===S15_V83_ROSTER_VERSION||state.contentVersion===S15_V84_ROSTER_VERSION||state.contentVersion===S15_V85_ROSTER_VERSION||(state.contentVersion===S15_V86_ROSTER_VERSION||state.contentVersion===S15_V87_ROSTER_VERSION||state.contentVersion===S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || (state.contentVersion === S15_V104_ROSTER_VERSION || (state.contentVersion === S15_V105_ROSTER_VERSION || (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || state.contentVersion === S15_V135_ROSTER_VERSION)))))))))))))))))))))))))))))))))))))))))))))))) && definitionHasTribe(definition,"beast")
         ? player.beastArmyHealthBonus??0:0;
       const beetleAttack =
         definitionId === BEETLE_TOKEN_DEFINITION_ID
@@ -16611,7 +16735,7 @@ function castDarkmoonGeneratedSpell(
     return false;
   }
   const definition = getSpellcraftDefinition(card.definitionId);
-  if(definition.id===S15_BIG_BRANN_PLAY_ID&&(state.contentVersion !== S15_V129_ROSTER_VERSION && (state.contentVersion !== S15_V130_ROSTER_VERSION && (state.contentVersion !== S15_V131_ROSTER_VERSION && (state.contentVersion !== S15_V132_ROSTER_VERSION && (state.contentVersion !== S15_V133_ROSTER_VERSION && state.contentVersion !== S15_V134_ROSTER_VERSION))))))return false;
+  if(definition.id===S15_BIG_BRANN_PLAY_ID&&(state.contentVersion !== S15_V129_ROSTER_VERSION && (state.contentVersion !== S15_V130_ROSTER_VERSION && (state.contentVersion !== S15_V131_ROSTER_VERSION && (state.contentVersion !== S15_V132_ROSTER_VERSION && (state.contentVersion !== S15_V133_ROSTER_VERSION && (state.contentVersion !== S15_V134_ROSTER_VERSION && state.contentVersion !== S15_V135_ROSTER_VERSION)))))))return false;
   if (
     definition.id !== TIER_ONE_TRIPLE_PRIZE_DEFINITION_ID &&
     definition.id !== TRIPLE_PRIZE_DEFINITION_ID &&
@@ -17768,7 +17892,7 @@ function drawOrGenerateSpecificWisdomballCopy(
   }
   const generated = createMinionInstance(state, definitionId, 0);
   if (definition.collectible !== false &&
-      ((state.contentVersion !== S15_V108_ROSTER_VERSION && (state.contentVersion !== S15_V109_ROSTER_VERSION && (state.contentVersion !== S15_V110_ROSTER_VERSION && (state.contentVersion !== S15_V111_ROSTER_VERSION && (state.contentVersion !== S15_V112_ROSTER_VERSION && (state.contentVersion !== S15_V113_ROSTER_VERSION && (state.contentVersion !== S15_V114_ROSTER_VERSION && (state.contentVersion !== S15_V115_ROSTER_VERSION && (state.contentVersion !== S15_V116_ROSTER_VERSION && (state.contentVersion !== S15_V117_ROSTER_VERSION && (state.contentVersion !== S15_V118_ROSTER_VERSION && (state.contentVersion !== S15_V119_ROSTER_VERSION && (state.contentVersion !== S15_V120_ROSTER_VERSION && (state.contentVersion !== S15_V121_ROSTER_VERSION && (state.contentVersion !== S15_V122_ROSTER_VERSION && (state.contentVersion !== S15_V123_ROSTER_VERSION && (state.contentVersion !== S15_V124_ROSTER_VERSION && (state.contentVersion !== S15_V125_ROSTER_VERSION && (state.contentVersion !== S15_V126_ROSTER_VERSION && (state.contentVersion !== S15_V127_ROSTER_VERSION && (state.contentVersion !== S15_V128_ROSTER_VERSION && (state.contentVersion !== S15_V129_ROSTER_VERSION && (state.contentVersion !== S15_V130_ROSTER_VERSION && (state.contentVersion !== S15_V131_ROSTER_VERSION && (state.contentVersion !== S15_V132_ROSTER_VERSION && (state.contentVersion !== S15_V133_ROSTER_VERSION && state.contentVersion !== S15_V134_ROSTER_VERSION)))))))))))))))))))))))))) || !S15_CHROMADRAKE_IDS.includes(definitionId))) {
+      ((state.contentVersion !== S15_V108_ROSTER_VERSION && (state.contentVersion !== S15_V109_ROSTER_VERSION && (state.contentVersion !== S15_V110_ROSTER_VERSION && (state.contentVersion !== S15_V111_ROSTER_VERSION && (state.contentVersion !== S15_V112_ROSTER_VERSION && (state.contentVersion !== S15_V113_ROSTER_VERSION && (state.contentVersion !== S15_V114_ROSTER_VERSION && (state.contentVersion !== S15_V115_ROSTER_VERSION && (state.contentVersion !== S15_V116_ROSTER_VERSION && (state.contentVersion !== S15_V117_ROSTER_VERSION && (state.contentVersion !== S15_V118_ROSTER_VERSION && (state.contentVersion !== S15_V119_ROSTER_VERSION && (state.contentVersion !== S15_V120_ROSTER_VERSION && (state.contentVersion !== S15_V121_ROSTER_VERSION && (state.contentVersion !== S15_V122_ROSTER_VERSION && (state.contentVersion !== S15_V123_ROSTER_VERSION && (state.contentVersion !== S15_V124_ROSTER_VERSION && (state.contentVersion !== S15_V125_ROSTER_VERSION && (state.contentVersion !== S15_V126_ROSTER_VERSION && (state.contentVersion !== S15_V127_ROSTER_VERSION && (state.contentVersion !== S15_V128_ROSTER_VERSION && (state.contentVersion !== S15_V129_ROSTER_VERSION && (state.contentVersion !== S15_V130_ROSTER_VERSION && (state.contentVersion !== S15_V131_ROSTER_VERSION && (state.contentVersion !== S15_V132_ROSTER_VERSION && (state.contentVersion !== S15_V133_ROSTER_VERSION && (state.contentVersion !== S15_V134_ROSTER_VERSION && state.contentVersion !== S15_V135_ROSTER_VERSION))))))))))))))))))))))))))) || !S15_CHROMADRAKE_IDS.includes(definitionId))) {
     generated.poolCopiesOnPurchase = 1;
   }
   return generated;
@@ -19191,7 +19315,7 @@ function castTavernSpell(
     return false;
   }
   const scholarTiming=aiBloodfinTimingObservers.get(state);
-  if(scholarTiming&&(state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || state.contentVersion === S15_V134_ROSTER_VERSION)))&&
+  if(scholarTiming&&(state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || state.contentVersion === S15_V135_ROSTER_VERSION))))&&
     card===leftmostCopyableTavernSpell(player)&&bloodfinReservableSpell(card)){
     const offers=player.shop.flatMap((offer,index)=>{
       if(offer.definitionId!==S15_BLOODFIN_SCHOLAR_ID)return [];
@@ -19898,6 +20022,12 @@ function baseMinionScore(
     const dragons=player.board.filter(c=>minionHasTribe(c,"dragon")).length+Number(!candidateAlreadyOwned);
     // Conservative one possible activation; subtract 2 Gold opportunity cost.
     score+=Math.max(0,Math.min(12,dragons*2*(minion.golden?2:1))-3);
+  }
+
+  if(purpose==="card"&&minion.definitionId===S15_EFFICIENT_ENGINEER_ID){
+    const viable=player.board.filter(c=>c.instanceId!==minion.instanceId&&manuallyTriggerableEndOfTurn(c));
+    const best=Math.max(0,...viable.map(c=>aiEngineerTargetValue(player,c,minion.golden?2:1)));
+    score+=Math.max(0,Math.min(12,best)-2);
   }
 
   if(purpose==="card"&&hasRecurringGrowth(minion)){const g=recurringGrowthStats(minion);score+=(g.attack+g.health)*profile.statWeight;}
@@ -23943,7 +24073,7 @@ function playBestAiTavernSpell(
       : left.instanceId.localeCompare(right.instanceId);
   });
   const leftmost=leftmostCopyableTavernSpell(player);
-  const reserve=(state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || state.contentVersion === S15_V134_ROSTER_VERSION))) && state.round>=6 &&
+  const reserve=(state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || state.contentVersion === S15_V135_ROSTER_VERSION)))) && state.round>=6 &&
     player.hand.length<=8 && bloodfinReservableSpell(leftmost) &&
     player.board.some(c=>c.definitionId===S15_BLOODFIN_SCHOLAR_ID&&c.health>0)
       ?leftmost?.instanceId:null;
@@ -24765,7 +24895,7 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
       if(brannPlay&&castSpellcraft(state,player,brannPlay.instanceId))continue;
     }
     if(action?.kind==="play"&&minionHasTribe(action.source,"dragon")&&player.gold>=4){
-      const planned=aiMinionActivationPlan(state,player);
+      const planned=aiMinionActivationPlan(state,player,true);
       if(planned&&planned.dragons>=2&&planned.score>=8&&activateMinion(state,player,planned.source.instanceId))continue;
     }
     recordHandCapacityChoice(state,player,action);
@@ -27076,7 +27206,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     if(plannedActivation&&!needsBoardMinion&&!minionCompletesTriple&&
       plannedActivation.efficiency>=Math.max(1.7,minionEfficiency*0.85,spellEfficiency)){
       const before=beforeBudgetAction();
-      if(activateMinion(state,player,plannedActivation.source.instanceId)){
+      if(activateMinion(state,player,plannedActivation.source.instanceId,plannedActivation.targetInstanceId)){
         settleBudgetAction(before,"activation");actions+=1;continue;
       }
     }
@@ -30031,7 +30161,7 @@ function summonAutomatonPortraitWhenSpace(
   setTrinketCombatCounter(context, ownerId, portrait, "armed", 0);
   const automaton = createMinionInstance(
     context.state,
-    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || (context.state.contentVersion === S15_V103_ROSTER_VERSION || (context.state.contentVersion === S15_V104_ROSTER_VERSION || (context.state.contentVersion === S15_V105_ROSTER_VERSION || (context.state.contentVersion === S15_V106_ROSTER_VERSION || (context.state.contentVersion === S15_V107_ROSTER_VERSION || (context.state.contentVersion === S15_V108_ROSTER_VERSION || (context.state.contentVersion === S15_V109_ROSTER_VERSION || (context.state.contentVersion === S15_V110_ROSTER_VERSION || (context.state.contentVersion === S15_V111_ROSTER_VERSION || (context.state.contentVersion === S15_V112_ROSTER_VERSION || (context.state.contentVersion === S15_V113_ROSTER_VERSION || (context.state.contentVersion === S15_V114_ROSTER_VERSION || (context.state.contentVersion === S15_V115_ROSTER_VERSION || (context.state.contentVersion === S15_V116_ROSTER_VERSION || (context.state.contentVersion === S15_V117_ROSTER_VERSION || (context.state.contentVersion === S15_V118_ROSTER_VERSION || (context.state.contentVersion === S15_V119_ROSTER_VERSION || (context.state.contentVersion === S15_V120_ROSTER_VERSION || (context.state.contentVersion === S15_V121_ROSTER_VERSION || (context.state.contentVersion === S15_V122_ROSTER_VERSION || (context.state.contentVersion === S15_V123_ROSTER_VERSION || (context.state.contentVersion === S15_V124_ROSTER_VERSION || (context.state.contentVersion === S15_V125_ROSTER_VERSION || (context.state.contentVersion === S15_V126_ROSTER_VERSION || (context.state.contentVersion === S15_V127_ROSTER_VERSION || (context.state.contentVersion === S15_V128_ROSTER_VERSION || (context.state.contentVersion === S15_V129_ROSTER_VERSION || (context.state.contentVersion === S15_V130_ROSTER_VERSION || (context.state.contentVersion === S15_V131_ROSTER_VERSION || (context.state.contentVersion === S15_V132_ROSTER_VERSION || (context.state.contentVersion === S15_V133_ROSTER_VERSION || context.state.contentVersion === S15_V134_ROSTER_VERSION))))))))))))))))))))))))))))))))))))))))))))))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
+    (context.state.contentVersion===S15_V63_ROSTER_VERSION||context.state.contentVersion===S15_V64_ROSTER_VERSION||context.state.contentVersion===S15_V65_ROSTER_VERSION||context.state.contentVersion===S15_V66_ROSTER_VERSION||context.state.contentVersion===S15_V67_ROSTER_VERSION||context.state.contentVersion===S15_V68_ROSTER_VERSION||context.state.contentVersion===S15_V69_ROSTER_VERSION||context.state.contentVersion===S15_V70_ROSTER_VERSION||context.state.contentVersion===S15_V71_ROSTER_VERSION||context.state.contentVersion===S15_V72_ROSTER_VERSION||(context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || (context.state.contentVersion === S15_V103_ROSTER_VERSION || (context.state.contentVersion === S15_V104_ROSTER_VERSION || (context.state.contentVersion === S15_V105_ROSTER_VERSION || (context.state.contentVersion === S15_V106_ROSTER_VERSION || (context.state.contentVersion === S15_V107_ROSTER_VERSION || (context.state.contentVersion === S15_V108_ROSTER_VERSION || (context.state.contentVersion === S15_V109_ROSTER_VERSION || (context.state.contentVersion === S15_V110_ROSTER_VERSION || (context.state.contentVersion === S15_V111_ROSTER_VERSION || (context.state.contentVersion === S15_V112_ROSTER_VERSION || (context.state.contentVersion === S15_V113_ROSTER_VERSION || (context.state.contentVersion === S15_V114_ROSTER_VERSION || (context.state.contentVersion === S15_V115_ROSTER_VERSION || (context.state.contentVersion === S15_V116_ROSTER_VERSION || (context.state.contentVersion === S15_V117_ROSTER_VERSION || (context.state.contentVersion === S15_V118_ROSTER_VERSION || (context.state.contentVersion === S15_V119_ROSTER_VERSION || (context.state.contentVersion === S15_V120_ROSTER_VERSION || (context.state.contentVersion === S15_V121_ROSTER_VERSION || (context.state.contentVersion === S15_V122_ROSTER_VERSION || (context.state.contentVersion === S15_V123_ROSTER_VERSION || (context.state.contentVersion === S15_V124_ROSTER_VERSION || (context.state.contentVersion === S15_V125_ROSTER_VERSION || (context.state.contentVersion === S15_V126_ROSTER_VERSION || (context.state.contentVersion === S15_V127_ROSTER_VERSION || (context.state.contentVersion === S15_V128_ROSTER_VERSION || (context.state.contentVersion === S15_V129_ROSTER_VERSION || (context.state.contentVersion === S15_V130_ROSTER_VERSION || (context.state.contentVersion === S15_V131_ROSTER_VERSION || (context.state.contentVersion === S15_V132_ROSTER_VERSION || (context.state.contentVersion === S15_V133_ROSTER_VERSION || (context.state.contentVersion === S15_V134_ROSTER_VERSION || context.state.contentVersion === S15_V135_ROSTER_VERSION)))))))))))))))))))))))))))))))))))))))))))))))))?S15_AUTOMATON_ID:ASTRAL_AUTOMATON_DEFINITION_ID,
     0,
   );
   pushBattleEvent(context.events, {
@@ -30511,7 +30641,7 @@ function flushRetainedCombatEnchantments(
       makeCombatBonusKeywordsPermanent(
         target,
         retained.keywords,
-        (context.state.contentVersion === S15_V117_ROSTER_VERSION || (context.state.contentVersion === S15_V118_ROSTER_VERSION || (context.state.contentVersion === S15_V119_ROSTER_VERSION || (context.state.contentVersion === S15_V120_ROSTER_VERSION || (context.state.contentVersion === S15_V121_ROSTER_VERSION || (context.state.contentVersion === S15_V122_ROSTER_VERSION || (context.state.contentVersion === S15_V123_ROSTER_VERSION || (context.state.contentVersion === S15_V124_ROSTER_VERSION || (context.state.contentVersion === S15_V125_ROSTER_VERSION || (context.state.contentVersion === S15_V126_ROSTER_VERSION || (context.state.contentVersion === S15_V127_ROSTER_VERSION || (context.state.contentVersion === S15_V128_ROSTER_VERSION || (context.state.contentVersion === S15_V129_ROSTER_VERSION || (context.state.contentVersion === S15_V130_ROSTER_VERSION || (context.state.contentVersion === S15_V131_ROSTER_VERSION || (context.state.contentVersion === S15_V132_ROSTER_VERSION || (context.state.contentVersion === S15_V133_ROSTER_VERSION || context.state.contentVersion === S15_V134_ROSTER_VERSION))))))))))))))))),
+        (context.state.contentVersion === S15_V117_ROSTER_VERSION || (context.state.contentVersion === S15_V118_ROSTER_VERSION || (context.state.contentVersion === S15_V119_ROSTER_VERSION || (context.state.contentVersion === S15_V120_ROSTER_VERSION || (context.state.contentVersion === S15_V121_ROSTER_VERSION || (context.state.contentVersion === S15_V122_ROSTER_VERSION || (context.state.contentVersion === S15_V123_ROSTER_VERSION || (context.state.contentVersion === S15_V124_ROSTER_VERSION || (context.state.contentVersion === S15_V125_ROSTER_VERSION || (context.state.contentVersion === S15_V126_ROSTER_VERSION || (context.state.contentVersion === S15_V127_ROSTER_VERSION || (context.state.contentVersion === S15_V128_ROSTER_VERSION || (context.state.contentVersion === S15_V129_ROSTER_VERSION || (context.state.contentVersion === S15_V130_ROSTER_VERSION || (context.state.contentVersion === S15_V131_ROSTER_VERSION || (context.state.contentVersion === S15_V132_ROSTER_VERSION || (context.state.contentVersion === S15_V133_ROSTER_VERSION || (context.state.contentVersion === S15_V134_ROSTER_VERSION || context.state.contentVersion === S15_V135_ROSTER_VERSION)))))))))))))))))),
       );
       reconcileConditionalMinion(target);
       refreshDynamicMinionDescription(target, owner);
@@ -30960,7 +31090,7 @@ function resolveTimewarpDeathrattle(context: CombatContext, death: DeadMinion, c
       observeDirectCombatStatGain(context, ownerId, target, amount, amount);
       pushBattleEvent(context.events, { type: "buff", actorPlayerId: ownerId, actorInstanceId: source.instanceId,
         targetPlayerId: ownerId, targetInstanceId: target.instanceId, attackDelta: amount, healthDelta: amount,
-        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || (context.state.contentVersion === S15_V103_ROSTER_VERSION || (context.state.contentVersion === S15_V104_ROSTER_VERSION || (context.state.contentVersion === S15_V105_ROSTER_VERSION || (context.state.contentVersion === S15_V106_ROSTER_VERSION || (context.state.contentVersion === S15_V107_ROSTER_VERSION || (context.state.contentVersion === S15_V108_ROSTER_VERSION || (context.state.contentVersion === S15_V109_ROSTER_VERSION || (context.state.contentVersion === S15_V110_ROSTER_VERSION || (context.state.contentVersion === S15_V111_ROSTER_VERSION || (context.state.contentVersion === S15_V112_ROSTER_VERSION || (context.state.contentVersion === S15_V113_ROSTER_VERSION || (context.state.contentVersion === S15_V114_ROSTER_VERSION || (context.state.contentVersion === S15_V115_ROSTER_VERSION || (context.state.contentVersion === S15_V116_ROSTER_VERSION || (context.state.contentVersion === S15_V117_ROSTER_VERSION || (context.state.contentVersion === S15_V118_ROSTER_VERSION || (context.state.contentVersion === S15_V119_ROSTER_VERSION || (context.state.contentVersion === S15_V120_ROSTER_VERSION || (context.state.contentVersion === S15_V121_ROSTER_VERSION || (context.state.contentVersion === S15_V122_ROSTER_VERSION || (context.state.contentVersion === S15_V123_ROSTER_VERSION || (context.state.contentVersion === S15_V124_ROSTER_VERSION || (context.state.contentVersion === S15_V125_ROSTER_VERSION || (context.state.contentVersion === S15_V126_ROSTER_VERSION || (context.state.contentVersion === S15_V127_ROSTER_VERSION || (context.state.contentVersion === S15_V128_ROSTER_VERSION || (context.state.contentVersion === S15_V129_ROSTER_VERSION || (context.state.contentVersion === S15_V130_ROSTER_VERSION || (context.state.contentVersion === S15_V131_ROSTER_VERSION || (context.state.contentVersion === S15_V132_ROSTER_VERSION || (context.state.contentVersion === S15_V133_ROSTER_VERSION || context.state.contentVersion === S15_V134_ROSTER_VERSION))))))))))))))))))))))))))))))))))))))))))))))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
+        minion: cloneMinion(target), retained: (context.state.contentVersion===S15_V73_ROSTER_VERSION||(context.state.contentVersion===S15_V74_ROSTER_VERSION||(context.state.contentVersion===S15_V75_ROSTER_VERSION||(context.state.contentVersion===S15_V76_ROSTER_VERSION||context.state.contentVersion===S15_V77_ROSTER_VERSION||context.state.contentVersion===S15_V78_ROSTER_VERSION||context.state.contentVersion===S15_V79_ROSTER_VERSION||context.state.contentVersion===S15_V80_ROSTER_VERSION||(context.state.contentVersion===S15_V81_ROSTER_VERSION||(context.state.contentVersion===S15_V82_ROSTER_VERSION||(context.state.contentVersion===S15_V83_ROSTER_VERSION||context.state.contentVersion===S15_V84_ROSTER_VERSION||context.state.contentVersion===S15_V85_ROSTER_VERSION||(context.state.contentVersion===S15_V86_ROSTER_VERSION||context.state.contentVersion===S15_V87_ROSTER_VERSION||context.state.contentVersion===S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || (context.state.contentVersion === S15_V103_ROSTER_VERSION || (context.state.contentVersion === S15_V104_ROSTER_VERSION || (context.state.contentVersion === S15_V105_ROSTER_VERSION || (context.state.contentVersion === S15_V106_ROSTER_VERSION || (context.state.contentVersion === S15_V107_ROSTER_VERSION || (context.state.contentVersion === S15_V108_ROSTER_VERSION || (context.state.contentVersion === S15_V109_ROSTER_VERSION || (context.state.contentVersion === S15_V110_ROSTER_VERSION || (context.state.contentVersion === S15_V111_ROSTER_VERSION || (context.state.contentVersion === S15_V112_ROSTER_VERSION || (context.state.contentVersion === S15_V113_ROSTER_VERSION || (context.state.contentVersion === S15_V114_ROSTER_VERSION || (context.state.contentVersion === S15_V115_ROSTER_VERSION || (context.state.contentVersion === S15_V116_ROSTER_VERSION || (context.state.contentVersion === S15_V117_ROSTER_VERSION || (context.state.contentVersion === S15_V118_ROSTER_VERSION || (context.state.contentVersion === S15_V119_ROSTER_VERSION || (context.state.contentVersion === S15_V120_ROSTER_VERSION || (context.state.contentVersion === S15_V121_ROSTER_VERSION || (context.state.contentVersion === S15_V122_ROSTER_VERSION || (context.state.contentVersion === S15_V123_ROSTER_VERSION || (context.state.contentVersion === S15_V124_ROSTER_VERSION || (context.state.contentVersion === S15_V125_ROSTER_VERSION || (context.state.contentVersion === S15_V126_ROSTER_VERSION || (context.state.contentVersion === S15_V127_ROSTER_VERSION || (context.state.contentVersion === S15_V128_ROSTER_VERSION || (context.state.contentVersion === S15_V129_ROSTER_VERSION || (context.state.contentVersion === S15_V130_ROSTER_VERSION || (context.state.contentVersion === S15_V131_ROSTER_VERSION || (context.state.contentVersion === S15_V132_ROSTER_VERSION || (context.state.contentVersion === S15_V133_ROSTER_VERSION || (context.state.contentVersion === S15_V134_ROSTER_VERSION || context.state.contentVersion === S15_V135_ROSTER_VERSION)))))))))))))))))))))))))))))))))))))))))))))))) ? persistentCombatOwner(context,ownerId)!==undefined : persistentCombatOwner(context, ownerId) !== null, message: `${source.name}使野兽永久获得+${amount}/+${amount}。` });
     }
     const owner = persistentCombatOwner(context, ownerId);
     if (owner) {
@@ -31026,7 +31156,7 @@ function applyStartOfCombatEffects(
   for (const source of openingSources ?? [...board]) {
     for (const component of minionEffectSources(source)) {
       // A preceding opening damage pulse may have removed an initial source.
-      if ((context.state.contentVersion === S15_V81_ROSTER_VERSION||(context.state.contentVersion === S15_V82_ROSTER_VERSION||(context.state.contentVersion === S15_V83_ROSTER_VERSION||context.state.contentVersion === S15_V84_ROSTER_VERSION||context.state.contentVersion === S15_V85_ROSTER_VERSION||(context.state.contentVersion === S15_V86_ROSTER_VERSION||context.state.contentVersion === S15_V87_ROSTER_VERSION||context.state.contentVersion === S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || (context.state.contentVersion === S15_V103_ROSTER_VERSION || (context.state.contentVersion === S15_V104_ROSTER_VERSION || (context.state.contentVersion === S15_V105_ROSTER_VERSION || (context.state.contentVersion === S15_V106_ROSTER_VERSION || (context.state.contentVersion === S15_V107_ROSTER_VERSION || (context.state.contentVersion === S15_V108_ROSTER_VERSION || (context.state.contentVersion === S15_V109_ROSTER_VERSION || (context.state.contentVersion === S15_V110_ROSTER_VERSION || (context.state.contentVersion === S15_V111_ROSTER_VERSION || (context.state.contentVersion === S15_V112_ROSTER_VERSION || (context.state.contentVersion === S15_V113_ROSTER_VERSION || (context.state.contentVersion === S15_V114_ROSTER_VERSION || (context.state.contentVersion === S15_V115_ROSTER_VERSION || (context.state.contentVersion === S15_V116_ROSTER_VERSION || (context.state.contentVersion === S15_V117_ROSTER_VERSION || (context.state.contentVersion === S15_V118_ROSTER_VERSION || (context.state.contentVersion === S15_V119_ROSTER_VERSION || (context.state.contentVersion === S15_V120_ROSTER_VERSION || (context.state.contentVersion === S15_V121_ROSTER_VERSION || (context.state.contentVersion === S15_V122_ROSTER_VERSION || (context.state.contentVersion === S15_V123_ROSTER_VERSION || (context.state.contentVersion === S15_V124_ROSTER_VERSION || (context.state.contentVersion === S15_V125_ROSTER_VERSION || (context.state.contentVersion === S15_V126_ROSTER_VERSION || (context.state.contentVersion === S15_V127_ROSTER_VERSION || (context.state.contentVersion === S15_V128_ROSTER_VERSION || (context.state.contentVersion === S15_V129_ROSTER_VERSION || (context.state.contentVersion === S15_V130_ROSTER_VERSION || (context.state.contentVersion === S15_V131_ROSTER_VERSION || (context.state.contentVersion === S15_V132_ROSTER_VERSION || (context.state.contentVersion === S15_V133_ROSTER_VERSION || context.state.contentVersion === S15_V134_ROSTER_VERSION))))))))))))))))))))))))))))))))))))))))))) &&
+      if ((context.state.contentVersion === S15_V81_ROSTER_VERSION||(context.state.contentVersion === S15_V82_ROSTER_VERSION||(context.state.contentVersion === S15_V83_ROSTER_VERSION||context.state.contentVersion === S15_V84_ROSTER_VERSION||context.state.contentVersion === S15_V85_ROSTER_VERSION||(context.state.contentVersion === S15_V86_ROSTER_VERSION||context.state.contentVersion === S15_V87_ROSTER_VERSION||context.state.contentVersion === S15_V88_ROSTER_VERSION||context.state.contentVersion===S15_V89_ROSTER_VERSION||context.state.contentVersion===S15_V90_ROSTER_VERSION||context.state.contentVersion===S15_V91_ROSTER_VERSION||context.state.contentVersion===S15_V92_ROSTER_VERSION||context.state.contentVersion===S15_V93_ROSTER_VERSION||context.state.contentVersion===S15_V94_ROSTER_VERSION||(context.state.contentVersion===S15_V95_ROSTER_VERSION||(context.state.contentVersion===S15_V96_ROSTER_VERSION||(context.state.contentVersion===S15_V97_ROSTER_VERSION||(context.state.contentVersion===S15_V98_ROSTER_VERSION||(context.state.contentVersion===S15_V99_ROSTER_VERSION || (context.state.contentVersion===S15_V100_ROSTER_VERSION || (context.state.contentVersion===S15_V101_ROSTER_VERSION || (context.state.contentVersion === S15_V102_ROSTER_VERSION || (context.state.contentVersion === S15_V103_ROSTER_VERSION || (context.state.contentVersion === S15_V104_ROSTER_VERSION || (context.state.contentVersion === S15_V105_ROSTER_VERSION || (context.state.contentVersion === S15_V106_ROSTER_VERSION || (context.state.contentVersion === S15_V107_ROSTER_VERSION || (context.state.contentVersion === S15_V108_ROSTER_VERSION || (context.state.contentVersion === S15_V109_ROSTER_VERSION || (context.state.contentVersion === S15_V110_ROSTER_VERSION || (context.state.contentVersion === S15_V111_ROSTER_VERSION || (context.state.contentVersion === S15_V112_ROSTER_VERSION || (context.state.contentVersion === S15_V113_ROSTER_VERSION || (context.state.contentVersion === S15_V114_ROSTER_VERSION || (context.state.contentVersion === S15_V115_ROSTER_VERSION || (context.state.contentVersion === S15_V116_ROSTER_VERSION || (context.state.contentVersion === S15_V117_ROSTER_VERSION || (context.state.contentVersion === S15_V118_ROSTER_VERSION || (context.state.contentVersion === S15_V119_ROSTER_VERSION || (context.state.contentVersion === S15_V120_ROSTER_VERSION || (context.state.contentVersion === S15_V121_ROSTER_VERSION || (context.state.contentVersion === S15_V122_ROSTER_VERSION || (context.state.contentVersion === S15_V123_ROSTER_VERSION || (context.state.contentVersion === S15_V124_ROSTER_VERSION || (context.state.contentVersion === S15_V125_ROSTER_VERSION || (context.state.contentVersion === S15_V126_ROSTER_VERSION || (context.state.contentVersion === S15_V127_ROSTER_VERSION || (context.state.contentVersion === S15_V128_ROSTER_VERSION || (context.state.contentVersion === S15_V129_ROSTER_VERSION || (context.state.contentVersion === S15_V130_ROSTER_VERSION || (context.state.contentVersion === S15_V131_ROSTER_VERSION || (context.state.contentVersion === S15_V132_ROSTER_VERSION || (context.state.contentVersion === S15_V133_ROSTER_VERSION || (context.state.contentVersion === S15_V134_ROSTER_VERSION || context.state.contentVersion === S15_V135_ROSTER_VERSION)))))))))))))))))))))))))))))))))))))))))))) &&
           !board.some(card => card.instanceId === source.instanceId && card.health > 0)) break;
       resolveTimewarpCombatStart(context, ownerId, source, component);
       const effects =
@@ -40957,7 +41087,7 @@ function simulateBattle(
   applyStartOfCombatTrinkets(context, playerB.id);
   // Freeze both sides' physical opening sources before the first side acts.
   // Fresh summons from opening damage are not themselves opening sources.
-  const openingSourcesB = (state.contentVersion === S15_V81_ROSTER_VERSION||(state.contentVersion === S15_V82_ROSTER_VERSION||(state.contentVersion === S15_V83_ROSTER_VERSION||state.contentVersion === S15_V84_ROSTER_VERSION||state.contentVersion === S15_V85_ROSTER_VERSION||(state.contentVersion === S15_V86_ROSTER_VERSION||state.contentVersion === S15_V87_ROSTER_VERSION||state.contentVersion === S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || (state.contentVersion === S15_V104_ROSTER_VERSION || (state.contentVersion === S15_V105_ROSTER_VERSION || (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || state.contentVersion === S15_V134_ROSTER_VERSION)))))))))))))))))))))))))))))))))))))))))))
+  const openingSourcesB = (state.contentVersion === S15_V81_ROSTER_VERSION||(state.contentVersion === S15_V82_ROSTER_VERSION||(state.contentVersion === S15_V83_ROSTER_VERSION||state.contentVersion === S15_V84_ROSTER_VERSION||state.contentVersion === S15_V85_ROSTER_VERSION||(state.contentVersion === S15_V86_ROSTER_VERSION||state.contentVersion === S15_V87_ROSTER_VERSION||state.contentVersion === S15_V88_ROSTER_VERSION||state.contentVersion===S15_V89_ROSTER_VERSION||state.contentVersion===S15_V90_ROSTER_VERSION||state.contentVersion===S15_V91_ROSTER_VERSION||state.contentVersion===S15_V92_ROSTER_VERSION||state.contentVersion===S15_V93_ROSTER_VERSION||state.contentVersion===S15_V94_ROSTER_VERSION||(state.contentVersion===S15_V95_ROSTER_VERSION||(state.contentVersion===S15_V96_ROSTER_VERSION||(state.contentVersion===S15_V97_ROSTER_VERSION||(state.contentVersion===S15_V98_ROSTER_VERSION||(state.contentVersion===S15_V99_ROSTER_VERSION || (state.contentVersion===S15_V100_ROSTER_VERSION || (state.contentVersion===S15_V101_ROSTER_VERSION || (state.contentVersion === S15_V102_ROSTER_VERSION || (state.contentVersion === S15_V103_ROSTER_VERSION || (state.contentVersion === S15_V104_ROSTER_VERSION || (state.contentVersion === S15_V105_ROSTER_VERSION || (state.contentVersion === S15_V106_ROSTER_VERSION || (state.contentVersion === S15_V107_ROSTER_VERSION || (state.contentVersion === S15_V108_ROSTER_VERSION || (state.contentVersion === S15_V109_ROSTER_VERSION || (state.contentVersion === S15_V110_ROSTER_VERSION || (state.contentVersion === S15_V111_ROSTER_VERSION || (state.contentVersion === S15_V112_ROSTER_VERSION || (state.contentVersion === S15_V113_ROSTER_VERSION || (state.contentVersion === S15_V114_ROSTER_VERSION || (state.contentVersion === S15_V115_ROSTER_VERSION || (state.contentVersion === S15_V116_ROSTER_VERSION || (state.contentVersion === S15_V117_ROSTER_VERSION || (state.contentVersion === S15_V118_ROSTER_VERSION || (state.contentVersion === S15_V119_ROSTER_VERSION || (state.contentVersion === S15_V120_ROSTER_VERSION || (state.contentVersion === S15_V121_ROSTER_VERSION || (state.contentVersion === S15_V122_ROSTER_VERSION || (state.contentVersion === S15_V123_ROSTER_VERSION || (state.contentVersion === S15_V124_ROSTER_VERSION || (state.contentVersion === S15_V125_ROSTER_VERSION || (state.contentVersion === S15_V126_ROSTER_VERSION || (state.contentVersion === S15_V127_ROSTER_VERSION || (state.contentVersion === S15_V128_ROSTER_VERSION || (state.contentVersion === S15_V129_ROSTER_VERSION || (state.contentVersion === S15_V130_ROSTER_VERSION || (state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || state.contentVersion === S15_V135_ROSTER_VERSION))))))))))))))))))))))))))))))))))))))))))))
     ? [...boardB] : undefined;
   applyStartOfCombatEffects(context, playerA.id);
   applyStartOfCombatEffects(context, playerB.id, openingSourcesB);
@@ -42669,6 +42799,7 @@ export interface AiRecruitFlowRow {
   seat:PlayerId; profile:ReturnType<typeof getAiStrategyProfile>["id"]; round:number;
   before:AiRecruitFlowSnapshot; afterActions:AiRecruitFlowSnapshot; afterEndTurn:AiRecruitFlowSnapshot;
   goldSpend:AiRecruitGoldTotals;
+  activations?:AiMinionActivationReceipt[];
   purchases:RecruitCardPurchase[]; sales:AiRecruitFlowTracker["sales"]; refreshes:AiRecruitFlowTracker["refreshes"];
   stop:AiRecruitStopDiagnostic;
   cycleTransactions?:AiPaidCycleTransaction[];
@@ -42751,7 +42882,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         const afterEndTurn=flowSnapshot(player);
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
-          goldSpend:{...tracked.gold},purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
+          goldSpend:{...tracked.gold},...(tracked.activations?{activations:tracked.activations}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(goldenAfterActions?{goldenTouchZones:{afterActions:goldenAfterActions,afterEndTurn:goldenTouchZoneSnapshot(current,player)}}:{})});
@@ -43825,7 +43956,13 @@ export function headlessRecruitActionIsSafe(
     }
     case "ACTIVATE_MINION":{
       const quote=getMinionActivationQuote(state,playerId,action.sourceInstanceId);
-      return quote?.usable===true&&quote.affordable;
+      if(!quote?.usable||!quote.affordable||!validActivationTarget(quote,action.targetInstanceId))return false;
+      const target=player.board.find(c=>c.instanceId===action.targetInstanceId);
+      if(target&&minionEffectSources(target).some(c=>getMinionDefinition(c.definitionId).endOfTurn?.kind==="triggerBothAdjacentBattlecries")){
+        const at=player.board.indexOf(target);
+        if([player.board[at-1],player.board[at+1]].some(c=>c&&aiMurkEyeTargetValue(c)<0))return false;
+      }
+      return true;
     }
     case "ACTIVATE_HERO_POWER":
       return player.heroPowerId !== null &&
@@ -45341,7 +45478,7 @@ function reduceGame(
       );
       break;
     case "ACTIVATE_MINION":
-      accepted=activateMinion(next,player,action.sourceInstanceId);
+      accepted=activateMinion(next,player,action.sourceInstanceId,action.targetInstanceId);
       break;
     case "ACTIVATE_HERO_POWER":
       accepted = activateHeroPower(

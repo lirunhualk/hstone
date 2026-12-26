@@ -1310,7 +1310,8 @@ export interface MinionDefinition {
   cleave?: boolean;
   alwaysAttacksLowestAttack?: boolean;
   /** Paid once per recruit turn unless the card itself explicitly refreshes. */
-  activate?: { kind: "castDragonstorm"; cost: number; refreshAfterPlayedTribe?: Tribe };
+  activate?: { kind: "castDragonstorm"; cost: number; refreshAfterPlayedTribe?: Tribe }
+    | { kind: "triggerEndOfTurn"; cost: number; refreshAfterPlayedTribe?: never };
   battlecry?: readonly MinionEffect[];
   interactiveBattlecry?: InteractiveBattlecry;
   deathrattle?: readonly MinionEffect[];
@@ -2649,7 +2650,7 @@ export type GameAction =
   | { type: "MOVE_MINION"; fromIndex: number; toIndex: number }
   | { type: "END_TURN" }
   | { type: "CONTINUE" }
-  | { type: "ACTIVATE_MINION"; sourceInstanceId: string }
+  | { type: "ACTIVATE_MINION"; sourceInstanceId: string; targetInstanceId?: string }
   | { type: "ACTIVATE_HERO_POWER"; targetInstanceId?: string };
 
 /**
