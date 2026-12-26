@@ -1,3 +1,4 @@
+import { S15_V156_ROSTER_VERSION } from "../lib/game/s15-rotation-v156.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -34,10 +35,11 @@ function damageFixture(
   armor = 0,
   health = 100,
   hasIceBlock = false,
+  v156 = false,
 ): DamageScenario {
   const state = createGame(
     0xdc00 + round + alivePlayerCount + armor + health,
-    health,
+    health, undefined, v156 ? S15_V156_ROSTER_VERSION : undefined,
   );
   const human = humanPlayer(state);
   const template = human.shop[0];
@@ -247,4 +249,13 @@ test("late draw fatigue uses the announced cap and structured playback fields", 
   assert.equal(damageEvent.amount, 15);
   assert.equal(damageEvent.healthDamage, 15);
   assert.equal(human.health, 85);
+});
+
+
+test("v156 incoming combat damage history records capped actual damage, including armor, but not Ice Block prevention",()=>{
+  const actual=damageFixture(1,8,3,100,false,true);
+  assert.deepEqual([actual.damageEvent.uncappedAmount,actual.damageEvent.amount,actual.damageEvent.armorAbsorbed,actual.damageEvent.healthDamage,actual.human.heroDamageTakenThisGame],[48,5,3,2,5]);
+  const prevented=damageFixture(1,8,0,4,true,true);
+  assert.deepEqual([prevented.damageEvent.uncappedAmount,prevented.damageEvent.amount,prevented.human.health,prevented.human.heroDamageTakenThisGame],[48,0,4,0]);
+  assert.equal(damageFixture(1,8,3,100,false).human.heroDamageTakenThisGame,undefined);
 });

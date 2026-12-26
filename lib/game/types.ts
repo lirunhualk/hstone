@@ -2056,6 +2056,8 @@ export interface PlayerState {
   health: number;
   /** Damage removes Armor before Health. Paying Health never spends Armor. */
   armor: number;
+  /** v156+: actual damage points after prevention, before any rewind; absent in legacy games. */
+  heroDamageTakenThisGame?: number;
   alive: boolean;
   /** Null is the local game's neutral starting power. */
   heroPowerId: string | null;

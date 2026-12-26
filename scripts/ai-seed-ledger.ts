@@ -2928,6 +2928,34 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102892008,
       retirementReason: "ordinary-stable-prior-v154-compatibility",
     }),
+    Object.freeze({
+      id: "frostlamp-v156-102900001-pain-promoter-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102900001,
+      endSeed: 102900048,
+      retirementReason: "frozen-first-pain-promoter-smoke-aborted-on-confirmed-golden-anomaly-defect",
+    }),
+    Object.freeze({
+      id: "frostlamp-v155-102901001-pain-promoter-compatibility-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102901001,
+      endSeed: 102901008,
+      retirementReason: "first-pain-promoter-compatibility-range-retired-unrun-after-abort",
+    }),
+    Object.freeze({
+      id: "frostlamp-v156-102902001-pain-promoter-fixed-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102902001,
+      endSeed: 102902032,
+      retirementReason: "independent-actual-damage-history-and-golden-anomaly-fix-not-ai-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v155-102903001-pain-promoter-fixed-compatibility-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102903001,
+      endSeed: 102903008,
+      retirementReason: "exact-prior-v155-compatibility",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

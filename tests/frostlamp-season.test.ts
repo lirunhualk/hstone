@@ -1,3 +1,4 @@
+import {S15_V156_ROSTER_VERSION,S15_PAIN_PROMOTER_ID} from "../lib/game/s15-rotation-v156.ts";
 import {S15_V155_ROSTER_VERSION} from "../lib/game/s15-rotation-v155.ts";
 import {S15_V154_ROSTER_VERSION,S15_DREAM_INQUISITOR_ID} from "../lib/game/s15-rotation-v154.ts";
 import { S15_V153_ROSTER_VERSION } from "../lib/game/s15-rotation-v153.ts";
@@ -634,7 +635,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V155_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V156_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -10502,4 +10503,206 @@ test("v155 actual headless recursive Earrings receipt is detached and counts onl
   assert.deepEqual(next,advanceHeadlessGame(s));
   const own=receipts.filter(r=>r.seat===p.id&&r.phase==="recruit"&&r.trinketId===EARRING_GREATER);
   assert.ok(own.length>=2);assert.ok(own.every(r=>r.progressBefore===4&&r.threshold===5));
+});
+
+function painState(copies=3,rewinder=false):GameState {
+  let s=createGame(123022,undefined,FROSTLAMP_SEASON_ID,S15_V156_ROSTER_VERSION);
+  assert.ok(s.activeTribes.includes("demon"));
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_DREAM_INQUISITOR_ID,copies);
+  if(rewinder)s=engineerAdd(s,S15_REWINDER_ID);
+  s.players[0].gold=10;s.players[0].health=40;s.players[0].armor=2;s.round=10;
+  return s;
+}
+function painCards(s:GameState) {
+  const p=s.players[0];
+  return [...p.board,...p.hand,...p.shop].filter(c=>c.kind==="minion"&&c.definitionId===S15_PAIN_PROMOTER_ID);
+}
+function checkPainCard(c:Pick<GameState["players"][number]["board"][number],"golden"|"whereverAttackBonus"|"whereverHealthBonus">,damage:number):void {
+  const scale=c.golden?2:1;
+  assert.deepEqual([c.whereverAttackBonus,c.whereverHealthBonus],[damage*scale,damage*2*scale]);
+}
+test("v156 Pain Promoter exact print, single addition, versioned history and no fabricated legacy counter",()=>{
+  const d=getMinionDefinition(S15_PAIN_PROMOTER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes],["BG37_007","BG37_007_G","痛苦汇集者",4,6,3,["demon"]]);
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const older=createGame(123022,undefined,season,S15_V155_ROSTER_VERSION),now=createGame(123022,undefined,season,S15_V156_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(id=>!Object.hasOwn(older.pool,id)),[S15_PAIN_PROMOTER_ID]);
+    assert.deepEqual(Object.keys(older.pool).filter(id=>!Object.hasOwn(now.pool,id)),[]);
+    assert.deepEqual(older.spellPool,now.spellPool);
+    assert.ok(older.players.every(p=>p.heroDamageTakenThisGame===undefined));
+    assert.ok(now.players.every(p=>p.heroDamageTakenThisGame===0));
+    assert.ok(restoreSave(older).players.every(p=>p.heroDamageTakenThisGame===undefined));
+    assert.ok(restoreSave(now).players.every(p=>p.heroDamageTakenThisGame===0));
+    const fake=structuredClone(older);fake.players[0].heroDamageTakenThisGame=10;assert.equal(normalizePersistedGameState(fake),null);
+    for(const invalid of [undefined,-1,1.5,Number.MAX_SAFE_INTEGER+1]){
+      const bad=structuredClone(now);bad.players[0].heroDamageTakenThisGame=invalid;assert.equal(normalizePersistedGameState(bad),null);
+    }
+  }
+});
+test("v156 actual armor damage precedes acquisition, each golden Dream pulse grows board/hand/shop, true triple retains only enchantments",()=>{
+  let s=castDreamCoin(painState());let p=s.players[0];
+  assert.deepEqual([p.health,p.armor,p.heroDamageTakenThisGame],[40,0,2]);
+  s=refreshOnly(s,S15_PAIN_PROMOTER_ID,3,3);assert.equal(s.players[0].shop.length,0);
+  // Buy the coin before drafting the actual three-card fixture, so the
+  // targeted deterministic minion refresh does not destroy our held spell.
+  s=buyMissionSpell(s,DREAM_COIN);
+  s=refreshOnly(s,S15_PAIN_PROMOTER_ID,3,4);p=s.players[0];assert.equal(p.shop.length,3);
+  for(const c of p.shop){checkPainCard(c,2);assert.deepEqual([c.attack,c.health],[8,7]);}
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});s=playMinion(s,S15_PAIN_PROMOTER_ID);
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});p=s.players[0];
+  const coin=p.hand.find(c=>c.definitionId===DREAM_COIN)!;
+  const board=p.board.find(c=>c.definitionId===S15_PAIN_PROMOTER_ID)!;
+  const hand=p.hand.find(c=>c.definitionId===S15_PAIN_PROMOTER_ID)!;
+  const offer=p.shop.find(c=>c.definitionId===S15_PAIN_PROMOTER_ID)!;
+  assert.ok(hand.kind==="minion");
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:coin.instanceId});p=s.players[0];
+  assert.deepEqual([p.health,p.armor,p.heroDamageTakenThisGame],[38,0,4]);
+  const onBoard=p.board.find(c=>c.instanceId===board.instanceId)!,held=p.hand.find(c=>c.instanceId===hand.instanceId)!,inShop=p.shop.find(c=>c.instanceId===offer.instanceId)!;
+  assert.ok(held.kind==="minion");for(const c of [onBoard,held,inShop])checkPainCard(c,4);
+  assert.equal(painCards(s).length,3);
+  assert.deepEqual([onBoard.attack,onBoard.health],[12,13]); // +2/+2 Dream board buff in addition to history.
+  assert.deepEqual([held.attack,held.health,inShop.attack,inShop.health],[10,11,10,11]);
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:p.shop.findIndex(c=>c.instanceId===offer.instanceId)});
+  const g=s.players[0].hand.find(c=>c.definitionId===S15_PAIN_PROMOTER_ID)!;
+  assert.ok(g.kind==="minion"&&g.golden);checkPainCard(g,4);
+  assert.deepEqual([g.attack,g.health,g.poolCopies],[22,24,3]);
+  s=restoreSave(s);assert.equal(s.players[0].heroDamageTakenThisGame,4);
+});
+test("v156 true rewound damage counts points, not net health, and golden history updates once per real pulse",()=>{
+  let s=painState(3,true);s=engineerAdd(s,S15_PAIN_PROMOTER_ID,3);
+  const p=s.players[0],before=host136(s,S15_PAIN_PROMOTER_ID);
+  s=castDreamCoin(s);
+  const next=s.players[0],after=host136(s,S15_PAIN_PROMOTER_ID);
+  assert.deepEqual([next.health,next.armor,next.heroDamageTakenThisGame],[p.health,p.armor,2]);
+  checkPainCard(after,2);
+  assert.deepEqual([after.attack-before.attack,after.health-before.health],[6,10]);
+  s=restoreSave(s);s=castDreamCoin(s);
+  checkPainCard(host136(s,S15_PAIN_PROMOTER_ID),4);assert.equal(s.players[0].heroDamageTakenThisGame,4);
+});
+test("v156 actual combat casting updates surviving combat copy plus persistent card, with no double retention",()=>{
+  let s=painState(3,true);s=engineerAdd(s,S15_PAIN_PROMOTER_ID);
+  s=engineerAdd(s,DREAM_RUNIC);s=engineerAdd(s,DREAM_NEUTRAL);
+  s.players[1].board=[s.players[0].board.pop()!];prepareTravelFight(s,1,1);
+  const p=s.players[0],pain=host136(s,S15_PAIN_PROMOTER_ID),before=[pain.attack,pain.health];
+  p.gold=0;p.armor=2;p.health=40;
+  s=gameReducer(s,{type:"END_TURN"});const battle=s.lastBattle!,next=s.players[0];
+  const events=battle.events.filter(e=>e.type==="heroDamage"&&e.selfDamage&&e.targetPlayerId===p.id);
+  assert.equal(events.length,4);assert.ok(events.every(e=>e.amount===1&&e.selfDamageRewound));
+  assert.deepEqual([next.health,next.armor,next.heroDamageTakenThisGame],[40,2,4]);
+  const buffs=battle.events.filter(e=>e.type==="buff"&&e.targetInstanceId===pain.instanceId&&e.message.includes("痛苦汇集者随英雄真实受伤"));
+  assert.equal(buffs.length,4);assert.ok(buffs.every(e=>e.attackDelta===1&&e.healthDelta===2&&!e.retained));
+  const after=host136(s,S15_PAIN_PROMOTER_ID);checkPainCard(after,4);
+  assert.deepEqual([after.attack,after.health],[before[0]+4,before[1]+8]);restoreSave(s);
+});
+
+test("v156 health-priced Tavern spell is actual damage, armor gain and ordinary gold spells do not increment history, own observation only",()=>{
+  let s=createGame(123022,undefined,FROSTLAMP_SEASON_ID,S15_V156_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_PAIN_PROMOTER_ID);s.players[0].armor=1;s.players[0].health=40;
+  s=buyMissionSpell(s,"tavern-spell-hasty-excavation");const p=s.players[0];
+  assert.ok(p.heroDamageTakenThisGame!>0);assert.equal(p.heroDamageTakenThisGame,41-p.armor-p.health);
+  const n=p.heroDamageTakenThisGame!,card=host136(s,S15_PAIN_PROMOTER_ID);
+  checkPainCard(card,n);
+  const spell=p.hand.find(c=>c.definitionId==="tavern-spell-hasty-excavation")!;
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId});
+  assert.equal(s.players[0].heroDamageTakenThisGame,n);
+  s=buyMissionSpell(s,"tavern-spell-armor-stash");
+  const armor=s.players[0].hand.find(c=>c.definitionId==="tavern-spell-armor-stash")!;
+  s.players[0].armor=0;
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:armor.instanceId});
+  assert.equal(s.players[0].heroDamageTakenThisGame,n);
+  assert.equal(createAiTrainingObservation(s,0).own.heroDamageTakenThisGame,n);
+  assert.equal(createAiTrainingObservation(s,1).own.heroDamageTakenThisGame,0);
+  assert.ok(!JSON.stringify(createAiTrainingObservation(s,1).public).includes("heroDamageTakenThisGame"));
+});
+test("v156 Golden Touch on an actual Tavern Pain Promoter doubles printed/history stats without double counting",()=>{
+  let s=castDreamCoin(painState(1));const count=s.players[0].heroDamageTakenThisGame!;
+  s=buyMissionSpell(s,GOLDEN_TOUCH_ID);s=refreshOnly(s,S15_PAIN_PROMOTER_ID,1,4);
+  const card=s.players[0].shop[0],spell=s.players[0].hand.find(c=>c.definitionId===GOLDEN_TOUCH_ID)!;
+  assert.deepEqual([card.attack,card.health],[6+count,3+count*2]);
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId});
+  const current=s.players[0].shop.find(c=>c.instanceId===card.instanceId)!;
+  assert.ok(current.golden);const history=s.players[0].heroDamageTakenThisGame!;
+  checkPainCard(current,history);assert.deepEqual([current.attack,current.health],[12+2*history,6+4*history]);
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});const got=s.players[0].hand.find(c=>c.definitionId===S15_PAIN_PROMOTER_ID)!;
+  assert.ok(got.kind==="minion"&&got.golden);checkPainCard(got,history);restoreSave(s);
+});
+
+test("v156 dead combat Pain Promoter is not revived by later damage growth; actual persistent card still grows",()=>{
+  let s=painState(3,true);s=engineerAdd(s,S15_PAIN_PROMOTER_ID);s=engineerAdd(s,DREAM_RUNIC);s=engineerAdd(s,DREAM_BOOM);s=engineerAdd(s,DREAM_NEUTRAL);
+  s.players[1].board=[s.players[0].board.pop()!];prepareTravelFight(s,1,100);
+  const p=s.players[0],pain=host136(s,S15_PAIN_PROMOTER_ID),boom=host136(s,DREAM_BOOM),runic=host136(s,DREAM_RUNIC);
+  p.board=[boom,runic,...p.board.filter(c=>c!==boom&&c!==runic)];
+  for(const c of p.board){c.attack=20;c.health=100;}pain.health=1;p.gold=0;p.health=40;p.armor=2;
+  s=gameReducer(s,{type:"END_TURN"});const battle=s.lastBattle!;
+  const death=battle.events.find(e=>e.type==="death"&&e.actorInstanceId===pain.instanceId);
+  const damage=battle.events.find(e=>e.type==="heroDamage"&&e.selfDamage&&e.actorPlayerId===p.id);
+  assert.ok(death&&damage&&death.index<damage.index);
+  assert.ok(!battle.events.some(e=>e.type==="buff"&&e.targetInstanceId===pain.instanceId&&e.index>death.index&&e.message.includes("痛苦汇集者随英雄真实受伤")));
+  const after=host136(s,S15_PAIN_PROMOTER_ID);checkPainCard(after,4);assert.equal(s.players[0].heroDamageTakenThisGame,4);
+});
+test("v156 Bob Hero Power produces an actual original ordinary Pain Promoter copy using receiving player's history rather than the opponent history",()=>{
+  let s=painState(1);s=castDreamCoin(s);s=engineerAdd(s,S15_PAIN_PROMOTER_ID,3);
+  const p=s.players[0],other=s.players[1],source=host136(s,S15_PAIN_PROMOTER_ID);
+  assert.ok(source.golden);checkPainCard(source,1);
+  // Preserve an actual acquired Golden opponent body; its original owner
+  // history differs from the recipient. Subsequent refresh is the real hero action.
+  other.board=[source];other.heroDamageTakenThisGame=1;
+  p.board=p.board.filter(c=>c!==source);
+  s=castDreamCoin(castDreamCoin(s));
+  const receiver=s.players[0];assert.equal(receiver.heroDamageTakenThisGame,3);
+  receiver.lastOpponentId=other.id;receiver.heroPowerId="hero-power-tb_baconshop_hp_077";receiver.gold=10;
+  s=gameReducer(s,{type:"ACTIVATE_HERO_POWER"});
+  const copied=s.players[0].shop.find(c=>c.definitionId===S15_PAIN_PROMOTER_ID);
+  assert.ok(copied&&!copied.golden&&copied.instanceId!==source.instanceId);
+  checkPainCard(copied,3);assert.deepEqual([copied.cardId,copied.attack,copied.health,copied.poolCopies],["BG37_007",9,9,0]);
+  assert.equal(s.players[1].board[0].instanceId,source.instanceId);checkPainCard(s.players[1].board[0],1);
+});
+
+test("v156 ghost keeps its frozen historical Pain Promoter stats but cannot take damage or persist updates",()=>{
+  let s=castDreamCoin(painState(1,true));s=engineerAdd(s,S15_PAIN_PROMOTER_ID);s=engineerAdd(s,DREAM_RUNIC);s=engineerAdd(s,DREAM_NEUTRAL);
+  s.players[1].board=[s.players[0].board.pop()!];prepareTravelFight(s,1,100);
+  const human=s.players[0],ghost=s.players[3],d=host136(s,S15_DREAM_INQUISITOR_ID),runic=host136(s,DREAM_RUNIC),pain=host136(s,S15_PAIN_PROMOTER_ID);
+  ghost.board=human.board.filter(c=>c===d||c===runic||c===pain).map(c=>({...c,poolCopies:0}));
+  ghost.heroDamageTakenThisGame=human.heroDamageTakenThisGame;
+  ghost.alive=false;ghost.eliminatedRound=7;ghost.health=0;ghost.armor=0;
+  human.board=human.board.filter(c=>c!==d&&c!==runic&&c!==pain);human.gold=0;
+  const third=s.players[2];third.alive=true;third.health=40;third.armor=0;third.gold=0;
+  third.heroPowerId=null;third.trinketIds=[];third.board=[{...structuredClone(s.players[1].board[0]),instanceId:"v156-third-fixture",poolCopies:0}];
+  third.shop=[];third.hand=[];third.spellShop=null;third.additionalSpellShop=[];
+  const original=JSON.stringify(ghost.board),history=ghost.heroDamageTakenThisGame;
+  const n=gameReducer(s,{type:"END_TURN"}),battle=n.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);
+  assert.ok(battle);assert.equal(battle.events.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId===runic.instanceId).length,2);
+  assert.equal(battle.events.filter(e=>e.type==="heroDamage"&&e.targetPlayerId===ghost.id).length,0);
+  const initial=battle.initialBoards[ghost.id].find(c=>c.instanceId===pain.instanceId)!;
+  assert.ok(initial.kind==="minion");checkPainCard(initial,history!);
+  assert.equal(n.players[3].heroDamageTakenThisGame,history);assert.equal(JSON.stringify(n.players[3].board),original);
+  assert.equal(battle.events.filter(e=>e.type==="buff"&&e.targetInstanceId===pain.instanceId&&e.message.includes("痛苦汇集者随英雄真实受伤")).length,0);
+  restoreSave(n);
+});
+
+test("v156 Golden Arena real refresh rebases golden history after printed stats and does not triple-reward",()=>{
+  let s=castDreamCoin(painState(1));const p=s.players[0],history=p.heroDamageTakenThisGame!;
+  p.systemEventCounters.goldenArenaActive=1;
+  s=refreshOnly(s,S15_PAIN_PROMOTER_ID,1,4);const offer=s.players[0].shop[0];
+  assert.ok(offer.golden);checkPainCard(offer,history);
+  assert.deepEqual([offer.attack,offer.health],[12+2*history,6+4*history]);
+  assert.match(offer.description,/\+2\/\+4/u);
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});s=playMinion(s,S15_PAIN_PROMOTER_ID);
+  const played=host136(s,S15_PAIN_PROMOTER_ID);checkPainCard(played,history);
+  assert.deepEqual([played.attack,played.health],[12+2*history,6+4*history]);
+  assert.ok(!s.players[0].hand.some(c=>c.kind==="tripleReward"));
+  restoreSave(s);
+});
+test("v156 actual fifth refresh Treasure Seeker reward receives golden stats and damage history immediately in hand",()=>{
+  let s=castDreamCoin(painState(1));const history=s.players[0].heroDamageTakenThisGame!;
+  s.lobbySystemsEnabled=true;s.systemEventId="system-event-treasure-seeker";
+  s.players[0].systemEventCounters.treasureSeeksRefreshes=4;
+  s=refreshOnly(s,S15_PAIN_PROMOTER_ID,10,4);
+  const reward=s.players[0].hand.find(c=>c.definitionId===S15_PAIN_PROMOTER_ID);
+  assert.ok(reward&&reward.kind==="minion"&&reward.golden);checkPainCard(reward,history);
+  assert.deepEqual([reward.attack,reward.health],[12+2*history,6+4*history]);
+  assert.match(reward.description,/\+2\/\+4/u);
+  assert.equal(s.players[0].systemEventCounters.treasureSeeksRefreshes,0);
 });

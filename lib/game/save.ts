@@ -1,3 +1,4 @@
+import { hasV156Rules } from "./s15-rotation-v156.ts";
 import { hasV152Rules, S15_PATRON_GATHERER_ID } from "./s15-rotation-v152.ts";
 import { hasV150Rules, S15_V150_GENERATED_ONLY_PRINTS } from "./s15-rotation-v150.ts";
 import { hasV149Rules, isV149RetiredTavernSpell } from "./s15-rotation-v149.ts";
@@ -1204,6 +1205,15 @@ function repairV42State(value: Record<string, unknown>): boolean {
   }
   for (const player of value.players) {
     if (!isRecord(player)) {
+      return false;
+    }
+    // A legacy state cannot reconstruct historic damage after rewinds or armor
+    // changes. New version saves must carry their real counter.
+    if (hasV156Rules(value.contentVersion)) {
+      if (typeof player.heroDamageTakenThisGame !== "number" ||
+          !Number.isSafeInteger(player.heroDamageTakenThisGame) ||
+          player.heroDamageTakenThisGame < 0) return false;
+    } else if (player.heroDamageTakenThisGame !== undefined) {
       return false;
     }
     for (const field of [

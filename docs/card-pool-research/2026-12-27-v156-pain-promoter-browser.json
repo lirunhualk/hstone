@@ -1,0 +1,54 @@
+[
+  {
+    "mode": "armor",
+    "viewport": [
+      1368,
+      912
+    ],
+    "actualCoinClicks": 2,
+    "reloadAfterFirst": true,
+    "actualShopBuyAndTriple": true,
+    "allThreeZoneStatsExact": true,
+    "goldenStatsExact": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "armor",
+    "viewport": [
+      1024,
+      768
+    ],
+    "actualCoinClicks": 2,
+    "reloadAfterFirst": true,
+    "actualShopBuyAndTriple": true,
+    "allThreeZoneStatsExact": true,
+    "goldenStatsExact": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "rewind",
+    "viewport": [
+      1368,
+      912
+    ],
+    "actualCoinClicks": 2,
+    "reloadAfterFirst": true,
+    "actualShopBuyAndTriple": true,
+    "allThreeZoneStatsExact": true,
+    "goldenStatsExact": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "rewind",
+    "viewport": [
+      1024,
+      768
+    ],
+    "actualCoinClicks": 2,
+    "reloadAfterFirst": true,
+    "actualShopBuyAndTriple": true,
+    "allThreeZoneStatsExact": true,
+    "goldenStatsExact": true,
+    "pageErrors": []
+  }
+]

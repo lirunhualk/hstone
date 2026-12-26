@@ -1,0 +1,24 @@
+[
+  {
+    "cardId": "BG37_007",
+    "url": "https://art.hearthstonejson.com/v1/256x/BG37_007.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 13074,
+    "size": [
+      256,
+      256
+    ]
+  },
+  {
+    "cardId": "BG37_007_G",
+    "url": "https://art.hearthstonejson.com/v1/256x/BG37_007_G.webp",
+    "status": 200,
+    "contentType": "image/webp",
+    "bytes": 13074,
+    "size": [
+      256,
+      256
+    ]
+  }
+]

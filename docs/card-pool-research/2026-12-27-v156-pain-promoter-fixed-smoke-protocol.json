@@ -1,0 +1,37 @@
+{
+  "protocol": "v156-pain-promoter-actual-damage-history-and-golden-anomaly-fix-v2",
+  "baselineCommit": "5dc2e116542698dbae971bede26d2e79fd0d9028",
+  "poolHash": "f021220ebd2d952fda1989412008f4454b60ace740bd245e37186befdb921db2",
+  "baselinePoolHash": "d2c794133e38bb5f60310db8214a008fe3bf057fd24fae8a647fb3d8a587ea79",
+  "range": {
+    "startSeed": 102902001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102903001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "de3218e2aa2a3d8c8ae86131c6360f484926dc0d98b07deed8e40c6dea6aa423",
+    "lib/game/content.ts": "9671a627a2940431478865a2fddb9091875a0278d301e1ca65619cdd5f4a08d3",
+    "lib/game/types.ts": "8eef3d1d8903999db39541a104640cf04da2791ca4370b0dbfd5d652f0743199",
+    "lib/game/save.ts": "378e5343fbbbeafb9e67dceca3834e70839cbc3628db82c113b2c5719e668d00",
+    "lib/game/ai-training.ts": "b0444ed09a7f6eb664e41f426906b9169680f33584fe0343a6c9d23d6aa3453b",
+    "lib/game/s15-rotation-v155.ts": "4940f5d2eac3647c765bcdaf132fd6171e3b16ac05b3f89158f39238a54f9d6e",
+    "lib/game/s15-rotation-v156.ts": "c5d9ec4df1dab7347bd6a0f5b359f77233f8b54b858853fe78588430069f7008",
+    "scripts/smoke-s15-v156.ts": "40b5bb0751285b3437e2bc845a108fa4585bd4fde83a3159696c01a125a526c0",
+    "scripts/ai-seed-ledger.ts": "3df491a56b6a7e62ff428f33b99274955595593a20b71c81c6ab01caab751ad4",
+    "tests/frostlamp-season.test.ts": "d502ca5a40f5f6d5d70ccb968306ad8dc0650fcfd85fc2202afb9e7636f07c63",
+    "tests/damage-cap.test.ts": "41886972efbd5959a01eb9e05e3659b89e66fc2603600c6b5f920e3f4a1a2f73"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "3c32a04dafcea5ac5566a82c7dc63312a8a789522698d57403c36b6112c0e8ee",
+    "lib/game/content.ts": "1c2ee261ff7ff70eabda72276ab382703984b34c275934e96bfa32eac8476c55",
+    "lib/game/types.ts": "31865f5c4406493d1dd2a0bba313f492e9acd03b48be748ada2d8a0a82726c41",
+    "lib/game/save.ts": "914ee9a06bcfc45636051d69edf52a2d1fdbde58dec750877098da87fa09c3bb",
+    "lib/game/ai-training.ts": "2af141364af46bd2d7c33e2f0d164792cf58e172d5937efda95db694e0e46606",
+    "scripts/ai-seed-ledger.ts": "39e68a030d317e406dd90b034d89f77f7e680b1a82a4ab8945fc962de6fc6c3f"
+  },
+  "scope": "Independent fresh natural rule smoke after confirmed Golden Arena/Treasure Seeker defect; first 48+8 retired even though partial. Exact historical v155 phase compatibility; actual owner damage conservation, eligible active tribe, per-zone wherever markers, true physical purchases, ghost safety, save acceptance. No policy promotion, no cross-pool strength claims."
+}

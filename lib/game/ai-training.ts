@@ -364,6 +364,8 @@ export interface AiTrainingRecruitObservation {
   elementalGrantHealthBonus: number;
   deathrattlesTriggered: number;
   magnetizationsThisGame: number;
+  /** Own v156+ hero damage history, never a public opponent field. */
+  heroDamageTakenThisGame?: number;
   deepBlueBonus: number;
   undeadArmyAttackBonus: number;
   undeadArmyHealthBonus: number;
@@ -1028,6 +1030,7 @@ function observeRecruitState(
     elementalGrantHealthBonus: player.elementalGrantHealthBonus,
     deathrattlesTriggered: player.deathrattlesTriggered,
     magnetizationsThisGame: player.magnetizationsThisGame,
+    ...(player.heroDamageTakenThisGame === undefined ? {} : { heroDamageTakenThisGame: player.heroDamageTakenThisGame }),
     deepBlueBonus: player.deepBlueBonus,
     undeadArmyAttackBonus: player.undeadArmyAttackBonus,
     undeadArmyHealthBonus: player.undeadArmyHealthBonus,

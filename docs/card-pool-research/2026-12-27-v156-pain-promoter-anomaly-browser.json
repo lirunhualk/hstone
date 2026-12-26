@@ -1,0 +1,58 @@
+[
+  {
+    "mode": "goldenArena",
+    "viewport": [
+      1368,
+      912
+    ],
+    "actualRefresh": true,
+    "exactGoldenStats": [
+      14,
+      10
+    ],
+    "reloadPreserved": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "goldenArena",
+    "viewport": [
+      1024,
+      768
+    ],
+    "actualRefresh": true,
+    "exactGoldenStats": [
+      14,
+      10
+    ],
+    "reloadPreserved": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "treasureSeeker",
+    "viewport": [
+      1368,
+      912
+    ],
+    "actualRefresh": true,
+    "exactGoldenStats": [
+      14,
+      10
+    ],
+    "reloadPreserved": true,
+    "pageErrors": []
+  },
+  {
+    "mode": "treasureSeeker",
+    "viewport": [
+      1024,
+      768
+    ],
+    "actualRefresh": true,
+    "exactGoldenStats": [
+      14,
+      10
+    ],
+    "reloadPreserved": true,
+    "pageErrors": []
+  }
+]

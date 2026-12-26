@@ -1,0 +1,37 @@
+{
+  "protocol": "v156-pain-promoter-actual-damage-history-v1",
+  "baselineCommit": "5dc2e116542698dbae971bede26d2e79fd0d9028",
+  "poolHash": "f021220ebd2d952fda1989412008f4454b60ace740bd245e37186befdb921db2",
+  "baselinePoolHash": "d2c794133e38bb5f60310db8214a008fe3bf057fd24fae8a647fb3d8a587ea79",
+  "range": {
+    "startSeed": 102900001,
+    "seeds": 48
+  },
+  "compatRange": {
+    "startSeed": 102901001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "d4f97039f80ff398b04c61b28df87129f4c46e96706dca7dbb12cae62f46a63c",
+    "lib/game/content.ts": "9671a627a2940431478865a2fddb9091875a0278d301e1ca65619cdd5f4a08d3",
+    "lib/game/types.ts": "8eef3d1d8903999db39541a104640cf04da2791ca4370b0dbfd5d652f0743199",
+    "lib/game/save.ts": "378e5343fbbbeafb9e67dceca3834e70839cbc3628db82c113b2c5719e668d00",
+    "lib/game/ai-training.ts": "b0444ed09a7f6eb664e41f426906b9169680f33584fe0343a6c9d23d6aa3453b",
+    "lib/game/s15-rotation-v155.ts": "4940f5d2eac3647c765bcdaf132fd6171e3b16ac05b3f89158f39238a54f9d6e",
+    "lib/game/s15-rotation-v156.ts": "c5d9ec4df1dab7347bd6a0f5b359f77233f8b54b858853fe78588430069f7008",
+    "scripts/smoke-s15-v156.ts": "a9ad6cefabed31a21a94cba8e2b1cc7009710f51af58f0b1649088ef0dc2e96f",
+    "scripts/ai-seed-ledger.ts": "08006d0bfd2670ab23ee95a9bce61a2ad1c4f75178a434eec26ffa66d85098f5",
+    "tests/frostlamp-season.test.ts": "7e9712940257ef7e9821d27d88855946938cc54e7c0bcdfdeea13960638adb39",
+    "tests/damage-cap.test.ts": "41886972efbd5959a01eb9e05e3659b89e66fc2603600c6b5f920e3f4a1a2f73"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "3c32a04dafcea5ac5566a82c7dc63312a8a789522698d57403c36b6112c0e8ee",
+    "lib/game/content.ts": "1c2ee261ff7ff70eabda72276ab382703984b34c275934e96bfa32eac8476c55",
+    "lib/game/types.ts": "31865f5c4406493d1dd2a0bba313f492e9acd03b48be748ada2d8a0a82726c41",
+    "lib/game/save.ts": "914ee9a06bcfc45636051d69edf52a2d1fdbde58dec750877098da87fa09c3bb",
+    "lib/game/ai-training.ts": "2af141364af46bd2d7c33e2f0d164792cf58e172d5937efda95db694e0e46606",
+    "scripts/ai-seed-ledger.ts": "39e68a030d317e406dd90b034d89f77f7e680b1a82a4ab8945fc962de6fc6c3f"
+  },
+  "scope": "Frozen independent natural rule smoke and exact historical v155 phase compatibility. Actual owner damage point ledger, independent receipt conservation, eligible active tribe, per-zone wherever markers, true physical purchases, ghost safety, save acceptance. No policy promotion, no cross-pool strength claims, no seed re-use if failed."
+}

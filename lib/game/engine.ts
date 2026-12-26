@@ -1,3 +1,4 @@
+import { hasV156Rules, S15_PAIN_PROMOTER_ID } from "./s15-rotation-v156.ts";
 import { hasV154Rules, S15_DREAM_INQUISITOR_ID } from "./s15-rotation-v154.ts";
 import { hasV153Rules } from "./s15-rotation-v153.ts";
 import { S15_PATRON_GATHERER_ID, hasV152Rules } from "./s15-rotation-v152.ts";
@@ -941,6 +942,22 @@ function retainAlwaysGoldenPrint(minion: BoardMinionInstance, generated = false)
   if(generated&&minion.effectCounters){delete minion.effectCounters[S15_ACTIVATION_USED_ROUND_COUNTER];delete minion.effectCounters[OSSIFIER_CASTS_COUNTER];}
   if(generated&&minion.definitionId===S15_OSSIFIER_ID)refreshDynamicMinionDescription(minion);
   const definition = getMinionDefinition(minion.definitionId);
+  if (generated && definition.id === S15_PAIN_PROMOTER_ID) {
+    // Copied generated entities are not additional shared-pool purchases.
+    // A legacy normal-copy effect may have reset only the Golden flag.
+    if (!minion.golden && minion.cardId === definition.goldenCardId) {
+      minion.attack -= definition.attack;
+      minion.health -= definition.health;
+      minion.cardId = definition.cardId;
+      minion.name = definition.name;
+      minion.description = definition.description;
+      reconcilePainPromoter(minion, (minion.whereverAttackBonus ?? 0) / 2);
+    }
+    minion.poolCopies = 0;
+    delete minion.poolCopiesOnPurchase;
+    delete minion.poolCopiesByDefinitionId;
+    minion.attachments = minion.attachments.map(clearAttachmentPoolCopies);
+  }
   if (!definition.alwaysGolden) return;
   minion.golden = true;
   minion.cardId = definition.goldenCardId ?? definition.cardId;
@@ -1388,6 +1405,13 @@ function buffTavernMinionsPermanently(
   buffMinions(player.shop, attack, health, player.shop);
 }
 
+export interface AiHeroDamageHistoryReceipt {
+  seat: PlayerId; amount: number; armorAbsorbed: number; healthDamage: number;
+  before: number; after: number;
+  targets: Array<{instanceId:string; zone:"board"|"hand"|"shop"; golden:boolean; beforeAttack:number;beforeHealth:number;afterAttack:number;afterHealth:number}>;
+}
+const aiHeroDamageHistoryObservers = new WeakMap<PlayerState, (receipt: AiHeroDamageHistoryReceipt)=>void>();
+
 function damagePlayer(
   player: PlayerState,
   amount: number,
@@ -1397,6 +1421,21 @@ function damagePlayer(
   const healthDamage = safeAmount - armorAbsorbed;
   player.armor -= armorAbsorbed;
   player.health -= healthDamage;
+  if (player.heroDamageTakenThisGame !== undefined && safeAmount > 0) {
+    const before = player.heroDamageTakenThisGame;
+    const observe = aiHeroDamageHistoryObservers.get(player);
+    const targets:AiHeroDamageHistoryReceipt["targets"] = [];
+    player.heroDamageTakenThisGame += safeAmount;
+    for (const minion of ownedMinionCards(player)) {
+      if (minion.definitionId !== S15_PAIN_PROMOTER_ID) continue;
+      const beforeAttack=minion.attack,beforeHealth=minion.health;
+      reconcilePainPromoter(minion, player.heroDamageTakenThisGame);
+      if (observe) targets.push({instanceId:minion.instanceId,
+        zone:player.board.includes(minion)?"board":player.shop.includes(minion)?"shop":"hand",
+        golden:minion.golden,beforeAttack,beforeHealth,afterAttack:minion.attack,afterHealth:minion.health});
+    }
+    observe?.({seat:player.id,amount:safeAmount,armorAbsorbed,healthDamage,before,after:player.heroDamageTakenThisGame,targets});
+  }
   return { armorAbsorbed, healthDamage };
 }
 
@@ -2159,6 +2198,7 @@ function addRandomGoldenGeneratedMinionAtTier(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(minion, player);
   return addCardToHand(state, player, minion);
@@ -2287,6 +2327,7 @@ function addCustomizedGeneratedMinionToHand(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(minion, player);
   const added = addCardToHand(state, player, minion);
@@ -2431,6 +2472,7 @@ function makeRandomLowTierFriendlyGolden(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(target, player);
   return true;
@@ -2898,6 +2940,7 @@ function createPutricideCustomUndead(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(creation, player);
   return creation;
@@ -3120,6 +3163,7 @@ function applyYoggGoldenMysteryBox(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
 }
 
@@ -3871,6 +3915,7 @@ function magnetizeAccordOTronsFromPortrait(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
     refreshDynamicMinionDescription(accordOTron, player);
     fuseMinionIntoHost(state, player, accordOTron, target);
@@ -4803,6 +4848,7 @@ function beginHerosCallForLobby(
       human.tavernSpellsCast ?? 0,
       human.deathrattlesTriggered ?? 0,
       human.magnetizationsThisGame ?? 0,
+      human.heroDamageTakenThisGame ?? 0,
     );
   }
   if (!human.isHuman) {
@@ -5644,6 +5690,10 @@ function makeGoldenToken(
   minion.name = `金色·${definition.name}`;
   minion.attack *= 2;
   minion.health *= 2;
+  if (minion.definitionId === S15_PAIN_PROMOTER_ID) {
+    minion.whereverAttackBonus = (minion.whereverAttackBonus ?? 0) * 2;
+    minion.whereverHealthBonus = (minion.whereverHealthBonus ?? 0) * 2;
+  }
   minion.sellValue =
     definition.goldenSellValue ?? minion.sellValue;
   minion.description = goldenMinionDescription(definition.id);
@@ -5669,6 +5719,9 @@ function makeMinionGoldenPreservingEnchantments(
   // Tavern buffs and enchantments are retained once rather than doubled.
   minion.attack += definition.attack;
   minion.health += definition.health;
+  if (minion.definitionId === S15_PAIN_PROMOTER_ID) {
+    reconcilePainPromoter(minion, minion.whereverAttackBonus ?? 0);
+  }
   minion.sellValue =
     definition.goldenSellValue ?? minion.sellValue;
   minion.description = goldenMinionDescription(definition.id);
@@ -6088,6 +6141,7 @@ function addCardToHand(
       delete card.effectCounters[DARKMOON_EXTRA_TAVERN_SLOT_BUFF_COUNTER];
     }
     applyOwnedTrinketMinionOverrides(player, card);
+    if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(card, player.heroDamageTakenThisGame);
   }
   if(options.aiResourceOrigin&&card.kind==="minion"){
     const tracker=aiMinionResourceTrackers.get(state);
@@ -7054,6 +7108,7 @@ function addExtraTavernMinion(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(minion, player);
   player.shop.push(minion);
@@ -7134,6 +7189,7 @@ function addYseraDragonToTavern(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
     refreshDynamicMinionDescription(dragon, player);
     player.shop.push(dragon);
@@ -7357,6 +7413,7 @@ function applyTavernBonuses(
 ): void {
   applyPersistentTavernBonuses(player, minion);
   applyCurrentTurnTavernBonuses(player, minion);
+  if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(minion, player.heroDamageTakenThisGame);
 }
 
 function prepareTavernMinionForShop(
@@ -7372,6 +7429,7 @@ function prepareTavernMinionForShop(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(minion, player);
   if (player.systemEventCounters.incubatingActive) {
@@ -7392,6 +7450,11 @@ function prepareTavernMinionForShop(
     minion.attack = definition.attack * 2;
     minion.health = definition.health * 2;
     minion.sellValue = 1;
+    if (minion.definitionId === S15_PAIN_PROMOTER_ID) {
+      minion.description=goldenMinionDescription(minion.definitionId);
+      minion.whereverAttackBonus=0;minion.whereverHealthBonus=0;
+      reconcilePainPromoter(minion, player.heroDamageTakenThisGame ?? 0);
+    }
     if (minion.definitionId === S15_AIR_BALLER_ID) refreshDynamicMinionDescription(minion, player);
   }
 }
@@ -7449,7 +7512,12 @@ function desiredWhereverBonuses(
   tavernSpellsCast: number,
   deathrattlesTriggered: number,
   magnetizationsThisGame: number,
+  heroDamageTakenThisGame: number,
 ): { attack: number; health: number } {
+  if (minion.definitionId === S15_PAIN_PROMOTER_ID) {
+    const scale = minion.golden ? 2 : 1;
+    return { attack: heroDamageTakenThisGame * scale, health: heroDamageTakenThisGame * 2 * scale };
+  }
   if (minion.definitionId === ASTRAL_AUTOMATON_DEFINITION_ID || minion.definitionId === S15_AUTOMATON_ID) {
     const otherSummons = Math.max(
       0,
@@ -7508,6 +7576,7 @@ function reconcileWhereverMinion(
   tavernSpellsCast = 0,
   deathrattlesTriggered = 0,
   magnetizationsThisGame = 0,
+  heroDamageTakenThisGame = 0,
 ): { attack: number; health: number } {
   const desired = desiredWhereverBonuses(
     minion,
@@ -7516,6 +7585,7 @@ function reconcileWhereverMinion(
     tavernSpellsCast,
     deathrattlesTriggered,
     magnetizationsThisGame,
+    heroDamageTakenThisGame,
   );
   if (
     desired.attack === 0 &&
@@ -7535,6 +7605,12 @@ function reconcileWhereverMinion(
   minion.whereverHealthBonus = desired.health;
   refreshAncientSoulDescription(minion);
   return { attack: attackDelta, health: healthDelta };
+}
+
+/** History-only owner transfer/reconciliation; unrelated dynamic minions are untouched. */
+function reconcilePainPromoter(minion: MinionInstance, damage: number): { attack: number; health: number } {
+  if (minion.definitionId !== S15_PAIN_PROMOTER_ID) return { attack: 0, health: 0 };
+  return reconcileWhereverMinion(minion, 0, 0, 0, 0, 0, damage);
 }
 
 function ownedMinionCards(player: PlayerState): BoardMinionInstance[] {
@@ -9068,6 +9144,7 @@ function reconcilePlayerWhereverMinions(player: PlayerState): void {
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
   }
 }
@@ -9408,6 +9485,7 @@ function refillFodderSlot(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(minion, player);
   applyDarkmoonExtraTavernSlotBuffIfNeeded(
@@ -9453,6 +9531,7 @@ function refillShopMinionSlotIfNeeded(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(minion, player);
   applyDarkmoonExtraTavernSlotBuffIfNeeded(
@@ -11289,6 +11368,7 @@ function applyRecruitEffects(
       summoned.health = effect.setHealth * statScale;
       summoned.whereverAttackBonus = 0;
       summoned.whereverHealthBonus = 0;
+      if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(summoned, player.heroDamageTakenThisGame);
       applyOwnedUndeadArmyBonus(player, summoned);
       applyOwnedBeetleBonus(player, summoned);
       const insertAt = Math.min(
@@ -11441,6 +11521,7 @@ function applyRecruitSummonTriggers(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
     refreshDynamicMinionDescription(summoned, player);
   }
@@ -12647,6 +12728,7 @@ function summonExactRecruitSnapshot(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   player.board.splice(
     Math.min(snapshot.boardIndex, player.board.length),
@@ -14105,6 +14187,7 @@ function resolveTriples(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
       for(const source of consumed) addRecurringGrowth(golden,recurringGrowthStats(source));
       refreshDynamicMinionDescription(golden);
@@ -14215,6 +14298,7 @@ function applyAfterMinionPurchasedHeroPower(
           player.tavernSpellsCast ?? 0,
           player.deathrattlesTriggered ?? 0,
           player.magnetizationsThisGame ?? 0,
+          player.heroDamageTakenThisGame ?? 0,
         );
         refreshDynamicMinionDescription(shopMinion, player);
       }
@@ -14239,6 +14323,7 @@ function applyAfterMinionPurchasedHeroPower(
             player.tavernSpellsCast ?? 0,
             player.deathrattlesTriggered ?? 0,
             player.magnetizationsThisGame ?? 0,
+            player.heroDamageTakenThisGame ?? 0,
           );
           refreshDynamicMinionDescription(shopMinion, player);
         }
@@ -14356,6 +14441,7 @@ function applyGoldenWarbandPurchaseTrinket(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
     refreshDynamicMinionDescription(minion, player);
     return;
@@ -14430,6 +14516,7 @@ function buyMinion(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
   refreshDynamicMinionDescription(minion, player);
   const purchased=aiPaidMinionJourneyTrackers.get(state)?.get(player.id);
@@ -15535,6 +15622,7 @@ function playMinion(
     throw new Error("PLAY_MINION removed a non-minion hand card");
   }
   const minion = removed;
+  if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(minion, player.heroDamageTakenThisGame);
   const insertAt =
     boardIndex === undefined
       ? player.board.length
@@ -15877,6 +15965,7 @@ function gainPlainMinionCopies(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
     if (addCardToHand(state, player, minion)) {
       gained += 1;
@@ -16658,6 +16747,7 @@ function reconcileOwnedWhereverMinions(player: PlayerState): void {
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
   }
 }
@@ -17698,6 +17788,7 @@ function addDrawnMinionToHand(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
   refreshDynamicMinionDescription(minion, player);
   addCardToHand(state, player, minion, {
@@ -17738,6 +17829,7 @@ function addGeneratedMinionCopyToHand(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
   addCardToHand(state, player, minion,{aiResourceOrigin:"generated-copy"});
   resolveTriples(state, player);
@@ -17762,6 +17854,7 @@ function addCopiedShopMinionToHand(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(copy, player);
   if (!addCardToHand(state, player, copy)) {
@@ -18125,6 +18218,7 @@ function transformWarbandIntoRandomTierFourMinions(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
     refreshDynamicMinionDescription(replacement, player);
     player.board[boardIndex] = replacement;
@@ -18159,6 +18253,7 @@ function transformFriendlyMinionFromDiscover(
           player.tavernSpellsCast ?? 0,
           player.deathrattlesTriggered ?? 0,
           player.magnetizationsThisGame ?? 0,
+          player.heroDamageTakenThisGame ?? 0,
         );
   refreshDynamicMinionDescription(selected, player);
   Object.assign(target, selected);
@@ -18229,6 +18324,7 @@ function transformMinionKeepingStats(
           player.tavernSpellsCast ?? 0,
           player.deathrattlesTriggered ?? 0,
           player.magnetizationsThisGame ?? 0,
+          player.heroDamageTakenThisGame ?? 0,
         );
   if (player.board.includes(target)) {
     resolveTriples(state, player);
@@ -18523,6 +18619,7 @@ function addSpecialShopMinion(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(minion, player);
   applyDarkmoonExtraTavernSlotBuffIfNeeded(
@@ -18749,6 +18846,7 @@ function populateHelpfulRefresh(
           player.tavernSpellsCast ?? 0,
           player.deathrattlesTriggered ?? 0,
           player.magnetizationsThisGame ?? 0,
+          player.heroDamageTakenThisGame ?? 0,
         );
       return true;
     }
@@ -19673,6 +19771,7 @@ function applyTavernSpellEffect(
           player.tavernSpellsCast ?? 0,
           player.deathrattlesTriggered ?? 0,
           player.magnetizationsThisGame ?? 0,
+          player.heroDamageTakenThisGame ?? 0,
         );
       }
       const observer=aiGoldenTouchObservers.get(state);
@@ -19803,6 +19902,11 @@ function applyTavernSpellEffect(
         );
         target.attack = attack;
         target.health = health + triggeredHealth;
+        if (target.definitionId === S15_PAIN_PROMOTER_ID) {
+          target.whereverAttackBonus = 0;
+          target.whereverHealthBonus = 0;
+          reconcilePainPromoter(target, player.heroDamageTakenThisGame ?? 0);
+        }
         target.temporaryAttack = 0;
         target.temporaryHealth = 0;
         target.suppressedBloodGemAttack = target.bloodGemAttack;
@@ -19833,6 +19937,7 @@ function applyTavernSpellEffect(
           player.tavernSpellsCast ?? 0,
           player.deathrattlesTriggered ?? 0,
           player.magnetizationsThisGame ?? 0,
+          player.heroDamageTakenThisGame ?? 0,
         );
       }
       break;
@@ -19856,6 +19961,7 @@ function applyTavernSpellEffect(
           player.tavernSpellsCast ?? 0,
           player.deathrattlesTriggered ?? 0,
           player.magnetizationsThisGame ?? 0,
+          player.heroDamageTakenThisGame ?? 0,
         );
       }
       break;
@@ -20346,6 +20452,10 @@ function refreshShop(state: GameState, player: PlayerState,observePulse?:Refresh
         reward.health = def.health * (def.alwaysGolden ? 1 : 2);
         reward.sellValue = 1;
         reward.grantsTripleReward = false;
+        if (reward.definitionId === S15_PAIN_PROMOTER_ID) {
+          reward.description=goldenMinionDescription(reward.definitionId);
+          reconcilePainPromoter(reward, player.heroDamageTakenThisGame ?? 0);
+        }
         player.hand.push(reward);
       }
       player.systemEventCounters.treasureSeeksRefreshes = 0;
@@ -22318,6 +22428,11 @@ function prepareDiscoverSelection(
   } else if (effect?.kind === "setStats") {
     selected.attack = effect.attack;
     selected.health = effect.health;
+    if (selected.definitionId === S15_PAIN_PROMOTER_ID) {
+      selected.whereverAttackBonus = 0;
+      selected.whereverHealthBonus = 0;
+      reconcilePainPromoter(selected, player.heroDamageTakenThisGame ?? 0);
+    }
   } else if (effect?.kind === "makeGolden") {
     makeMinionGoldenPreservingEnchantments(selected);
   }
@@ -22534,6 +22649,7 @@ function beginTimewarpCandlestickDiscover(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
   }
   if (options.length === 0) {
@@ -22557,6 +22673,7 @@ function beginTimewarpCandlestickDiscover(
           player.tavernSpellsCast ?? 0,
           player.deathrattlesTriggered ?? 0,
           player.magnetizationsThisGame ?? 0,
+          player.heroDamageTakenThisGame ?? 0,
         );
       addCardToHand(state, player, selected);
       resolveTriples(state, player);
@@ -22684,6 +22801,7 @@ function beginDiscoverInteraction(
       player.tavernSpellsCast ?? 0,
       player.deathrattlesTriggered ?? 0,
       player.magnetizationsThisGame ?? 0,
+      player.heroDamageTakenThisGame ?? 0,
     );
   }
   if (options.length === 0) {
@@ -22747,6 +22865,7 @@ function beginDiscoverInteraction(
           player.tavernSpellsCast ?? 0,
           player.deathrattlesTriggered ?? 0,
           player.magnetizationsThisGame ?? 0,
+          player.heroDamageTakenThisGame ?? 0,
         );
         addCardToHand(state, player, selected,{aiResourceOrigin:"discover"});
         resolveTriples(state, player);
@@ -22999,6 +23118,7 @@ function makeRecruitMinionGolden(
     player.tavernSpellsCast ?? 0,
     player.deathrattlesTriggered ?? 0,
     player.magnetizationsThisGame ?? 0,
+    player.heroDamageTakenThisGame ?? 0,
   );
   refreshDynamicMinionDescription(target, player);
 }
@@ -24370,6 +24490,7 @@ function resolvePendingInteraction(
         nextPlayer.tavernSpellsCast ?? 0,
         nextPlayer.deathrattlesTriggered ?? 0,
         nextPlayer.magnetizationsThisGame ?? 0,
+        nextPlayer.heroDamageTakenThisGame ?? 0,
       );
       addCardToHand(next, nextPlayer, nextSelected);
       resolveTriples(next, nextPlayer);
@@ -28990,6 +29111,7 @@ interface CombatContext {
   tavernSpellsCast: Record<PlayerId, number>;
   deathrattlesTriggered: Record<PlayerId, number>;
   magnetizationsThisGame: Record<PlayerId, number>;
+  heroDamageTakenThisGame: Record<PlayerId, number>;
   /** Combat-only counters keyed by the exact minion or Magnetic component. */
   avengeProgress: Record<PlayerId, Record<string, number>>;
   /** Per-combat self-damage trigger counts keyed by the exact component. */
@@ -29203,6 +29325,10 @@ function resolveFriendlyAttackedHeroSecrets(
       const copy = cloneCombatMinionAsGeneratedCopy(context.state, target);
       copy.attack = 3;
       copy.health = 3;
+      if (copy.definitionId === S15_PAIN_PROMOTER_ID) {
+        copy.whereverAttackBonus = 0;
+        copy.whereverHealthBonus = 0;
+      }
       insertSecretCombatCopy(
         context,
         ownerId,
@@ -31951,6 +32077,8 @@ function reconcileCombatWhereverMinions(
   message: string,
 ): void {
   for (const minion of context.boards[ownerId]) {
+    if (minion.definitionId === S15_PAIN_PROMOTER_ID && (minion.health <= 0 ||
+        context.poisonLethalMinionIds[ownerId].has(minion.instanceId))) continue;
     const delta = reconcileWhereverMinion(
       minion,
       context.astralAutomatonsSummoned[ownerId],
@@ -31958,6 +32086,7 @@ function reconcileCombatWhereverMinions(
       context.tavernSpellsCast[ownerId],
       context.deathrattlesTriggered[ownerId],
       context.magnetizationsThisGame[ownerId],
+      context.heroDamageTakenThisGame[ownerId],
     );
     if (delta.health !== 0) {
       adjustCombatMaximumHealth(
@@ -33443,6 +33572,7 @@ function insertCombatMinion(
     context.tavernSpellsCast[ownerId],
     context.deathrattlesTriggered[ownerId],
     context.magnetizationsThisGame[ownerId],
+    context.heroDamageTakenThisGame[ownerId],
   );
   if (
     summonReason !== "deathlyStrikerFromHand" &&
@@ -34424,6 +34554,7 @@ function resolveCombatGetRandomMinion(
       owner.tavernSpellsCast ?? 0,
       owner.deathrattlesTriggered ?? 0,
       owner.magnetizationsThisGame ?? 0,
+      owner.heroDamageTakenThisGame ?? 0,
     );
     const gainedSnapshot = cloneMinion(gained);
     addCardToHand(context.state, owner, gained, {
@@ -34535,6 +34666,7 @@ function resolveCombatGainRandomGeneratedMinion(
       owner.tavernSpellsCast ?? 0,
       owner.deathrattlesTriggered ?? 0,
       owner.magnetizationsThisGame ?? 0,
+      owner.heroDamageTakenThisGame ?? 0,
     );
     if (goldenReward) refreshDynamicMinionDescription(gained, owner);
     const gainedSnapshot = cloneMinion(gained);
@@ -34666,7 +34798,7 @@ function projectGoldenTouchOffers(state:GameState,player:PlayerState):GoldenTouc
     const golden=structuredClone(offer);
     makeMinionGoldenPreservingEnchantments(golden);
     reconcileWhereverMinion(golden,player.astralAutomatonsSummoned??0,player.eternalKnightsDied??0,
-      player.tavernSpellsCast??0,player.deathrattlesTriggered??0,player.magnetizationsThisGame??0);
+      player.tavernSpellsCast??0,player.deathrattlesTriggered??0,player.magnetizationsThisGame??0,player.heroDamageTakenThisGame??0);
     const shop=player.shop.map((card,i)=>i===index?golden:card);
     const own={...player,shop};
     const projection={...state,players:state.players.map(p=>p===player?own:p)};
@@ -35828,6 +35960,14 @@ function resolveCombatSelfDamage(context:CombatContext,ownerId:PlayerId,source:M
     ...(hasV154Rules(context.state.contentVersion) && source.definitionId===S15_DREAM_INQUISITOR_ID ? {actorMinion:cloneMinion(source)} : {}),
     amount,selfDamage:true,selfDamageRewound:rewound,armorAbsorbed:net.armorAbsorbed,healthDamage:net.healthDamage,
     message:`${sourceLabel}对${owner.name}造成${amount}点伤害${rewound?"，伤害已回溯。":"。"}`});
+  if (owner.heroDamageTakenThisGame !== undefined) {
+    context.heroDamageTakenThisGame[ownerId] = owner.heroDamageTakenThisGame;
+    for (const target of board.filter(c => c.health > 0 && !context.poisonLethalMinionIds[ownerId].has(c.instanceId))) {
+      const delta = reconcilePainPromoter(target, owner.heroDamageTakenThisGame);
+      if (delta.health !== 0) adjustCombatMaximumHealth(context, ownerId, target, delta.health);
+      pushWhereverBuffEvent(context,ownerId,source.instanceId,target,delta,"痛苦汇集者随英雄真实受伤而成长。");
+    }
+  }
   for(const {watcher,component,trigger} of observers){
     // A saved copy is not a live response; present combat enchantments
     // and the established portrait/retention system determine real gains.
@@ -36469,6 +36609,7 @@ function resolveTriggeredCombatInteractiveBattlecry(
         context.tavernSpellsCast[ownerId],
         context.deathrattlesTriggered[ownerId],
         context.magnetizationsThisGame[ownerId],
+        context.heroDamageTakenThisGame[ownerId],
       );
       const attackDelta = target.attack - previousAttack;
       const healthDelta = target.health - previousHealth;
@@ -36618,6 +36759,7 @@ function resolveTriggeredCombatInteractiveBattlecry(
         owner.tavernSpellsCast ?? 0,
         owner.deathrattlesTriggered ?? 0,
         owner.magnetizationsThisGame ?? 0,
+        owner.heroDamageTakenThisGame ?? 0,
       );
       const snapshot = cloneMinion(gained);
       addCardToHand(context.state, owner, gained, {
@@ -37658,6 +37800,7 @@ function resolveRallyCastChefsChoice(
       owner.tavernSpellsCast ?? 0,
       owner.deathrattlesTriggered ?? 0,
       owner.magnetizationsThisGame ?? 0,
+      owner.heroDamageTakenThisGame ?? 0,
     );
     const gainedSnapshot = cloneMinion(gained);
     addCardToHand(context.state, owner, gained, {
@@ -38674,6 +38817,7 @@ function resolveCombatGainLinkedRandomMinion(
       owner.tavernSpellsCast ?? 0,
       owner.deathrattlesTriggered ?? 0,
       owner.magnetizationsThisGame ?? 0,
+      owner.heroDamageTakenThisGame ?? 0,
     );
     const gainedSnapshot = cloneMinion(gained);
     addCardToHand(context.state, owner, gained, {
@@ -39030,6 +39174,7 @@ function gainRandomGeneratedMinionFromTrinket(
     owner.tavernSpellsCast ?? 0,
     owner.deathrattlesTriggered ?? 0,
     owner.magnetizationsThisGame ?? 0,
+    owner.heroDamageTakenThisGame ?? 0,
   );
   const gainedSnapshot = cloneMinion(gained);
   addCardToHand(context.state, owner, gained, {
@@ -42415,6 +42560,7 @@ function simulateBattle(
       playerA.tavernSpellsCast ?? 0,
       playerA.deathrattlesTriggered ?? 0,
       playerA.magnetizationsThisGame ?? 0,
+      playerA.heroDamageTakenThisGame ?? 0,
     );
   }
   for (const minion of boardB) {
@@ -42425,6 +42571,7 @@ function simulateBattle(
       playerB.tavernSpellsCast ?? 0,
       playerB.deathrattlesTriggered ?? 0,
       playerB.magnetizationsThisGame ?? 0,
+      playerB.heroDamageTakenThisGame ?? 0,
     );
   }
   const queuedWarbandBuffA = {
@@ -42526,6 +42673,10 @@ function simulateBattle(
     magnetizationsThisGame: {
       [playerA.id]: playerA.magnetizationsThisGame ?? 0,
       [playerB.id]: playerB.magnetizationsThisGame ?? 0,
+    },
+    heroDamageTakenThisGame: {
+      [playerA.id]: playerA.heroDamageTakenThisGame ?? 0,
+      [playerB.id]: playerB.heroDamageTakenThisGame ?? 0,
     },
     avengeProgress: {
       [playerA.id]: {},
@@ -43488,6 +43639,7 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
         copy.effectCounters = {};
         copy.description=recurringGrowthDescription(copy.description,{attack:0,health:0});
         retainAlwaysGoldenPrint(copy, true);
+        if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(copy, player.heroDamageTakenThisGame);
         player.hand.push(copy);
         player.systemEventCounters.assemblyLineTurns = 1;
       } else {
@@ -43686,6 +43838,7 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
             copy.effectCounters = {};
         copy.description=recurringGrowthDescription(copy.description,{attack:0,health:0});
             retainAlwaysGoldenPrint(copy, true);
+            if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(copy, player.heroDamageTakenThisGame);
             player.hand.push(copy);
           }
         }
@@ -43870,6 +44023,10 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
           minion.health = def.health * (def.alwaysGolden ? 1 : 2);
           minion.sellValue = 1;
           minion.grantsTripleReward = false;
+          if (minion.definitionId === S15_PAIN_PROMOTER_ID) {
+            minion.description=goldenMinionDescription(minion.definitionId);
+            reconcilePainPromoter(minion, player.heroDamageTakenThisGame ?? 0);
+          }
           player.hand.push(minion);
         }
       }
@@ -44125,6 +44282,7 @@ export function createGame(
     isHuman: index === 0,
     health: normalizedInitialHealth,
     armor: 0,
+    ...(hasV156Rules(rosterVersion) ? { heroDamageTakenThisGame: 0 } : {}),
     alive: true,
     heroPowerId: null,
     heroPowerCounters: {},
@@ -44519,7 +44677,7 @@ export interface AiBloodfinTiming {
 }
 const aiBloodfinTimingObservers=new WeakMap<GameState,(row:AiBloodfinTiming)=>void>();
 
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void):GameState{
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void,observeHeroDamageHistory?:(row:AiHeroDamageHistoryReceipt)=>void):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(observeGoldenTouch)aiGoldenTouchObservers.set(next,observeGoldenTouch);
@@ -44529,6 +44687,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   if(observeBloodfinTiming)aiBloodfinTimingObservers.set(next,observeBloodfinTiming);
   if(observeRitualCombat)aiRitualCombatObservers.set(next,observeRitualCombat);
   if(observeEarringCycle)earringCycleObservers.set(next,observeEarringCycle);
+  if(observeHeroDamageHistory)for(const p of next.players)aiHeroDamageHistoryObservers.set(p,observeHeroDamageHistory);
   try{
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
@@ -44570,7 +44729,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
-  }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);aiFuturefinObservers.delete(next);aiBloodfinObservers.delete(next);aiBloodfinTimingObservers.delete(next);aiRitualCombatObservers.delete(next);earringCycleObservers.delete(next);}
+  }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);aiFuturefinObservers.delete(next);aiBloodfinObservers.delete(next);aiBloodfinTimingObservers.delete(next);aiRitualCombatObservers.delete(next);earringCycleObservers.delete(next); if(observeHeroDamageHistory)for(const p of next.players)aiHeroDamageHistoryObservers.delete(p);}
 }
 
 /** Narrow offline entry point; normal gameplay and other research callers
@@ -44578,6 +44737,14 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
 export function advanceHeadlessGameWithDreamAcquisitionDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void):GameState {
   return advanceHeadlessGameWithRecruitFlowDiagnostics(state,observe,false,false,
     undefined,undefined,undefined,undefined,undefined,false,undefined,true,observeEarringCycle);
+}
+
+/** Offline-only damage ledger audit, detached from formal policy. */
+export function advanceHeadlessGameWithHeroDamageHistoryDiagnostics(
+  state:GameState,observe:(row:AiRecruitFlowRow)=>void,observeDamage:(row:AiHeroDamageHistoryReceipt)=>void,
+):GameState {
+  return advanceHeadlessGameWithRecruitFlowDiagnostics(state,observe,false,false,
+    undefined,undefined,undefined,undefined,undefined,false,undefined,false,undefined,observeDamage);
 }
 
 /** Normal headless phase with read-only, detached receipts from the audited
@@ -46383,6 +46550,10 @@ function activateHeroPowerMutating(
       const [minion] = player.shop.splice(shopIndex, 1);
       minion.attack = 2;
       minion.health = 2;
+      if (minion.definitionId === S15_PAIN_PROMOTER_ID) {
+        minion.whereverAttackBonus = 0;
+        minion.whereverHealthBonus = 0;
+      }
       minion.sellValue = 1;
       minion.golden = false;
       minion.grantsTripleReward = false;
@@ -46632,6 +46803,7 @@ function activateHeroPowerMutating(
         copy.effectCounters = {};
         copy.description=recurringGrowthDescription(copy.description,{attack:0,health:0});
         retainAlwaysGoldenPrint(copy, true);
+        if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(copy, player.heroDamageTakenThisGame);
         candidates.push(copy);
       }
       if (candidates.length === 0) {
@@ -46691,6 +46863,7 @@ function activateHeroPowerMutating(
         copy.effectCounters = {};
         copy.description=recurringGrowthDescription(copy.description,{attack:0,health:0});
         retainAlwaysGoldenPrint(copy, true);
+        if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(copy, player.heroDamageTakenThisGame);
         options.push(copy);
       }
       if (options.length > 0) {
@@ -46782,6 +46955,18 @@ function activateHeroPowerMutating(
         copy.sellValue = 1;
         clearRecurringGrowth(copy);
         retainAlwaysGoldenPrint(copy, true);
+        if (copy.definitionId === S15_PAIN_PROMOTER_ID) {
+          // This Hero Power explicitly copies the original print, not the
+          // opponent's damage history or attached stat enchantments.
+          const printed=getMinionDefinition(copy.definitionId);
+          copy.attack=printed.attack;copy.health=printed.health;
+          copy.whereverAttackBonus=0;copy.whereverHealthBonus=0;
+          copy.bloodGemAttack=0;copy.bloodGemHealth=0;
+          copy.suppressedBloodGemAttack=0;copy.suppressedBloodGemHealth=0;
+          copy.temporaryAttack=0;copy.temporaryHealth=0;
+          copy.attachments=[];
+          reconcilePainPromoter(copy, player.heroDamageTakenThisGame ?? 0);
+        }
         copies.push(copy);
       }
       const shopSize = playerHasHeroPower(
@@ -46804,6 +46989,7 @@ function activateHeroPowerMutating(
         }
       }
       for (const minion of player.shop) {
+        if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(minion, player.heroDamageTakenThisGame);
         reconcileConditionalMinion(minion);
         refreshDynamicMinionDescription(minion, player);
       }
@@ -46849,6 +47035,7 @@ function activateHeroPowerMutating(
           golden.health = def.health * (def.alwaysGolden ? 1 : 2);
           golden.sellValue = 1;
           golden.grantsTripleReward = false;
+          if (golden.definitionId===S15_PAIN_PROMOTER_ID) golden.description=goldenMinionDescription(golden.definitionId);
           addCardToHand(state, player, golden);
         }
       }
