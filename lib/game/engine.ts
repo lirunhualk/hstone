@@ -8325,7 +8325,15 @@ export interface AiMinionActivationReceipt {
   goldCost:number;sourceGolden:boolean;handAddedDefinitionIds:string[];
   targetStatsBefore:number|null;targetStatsAfter:number|null;
 }
+/** Detached receipt of a real cheap-purchase pulse, not a projected buff. */
+export interface AiCheapPurchasePulse {
+  purchase:RecruitCardPurchase;
+  purchaseIndex:number;sourceId:string;componentDefinitionId:string;sourceGolden:boolean;
+  maximumCost:number;pulse:number;
+  recipients:Array<{id:string;definitionId:string;beforeAttack:number;beforeHealth:number;afterAttack:number;afterHealth:number}>;
+}
 type AiRecruitFlowTracker = {
+  cheapPurchasePulses?:AiCheapPurchasePulse[];
   player:PlayerState;
   targetedBuffs?:AiTargetedBuffCast[];
   activations?:AiMinionActivationReceipt[];
@@ -8667,8 +8675,15 @@ function observeCardPurchase(
         const trigger = getMinionDefinition(component.definitionId).afterCheapGoldPurchase;
         if (!trigger || purchase.cost > trigger.maximumCost) continue;
         for (let pulse = 0; pulse < (component.golden ? 2 : 1); pulse += 1) {
-          buffMinions(player.board.filter(card => minionHasTribe(card, trigger.tribe)),
-            trigger.attack, trigger.health, player.board, player);
+          const targets=player.board.filter(card => minionHasTribe(card, trigger.tribe));
+          const receipt=flow?.player===player?flow.cheapPurchasePulses:undefined;
+          const before=receipt?targets.map(card=>({id:card.instanceId,definitionId:card.definitionId,
+            beforeAttack:card.attack,beforeHealth:card.health})):undefined;
+          buffMinions(targets, trigger.attack, trigger.health, player.board, player);
+          if(receipt&&before)receipt.push({purchase:{...purchase},purchaseIndex:flow!.freshPurchases.length-1,
+            sourceId:source.instanceId,componentDefinitionId:component.definitionId,sourceGolden:component.golden,
+            maximumCost:trigger.maximumCost,pulse,
+            recipients:before.map((c,i)=>({...c,afterAttack:targets[i].attack,afterHealth:targets[i].health}))});
         }
       }
     }
@@ -42982,6 +42997,7 @@ export interface AiRecruitFlowRow {
   goldSpend:AiRecruitGoldTotals;
   activations?:AiMinionActivationReceipt[];
   fixedBattlecrySpells?:AiFixedBattlecrySpellReceipt[];
+  cheapPurchasePulses?:AiCheapPurchasePulse[];
   purchases:RecruitCardPurchase[]; sales:AiRecruitFlowTracker["sales"]; refreshes:AiRecruitFlowTracker["refreshes"];
   stop:AiRecruitStopDiagnostic;
   cycleTransactions?:AiPaidCycleTransaction[];
@@ -43028,7 +43044,7 @@ export interface AiBloodfinTiming {
 }
 const aiBloodfinTimingObservers=new WeakMap<GameState,(row:AiBloodfinTiming)=>void>();
 
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void):GameState{
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(observeGoldenTouch)aiGoldenTouchObservers.set(next,observeGoldenTouch);
@@ -43040,7 +43056,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       const tracked:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[],
-        ...(trackTargetedBuffs?{targetedBuffs:[]}:{})};
+        ...(trackTargetedBuffs?{targetedBuffs:[]}:{}),...(trackCheapPurchasePulses?{cheapPurchasePulses:[]}:{})};
       const before=flowSnapshot(player);
       let stop:AiRecruitStopDiagnostic|undefined;
       aiRecruitFlowTrackers.set(current,tracked);
@@ -43065,7 +43081,8 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
           goldSpend:{...tracked.gold},...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
-          refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
+          refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,
+          ...(trackCheapPurchasePulses?{cheapPurchasePulses:tracked.cheapPurchasePulses}:{}),...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(goldenAfterActions?{goldenTouchZones:{afterActions:goldenAfterActions,afterEndTurn:goldenTouchZoneSnapshot(current,player)}}:{})});
         if(cycle.stack.length)throw Error("unclosed paid cycle transaction");

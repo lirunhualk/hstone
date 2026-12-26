@@ -1988,3 +1988,59 @@ test("Chromadrake observer is private, detached, and preserves actual recruit st
   assert.deepEqual(observed,actual);assert.ok(rows.some(r=>r.seat===player.id));
   rows[0].held=999;assert.deepEqual(observed,actual);
 });
+
+test("v137 cheap purchase pulse records real discounted quote, physical targets and golden double trigger without changing play",()=>{
+  const {state,player}=lateRecruit(2,LIVE_ROSTER_VERSION);
+  player.heroPowerId=null;player.trinketIds=[];player.gold=2;
+  const source=minion("s15-BG37_033","cheap-source",{golden:true,attack:12,health:12});
+  const pirate=minion("scallywag","cheap-recipient",{attack:20,health:20});
+  const nonPirate=minion("BG24_009","not-a-pirate");
+  player.board=[source,pirate,nonPirate];
+  player.shop=[minion("scallywag","cheap-offer",{attack:40,health:40,shopGoldPriceReduction:1})];
+  for(const p of state.players)p.isHuman=false;
+  const snapshot=structuredClone(state);
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const result=advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>rows.push(r),false,false,
+    undefined,undefined,undefined,undefined,undefined,true);
+  assert.deepEqual(result,advanceHeadlessGame(state));
+  assert.deepEqual(state,snapshot);
+  const row=rows.find(r=>r.seat==="player-1")!;
+  const receipt=row.purchases.find(p=>p.instanceId==="cheap-offer")!;
+  assert.deepEqual(receipt,{kind:"minion",definitionId:"scallywag",instanceId:"cheap-offer",currency:"gold",cost:2,bankerGoldSaved:1});
+  const pulses=row.cheapPurchasePulses!.filter(p=>p.purchase.instanceId==="cheap-offer");
+  assert.equal(pulses.length,2);
+  assert.deepEqual(pulses.map(p=>p.pulse),[0,1]);
+  for(const p of pulses){
+    assert.equal(p.sourceId,"cheap-source");assert.equal(p.sourceGolden,true);assert.equal(p.maximumCost,2);
+    assert.deepEqual(p.recipients.map(c=>c.id).sort(),["cheap-recipient","cheap-source"]);
+    for(const target of p.recipients){
+      assert.equal(target.afterAttack-target.beforeAttack,5);assert.equal(target.afterHealth-target.beforeHealth,5);
+    }
+  }
+  const battle=result.lastRoundBattles.find(b=>b.playerAId==="player-1"||b.playerBId==="player-1")!;
+  assert.ok(battle.initialBoards["player-1"].some(c=>c.instanceId==="cheap-recipient"));
+  const plainRows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  assert.deepEqual(advanceHeadlessGameWithRecruitFlowDiagnostics(state,r=>plainRows.push(r)),result);
+  assert.ok(plainRows.every(r=>r.cheapPurchasePulses===undefined));
+});
+
+test("cheap-purchase archive summarizer counts only actual threshold crossings, once per seat-turn, and distinguishes next combat IDs",async()=>{
+  const {summarizeCheapGrowth}=await import("../scripts/diagnose-ai-cheap-purchase-growth.ts");
+  const p={kind:"minion" as const,definitionId:"scallywag",instanceId:"offer",currency:"gold" as const,cost:2,bankerGoldSaved:1 as number|undefined};
+  const targets=["a","b"].map(id=>({id,definitionId:"scallywag",beforeAttack:1,beforeHealth:1,afterAttack:6,afterHealth:6}));
+  const pulse={purchase:p,purchaseIndex:0,sourceId:"a",componentDefinitionId:"s15-BG37_033",sourceGolden:false,maximumCost:2,pulse:0,recipients:targets};
+  const rows=[{seat:"player-1",profile:"balanced",round:9,pirates:true,purchases:[p],pulses:[pulse],combatIds:["a","b"]},
+    {seat:"player-1",profile:"balanced",round:10,pirates:true,purchases:[],pulses:[],combatIds:["a"]}];
+  const game={seed:42,phases:2,trajectorySha256:"fixture",rows};
+  const summary=summarizeCheapGrowth([game]);
+  assert.equal(summary.total.bankerCrossings,1);assert.equal(summary.total.inducedPulseBuys,1);
+  assert.equal(summary.total.positiveStats,20);assert.equal(summary.total.statsToCurrentCombatIds,20);
+  assert.equal(summary.total.statsToNextCombatIds,10);assert.equal(summary.gate.windows,1);assert.equal(summary.gate.passed,false);
+  const bad=structuredClone(game);bad.rows[0].purchases[0]={...bad.rows[0].purchases[0],cost:3};
+  assert.throws(()=>summarizeCheapGrowth([bad]),/unmatched actual purchase/);
+  assert.throws(()=>summarizeCheapGrowth([game,game]),/duplicate seed/);
+  const noCross=structuredClone(game);noCross.rows[0].purchases[0].bankerGoldSaved=undefined;
+  noCross.rows[0].pulses[0].purchase=noCross.rows[0].purchases[0];
+  const neverInduced=summarizeCheapGrowth([noCross]);
+  assert.equal(neverInduced.total.pulseBuys,1);assert.equal(neverInduced.total.inducedPulseBuys,0);
+});

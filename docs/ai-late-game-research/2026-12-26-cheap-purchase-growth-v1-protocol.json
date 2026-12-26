@@ -1,0 +1,21 @@
+{
+  "id": "frostlamp-v137-cheap-purchase-growth-v1",
+  "baseCommit": "db858d5f61e0a869e0e7895db52461ca46085c9e",
+  "poolHash": "24a4703f8f7c32f415dfa7bbfc0d7f925d146d8c0a604fbdc3d1edfc487150c5",
+  "startSeed": 102530001,
+  "seeds": 48,
+  "maxPhases": 80,
+  "lateRound": 9,
+  "gate": {
+    "minWindows": 12,
+    "minProfiles": 4,
+    "minGames": 8,
+    "minRetainedRecipients": 2,
+    "definition": "Actual R9+ same-seat same-turn successful Gold purchase crossed printed maximum 2 due to marginal Banker quote reduction, actual trigger pulse and at least two recipients with immediate positive delta physically present in that battle initial lineup. This is evidence for considering a fresh candidate, not its efficacy."
+  },
+  "source": {
+    "lib/game/engine.ts": "31089015f1616309caabd074dc92df261c653e2b2c7c1a5177538303d25d8c03",
+    "scripts/diagnose-ai-cheap-purchase-growth.ts": "c3aa9897f8e02b3135d481ca0a5c01b4a4fcb152d70366bf24d0c475f874d5d2"
+  },
+  "scope": "Observation only; no policy override or use of hidden information. Full uninstrumented phase equality."
+}

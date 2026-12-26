@@ -2585,6 +2585,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102520008,
       retirementReason: "banker-final-overflow-guard-rule-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v137-102530001-cheap-purchase-growth-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102530001,
+      endSeed: 102530048,
+      retirementReason: "natural-cheap-purchase-growth-diagnostic-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
