@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {summarizeGrantFate} from "../scripts/diagnose-ai-end-turn-grant-fate.ts";
+
+type Game=Parameters<typeof summarizeGrantFate>[0][number];
+type Row=Game["rows"][number];
+function fixture(fate:"held"|"sale"|"cast"|"combat"|"unknown"|"terminal"|"not-start"|"removed"="held"):Game{
+  const m={id:"physical-1",definitionId:"generated",kind:"minion" as const};
+  const card={...m,state:"no-scored-replacement",golden:false};
+  const fillers=Array.from({length:9},(_,i)=>({...card,id:"filler-"+i}));
+  const cast={spellId:m.id};
+  const r={seat:"player-1",round:8,profile:"economy",aliveAfterCombat:true,
+    end:{before:{hand:[]},after:{hand:fate==="removed"?[]:[m]},events:[{
+      kind:"minion",definitionId:"producer",mechanic:"gainMinion",handAdded:[m],
+      retained:[{id:"host",delta:5}],
+    }]},stop:{stopReason:"budget",gold:0},grants:[],nextCombatIds:["host"]};
+  const hand=fate==="held"?[...fillers,card]:fillers;
+  const later={seat:r.seat,round:9,profile:r.profile,aliveAfterCombat:false,end:{before:{hand:[]},after:{hand:[]},events:[]},
+    start:{hand:fate==="not-start"?fillers:[...fillers,card]},actions:{hand},stop:{stopReason:"hand-full",gold:3},
+    casts:fate==="cast"?[cast]:[],sales:fate==="sale"?[{instanceId:m.id}]:[],nextCombatIds:fate==="combat"?[m.id,"host"]:["host"],
+    grants:[{stage:"end-turn",result:"blocked",count:2}]};
+  return {seed:1,phases:4,trajectorySha256:"fixture",rows:(fate==="terminal"?[r]:[r,later]) as unknown as Row[]};
+}
+test("physical prior EOT grant still held at real late full stop is one diagnostic window",()=>{
+  const s=summarizeGrantFate([fixture()]);
+  assert.deepEqual(s.all.fate,{"still-held-after-actions":1});
+  assert.equal(s.gate.windows,1);assert.equal(s.gate.passed,false);
+  assert.equal(s.all.positiveStatsToCurrentCombatIds,5);
+  assert.equal(s.all.positiveStatsToNextCombatIds,5);
+  assert.equal(s.all.lateBlockedEndTurn,2);
+});
+test("explicit receipts, absent IDs and terminal outcomes remain distinct",()=>{
+  for(const [kind,expected] of [["sale","sold"],["cast","targeted-cast"],["combat","same-id-next-combat"],["unknown","left-hand-unattributed"],["terminal","terminal"],["not-start","absent-before-next-recruit"],["removed","removed-before-end"]] as const){
+    const s=summarizeGrantFate([fixture(kind)]);
+    assert.deepEqual(s.all.fate,{[expected]:1});assert.equal(s.gate.windows,0);
+  }
+});
+test("failure to reach next recruitment is not treated as wasted stats",()=>{
+  const s=summarizeGrantFate([fixture("terminal")]);
+  assert.equal(s.all.positiveStatsToCurrentCombatIds,5);assert.equal(s.all.positiveEventsWithNextRecruit,0);
+  assert.equal(s.all.positiveStatsToNextCombatIds,0);
+});
+test("duplicates fail rather than inflate sample coverage",()=>{
+  assert.throws(()=>summarizeGrantFate([fixture(),fixture()]),/duplicate seed/);
+  const f=fixture();f.rows.push(f.rows[0]);assert.throws(()=>summarizeGrantFate([f]),/duplicate seat-turn/);
+});
+
+test("spent diagnostic and unrun sealed confirmation cannot be used by benchmark",async()=>{
+  const {evaluateAiBenchmarkSeedAccess}=await import("../scripts/ai-seed-ledger.ts");
+  for(const [startSeed,seeds] of [[102480001,32],[102480032,1],[102490001,200],[102490200,1]]) {
+    assert.equal(evaluateAiBenchmarkSeedAccess({startSeed,seeds}).allowed,false);
+  }
+  assert.equal(evaluateAiBenchmarkSeedAccess({startSeed:102500001,seeds:1}).allowed,true);
+});

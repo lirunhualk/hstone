@@ -1,0 +1,40 @@
+{
+  "baseCommit": "6e66aa90aafb74f248163dc93a1dc2126f18a02e",
+  "protocol": "frostlamp-v136-end-turn-grant-fate-v1",
+  "pool": "battlegrounds-36.0.3-247416-s15-mix-v136",
+  "poolHash": "95121807275e95409588f89917577d1f0fdb5599252cb2f7122aa9992635ebd9",
+  "startSeed": 102480001,
+  "seeds": 32,
+  "maximumPhases": 80,
+  "minRound": 6,
+  "lateRound": 9,
+  "physicalSeats": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "gate": {
+    "minimumGold": 3,
+    "stopReason": "hand-full",
+    "actualHandSize": 10,
+    "priorEndTurnGrantMinionState": "no-scored-replacement",
+    "minimumWindows": 12,
+    "minimumProfiles": 4,
+    "minimumGames": 8
+  },
+  "oos": {
+    "startSeed": 102490001,
+    "seeds": 200,
+    "status": "reserved, not used for diagnostic; do not use until a candidate frozen and independently registered"
+  },
+  "sourceHashes": {
+    "scripts/diagnose-ai-end-turn-grant-fate.ts": "1488cbced33b29e04f7c604eabad66c0a8ceeefea9119c3ed6223b9d038a0502",
+    "lib/game/engine.ts": "a748508216da6468d4bfd6a34a83699de7642254f650c3361b413d0e101bd52c"
+  },
+  "hypothesis": "Delayed physical grants from EOT may remain in hand after the next genuine late recruit when the native classifier cannot find a scored replacement; distinguish actual targeted cast/sale/next combat identity from unattributed disappearance. Only if the pre-registered exposure gate passes should we consider a bounded legal capacity intervention, with a separate development and independent confirmatory protocol. No policy changes in this diagnostic.",
+  "scope": "Exact parity against plain baseline and independent EOT, flow and capacity observers; no hidden information supplied to policy. Recipient identity does not prove specific buff retention, survivor bias, no actual rank inference."
+}

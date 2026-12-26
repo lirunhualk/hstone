@@ -74,7 +74,8 @@ interface SealedAiSeedLedgerEntry {
     | "power-level-next-training-cycle-30400001-sealed-v1"
     | "ai-policy-next-confirmation-cycle-30500001-sealed-v1"
     | "capital-sale-settled-warband-v6-confirmation-92310001-sealed-v1"
-    | "cooperative-cem-roster-final-93200001-sealed-v1";
+    | "cooperative-cem-roster-final-93200001-sealed-v1"
+    | "frostlamp-v136-102490001-grant-fate-unrun-sealed-v1";
   readonly disposition: "sealed";
   readonly startSeed: number;
   readonly endSeed: number;
@@ -2549,6 +2550,19 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       startSeed: 102470001,
       endSeed: 102470012,
       retirementReason: "fixed-target-battlecry-natural-rule-smoke-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v136-102480001-grant-fate-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102480001,
+      endSeed: 102480032,
+      retirementReason: "natural-end-turn-grant-fate-diagnostic-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v136-102490001-grant-fate-unrun-sealed-v1",
+      disposition: "sealed",
+      startSeed: 102490001,
+      endSeed: 102490200,
     }),
   ]);
 
