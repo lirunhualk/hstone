@@ -42589,7 +42589,10 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
         );
         if (minion) {
           minion.sellValue = 1;
-          addCardToHand(state, player, minion);
+          // Plane Alignment happens AFTER the initial deferred-triple pass.
+          // Use the normal drawn-minion acquisition pipeline so a third copy
+          // triples now (board + hand), rather than waiting for a later play.
+          addDrawnMinionToHand(state, player, minion);
         }
       }
     }

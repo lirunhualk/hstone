@@ -4,6 +4,7 @@ import test from "node:test";
 
 import {
   CURRENT_ROSTER_VERSION,
+  LIVE_ROSTER_VERSION,
   getMinionDefinition,
 } from "../lib/game/content.ts";
 import {
@@ -1395,4 +1396,80 @@ test("v68 combat-cast Tavern Spells improve Fire-forged Evoker permanently and P
         event.message.includes("永久提升至+4/+4"),
     ),
   );
+});
+
+test("Plane Alignment third Persistent Poet triples immediately upon starting recruit, preserving both board enchantments",()=>{
+  const state=createGame(20261226,100,undefined,LIVE_ROSTER_VERSION);
+  keepOnlyOneOpponent(state,[enemyWall("poet-alignment-opponent")]);
+  const human=humanPlayer(state);
+  human.heroPowerId=null;human.trinketIds=[];human.tavernTier=4;
+  state.phase="combat";state.round=10;state.lobbySystemsEnabled=true;
+  state.systemEventId="system-event-plane-alignment";
+  state.pendingInteraction=null;state.deferredTriplePlayerIds=[human.id];
+  human.board=[
+    definitionMinion("BG29_813","poet-alignment-a",{attack:7,health:6,poolCopies:1}),
+    definitionMinion("BG29_813","poet-alignment-b",{attack:27,health:26,poolCopies:1}),
+  ];
+  for(const id of Object.keys(state.pool))state.pool[id]=0;
+  state.pool["BG29_813"]=1;
+  const recruit=gameReducer(state,{type:"CONTINUE"});
+  assert.equal(recruit.phase,"recruit");
+  assert.equal(recruit.round,11);
+  const p=humanPlayer(recruit);
+  assert.equal(p.board.filter(m=>m.definitionId==="BG29_813").length,0,"the pair must leave the board without playing the third card");
+  const poets=p.hand.filter((m):m is BoardMinionInstance=>m.kind==="minion"&&m.definitionId==="BG29_813");
+  assert.equal(poets.length,1);
+  assert.deepEqual([poets[0].golden,poets[0].cardId,poets[0].attack,poets[0].health,poets[0].poolCopies,poets[0].grantsTripleReward],
+    [true,"BG29_813_G",34,32,3,true]);
+  assert.equal(recruit.pool["BG29_813"],0);
+  assert.equal(recruit.deferredTriplePlayerIds.length,0);
+  // Only the generated third normal copy is consumed; the input state stays immutable.
+  assert.equal(human.board.length,2);assert.equal(state.pool["BG29_813"],1);
+});
+test("Plane Alignment resolves a mixed board/hand pair for both human and AI, not just a board pair",()=>{
+  const state=createGame(20261226,100,undefined,LIVE_ROSTER_VERSION);
+  keepOnlyOneOpponent(state,[enemyWall("poet-alignment-mixed-wall")]);
+  state.phase="combat";state.round=10;state.lobbySystemsEnabled=true;
+  state.systemEventId="system-event-plane-alignment";state.pendingInteraction=null;
+  for(const player of state.players.slice(0,2)){
+    player.heroPowerId=null;player.trinketIds=[];player.tavernTier=4;
+    player.board=[definitionMinion("BG29_813",player.id+"-pair-board",{attack:7,health:6,poolCopies:1})];
+    player.hand=[definitionMinion("BG29_813",player.id+"-pair-hand",{attack:27,health:26,poolCopies:1})];
+  }
+  for(const id of Object.keys(state.pool))state.pool[id]=0;
+  // Each player's normal shop is refilled after their reward, so leave enough
+  // physical pool copies for both rewards even if the first shop draws Poets.
+  state.pool["BG29_813"]=7;
+  const next=gameReducer(state,{type:"CONTINUE"});
+  for(const player of next.players.slice(0,2)){
+    assert.equal(player.board.filter(m=>m.definitionId==="BG29_813").length,0,player.id);
+    const cards=player.hand.filter((m):m is BoardMinionInstance=>m.kind==="minion"&&m.definitionId==="BG29_813");
+    assert.equal(cards.length,1);
+    assert.deepEqual([cards[0].golden,cards[0].attack,cards[0].health,cards[0].poolCopies,cards[0].grantsTripleReward],
+      [true,34,32,3,true]);
+  }
+  const remaining=next.pool["BG29_813"]+next.players.flatMap(p=>p.shop)
+    .filter(m=>m.definitionId==="BG29_813").reduce((n,m)=>n+m.poolCopies,0);
+  assert.equal(remaining,5);
+});
+
+test("Plane Alignment does not consume an existing Golden Poet or create a card when the hand was full",()=>{
+  for(const full of [false,true]){
+    const state=createGame(20261226,100,undefined,LIVE_ROSTER_VERSION);
+    keepOnlyOneOpponent(state,[enemyWall("poet-alignment-boundary-wall")]);
+    const human=humanPlayer(state);human.heroPowerId=null;human.trinketIds=[];human.tavernTier=4;
+    state.phase="combat";state.round=10;state.lobbySystemsEnabled=true;
+    state.systemEventId="system-event-plane-alignment";state.pendingInteraction=null;
+    human.board=[definitionMinion("BG29_813","poet-alignment-normal",{poolCopies:1}),
+      full?definitionMinion("BG29_813","poet-alignment-normal-2",{poolCopies:1}):goldenMinion("BG29_813","poet-alignment-golden",{poolCopies:3})];
+    if(full)human.hand=Array.from({length:10},(_,i)=>tavernSpell("tavern-spell-tavern-coin","alignment-full-"+i));
+    for(const id of Object.keys(state.pool))state.pool[id]=0;
+    state.pool["BG29_813"]=1;
+    const next=gameReducer(state,{type:"CONTINUE"}),p=humanPlayer(next);
+    assert.equal(p.board.length,2);assert.deepEqual(p.board.map(m=>m.instanceId),human.board.map(m=>m.instanceId));
+    const handPoets=p.hand.filter((m):m is BoardMinionInstance=>m.kind==="minion"&&m.definitionId==="BG29_813");
+    assert.equal(handPoets.length,full?0:1);
+    if(!full)assert.equal(handPoets[0].golden,false);
+    else assert.equal(p.hand.length,10);
+  }
 });
