@@ -8640,6 +8640,7 @@ export interface AiDreamAcquisitionState {
   liveRewinderIds:string[];heldRewinderIds:string[];dreamBoardIds:string[];dreamHandIds:string[];dreamShopIds:string[];
 }
 type AiRecruitFlowTracker = {
+  squirkyShopWindows?:AiSquirkyShopWindow[];
   squirkyCasts?:AiSquirkyCastReceipt[];
   healthWindows?:AiHealthResourceWindow[];
   healthPayments?:AiHealthPaymentReceipt[];
@@ -28413,6 +28414,41 @@ export interface AiVisibleTripleBundleDiagnostic{
   readonly bought:0|1|2;
 }
 type AiVisibleTripleBundleObserver=(row:AiVisibleTripleBundleDiagnostic)=>void;
+/** Actual same-shop Squirky/stat-spell exposure, not a candidate policy. */
+export interface AiSquirkyShopWindow {
+  actions:number;refreshes:number;gold:number;health:number;armor:number;tier:number;
+  boardSize:number;handSize:number;ownedSourceIds:string[];heldStatIds:string[];
+  bestMinionId:string|null;protectedShopId:string|null;affordableTripleIds:string[];
+  purchasesBefore:number;
+  sources:Array<{id:string;cost:number|null;currency:"gold"|"health"|null;canBuy:boolean;copies:number;rawPlayDamage:number}>;
+  spells:Array<{id:string;definitionId:string;cost:number|null;currency:"gold"|"health"|null;canBuy:boolean;safeSimpleTargetIds:string[]}>;
+}
+function observeAiSquirkyShopWindow(state:GameState,player:PlayerState,actions:number,refreshes:number,bestMinionId:string|null,protectedShopId:string|null):void{
+  const tracker=aiRecruitFlowTrackers.get(state);
+  if(tracker?.player!==player||!tracker.squirkyShopWindows||!hasV157Rules(state.contentVersion))return;
+  const sources=player.shop.filter(c=>c.definitionId===S15_SQUIRKY_ID);
+  if(!sources.length)return;
+  const held=player.hand.filter((c):c is TavernSpellInstance=>c.kind==="tavernSpell");
+  const simple=new Set(["pointyArrow","tavernDishBanana","frostlampKindling","repairJob","backToBack"]);
+  const ownedSourceIds=[...player.board,...player.hand].filter(c=>c.kind==="minion"&&c.definitionId===S15_SQUIRKY_ID).map(c=>c.instanceId);
+  tracker.squirkyShopWindows.push({actions,refreshes,gold:player.gold,health:player.health,armor:player.armor,tier:player.tavernTier,
+    boardSize:player.board.length,handSize:player.hand.length,ownedSourceIds,
+    heldStatIds:held.filter(c=>squirkyCanImproveSpell(getTavernSpellDefinition(c.definitionId))).map(c=>c.instanceId),
+    bestMinionId,protectedShopId,purchasesBefore:tracker.freshPurchases.length,
+    affordableTripleIds:player.shop.filter((c,i)=>tripleProgressForCandidate(player,c)>=2&&canAiPurchaseMinion(state,player,i)).map(c=>c.instanceId),
+    sources:sources.map(c=>{
+      const index=player.shop.indexOf(c),q=getMinionPurchaseQuote(state,player.id,index);
+      return {id:c.instanceId,cost:q?.cost??null,currency:q?.currency??null,canBuy:canAiPurchaseMinion(state,player,index),
+        copies:tripleProgressForCandidate(player,c),rawPlayDamage:projectedAiMinionPlayDamage(state,player,c).rawDamage};
+    }),
+    spells:tavernSpellShopOffers(player).filter(c=>squirkyCanImproveSpell(getTavernSpellDefinition(c.definitionId))).map(c=>{
+      const d=getTavernSpellDefinition(c.definitionId),q=getTavernSpellPurchaseQuote(state,player.id,c.instanceId);
+      return {id:c.instanceId,definitionId:c.definitionId,cost:q?.cost??null,currency:q?.currency??null,
+        canBuy:canAiPurchaseTavernSpell(state,player,c),safeSimpleTargetIds:simple.has(d.effect)?
+          tavernSpellLegalTargets(player,d).filter(t=>player.board.includes(t)&&t.health>0&&aiDreamSpellSafe(player,d,t)).map(t=>t.instanceId):[]};
+    })});
+}
+
 function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver,observeConversion?:AiRefreshConversionObserver,observeBundle?:AiVisibleTripleBundleObserver,observeTwoReplacement?:AiTwoReplacementObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
@@ -28583,6 +28619,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       galakrondChainTargetInstanceId,
     );
     observeAiDreamAcquisitionDecision(state,player,actions,refreshes,shopIndex,galakrondChainTargetInstanceId);
+    observeAiSquirkyShopWindow(state,player,actions,refreshes,player.shop[shopIndex]?.instanceId??null,galakrondChainTargetInstanceId);
     observeAiHealthResourceWindow(state,player,actions,refreshes,galakrondChainTargetInstanceId!==null&&
       player.shop.some(c=>c.instanceId===galakrondChainTargetInstanceId),null);
     const bestMinionOffer =
@@ -44811,6 +44848,7 @@ export interface AiRecruitFlowSnapshot {
   board:Array<{instanceId:string;definitionId:string;golden:boolean;stats:number;recurring:boolean}>;
 }
 export interface AiRecruitFlowRow {
+  squirkyShopWindows?:AiSquirkyShopWindow[];
   squirkyCasts?:AiSquirkyCastReceipt[];
   healthWindows?:AiHealthResourceWindow[];
   healthPayments?:AiHealthPaymentReceipt[];
@@ -44873,7 +44911,7 @@ export interface AiBloodfinTiming {
 }
 const aiBloodfinTimingObservers=new WeakMap<GameState,(row:AiBloodfinTiming)=>void>();
 
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void,observeHeroDamageHistory?:(row:AiHeroDamageHistoryReceipt)=>void,trackHealthResources=false):GameState{
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void,observeHeroDamageHistory?:(row:AiHeroDamageHistoryReceipt)=>void,trackHealthResources=false,trackSquirkyShopWindows=false):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(observeGoldenTouch)aiGoldenTouchObservers.set(next,observeGoldenTouch);
@@ -44888,7 +44926,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       const tracked:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[],
-        ...(trackTargetedBuffs?{targetedBuffs:[]}:{}),...(trackCheapPurchasePulses?{cheapPurchasePulses:[]}:{}),...(trackDreamAcquisition?{dreamAcquisition:[]}:{}),...(trackHealthResources?{healthWindows:[],healthPayments:[]}:{})};
+        ...(trackSquirkyShopWindows?{squirkyShopWindows:[]}:{}),...(trackTargetedBuffs?{targetedBuffs:[]}:{}),...(trackCheapPurchasePulses?{cheapPurchasePulses:[]}:{}),...(trackDreamAcquisition?{dreamAcquisition:[]}:{}),...(trackHealthResources?{healthWindows:[],healthPayments:[]}:{})};
       const before=flowSnapshot(player);
       const dreamBefore=trackDreamAcquisition?aiDreamAcquisitionState(player):undefined;
       let stop:AiRecruitStopDiagnostic|undefined;
@@ -44914,7 +44952,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         const afterEndTurn=flowSnapshot(player);
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
-          goldSpend:{...tracked.gold},...(tracked.squirkyCasts?{squirkyCasts:tracked.squirkyCasts}:{}),...(trackHealthResources?{healthWindows:tracked.healthWindows,healthPayments:tracked.healthPayments}:{}),...(dreamBefore&&dreamAfterActions&&tracked.dreamAcquisition?{dreamAcquisition:{before:dreamBefore,afterActions:dreamAfterActions,afterEndTurn:aiDreamAcquisitionState(player),decisions:tracked.dreamAcquisition}}:{}),...(tracked.dreamPulses?{dreamPulses:tracked.dreamPulses}:{}),...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
+          goldSpend:{...tracked.gold},...(trackSquirkyShopWindows?{squirkyShopWindows:tracked.squirkyShopWindows}:{}),...(tracked.squirkyCasts?{squirkyCasts:tracked.squirkyCasts}:{}),...(trackHealthResources?{healthWindows:tracked.healthWindows,healthPayments:tracked.healthPayments}:{}),...(dreamBefore&&dreamAfterActions&&tracked.dreamAcquisition?{dreamAcquisition:{before:dreamBefore,afterActions:dreamAfterActions,afterEndTurn:aiDreamAcquisitionState(player),decisions:tracked.dreamAcquisition}}:{}),...(tracked.dreamPulses?{dreamPulses:tracked.dreamPulses}:{}),...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,
           ...(trackCheapPurchasePulses?{cheapPurchasePulses:tracked.cheapPurchasePulses}:{}),...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),

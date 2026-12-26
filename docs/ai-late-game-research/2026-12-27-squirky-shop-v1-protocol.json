@@ -1,0 +1,27 @@
+{
+  "baseCommit": "65f5ff0b38a0288d030d9c3c9a52601db90be16c",
+  "protocol": {
+    "startSeed": 102930001,
+    "seeds": 48,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "lateTier": 4,
+    "minHealthArmor": 15,
+    "minMissedSeatRounds": 12,
+    "minProfiles": 4,
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v157"
+  },
+  "sources": {
+    "lib/game/engine.ts": "3e1e65f846badb2f08bb1edd9244f17d092e2bb7f196091ee8045b56a1343ab9",
+    "scripts/diagnose-ai-squirky-shop.ts": "aee112a5ff190c4b04472c3356f5e4255970594bb8dda77f776083b056afc5b6",
+    "lib/game/s15-rotation-v157.ts": "6c28fee0d8dded6be2cc60d6a42b403b30cd9d1695e6673beabd63855f796567"
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v157",
+    "poolHash": "e7b710b30a4e948293d93aa5885cf1374de7182c6bdeb501d801214f1ceaebe6",
+    "initialHealth": 40
+  },
+  "hypothesis": "Require at least 12 distinct R9+ strict missed seat-rounds across 4 profiles to consider a narrow current-shop bundle candidate in a future round. No policy tuning or promotion in this audit."
+}

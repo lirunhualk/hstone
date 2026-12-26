@@ -2977,6 +2977,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102921008,
       retirementReason: "exact-prior-v156-compatibility",
     }),
+    Object.freeze({
+      id: "frostlamp-v157-102930001-squirky-shop-v1-consumed",
+      disposition: "consumed",
+      startSeed: 102930001,
+      endSeed: 102930048,
+      retirementReason: "frozen-natural-same-shop-squirky-diagnostic-no-policy-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
