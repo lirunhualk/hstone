@@ -1,3 +1,4 @@
+import {advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
 import {S15_V143_ROSTER_VERSION,S15_UNBOUND_TEMPEST_ID} from "../lib/game/s15-rotation-v143.ts";
 import {S15_V142_ROSTER_VERSION,S15_GRAVEYARD_SKULKER_ID} from "../lib/game/s15-rotation-v142.ts";
 import {S15_V141_ROSTER_VERSION,S15_SCARETAKER_ID} from "../lib/game/s15-rotation-v141.ts";
@@ -8916,4 +8917,55 @@ test("v143 high-Health tie selects exactly one actual donor and Golden inherits 
   s=playMinion(s,TEMPEST_ELEMENTALS[2]);
   assert.equal(tempestProgress(s),0);assert.ok([8,24].includes(tempest(s).attack-before.attack));
   assert.equal(tempest(s).health-before.health,40);assert.deepEqual(s.players[0].shop,shop);
+});
+
+test("audited Bonus Keyword grants: native Temple records only newly gained temporary keywords, with no state changes",()=>{
+  for(const copies of [1,3]){
+    let state=templeFixture(copies);
+    const target=templeTarget(state),source=templeSource(state);
+    for(const [key,marker] of V117_KEYWORDS){target[key]=false;delete target[marker];}
+    target.divineShield=true;
+    state=bankerAllBots(state);
+    const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+    const before=JSON.stringify(state);
+    const observed=advanceHeadlessGameWithBonusKeywordGainDiagnostics(state,r=>rows.push(r));
+    assert.deepEqual(observed,advanceHeadlessGame(state));
+    assert.equal(JSON.stringify(state),before);
+    const grants=rows.filter(r=>r.phase==="recruit"&&r.origin==="temple");
+    assert.equal(grants.length,copies===3?4:2);
+    assert.equal(new Set(grants.map(r=>r.keyword)).size,grants.length);
+    assert.ok(grants.every(r=>r.targetId===target.instanceId&&r.sourceId===source.instanceId&&r.seat==="player-1"&&r.temporary&&!r.ghost));
+    assert.ok(grants.every(r=>r.keyword!=="divineShield"));
+    const p=observed.players[1].board.find(c=>c.instanceId===target.instanceId)!;
+    assert.equal(p.divineShield,true);assert.equal(p.temporaryDivineShield??false,false);
+    assert.ok(grants.every(r=>p[r.keyword]===true));
+    // Scope restoration on callback failure, and no gain on temporary expiry.
+    assert.throws(()=>advanceHeadlessGameWithBonusKeywordGainDiagnostics(state,()=>{throw Error("observer test");}),/observer test/);
+    assert.deepEqual(advanceHeadlessGameWithBonusKeywordGainDiagnostics(state,()=>{}),observed);
+    const nextRows:typeof rows=[];
+    assert.deepEqual(advanceHeadlessGameWithBonusKeywordGainDiagnostics(observed,r=>nextRows.push(r)),advanceHeadlessGame(observed));
+    assert.ok(!nextRows.some(r=>r.targetId===target.instanceId&&r.origin==="temple"));
+  }
+});
+
+test("audited Bonus Keyword grants: native Invocation gives a temporary missing keyword, no duplicate on an existing keyword",()=>{
+  for(const wasPresent of [false,true]){
+    let state=spellOnly(invocationState(),V113_EARTH,2);
+    const p=state.players[0],elemental=p.board.find(c=>c.definitionId===V113_ELEMENTAL)!;
+    elemental.attack=5;elemental.health=8;elemental.taunt=wasPresent;elemental.temporaryTaunt=false;
+    const neutral=p.board.find(c=>c.definitionId==="BG35_801")!;
+    neutral.attack=40;neutral.health=40;
+    p.gold=1;state.round=9;
+    state=bankerAllBots(state);
+    const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+    const observed=advanceHeadlessGameWithBonusKeywordGainDiagnostics(state,r=>rows.push(r));
+    assert.deepEqual(observed,advanceHeadlessGame(state));
+    const c=observed.players[1].board.find(m=>m.instanceId===elemental.instanceId)!;
+    assert.equal(c.taunt,true);
+    assert.equal(c.temporaryTaunt,!wasPresent);
+    assert.equal(observed.players[1].gold,0);
+    const grants=rows.filter(r=>r.phase==="recruit"&&r.origin==="invocation"&&r.targetId===elemental.instanceId);
+    assert.equal(grants.length,wasPresent?0:1);
+    if(!wasPresent)assert.deepEqual([grants[0].keyword,grants[0].temporary],["taunt",true]);
+  }
 });

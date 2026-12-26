@@ -1,3 +1,5 @@
+import {auditBonusKeywordSites} from "../scripts/audit-s15-bonus-keyword-sites.ts";
+import {summarizeBonusKeywordGains} from "../scripts/diagnose-ai-bonus-keyword-gain-v1.ts";
 import {verifyResilientRoleArchive} from "../scripts/verify-ai-resilient-role-archive.ts";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -1023,6 +1025,7 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 102670001, 102670048],
       ["consumed", 102680001, 102680048],
       ["consumed", 102690001, 102690032],
+      ["consumed", 102710001, 102710048],
     ],
   );
   assert.deepEqual(
@@ -3849,4 +3852,38 @@ test("R132 archived seven-seat development rejects the rare Resilient-role chang
   assert.equal(result.games.actualChanges,8);
   assert.equal(result.unchangedArms,216);
   assert.equal(result.rank?.upper,0.00892857142857143);
+});
+
+test("Bonus Keyword AST inventory records uncovered routes rather than claiming semantic completeness",()=>{
+  const source=readFileSync("lib/game/engine.ts","utf8");
+  const pinned=JSON.parse(readFileSync("docs/card-pool-research/2026-12-26-v143-bonus-keyword-ast-audit.json","utf8"));
+  const protocol=JSON.parse(readFileSync("docs/card-pool-research/2026-12-26-v143-bonus-keyword-grants-v1-protocol.json","utf8"));
+  assert.equal(pinned.sourceSha256,protocol.candidateFilesSha256["lib/game/engine.ts"]);
+  // Historical audit stays frozen when later rounds legitimately change the
+  // engine. Recheck full equality only for its exact historical source.
+  if(createHash("sha256").update(source).digest("hex")===pinned.sourceSha256)
+    assert.deepEqual(auditBonusKeywordSites(source),pinned);
+  const audit=auditBonusKeywordSites(`
+    function activateHeroPowerMutating(target){target.divineShield=true}
+    function applyMagneticSourceToHost(target,source){target.reborn ||= source.reborn}
+    function resolveTriples(golden){golden.resilient=true}
+    function probe(target){reconcileConditionalMinion(target);observeRecruitBonusKeywordGain(target)}
+  `);
+  assert.ok(audit.sites.some(s=>s.enclosing==="activateHeroPowerMutating"&&s.classification.includes("transactional")));
+  assert.ok(audit.sites.some(s=>s.enclosing==="applyMagneticSourceToHost"&&s.classification.includes("existing host")));
+  assert.ok(audit.sites.some(s=>s.enclosing==="resolveTriples"&&s.classification.includes("creation/copy/merge")));
+  assert.match(audit.scope,/not a complete|not count sites|Do not count sites/);
+});
+
+test("Bonus Keyword receipt summary excludes ghost and player-0, counts unique windows and rejects duplicate games",()=>{
+  const base:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt={seat:"player-1",round:9,phase:"recruit",origin:"temple",
+    targetId:"real-target",targetDefinitionId:"BG35_801",sourceId:"real-source",keyword:"taunt",temporary:true,
+    originalRecipient:null,ghost:false,retentionMultiplier:null,livingBoardSize:2};
+  const game={seed:102710001,phases:30,trajectorySha256:"a".repeat(64),receipts:[base,{...base,keyword:"divineShield" as const},
+    {...base,seat:"player-0" as const},{...base,phase:"combat" as const,origin:"combat-enchanting",ghost:true,originalRecipient:true,retentionMultiplier:0 as const}]};
+  const result=summarizeBonusKeywordGains([game]);
+  assert.equal(result.allObserved,4);assert.equal(result.real.events,2);
+  assert.equal(result.real.windows,1);assert.equal(result.late.events,2);
+  assert.equal(result.excludedGhost,1);assert.equal(result.excludedPlayer0,1);
+  assert.throws(()=>summarizeBonusKeywordGains([game,game]),/duplicate seeds/);
 });

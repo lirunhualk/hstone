@@ -1,3 +1,4 @@
+import {advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
 import * as targetedBuffClassifier from "../scripts/diagnose-ai-targeted-buff-retention.ts";
 import {classifyPaidCycle,extractPaidCycles} from "../scripts/diagnose-ai-paid-cycle-value.ts";
 import {summarizePaidMinionJourney,verifyPaidMinionJourneyArchive} from "../scripts/diagnose-ai-paid-minion-journey.ts";
@@ -2043,4 +2044,38 @@ test("cheap-purchase archive summarizer counts only actual threshold crossings, 
   noCross.rows[0].pulses[0].purchase=noCross.rows[0].purchases[0];
   const neverInduced=summarizeCheapGrowth([noCross]);
   assert.equal(neverInduced.total.pulseBuys,1);assert.equal(neverInduced.total.inducedPulseBuys,0);
+});
+
+test("audited Bonus Keyword grants: Methodical Madness only counts a fresh donor keyword, not temporary-to-permanent promotion",()=>{
+  const {state,player}=lateRecruit(0x981,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+  player.board=[minion("s15-BG36_731","imp",{taunt:true,temporaryTaunt:true,divineShield:false})];
+  player.shop=[minion("BG35_801","food1",{attack:8,health:10,divineShield:true}),minion("BG35_801","food2",{attack:12,health:14,taunt:true})];
+  const d=getTavernSpellDefinition("s15-BG36_880");
+  player.hand=[{kind:"tavernSpell",instanceId:"madness",definitionId:d.id,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target}];
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const observed=advanceHeadlessGameWithBonusKeywordGainDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const body=observed.players[1].board.find(c=>c.instanceId==="imp")!;
+  assert.deepEqual([body.taunt,body.temporaryTaunt,body.divineShield],[true,false,true]);
+  assert.deepEqual(rows.filter(r=>r.phase==="recruit"&&r.origin==="methodical-madness").map(r=>[r.targetId,r.keyword,r.temporary]),[["imp","divineShield",false]]);
+});
+
+test("audited Bonus Keyword grants: two genuine targeted spells give one Taunt and one Venomous, no duplicate event",()=>{
+  const {state,player}=lateRecruit(0x4481,LIVE_ROSTER_VERSION);
+  for(const p of state.players)p.isHuman=false;
+  player.heroPowerId=null;player.trinketIds=[];player.gold=0;
+  const body=minion("BG25_039","observed-venomous",{taunt:false,venomous:false,temporaryVenomous:false});
+  player.board=[body];player.shop=[];player.spellShop=null;
+  const d=getSpellcraftDefinition("generated-slimy-shield");
+  player.hand=[1,2].map(i=>({kind:"spellcraft",instanceId:"observed-shield-"+i,definitionId:d.id,cardId:d.cardId,name:d.name,description:d.description,spellFamily:d.spellFamily??"spellcraft",target:d.target}));
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const observed=advanceHeadlessGameWithBonusKeywordGainDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const p=observed.players[1],target=p.board.find(c=>c.instanceId===body.instanceId)!;
+  assert.equal(p.hand.length,0);
+  assert.deepEqual([target.taunt,target.venomous],[true,true]);
+  const gains=rows.filter(r=>r.phase==="recruit"&&r.targetId===body.instanceId);
+  assert.deepEqual(gains.map(r=>[r.origin,r.keyword,r.temporary]),[["spellcraft","taunt",false],["targeted-spell-trigger","venomous",true]]);
 });

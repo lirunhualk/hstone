@@ -78,7 +78,7 @@ import { S15_V73_ROSTER_VERSION } from "./s15-rotation-v73.ts";
 import { S15_V74_ROSTER_VERSION } from "./s15-rotation-v74.ts";
 import { S15_V75_ROSTER_VERSION } from "./s15-rotation-v75.ts";
 import { S15_V76_ROSTER_VERSION } from "./s15-rotation-v76.ts";
-import { countS15DistinctBonusKeywords, S15_RANDOM_BONUS_KEYWORDS } from "./s15-bonus-keywords.ts";
+import { countS15DistinctBonusKeywords, S15_RANDOM_BONUS_KEYWORDS, setS15BonusKeywordPresent, isS15BonusKeyword, s15BonusKeywordIsTemporary, type S15BonusKeyword } from "./s15-bonus-keywords.ts";
 import { S15_V80_ROSTER_VERSION } from "./s15-rotation-v80.ts";
 import { S15_V81_ROSTER_VERSION } from "./s15-rotation-v81.ts";
 import { S15_V82_ROSTER_VERSION } from "./s15-rotation-v82.ts";
@@ -6466,6 +6466,38 @@ function minionHasEffectSource(
   );
 }
 
+/** Detached, native grant receipts for audited sites only. This is not yet a
+ * complete trigger bus: creation, merge, mirror writeback and uncovered routes
+ * must not be converted into friendly-gain activations from this diagnostic. */
+export interface AiBonusKeywordGainReceipt {
+  seat:PlayerId; round:number; phase:"recruit"|"combat"; origin:string;
+  targetId:string; targetDefinitionId:string; sourceId:string|null;
+  keyword:S15BonusKeyword; temporary:boolean; originalRecipient:boolean|null;
+  ghost:boolean; retentionMultiplier:0|1|2|null; livingBoardSize:number;
+}
+let activeBonusKeywordObservation:{state:GameState;observe:(row:AiBonusKeywordGainReceipt)=>void}|null=null;
+
+function observeRecruitBonusKeywordGain(player:PlayerState|undefined,target:MinionInstance,keyword:S15BonusKeyword,
+  fresh:boolean,origin:string,sourceId:string|null=null):void {
+  const tracker=activeBonusKeywordObservation;
+  if(!tracker||!fresh||!player||tracker.state.phase!=="recruit"||
+    !tracker.state.players.includes(player)||target.health<=0||!player.board.includes(target as BoardMinionInstance)||target[keyword]!==true)return;
+  tracker.observe({seat:player.id,round:tracker.state.round,phase:"recruit",origin,targetId:target.instanceId,
+    targetDefinitionId:target.definitionId,sourceId,keyword,temporary:s15BonusKeywordIsTemporary(target,keyword),
+    originalRecipient:null,ghost:false,retentionMultiplier:null,livingBoardSize:player.board.filter(c=>c.health>0).length});
+}
+
+function observeCombatBonusKeywordGain(context:CombatContext,ownerId:PlayerId,target:MinionInstance,keyword:CombatBonusKeyword,
+  origin:string,retentionMultiplier:CombatRetentionMultiplier,sourceId:string|null=null):void {
+  const tracker=activeBonusKeywordObservation;
+  if(!tracker||tracker.state!==context.state||!isS15BonusKeyword(keyword)||target.health<=0||
+    !context.boards[ownerId].includes(target)||target[keyword]!==true)return;
+  tracker.observe({seat:ownerId,round:context.state.round,phase:"combat",origin,targetId:target.instanceId,
+    targetDefinitionId:target.definitionId,sourceId,keyword,temporary:s15BonusKeywordIsTemporary(target,keyword),
+    originalRecipient:context.originalCombatMinionIds[ownerId].has(target.instanceId),ghost:!persistentCombatOwner(context,ownerId),
+    retentionMultiplier,livingBoardSize:context.boards[ownerId].filter(c=>c.health>0).length});
+}
+
 interface RecruitBloodGemPulseOptions {
   attackBonus?: number;
   bonusKeyword?: BloodGemBonusKeyword;
@@ -6476,6 +6508,7 @@ interface RecruitBloodGemPulseOptions {
 }
 
 function applyBloodGemBonusKeyword(
+  player:PlayerState,
   target: BoardMinionInstance,
   bonusKeyword: BloodGemBonusKeyword | undefined,
 ): void {
@@ -6483,14 +6516,17 @@ function applyBloodGemBonusKeyword(
     return;
   }
   if (bonusKeyword === "tauntForQuilboar") {
-    target.taunt = true;
+    const fresh=setS15BonusKeywordPresent(target,"taunt");
     target.temporaryTaunt = false;
+    observeRecruitBonusKeywordGain(player,target,"taunt",fresh,"blood-gem");
   } else if (bonusKeyword === "rebornForQuilboar") {
-    target.reborn = true;
+    const fresh=setS15BonusKeywordPresent(target,"reborn");
     delete target.temporaryReborn;
+    observeRecruitBonusKeywordGain(player,target,"reborn",fresh,"blood-gem");
   } else if (bonusKeyword === "divineShieldForQuilboar") {
-    target.divineShield = true;
+    const fresh=setS15BonusKeywordPresent(target,"divineShield");
     target.temporaryDivineShield = false;
+    observeRecruitBonusKeywordGain(player,target,"divineShield",fresh,"blood-gem");
   }
 }
 
@@ -6574,7 +6610,7 @@ function applyRecruitBloodGemPulse(
     target,
     player.bloodGemHealth + healthBonus + triggeredHealth,
   );
-  applyBloodGemBonusKeyword(target, options.bonusKeyword);
+  applyBloodGemBonusKeyword(player,target, options.bonusKeyword);
   triggerRecruitTargetedSpellCast(state, player, target);
   if (targetBefore && trace && options.origin && options.sourceInstanceId) {
     const gainedKeywords: RecruitBloodGemPulseResolution["gainedKeywords"] =
@@ -6737,7 +6773,10 @@ function triggerRecruitTargetedSpellCast(
       resolveTriggeredRecruitTavernSpell(state,player,effect.definitionId);
     }
   }
-  return applyTargetedSpellCastTrigger(target);
+  const fresh=target.venomous!==true;
+  const result=applyTargetedSpellCastTrigger(target);
+  if(target.venomous===true)observeRecruitBonusKeywordGain(player,target,"venomous",fresh,"targeted-spell-trigger");
+  return result;
 }
 
 function triggerRecruitTribeTargetSpellBuff(player:PlayerState,target:BoardMinionInstance):void{
@@ -10204,12 +10243,12 @@ function applyPersistentTavernTierBuff(
 }
 
 /** Resilient replaces Stealth in the six-keyword pool in S15. */
-function grantRandomRecruitBonusKeywords(state: GameState, source: BoardMinionInstance, count: number, untilNextTurn = false): void {
+function grantRandomRecruitBonusKeywords(state: GameState, player:PlayerState, source: BoardMinionInstance, count: number, untilNextTurn = false, origin="random-recruit", sourceId:string|null=null): void {
   for(let i=0;i<count;i++){
     const missing=S15_RANDOM_BONUS_KEYWORDS.filter(keyword=>source[keyword]!==true);
     if(missing.length===0)break;
     const keyword=missing[randomIndex(state,missing.length)];
-    source[keyword]=true;
+    const fresh=setS15BonusKeywordPresent(source,keyword);
     if (untilNextTurn) {
       if (keyword === "taunt") source.temporaryTaunt = true;
       else if (keyword === "divineShield") source.temporaryDivineShield = true;
@@ -10217,11 +10256,13 @@ function grantRandomRecruitBonusKeywords(state: GameState, source: BoardMinionIn
       else if (keyword === "windfury") source.temporaryWindfury = true;
       else if (keyword === "venomous") source.temporaryVenomous = true;
       else if (keyword === "resilient") source.temporaryResilient = true;
-      reconcileConditionalMinion(source);
+      observeRecruitBonusKeywordGain(player,source,keyword,fresh,origin,sourceId);
+      if(reconcileConditionalMinion(source))observeRecruitBonusKeywordGain(player,source,"divineShield",true,"conditional");
     } else {
       if(keyword==="taunt")source.temporaryTaunt=false;
       if(keyword==="divineShield")source.temporaryDivineShield=false;
       if(keyword==="resilient")delete source.temporaryResilient;
+      observeRecruitBonusKeywordGain(player,source,keyword,fresh,origin,sourceId);
     }
   }
 }
@@ -10248,8 +10289,9 @@ function grantRecruitKeyword(
   ) {
     const targetIndex = randomIndex(state, candidates.length);
     const [target] = candidates.splice(targetIndex, 1);
-    target[effect.keyword] = true;
+    const fresh=setS15BonusKeywordPresent(target,effect.keyword);
     delete target.temporaryReborn;
+    observeRecruitBonusKeywordGain(player,target,effect.keyword,fresh,"grant-recruit-keyword",source.instanceId);
   }
 }
 
@@ -10600,8 +10642,9 @@ function applyRecruitEffects(
       }
     } else if (effect.kind === "grantShield") {
       if (effect.target === "self") {
-        source.divineShield = true;
+        const fresh=setS15BonusKeywordPresent(source,"divineShield");
         source.temporaryDivineShield = false;
+        observeRecruitBonusKeywordGain(player,source,"divineShield",fresh,"recruit-shield",source.instanceId);
       } else {
         const candidates = player.board.filter(
           (minion) => minion.instanceId !== source.instanceId,
@@ -10612,8 +10655,10 @@ function applyRecruitEffects(
           count += 1
         ) {
           const targetIndex = randomIndex(state, candidates.length);
-          candidates[targetIndex].divineShield = true;
-          candidates[targetIndex].temporaryDivineShield = false;
+          const target=candidates[targetIndex];
+          const fresh=setS15BonusKeywordPresent(target,"divineShield");
+          target.temporaryDivineShield = false;
+          observeRecruitBonusKeywordGain(player,target,"divineShield",fresh,"recruit-shield",source.instanceId);
           candidates.splice(targetIndex, 1);
         }
       }
@@ -10822,7 +10867,7 @@ function applyRecruitEffects(
       const target=player.board.find(minion=>minion.instanceId===source.instanceId);
       if(target){
         if(effect.attack!==0||effect.health!==0)buffMinions([target],effect.attack*scale,effect.health*scale,player.board,player);
-        grantRandomRecruitBonusKeywords(state,target,effect.count*scale,effect.untilNextTurn === true);
+        grantRandomRecruitBonusKeywords(state,player,target,effect.count*scale,effect.untilNextTurn === true,"random-recruit",source.instanceId);
       }
     } else if (effect.kind === "grantKeyword") {
       grantRecruitKeyword(
@@ -11441,7 +11486,7 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
   }else if(ability.kind==="grantTemporaryBonusKeywords"){
     const target=player.board.find(c=>c.instanceId===targetInstanceId)!;
     const finishKeywordTrace=beginTempleKeywordObservation(state,player,source,target,quote.targetInstanceIds!,2*repetitions);
-    grantRandomRecruitBonusKeywords(state,target,2*repetitions,true);
+    grantRandomRecruitBonusKeywords(state,player,target,2*repetitions,true,"temple",source.instanceId);
     finishKeywordTrace?.();
   }else if(ability.kind==="destroyUndeadForGold"){
     // Golden changes the payout, not the target count. Destroy once through
@@ -15748,6 +15793,7 @@ function applyMagneticSourceToHost(
   target.goldenCrabDeathrattles =
     (target.goldenCrabDeathrattles ?? 0) +
     (source.goldenCrabDeathrattles ?? 0);
+  const missingKeywords=activeBonusKeywordObservation?S15_RANDOM_BONUS_KEYWORDS.filter(k=>target[k]!==true):[];
   if (source.temporaryTaunt && !target.taunt) {
     target.temporaryTaunt = true;
   }
@@ -15790,6 +15836,8 @@ function applyMagneticSourceToHost(
   target.cleave ||= source.cleave;
   target.alwaysAttacksLowestAttack ||=
     source.alwaysAttacksLowestAttack;
+  for(const keyword of missingKeywords)if(target[keyword]===true)
+    observeRecruitBonusKeywordGain(player,target,keyword,true,"magnetization",source.instanceId);
   if (source.effectSupport === "partial") {
     target.effectSupport = "partial";
   }
@@ -16489,14 +16537,16 @@ function applyTemporarySpellcraftBuff(
   target.temporaryAttack += attack;
   target.temporaryHealth += health;
   if (keywords.taunt && !target.taunt) {
-    target.taunt = true;
+    const fresh=setS15BonusKeywordPresent(target,"taunt");
     target.temporaryTaunt = true;
+    observeRecruitBonusKeywordGain(player,target,"taunt",fresh,"spellcraft");
   }
   if (keywords.divineShield && !target.divineShield) {
-    target.divineShield = true;
+    const fresh=setS15BonusKeywordPresent(target,"divineShield");
     target.temporaryDivineShield = true;
+    observeRecruitBonusKeywordGain(player,target,"divineShield",fresh,"spellcraft");
   }
-  reconcileConditionalMinion(target);
+  if(reconcileConditionalMinion(target))observeRecruitBonusKeywordGain(player,target,"divineShield",true,"conditional");
   observeRecruitFriendlyAttackGain(player, target, attack);
 }
 
@@ -16569,14 +16619,16 @@ function applySpellcraftStats(
   target.health += health + triggeredHealth;
   observeRecruitFriendlyAttackGain(player, target, attack);
   if (keywords.taunt) {
-    target.taunt = true;
+    const fresh=setS15BonusKeywordPresent(target,"taunt");
     target.temporaryTaunt = false;
+    observeRecruitBonusKeywordGain(player,target,"taunt",fresh,"spellcraft");
   }
   if (keywords.divineShield) {
-    target.divineShield = true;
+    const fresh=setS15BonusKeywordPresent(target,"divineShield");
     target.temporaryDivineShield = false;
+    observeRecruitBonusKeywordGain(player,target,"divineShield",fresh,"spellcraft");
   }
-  reconcileConditionalMinion(target);
+  if(reconcileConditionalMinion(target))observeRecruitBonusKeywordGain(player,target,"divineShield",true,"conditional");
   observeRecruitFriendlyHealthGain(
     player,
     target,
@@ -18722,7 +18774,8 @@ function applyTavernSpellEffect(
       if(target){
         const amount=definition.effect==="invocationEarth"?3:definition.effect==="invocationFire"?4:definition.effect==="invocationAir"?5:6;
         buffMinionsFromTavernSpell(player,[target],amount,amount);
-        grantInvocationKeyword(target,definition.effect);
+        const keyword=grantInvocationKeyword(target,definition.effect);
+        if(keyword)observeRecruitBonusKeywordGain(player,target,keyword,true,"invocation");
       }
       break;
     case "fortify":
@@ -19293,13 +19346,14 @@ function applyTavernSpellEffect(
           finishConsumedShopMinion(state,player,consumed);
         }
         for(const keyword of keywords){
-          target[keyword]=true;
+          const fresh=setS15BonusKeywordPresent(target,keyword);
           if(keyword==="taunt")target.temporaryTaunt=false;
           if(keyword==="divineShield")target.temporaryDivineShield=false;
           if(keyword==="venomous")target.temporaryVenomous=false;
           if(keyword==="reborn")delete target.temporaryReborn;
           if(keyword==="windfury")delete target.temporaryWindfury;
           if(keyword==="resilient")delete target.temporaryResilient;
+          observeRecruitBonusKeywordGain(player,target,keyword,fresh,"methodical-madness");
         }
         buffMinionsFromTavernSpell(player,[target],attack,health,1,bonusAtCast);
       }
@@ -29190,6 +29244,7 @@ function applyCombatEnchantingGain(
   gain: CombatEnchantingGain,
   deferFriendlyHealthGain = true,
 ): CombatEnchantingGainResult {
+  const wasLiving=activeBonusKeywordObservation!==null&&target.health>0&&context.boards[ownerId].includes(target);
   const attack = gain.attack ?? 0;
   const health = gain.health ?? 0;
   const attackGainHealth = healthGainedFromExternalAttack(target, attack);
@@ -29228,11 +29283,15 @@ function applyCombatEnchantingGain(
     target,
     gain.keywords ?? [],
   );
+  if(wasLiving)for(const keyword of gainedKeywords){
+    observeCombatBonusKeywordGain(context,ownerId,target,keyword,"combat-enchanting",retentionMultiplier);
+  }
   if (
     reconcileConditionalMinion(target) &&
     !gainedKeywords.includes("divineShield")
   ) {
     gainedKeywords.push("divineShield");
+    if(wasLiving)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","conditional",retentionMultiplier);
   }
 
   const retainableAttack = Math.max(0, attack);
@@ -36151,6 +36210,7 @@ function resolveCombatCastTavernSpellOnAdjacent(
         );
       }
       const keyword=grantInvocationKeyword(target,definition.effect);
+      if(keyword)observeCombatBonusKeywordGain(context,ownerId,target,keyword,"invocation",0,source.instanceId);
       if(keyword)pushBattleEvent(context.events,{type:"buff",actorPlayerId:ownerId,actorInstanceId:source.instanceId,
         targetPlayerId:ownerId,targetInstanceId:target.instanceId,minion:cloneMinion(target),
         message:`${definition.name}使${target.name}获得临时${({taunt:"嘲讽",divineShield:"圣盾",reborn:"复生",windfury:"风怒"})[keyword]}。`});
@@ -43589,6 +43649,20 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   assertHeadlessInvariant(next,"output");
   return next;
   }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);aiFuturefinObservers.delete(next);aiBloodfinObservers.delete(next);aiBloodfinTimingObservers.delete(next);aiRitualCombatObservers.delete(next);}
+}
+
+/** Normal headless phase with read-only, detached receipts from the audited
+ * grant sites. Explicit scope blocks fictional copies and never passes events
+ * into the live scoring/engine; an observer error restores the scope. */
+export function advanceHeadlessGameWithBonusKeywordGainDiagnostics(state:GameState,observe:(row:AiBonusKeywordGainReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  if(activeBonusKeywordObservation)throw Error("bonus keyword observation cannot nest");
+  activeBonusKeywordObservation={state:next,observe};
+  try{
+    if(next.phase==="recruit")endTurn(next,(current,player)=>{runAiRecruit(current,player);finishPlayerRecruit(current,player);});
+    else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");return next;
+  }finally{activeBonusKeywordObservation=null;}
 }
 
 /** Normal phase with read-only detached exchange observations, no policy change. */

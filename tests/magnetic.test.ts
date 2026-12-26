@@ -1,3 +1,4 @@
+import {advanceHeadlessGame,advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -2300,4 +2301,22 @@ test("Magnetic attachment trees survive a JSON save round-trip", () => {
     humanPlayer(restored).board[0].attachments[0].definitionId,
     source.definitionId,
   );
+});
+
+test("audited Bonus Keyword grants: actual Magnetic transfer counts only a fresh keyword on the physical host",()=>{
+  const state=createGame(4009);
+  const human=humanPlayer(state);human.board=[];human.hand=[];human.shop=[];
+  const ai=keepOnlyOneOpponent(state);
+  const target=definitionMinion("BG29_611","observed-magnetic-host",{taunt:true,divineShield:false,temporaryDivineShield:false});
+  ai.board=[target,...Array.from({length:6},(_,i)=>definitionMinion("BG25_001","observed-full-"+i,{golden:true}))];
+  ai.hand=[definitionMinion("BG26_146","observed-magnetic-source",{poolCopies:1,taunt:true,divineShield:true,temporaryDivineShield:false})];
+  for(const p of state.players)p.isHuman=false;
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const observed=advanceHeadlessGameWithBonusKeywordGainDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const host=observed.players.find(p=>p.id===ai.id)!.board.find(c=>c.instanceId===target.instanceId)!;
+  assert.ok(host.attachments.some(a=>a.sourceInstanceId==="observed-magnetic-source"));
+  assert.equal(host.divineShield,true);
+  const gains=rows.filter(r=>r.phase==="recruit"&&r.origin==="magnetization");
+  assert.deepEqual(gains.map(r=>[r.targetId,r.sourceId,r.keyword,r.temporary]),[[target.instanceId,"observed-magnetic-source","divineShield",false]]);
 });

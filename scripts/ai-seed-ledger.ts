@@ -2704,6 +2704,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102690032,
       retirementReason: "independent-seven-seat-resilient-role-development-rejected",
     }),
+    Object.freeze({
+      id: "frostlamp-v143-102710001-bonus-keyword-gain-diagnostic-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102710001,
+      endSeed: 102710048,
+      retirementReason: "actual-audited-bonus-keyword-gain-observation-and-prior-source-parity-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

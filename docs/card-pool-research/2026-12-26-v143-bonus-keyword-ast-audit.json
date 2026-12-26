@@ -1,0 +1,1337 @@
+{
+  "scope": "AST inventory only. Object properties may be printed fields, snapshots, copying, comparisons or real mutation; computed-write is intentionally conservative. Object spread and arbitrary helper aliases are not resolved. Do not count sites as complete event coverage.",
+  "sourceSha256": "df5a9b15403b87b338e5bbd3c9e3ee2d25f31a960d0fc048eb701d77a0be9d76",
+  "byKind": {
+    "object-keyword": 26,
+    "computed-write": 9,
+    "write": 64,
+    "call": 84,
+    "object-assign": 6
+  },
+  "allObjectSpreadAssignments": 177,
+  "sites": [
+    {
+      "line": 401,
+      "enclosing": "(top-level)",
+      "kind": "object-keyword",
+      "code": "divineShield: \"全员圣盾\"",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 1580,
+      "enclosing": "setHeroPowerCounter",
+      "kind": "computed-write",
+      "code": "player.heroPowerCounters[key] = Math.max(0, Math.floor(value))",
+      "classification": "non-keyword dynamic counter; AST false positive"
+    },
+    {
+      "line": 2307,
+      "enclosing": "addCuratorStickerMinionsToHand",
+      "kind": "write",
+      "code": "minion.venomous = true",
+      "classification": "creation/hand flag, not existing board gain"
+    },
+    {
+      "line": 2862,
+      "enclosing": "createPutricideCustomUndead",
+      "kind": "write",
+      "code": "creation.taunt = first.taunt || second.taunt",
+      "classification": "created merged body/printed flags; not an existing board gain"
+    },
+    {
+      "line": 2863,
+      "enclosing": "createPutricideCustomUndead",
+      "kind": "write",
+      "code": "creation.divineShield = first.divineShield || second.divineShield",
+      "classification": "created merged body/printed flags; not an existing board gain"
+    },
+    {
+      "line": 2864,
+      "enclosing": "createPutricideCustomUndead",
+      "kind": "write",
+      "code": "creation.reborn = first.reborn || second.reborn",
+      "classification": "created merged body/printed flags; not an existing board gain"
+    },
+    {
+      "line": 2866,
+      "enclosing": "createPutricideCustomUndead",
+      "kind": "write",
+      "code": "creation.resilient = true",
+      "classification": "created merged body/printed flags; not an existing board gain"
+    },
+    {
+      "line": 2868,
+      "enclosing": "createPutricideCustomUndead",
+      "kind": "write",
+      "code": "creation.venomous = first.venomous || second.venomous",
+      "classification": "created merged body/printed flags; not an existing board gain"
+    },
+    {
+      "line": 2869,
+      "enclosing": "createPutricideCustomUndead",
+      "kind": "write",
+      "code": "creation.windfury = first.windfury || second.windfury",
+      "classification": "created merged body/printed flags; not an existing board gain"
+    },
+    {
+      "line": 5047,
+      "enclosing": "createMinionInstance",
+      "kind": "object-keyword",
+      "code": "taunt: definition.taunt === true",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 5048,
+      "enclosing": "createMinionInstance",
+      "kind": "object-keyword",
+      "code": "divineShield: definition.divineShield === true",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 5049,
+      "enclosing": "createMinionInstance",
+      "kind": "object-keyword",
+      "code": "reborn: definition.reborn === true",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 5051,
+      "enclosing": "createMinionInstance",
+      "kind": "object-keyword",
+      "code": "resilient: true",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 5053,
+      "enclosing": "createMinionInstance",
+      "kind": "object-keyword",
+      "code": "venomous: definition.venomous === true",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 5054,
+      "enclosing": "createMinionInstance",
+      "kind": "object-keyword",
+      "code": "windfury: definition.windfury === true",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 5113,
+      "enclosing": "setEffectCounter",
+      "kind": "computed-write",
+      "code": "minion.effectCounters[key] = value",
+      "classification": "non-keyword dynamic counter; AST false positive"
+    },
+    {
+      "line": 5691,
+      "enclosing": "createTripleRewardSpell",
+      "kind": "object-keyword",
+      "code": "taunt: false",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 5692,
+      "enclosing": "createTripleRewardSpell",
+      "kind": "object-keyword",
+      "code": "divineShield: false",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 5693,
+      "enclosing": "createTripleRewardSpell",
+      "kind": "object-keyword",
+      "code": "reborn: false",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 5695,
+      "enclosing": "createTripleRewardSpell",
+      "kind": "object-keyword",
+      "code": "venomous: false",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 5696,
+      "enclosing": "createTripleRewardSpell",
+      "kind": "object-keyword",
+      "code": "windfury: false",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 6451,
+      "enclosing": "applyBloodGemStats",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 6519,
+      "enclosing": "applyBloodGemBonusKeyword",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(target,\"taunt\")",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 6521,
+      "enclosing": "applyBloodGemBonusKeyword",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"taunt\",fresh,\"blood-gem\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 6523,
+      "enclosing": "applyBloodGemBonusKeyword",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(target,\"reborn\")",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 6525,
+      "enclosing": "applyBloodGemBonusKeyword",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"reborn\",fresh,\"blood-gem\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 6527,
+      "enclosing": "applyBloodGemBonusKeyword",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(target,\"divineShield\")",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 6529,
+      "enclosing": "applyBloodGemBonusKeyword",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"divineShield\",fresh,\"blood-gem\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 6684,
+      "enclosing": "applyTargetedSpellCastTrigger",
+      "kind": "write",
+      "code": "target.venomous = true",
+      "classification": "recruit caller covered; combat caller still needs explicit observation"
+    },
+    {
+      "line": 6778,
+      "enclosing": "triggerRecruitTargetedSpellCast",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"venomous\",fresh,\"targeted-spell-trigger\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 8656,
+      "enclosing": "reconcileConditionalMinion",
+      "kind": "write",
+      "code": "minion.divineShield = true",
+      "classification": "some actual callers covered; many unclassified conditional/helper invocations"
+    },
+    {
+      "line": 8665,
+      "enclosing": "reconcileConditionalMinions",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(minion)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 10049,
+      "enclosing": "applyBuff",
+      "kind": "write",
+      "code": "target.taunt = true",
+      "classification": "actual recruit stat/taunt path pending; owner context required"
+    },
+    {
+      "line": 10052,
+      "enclosing": "applyBuff",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 10251,
+      "enclosing": "grantRandomRecruitBonusKeywords",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(source,keyword)",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 10259,
+      "enclosing": "grantRandomRecruitBonusKeywords",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,source,keyword,fresh,origin,sourceId)",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 10260,
+      "enclosing": "grantRandomRecruitBonusKeywords",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(source)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 10260,
+      "enclosing": "grantRandomRecruitBonusKeywords",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,source,\"divineShield\",true,\"conditional\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 10265,
+      "enclosing": "grantRandomRecruitBonusKeywords",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,source,keyword,fresh,origin,sourceId)",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 10292,
+      "enclosing": "grantRecruitKeyword",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(target,effect.keyword)",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 10294,
+      "enclosing": "grantRecruitKeyword",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,effect.keyword,fresh,\"grant-recruit-keyword\",source.instanceId)",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 10493,
+      "enclosing": "applyRecruitBuffThenDamageFriendly",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 10495,
+      "enclosing": "applyRecruitBuffThenDamageFriendly",
+      "kind": "write",
+      "code": "target.divineShield = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 10514,
+      "enclosing": "applyRecruitBuffThenDamageFriendly",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 10547,
+      "enclosing": "applyRecruitBuffThenDamageFriendly",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(buffTarget)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 10645,
+      "enclosing": "applyRecruitEffects",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(source,\"divineShield\")",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 10647,
+      "enclosing": "applyRecruitEffects",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,source,\"divineShield\",fresh,\"recruit-shield\",source.instanceId)",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 10659,
+      "enclosing": "applyRecruitEffects",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(target,\"divineShield\")",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 10661,
+      "enclosing": "applyRecruitEffects",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"divineShield\",fresh,\"recruit-shield\",source.instanceId)",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 11116,
+      "enclosing": "applyRecruitEffects",
+      "kind": "write",
+      "code": "summoned.taunt = true",
+      "classification": "summoned Taunt: creation versus subsequent grant requires timing review"
+    },
+    {
+      "line": 11601,
+      "enclosing": "aiTempleKeywordValue",
+      "kind": "object-keyword",
+      "code": "divineShield:body+2",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 11601,
+      "enclosing": "aiTempleKeywordValue",
+      "kind": "object-keyword",
+      "code": "reborn:Math.min(5,body+1)",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 11601,
+      "enclosing": "aiTempleKeywordValue",
+      "kind": "object-keyword",
+      "code": "resilient:body",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 11602,
+      "enclosing": "aiTempleKeywordValue",
+      "kind": "object-keyword",
+      "code": "windfury:Math.min(8,4*target.attack/Math.max(1,averageStats/2))",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 11602,
+      "enclosing": "aiTempleKeywordValue",
+      "kind": "object-keyword",
+      "code": "venomous:4",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 11603,
+      "enclosing": "aiTempleKeywordValue",
+      "kind": "object-keyword",
+      "code": "taunt:target.health>=averageStats/2?1:-2",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 12052,
+      "enclosing": "observeTimewarpRecruitSummon",
+      "kind": "write",
+      "code": "summoned.reborn = true",
+      "classification": "summon-observer fresh grant candidate; verify timing/identity"
+    },
+    {
+      "line": 12272,
+      "enclosing": "consumeShopMinionInto",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 13783,
+      "enclosing": "resolveTriples",
+      "kind": "write",
+      "code": "golden.taunt = hasPermanentTaunt || golden.temporaryTaunt",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 13795,
+      "enclosing": "resolveTriples",
+      "kind": "write",
+      "code": "golden.divineShield = hasPermanentDivineShield || golden.temporaryDivineShield",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 13802,
+      "enclosing": "resolveTriples",
+      "kind": "write",
+      "code": "golden.reborn = hasPermanentReborn || golden.temporaryReborn === true",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 13809,
+      "enclosing": "resolveTriples",
+      "kind": "write",
+      "code": "golden.resilient = true",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 13824,
+      "enclosing": "resolveTriples",
+      "kind": "write",
+      "code": "golden.venomous = hasPermanentVenomous || golden.temporaryVenomous",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 13830,
+      "enclosing": "resolveTriples",
+      "kind": "write",
+      "code": "golden.windfury = hasPermanentWindfury || golden.temporaryWindfury === true",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 14590,
+      "enclosing": "sellMinionTransaction",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 15188,
+      "enclosing": "beginAdaptableBeetleTarget",
+      "kind": "computed-write",
+      "code": "target[branch.keyword] = true",
+      "classification": "actual AI target choice grant pending"
+    },
+    {
+      "line": 15255,
+      "enclosing": "beginOnPlayMinionChoice",
+      "kind": "computed-write",
+      "code": "choice.target[choice.branch.keyword] = true",
+      "classification": "actual AI choice grant pending"
+    },
+    {
+      "line": 15367,
+      "enclosing": "playMinion",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(minion)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 15600,
+      "enclosing": "destroyRecruitMinion",
+      "kind": "write",
+      "code": "reborn.reborn = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 15803,
+      "enclosing": "applyMagneticSourceToHost",
+      "kind": "write",
+      "code": "target.taunt ||= source.taunt",
+      "classification": "existing host six flag transfers observed after merge, not new source body"
+    },
+    {
+      "line": 15804,
+      "enclosing": "applyMagneticSourceToHost",
+      "kind": "write",
+      "code": "target.divineShield ||= source.divineShield",
+      "classification": "existing host six flag transfers observed after merge, not new source body"
+    },
+    {
+      "line": 15815,
+      "enclosing": "applyMagneticSourceToHost",
+      "kind": "write",
+      "code": "target.reborn ||= source.reborn",
+      "classification": "existing host six flag transfers observed after merge, not new source body"
+    },
+    {
+      "line": 15821,
+      "enclosing": "applyMagneticSourceToHost",
+      "kind": "write",
+      "code": "target.resilient = true",
+      "classification": "existing host six flag transfers observed after merge, not new source body"
+    },
+    {
+      "line": 15827,
+      "enclosing": "applyMagneticSourceToHost",
+      "kind": "write",
+      "code": "target.venomous ||= source.venomous",
+      "classification": "existing host six flag transfers observed after merge, not new source body"
+    },
+    {
+      "line": 15834,
+      "enclosing": "applyMagneticSourceToHost",
+      "kind": "write",
+      "code": "target.windfury ||= source.windfury",
+      "classification": "existing host six flag transfers observed after merge, not new source body"
+    },
+    {
+      "line": 15840,
+      "enclosing": "applyMagneticSourceToHost",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,keyword,true,\"magnetization\",source.instanceId)",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 16060,
+      "enclosing": "buffMinions",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(minion)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 16123,
+      "enclosing": "observeRecruitFriendlyAttackGain",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(watcher)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 16211,
+      "enclosing": "observeRecruitFriendlyHealthGain",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 16510,
+      "enclosing": "grantInvocationKeyword",
+      "kind": "write",
+      "code": "target.taunt=true",
+      "classification": "recruit and combat native callers observed when return indicates fresh grant"
+    },
+    {
+      "line": 16510,
+      "enclosing": "grantInvocationKeyword",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 16513,
+      "enclosing": "grantInvocationKeyword",
+      "kind": "write",
+      "code": "target.divineShield=true",
+      "classification": "recruit and combat native callers observed when return indicates fresh grant"
+    },
+    {
+      "line": 16513,
+      "enclosing": "grantInvocationKeyword",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 16516,
+      "enclosing": "grantInvocationKeyword",
+      "kind": "write",
+      "code": "target.reborn=true",
+      "classification": "recruit and combat native callers observed when return indicates fresh grant"
+    },
+    {
+      "line": 16519,
+      "enclosing": "grantInvocationKeyword",
+      "kind": "write",
+      "code": "target.windfury=true",
+      "classification": "recruit and combat native callers observed when return indicates fresh grant"
+    },
+    {
+      "line": 16540,
+      "enclosing": "applyTemporarySpellcraftBuff",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(target,\"taunt\")",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 16542,
+      "enclosing": "applyTemporarySpellcraftBuff",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"taunt\",fresh,\"spellcraft\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 16545,
+      "enclosing": "applyTemporarySpellcraftBuff",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(target,\"divineShield\")",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 16547,
+      "enclosing": "applyTemporarySpellcraftBuff",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"divineShield\",fresh,\"spellcraft\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 16549,
+      "enclosing": "applyTemporarySpellcraftBuff",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 16549,
+      "enclosing": "applyTemporarySpellcraftBuff",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"divineShield\",true,\"conditional\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 16567,
+      "enclosing": "clearTemporarySpellcraftBuffs",
+      "kind": "write",
+      "code": "minion.taunt = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 16571,
+      "enclosing": "clearTemporarySpellcraftBuffs",
+      "kind": "write",
+      "code": "minion.divineShield = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 16575,
+      "enclosing": "clearTemporarySpellcraftBuffs",
+      "kind": "write",
+      "code": "minion.venomous = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 16579,
+      "enclosing": "clearTemporarySpellcraftBuffs",
+      "kind": "write",
+      "code": "minion.reborn = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 16583,
+      "enclosing": "clearTemporarySpellcraftBuffs",
+      "kind": "write",
+      "code": "minion.windfury = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 16622,
+      "enclosing": "applySpellcraftStats",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(target,\"taunt\")",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 16624,
+      "enclosing": "applySpellcraftStats",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"taunt\",fresh,\"spellcraft\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 16627,
+      "enclosing": "applySpellcraftStats",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(target,\"divineShield\")",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 16629,
+      "enclosing": "applySpellcraftStats",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"divineShield\",fresh,\"spellcraft\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 16631,
+      "enclosing": "applySpellcraftStats",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 16631,
+      "enclosing": "applySpellcraftStats",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,\"divineShield\",true,\"conditional\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 16763,
+      "enclosing": "applySpellcraftCastPulse",
+      "kind": "object-keyword",
+      "code": "taunt: true",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 16775,
+      "enclosing": "applySpellcraftCastPulse",
+      "kind": "object-keyword",
+      "code": "taunt: true",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 16782,
+      "enclosing": "applySpellcraftCastPulse",
+      "kind": "object-keyword",
+      "code": "divineShield: true",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 16895,
+      "enclosing": "applySpellcraftCastPulse",
+      "kind": "write",
+      "code": "target.reborn = true",
+      "classification": "direct Ophidian Staff Reborn grant pending"
+    },
+    {
+      "line": 17047,
+      "enclosing": "resolveDarkmoonPrizePulse",
+      "kind": "write",
+      "code": "target.divineShield = true",
+      "classification": "direct target shield grant pending"
+    },
+    {
+      "line": 17896,
+      "enclosing": "transformFriendlyMinionFromDiscover",
+      "kind": "object-assign",
+      "code": "Object.assign(target, selected)",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 17956,
+      "enclosing": "transformMinionKeepingStats",
+      "kind": "object-assign",
+      "code": "Object.assign(target, replacement, preserved)",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 18505,
+      "enclosing": "populateHelpfulRefresh",
+      "kind": "write",
+      "code": "minion.divineShield = true",
+      "classification": "Tavern offer only, exclude from existing friendly warband"
+    },
+    {
+      "line": 18778,
+      "enclosing": "applyTavernSpellEffect",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,keyword,true,\"invocation\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 18784,
+      "enclosing": "applyTavernSpellEffect",
+      "kind": "write",
+      "code": "target.taunt = true",
+      "classification": "direct Fortify/Defender/toggle Taunt grants pending"
+    },
+    {
+      "line": 18941,
+      "enclosing": "applyTavernSpellEffect",
+      "kind": "write",
+      "code": "target.taunt = !target.taunt",
+      "classification": "direct Fortify/Defender/toggle Taunt grants pending"
+    },
+    {
+      "line": 19146,
+      "enclosing": "applyTavernSpellEffect",
+      "kind": "write",
+      "code": "target.taunt = true",
+      "classification": "direct Fortify/Defender/toggle Taunt grants pending"
+    },
+    {
+      "line": 19349,
+      "enclosing": "applyTavernSpellEffect",
+      "kind": "call",
+      "code": "setS15BonusKeywordPresent(target,keyword)",
+      "classification": "fresh-flag-primitive; inspect owner/observer"
+    },
+    {
+      "line": 19356,
+      "enclosing": "applyTavernSpellEffect",
+      "kind": "call",
+      "code": "observeRecruitBonusKeywordGain(player,target,keyword,fresh,\"methodical-madness\")",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 19537,
+      "enclosing": "applyTavernSpellEffect",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 19995,
+      "enclosing": "refreshShop",
+      "kind": "write",
+      "code": "target.divineShield = true",
+      "classification": "Tavern offer keyword changes, not existing friendly warband"
+    },
+    {
+      "line": 19996,
+      "enclosing": "refreshShop",
+      "kind": "write",
+      "code": "target.taunt = true",
+      "classification": "Tavern offer keyword changes, not existing friendly warband"
+    },
+    {
+      "line": 19997,
+      "enclosing": "refreshShop",
+      "kind": "write",
+      "code": "target.windfury = true",
+      "classification": "Tavern offer keyword changes, not existing friendly warband"
+    },
+    {
+      "line": 19998,
+      "enclosing": "refreshShop",
+      "kind": "write",
+      "code": "target.reborn = true",
+      "classification": "Tavern offer keyword changes, not existing friendly warband"
+    },
+    {
+      "line": 20000,
+      "enclosing": "refreshShop",
+      "kind": "write",
+      "code": "target.venomous = true",
+      "classification": "Tavern offer keyword changes, not existing friendly warband"
+    },
+    {
+      "line": 23360,
+      "enclosing": "resolvePendingInteraction",
+      "kind": "computed-write",
+      "code": "nextTarget[keyword] = true",
+      "classification": "human accepted target-choice keyword grants pending; handle transactional effect"
+    },
+    {
+      "line": 27224,
+      "enclosing": "replaceEnumerableProperties",
+      "kind": "object-assign",
+      "code": "Object.assign(targetRecord, sourceRecord)",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 28513,
+      "enclosing": "resummonDeadMinionForSecret",
+      "kind": "write",
+      "code": "copy.reborn = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 28545,
+      "enclosing": "resolveFriendlyAttackedHeroSecrets",
+      "kind": "write",
+      "code": "target.divineShield = true",
+      "classification": "direct actual combat shield grant pending"
+    },
+    {
+      "line": 28903,
+      "enclosing": "gainCombatBonusKeywords",
+      "kind": "computed-write",
+      "code": "target[keyword] = true",
+      "classification": "central combat enchanting caller observed; audit all callers and direct sources"
+    },
+    {
+      "line": 28922,
+      "enclosing": "makeCombatBonusKeywordsPermanent",
+      "kind": "computed-write",
+      "code": "target[keyword] = true",
+      "classification": "retention/mirror; not automatically a fresh event"
+    },
+    {
+      "line": 29037,
+      "enclosing": "resolveCombatFriendlyHealthGainTriggers",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(liveTarget)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 29282,
+      "enclosing": "applyCombatEnchantingGain",
+      "kind": "call",
+      "code": "gainCombatBonusKeywords( target, gain.keywords ?? [], )",
+      "classification": "review semantic route; not asserted covered"
+    },
+    {
+      "line": 29287,
+      "enclosing": "applyCombatEnchantingGain",
+      "kind": "call",
+      "code": "observeCombatBonusKeywordGain(context,ownerId,target,keyword,\"combat-enchanting\",retentionMultiplier)",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 29290,
+      "enclosing": "applyCombatEnchantingGain",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 29294,
+      "enclosing": "applyCombatEnchantingGain",
+      "kind": "call",
+      "code": "observeCombatBonusKeywordGain(context,ownerId,target,\"divineShield\",\"conditional\",retentionMultiplier)",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 29568,
+      "enclosing": "applyExplicitPermanentCombatStatGain",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 29599,
+      "enclosing": "applyExplicitPermanentCombatStatGain",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(persistent)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 29750,
+      "enclosing": "applyCurrentBeetleBonus",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(minion)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 29811,
+      "enclosing": "improveBeetlesInCombat",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 30510,
+      "enclosing": "applyStartOfCombatTrinkets",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 30983,
+      "enclosing": "triggerCombatSummonTrinkets",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(summoned)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 31259,
+      "enclosing": "flushRetainedCombatEnchantments",
+      "kind": "call",
+      "code": "makeCombatBonusKeywordsPermanent( target, retained.keywords, (context.state.contentVersion === S15_V117_ROSTER_VERSION || (context.state.contentVersion === S15_V118_ROSTER_VERSION || (context.state.contentVersion === S15_V119_ROSTER_VERSION || (context.state.c",
+      "classification": "review semantic route; not asserted covered"
+    },
+    {
+      "line": 31264,
+      "enclosing": "flushRetainedCombatEnchantments",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 31295,
+      "enclosing": "combatHandMinions",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(adjusted)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 31608,
+      "enclosing": "observeTimewarpCombatSummon",
+      "kind": "write",
+      "code": "summoned.reborn = true",
+      "classification": "summon observer fresh grant candidate, verify timing"
+    },
+    {
+      "line": 31637,
+      "enclosing": "resolveTimewarpCombatStart",
+      "kind": "object-assign",
+      "code": "Object.assign(source, copy, { instanceId: originalId })",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 31764,
+      "enclosing": "applyCombatWideAttack",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 32166,
+      "enclosing": "applyCombatAuras",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(minion)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 32194,
+      "enclosing": "applyExistingAurasToSummoned",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(summoned)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 32232,
+      "enclosing": "applyNewAuraSource",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 32352,
+      "enclosing": "applyCombatSummonHeroPower",
+      "kind": "write",
+      "code": "minion.taunt = true",
+      "classification": "summon-time flag; establish creation vs subsequent grant"
+    },
+    {
+      "line": 32683,
+      "enclosing": "summonCombatMinion",
+      "kind": "write",
+      "code": "summoned.taunt = true",
+      "classification": "printed/sourced summon flag; establish creation vs subsequent grant"
+    },
+    {
+      "line": 32828,
+      "enclosing": "insertCombatMinion",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(minion)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 32865,
+      "enclosing": "summonPendingBeetles",
+      "kind": "write",
+      "code": "beetle.taunt = true",
+      "classification": "spawned Beetle Taunt; creation, not existing body by default"
+    },
+    {
+      "line": 33169,
+      "enclosing": "beginResilientExchangeReceipt",
+      "kind": "object-keyword",
+      "code": "taunt:recipient.taunt===true",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 33482,
+      "enclosing": "triggerCombatDamageObservation",
+      "kind": "computed-write",
+      "code": "counts[key] = used + 1",
+      "classification": "non-keyword dynamic counter; AST false positive"
+    },
+    {
+      "line": 33520,
+      "enclosing": "resolveCombatHandBuff",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 33585,
+      "enclosing": "dealCombatDamage",
+      "kind": "write",
+      "code": "target.divineShield = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 33604,
+      "enclosing": "dealCombatDamage",
+      "kind": "write",
+      "code": "source.venomous = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 34314,
+      "enclosing": "resolveCombatImproveUndeadArmy",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 34345,
+      "enclosing": "resolveCombatImproveUndeadArmy",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 36213,
+      "enclosing": "resolveCombatCastTavernSpellOnAdjacent",
+      "kind": "call",
+      "code": "observeCombatBonusKeywordGain(context,ownerId,target,keyword,\"invocation\",0,source.instanceId)",
+      "classification": "explicit-observed-site"
+    },
+    {
+      "line": 36216,
+      "enclosing": "resolveCombatCastTavernSpellOnAdjacent",
+      "kind": "object-keyword",
+      "code": "taunt:\"嘲讽\"",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 36216,
+      "enclosing": "resolveCombatCastTavernSpellOnAdjacent",
+      "kind": "object-keyword",
+      "code": "divineShield:\"圣盾\"",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 36216,
+      "enclosing": "resolveCombatCastTavernSpellOnAdjacent",
+      "kind": "object-keyword",
+      "code": "reborn:\"复生\"",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 36216,
+      "enclosing": "resolveCombatCastTavernSpellOnAdjacent",
+      "kind": "object-keyword",
+      "code": "windfury:\"风怒\"",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 36971,
+      "enclosing": "resolveRallyKeywordRemoval",
+      "kind": "write",
+      "code": "target.reborn = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 36975,
+      "enclosing": "resolveRallyKeywordRemoval",
+      "kind": "write",
+      "code": "target.taunt = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 36981,
+      "enclosing": "resolveRallyKeywordRemoval",
+      "kind": "write",
+      "code": "target.resilient = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 37236,
+      "enclosing": "triggerRallyOnce",
+      "kind": "write",
+      "code": "target.divineShield = true",
+      "classification": "direct shield gain and persistent mirror; count only actual fresh grant if unified"
+    },
+    {
+      "line": 37239,
+      "enclosing": "triggerRallyOnce",
+      "kind": "write",
+      "code": "persistent.divineShield = true",
+      "classification": "direct shield gain and persistent mirror; count only actual fresh grant if unified"
+    },
+    {
+      "line": 37524,
+      "enclosing": "triggerAfterAttackKills",
+      "kind": "computed-write",
+      "code": "counts[key] = 1",
+      "classification": "non-keyword dynamic counter; AST false positive"
+    },
+    {
+      "line": 38411,
+      "enclosing": "summonBeetlesFromTrinket",
+      "kind": "write",
+      "code": "beetle.taunt = true",
+      "classification": "spawned Beetle Taunt; creation, not existing body by default"
+    },
+    {
+      "line": 38484,
+      "enclosing": "dealFriendlyTrinketDamage",
+      "kind": "write",
+      "code": "target.divineShield = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 40338,
+      "enclosing": "restoreRebornWithDeathtouchApple",
+      "kind": "write",
+      "code": "reborn.reborn = true",
+      "classification": "creation/copy/merge; inspect whether existing physical body really gains"
+    },
+    {
+      "line": 40518,
+      "enclosing": "resolveCombatDeaths",
+      "kind": "write",
+      "code": "reborn.reborn = false",
+      "classification": "loss/expiry; not fresh grant"
+    },
+    {
+      "line": 40915,
+      "enclosing": "applyStartOfCombatHeroPowers",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 40922,
+      "enclosing": "applyStartOfCombatHeroPowers",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(persistentTarget)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 40979,
+      "enclosing": "applyStartOfCombatHeroPowers",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 40987,
+      "enclosing": "applyStartOfCombatHeroPowers",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(persistentTarget)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 41058,
+      "enclosing": "applyStartOfCombatHeroPowers",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 41066,
+      "enclosing": "applyStartOfCombatHeroPowers",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(persistentTarget)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 42247,
+      "enclosing": "applyEndOfTurnHeroPower",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 43157,
+      "enclosing": "beginNextRecruit",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(leftmost)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 45411,
+      "enclosing": "activateHeroPowerMutating",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 45534,
+      "enclosing": "activateHeroPowerMutating",
+      "kind": "write",
+      "code": "target.divineShield = true",
+      "classification": "transactional hero power: event only after accepted commit; shop versus board"
+    },
+    {
+      "line": 45536,
+      "enclosing": "activateHeroPowerMutating",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 45555,
+      "enclosing": "activateHeroPowerMutating",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(target)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 45852,
+      "enclosing": "activateHeroPowerMutating",
+      "kind": "call",
+      "code": "reconcileConditionalMinion(minion)",
+      "classification": "conditional; inspect actual zone, creation, and return flag"
+    },
+    {
+      "line": 46147,
+      "enclosing": "commitClonedGameState",
+      "kind": "object-assign",
+      "code": "Object.assign(currentPlayer, nextPlayer)",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    },
+    {
+      "line": 46150,
+      "enclosing": "commitClonedGameState",
+      "kind": "object-assign",
+      "code": "Object.assign(state, next)",
+      "classification": "object materialization/copy/merge; inspect semantic origin"
+    }
+  ]
+}

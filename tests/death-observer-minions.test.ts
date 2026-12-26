@@ -1,3 +1,4 @@
+import {advanceHeadlessGame,advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -995,4 +996,22 @@ test("v88 Shade handles true Recruit death, no trigger on sale, and future bough
     state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});human=humanPlayer(state);
     assert.equal(human.hand.filter(c=>c.kind==="minion").find(c=>c.instanceId==="future")?.attack,2+amount);
   }
+});
+
+test("audited Bonus Keyword grants: native combat Mummifier records two actual original Reborn gains, not persistent writeback",()=>{
+  const state=createGame(0xd3311);
+  const source=goldenMinion("BG28_309","actual-keyword-mummifier",{attack:0,health:1,taunt:true});
+  const left=definitionMinion("BG25_008","actual-keyword-left",{attack:0,health:1_000_000,reborn:false});
+  const right=definitionMinion("BG25_008","actual-keyword-right",{attack:0,health:1_000_000,reborn:false});
+  isolateCombat(state,[source,left,right],[enemyWall("actual-keyword-wall")]);
+  for(const p of state.players)p.isHuman=false;
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const observed=advanceHeadlessGameWithBonusKeywordGainDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const gains=rows.filter(r=>r.phase==="combat"&&r.seat==="player-0"&&r.origin==="combat-enchanting"&&r.keyword==="reborn");
+  assert.equal(gains.length,2);
+  assert.deepEqual(gains.map(r=>r.targetId).sort(),[left.instanceId,right.instanceId].sort());
+  assert.ok(gains.every(r=>r.originalRecipient&&!r.ghost&&r.retentionMultiplier===0));
+  assert.ok(!observed.players[0].board.find(c=>c.instanceId===left.instanceId)?.reborn);
+  assert.ok(!observed.players[0].board.find(c=>c.instanceId===right.instanceId)?.reborn);
 });

@@ -1,0 +1,18 @@
+{
+  "protocol": "audited-bonus-keyword-grants-v1",
+  "baseCommit": "1bbb2adac9281c5462be0763588ba2945eae4047",
+  "baseTree": "299fc22734dbc576f31768ad6a8237c0a4969023",
+  "poolHash": "a336ffc31a1fb23bd9a49195f8f90db2f43afdb2c0b1a8283fc0bbeb6bbe4f0b",
+  "startSeed": 102710001,
+  "seeds": 48,
+  "lateRound": 9,
+  "maxPhases": 80,
+  "baselineEngineSha256": "492b5c4dc7b0e0cb4a365458c5a487491e483bd6421f94c8a485e2e088e4908f",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "df5a9b15403b87b338e5bbd3c9e3ee2d25f31a960d0fc048eb701d77a0be9d76",
+    "lib/game/s15-bonus-keywords.ts": "df9801c247babc174659905ad4c7bc7fd27dc6acd23db9949232b16a9e043e5e",
+    "scripts/diagnose-ai-bonus-keyword-gain-v1.ts": "031748863586a367aad908225b73f0e523ed11459f3a57bcaeee9c8810afc312"
+  },
+  "scope": "Audited actual false/absent to true native grant sites only; no printed keyword on creation, no temporary promotion, no persistent writeback. Do not infer uncovered paths or activate cards. Same prior-engine phase digest and zero truncated games required.",
+  "research": "Count actual sources, physical seat-rounds, coverage, late, temporary, original/ghost and retention eligibility; no direct gameplay effect or strength claim. Any discrepancy blocks deployment. Future card event layer requires exhaustive semantic routes and dedicated rules."
+}

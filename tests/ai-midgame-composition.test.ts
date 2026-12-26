@@ -1,3 +1,4 @@
+import {advanceHeadlessGame,advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { S15_SHAMAN_ID } from "../lib/game/s15-rotation-v70.ts";
@@ -404,4 +405,23 @@ test("v70 Earthsong's AI growth value excludes the physical source",()=>{
   const ally=minion("BG35_801","body",{attack:10,health:10});
   assert.ok(aiCompositionValue(player,[old,ally])>aiCompositionValue(player,[current,ally]));
   assert.ok(aiCompositionValue(player,[current,ally])>aiCompositionValue(player,[current]));
+});
+
+test("audited Bonus Keyword grants: native bonus Blood Gem counts exactly one fresh board keyword",()=>{
+  for(const bonusKeyword of ["divineShieldForQuilboar","rebornForQuilboar"] as const){
+    const {state,player}=lateRecruit(0xac108);
+    for(const p of state.players)p.isHuman=false;
+    player.gold=0;player.bloodGemAttack=3;player.bloodGemHealth=4;
+    const shaman=minion("BG35_431","observed-keyword-shaman");
+    player.board=[shaman,minion("BG28_583","observed-roogug",{attack:20,health:20}),
+      minion("BG20_301","observed-large-quilboar",{attack:30,health:30}),
+      minion("BG26_ICC_901","observed-drakkari"),...sturdyBodies(3)];
+    player.hand=[generatedKeywordGem(bonusKeyword)];
+    const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+    const observed=advanceHeadlessGameWithBonusKeywordGainDiagnostics(state,r=>rows.push(r));
+    assert.deepEqual(observed,advanceHeadlessGame(state));
+    const keyword=bonusKeyword==="divineShieldForQuilboar"?"divineShield":"reborn";
+    const grants=rows.filter(r=>r.phase==="recruit"&&r.origin==="blood-gem");
+    assert.deepEqual(grants.map(r=>[r.keyword,r.targetId,r.temporary]),[[keyword,shaman.instanceId,false]]);
+  }
 });
