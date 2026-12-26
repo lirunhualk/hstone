@@ -7,6 +7,9 @@ import { normalizePersistedGameState } from "../lib/game/save.ts";
 import { getMinionDefinition } from "../lib/game/content.ts";
 import {
   createGame,
+  advanceHeadlessGame,
+  advanceHeadlessGameWithResilientExchangeDiagnostics,
+  type AiResilientExchangeReceipt,
   gameReducer,
   getScheduledPairings,
   scoreMinionForAi,
@@ -2613,4 +2616,68 @@ test("v99 ghost Devilish Distractor cannot write persistent Tavern buffs to elim
   assert.ok(battle.events.some(e=>e.type==="buff"&&e.actorInstanceId==="ghost-bonker"&&e.targetInstanceId==="ghost-distractor"));
   assert.deepEqual(next.players[3].board,previous);
   assert.ok(next.players.every(p=>p.tavernMinionAttackBonus===0&&p.tavernMinionHealthBonus===0));
+});
+
+function observedResilientFight(left:BoardMinionInstance[],right:BoardMinionInstance[]):AiResilientExchangeReceipt[]{
+  const state=createGame(0x1310);
+  humanPlayer(state).board=left;keepOnlyOneOpponent(state,right);
+  state.round=10;
+  for(const p of state.players){
+    p.isHuman=false;p.heroPowerId=null;p.trinketIds=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  }
+  const rows:AiResilientExchangeReceipt[]=[];
+  const observed=advanceHeadlessGameWithResilientExchangeDiagnostics(state,r=>rows.push(r));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  return rows;
+}
+test("R131 actual Resilient recipient records first odd direct hit and immediate survival, not retaliation reduction",()=>{
+  const attacker=definitionMinion("BG20_100","r131-attacker",{attack:5,health:30});
+  const dog=definitionMinion("s15-BG37_005","r131-dog",{taunt:true});
+  const rows=observedResilientFight([attacker,idleBody("r131-filler")],[dog]);
+  const direct=rows.find(r=>r.role==="defender"&&r.recipientId===dog.instanceId);
+  assert.ok(direct);
+  assert.deepEqual([direct.rawDamage,direct.scheduledDamage,direct.appliedDamage,direct.healthBefore,direct.healthAfter],
+    [5,3,3,4,1]);
+  assert.ok(direct.taunt&&direct.originalRecipient&&!direct.ghost&&!direct.poisonLethal&&!direct.shieldBlocked);
+  const active=definitionMinion("s15-BG37_005","r131-attacking-dog",{attack:9,health:4});
+  const wall=definitionMinion("BG20_100","r131-wall",{attack:5,health:30});
+  const opposite=observedResilientFight([active,idleBody("r131-other")],[wall]);
+  const back=opposite.find(r=>r.role==="retaliation"&&r.recipientId===active.instanceId);
+  assert.ok(back);
+  assert.deepEqual([back.rawDamage,back.scheduledDamage,back.appliedDamage,back.healthBefore,back.healthAfter],[5,5,5,4,-1]);
+});
+test("R131 shielded, venomous, and Cleave exchanges record distinct actual paths",()=>{
+  const venom=definitionMinion("BG20_100","r131-venom",{attack:3,health:30,venomous:true});
+  const shield=definitionMinion("s15-BG37_005","r131-shield",{taunt:true,divineShield:true});
+  const rows=observedResilientFight([venom,idleBody("r131-filler")],[shield]);
+  assert.ok(rows.some(r=>r.recipientId===shield.instanceId&&r.role==="defender"&&r.shieldBlocked&&r.appliedDamage===0));
+  assert.ok(rows.some(r=>r.recipientId===shield.instanceId&&r.role==="defender"&&r.poisonLethal&&r.appliedDamage===2&&r.healthAfter<=0));
+  const cleaver=definitionMinion("BG20_100","r131-cleave",{attack:5,health:30,cleave:true});
+  const taunt=definitionMinion("BG20_100","r131-main",{attack:1,health:20,taunt:true});
+  const adjacent=definitionMinion("s15-BG37_005","r131-adjacent",{health:20});
+  const c=observedResilientFight([cleaver,idleBody("r131-side1"),idleBody("r131-side2")],[taunt,adjacent]);
+  const side=c.find(r=>r.recipientId===adjacent.instanceId&&r.role==="cleave");
+  assert.ok(side);assert.deepEqual([side.rawDamage,side.scheduledDamage,side.appliedDamage],[5,5,5]);
+});
+
+test("R131 exchange gate counts physical initial bodies and deduplicated windows; no poison/shield/retaliation inflation",async()=>{
+  const {summarizeResilientExchange}=await import("../scripts/diagnose-ai-resilient-exchange-v1.ts");
+  const base:AiResilientExchangeReceipt={seat:"player-1",round:10,recipientId:"original",recipientDefinitionId:"s15-BG37_005",
+    sourceId:"attacker",role:"defender",rawDamage:5,scheduledDamage:3,appliedDamage:3,healthBefore:4,healthAfter:1,taunt:true,
+    shieldBefore:false,shieldBlocked:false,poisonousOrVenomous:false,poisonLethal:false,originalRecipient:true,ghost:false,position:0,livingBoardSize:1,livingTaunts:1};
+  const a={seed:1,phases:1,trajectorySha256:"controlled",allSides:1,sides:[{seat:"player-1",profile:"balanced",round:10,
+    initial:[{id:"original",definitionId:base.recipientDefinitionId,health:4,taunt:true,shield:false,position:0},
+      {id:"never-hit",definitionId:base.recipientDefinitionId,health:8,taunt:false,shield:false,position:1}],
+    receipts:[base,{...base,healthBefore:1,healthAfter:-2},
+      {...base,shieldBefore:true,shieldBlocked:true,appliedDamage:0,healthAfter:4},
+      {...base,poisonousOrVenomous:true,poisonLethal:true,healthAfter:0},
+      {...base,role:"retaliation" as const,scheduledDamage:5,appliedDamage:5,healthAfter:-1},
+      {...base,taunt:false},
+      {...base,recipientId:"generated",originalRecipient:false}]}]};
+  const r=summarizeResilientExchange([a]);
+  assert.equal(r.totals.taunt.effectiveSaved,1);assert.equal(r.totals.taunt.criticalSurvival,1);
+  assert.equal(r.totals.taunt.retaliation,1);assert.equal(r.totals.taunt.shieldBlocks,1);assert.equal(r.totals.taunt.poisonLethal,1);
+  assert.equal(r.totals.taunt.changedTaunt,1);assert.equal(r.totals.plain.bodies,1);assert.equal(r.totals.plain.effectiveSaved,0);
+  assert.equal(r.acquiredOrNonOriginal,1);assert.equal(r.gate.coverage.taunt.positiveWindows,1);assert.equal(r.gate.passed,false);
+  assert.throws(()=>summarizeResilientExchange([a,a]),/duplicate seed/);
 });

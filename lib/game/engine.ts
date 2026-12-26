@@ -33089,6 +33089,31 @@ interface CapturedFriendlyDamageDealtObserver {
   trigger: FriendlyDamageDealtTrigger;
 }
 
+/** Detached actual exchange receipt, only when the recipient had Resilient
+ * at the moment of damage. Secondary cleave and reciprocal damage are
+ * categorized explicitly; no RNG, hidden information or policy input. */
+export interface AiResilientExchangeReceipt {
+  seat:PlayerId;round:number;recipientId:string;recipientDefinitionId:string;sourceId:string;
+  role:"defender"|"retaliation"|"cleave";rawDamage:number;scheduledDamage:number;appliedDamage:number;
+  healthBefore:number;healthAfter:number;taunt:boolean;shieldBefore:boolean;shieldBlocked:boolean;
+  poisonousOrVenomous:boolean;poisonLethal:boolean;originalRecipient:boolean;ghost:boolean;
+  position:number;livingBoardSize:number;livingTaunts:number;
+}
+const aiResilientExchangeObservers=new WeakMap<GameState,(r:AiResilientExchangeReceipt)=>void>();
+function beginResilientExchangeReceipt(context:CombatContext,recipientOwner:PlayerId,source:MinionInstance,
+  recipient:MinionInstance,role:AiResilientExchangeReceipt["role"],rawDamage:number,scheduledDamage:number,
+  poisonous:boolean,appliesVenomous=true):((observation:CombatDamageObservation|null)=>void)|undefined{
+  const observe=aiResilientExchangeObservers.get(context.state);
+  if(!observe||!recipient.resilient||recipient.health<=0||rawDamage<=0)return undefined;
+  const living=context.boards[recipientOwner].filter(c=>c.health>0);
+  const before={seat:recipientOwner,round:context.state.round,recipientId:recipient.instanceId,recipientDefinitionId:recipient.definitionId,
+    sourceId:source.instanceId,role,rawDamage,scheduledDamage,healthBefore:recipient.health,taunt:recipient.taunt===true,
+    shieldBefore:recipient.divineShield===true,poisonousOrVenomous:poisonous||(appliesVenomous&&source.venomous===true),
+    originalRecipient:context.originalCombatMinionIds[recipientOwner].has(recipient.instanceId),ghost:!persistentCombatOwner(context,recipientOwner),
+    position:living.findIndex(c=>c.instanceId===recipient.instanceId),livingBoardSize:living.length,livingTaunts:living.filter(c=>c.taunt).length};
+  return observation=>observe({...before,appliedDamage:observation?.amount??0,healthAfter:recipient.health,
+    shieldBlocked:scheduledDamage>0&&!observation,poisonLethal:!!observation&&context.poisonLethalMinionIds[recipientOwner].has(recipient.instanceId)});
+}
 interface CombatDamageObservation {
   sourceOwnerId: PlayerId;
   source: MinionInstance;
@@ -37667,6 +37692,7 @@ function performAttackStrike(
   const attackerPoisonous = attacker.poisonous;
   const targetPoisonous = target.poisonous;
   const damageObservations: CombatDamageObservation[] = [];
+  const finishDefenderReceipt=beginResilientExchangeReceipt(context,enemyId,attacker,target,"defender",attackDamage,defenderDamage,attackerPoisonous);
   const targetObservation = dealCombatDamage(
     context,
     ownerId,
@@ -37677,9 +37703,11 @@ function performAttackStrike(
     attackerPoisonous,
     true,
   );
+  finishDefenderReceipt?.(targetObservation);
   if (targetObservation) {
     damageObservations.push(targetObservation);
   }
+  const finishRetaliationReceipt=beginResilientExchangeReceipt(context,ownerId,target,attacker,"retaliation",retaliationDamage,retaliationDamage,targetPoisonous);
   const attackerObservation = dealCombatDamage(
     context,
     enemyId,
@@ -37690,10 +37718,12 @@ function performAttackStrike(
     targetPoisonous,
     true,
   );
+  finishRetaliationReceipt?.(attackerObservation);
   if (attackerObservation) {
     damageObservations.push(attackerObservation);
   }
   for (const adjacent of cleaveTargets) {
+    const finishCleaveReceipt=beginResilientExchangeReceipt(context,enemyId,attacker,adjacent,"cleave",attackDamage,attackDamage,attackerPoisonous,false);
     const observation = dealCombatDamage(
       context,
       ownerId,
@@ -37705,6 +37735,7 @@ function performAttackStrike(
       true,
       false, // Cleave does not apply or consume Venomous.
     );
+    finishCleaveReceipt?.(observation);
     if (observation) {
       damageObservations.push(observation);
     }
@@ -43555,6 +43586,17 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   assertHeadlessInvariant(next,"output");
   return next;
   }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);aiFuturefinObservers.delete(next);aiBloodfinObservers.delete(next);aiBloodfinTimingObservers.delete(next);aiRitualCombatObservers.delete(next);}
+}
+
+/** Normal phase with read-only detached exchange observations, no policy change. */
+export function advanceHeadlessGameWithResilientExchangeDiagnostics(state:GameState,observe:(r:AiResilientExchangeReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  aiResilientExchangeObservers.set(next,observe);
+  try{
+    if(next.phase==="recruit")endTurn(next,(current,player)=>{runAiRecruit(current,player);finishPlayerRecruit(current,player);});
+    else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");return next;
+  }finally{aiResilientExchangeObservers.delete(next);}
 }
 
 /** Actual complete native headless phase, with only detached direct summon

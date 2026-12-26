@@ -2690,6 +2690,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102670048,
       retirementReason: "unbound-tempest-actual-elemental-play-and-stat-copy-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v143-102680001-resilient-exchange-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102680001,
+      endSeed: 102680048,
+      retirementReason: "actual-resilient-exchange-gate-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

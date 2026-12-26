@@ -1,0 +1,18 @@
+{
+  "baseCommit":"3bc12b528e5f1b8d4d25bb0d6670516fc84543bb",
+  "baseTree":"8d415d225bd4c97ed0ab59e4a85e7e75eaafacda",
+  "mode":"frostlamp-v2",
+  "roster":"battlegrounds-36.0.3-247416-s15-mix-v143",
+  "poolHash":"a336ffc31a1fb23bd9a49195f8f90db2f43afdb2c0b1a8283fc0bbeb6bbe4f0b",
+  "seedRange":[102680001,102680048],
+  "startRound":9,
+  "maxPhases":80,
+  "engineSha256":"9a50a2e6663640286540a76846abfceaea3f2bb952538ee303edfc252d0dd692",
+  "scriptSha256":"5c14b029558a51c8f366756bf2d2bee3f80a768d45c4fa6438c5482fe8095901",
+  "question":"Does original starting Resilient+Taunt realize meaningfully more local defensive health saving per initial body than plain Resilient in current natural mid/late game? Current generic score adds 0.35*health independent of Taunt, while only direct defending halves damage; no candidate optimization from existing data.",
+  "primaryPopulation":"Every original Resilient body with positive starting health in each non-ghost AI seat actual battle R9+, including bodies with zero observed exchanges. Direct receipt must originate from same physical ID and same Taunt state as starting; status changed, acquired and non-original receipts explicitly separated. Anchor excluded.",
+  "roles":"Actual direct defender, attacking recipient of retaliation, secondary Cleave; no arbitrary other effect class inferred. Raw and scheduled amounts captured at actual native exchange after Rally and before damage; exact applied amount, immediate post-hit health, shield and poison flags. No hidden future info used by policy; observer disabled normally.",
+  "metric":"For each actual direct hit with no shield block, no poisonous/venomous lethal, effective saved = max(0,min(raw,preHealth)-min(actual applied,preHealth)); critical survival = raw>=preHealth and actual immediate health>0. Per initial body normalized saved=min(1,sum effective saved/initial health); all starting bodies including no receipts. Do not interpret as full-combat counterfactual or causal strength.",
+  "gate":"Both Taunt and plain need at least 20 distinct positive-saved seat-rounds, 4 profiles, 8 independent games each. Mean normalized saved gap Taunt-plain >=0.12, positive direction in at least 4 common profiles. If gate passes only consider independent frozen role-aware scoring candidate, with actual separate seven-seat mirrored OOS promotion criteria; no threshold chosen on these seeds. If fails, no candidate or confirmation. This run cannot promote.",
+  "source":"Official 37.2 Resilient rule https://hearthstone.blizzard.com/en-us/news/24315645; actual engine scope excludes reciprocal and secondary effects. Earlier balanced-body-v7 explicitly excluded Resilient; no repeat of old positioning or narrow Macaw coverage."
+}
