@@ -1,3 +1,4 @@
+import {S15_V143_ROSTER_VERSION,S15_UNBOUND_TEMPEST_ID} from "../lib/game/s15-rotation-v143.ts";
 import {S15_V142_ROSTER_VERSION,S15_GRAVEYARD_SKULKER_ID} from "../lib/game/s15-rotation-v142.ts";
 import {S15_V141_ROSTER_VERSION,S15_SCARETAKER_ID} from "../lib/game/s15-rotation-v141.ts";
 import {S15_V140_ROSTER_VERSION,S15_THUNDERING_ABOMINATION_ID} from "../lib/game/s15-rotation-v140.ts";
@@ -620,7 +621,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V142_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V143_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -8817,4 +8818,102 @@ test("v142 full warband sacrifice resolves exactly one slot and two actual overf
   assert.equal(s.players[0].gold,4);
   assert.equal(s.players[0].board.length,7);assert.equal(skeletons139(s).length,1);
   assert.equal(abomination(s).attack,before+3+9+9);assert.equal(crawlerProgress(s),progress+1);
+});
+
+const TEMPEST_ELEMENTALS=["s15-BG34_856","s15-BG36_181","s15-BG37_015"] as const;
+function tempestFixture(copies=1):GameState{
+  let s=eligibleRotationState(S15_UNBOUND_TEMPEST_ID,S15_V143_ROSTER_VERSION);
+  const p=s.players[0];p.heroPowerId=null;p.trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_UNBOUND_TEMPEST_ID,copies);s.round=10;return s;
+}
+function tempest(s:GameState){return host136(s,S15_UNBOUND_TEMPEST_ID);}
+function tempestProgress(s:GameState){return tempest(s).effectCounters?.cardPlayedProgress??0;}
+function advanceTempestToTwo(s:GameState):GameState{
+  s=engineerAdd(s,TEMPEST_ELEMENTALS[0]);s=engineerAdd(s,TEMPEST_ELEMENTALS[1]);assert.equal(tempestProgress(s),2);return s;
+}
+test("v143 exact Unbound Tempest current print, default normal pool and isolated v142 saves",()=>{
+  const d=getMinionDefinition(S15_UNBOUND_TEMPEST_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes],
+    ["BG36_352","BG36_352_G","无羁雷暴",6,3,9,["elemental"]]);
+  const seed=tempestFixture().seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V142_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V143_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_UNBOUND_TEMPEST_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.equal(now.pool[S15_UNBOUND_TEMPEST_ID]>0,now.activeTribes.includes("elemental"));
+    assert.deepEqual(now.spellPool,old.spellPool);assert.ok(restoreSave(now));assert.ok(restoreSave(old));
+    old.pool[S15_UNBOUND_TEMPEST_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+test("v143 normal and Golden actual third Elemental play copies highest Health not Attack; does not consume donor",()=>{
+  for(const copies of [1,3]){
+    let s=tempestFixture(copies);
+    assert.equal(tempestProgress(s),0);
+    s=advanceTempestToTwo(s);
+    s=buyCopies(s,TEMPEST_ELEMENTALS[2]);assert.equal(tempestProgress(s),2);
+    // Native shop refresh gives two distinct offers; synthetic stats isolate the
+    // highest-Health ordering from Attack and demonstrate copy, not consumption.
+    s=refreshOnly(s,TEMPEST_ELEMENTALS[0],2,6);
+    const p=s.players[0],donor=p.shop[0],other=p.shop[1];
+    donor.attack=7;donor.health=30;other.attack=70;other.health=4;
+    const shop=structuredClone(p.shop),before=structuredClone(tempest(s)),pool=structuredClone(s.pool);
+    s=playMinion(s,TEMPEST_ELEMENTALS[2]);
+    assert.equal(tempestProgress(s),0);
+    assert.equal(tempest(s).attack,before.attack+(copies===3?14:7));
+    assert.equal(tempest(s).health,before.health+(copies===3?60:30));
+    assert.deepEqual(s.players[0].shop,shop);assert.deepEqual(s.pool,pool);
+    s=restoreSave(s);assert.equal(tempestProgress(s),0);assert.match(tempest(s).description,/还剩3张/);
+  }
+});
+test("v143 carries actual progress through save/recruit and ignores non-Elemental plays; empty shop resolves threshold without growth",()=>{
+  let s=tempestFixture();s=engineerAdd(s,TEMPEST_ELEMENTALS[0]);assert.equal(tempestProgress(s),1);
+  s=restoreSave(s);assert.equal(tempestProgress(s),1);assert.match(tempest(s).description,/还剩2张/);
+  s=engineerAdd(s,"BG35_801");assert.equal(tempestProgress(s),1);
+  isolateV57Fight(s);s=restoreSave(gameReducer(gameReducer(s,{type:"END_TURN"}),{type:"CONTINUE"}));
+  assert.equal(tempestProgress(s),1);
+  s=engineerAdd(s,TEMPEST_ELEMENTALS[1]);assert.equal(tempestProgress(s),2);
+  s=buyCopies(s,TEMPEST_ELEMENTALS[2]);s.players[0].shop=[];
+  const before=structuredClone(tempest(s));s=playMinion(s,TEMPEST_ELEMENTALS[2]);
+  assert.equal(tempestProgress(s),0);assert.equal(tempest(s).attack,before.attack);assert.equal(tempest(s).health,before.health);
+});
+test("v143 actual native bot plays held third Elemental to copy a visible donor, observed without drift",()=>{
+  let s=advanceTempestToTwo(tempestFixture());s=buyCopies(s,TEMPEST_ELEMENTALS[2]);
+  s=refreshOnly(s,TEMPEST_ELEMENTALS[0],1,6);
+  const p=s.players[0],donor=p.shop[0],source=tempest(s).instanceId;
+  donor.attack=9;donor.health=35;p.gold=0;p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  const hand=structuredClone(p.hand);
+  s=bankerAllBots(s);s.players[1].hand=hand;
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(s));
+  const r=rows.find(r=>r.seat==="player-1")!;
+  const a=r.tempestPulses?.find(x=>x.sourceId===source);assert.ok(a);
+  assert.equal(a.donorId,donor.instanceId);assert.deepEqual([a.attackGain,a.healthGain],[9,35]);
+  assert.equal(a.sourceAttackAfter-a.sourceAttackBefore,9);assert.equal(a.sourceHealthAfter-a.sourceHealthBefore,35);
+  assert.ok(r.afterEndTurn.board.some(c=>c.instanceId===source&&c.stats>=12+44));
+});
+test("v143 physical card-play progress validates, including invalid future values and old version injection",()=>{
+  let s=tempestFixture();s=engineerAdd(s,TEMPEST_ELEMENTALS[0]);
+  for(const bad of [-1,3,4,1.5,Infinity,"2"]){
+    const x=structuredClone(s);(tempest(x).effectCounters as Record<string,unknown>).cardPlayedProgress=bad;
+    assert.equal(normalizePersistedGameState(x),null);
+  }
+  const x=structuredClone(s);x.contentVersion=S15_V142_ROSTER_VERSION;assert.equal(normalizePersistedGameState(x),null);
+});
+test("v143 high-Health tie selects exactly one actual donor and Golden inherits native physical progress",()=>{
+  let s=advanceTempestToTwo(tempestFixture());
+  // Complete the actual triple after establishing one prior watcher.
+  s=buyCopies(s,S15_UNBOUND_TEMPEST_ID,2);
+  s=playMinion(s,S15_UNBOUND_TEMPEST_ID);
+  s.players[0].hand=s.players[0].hand.filter(c=>c.kind!=="tripleReward");
+  assert.ok(tempest(s).golden);
+  assert.equal(tempestProgress(s),2);
+  s=buyCopies(s,TEMPEST_ELEMENTALS[2]);
+  s=refreshOnly(s,TEMPEST_ELEMENTALS[0],2,6);
+  s.players[0].shop[0].attack=4;s.players[0].shop[0].health=20;
+  s.players[0].shop[1].attack=12;s.players[0].shop[1].health=20;
+  const before=structuredClone(tempest(s)),shop=structuredClone(s.players[0].shop);
+  s=playMinion(s,TEMPEST_ELEMENTALS[2]);
+  assert.equal(tempestProgress(s),0);assert.ok([8,24].includes(tempest(s).attack-before.attack));
+  assert.equal(tempest(s).health-before.health,40);assert.deepEqual(s.players[0].shop,shop);
 });

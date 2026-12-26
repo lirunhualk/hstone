@@ -640,7 +640,8 @@ export type MinionEffect =
   | MakeSelfGoldenEffect
   | BuffSelfByPlayerSpellHistoryEffect
   | ImproveTavernSpellAuraThisTurnEffect
-  | GainStatsFromSoldEffect;
+  | GainStatsFromSoldEffect
+  | { kind: "gainHighestHealthShopStats" };
 
 export interface TargetedBuffBattlecry {
   kind: "targetedBuff";

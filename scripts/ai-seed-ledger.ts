@@ -2676,6 +2676,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102650032,
       retirementReason: "graveyard-skulker-actual-destruction-and-gold-smoke-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v142-102660001-compat-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102660001,
+      endSeed: 102660003,
+      retirementReason: "unbound-tempest-previous-roster-compatibility-not-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v143-102670001-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102670001,
+      endSeed: 102670048,
+      retirementReason: "unbound-tempest-actual-elemental-play-and-stat-copy-smoke-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

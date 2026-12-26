@@ -1,0 +1,151 @@
+{
+  "build": 260747,
+  "officialCurrentPrintPatch": "https://hearthstone.blizzard.com/en-us/news/24307311",
+  "officialSeasonPreview": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "scope": "Current solo elemental Tier 6 3/9 or 6/18, every three subsequent actual Elemental minion plays while owned on board copies current highest-Health Tavern minion Attack and Health once or double. Select one uniformly among current ties using existing native deterministic RNG. No consumption, no pool changes, no assumed reroll. Empty Tavern resolves the threshold without gain. Native after-card-play excludes self, persists physical modulo progress, and native triple uses max source progress; server self-play/tie/triple corner cases not independently replay-verified.",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG36_352": {
+      "enUS": {
+        "artist": "Kevin Sidharta",
+        "attack": 3,
+        "battlegroundsPremiumDbfId": 132984,
+        "cardClass": "MAGE",
+        "cost": 0,
+        "dbfId": 132983,
+        "health": 9,
+        "id": "BG36_352",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Unbound Tempest",
+        "race": "ELEMENTAL",
+        "races": [
+          "ELEMENTAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 6,
+        "text": "[x]After you play 3 Elementals,\ngain the stats of the highest-\nHealth minion in the\nTavern. <i>(3 left!)</i>",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "artist": "Kevin Sidharta",
+        "attack": 3,
+        "battlegroundsPremiumDbfId": 132984,
+        "cardClass": "MAGE",
+        "cost": 0,
+        "dbfId": 132983,
+        "health": 9,
+        "id": "BG36_352",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "无羁雷暴",
+        "race": "ELEMENTAL",
+        "races": [
+          "ELEMENTAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 6,
+        "text": "在你使用3张元素牌后，获得酒馆中生命值最高的随从的属性值。<i>（还剩3张！）</i>",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_1": "3",
+        "TAG_SCRIPT_DATA_NUM_2": "3",
+        "TRIGGER_VISUAL": "1",
+        "HEALTH": "9",
+        "ATK": "3",
+        "CARD_SET": "1453",
+        "CLASS": "4",
+        "CARDRACE": "18",
+        "CARDTYPE": "4",
+        "BACON_TRIPLE_UPGRADE_MINION_ID": "132984",
+        "TECH_LEVEL": "6",
+        "IS_BACON_POOL_MINION": "1",
+        "BACON_SUBSET_ELEMENTALS": "1",
+        "BACON_TRIGGER_XY": "1"
+      }
+    },
+    "BG36_352_G": {
+      "enUS": {
+        "attack": 6,
+        "battlegroundsNormalDbfId": 132983,
+        "cardClass": "MAGE",
+        "cost": 0,
+        "dbfId": 132984,
+        "health": 18,
+        "id": "BG36_352_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Unbound Tempest",
+        "race": "ELEMENTAL",
+        "races": [
+          "ELEMENTAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 6,
+        "text": "[x]After you play 3 Elementals,\ngain double the stats of the\nhighest-Health minion in\nthe Tavern. <i>(3 left!)</i>",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 6,
+        "battlegroundsNormalDbfId": 132983,
+        "cardClass": "MAGE",
+        "cost": 0,
+        "dbfId": 132984,
+        "health": 18,
+        "id": "BG36_352_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "无羁雷暴",
+        "race": "ELEMENTAL",
+        "races": [
+          "ELEMENTAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 6,
+        "text": "在你使用3张元素牌后，获得酒馆中生命值最高的随从的双倍属性值。<i>（还剩3张！）</i>",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_1": "3",
+        "TAG_SCRIPT_DATA_NUM_2": "3",
+        "PREMIUM": "1",
+        "TRIGGER_VISUAL": "1",
+        "HEALTH": "18",
+        "ATK": "6",
+        "CARD_SET": "1453",
+        "CLASS": "4",
+        "CARDRACE": "18",
+        "CARDTYPE": "4",
+        "TECH_LEVEL": "6",
+        "BACON_TRIPLED_BASE_MINION_ID": "132983",
+        "1": "1",
+        "BACON_TRIGGER_XY": "1"
+      }
+    }
+  }
+}

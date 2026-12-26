@@ -1,0 +1,264 @@
+{
+  "baselineCommit": "41cca57501b76faba8b565dd3ac4bc8a664dc0a1",
+  "scope": "Static inventory of explicit true writes and conditional keyword helper sites; not a complete semantic event map. Includes creation, merging, actual gains, writebacks and duplicate assignments. Additional boolean merges and copies must be audited.",
+  "candidateCards": [
+    "BG37_887",
+    "BG37_888"
+  ],
+  "explicitSites": 50,
+  "conditionalHelperSites": 49,
+  "assignments": [
+    {
+      "line": 2306,
+      "code": "minion.venomous = true;"
+    },
+    {
+      "line": 2865,
+      "code": "if (first.resilient || second.resilient) creation.resilient = true;"
+    },
+    {
+      "line": 6485,
+      "code": "target.taunt = true;"
+    },
+    {
+      "line": 6488,
+      "code": "target.reborn = true;"
+    },
+    {
+      "line": 6491,
+      "code": "target.divineShield = true;"
+    },
+    {
+      "line": 6647,
+      "code": "target.venomous = true;"
+    },
+    {
+      "line": 8609,
+      "code": "minion.divineShield = true;"
+    },
+    {
+      "line": 10002,
+      "code": "target.taunt = true;"
+    },
+    {
+      "line": 10204,
+      "code": "source[keyword]=true;"
+    },
+    {
+      "line": 10243,
+      "code": "target[effect.keyword] = true;"
+    },
+    {
+      "line": 10595,
+      "code": "source.divineShield = true;"
+    },
+    {
+      "line": 10607,
+      "code": "candidates[targetIndex].divineShield = true;"
+    },
+    {
+      "line": 11063,
+      "code": "summoned.taunt = true;"
+    },
+    {
+      "line": 11981,
+      "code": "summoned.reborn = true;"
+    },
+    {
+      "line": 13726,
+      "code": "if (hasPermanentResilient || golden.temporaryResilient) golden.resilient = true;"
+    },
+    {
+      "line": 15105,
+      "code": "target[branch.keyword] = true;"
+    },
+    {
+      "line": 15172,
+      "code": "choice.target[choice.branch.keyword] = true;"
+    },
+    {
+      "line": 15737,
+      "code": "if (source.resilient === true) target.resilient = true;"
+    },
+    {
+      "line": 16424,
+      "code": "target.taunt=true;target.temporaryTaunt=true;reconcileConditionalMinion(target);return \"taunt\";"
+    },
+    {
+      "line": 16427,
+      "code": "target.divineShield=true;target.temporaryDivineShield=true;reconcileConditionalMinion(target);return \"divineShield\";"
+    },
+    {
+      "line": 16430,
+      "code": "target.reborn=true;target.temporaryReborn=true;return \"reborn\";"
+    },
+    {
+      "line": 16433,
+      "code": "target.windfury=true;target.temporaryWindfury=true;return \"windfury\";"
+    },
+    {
+      "line": 16454,
+      "code": "target.taunt = true;"
+    },
+    {
+      "line": 16458,
+      "code": "target.divineShield = true;"
+    },
+    {
+      "line": 16534,
+      "code": "target.taunt = true;"
+    },
+    {
+      "line": 16538,
+      "code": "target.divineShield = true;"
+    },
+    {
+      "line": 16805,
+      "code": "target.reborn = true;"
+    },
+    {
+      "line": 16957,
+      "code": "target.divineShield = true;"
+    },
+    {
+      "line": 18415,
+      "code": "minion.divineShield = true;"
+    },
+    {
+      "line": 18693,
+      "code": "target.taunt = true;"
+    },
+    {
+      "line": 19055,
+      "code": "target.taunt = true;"
+    },
+    {
+      "line": 19258,
+      "code": "target[keyword]=true;"
+    },
+    {
+      "line": 19903,
+      "code": "target.divineShield = true;"
+    },
+    {
+      "line": 19904,
+      "code": "else if (keyword === \"taunt\") target.taunt = true;"
+    },
+    {
+      "line": 19905,
+      "code": "else if (keyword === \"windfury\") target.windfury = true;"
+    },
+    {
+      "line": 19906,
+      "code": "else if (keyword === \"reborn\") target.reborn = true;"
+    },
+    {
+      "line": 19908,
+      "code": "target.venomous = true;"
+    },
+    {
+      "line": 23253,
+      "code": "nextTarget[keyword] = true;"
+    },
+    {
+      "line": 28438,
+      "code": "target.divineShield = true;"
+    },
+    {
+      "line": 28796,
+      "code": "target[keyword] = true;"
+    },
+    {
+      "line": 28815,
+      "code": "target[keyword] = true;"
+    },
+    {
+      "line": 31496,
+      "code": "if (mechanic === \"rebornSummons\" && spendTimewarpCombatTurnTrigger(context, ownerId, watcher, \"timewarpSummons\", scale)) summoned.reborn = true;"
+    },
+    {
+      "line": 32240,
+      "code": "minion.taunt = true;"
+    },
+    {
+      "line": 32571,
+      "code": "summoned.taunt = true;"
+    },
+    {
+      "line": 32753,
+      "code": "beetle.taunt = true;"
+    },
+    {
+      "line": 37098,
+      "code": "target.divineShield = true; target.temporaryDivineShield = false;"
+    },
+    {
+      "line": 37101,
+      "code": "if (persistent) { persistent.divineShield = true; persistent.temporaryDivineShield = false; }"
+    },
+    {
+      "line": 38267,
+      "code": "beetle.taunt = true;"
+    },
+    {
+      "line": 40194,
+      "code": "reborn.reborn = true;"
+    },
+    {
+      "line": 45361,
+      "code": "target.divineShield = true;"
+    }
+  ],
+  "conditionalLines": [
+    6450,
+    8589,
+    8618,
+    10005,
+    10212,
+    10443,
+    10464,
+    10497,
+    12201,
+    14507,
+    15284,
+    15974,
+    16037,
+    16125,
+    16424,
+    16427,
+    16461,
+    16541,
+    19445,
+    28930,
+    29179,
+    29456,
+    29487,
+    29638,
+    29699,
+    30398,
+    30871,
+    31152,
+    31183,
+    31652,
+    32054,
+    32082,
+    32120,
+    32716,
+    33383,
+    34177,
+    34208,
+    40771,
+    40778,
+    40835,
+    40843,
+    40914,
+    40922,
+    42103,
+    43010,
+    45238,
+    45363,
+    45382,
+    45679
+  ],
+  "decision": "Both cards deferred from ordinary pool until actual recruit and combat new-keyword event coverage, priority/retention and no duplicate writeback are verified. Do not count printed starting keywords or merely retained/copy flags as fresh gains. Separate batch implements exact high-tier Unbound Tempest with native card-play trigger."
+}

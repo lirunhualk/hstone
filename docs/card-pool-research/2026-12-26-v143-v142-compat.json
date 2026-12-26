@@ -1,0 +1,46 @@
+{
+  "priorVersion": "battlegrounds-36.0.3-247416-s15-mix-v142",
+  "priorCommit": "41cca57501b76faba8b565dd3ac4bc8a664dc0a1",
+  "before": {
+    "sha256": "87cd861b3ebd69b745815a69fe0edfdfe9587cacf4f7728192203bfa2087db51",
+    "games": [
+      {
+        "seed": 102660001,
+        "phases": 28,
+        "sha256": "10497e2b60e40a3e9b54fa8eaf29f7add799babaa3556e5d205f999bbbd5679f"
+      },
+      {
+        "seed": 102660002,
+        "phases": 34,
+        "sha256": "d055dc26d15b4a0ba4118a5bd3debaa68825ee2490cb88e122a38342ea586ea8"
+      },
+      {
+        "seed": 102660003,
+        "phases": 42,
+        "sha256": "58c81be68bef73de0d71f6c71b020f0d0db3b3fbe3732831ccbe406cf06cce03"
+      }
+    ]
+  },
+  "after": {
+    "sha256": "87cd861b3ebd69b745815a69fe0edfdfe9587cacf4f7728192203bfa2087db51",
+    "games": [
+      {
+        "seed": 102660001,
+        "phases": 28,
+        "sha256": "10497e2b60e40a3e9b54fa8eaf29f7add799babaa3556e5d205f999bbbd5679f"
+      },
+      {
+        "seed": 102660002,
+        "phases": 34,
+        "sha256": "d055dc26d15b4a0ba4118a5bd3debaa68825ee2490cb88e122a38342ea586ea8"
+      },
+      {
+        "seed": 102660003,
+        "phases": 42,
+        "sha256": "58c81be68bef73de0d71f6c71b020f0d0db3b3fbe3732831ccbe406cf06cce03"
+      }
+    ]
+  },
+  "equal": true,
+  "scope": "Three fresh prior-roster games; exact whole-state SHA after every phase, not policy promotion."
+}

@@ -1,0 +1,223 @@
+{
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v143",
+  "poolHash": "a336ffc31a1fb23bd9a49195f8f90db2f43afdb2c0b1a8283fc0bbeb6bbe4f0b",
+  "range": {
+    "startSeed": 102670001,
+    "seeds": 48
+  },
+  "completed": 48,
+  "phases": 1750,
+  "parity": 1750,
+  "elementalLobbies": 32,
+  "activeGames": 1,
+  "physicalSeats": 1,
+  "physicalSources": 1,
+  "total": {
+    "shop": 22,
+    "hand": 4,
+    "board": 53,
+    "purchases": 5,
+    "pulses": 2,
+    "nonemptyPulses": 2,
+    "emptyPulses": 0,
+    "goldenPulses": 0,
+    "latePulses": 2,
+    "directAttack": 206,
+    "directHealth": 217,
+    "sourceInitialBattle": 2,
+    "tiePulses": 0
+  },
+  "perProfile": {
+    "balanced": {
+      "shop": 4,
+      "hand": 0,
+      "board": 2,
+      "purchases": 0,
+      "pulses": 0,
+      "nonemptyPulses": 0,
+      "emptyPulses": 0,
+      "goldenPulses": 0,
+      "latePulses": 0,
+      "directAttack": 0,
+      "directHealth": 0,
+      "sourceInitialBattle": 0,
+      "tiePulses": 0
+    },
+    "magnetic": {
+      "shop": 7,
+      "hand": 4,
+      "board": 11,
+      "purchases": 1,
+      "pulses": 0,
+      "nonemptyPulses": 0,
+      "emptyPulses": 0,
+      "goldenPulses": 0,
+      "latePulses": 0,
+      "directAttack": 0,
+      "directHealth": 0,
+      "sourceInitialBattle": 0,
+      "tiePulses": 0
+    },
+    "tempo": {
+      "shop": 2,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "pulses": 0,
+      "nonemptyPulses": 0,
+      "emptyPulses": 0,
+      "goldenPulses": 0,
+      "latePulses": 0,
+      "directAttack": 0,
+      "directHealth": 0,
+      "sourceInitialBattle": 0,
+      "tiePulses": 0
+    },
+    "triple": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "pulses": 0,
+      "nonemptyPulses": 0,
+      "emptyPulses": 0,
+      "goldenPulses": 0,
+      "latePulses": 0,
+      "directAttack": 0,
+      "directHealth": 0,
+      "sourceInitialBattle": 0,
+      "tiePulses": 0
+    },
+    "powerLevel": {
+      "shop": 9,
+      "hand": 0,
+      "board": 40,
+      "purchases": 4,
+      "pulses": 2,
+      "nonemptyPulses": 2,
+      "emptyPulses": 0,
+      "goldenPulses": 0,
+      "latePulses": 2,
+      "directAttack": 206,
+      "directHealth": 217,
+      "sourceInitialBattle": 2,
+      "tiePulses": 0
+    },
+    "economy": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "pulses": 0,
+      "nonemptyPulses": 0,
+      "emptyPulses": 0,
+      "goldenPulses": 0,
+      "latePulses": 0,
+      "directAttack": 0,
+      "directHealth": 0,
+      "sourceInitialBattle": 0,
+      "tiePulses": 0
+    },
+    "deathrattle": {
+      "shop": 0,
+      "hand": 0,
+      "board": 0,
+      "purchases": 0,
+      "pulses": 0,
+      "nonemptyPulses": 0,
+      "emptyPulses": 0,
+      "goldenPulses": 0,
+      "latePulses": 0,
+      "directAttack": 0,
+      "directHealth": 0,
+      "sourceInitialBattle": 0,
+      "tiePulses": 0
+    }
+  },
+  "receipts": [
+    {
+      "seed": 102670033,
+      "seat": "player-5",
+      "round": 18,
+      "sourceId": "minion-1506",
+      "sourceGolden": false,
+      "donorId": "minion-1727",
+      "donorDefinitionId": "s15-BG35_432",
+      "donorAttack": 33,
+      "donorHealth": 32,
+      "visibleDonors": [
+        {
+          "id": "minion-1725",
+          "attack": 21,
+          "health": 18
+        },
+        {
+          "id": "minion-1727",
+          "attack": 33,
+          "health": 32
+        },
+        {
+          "id": "minion-1728",
+          "attack": 27,
+          "health": 22
+        },
+        {
+          "id": "minion-1729",
+          "attack": 28,
+          "health": 30
+        }
+      ],
+      "attackGain": 33,
+      "healthGain": 32,
+      "sourceAttackBefore": 134,
+      "sourceHealthBefore": 159,
+      "sourceAttackAfter": 167,
+      "sourceHealthAfter": 191
+    },
+    {
+      "seed": 102670033,
+      "seat": "player-5",
+      "round": 19,
+      "sourceId": "minion-1506",
+      "sourceGolden": false,
+      "donorId": "minion-1782",
+      "donorDefinitionId": "BG26_162",
+      "donorAttack": 173,
+      "donorHealth": 185,
+      "visibleDonors": [
+        {
+          "id": "minion-1778",
+          "attack": 27,
+          "health": 34
+        },
+        {
+          "id": "minion-1780",
+          "attack": 26,
+          "health": 35
+        },
+        {
+          "id": "minion-1781",
+          "attack": 23,
+          "health": 19
+        },
+        {
+          "id": "minion-1782",
+          "attack": 173,
+          "health": 185
+        },
+        {
+          "id": "minion-1783",
+          "attack": 47,
+          "health": 57
+        }
+      ],
+      "attackGain": 173,
+      "healthGain": 185,
+      "sourceAttackBefore": 175,
+      "sourceHealthBefore": 196,
+      "sourceAttackAfter": 348,
+      "sourceHealthAfter": 381
+    }
+  ],
+  "scope": "Actual native three-card-play threshold; donor chosen from actual visible highest-Health offers, direct printed stat gains, and same-round source physical card in initial combat. Multiple pulses in one game are not independent; no strength or rank claim."
+}
