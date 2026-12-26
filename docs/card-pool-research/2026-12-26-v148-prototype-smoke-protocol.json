@@ -1,0 +1,27 @@
+{
+  "protocol": "v148-prototype-builder-native-smoke-v1",
+  "baselineCommit": "22af311755baff9db83a409531fa83b50e6cdbb8",
+  "baselineEngineSha256": "5dfa26aeba8a50dc3b5c91374eba1a7110c7a1c03c35dba3c4070c04d20f4599",
+  "poolHash": "6351e17d7e50c211ff4ca02901d2b583d637980cc8e64a59ce29deb6c957cc72",
+  "range": {
+    "startSeed": 102810001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102811001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "lateRound": 9,
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "b933865d083a11c8d7dbd6d378969c7752b9c8f050ab99d37c040b81fcca5d6c",
+    "lib/game/engine.ts": "5d994d978aec890110720b8bb1dc004fe51e4abd9099d74e84f9691ea7fa957e",
+    "lib/game/save.ts": "9ea004d36aeff85b6d62bd4f3fdb9a7815d81b3081768c78d90f57adb1ad511f",
+    "lib/game/s15-rotation-v146.ts": "5ea2a006b89e7d933ebfbcbf04bf60a08da1b5055b09e55a1efbb20a75b0c7df",
+    "lib/game/s15-rotation-v147.ts": "6151e2f0b6ff8037779b4cb6781d6d52d09b6758f3f85e301afcb233ad0628b0",
+    "lib/game/s15-rotation-v148.ts": "6079f1a41579fd9cb7bba990bebc01a8644bb5e1a3161e791ce4d60fab29d248",
+    "scripts/smoke-s15-v148.ts": "fdbdbecc00264515c128052ee4eee8799569ef8217f3f2bfd642e9f2bc3d2826",
+    "tests/frostlamp-season.test.ts": "e134b779b86194d7a6a418bab3bb965a9f11db56649a9a6ba4698ce0f09e9781"
+  },
+  "scope": "Seven real AI seats, natural recruit purchases and actual combat summons from physical Builder event sources; no hidden observations fed to policy; exact v147 phase parity; permanently consume both seed intervals on launch; no retries/tuning or cross-pool promotion."
+}

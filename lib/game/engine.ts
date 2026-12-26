@@ -1,3 +1,4 @@
+import { S15_PROTOTYPE_BUILDER_ID, S15_V148_ROSTER_VERSION } from "./s15-rotation-v148.ts";
 import { S15_REEF_EXPLORER_ID } from "./s15-rotation-v147.ts";
 import { hasV146Rules, S15_MAW_CASTER_ID } from "./s15-rotation-v146.ts";
 import { hasV145Rules, S15_DECOY_CONJURER_ID } from "./s15-rotation-v145.ts";
@@ -20606,6 +20607,18 @@ function baseMinionScore(
     score+=Math.min(6,(minion.golden?2:1)*3);
   }
 
+  if(purpose==="card"&&minion.definitionId===S15_PROTOTYPE_BUILDER_ID){
+    // At most one body; with a full board the source may die before a slot frees.
+    // Only the player's own actual Automaton summon ledger and visible keywords.
+    const scale=minion.golden?2:1;
+    const prior=Math.max(0,player.astralAutomatonsSummoned??0);
+    const otherBodies=player.board.filter(c=>c.instanceId!==minion.instanceId&&c.health>0);
+    const availability=otherBodies.length<MAX_BOARD_SIZE-1?1:minion.taunt?0.15:0.45;
+    const keywordValue=S15_RANDOM_BONUS_KEYWORDS.filter(k=>minion[k]===true).length*2;
+    const ownedAutomatons=otherBodies.filter(c=>c.definitionId===S15_AUTOMATON_ID).length;
+    score+=availability*Math.min(35,(7+6*prior)*scale+keywordValue+Math.min(12,ownedAutomatons*3));
+  }
+
   if(purpose==="card"&&minion.definitionId===S15_REVERBER_DRAKE_ID&&!candidateAlreadyOwned){
     const bonus=recruitTavernSpellBuffBonus(player);
     // Only one future natural pulse; prefer keeping the enchantment on an
@@ -26235,6 +26248,7 @@ function arrangeAiBoard(
         undefined,
     );
   const isSupport = (minion: BoardMinionInstance) =>
+    minion.definitionId===S15_PROTOTYPE_BUILDER_ID ||
     Boolean(pendingSurvivalMission(minion)) ||
     (minion.definitionId === S15_CRYPT_CRAWLER_ID && effectCounter(minion, MISSION_COMPLETED_COUNTER, 0) !== 1) ||
     minionEffectSources(minion).some((component) => {
@@ -28647,6 +28661,9 @@ interface CombatContext {
     PlayerId,
     Set<string>
   >;
+  /** Space-based Builder effects start after the entire opening on both sides. */
+  openingEffectsResolved: boolean;
+  prototypeBuilderSummoned: Set<string>;
   /** Prevent a nested immediate attack from outrunning its outer death wave. */
   deathResolutionDepth: number;
   astralAutomatonsSummoned: Record<PlayerId, number>;
@@ -33129,6 +33146,31 @@ function insertCombatMinion(
   observeCombatAutomatonSummon(context, ownerId, summoned);
   if (summonReason === "reborn") observeTimewarpWarband(context, ownerId, "rebornWarband");
   return summoned;
+}
+
+/** Native post-opening and death-wave space check. Unlike a Start of Combat
+ * effect, the source must still be alive at the moment a slot becomes free. */
+function summonPrototypeBuildersWhenSpace(context:CombatContext,ownerId:PlayerId):void {
+  if(context.state.contentVersion!==S15_V148_ROSTER_VERSION||!context.openingEffectsResolved)return;
+  const board=context.boards[ownerId];
+  for(const source of [...board]){
+    if(board.length>=MAX_BOARD_SIZE)break;
+    if(source.definitionId!==S15_PROTOTYPE_BUILDER_ID||source.health<=0||
+      !board.includes(source)||context.prototypeBuilderSummoned.has(source.instanceId))continue;
+    // Mark before insert: real summon observers can cause nested effects.
+    context.prototypeBuilderSummoned.add(source.instanceId);
+    const summoned=summonCombatMinion(context,ownerId,S15_AUTOMATON_ID,board.indexOf(source)+1,source,source.golden);
+    if(!summoned){context.prototypeBuilderSummoned.delete(source.instanceId);continue;}
+    if(summoned.health<=0||!board.includes(summoned))continue;
+    const copied=S15_RANDOM_BONUS_KEYWORDS.filter(keyword=>source[keyword]===true);
+    const gained=gainCombatBonusKeywords(summoned,copied);
+    if(gained.length){
+      for(const keyword of gained)observeCombatBonusKeywordGain(context,ownerId,summoned,keyword,"prototype-builder",0,source.instanceId);
+      pushBattleEvent(context.events,{type:"buff",actorPlayerId:ownerId,actorInstanceId:source.instanceId,
+        targetPlayerId:ownerId,targetInstanceId:summoned.instanceId,minion:cloneMinion(summoned),
+        message:`${source.name}使${summoned.name}获得其额外关键词。`});
+    }
+  }
 }
 
 function summonPendingBeetles(
@@ -40712,6 +40754,7 @@ function resolveCombatDeaths(context: CombatContext): void {
         removeDead(context.boards[ownerId], ownerId),
       );
       if (deaths.length === 0) {
+        if(context.deathResolutionDepth===1)for(const ownerId of context.playerIds)summonPrototypeBuildersWhenSpace(context,ownerId);
         return;
       }
 
@@ -41992,6 +42035,8 @@ function simulateBattle(
       [playerA.id]: new Set(),
       [playerB.id]: new Set(),
     },
+    openingEffectsResolved: false,
+    prototypeBuilderSummoned: new Set(),
     deathResolutionDepth: 0,
     astralAutomatonsSummoned,
     eternalKnightsDied,
@@ -42154,6 +42199,8 @@ function simulateBattle(
   summonPendingStartOfCombatHandMinions(context, playerB.id);
   resolveInHandStartOfCombatMinions(context, playerA, false);
   resolveInHandStartOfCombatMinions(context, playerB, isGhost);
+  context.openingEffectsResolved=true;
+  for(const ownerId of context.playerIds)summonPrototypeBuildersWhenSpace(context,ownerId);
 
   let attackingPlayerId: PlayerId;
   if (boardA.length > boardB.length) {

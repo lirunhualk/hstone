@@ -1,4 +1,4 @@
-import { S15_REEF_EXPLORER_ID, S15_V147_ROSTER_VERSION } from "./s15-rotation-v147.ts";
+import { S15_REEF_EXPLORER_ID, hasV147Rules } from "./s15-rotation-v147.ts";
 import { hasV146Rules, S15_MAW_CASTER_ID } from "./s15-rotation-v146.ts";
 import { hasV145Rules, S15_DECOY_CONJURER_ID } from "./s15-rotation-v145.ts";
 import { hasV143Rules } from "./s15-rotation-v144.ts";
@@ -2722,7 +2722,7 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   // other menus or archived versions. Check the current controlled types.
   if(isRecord(pending)&&(pending.sourceDefinitionId===S15_REEF_EXPLORER_ID||
     (isRecord(pending.filter)&&pending.filter.uncontrolledTribes!==undefined))){
-    if(value.contentVersion!==S15_V147_ROSTER_VERSION||pending.kind!=="discover"||
+    if(!hasV147Rules(value.contentVersion)||pending.kind!=="discover"||
       pending.sourceDefinitionId!==S15_REEF_EXPLORER_ID||!isRecord(pending.filter)||
       !Array.isArray(value.activeTribes)||!Array.isArray(value.players))return false;
     const owner=value.players.find(p=>isRecord(p)&&p.id===pending.playerId);

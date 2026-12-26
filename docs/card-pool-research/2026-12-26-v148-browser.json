@@ -1,0 +1,29 @@
+{
+  "scope": "Actual Chromium with exported Pages artifact; native bought/played saved-game fixture; clicked End Turn, verified persisted real events and visible copy message.",
+  "results": [
+    {
+      "golden": false,
+      "sourceLabel": "原型构筑机，4 级，机械，20 攻击，20 生命，每场战斗中，一旦你有空位，召唤一个星元自动机，并使其获得本随从的额外关键词。，当前关键词：圣盾",
+      "summonId": "minion-37",
+      "summonCardId": "BG_TTN_401",
+      "summonPoolCopies": 0,
+      "copiedShield": true,
+      "actualBattleLog": "3 原型构筑机使星元自动机获得其额外关键词。",
+      "targetLabel": "星元自动机，2 级，机械，3 攻击，4 生命，在本局对战中，你每召唤过一个其他星元自动机，便拥有+4/+2（无论本随从在哪）。，当前关键词：圣盾",
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v148",
+      "pageErrors": 0
+    },
+    {
+      "golden": true,
+      "sourceLabel": "金色·原型构筑机，4 级，机械，20 攻击，20 生命，每场战斗中，一旦你有空位，召唤一个金色星元自动机，并使其获得本随从的额外关键词。，当前关键词：圣盾",
+      "summonId": "minion-41",
+      "summonCardId": "BG_TTN_401_G",
+      "summonPoolCopies": 0,
+      "copiedShield": true,
+      "actualBattleLog": "3 金色·原型构筑机使金色·星元自动机获得其额外关键词。",
+      "targetLabel": "金色·星元自动机，2 级，机械，6 攻击，8 生命，在本局对战中，你每召唤过一个其他星元自动机，便拥有+8/+4（无论本随从在哪）。，当前关键词：圣盾",
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v148",
+      "pageErrors": 0
+    }
+  ]
+}

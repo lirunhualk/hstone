@@ -1,0 +1,304 @@
+{
+  "enUS": {
+    "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "attack": 2,
+        "battlegroundsPremiumDbfId": 134548,
+        "battlegroundsRelatedCard": 108432,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 134547,
+        "health": 6,
+        "id": "BG37_018",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Prototype Builder",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "[x]Once you have space each\ncombat, summon an Ancestral\nAutomaton. Give it this\n   minion's <b><b>Bonus Keyword</b>s</b>.",
+        "type": "MINION"
+      },
+      {
+        "attack": 4,
+        "battlegroundsNormalDbfId": 134547,
+        "battlegroundsRelatedCard": 108435,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 134548,
+        "health": 12,
+        "id": "BG37_018_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Prototype Builder",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "[x]Once you have space each\ncombat, summon a Golden\nAncestral Automaton. Give it this\n   minion's <b><b>Bonus Keyword</b>s</b>.",
+        "type": "MINION"
+      },
+      {
+        "artist": "Matt Dixon",
+        "attack": 3,
+        "battlegroundsPremiumDbfId": 108435,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 108432,
+        "health": 4,
+        "id": "BG_TTN_401",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "AURA"
+        ],
+        "name": "Ancestral Automaton",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 2,
+        "text": "[x]Has +4/+2 for each other\nAncestral Automaton you've\nsummoned this game\n<i>(wherever this is)</i>.",
+        "type": "MINION"
+      },
+      {
+        "artist": "Matt Dixon",
+        "attack": 6,
+        "battlegroundsNormalDbfId": 108432,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 108435,
+        "health": 8,
+        "id": "BG_TTN_401_G",
+        "mechanics": [
+          "AURA"
+        ],
+        "name": "Ancestral Automaton",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 2,
+        "text": "[x]Has +8/+4 for each other\nAncestral Automaton you've\nsummoned this game\n<i>(wherever this is)</i>.",
+        "type": "MINION"
+      }
+    ],
+    "latestEtagMatchesFixed": true,
+    "etag": "53d7d00b5c2cdfa1c0aa42debe4d4478-2"
+  },
+  "zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "attack": 2,
+        "battlegroundsPremiumDbfId": 134548,
+        "battlegroundsRelatedCard": 108432,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 134547,
+        "health": 6,
+        "id": "BG37_018",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "原型构筑机",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "每场战斗中，一旦你有空位，召唤一个星元自动机，并使其获得本随从的<b><b>额外关键词</b></b>。",
+        "type": "MINION"
+      },
+      {
+        "attack": 4,
+        "battlegroundsNormalDbfId": 134547,
+        "battlegroundsRelatedCard": 108435,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 134548,
+        "health": 12,
+        "id": "BG37_018_G",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "原型构筑机",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "每场战斗中，一旦你有空位，召唤一个金色星元自动机，并使其获得本随从的<b><b>额外关键词</b></b>。",
+        "type": "MINION"
+      },
+      {
+        "artist": "Matt Dixon",
+        "attack": 3,
+        "battlegroundsPremiumDbfId": 108435,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 108432,
+        "health": 4,
+        "id": "BG_TTN_401",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "AURA"
+        ],
+        "name": "星元自动机",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 2,
+        "text": "在本局对战中，你每召唤过一个其他星元自动机，便拥有+4/+2<i>（无论本随从在哪）</i>。",
+        "type": "MINION"
+      },
+      {
+        "artist": "Matt Dixon",
+        "attack": 6,
+        "battlegroundsNormalDbfId": 108432,
+        "cardClass": "PALADIN",
+        "cost": 0,
+        "dbfId": 108435,
+        "health": 8,
+        "id": "BG_TTN_401_G",
+        "mechanics": [
+          "AURA"
+        ],
+        "name": "星元自动机",
+        "race": "MECHANICAL",
+        "races": [
+          "MECHANICAL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 2,
+        "text": "在本局对战中，你每召唤过一个其他星元自动机，便拥有+8/+4<i>（无论本随从在哪）</i>。",
+        "type": "MINION"
+      }
+    ],
+    "latestEtagMatchesFixed": true,
+    "etag": "2030b4fa8e3869450949ce9caf76f1eb-2"
+  },
+  "hsdata": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "entities": [
+      {
+        "id": "BG37_018",
+        "dbfId": 134547,
+        "tags": {
+          "TRIGGER_VISUAL": 1,
+          "HEALTH": 6,
+          "ATK": 2,
+          "CARD_SET": 1453,
+          "CLASS": 5,
+          "CARDRACE": 17,
+          "CARDTYPE": 4,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 134548,
+          "TECH_LEVEL": 4,
+          "IS_BACON_POOL_MINION": 1,
+          "BACON_SUBSET_MECH": 1,
+          "1": 1,
+          "BACON_EVOLUTION_CARD_ID": 108432
+        }
+      },
+      {
+        "id": "BG37_018_G",
+        "dbfId": 134548,
+        "tags": {
+          "PREMIUM": 1,
+          "TRIGGER_VISUAL": 1,
+          "HEALTH": 12,
+          "ATK": 4,
+          "CARD_SET": 1453,
+          "CLASS": 5,
+          "CARDRACE": 17,
+          "CARDTYPE": 4,
+          "TECH_LEVEL": 4,
+          "BACON_TRIPLED_BASE_MINION_ID": 134547,
+          "1": 1,
+          "BACON_EVOLUTION_CARD_ID": 108435
+        }
+      },
+      {
+        "id": "BG_TTN_401",
+        "dbfId": 108432,
+        "tags": {
+          "HEALTH": 4,
+          "ATK": 3,
+          "CARD_SET": 1453,
+          "CLASS": 5,
+          "CARDRACE": 17,
+          "CARDTYPE": 4,
+          "AURA": 1,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 108435,
+          "TECH_LEVEL": 2,
+          "IS_BACON_POOL_MINION": 1,
+          "BACON_SUBSET_MECH": 1
+        }
+      },
+      {
+        "id": "BG_TTN_401_G",
+        "dbfId": 108435,
+        "tags": {
+          "PREMIUM": 1,
+          "HEALTH": 8,
+          "ATK": 6,
+          "CARD_SET": 1453,
+          "CLASS": 5,
+          "CARDRACE": 17,
+          "CARDTYPE": 4,
+          "AURA": 1,
+          "TECH_LEVEL": 2,
+          "BACON_TRIPLED_BASE_MINION_ID": 108432
+        }
+      }
+    ]
+  },
+  "official": {
+    "balancePatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+    "china": "https://hs.blizzard.cn/news/24323167/index.html",
+    "seasonPreview": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+    "timing": "Space-sensitive effects must wait for all Start of Combat effects."
+  },
+  "art": [
+    {
+      "cardId": "BG37_018",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG37_018.webp",
+      "httpStatus": 200,
+      "dimensions": [
+        256,
+        256
+      ],
+      "sha256": "7267686eb6af55426c84c89db28bd61fca2ffc038e9c9131f5e6c2588d78ba6a",
+      "bytes": 7342
+    },
+    {
+      "cardId": "BG37_018_G",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG37_018_G.webp",
+      "httpStatus": 200,
+      "dimensions": [
+        256,
+        256
+      ],
+      "sha256": "7267686eb6af55426c84c89db28bd61fca2ffc038e9c9131f5e6c2588d78ba6a",
+      "bytes": 7342
+    }
+  ]
+}

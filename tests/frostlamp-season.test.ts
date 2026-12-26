@@ -1,3 +1,4 @@
+import { S15_V148_ROSTER_VERSION, S15_PROTOTYPE_BUILDER_ID } from "../lib/game/s15-rotation-v148.ts";
 import { S15_V147_ROSTER_VERSION, S15_REEF_EXPLORER_ID } from "../lib/game/s15-rotation-v147.ts";
 import {S15_V146_ROSTER_VERSION,S15_MAW_CASTER_ID} from "../lib/game/s15-rotation-v146.ts";
 import {S15_V145_ROSTER_VERSION,S15_DECOY_CONJURER_ID} from "../lib/game/s15-rotation-v145.ts";
@@ -626,7 +627,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V147_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V148_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -9512,8 +9513,8 @@ test("v146 AI protects a weak-bodied recurring Tavern-spell Undead engine, not o
 
 /** Real five-tribe seed, ordinary source bought through the actual shop. The
  * dual-type minion controls both Naga and Beast; a Murloc in hand is not controlled. */
-function reefFixture(copies=1,brann=false):GameState{
-  let s=createGame(0x54a00,undefined,FROSTLAMP_SEASON_ID,S15_V147_ROSTER_VERSION);
+function reefFixture(copies=1,brann=false,version:PlayableRosterVersion=S15_V147_ROSTER_VERSION):GameState{
+  let s=createGame(0x54a00,undefined,FROSTLAMP_SEASON_ID,version);
   assert.deepEqual(s.activeTribes,["beast","mech","murloc","dragon","naga"]);
   s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
   s=engineerAdd(s,"BG27_004");s=engineerAdd(s,"BG34_630");
@@ -9633,4 +9634,103 @@ test("v147 inherited v146 Maw Caster remains a legal single-sacrifice menu in ne
   s=choose136(s,victim.instanceId);
   assert.ok(!s.players[0].board.some(c=>c.instanceId===victim.instanceId));
   assert.ok(s.pendingInteraction?.kind==="discover");s=reefResolve(s);assert.equal(s.pendingInteraction,null);
+});
+
+function prototypeFixture(copies=1):GameState{
+  let s=eligibleRotationState(S15_PROTOTYPE_BUILDER_ID,S15_V148_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=refreshOnly(s,S15_PROTOTYPE_BUILDER_ID,copies,3);assert.equal(s.players[0].shop.length,0);
+  s=engineerAdd(s,S15_PROTOTYPE_BUILDER_ID,copies);
+  s=engineerAdd(s,"BG_LOE_077");
+  s.players[1].board=[s.players[0].board.pop()!];
+  prepareTravelFight(s,1,1);s.players[0].gold=0;
+  return s;
+}
+function prototypeSummons(s:GameState,sourceId:string){
+  return s.lastBattle?.events.filter(e=>e.type==="summon"&&e.actorInstanceId===sourceId&&e.minion?.definitionId===S15_AUTOMATON_ID)??[];
+}
+test("v148 Prototype Builder fixed ordinary/golden print, three mode pools, old save isolation",()=>{
+  const d=getMinionDefinition(S15_PROTOTYPE_BUILDER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes],
+    ["BG37_018","BG37_018_G","原型构筑机",4,2,6,["mech"]]);
+  const seed=prototypeFixture().seed;
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V147_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V148_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_PROTOTYPE_BUILDER_ID]);
+    assert.ok(now.pool[S15_PROTOTYPE_BUILDER_ID]>0);assert.deepEqual(now.spellPool,old.spellPool);
+    restoreSave(old);restoreSave(now);old.pool[S15_PROTOTYPE_BUILDER_ID]=1;
+    assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+test("v148 ordinary and Golden Builder produce exactly one free physical Automaton, copy all six live bonus keywords and grow existing Automaton",()=>{
+  for(const count of [1,3]){
+    let s=prototypeFixture(count);
+    s=engineerAdd(s,S15_AUTOMATON_ID);
+    const p=s.players[0],source=host136(s,S15_PROTOTYPE_BUILDER_ID),owned=host136(s,S15_AUTOMATON_ID);
+    const keys=["taunt","divineShield","reborn","resilient","venomous","windfury"] as const;
+    for(const key of keys)source[key]=true;
+    source.attack=100;source.health=100;source.stealth=true;source.poisonous=true;source.cleave=true;
+    assert.equal(source.golden,count===3);
+    const before=p.astralAutomatonsSummoned,stats=[owned.attack,owned.health],pool=s.pool[S15_AUTOMATON_ID];
+    s=gameReducer(s,{type:"END_TURN"});
+    const summoned=prototypeSummons(s,source.instanceId);assert.equal(summoned.length,1);
+    assert.equal(summoned[0].minion?.golden,count===3);assert.equal(summoned[0].minion?.poolCopies,0);
+    const copy=s.lastBattle?.events.find(e=>e.type==="buff"&&e.actorInstanceId===source.instanceId&&e.targetInstanceId===summoned[0].targetInstanceId&&keys.every(k=>e.minion?.[k]===true));
+    assert.ok(copy?.minion);assert.ok(!copy.minion.stealth&&!copy.minion.poisonous&&!copy.minion.cleave);
+    const scale=count===3?2:1;
+    assert.deepEqual([copy.minion.attack,copy.minion.health],[(3+4*before)*scale,(4+2*before)*scale]);
+    assert.equal(s.players[0].astralAutomatonsSummoned,before+1);
+    const after=host136(s,S15_AUTOMATON_ID);assert.deepEqual([after.attack,after.health],[stats[0]+4,stats[1]+2]);
+    assert.equal(s.pool[S15_AUTOMATON_ID],pool);assert.equal(s.players[0].board.length,2);restoreSave(s);
+  }
+});
+test("v148 both sides finish opening: Builder killed by opening damage does not summon; consumed shield is not copied",()=>{
+  for(const shield of [false,true]){
+    let s=prototypeFixture();
+    s=engineerAdd(s,"s15-BG36_620");
+    const p=s.players[0],source=host136(s,S15_PROTOTYPE_BUILDER_ID),boom=host136(s,"s15-BG36_620");
+    s.players[1].board=[p.board.pop()!];assert.equal(boom.definitionId,"s15-BG36_620");
+    source.health=2;source.attack=30;source.divineShield=shield;
+    prepareTravelFight(s,1,1);s=gameReducer(s,{type:"END_TURN"});
+    const events=s.lastBattle!.events,summons=prototypeSummons(s,source.instanceId);
+    assert.equal(summons.length,Number(shield));
+    if(shield){
+      const opening=events.find(e=>e.actorInstanceId===boom.instanceId&&e.targetInstanceId===source.instanceId&&e.type==="shieldBroken");
+      assert.ok(opening&&opening.index<summons[0].index);
+      assert.ok(!summons[0].minion?.divineShield);
+      assert.ok(!events.some(e=>e.actorInstanceId===source.instanceId&&e.targetInstanceId===summons[0].targetInstanceId&&e.minion?.divineShield));
+    }
+  }
+});
+test("v148 full board waits for a real death, never overflows, and consumed physical Builder cannot summon twice",()=>{
+  let s=prototypeFixture();
+  s=engineerAdd(s,"BG_LOE_077");
+  const p=s.players[0],source=host136(s,S15_PROTOTYPE_BUILDER_ID),filler=host136(s,"BG_LOE_077");
+  source.attack=1;source.health=150;filler.attack=1;filler.health=1;
+  p.board=[filler,...Array.from({length:5},(_,i)=>({...structuredClone(filler),instanceId:`v148-filler-${i}`,poolCopies:0})),source];
+  prepareTravelFight(s,5,150);s=gameReducer(s,{type:"END_TURN"});
+  const summons=prototypeSummons(s,source.instanceId);assert.equal(summons.length,1);
+  const events=s.lastBattle!.events,firstDeath=events.find(e=>e.type==="death"&&e.actorPlayerId===p.id);
+  assert.ok(firstDeath&&firstDeath.index<summons[0].index);
+  assert.equal(s.players[0].astralAutomatonsSummoned,1);
+});
+test("v148 ghost Builder may actually summon but does not mutate its eliminated owner's persistent stats",()=>{
+  const s=prototypeFixture(),source=host136(s,S15_PROTOTYPE_BUILDER_ID),ghost=s.players[3];
+  ghost.board=[{...structuredClone(source),instanceId:"v148-ghost-builder",poolCopies:0,attack:100,health:100}];
+  ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.hand=[];ghost.ghostHand=[];
+  ghost.astralAutomatonsSummoned=3;
+  for(const p of s.players.slice(0,3)){
+    p.alive=true;p.health=40;p.armor=0;p.heroPowerId=null;p.trinketIds=[];p.gold=0;p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+  }
+  s.players[2].board=[{...structuredClone(s.players[1].board[0]),instanceId:"v148-ghost-third",attack:1,health:1,poolCopies:0}];
+  const before=JSON.stringify(ghost.board),next=gameReducer(s,{type:"END_TURN"});
+  const battle=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id);assert.ok(battle);
+  assert.equal(battle.events.filter(e=>e.type==="summon"&&e.actorInstanceId==="v148-ghost-builder"&&e.minion?.definitionId===S15_AUTOMATON_ID).length,1);
+  assert.equal(next.players[3].astralAutomatonsSummoned,3);assert.equal(JSON.stringify(next.players[3].board),before);
+});
+
+test("v148 inherited Reef Explorer discover remains reloadable and legally selectable",()=>{
+  let s=reefFixture(1,false,S15_V148_ROSTER_VERSION);
+  s=restoreSave(playMinion(s,S15_REEF_EXPLORER_ID));
+  assert.ok(s.pendingInteraction?.kind==="discover");s=reefResolve(s);assert.equal(s.pendingInteraction,null);restoreSave(s);
 });

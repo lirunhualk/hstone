@@ -1,0 +1,1153 @@
+{
+  "protocol": "v148-prototype-builder-native-smoke-v1",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v148",
+    "poolHash": "6351e17d7e50c211ff4ca02901d2b583d637980cc8e64a59ce29deb6c957cc72",
+    "initialHealth": 40
+  },
+  "range": {
+    "startSeed": 102810001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102811001,
+    "seeds": 8
+  },
+  "completed": 32,
+  "phases": 1136,
+  "scopeSeatTurns": 3064,
+  "mechGames": 20,
+  "total": {
+    "purchases": 9,
+    "openingBuilders": 68,
+    "summons": 67,
+    "lateSummons": 46,
+    "goldenSummons": 18,
+    "copiedKeywordKinds": 27,
+    "afterFirstAttack": 61
+  },
+  "profiles": {
+    "balanced": {
+      "purchases": 0,
+      "openingBuilders": 29,
+      "summons": 28,
+      "lateSummons": 19,
+      "goldenSummons": 12,
+      "copiedKeywordKinds": 17,
+      "afterFirstAttack": 23
+    },
+    "magnetic": {
+      "purchases": 4,
+      "openingBuilders": 16,
+      "summons": 18,
+      "lateSummons": 13,
+      "goldenSummons": 6,
+      "copiedKeywordKinds": 10,
+      "afterFirstAttack": 18
+    },
+    "tempo": {
+      "purchases": 2,
+      "openingBuilders": 15,
+      "summons": 14,
+      "lateSummons": 9,
+      "goldenSummons": 0,
+      "copiedKeywordKinds": 0,
+      "afterFirstAttack": 13
+    },
+    "triple": {
+      "purchases": 2,
+      "openingBuilders": 5,
+      "summons": 4,
+      "lateSummons": 2,
+      "goldenSummons": 0,
+      "copiedKeywordKinds": 0,
+      "afterFirstAttack": 4
+    },
+    "powerLevel": {
+      "purchases": 0,
+      "openingBuilders": 0,
+      "summons": 0,
+      "lateSummons": 0,
+      "goldenSummons": 0,
+      "copiedKeywordKinds": 0,
+      "afterFirstAttack": 0
+    },
+    "economy": {
+      "purchases": 1,
+      "openingBuilders": 3,
+      "summons": 3,
+      "lateSummons": 3,
+      "goldenSummons": 0,
+      "copiedKeywordKinds": 0,
+      "afterFirstAttack": 3
+    },
+    "deathrattle": {
+      "purchases": 0,
+      "openingBuilders": 0,
+      "summons": 0,
+      "lateSummons": 0,
+      "goldenSummons": 0,
+      "copiedKeywordKinds": 0,
+      "afterFirstAttack": 0
+    }
+  },
+  "actualGames": 9,
+  "actualWindows": 59,
+  "trajectories": [
+    {
+      "seed": 102810001,
+      "phases": 32,
+      "sha256": "0ba1575b9e75df04b96ba42fda318c32a2661113c07fb7573c7c96b858ab0844"
+    },
+    {
+      "seed": 102810002,
+      "phases": 38,
+      "sha256": "e10c38cc82357fd78c78c2fc55e3347d5c330b363f8cca1df76b8f85cf23eff0"
+    },
+    {
+      "seed": 102810003,
+      "phases": 38,
+      "sha256": "95c5c6273fe23e3ffb10d23124acdd02dd030ea0a35ec2d37db85395109ae300"
+    },
+    {
+      "seed": 102810004,
+      "phases": 36,
+      "sha256": "317507562cfe5a17cb1b486331ad443a7d1e527e38f2ad010e5239740bb9c657"
+    },
+    {
+      "seed": 102810005,
+      "phases": 40,
+      "sha256": "c86464c9bd6301dc0b9bd37b6786219e4cec7e9072bbcc33d552931e770511e2"
+    },
+    {
+      "seed": 102810006,
+      "phases": 34,
+      "sha256": "0def2073cca8d16419c803fcd174f03c71a92346fc37b7d59266b3e1bbbb20d9"
+    },
+    {
+      "seed": 102810007,
+      "phases": 36,
+      "sha256": "7c932d9f794945df06c1cad71914c201bbafb1790ab267e9eefd5f69d8efe919"
+    },
+    {
+      "seed": 102810008,
+      "phases": 42,
+      "sha256": "8e65ca59059eacc9cc7a3e3db1225f1f7d9d5eec6081c1d07046d8c8889a78a7"
+    },
+    {
+      "seed": 102810009,
+      "phases": 32,
+      "sha256": "754fb7ccf2326c3c954f96fc2122c34c8517e6c6bf5db4e2766518f551f3d760"
+    },
+    {
+      "seed": 102810010,
+      "phases": 32,
+      "sha256": "860bacddb9b83d3380f0ff0ac8a0dd46b7ec2c4f042981a59d8b929beb7f0537"
+    },
+    {
+      "seed": 102810011,
+      "phases": 36,
+      "sha256": "caa18cc29fa10a1cf58fd648bbf72adc7a81f60bf30d46faf8e81637c29fa216"
+    },
+    {
+      "seed": 102810012,
+      "phases": 34,
+      "sha256": "f3bef62ffa2f04e88c5be68dbcc157f9f44393b2c1e89d44945899df3d51cd78"
+    },
+    {
+      "seed": 102810013,
+      "phases": 36,
+      "sha256": "eb16e534ad5e1170000198cea980b02b21a1bc57b76cae4a327690561537029e"
+    },
+    {
+      "seed": 102810014,
+      "phases": 32,
+      "sha256": "7f40498144b23c41a4991fd3ea751442cb00a8f3b7a7bd46971585ec48c0d881"
+    },
+    {
+      "seed": 102810015,
+      "phases": 46,
+      "sha256": "ae784022c02d8498a8657cb1a18dbb8c8104c1cba93ffd09b46fc1da28e39c54"
+    },
+    {
+      "seed": 102810016,
+      "phases": 30,
+      "sha256": "ec7951a75e653f0159fd1add331b43d2bec190e1997e98275377f5974e114aaa"
+    },
+    {
+      "seed": 102810017,
+      "phases": 32,
+      "sha256": "68598d52c274bc0e8450e6563dcf541cfda4fa7d03aeb87145846280c6b39bc3"
+    },
+    {
+      "seed": 102810018,
+      "phases": 34,
+      "sha256": "9000eabc06e957c012cc6abeaa691f4fc31f8623170e961eb0e296fc012751d6"
+    },
+    {
+      "seed": 102810019,
+      "phases": 36,
+      "sha256": "35d8f4ac6f59aabfe7b86868ee162cbdca955bcfcd504fb052328b9f60831bb9"
+    },
+    {
+      "seed": 102810020,
+      "phases": 34,
+      "sha256": "3349ab33b75a2650c7cf2aa0509d45897b7f3a74a85cf0237386673d09f6f112"
+    },
+    {
+      "seed": 102810021,
+      "phases": 30,
+      "sha256": "4c1fd39363fc46f664984527ca0da90c68af884fc327ed0f1074789586f22244"
+    },
+    {
+      "seed": 102810022,
+      "phases": 36,
+      "sha256": "73fe874c45b4a3430d7d1f00d61c84baeb00c33da99e949f1960a9e73087b140"
+    },
+    {
+      "seed": 102810023,
+      "phases": 32,
+      "sha256": "f9f2aee0825e959ce334a8034fb769693fd464f597ce360fcef150d79e01aeb0"
+    },
+    {
+      "seed": 102810024,
+      "phases": 36,
+      "sha256": "5e7836ee9da86e7f3918d5655fe2ed0a3060e8691a116b430f645f39a2ac3446"
+    },
+    {
+      "seed": 102810025,
+      "phases": 32,
+      "sha256": "3891f4322e490ccd1b5adddb98155b68e1a0db3667a4d3e9ff5cd8e3e742731c"
+    },
+    {
+      "seed": 102810026,
+      "phases": 40,
+      "sha256": "3c05ff03e2899ba59fbff88d66bf112a1c79a469b92ac2513dc0a6e1bb3b5771"
+    },
+    {
+      "seed": 102810027,
+      "phases": 40,
+      "sha256": "260541f29d03d3e87c640cc265a3b5b7e19edaff415a2052ce5d7c715889f285"
+    },
+    {
+      "seed": 102810028,
+      "phases": 42,
+      "sha256": "609bcff379c50357710cc4b1fd00b39542b27cf11840d7560a5b3af156907902"
+    },
+    {
+      "seed": 102810029,
+      "phases": 28,
+      "sha256": "41cbe2cc3285c598fae893089c991ed15627642cd72e20358e2756d11b8301f2"
+    },
+    {
+      "seed": 102810030,
+      "phases": 32,
+      "sha256": "2115d4f4264e4afd9cde3254333c4e3027b2cb807c499136febb86adbd53abf7"
+    },
+    {
+      "seed": 102810031,
+      "phases": 42,
+      "sha256": "01a9a9baa0851bc6e8e76eaf50fcc77b0f491757787c0f759a2cbe0908f0dbb5"
+    },
+    {
+      "seed": 102810032,
+      "phases": 36,
+      "sha256": "2d44aaec92329a17633020764d85d3f1c4cc70907cf89a62435f80d9c745674f"
+    }
+  ],
+  "receipts": [
+    {
+      "seed": 102810006,
+      "seat": "player-3",
+      "round": 10,
+      "source": "minion-909",
+      "summoned": "minion-1010",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 15,
+      "health": 10
+    },
+    {
+      "seed": 102810007,
+      "seat": "player-6",
+      "round": 15,
+      "source": "minion-1737",
+      "summoned": "minion-1814",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 59,
+      "health": 32
+    },
+    {
+      "seed": 102810007,
+      "seat": "player-6",
+      "round": 16,
+      "source": "minion-1737",
+      "summoned": "minion-1897",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 79,
+      "health": 42
+    },
+    {
+      "seed": 102810007,
+      "seat": "player-6",
+      "round": 17,
+      "source": "minion-1737",
+      "summoned": "minion-1991",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 91,
+      "health": 48
+    },
+    {
+      "seed": 102810009,
+      "seat": "player-1",
+      "round": 5,
+      "source": "minion-304",
+      "summoned": "minion-329",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": false,
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "seed": 102810009,
+      "seat": "player-1",
+      "round": 6,
+      "source": "minion-304",
+      "summoned": "minion-415",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": false,
+      "attack": 7,
+      "health": 6
+    },
+    {
+      "seed": 102810009,
+      "seat": "player-1",
+      "round": 7,
+      "source": "minion-304",
+      "summoned": "minion-525",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 11,
+      "health": 8
+    },
+    {
+      "seed": 102810009,
+      "seat": "player-1",
+      "round": 8,
+      "source": "minion-304",
+      "summoned": "minion-679",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 15,
+      "health": 10
+    },
+    {
+      "seed": 102810009,
+      "seat": "player-1",
+      "round": 9,
+      "source": "minion-304",
+      "summoned": "minion-816",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": false,
+      "attack": 19,
+      "health": 12
+    },
+    {
+      "seed": 102810009,
+      "seat": "player-1",
+      "round": 10,
+      "source": "minion-304",
+      "summoned": "minion-981",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 23,
+      "health": 14
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 4,
+      "source": "minion-274",
+      "summoned": "minion-297",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": false,
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 5,
+      "source": "minion-274",
+      "summoned": "minion-377",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": false,
+      "attack": 7,
+      "health": 6
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 6,
+      "source": "minion-274",
+      "summoned": "minion-478",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 11,
+      "health": 8
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 7,
+      "source": "minion-274",
+      "summoned": "minion-606",
+      "golden": true,
+      "keywords": [
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 30,
+      "health": 20
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 8,
+      "source": "minion-274",
+      "summoned": "minion-778",
+      "golden": true,
+      "keywords": [
+        "divineShield",
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 38,
+      "health": 24
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 9,
+      "source": "minion-274",
+      "summoned": "minion-934",
+      "golden": true,
+      "keywords": [
+        "divineShield",
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 46,
+      "health": 28
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 10,
+      "source": "minion-274",
+      "summoned": "minion-1048",
+      "golden": true,
+      "keywords": [
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 54,
+      "health": 32
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 11,
+      "source": "minion-274",
+      "summoned": "minion-1159",
+      "golden": true,
+      "keywords": [
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 62,
+      "health": 36
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 12,
+      "source": "minion-274",
+      "summoned": "minion-1282",
+      "golden": true,
+      "keywords": [
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 70,
+      "health": 40
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 13,
+      "source": "minion-274",
+      "summoned": "minion-1384",
+      "golden": true,
+      "keywords": [
+        "divineShield",
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 78,
+      "health": 44
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 14,
+      "source": "minion-274",
+      "summoned": "minion-1471",
+      "golden": true,
+      "keywords": [
+        "divineShield",
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 86,
+      "health": 48
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 15,
+      "source": "minion-274",
+      "summoned": "minion-1558",
+      "golden": true,
+      "keywords": [
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 94,
+      "health": 52
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 16,
+      "source": "minion-274",
+      "summoned": "minion-1629",
+      "golden": true,
+      "keywords": [
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 102,
+      "health": 56
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 17,
+      "source": "minion-274",
+      "summoned": "minion-1656",
+      "golden": true,
+      "keywords": [
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 110,
+      "health": 60
+    },
+    {
+      "seed": 102810011,
+      "seat": "player-1",
+      "round": 18,
+      "source": "minion-274",
+      "summoned": "minion-1679",
+      "golden": true,
+      "keywords": [
+        "divineShield",
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 118,
+      "health": 64
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 7,
+      "source": "minion-507",
+      "summoned": "minion-629",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 7,
+      "source": "minion-557",
+      "summoned": "minion-630",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 7,
+      "health": 6
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 8,
+      "source": "minion-557",
+      "summoned": "minion-833",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 11,
+      "health": 8
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 8,
+      "source": "minion-507",
+      "summoned": "minion-834",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 15,
+      "health": 10
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 9,
+      "source": "minion-557",
+      "summoned": "minion-962",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 19,
+      "health": 12
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 9,
+      "source": "minion-507",
+      "summoned": "minion-963",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 23,
+      "health": 14
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 10,
+      "source": "minion-557",
+      "summoned": "minion-1114",
+      "golden": false,
+      "keywords": [
+        "reborn"
+      ],
+      "afterFirstAttack": true,
+      "attack": 27,
+      "health": 16
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 10,
+      "source": "minion-507",
+      "summoned": "minion-1115",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 31,
+      "health": 18
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 10,
+      "source": "minion-1118",
+      "summoned": "minion-1119",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 39,
+      "health": 22
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 11,
+      "source": "minion-1202",
+      "summoned": "minion-1288",
+      "golden": true,
+      "keywords": [
+        "reborn"
+      ],
+      "afterFirstAttack": true,
+      "attack": 86,
+      "health": 48
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 11,
+      "source": "minion-1290",
+      "summoned": "minion-1291",
+      "golden": true,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 102,
+      "health": 56
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 12,
+      "source": "minion-1202",
+      "summoned": "minion-1421",
+      "golden": true,
+      "keywords": [
+        "reborn",
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 110,
+      "health": 60
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 12,
+      "source": "minion-1424",
+      "summoned": "minion-1425",
+      "golden": true,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 118,
+      "health": 64
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 13,
+      "source": "minion-1202",
+      "summoned": "minion-1544",
+      "golden": true,
+      "keywords": [
+        "reborn",
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 134,
+      "health": 72
+    },
+    {
+      "seed": 102810016,
+      "seat": "player-2",
+      "round": 13,
+      "source": "minion-1545",
+      "summoned": "minion-1546",
+      "golden": true,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 142,
+      "health": 76
+    },
+    {
+      "seed": 102810019,
+      "seat": "player-4",
+      "round": 7,
+      "source": "minion-389",
+      "summoned": "minion-440",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "seed": 102810019,
+      "seat": "player-4",
+      "round": 8,
+      "source": "minion-389",
+      "summoned": "minion-580",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 7,
+      "health": 6
+    },
+    {
+      "seed": 102810019,
+      "seat": "player-4",
+      "round": 9,
+      "source": "minion-389",
+      "summoned": "minion-728",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 11,
+      "health": 8
+    },
+    {
+      "seed": 102810019,
+      "seat": "player-4",
+      "round": 10,
+      "source": "minion-389",
+      "summoned": "minion-847",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 15,
+      "health": 10
+    },
+    {
+      "seed": 102810021,
+      "seat": "player-2",
+      "round": 8,
+      "source": "minion-623",
+      "summoned": "minion-675",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "seed": 102810021,
+      "seat": "player-3",
+      "round": 8,
+      "source": "minion-526",
+      "summoned": "minion-685",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "seed": 102810021,
+      "seat": "player-3",
+      "round": 9,
+      "source": "minion-526",
+      "summoned": "minion-805",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 7,
+      "health": 6
+    },
+    {
+      "seed": 102810021,
+      "seat": "player-2",
+      "round": 9,
+      "source": "minion-623",
+      "summoned": "minion-842",
+      "golden": false,
+      "keywords": [
+        "divineShield",
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 7,
+      "health": 6
+    },
+    {
+      "seed": 102810021,
+      "seat": "player-3",
+      "round": 10,
+      "source": "minion-526",
+      "summoned": "minion-946",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 11,
+      "health": 8
+    },
+    {
+      "seed": 102810021,
+      "seat": "player-2",
+      "round": 11,
+      "source": "minion-623",
+      "summoned": "minion-1070",
+      "golden": false,
+      "keywords": [
+        "divineShield",
+        "taunt"
+      ],
+      "afterFirstAttack": true,
+      "attack": 11,
+      "health": 8
+    },
+    {
+      "seed": 102810027,
+      "seat": "player-3",
+      "round": 11,
+      "source": "minion-999",
+      "summoned": "minion-1025",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 51,
+      "health": 28
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-3",
+      "round": 5,
+      "source": "minion-352",
+      "summoned": "minion-367",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": false,
+      "attack": 5,
+      "health": 4
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-3",
+      "round": 6,
+      "source": "minion-352",
+      "summoned": "minion-471",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 13,
+      "health": 8
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-3",
+      "round": 7,
+      "source": "minion-352",
+      "summoned": "minion-574",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 21,
+      "health": 12
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-3",
+      "round": 8,
+      "source": "minion-352",
+      "summoned": "minion-707",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 29,
+      "health": 16
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-3",
+      "round": 9,
+      "source": "minion-352",
+      "summoned": "minion-845",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 37,
+      "health": 20
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-1",
+      "round": 9,
+      "source": "minion-710",
+      "summoned": "minion-856",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 19,
+      "health": 12
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-3",
+      "round": 10,
+      "source": "minion-352",
+      "summoned": "minion-953",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 45,
+      "health": 24
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-1",
+      "round": 10,
+      "source": "minion-710",
+      "summoned": "minion-954",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 27,
+      "health": 16
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-3",
+      "round": 11,
+      "source": "minion-352",
+      "summoned": "minion-1056",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 53,
+      "health": 28
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-1",
+      "round": 11,
+      "source": "minion-710",
+      "summoned": "minion-1074",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 31,
+      "health": 18
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-3",
+      "round": 12,
+      "source": "minion-352",
+      "summoned": "minion-1136",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 61,
+      "health": 32
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-1",
+      "round": 12,
+      "source": "minion-710",
+      "summoned": "minion-1140",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 35,
+      "health": 20
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-3",
+      "round": 13,
+      "source": "minion-352",
+      "summoned": "minion-1235",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 77,
+      "health": 40
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-1",
+      "round": 13,
+      "source": "minion-710",
+      "summoned": "minion-1244",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 39,
+      "health": 22
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-1",
+      "round": 14,
+      "source": "minion-710",
+      "summoned": "minion-1348",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 43,
+      "health": 24
+    },
+    {
+      "seed": 102810030,
+      "seat": "player-1",
+      "round": 15,
+      "source": "minion-710",
+      "summoned": "minion-1436",
+      "golden": false,
+      "keywords": [],
+      "afterFirstAttack": true,
+      "attack": 47,
+      "health": 26
+    }
+  ],
+  "compatibility": [
+    {
+      "seed": 102811001,
+      "phases": 36,
+      "sha256": "d70dd2072af56f7fd9af4a5f490b5167e8f9310e46ebc11fd9250d6591c2e180"
+    },
+    {
+      "seed": 102811002,
+      "phases": 38,
+      "sha256": "a59e3ed12ac2a98e00877172d24a739be340b722e78d881bce1877402ccb4b66"
+    },
+    {
+      "seed": 102811003,
+      "phases": 38,
+      "sha256": "f1a8cd7b1ec96c804324419d0fe27bfc2098227018e2804236991437e06c61ce"
+    },
+    {
+      "seed": 102811004,
+      "phases": 34,
+      "sha256": "964541bc02ca1a615932f7fe528aaeba90867a06c8950c90d22828de3f8efc04"
+    },
+    {
+      "seed": 102811005,
+      "phases": 34,
+      "sha256": "ec5a3b53136c59626ba3c9c36556de6e448e9992d306421441e8edc68f1cefb5"
+    },
+    {
+      "seed": 102811006,
+      "phases": 44,
+      "sha256": "7e0197087919f43467ffc4291ee7ef7f0ee58e1013bfe8de561e288f1b9335a4"
+    },
+    {
+      "seed": 102811007,
+      "phases": 40,
+      "sha256": "0a6fa3a8bfbfe9578443b0ab65524d0210b0d5fa30a883c338f5491c6db6139d"
+    },
+    {
+      "seed": 102811008,
+      "phases": 32,
+      "sha256": "f20ff2dafe4e4a223c737ac7db447084dc47e28a92cf585d152d9d607f9fe37a"
+    }
+  ]
+}
