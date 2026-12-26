@@ -1,3 +1,4 @@
+import {S15_V138_ROSTER_VERSION,S15_TEMPLE_KEEPER_ID} from "../lib/game/s15-rotation-v138.ts";
 import {S15_V137_ROSTER_VERSION,S15_CROOKED_BANKER_ID} from "../lib/game/s15-rotation-v137.ts";
 import {S15_V136_ROSTER_VERSION,S15_REVERBER_DRAKE_ID} from "../lib/game/s15-rotation-v136.ts";
 import {S15_V135_ROSTER_VERSION,S15_EFFICIENT_ENGINEER_ID} from "../lib/game/s15-rotation-v135.ts";
@@ -614,7 +615,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V137_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V138_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -8188,4 +8189,115 @@ test("v137 Banker cannot overflow a valid saved offer reduction",()=>{
   assert.ok(restoreSave(state));state=bankerCast(state);
   assert.equal(state.players[0].shop[0].shopGoldPriceReduction,Number.MAX_SAFE_INTEGER);
   assert.equal(getMinionPurchaseQuote(state,state.players[0].id,0)?.cost,0);assert.ok(restoreSave(state));
+});
+
+function templeFixture(copies=1,other=true):GameState{
+  let state=createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V138_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=playMinion(buyCopies(state,S15_TEMPLE_KEEPER_ID,copies),S15_TEMPLE_KEEPER_ID);
+  if(other) state=playMinion(buyCopies(state,"BG35_801"),"BG35_801");
+  const p=state.players[0];p.gold=0;p.hand=p.hand.filter(c=>c.kind!=="tripleReward");p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;state.round=8;
+  return state;
+}
+function templeSource(state:GameState){return state.players[0].board.find(c=>c.definitionId===S15_TEMPLE_KEEPER_ID)!;}
+function templeTarget(state:GameState){return state.players[0].board.find(c=>c.definitionId==="BG35_801")!;}
+function templeActivate(state:GameState,target=templeTarget(state).instanceId){return gameReducer(state,{type:"ACTIVATE_MINION",sourceInstanceId:templeSource(state).instanceId,targetInstanceId:target});}
+function temporaryCount(card:ReturnType<typeof templeTarget>){return V117_KEYWORDS.filter(([,marker])=>card[marker]===true).length;}
+test("v138 Temple Keeper exact normal/golden print, new neutral pool entrant and prior roster isolation",()=>{
+  const d=getMinionDefinition(S15_TEMPLE_KEEPER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.activate],
+    ["BG37_312","BG37_312_G","神殿守卫",5,6,8,[],{kind:"grantTemporaryBonusKeywords",cost:0}]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(1,undefined,season,S15_V137_ROSTER_VERSION),now=createGame(1,undefined,season,S15_V138_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_TEMPLE_KEEPER_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);assert.ok(now.pool[S15_TEMPLE_KEEPER_ID]>0);
+    assert.ok(restoreSave(now));assert.ok(restoreSave(old));
+    old.pool[S15_TEMPLE_KEEPER_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+test("v138 normal and Golden Temple activate for zero Gold and grant two/four distinct temporary missing keywords",()=>{
+  for(const copies of [1,3]){
+    let state=templeFixture(copies),p=state.players[0];const target=templeTarget(state);
+    for(const [key,marker] of V117_KEYWORDS){target[key]=false;delete target[marker];}
+    target.divineShield=true;
+    const q=getMinionActivationQuote(state,p.id,templeSource(state).instanceId);
+    assert.deepEqual(q,{cost:0,affordable:true,usable:true,usedThisTurn:false,targetInstanceIds:[target.instanceId]});
+    const spent=p.goldSpentThisTurn;
+    assert.equal(templeActivate(state,templeSource(state).instanceId),state);
+    assert.equal(templeActivate(state,"wrong"),state);
+    const result=templeActivate(state);
+    assert.deepEqual(templeActivate(state),result);
+    state=restoreSave(result);p=state.players[0];
+    assert.equal(p.gold,0);assert.equal(p.goldSpentThisTurn,spent);
+    assert.equal(temporaryCount(templeSource(state)),0);
+    assert.equal(temporaryCount(templeTarget(state)),copies===3?4:2);
+    assert.equal(templeTarget(state).divineShield,true);
+    assert.notEqual(templeTarget(state).temporaryDivineShield,true);
+    assert.equal(templeActivate(state),state);
+  }
+});
+test("v138 Temple on missing-only pool caps grants, never removes a permanent keyword, expires next turn and refreshes",()=>{
+  let state=templeFixture(3),target=templeTarget(state);
+  for(const [key,marker] of V117_KEYWORDS){target[key]=key!=="resilient";delete target[marker];}
+  state=templeActivate(state);target=templeTarget(state);
+  assert.equal(target.temporaryResilient,true);assert.equal(temporaryCount(target),1);
+  state=playMinion(buyCopies(state,"BG35_801"),"BG35_801");
+  const human=state.players[0],enemy=state.players[1];enemy.board=[human.board.pop()!];
+  prepareTravelFight(state,1,1);human.gold=0;
+  state=gameReducer(state,{type:"END_TURN"});
+  assert.equal(templeTarget(state).temporaryResilient,true);
+  state=restoreSave(gameReducer(state,{type:"CONTINUE"}));
+  assert.notEqual(templeTarget(state).resilient,true);
+  assert.equal(temporaryCount(templeTarget(state)),0);
+  for(const [key] of V117_KEYWORDS)if(key!=="resilient")assert.equal(templeTarget(state)[key],true);
+  assert.equal(getMinionActivationQuote(state,state.players[0].id,templeSource(state).instanceId)?.usedThisTurn,false);
+});
+test("v138 single Temple has no target; two Temples use independent physical counters",()=>{
+  let state=templeFixture(1,false);const source=templeSource(state);
+  assert.equal(getMinionActivationQuote(state,state.players[0].id,source.instanceId)?.usable,false);
+  assert.equal(templeActivate(state,source.instanceId),state);
+  state=playMinion(buyCopies(state,S15_TEMPLE_KEEPER_ID),S15_TEMPLE_KEEPER_ID);
+  const [a,b]=state.players[0].board.map(c=>c.instanceId);
+  state=templeActivate(state,b);
+  state=gameReducer(state,{type:"ACTIVATE_MINION",sourceInstanceId:b,targetInstanceId:a});
+  assert.ok(state.players[0].board.every(c=>temporaryCount(c)===2));
+  assert.ok(restoreSave(state));
+});
+test("v138 native AI uses zero-cost Temple after spending available Gold; training exposes opaque legal target",()=>{
+  let state=templeFixture();
+  const target=templeTarget(state).instanceId;
+  state=bankerAllBots(state);
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const result=advanceHeadlessGameWithRecruitFlowDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(result,advanceHeadlessGame(state));
+  const row=rows.find(r=>r.seat==="player-1")!;
+  const activation=row.activations?.find(r=>r.sourceDefinitionId===S15_TEMPLE_KEEPER_ID);
+  assert.equal(activation?.goldCost,0);assert.equal(activation?.targetId,target);
+  assert.equal(row.goldSpend.activation,undefined);
+  const env=AiTrainingEnvironment.fromHeadlessState(state,1);
+  const action=env.legalActions().find(a=>a.type==="ACTIVATE_MINION")!;
+  assert.ok(action);assert.deepEqual(action.source,{zone:"board",index:0});assert.deepEqual(action.cost,{currency:"gold",amount:0});
+  assert.doesNotMatch(JSON.stringify(action),/sourceInstanceId|targetInstanceId|player-|rngState|spellPool/);
+  const stepped=env.step(action.token);assert.equal(stepped.accepted,true);assert.equal(stepped.observation.own.gold,0);
+  assert.ok(!stepped.legalActions.some(a=>a.type==="ACTIVATE_MINION"));
+});
+
+test("v138 Temple temporary keywords count in the actual Wave Watcher end-of-turn growth",()=>{
+  let state=eligibleRotationState("s15-BG37_883",S15_V138_ROSTER_VERSION);
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state=playMinion(buyCopies(state,S15_TEMPLE_KEEPER_ID),S15_TEMPLE_KEEPER_ID);
+  state=playMinion(buyCopies(state,"s15-BG37_883"),"s15-BG37_883");
+  state=playMinion(buyCopies(state,"BG35_801"),"BG35_801");
+  let p=state.players[0];const enemy=state.players[1];enemy.board=[p.board.pop()!];
+  prepareTravelFight(state,1,1);p.gold=0;
+  const watcher=p.board.find(c=>c.definitionId==="s15-BG37_883")!;
+  for(const c of p.board)for(const [key,marker] of V117_KEYWORDS){c[key]=false;delete c[marker];}
+  state=templeActivate(state,watcher.instanceId);p=state.players[0];
+  const after=p.board.find(c=>c.instanceId===watcher.instanceId)!;
+  assert.equal(temporaryCount(after),2);
+  const stats=[after.attack,after.health];
+  state=gameReducer(state,{type:"END_TURN"});
+  const resolved=state.players[0].board.find(c=>c.instanceId===watcher.instanceId)!;
+  assert.deepEqual([resolved.attack,resolved.health],[stats[0]+12,stats[1]+9]);
 });

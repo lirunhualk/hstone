@@ -1,0 +1,177 @@
+{
+  "build": 260747,
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "officialPreview": "https://hearthstone.blizzard.com/en-us/news/24316976",
+  "officialChinesePreview": "https://hs.blizzard.cn/news/24316976/index.html",
+  "scope": "Current ordinary solo neutral. Patch 37.2.2 increased from Tier 4 3/5 to Tier 5 6/8. Activate (0), other living warband minion, two/four random distinct missing Bonus Keywords until next recruit. Target/missing-keyword behavior follows existing S15 mixed-mode recruit targeting and temporary-keyword rules. No server replay of exotic target/keyword interactions. Reef Explorer deferred: its All/dual-type Discover edge cases were not established by primary sources. No art binaries committed.",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG37_312": {
+      "enUS": {
+        "attack": 6,
+        "battlegroundsPremiumDbfId": 136054,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 136053,
+        "health": 8,
+        "id": "BG37_312",
+        "isBattlegroundsPoolMinion": true,
+        "name": "Temple Keeper",
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "Give Bonus Keywords until next turn.",
+        "techLevel": 5,
+        "text": "[x]<b>Activate (0):</b> Give\nanother minion 2 random\n<b><b>Bonus Keyword</b>s</b> until\nnext turn.",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 6,
+        "battlegroundsPremiumDbfId": 136054,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 136053,
+        "health": 8,
+        "id": "BG37_312",
+        "isBattlegroundsPoolMinion": true,
+        "name": "神殿守卫",
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "直到下回合，获得额外关键词。",
+        "techLevel": 5,
+        "text": "<b>发动（0）：</b>直到下回合，使另一个随从获得2个随机<b><b>额外关键词</b></b>。",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_2": "2",
+        "HEALTH": "8",
+        "ATK": "6",
+        "CARD_SET": "1453",
+        "CLASS": "12",
+        "CARDTYPE": "4",
+        "BACON_TRIPLE_UPGRADE_MINION_ID": "136054",
+        "TECH_LEVEL": "5",
+        "IS_BACON_POOL_MINION": "1",
+        "1": "1",
+        "INTERACTABLE_OBJECT": "1",
+        "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE": "2"
+      },
+      "art": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG37_312.webp",
+          "httpStatus": 200,
+          "bytes": 15458,
+          "sha256": "98017e0ecb09f678ce842ef30db0299f8a957b08c8d98f93c863e40276e6d44e",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG37_312.webp",
+          "httpStatus": 200,
+          "bytes": 47370,
+          "sha256": "6ce77f61ddc62e4592379ffaae2ef057ef873bad26925e016e371f46e53fa5de",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    "BG37_312_G": {
+      "enUS": {
+        "attack": 12,
+        "battlegroundsNormalDbfId": 136053,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 136054,
+        "health": 16,
+        "id": "BG37_312_G",
+        "name": "Temple Keeper",
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "Give Bonus Keywords until next turn.",
+        "techLevel": 5,
+        "text": "[x]<b>Activate (0):</b> Give\nanother minion 4 random\n<b><b>Bonus Keyword</b>s</b> until\nnext turn.",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 12,
+        "battlegroundsNormalDbfId": 136053,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 136054,
+        "health": 16,
+        "id": "BG37_312_G",
+        "name": "神殿守卫",
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "直到下回合，获得额外关键词。",
+        "techLevel": 5,
+        "text": "<b>发动（0）：</b>直到下回合，使另一个随从获得4个随机<b><b>额外关键词</b></b>。",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_2": "4",
+        "PREMIUM": "1",
+        "HEALTH": "16",
+        "ATK": "12",
+        "CARD_SET": "1453",
+        "CLASS": "12",
+        "CARDTYPE": "4",
+        "TECH_LEVEL": "5",
+        "BACON_TRIPLED_BASE_MINION_ID": "136053",
+        "1": "1",
+        "INTERACTABLE_OBJECT": "1",
+        "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE": "2"
+      },
+      "art": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG37_312_G.webp",
+          "httpStatus": 200,
+          "bytes": 15458,
+          "sha256": "98017e0ecb09f678ce842ef30db0299f8a957b08c8d98f93c863e40276e6d44e",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG37_312_G.webp",
+          "httpStatus": 200,
+          "bytes": 47370,
+          "sha256": "6ce77f61ddc62e4592379ffaae2ef057ef873bad26925e016e371f46e53fa5de",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  }
+}

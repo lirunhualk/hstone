@@ -1319,7 +1319,8 @@ export interface MinionDefinition {
   /** Paid once per recruit turn unless the card itself explicitly refreshes. */
   activate?: { kind: "castDragonstorm"; cost: number; refreshAfterPlayedTribe?: Tribe }
     | { kind: "triggerEndOfTurn"; cost: number; refreshAfterPlayedTribe?: never }
-    | { kind: "discountCurrentTavern"; cost:number; refreshAfterPlayedTribe?:never };
+    | { kind: "discountCurrentTavern"; cost:number; refreshAfterPlayedTribe?:never }
+    | { kind: "grantTemporaryBonusKeywords"; cost:0; refreshAfterPlayedTribe?:never };
   battlecry?: readonly MinionEffect[];
   interactiveBattlecry?: InteractiveBattlecry;
   deathrattle?: readonly MinionEffect[];

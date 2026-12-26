@@ -1,0 +1,109 @@
+{
+  "browser": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 0,
+      "temporary_keywords": [
+        "temporaryReborn",
+        "temporaryResilient"
+      ],
+      "other_target_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 0,
+      "temporary_keywords": [
+        "temporaryReborn",
+        "temporaryResilient"
+      ],
+      "other_target_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    }
+  ],
+  "browser-banker-regression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "activation_gold": 1,
+      "minion_price_before_after": [
+        3,
+        2
+      ],
+      "spell_price_before_after": [
+        2,
+        1
+      ],
+      "gold_after_both_purchases": 6,
+      "same_physical_offers": true,
+      "reload_disabled": true,
+      "purchased_offer_fields_cleared": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "activation_gold": 1,
+      "minion_price_before_after": [
+        3,
+        2
+      ],
+      "spell_price_before_after": [
+        2,
+        1
+      ],
+      "gold_after_both_purchases": 6,
+      "same_physical_offers": true,
+      "reload_disabled": true,
+      "purchased_offer_fields_cleared": true,
+      "page_errors": []
+    }
+  ],
+  "browser-engineer-regression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 9,
+      "real_generated_id": "BG34_634t",
+      "other_target_credit_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "legal_targets": 2,
+      "selected": "暮光截击飞龙",
+      "gold_after": 9,
+      "real_generated_id": "BG34_634t",
+      "other_target_credit_unchanged": true,
+      "reload_disabled": true,
+      "page_errors": []
+    }
+  ],
+  "chromium": "158.0.8127.0",
+  "basePath": "/hstone",
+  "scope": "Synthetic local native static-browser fixture; CDN art GET checked separately; no actual Surface FPS measurement."
+}
