@@ -2991,6 +2991,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102940064,
       retirementReason: "frozen-natural-squirky-full-board-replacement-diagnostic-no-policy-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v157-102950001-squirky-conditional-v1-envelope-consumed",
+      disposition: "consumed",
+      startSeed: 102950001,
+      endSeed: 102960000,
+      retirementReason: "frozen-initial-public-tribe-conditional-envelope-48-outcome-games-no-policy-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
