@@ -1,0 +1,243 @@
+{
+  "build": 260747,
+  "official36_6_3": "https://hearthstone.blizzard.com/en-us/news/24303864/3663-patch-notes",
+  "official37_2": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "official37_2_2": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "scope": {
+    "BG32_324": "explicit 37.2 removal",
+    "BG34_683": "explicit 36.6.3 removal",
+    "BG34_682": "not named in 37.2 removal list; absent pool tag in build 260747 EN/zh and pinned XML; contrast active ordinary controls. No inference of exact removal date. Historical registry retained."
+  },
+  "fixedData": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG32_324",
+          "dbfId": 120104,
+          "name": "Drustfallen Butcher",
+          "techLevel": 5,
+          "attack": 2,
+          "health": 7,
+          "text": "<b>Avenge (4):</b> Get a Butchering.",
+          "battlegroundsRelatedCard": 110412,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG32_324_G",
+          "dbfId": 120105,
+          "name": "Drustfallen Butcher",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 14,
+          "text": "<b>Avenge (4):</b> Get 2 Butcherings.",
+          "battlegroundsRelatedCard": 110412,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG34_682",
+          "dbfId": 126667,
+          "name": "Razorfen Flapper",
+          "techLevel": 4,
+          "attack": 5,
+          "health": 3,
+          "text": "<b>Battlecry and Deathrattle:</b> Get a Blood Gem Barrage.",
+          "battlegroundsRelatedCard": 126676,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG34_682_G",
+          "dbfId": 126668,
+          "name": "Razorfen Flapper",
+          "techLevel": 4,
+          "attack": 10,
+          "health": 6,
+          "text": "<b>Battlecry and Deathrattle:</b> Get 2 Blood Gem Barrages.",
+          "battlegroundsRelatedCard": 126676,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG34_683",
+          "dbfId": 126669,
+          "name": "Briarback Drummer",
+          "techLevel": 3,
+          "attack": 5,
+          "health": 3,
+          "text": "<b>Battlecry:</b> Get a Blood Gem Barrage.",
+          "battlegroundsRelatedCard": 126676,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG34_683_G",
+          "dbfId": 126670,
+          "name": "Briarback Drummer",
+          "techLevel": 3,
+          "attack": 10,
+          "health": 6,
+          "text": "<b>Battlecry:</b> Get 2 Blood Gem Barrages.",
+          "battlegroundsRelatedCard": 126676,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG37_016",
+          "dbfId": 134543,
+          "name": "Effusive Dancer",
+          "techLevel": 4,
+          "attack": 4,
+          "health": 4,
+          "text": "<b>Battlecry and Deathrattle:</b> Get a random <b>Elemental Invocation</b>.",
+          "isBattlegroundsPoolMinion": true
+        },
+        {
+          "id": "BG37_876",
+          "dbfId": 135914,
+          "name": "Shackled Shade",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 8,
+          "text": "[x]Whenever a friendly\n<b>Deathrattle</b> minion dies, your\nUndead have +3 Attack this\n       game <i>(wherever they are)</i>.   ",
+          "isBattlegroundsPoolMinion": true
+        }
+      ]
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG32_324",
+          "dbfId": 120104,
+          "name": "德鲁斯特堕落屠夫",
+          "techLevel": 5,
+          "attack": 2,
+          "health": 7,
+          "text": "<b>复仇（4）：</b>获取一张宰割。",
+          "battlegroundsRelatedCard": 110412,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG32_324_G",
+          "dbfId": 120105,
+          "name": "德鲁斯特堕落屠夫",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 14,
+          "text": "<b>复仇（4）：</b>获取2张宰割。",
+          "battlegroundsRelatedCard": 110412,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG34_682",
+          "dbfId": 126667,
+          "name": "剃刀沼泽舞扇者",
+          "techLevel": 4,
+          "attack": 5,
+          "health": 3,
+          "text": "<b>战吼，亡语：</b>获取一张鲜血宝石弹幕。",
+          "battlegroundsRelatedCard": 126676,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG34_682_G",
+          "dbfId": 126668,
+          "name": "剃刀沼泽舞扇者",
+          "techLevel": 4,
+          "attack": 10,
+          "health": 6,
+          "text": "<b>战吼，亡语：</b>获取2张鲜血宝石弹幕。",
+          "battlegroundsRelatedCard": 126676,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG34_683",
+          "dbfId": 126669,
+          "name": "棘背鼓手",
+          "techLevel": 3,
+          "attack": 5,
+          "health": 3,
+          "text": "<b>战吼：</b>获取一张鲜血宝石弹幕。",
+          "battlegroundsRelatedCard": 126676,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG34_683_G",
+          "dbfId": 126670,
+          "name": "棘背鼓手",
+          "techLevel": 3,
+          "attack": 10,
+          "health": 6,
+          "text": "<b>战吼：</b>获取2张鲜血宝石弹幕。",
+          "battlegroundsRelatedCard": 126676,
+          "isBattlegroundsPoolMinion": null
+        },
+        {
+          "id": "BG37_016",
+          "dbfId": 134543,
+          "name": "热火舞者",
+          "techLevel": 4,
+          "attack": 4,
+          "health": 4,
+          "text": "<b>战吼，亡语：</b>随机获取一张<b>元素祈咒</b>。",
+          "isBattlegroundsPoolMinion": true
+        },
+        {
+          "id": "BG37_876",
+          "dbfId": 135914,
+          "name": "被缚的影魔",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 8,
+          "text": "每当一个友方<b>亡语</b>随从死亡，你的亡灵在本局对战中拥有+3攻击力<i>（无论它们在哪）</i>。",
+          "isBattlegroundsPoolMinion": true
+        }
+      ]
+    }
+  },
+  "fixedXml": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "cards": {
+      "BG32_324": {
+        "IS_BACON_POOL_MINION": null,
+        "TECH_LEVEL": "5",
+        "BACON_EVOLUTION_CARD_ID": "110412"
+      },
+      "BG32_324_G": {
+        "IS_BACON_POOL_MINION": null,
+        "TECH_LEVEL": "5",
+        "BACON_EVOLUTION_CARD_ID": "110412"
+      },
+      "BG34_682": {
+        "IS_BACON_POOL_MINION": null,
+        "TECH_LEVEL": "4",
+        "BACON_EVOLUTION_CARD_ID": "126676"
+      },
+      "BG34_682_G": {
+        "IS_BACON_POOL_MINION": null,
+        "TECH_LEVEL": "4",
+        "BACON_EVOLUTION_CARD_ID": "126676"
+      },
+      "BG34_683": {
+        "IS_BACON_POOL_MINION": null,
+        "TECH_LEVEL": "3",
+        "BACON_EVOLUTION_CARD_ID": "126676"
+      },
+      "BG34_683_G": {
+        "IS_BACON_POOL_MINION": null,
+        "TECH_LEVEL": "3",
+        "BACON_EVOLUTION_CARD_ID": "126676"
+      },
+      "BG37_016": {
+        "IS_BACON_POOL_MINION": "1",
+        "TECH_LEVEL": "4",
+        "BACON_EVOLUTION_CARD_ID": null
+      },
+      "BG37_876": {
+        "IS_BACON_POOL_MINION": "1",
+        "TECH_LEVEL": "5",
+        "BACON_EVOLUTION_CARD_ID": null
+      }
+    }
+  }
+}

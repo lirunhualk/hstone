@@ -1,0 +1,24 @@
+{
+  "protocol": "v151-retired-source-minions-native-smoke-v1",
+  "baselineCommit": "8148dab536d98d2ec63e46a010ff2fbbe1d1cce7",
+  "baselineContentSha256": "7cc3d82cddb03a478e860e014d35d7c327f143a9bc17807b8a61839eb3856cb1",
+  "poolHash": "781e7b61290a4e1e4b9cb51accdff9936ee1a5253543e86585f6f042fbb361d3",
+  "range": {
+    "startSeed": 102840001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102841001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "927b2ac4842cd85baad41cecd05c5b2e06dd8a6fc60be0abc1707b64de0cb04c",
+    "lib/game/s15-rotation-v150.ts": "fca320142d073e51f59e97284e79839970065dfa067ca637b38f226e1dc95142",
+    "lib/game/s15-rotation-v151.ts": "80f8a0342d6576c29af36aa130ab6b4d81ae2eec066039e9704eff53231d7b63",
+    "scripts/smoke-s15-v151.ts": "a8e5ac5fd6a7798729a87db9336a0e498faf7706413603bc93185e4ae29c1097",
+    "tests/frostlamp-season.test.ts": "9bf7450ba20d8993b67b354dfa11727c55c7043cd2902f921749f66723973dcd",
+    "tests/trinket-simple-effects.test.ts": "1ac4758f76cf2833a712fc5f7ebe20b3999a572e9b1cd7ee4d2d3ad123a0ed85"
+  },
+  "scope": "Seven actual AI seats; no retired keys or entities in pool, owned, offered, battle initial/event, discover, or real purchases. Retained generated-only spell observations, exact observer/plain state. Separate historical v150 exact phase trajectory; both ranges retired before execution, no repeats or policy promotion."
+}

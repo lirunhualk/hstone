@@ -1,0 +1,18 @@
+{
+  "browser": "Chromium headless",
+  "entryPoint": "GitHub Pages static build",
+  "cardText": "宰割\n3\n5\n宰割\n消灭一个友方亡灵。在本局对战中，你的亡灵拥有+8攻击力（无论它们在哪）。\n拖到随从上施放",
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v151",
+  "armyAttackBonus": 8,
+  "actualSurvivingUndeadAttack": {
+    "before": 2,
+    "after": 10
+  },
+  "retiredPoolKeysAbsent": [
+    "BG32_324",
+    "BG34_683",
+    "BG34_682"
+  ],
+  "restored": true,
+  "pageErrors": 0
+}

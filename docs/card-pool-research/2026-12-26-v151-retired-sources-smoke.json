@@ -1,0 +1,391 @@
+{
+  "protocol": "v151-retired-source-minions-native-smoke-v1",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v151",
+    "poolHash": "781e7b61290a4e1e4b9cb51accdff9936ee1a5253543e86585f6f042fbb361d3",
+    "initialHealth": 40
+  },
+  "range": {
+    "startSeed": 102840001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102841001,
+    "seeds": 8
+  },
+  "completed": 32,
+  "phases": 1184,
+  "scopeSeatTurns": 3214,
+  "actualMinionPurchases": 3682,
+  "actualLateMinionPurchases": 1479,
+  "profiles": {
+    "balanced": 0,
+    "magnetic": 4,
+    "tempo": 9,
+    "triple": 3,
+    "powerLevel": 0,
+    "economy": 2,
+    "deathrattle": 1
+  },
+  "actualGames": 5,
+  "trajectories": [
+    {
+      "seed": 102840001,
+      "phases": 46,
+      "sha256": "22f136a1a63a4407bb74f04a70fbcfc0f8bebae362d1821b1d6db57e37918cae"
+    },
+    {
+      "seed": 102840002,
+      "phases": 40,
+      "sha256": "141f5740769fab229bdde7a4a0be279668fd115507792bd553fa72ee8028dd34"
+    },
+    {
+      "seed": 102840003,
+      "phases": 38,
+      "sha256": "ca22c953935549850a54939b9b7666fdf687b293d8114f0b6c10e36a340f677a"
+    },
+    {
+      "seed": 102840004,
+      "phases": 32,
+      "sha256": "f663e182a833382ba3cfcfa08f04dadf8278c48128ab5cab1325f98b92cfcac2"
+    },
+    {
+      "seed": 102840005,
+      "phases": 46,
+      "sha256": "07ffa3af0e083473731a31593dc99194e0568d79dae290bcb6c6a9adcb701c4b"
+    },
+    {
+      "seed": 102840006,
+      "phases": 34,
+      "sha256": "78931f8649a6f5831ac784ab98665830a0fbf122ddf2293e3841be3199c41639"
+    },
+    {
+      "seed": 102840007,
+      "phases": 38,
+      "sha256": "6ad9f8929ca53ca9016efa78d042fd09d42988780796680caaf7408b17858ce5"
+    },
+    {
+      "seed": 102840008,
+      "phases": 40,
+      "sha256": "eab04a7a156f4078772eb2fcbf61c19f69eba921759ef3d534ef47cba5deb530"
+    },
+    {
+      "seed": 102840009,
+      "phases": 44,
+      "sha256": "b989bee8f21ec2699d36c7feb5d9cbe11242d36e0578423958e60fb7af151e8a"
+    },
+    {
+      "seed": 102840010,
+      "phases": 44,
+      "sha256": "93c36a567df343e2e1972ac3d87cb8b594257972e7cb5da8dc338c214b130f47"
+    },
+    {
+      "seed": 102840011,
+      "phases": 36,
+      "sha256": "84202cf59d20c60d5d18cc67d37a79f09ba7875550cd8d06dcb4452d346c0217"
+    },
+    {
+      "seed": 102840012,
+      "phases": 28,
+      "sha256": "75f42db721acba86afb4ff2a60c0e141b7f3863018b4124b061124015db7880c"
+    },
+    {
+      "seed": 102840013,
+      "phases": 38,
+      "sha256": "0775861f09cedd3851f7c3f704e4183355bd4350c099e7b4d429aca92cf82e6a"
+    },
+    {
+      "seed": 102840014,
+      "phases": 36,
+      "sha256": "6e649777a549e0b731581a8a64c4796f0841a1e7518e169f52d38e81ea56f632"
+    },
+    {
+      "seed": 102840015,
+      "phases": 30,
+      "sha256": "302bbc70223b59cb19a0125dde4371a1cc6df391b301c363dc06dff60c549c4c"
+    },
+    {
+      "seed": 102840016,
+      "phases": 34,
+      "sha256": "3bbd90e00b9a7f4a604d9e81f1959290f60c2e5bf1f694ed3be61f971592ca21"
+    },
+    {
+      "seed": 102840017,
+      "phases": 32,
+      "sha256": "df8de4ca8c86ad6e05ff366839e8c6444600f0a0bbf94d8f159e1648f37b4dd9"
+    },
+    {
+      "seed": 102840018,
+      "phases": 36,
+      "sha256": "13e7bed451aa6512c3dc2124114de31d630f828d4291c87652a27f525cb03eab"
+    },
+    {
+      "seed": 102840019,
+      "phases": 34,
+      "sha256": "eba96e7895efcf8602e7b375f6263ad8896103ee2d44014c438e78afd1820608"
+    },
+    {
+      "seed": 102840020,
+      "phases": 40,
+      "sha256": "c750f95400410505339c01ba7a250fd1feac0dd393975eddbdbe3768bc3fb2a3"
+    },
+    {
+      "seed": 102840021,
+      "phases": 40,
+      "sha256": "a1507783172a9d5ccfc8066221397740faf215dc03e72a6faecf5d829dea7a92"
+    },
+    {
+      "seed": 102840022,
+      "phases": 38,
+      "sha256": "ac0c6baf6c99a1bcb00d762d05fa557de73ff149bd636cc5936de11569511079"
+    },
+    {
+      "seed": 102840023,
+      "phases": 38,
+      "sha256": "dcbc1b7b4f5dd0df7931bcbc46452097203aad135bc423ec7a1ae0f4ce514c2c"
+    },
+    {
+      "seed": 102840024,
+      "phases": 34,
+      "sha256": "07a7b98138e6c48ca279b1f809097a86613d369621e6e47d3f69c1662bda5c2f"
+    },
+    {
+      "seed": 102840025,
+      "phases": 32,
+      "sha256": "70ad4e697741f8585416d954bd5eefbbadd268ee1dbc0be5b65da20e69d5cf7d"
+    },
+    {
+      "seed": 102840026,
+      "phases": 34,
+      "sha256": "986634a9ffbeb28278710aaadb43710512029fc9c2e9f74645369cd30e5f7c99"
+    },
+    {
+      "seed": 102840027,
+      "phases": 38,
+      "sha256": "737b33260d40425be3e0ad5d2f181b7619638e44c97d085c1dae3558b6b95d41"
+    },
+    {
+      "seed": 102840028,
+      "phases": 34,
+      "sha256": "742739a95357f6847849d165e15f758f30ba4c4f07c612ff1bbd0b70448e5763"
+    },
+    {
+      "seed": 102840029,
+      "phases": 30,
+      "sha256": "6ad1a364c92662eb4bf2e5c946adf656543e14abe40be0af943eab1ce17194c0"
+    },
+    {
+      "seed": 102840030,
+      "phases": 36,
+      "sha256": "3cb42157a0ec263cc3eff6552194a472ac5797b724781299e823f3635cbc2837"
+    },
+    {
+      "seed": 102840031,
+      "phases": 36,
+      "sha256": "f258b27926d1c66a3314462281b84e79dbffb914443c820341e04f49925ee190"
+    },
+    {
+      "seed": 102840032,
+      "phases": 48,
+      "sha256": "ec9a77d86cc7d7939edacc7e973d5b65e90bc26ec5edb4ee78907f2591a5850a"
+    }
+  ],
+  "receipts": [
+    {
+      "seed": 102840009,
+      "round": 9,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "card-645",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840009,
+      "round": 10,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "card-758",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840009,
+      "round": 11,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "card-900",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840009,
+      "round": 12,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "card-1019",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840009,
+      "round": 13,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "card-1124",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840009,
+      "round": 14,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "card-1261",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840009,
+      "round": 15,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "card-1397",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840009,
+      "round": 16,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "card-1532",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840009,
+      "round": 17,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "card-1712",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840011,
+      "round": 9,
+      "seat": "player-2",
+      "profile": "magnetic",
+      "instanceId": "card-677",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840011,
+      "round": 10,
+      "seat": "player-2",
+      "profile": "magnetic",
+      "instanceId": "card-780",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840011,
+      "round": 11,
+      "seat": "player-2",
+      "profile": "magnetic",
+      "instanceId": "card-900",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840011,
+      "round": 12,
+      "seat": "player-2",
+      "profile": "magnetic",
+      "instanceId": "card-1047",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840022,
+      "round": 9,
+      "seat": "player-7",
+      "profile": "deathrattle",
+      "instanceId": "card-931",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840025,
+      "round": 9,
+      "seat": "player-4",
+      "profile": "triple",
+      "instanceId": "card-760",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840025,
+      "round": 10,
+      "seat": "player-4",
+      "profile": "triple",
+      "instanceId": "card-862",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840025,
+      "round": 11,
+      "seat": "player-4",
+      "profile": "triple",
+      "instanceId": "card-970",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840026,
+      "round": 9,
+      "seat": "player-6",
+      "profile": "economy",
+      "instanceId": "card-849",
+      "definitionId": "s15-BG28_604"
+    },
+    {
+      "seed": 102840026,
+      "round": 10,
+      "seat": "player-6",
+      "profile": "economy",
+      "instanceId": "card-1006",
+      "definitionId": "s15-BG28_604"
+    }
+  ],
+  "compatibility": [
+    {
+      "seed": 102841001,
+      "phases": 40,
+      "sha256": "5bd4cb3dd20de7ab7d0f2758b182741b135ca02e80ba298121631b0c3c626469"
+    },
+    {
+      "seed": 102841002,
+      "phases": 32,
+      "sha256": "ce0dbea7cbbb7e90eaf7c4d4c5c549202e5e378e440e92dcf71cd061406fbdb3"
+    },
+    {
+      "seed": 102841003,
+      "phases": 48,
+      "sha256": "dcd5427ca2515d5689409e322446982c0b435f4c6139ceb7853bcce0aefe0d92"
+    },
+    {
+      "seed": 102841004,
+      "phases": 38,
+      "sha256": "0be537b6a32e3fe92ebf3f6fbbea13046da29c7becc7b11c27ca3689c6bc2d04"
+    },
+    {
+      "seed": 102841005,
+      "phases": 42,
+      "sha256": "2c89d645a78d1a4f856894289ff56a78f13fa07a609da47507ca400ee3483f29"
+    },
+    {
+      "seed": 102841006,
+      "phases": 36,
+      "sha256": "58c68d60e4857f7b5e6a8bd24df16c85cf0096336a974a94446a949a7c4ebead"
+    },
+    {
+      "seed": 102841007,
+      "phases": 36,
+      "sha256": "d067274b0556ca7b86879a01d4b4cbf6ef751f266b0bd697fa50d4b77f95a64e"
+    },
+    {
+      "seed": 102841008,
+      "phases": 38,
+      "sha256": "648d55fa6139c2dee112952da52ebb70fb2b1c0666d55f23f5a42bd5efd88ff5"
+    }
+  ]
+}

@@ -2844,6 +2844,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102831008,
       retirementReason: "v150-exact-prior-v149-compatibility",
     }),
+    Object.freeze({
+      id: "frostlamp-v151-102840001-retired-source-minions-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102840001,
+      endSeed: 102840032,
+      retirementReason: "native-source-minion-retirement-not-ai-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v150-102841001-retired-source-minions-retained-compat-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102841001,
+      endSeed: 102841008,
+      retirementReason: "v151-exact-prior-v150-compatibility",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

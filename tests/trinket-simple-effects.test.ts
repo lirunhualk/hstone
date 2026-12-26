@@ -1,3 +1,5 @@
+import { S15_V151_ROSTER_VERSION, S15_V151_RETIRED_MINION_IDS } from "../lib/game/s15-rotation-v151.ts";
+import { S15_BUTCHERING_ID } from "../lib/game/s15-rotation-v150.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -970,4 +972,15 @@ test("Fully Loaded Wallet pays exactly twelve Gold on the first upgrade to Tier 
 
   state = gameReducer(state, { type: "UPGRADE_TAVERN" });
   assert.equal(humanPlayer(state).gold, 12);
+});
+
+test("v151 retained Butcher's Sickle generates current Butchering even though the minion source is retired",()=>{
+  let state=createGame(0xc170,999,undefined,S15_V151_ROSTER_VERSION);
+  state.activeTribes=["undead"];humanPlayer(state).hand=[];
+  state=acquireTrinket(state,"greater-trinket-bg30-magicitem-406");
+  assert.deepEqual(tavernSpells(humanPlayer(state)).map(spell=>[spell.definitionId,spell.cost]),[[S15_BUTCHERING_ID,3]]);
+  state=continueThroughCombat(state);
+  assert.deepEqual(tavernSpells(humanPlayer(state)).map(spell=>spell.definitionId),[S15_BUTCHERING_ID,S15_BUTCHERING_ID]);
+  assert.ok(S15_V151_RETIRED_MINION_IDS.every(id=>!Object.hasOwn(state.pool,id)));
+  assert.ok(!Object.hasOwn(state.spellPool,S15_BUTCHERING_ID));
 });

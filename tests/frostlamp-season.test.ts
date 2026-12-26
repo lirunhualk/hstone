@@ -1,3 +1,4 @@
+import { S15_V151_ROSTER_VERSION, S15_V151_RETIRED_MINION_IDS } from "../lib/game/s15-rotation-v151.ts";
 import { S15_V150_ROSTER_VERSION, S15_BUTCHERING_ID, S15_BLOOD_GEM_BARRAGE_ID } from "../lib/game/s15-rotation-v150.ts";
 import { S15_V149_ROSTER_VERSION, S15_V149_RETIRED_TAVERN_SPELL_IDS } from "../lib/game/s15-rotation-v149.ts";
 import { S15_V148_ROSTER_VERSION, S15_PROTOTYPE_BUILDER_ID } from "../lib/game/s15-rotation-v148.ts";
@@ -629,7 +630,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V150_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V151_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -9958,5 +9959,38 @@ test("v150 generated-only prints cannot become ordinary offers or cross historic
       forged.players[0].spellShop={kind:"tavernSpell",instanceId:"forged-v150-offer",definitionId:updated,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target};
       assert.equal(normalizePersistedGameState(forged),null);
     }
+  }
+});
+
+test("v151 retires exactly three historical Barrage/Butchering sources without altering older pools or the spell registry",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const prior=createGame(0x54a00,undefined,season,S15_V150_ROSTER_VERSION);
+    const current=createGame(0x54a00,undefined,season,S15_V151_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(prior.pool).filter(k=>!Object.hasOwn(current.pool,k)).sort(),[...S15_V151_RETIRED_MINION_IDS].sort());
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(prior.pool,k)),[]);
+    assert.deepEqual(prior.spellPool,current.spellPool);
+    for(const id of S15_V151_RETIRED_MINION_IDS){
+      assert.ok(getMinionDefinition(id));
+      const forged=structuredClone(current);forged.pool[id]=0;
+      assert.equal(normalizePersistedGameState(forged),null);
+    }
+    restoreSave(prior);restoreSave(current);
+  }
+});
+test("v151 refuses historical owned retired minions but their exact v150 saves remain playable",()=>{
+  for(const id of S15_V151_RETIRED_MINION_IDS){
+    let old=eligibleRotationState(id,S15_V150_ROSTER_VERSION);
+    old.players[0].heroPowerId=null;old.players[0].trinketIds=[];old.lobbySystemsEnabled=false;old.systemEventId=null;
+    old=engineerAdd(old,id);
+    assert.ok(old.players[0].board.some(c=>c.definitionId===id));restoreSave(old);
+    const forged=structuredClone(old);forged.contentVersion=S15_V151_ROSTER_VERSION;
+    for(const retired of S15_V151_RETIRED_MINION_IDS)delete forged.pool[retired];
+    assert.equal(normalizePersistedGameState(forged),null);
+    const now=createGame(old.seed,undefined,FROSTLAMP_SEASON_ID,S15_V151_ROSTER_VERSION);
+    assert.ok(S15_V151_RETIRED_MINION_IDS.every(retired=>!Object.hasOwn(now.pool,retired)));
+    const p=now.players[0];p.gold=20;p.tavernTier=6;
+    const refreshed=gameReducer(now,{type:"REFRESH_SHOP"});
+    assert.ok(refreshed.players[0].shop.length>0&&!refreshed.players[0].shop.some(c=>S15_V151_RETIRED_MINION_IDS.some(retired=>retired===c.definitionId)));
+    restoreSave(refreshed);
   }
 });
