@@ -1,3 +1,4 @@
+import {addedReceipts as addedStage4CombatReceipts} from "../scripts/diagnose-ai-bonus-keyword-gain-v4.ts";
 import {addedReceipts as addedCombatReceipts} from "../scripts/diagnose-ai-bonus-keyword-gain-v3.ts";
 import {auditBonusKeywordSites} from "../scripts/audit-s15-bonus-keyword-sites.ts";
 import {auditBonusKeywordSitesStage2} from "../scripts/audit-s15-bonus-keyword-sites-v2.ts";
@@ -1038,6 +1039,7 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 102761001, 102761008],
       ["consumed", 102770001, 102770032],
       ["consumed", 102771001, 102771008],
+      ["consumed", 102780001, 102780032],
     ],
   );
   assert.deepEqual(
@@ -3941,5 +3943,24 @@ test("stage3 ordered combat receipt delta preserves prior duplicates and rejects
     {...rally,transaction:"heroPower" as const},{...matrix,retentionMultiplier:1 as const},
     {...matrix,ghost:true},{...spawned,originalRecipient:true},{...apple,retentionMultiplier:1 as const}]){
     assert.throws(()=>addedCombatReceipts([prior],[prior,invalid]),/unclassified additional receipt/);
+  }
+});
+
+test("stage4 ordered genuine threshold/targeted-Venomous delta preserves prior duplicates and enforces source and actual mirror bounds",()=>{
+  const prior:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt={seat:"player-1",round:9,phase:"combat",origin:"combat-enchanting",
+    targetId:"original",targetDefinitionId:"BG35_814",sourceId:null,keyword:"divineShield",temporary:false,originalRecipient:true,
+    ghost:false,retentionMultiplier:1,livingBoardSize:3};
+  const aura={...prior,origin:"combat-initial-aura-threshold",retentionMultiplier:0 as const};
+  const wide={...aura,origin:"combat-wide-attack-threshold",sourceId:"bird"};
+  const perm={...prior,origin:"combat-permanent-stat-threshold",sourceId:"crasher"};
+  const venom={...wide,origin:"combat-targeted-venomous",keyword:"venomous" as const,temporary:true,targetDefinitionId:"BG25_039"};
+  const hero={...perm,origin:"combat-hero-all-threshold",sourceId:"hero-power-all-will-burn"};
+  assert.deepEqual(addedStage4CombatReceipts([prior,prior],[aura,prior,wide,venom,prior,perm,hero]),[aura,wide,venom,perm,hero]);
+  assert.throws(()=>addedStage4CombatReceipts([prior,prior],[prior,wide]),/prior ordered receipt missing/);
+  for(const invalid of [{...aura,sourceId:"invented"},{...aura,originalRecipient:false},{...wide,sourceId:null},
+     {...wide,retentionMultiplier:1 as const},{...perm,ghost:true},{...perm,originalRecipient:false},
+     {...hero,sourceId:"wrong-hero"},{...venom,retentionMultiplier:1 as const},{...venom,phase:"recruit" as const},
+     {...perm,temporary:true},{...perm,transaction:"heroPower" as const},{...perm,targetDefinitionId:"BG35_801"}]){
+    assert.throws(()=>addedStage4CombatReceipts([prior],[prior,invalid]),/unclassified additional receipt/);
   }
 });

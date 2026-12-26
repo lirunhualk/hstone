@@ -6,6 +6,8 @@ import {S15_V73_ROSTER_VERSION,S15_TOMB_RAIDER_ID} from "../lib/game/s15-rotatio
 import { isCombatPlaybackEvent } from "../lib/game/combat-presentation.ts";
 import {
   createGame,
+  gameTransition,
+  gameTransitionWithBonusKeywordGainDiagnostics,
   gameReducer,
   type BoardMinionInstance,
   type GameState,
@@ -957,4 +959,47 @@ test("R128 native full-board Macaw resolves actual overflow and records direct t
   const result=summarizeOverflowGrowth([game]);
   assert.equal(result.gate.windows,1);assert.equal(result.windows[0].rallies.length,2);assert.equal(result.gate.passed,false);
   assert.throws(()=>summarizeOverflowGrowth([game,game]),/duplicate seed/);
+});
+
+test("stage4 native full-board Crasher permanent stat gain crosses a real original Dragon threshold and records single written-back shield",()=>{
+  const state=createGame(0xfa40,undefined,undefined,"battlegrounds-36.0.3-247416-s15-mix-v146");
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  const player=humanPlayer(state);
+  const source=minion("BG30_125","stage4-perm-source",{attack:1,health:1,reborn:true});
+  const watcher=minion(S15_TOMB_RAIDER_ID,"stage4-perm-crasher");
+  const dragon=minion("BG35_814","stage4-perm-dragon",{attack:3,health:100000,divineShield:false});
+  player.board=[source,watcher,dragon,...fillers(4,"stage4-perm",100000)];
+  prepareDuel(state,[minion("defender-of-argus","stage4-perm-enemy",{attack:100,health:1000000,taunt:false})]);
+  for(const p of state.players){p.heroPowerId=null;p.trinketIds=[];}
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const observed=gameTransitionWithBonusKeywordGainDiagnostics(state,{type:"END_TURN"},r=>rows.push(r));
+  assert.deepEqual(observed,gameTransition(state,{type:"END_TURN"}));
+  const gains=rows.filter(r=>r.origin==="combat-permanent-stat-threshold"&&r.targetId===dragon.instanceId);
+  assert.equal(gains.length,1);
+  assert.deepEqual([gains[0].sourceId,gains[0].retentionMultiplier,gains[0].originalRecipient,gains[0].ghost],[watcher.instanceId,1,true,false]);
+  assert.ok(humanPlayer(observed.state).board.find(c=>c.instanceId===dragon.instanceId)?.divineShield);
+});
+test("stage4 ghost Crasher threshold gain has no permanent writeback or duplicate",()=>{
+  const state=createGame(0xfa50,undefined,undefined,"battlegrounds-36.0.3-247416-s15-mix-v146");
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  for(const player of state.players){
+    player.alive=false;player.health=0;player.gold=0;player.hand=[];player.ghostHand=[];player.board=[];player.shop=[];
+    player.spellShop=null;player.additionalSpellShop=[];player.heroPowerId=null;player.trinketIds=[];player.eliminatedRound=undefined;
+  }
+  for(const [index,player] of state.players.slice(0,3).entries()){
+    player.alive=true;player.health=1000;player.board=[minion("defender-of-argus","stage4-ghost-enemy-"+index,{attack:100,health:1000000,taunt:false})];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;
+  const source=minion("BG30_125","stage4-ghost-source",{attack:1,health:1});
+  const watcher=minion(S15_TOMB_RAIDER_ID,"stage4-ghost-crasher");
+  const dragon=minion("BG35_814","stage4-ghost-dragon",{attack:3,health:100000,divineShield:false});
+  ghost.board=[source,watcher,dragon,...fillers(4,"stage4-ghost",100000)];
+  const before=structuredClone(ghost.board);
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const observed=gameTransitionWithBonusKeywordGainDiagnostics(state,{type:"END_TURN"},r=>rows.push(r));
+  assert.deepEqual(observed,gameTransition(state,{type:"END_TURN"}));
+  const gains=rows.filter(r=>r.origin==="combat-permanent-stat-threshold"&&r.targetId===dragon.instanceId);
+  assert.equal(gains.length,1);
+  assert.deepEqual([gains[0].sourceId,gains[0].retentionMultiplier,gains[0].originalRecipient,gains[0].ghost],[watcher.instanceId,0,true,true]);
+  assert.deepEqual(observed.state.players[3].board,before);
 });

@@ -1,0 +1,22 @@
+{
+  "protocol": "audited-bonus-keyword-grants-v4",
+  "baseCommit": "75480d4ef6d480efdc835ab34bf18d782cfc0859",
+  "baseTree": "6f506952ff4e42312618df19486e841b3c0b2cc0",
+  "poolHash": "f223b03224c0e5ba8ffae0a0a3efcdd21dda1bec4aa3aff9b00d1b6fd3c8b0bc",
+  "startSeed": 102780001,
+  "seeds": 32,
+  "maxPhases": 80,
+  "lateRound": 9,
+  "baselineEngineSha256": "75cff0bfb21167c7e1495f0967e6ebb3b52b3044c60e1da2fa605b9aaaf09d4f",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "3aefb9ecba963931b3176e517279cb1c5fb443ac46e17114a8b298464989dd06",
+    "lib/game/s15-bonus-keywords.ts": "df9801c247babc174659905ad4c7bc7fd27dc6acd23db9949232b16a9e043e5e",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/diagnose-ai-bonus-keyword-gain-v1.ts": "031748863586a367aad908225b73f0e523ed11459f3a57bcaeee9c8810afc312",
+    "scripts/diagnose-ai-bonus-keyword-gain-v4.ts": "014ef624fffbf40e264c7b8b495afbcf1f1e1a48ed4eaec2837eb4616584205c",
+    "tests/card-effect-batch-v43.test.ts": "4561382968e734117652d59b15f091491debcf8e616c8c9a6c7e515107d9f315",
+    "tests/summon-overflow-minions.test.ts": "5db3af891ff0e38ef1fe60dd4da97f3833b0fb9e8be3fcd8538bfb7ef897f0ea"
+  },
+  "scope": "Nine audited native combat diagnostic routes, exact prior v146 rule and card pool. Ordered prior receipts and every phase state hash exact; no new ability, strength, or complete trigger coverage claim.",
+  "extras": "Direct targeted Venomous and real conditional shields after initial/new aura, wide Attack, health watcher, permanent Attack, and three hero opening stat gains. Exact source, recipient, phase, owner and native retention; any truncation or drift fails and retires entire range; no repeated seeds."
+}

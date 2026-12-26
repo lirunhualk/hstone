@@ -6665,6 +6665,7 @@ function applyRecruitBloodGemPulse(
 }
 
 interface TargetedSpellCastTriggerResult {
+  newlyGained: boolean;
   changed: boolean;
   permanent: boolean;
 }
@@ -6690,7 +6691,7 @@ function applyTargetedSpellCastTrigger(
     }
   }
   if (!hasTrigger) {
-    return { changed: false, permanent: false };
+    return { changed: false, permanent: false, newlyGained:false };
   }
 
   const wasVenomous = target.venomous;
@@ -6702,6 +6703,7 @@ function applyTargetedSpellCastTrigger(
     target.temporaryVenomous = true;
   }
   return {
+    newlyGained:!wasVenomous&&target.venomous===true,
     changed:
       target.venomous !== wasVenomous ||
       target.temporaryVenomous !== wasTemporary,
@@ -6758,7 +6760,7 @@ function triggerRecruitTargetedSpellCast(
       (candidate) => candidate.instanceId === target.instanceId,
     )
   ) {
-    return { changed: false, permanent: false };
+    return { changed: false, permanent: false, newlyGained:false };
   }
   if((state.contentVersion===S15_V139_ROSTER_VERSION || (state.contentVersion === S15_V140_ROSTER_VERSION || (state.contentVersion === S15_V141_ROSTER_VERSION || (state.contentVersion === S15_V142_ROSTER_VERSION || hasV143Rules(state.contentVersion)))))){
     const attempts=advanceOssifierSpellCast(target);
@@ -8653,6 +8655,15 @@ function healthGainedFromExternalAttack(
   const repetitions =
     minion.golden && effect.goldenMode === "repeat" ? 2 : 1;
   return effect.health * repetitions;
+}
+
+/** Only an actual positive attack change crossing a previously unmet printed
+ * threshold can be attributed to a new combat gain. Initialization repair,
+ * pre-insertion stats and an already consumed threshold are not grants. */
+function pendingConditionalShieldThreshold(minion:MinionInstance):boolean{
+  const effect=getMinionDefinition(minion.definitionId).conditionalKeyword;
+  return minion.health>0&&!minion.divineShield&&effect?.keyword==="divineShield"&&
+    minion.attack<effect.attackAtLeast&&effectCounter(minion,CONDITIONAL_KEYWORD_TRIGGERED_COUNTER,0)<=0;
 }
 
 function reconcileConditionalMinion(minion: MinionInstance): boolean {
@@ -29252,8 +29263,9 @@ function resolveCombatFriendlyHealthGainTriggers(
         ? 2
         : 1;
     const attackDelta = healthGain * queued.attackPerHealth * scale;
+    const pending=activeBonusKeywordObservation!==null&&pendingConditionalShieldThreshold(liveTarget);
     liveTarget.attack += attackDelta;
-    reconcileConditionalMinion(liveTarget);
+    if(reconcileConditionalMinion(liveTarget)&&pending)observeCombatBonusKeywordGain(context,ownerId,liveTarget,"divineShield","combat-health-trigger-threshold",0,watcher.instanceId);
     const retentionMultiplier = retainCombatAttackGain(
       context,
       ownerId,
@@ -29760,7 +29772,9 @@ function applyExplicitPermanentCombatStatGain(
   ownerId: PlayerId,
   target: MinionInstance,
   gain: CombatStatBuff,
+  sourceId:string,
 ): ExplicitPermanentCombatGainResult {
+  const pending=activeBonusKeywordObservation!==null&&context.boards[ownerId].includes(target)&&pendingConditionalShieldThreshold(target);
   const attackGainHealth = healthGainedFromExternalAttack(
     target,
     gain.attack,
@@ -29784,7 +29798,7 @@ function applyExplicitPermanentCombatStatGain(
   ) {
     target.health = Math.min(0, target.health);
   }
-  reconcileConditionalMinion(target);
+  const fresh=reconcileConditionalMinion(target)&&pending;
   deferCombatFriendlyAttackGainTriggers(
     context,
     ownerId,
@@ -29799,6 +29813,7 @@ function applyExplicitPermanentCombatStatGain(
   );
 
   if (!context.originalCombatMinionIds[ownerId].has(target.instanceId)) {
+    if(fresh)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-permanent-stat-threshold",0,sourceId);
     return { persisted: false, attackGainHealth };
   }
   const owner = persistentCombatOwner(context, ownerId);
@@ -29811,11 +29826,13 @@ function applyExplicitPermanentCombatStatGain(
       )
     : undefined;
   if (!persistent) {
+    if(fresh)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-permanent-stat-threshold",0,sourceId);
     return { persisted: false, attackGainHealth };
   }
   persistent.attack = Math.max(0, persistent.attack + gain.attack);
   persistent.health += gain.health;
-  reconcileConditionalMinion(persistent);
+  const mirrorFresh=reconcileConditionalMinion(persistent);
+  if(fresh)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-permanent-stat-threshold",mirrorFresh?1:0,sourceId);
   refreshDynamicMinionDescription(persistent, owner);
   return { persisted: true, attackGainHealth };
 }
@@ -29854,7 +29871,7 @@ function permanentSummonObserverGrowth(
   baseAttack:number,baseHealth:number,overflow:boolean,
 ):Omit<BattleEvent,"index">{
   const scale=component.golden?2:1,attack=baseAttack*scale,health=baseHealth*scale;
-  const gain=applyExplicitPermanentCombatStatGain(context,ownerId,watcher,{attack,health});
+  const gain=applyExplicitPermanentCombatStatGain(context,ownerId,watcher,{attack,health},watcher.instanceId);
   observeActualSummonGrowth(context,ownerId,watcher,component,watcher,overflow?"typedOverflow":"typedSuccess",attack,health,health+gain.attackGainHealth,gain.persisted);
   return {type:"buff",actorPlayerId:ownerId,actorInstanceId:watcher.instanceId,
     targetPlayerId:ownerId,targetInstanceId:watcher.instanceId,actorMinion:cloneMinion(watcher),
@@ -29932,7 +29949,7 @@ function rejectCombatSummonForFullBoard(
           context,
           ownerId,
           target,
-          { attack, health },
+          { attack, health },watcher.instanceId,
         );
         observeActualSummonGrowth(context,ownerId,watcher,component,target,"warbandOverflow",attack,health,health+gain.attackGainHealth,gain.persisted);
         pushBattleEvent(context.events, {
@@ -30210,7 +30227,7 @@ function applyPermanentCombatBloodGemFromTrinket(
     context,
     ownerId,
     target,
-    { attack, health },
+    { attack, health },trinket.id,
   );
   target.bloodGemAttack += attack;
   target.bloodGemHealth += health;
@@ -31357,6 +31374,11 @@ function pushCombatTargetedSpellCastTriggerEvent(
   target: MinionInstance,
   result: TargetedSpellCastTriggerResult,
 ): void {
+  if(result.newlyGained){
+    // This native targeted-spell effect changes the live combat copy; the
+    // regular keyword enchantment ledger did not grant a permanent mirror.
+    observeCombatBonusKeywordGain(context,ownerId,target,"venomous","combat-targeted-venomous",0,actorInstanceId);
+  }
   if (context.boards[ownerId].includes(target)) {
     const advanced=advanceThornWitchSpellMission(target);
     if (advanced) {
@@ -31743,7 +31765,7 @@ function pushTimewarpCombatBuff(
   target: MinionInstance, attack: number, health: number, permanent = true,
 ): void {
   const gain = permanent
-    ? applyExplicitPermanentCombatStatGain(context, ownerId, target, { attack, health })
+    ? applyExplicitPermanentCombatStatGain(context, ownerId, target, { attack, health },source.instanceId)
     : applyCombatEnchantingGain(context, ownerId, target, { attack, health });
   const retained = "persisted" in gain ? gain.persisted : gain.retentionMultiplier > 0;
   pushBattleEvent(context.events, { type: "buff", actorPlayerId: ownerId, actorInstanceId: source.instanceId,
@@ -31975,17 +31997,18 @@ function combatWideAttackIncluded(context: CombatContext, ownerId: PlayerId, min
   return context.combatWideAttackApplied[ownerId][minion.instanceId] ?? 0;
 }
 
-function applyCombatWideAttack(context: CombatContext, ownerId: PlayerId, target: MinionInstance, inherited = combatWideAttackIncluded(context, ownerId, target)): { attack: number; health: number } {
+function applyCombatWideAttack(context: CombatContext, ownerId: PlayerId, target: MinionInstance, inherited = combatWideAttackIncluded(context, ownerId, target), sourceId:string|null=null): { attack: number; health: number } {
   const bonus = context.combatWideAttackBonus[ownerId];
   const attack = Math.max(0, bonus - inherited);
   if (bonus > 0) context.combatWideAttackApplied[ownerId][target.instanceId] = bonus;
   if (attack === 0) return { attack: 0, health: 0 };
   // Same direct stat handling as combat auras. Unlike a buff enchantment,
   // this must never enter the retention or hand-stat ledger.
+  const pending=activeBonusKeywordObservation!==null&&context.boards[ownerId].includes(target)&&pendingConditionalShieldThreshold(target);
   const health = healthGainedFromExternalAttack(target, attack);
   target.attack += attack;
   target.health += health;
-  reconcileConditionalMinion(target);
+  if(reconcileConditionalMinion(target)&&pending)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-wide-attack-threshold",0,sourceId);
   return { attack, health };
 }
 
@@ -32018,7 +32041,7 @@ function applyStartOfCombatEffects(
         if (effect.kind === "combatWideAttack") {
           context.combatWideAttackBonus[ownerId] += effect.amount * scale;
           for (const target of [...board].filter(m => m.health > 0)) {
-            const gain = applyCombatWideAttack(context, ownerId, target);
+            const gain = applyCombatWideAttack(context, ownerId, target,undefined,source.instanceId);
             if (gain.health) adjustCombatMaximumHealth(context, ownerId, target, gain.health);
             pushBattleEvent(context.events, {
               type: "buff", actorPlayerId: ownerId, actorInstanceId: source.instanceId,
@@ -32360,7 +32383,8 @@ function applyStartOfCombatEffects(
   }
 }
 
-function applyCombatAuras(board: MinionInstance[]): void {
+function applyCombatAuras(board: MinionInstance[],observe?: (target:MinionInstance)=>void): void {
+  const pending=observe?new Set(board.filter(pendingConditionalShieldThreshold)):undefined;
   for (const source of board) {
     for (const component of minionEffectSources(source)) {
       const aura = getMinionDefinition(component.definitionId).aura;
@@ -32387,7 +32411,7 @@ function applyCombatAuras(board: MinionInstance[]): void {
     }
   }
   for (const minion of board) {
-    reconcileConditionalMinion(minion);
+    if(reconcileConditionalMinion(minion)&&pending?.has(minion))observe?.(minion);
   }
 }
 
@@ -32445,6 +32469,7 @@ function applyNewAuraSource(
         attackDelta,
       );
       const totalHealthDelta = healthDelta + triggeredHealth;
+      const pending=activeBonusKeywordObservation!==null&&pendingConditionalShieldThreshold(target);
       target.attack += attackDelta;
       target.health += totalHealthDelta;
       adjustCombatMaximumHealth(
@@ -32453,7 +32478,7 @@ function applyNewAuraSource(
         target,
         totalHealthDelta,
       );
-      reconcileConditionalMinion(target);
+      if(reconcileConditionalMinion(target)&&pending)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-new-aura-threshold",0,source.instanceId);
       events.push({
         type: "buff",
         actorPlayerId: ownerId,
@@ -33511,7 +33536,7 @@ function triggerFriendlyDamagedObservers(
         context,
         targetOwnerId,
         buffTarget,
-        { attack: attackDelta, health: healthDelta },
+        { attack: attackDelta, health: healthDelta },watcher.instanceId,
       );
       retentionMultiplier = gain.persisted ? 1 : 0;
       attackGainHealth = gain.attackGainHealth;
@@ -33582,7 +33607,7 @@ function triggerFriendlyDamageDealtObservers(
           context,
           sourceOwnerId,
           buffTarget,
-          { attack: attackDelta, health: healthDelta },
+          { attack: attackDelta, health: healthDelta },watcher.instanceId,
         );
         retentionMultiplier = gain.persisted ? 1 : 0;
         attackGainHealth = gain.attackGainHealth;
@@ -36821,7 +36846,7 @@ function triggerCombatAfterSpellCast(
         context,
         ownerId,
         target,
-        { attack: 2, health: 2 },
+        { attack: 2, health: 2 },ribbon.id,
       );
       pushBattleEvent(context.events, {
         type: "buff",
@@ -37361,7 +37386,7 @@ function resolveRallyBuffOneFriendlyPerTribe(
         context,
         ownerId,
         target,
-        { attack: effect.attack, health: effect.health },
+        { attack: effect.attack, health: effect.health },attacker.instanceId,
       );
       pushBattleEvent(context.events, {
         type: "buff",
@@ -38778,7 +38803,7 @@ function resolveGilneanThornedRose(
       context,
       ownerId,
       target,
-      { attack: 4, health: 5 },
+      { attack: 4, health: 5 },trinket.id,
     );
     pushBattleEvent(context.events, {
       type: "buff",
@@ -39768,7 +39793,7 @@ function resolveFlyingGolemPortraitDeathrattle(
         context,
         ownerId,
         target,
-        { attack: 2, health: 2 },
+        { attack: 2, health: 2 },source.instanceId,
       );
       pushBattleEvent(context.events, {
         type: "buff",
@@ -41140,6 +41165,7 @@ function applyStartOfCombatHeroPowers(
       for (const targetPlayerId of context.playerIds) {
         for (const target of context.boards[targetPlayerId]) {
           const triggeredHealth = healthGainedFromExternalAttack(target, 2);
+          const pending=activeBonusKeywordObservation!==null&&pendingConditionalShieldThreshold(target);
           target.attack += 2;
           target.health += triggeredHealth;
           if (triggeredHealth > 0) {
@@ -41150,19 +41176,21 @@ function applyStartOfCombatHeroPowers(
               triggeredHealth,
             );
           }
-          reconcileConditionalMinion(target);
+          const fresh=reconcileConditionalMinion(target)&&pending;
+          let mirrorFresh=false;
           const persistentOwner = persistentOwners.get(targetPlayerId);
           const persistentTarget = persistentOwner?.board.find(
             (minion) => minion.instanceId === target.instanceId,
           );
           if (persistentTarget) {
             persistentTarget.attack += 2;
-            reconcileConditionalMinion(persistentTarget);
+            mirrorFresh=reconcileConditionalMinion(persistentTarget);
             refreshDynamicMinionDescription(
               persistentTarget,
               persistentOwner,
             );
           }
+          if(fresh)observeCombatBonusKeywordGain(context,targetPlayerId,target,"divineShield","combat-hero-all-threshold",mirrorFresh?1:0,owner.heroPowerId);
           pushBattleEvent(context.events, {
             type: "buff",
             actorPlayerId: owner.id,
@@ -41204,6 +41232,7 @@ function applyStartOfCombatHeroPowers(
         });
         for (const target of uniqueTargets) {
           const triggeredHealth = healthGainedFromExternalAttack(target, 2);
+          const pending=activeBonusKeywordObservation!==null&&pendingConditionalShieldThreshold(target);
           target.attack += 2;
           target.health += 1 + triggeredHealth;
           if (triggeredHealth > 0) {
@@ -41214,7 +41243,8 @@ function applyStartOfCombatHeroPowers(
               1 + triggeredHealth,
             );
           }
-          reconcileConditionalMinion(target);
+          const fresh=reconcileConditionalMinion(target)&&pending;
+          let mirrorFresh=false;
           const persistentOwner = persistentOwners.get(owner.id);
           const persistentTarget = persistentOwner?.board.find(
             (minion) => minion.instanceId === target.instanceId,
@@ -41222,12 +41252,13 @@ function applyStartOfCombatHeroPowers(
           if (persistentTarget) {
             persistentTarget.attack += 2;
             persistentTarget.health += 1;
-            reconcileConditionalMinion(persistentTarget);
+            mirrorFresh=reconcileConditionalMinion(persistentTarget);
             refreshDynamicMinionDescription(
               persistentTarget,
               persistentOwner,
             );
           }
+          if(fresh)observeCombatBonusKeywordGain(context,owner.id,target,"divineShield","combat-hero-flanks-threshold",mirrorFresh?1:0,owner.heroPowerId);
           pushBattleEvent(context.events, {
             type: "buff",
             actorPlayerId: owner.id,
@@ -41283,6 +41314,7 @@ function applyStartOfCombatHeroPowers(
             target,
             buffAttack,
           );
+          const pending=activeBonusKeywordObservation!==null&&pendingConditionalShieldThreshold(target);
           target.attack += buffAttack;
           target.health += buffHealth + triggeredHealth;
           if (triggeredHealth > 0) {
@@ -41293,7 +41325,8 @@ function applyStartOfCombatHeroPowers(
               buffHealth + triggeredHealth,
             );
           }
-          reconcileConditionalMinion(target);
+          const fresh=reconcileConditionalMinion(target)&&pending;
+          let mirrorFresh=false;
           const persistentOwner = persistentOwners.get(owner.id);
           const persistentTarget = persistentOwner?.board.find(
             (minion) => minion.instanceId === target.instanceId,
@@ -41301,12 +41334,13 @@ function applyStartOfCombatHeroPowers(
           if (persistentTarget) {
             persistentTarget.attack += buffAttack;
             persistentTarget.health += buffHealth;
-            reconcileConditionalMinion(persistentTarget);
+            mirrorFresh=reconcileConditionalMinion(persistentTarget);
             refreshDynamicMinionDescription(
               persistentTarget,
               persistentOwner,
             );
           }
+          if(fresh)observeCombatBonusKeywordGain(context,owner.id,target,"divineShield","combat-hero-menagerie-threshold",mirrorFresh?1:0,owner.heroPowerId);
           pushBattleEvent(context.events, {
             type: "buff",
             actorPlayerId: owner.id,
@@ -41853,8 +41887,10 @@ function simulateBattle(
   playerA.nextCombatHealthBonus = 0;
   playerB.nextCombatAttackBonus = 0;
   playerB.nextCombatHealthBonus = 0;
-  applyCombatAuras(boardA);
-  applyCombatAuras(boardB);
+  const auraReceipts=activeBonusKeywordObservation?.state===state
+    ?[] as Array<{ownerId:PlayerId;target:MinionInstance}>:undefined;
+  applyCombatAuras(boardA,auraReceipts?target=>auraReceipts.push({ownerId:playerA.id,target}):undefined);
+  applyCombatAuras(boardB,auraReceipts?target=>auraReceipts.push({ownerId:playerB.id,target}):undefined);
   const initialBoards: Record<PlayerId, MinionInstance[]> = {
     [playerA.id]: cloneBoard(boardA),
     [playerB.id]: cloneBoard(boardB),
@@ -42028,6 +42064,11 @@ function simulateBattle(
       ),
     },
   };
+  if(auraReceipts)for(const gain of auraReceipts){
+    // The opening aura is an aggregate over current aura sources; no single
+    // source is fabricated, and the original board itself was not modified.
+    observeCombatBonusKeywordGain(context,gain.ownerId,gain.target,"divineShield","combat-initial-aura-threshold",0);
+  }
   const healthABefore = playerA.health;
   const healthBBefore = playerB.health;
   const armorABefore = playerA.armor;

@@ -3,6 +3,8 @@ import test from "node:test";
 
 import {
   createGame,
+  gameTransition,
+  gameTransitionWithBonusKeywordGainDiagnostics,
   gameReducer,
   getSpellcraftDefinition,
   getTavernSpellDefinition,
@@ -543,4 +545,113 @@ test("AI valuation recognizes targeted-spell and Bounty payoff", () => {
   assert.ok(
     scoreMinionForAi(player, privateer) > privateerWithoutBounty,
   );
+});
+
+/** Controlled combat fixture. Native reducer, same state/trace as baseline;
+ * synthetic boards are not evidence of ordinary-pool exposure. */
+function stage4Combat(
+  seed:number,
+  humanBoard:BoardMinionInstance[],
+  enemyBoard:BoardMinionInstance[],
+  configure?:(state:GameState,human:PlayerState,enemy:PlayerState)=>void,
+){
+  const state=createGame(seed,undefined,undefined,"battlegrounds-36.0.3-247416-s15-mix-v146");
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=10;
+  const human=humanPlayer(state),enemy=keepOnlyOneOpponent(state);
+  for(const p of state.players){p.heroPowerId=null;p.trinketIds=[];p.freeRefreshes=0;}
+  human.board=humanBoard;enemy.board=enemyBoard;
+  configure?.(state,human,enemy);
+  const before=JSON.stringify(state);
+  const action={type:"END_TURN"} as const;
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const next=gameTransitionWithBonusKeywordGainDiagnostics(state,action,r=>rows.push(r));
+  assert.deepEqual(next,gameTransition(state,action));assert.equal(JSON.stringify(state),before);
+  assert.ok(next.accepted&&next.state.lastBattle);
+  return {state:next.state,battle:next.state.lastBattle,rows,humanId:human.id,enemyId:enemy.id};
+}
+function stage4Wall(id="stage4-wall"){
+  return definitionMinion("BG35_801",id,{attack:1,health:1000,taunt:true,divineShield:false,reborn:false});
+}
+function stage4Survivor(id:string,attack:number,overrides:Partial<BoardMinionInstance>={}){
+  return definitionMinion("BG35_814",id,{attack,health:100,divineShield:false,...overrides});
+}
+test("stage4 genuine combat Blood Gem targeting grants newly acquired Venomous once; no temporary-to-permanent duplicate",()=>{
+  for(const [golden,already] of [[false,false],[true,false],[true,true]] as const){
+    const caster=definitionMinion("BG26_867","stage4-gem-caster",{attack:0,health:1,taunt:true});
+    const puffer=(golden?goldenMinion:definitionMinion)("BG25_039","stage4-puffer",{
+      attack:0,health:100,venomous:already,temporaryVenomous:already,
+    });
+    const {rows,battle}=stage4Combat(0xf480,[caster,puffer],[stage4Wall()]);
+    const gains=rows.filter(r=>r.origin==="combat-targeted-venomous"&&r.targetId===puffer.instanceId);
+    assert.ok(battle.events.some(e=>e.type==="buff"&&e.targetInstanceId===puffer.instanceId&&e.minion?.venomous));
+    assert.equal(gains.length,already?0:1);
+    if(!already)assert.deepEqual([gains[0].keyword,gains[0].temporary,gains[0].sourceId,gains[0].retentionMultiplier,gains[0].originalRecipient],
+      ["venomous",!golden,caster.instanceId,0,true]);
+  }
+});
+test("stage4 Humming Bird actual global combat attack triggers one live conditional shield, not initial card or consumed threshold",()=>{
+  for(const [golden,attack] of [[false,5],[true,4]] as const){
+    const bird=(golden?goldenMinion:definitionMinion)("s15-BG26_805","stage4-humming-bird");
+    const target=stage4Survivor("stage4-bird-survivor",attack);
+    const consumed=stage4Survivor("stage4-consumed",attack,{effectCounters:{conditionalKeywordTriggered:1}});
+    const initiallyHigh=stage4Survivor("stage4-initial-high",6);
+    const {rows,state,battle,humanId}=stage4Combat(0xfa101,[bird,target,consumed,initiallyHigh],[stage4Wall()]);
+    const gains=rows.filter(r=>r.origin==="combat-wide-attack-threshold");
+    assert.equal(gains.length,1);assert.deepEqual([gains[0].targetId,gains[0].sourceId,gains[0].keyword,gains[0].retentionMultiplier,gains[0].originalRecipient],
+      [target.instanceId,bird.instanceId,"divineShield",0,true]);
+    assert.equal(battle.initialBoards[humanId].find(c=>c.instanceId===target.instanceId)?.divineShield,false);
+    assert.ok(battle.events.some(e=>e.actorInstanceId===bird.instanceId&&e.targetInstanceId===target.instanceId&&e.minion?.divineShield===true));
+    assert.equal(humanPlayer(state).board.find(c=>c.instanceId===target.instanceId)?.divineShield,false);
+  }
+});
+test("stage4 start-of-combat Deathwing grants conditional shields to both actual combat sides and records only their own mirror writeback",()=>{
+  const a=stage4Survivor("stage4-deathwing-own",4),b=stage4Survivor("stage4-deathwing-opponent",4,{health:1000});
+  const {rows,state,battle,humanId,enemyId}=stage4Combat(0xfa102,[a],[b],(_s,h)=>{h.heroPowerId="hero-power-all-will-burn";});
+  const gains=rows.filter(r=>r.origin==="combat-hero-all-threshold");
+  assert.deepEqual(gains.map(r=>[r.seat,r.targetId,r.sourceId,r.retentionMultiplier]),
+    [battle.playerAId,battle.playerBId].map(seat=>[seat,seat===humanId?a.instanceId:b.instanceId,"hero-power-all-will-burn",1]));
+  for(const [seat,id] of [[humanId,a.instanceId],[enemyId,b.instanceId]])assert.equal(state.players.find(p=>p.id===seat)?.board.find(c=>c.instanceId===id)?.divineShield,true);
+});
+test("stage4 native flanks and per-tribe hero stat gains have separate actual source receipts and no mirror duplicate",()=>{
+  for(const [hero,origin] of [["hero-power-tb_baconshop_hp_069","combat-hero-flanks-threshold"],["hero-power-tb_baconshop_hp_037a","combat-hero-menagerie-threshold"]] as const){
+    const target=stage4Survivor("stage4-hero-target",4);
+    const {rows,state}=stage4Combat(0xfa103,[target],[stage4Wall()],(_s,h)=>{h.heroPowerId=hero;h.goldSpentThisTurn=10;});
+    const gains=rows.filter(r=>r.origin===origin);
+    assert.equal(gains.length,1);
+    assert.deepEqual([gains[0].targetId,gains[0].sourceId,gains[0].retentionMultiplier], [target.instanceId,hero,1]);
+    assert.equal(humanPlayer(state).board.find(c=>c.instanceId===target.instanceId)?.divineShield,true);
+  }
+});
+test("stage4 controlled conditional aura threshold excludes naked initialization; merged aura has no fictitious single source",()=>{
+  // Synthetic dual tribe exercises generic native aura paths, not normal BG35_814 print.
+  const target=stage4Survivor("stage4-aura-target",4,{tribes:["dragon","murloc"]});
+  const stale=stage4Survivor("stage4-aura-stale",6,{tribes:["dragon","murloc"]});
+  const aura=definitionMinion("murloc-warleader","stage4-aura-source");
+  const {rows,state,battle,humanId}=stage4Combat(0xfa104,[aura,target,stale],[stage4Wall()]);
+  const gains=rows.filter(r=>r.origin==="combat-initial-aura-threshold");
+  assert.equal(gains.length,1);assert.deepEqual([gains[0].targetId,gains[0].sourceId,gains[0].retentionMultiplier],[target.instanceId,null,0]);
+  assert.equal(battle.initialBoards[humanId].find(c=>c.instanceId===target.instanceId)?.divineShield,true);
+  assert.equal(humanPlayer(state).board.find(c=>c.instanceId===target.instanceId)?.divineShield,false);
+});
+test("stage4 controlled after-insertion aura grants a real conditional shield to an existing living ally, not the incoming body's initial flags",()=>{
+  // Synthetic dual tribe tests generic aura effects, while the real Forager
+  // summons the original held Warleader in the native combat path.
+  const target=stage4Survivor("stage4-new-aura-target",4,{tribes:["dragon","murloc"]});
+  const source=definitionMinion("s15-BG27_556","stage4-forager");
+  const held=definitionMinion("murloc-warleader","stage4-held-aura");
+  const {rows,battle}=stage4Combat(0xfa105,[source,target],[stage4Wall()],(_s,h)=>{h.hand=[held];});
+  const gain=rows.find(r=>r.origin==="combat-new-aura-threshold"&&r.targetId===target.instanceId);
+  assert.ok(gain);
+  assert.equal(gain.retentionMultiplier,0);
+  assert.ok(battle.events.some(e=>e.type==="summon"&&e.targetInstanceId===gain.sourceId&&e.minion?.definitionId==="murloc-warleader"));
+});
+test("stage4 controlled Naga health watcher creates threshold shield at its actual additional Attack pulse, not at mere health gain",()=>{
+  const target=stage4Survivor("stage4-health-target",4,{tribes:["dragon","naga"]});
+  const watcher=definitionMinion("BG33_920","stage4-health-watcher");
+  const caster=definitionMinion("s15-BG36_245","stage4-health-spell-source");
+  const {rows,battle}=stage4Combat(0xfa106,[caster,watcher,target],[stage4Wall()]);
+  const gain=rows.filter(r=>r.origin==="combat-health-trigger-threshold"&&r.targetId===target.instanceId);
+  assert.equal(gain.length,1);
+  assert.deepEqual([gain[0].sourceId,gain[0].keyword,gain[0].retentionMultiplier],[watcher.instanceId,"divineShield",0]);
+  assert.ok(battle.events.some(e=>e.type==="buff"&&e.actorInstanceId===watcher.instanceId&&e.targetInstanceId===target.instanceId&&e.minion?.divineShield));
 });
