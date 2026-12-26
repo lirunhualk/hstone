@@ -1,0 +1,31 @@
+{
+  "protocol": "frostlamp-v156-health-resource-v1",
+  "baseline": "ce76ca2ddf2a5d323d24f8fd32bb8fb57f316c52",
+  "range": {
+    "startSeed": 102910001,
+    "seeds": 48
+  },
+  "gate": {
+    "minSeatTurns": 12,
+    "minGames": 8,
+    "minProfiles": 4,
+    "minPhysicalLifetimes": 8
+  },
+  "lateRound": 9,
+  "poolHash": "f021220ebd2d952fda1989412008f4454b60ace740bd245e37186befdb921db2",
+  "purpose": "Actual terminal strict immediately payable health-priced opportunities; no new scoring, no AI promotion. Hasty and refresh independently require gate; frozen source and no rerun. Hasty excludes any later actual payment for same physical offer. Same-pool phase hashes must exactly match deployed original.",
+  "filesSha256": {
+    "lib/game/engine.ts": "bb9e4ba6a299e9ff8163dafd542c6230260f902eef212ecbf9cde5a6d8ae111c",
+    "lib/game/content.ts": "9671a627a2940431478865a2fddb9091875a0278d301e1ca65619cdd5f4a08d3",
+    "scripts/diagnose-ai-health-resource.ts": "ead66edf01d2bf799cedc2a590f35e1225782fb94b67e9b8e70e86ca17b058bc",
+    "scripts/summarize-ai-health-resource.py": "ba0c9646bb8a3d92fe35cdf2d00ced382f45440febe15e7785f23933616abb73",
+    "scripts/ai-seed-ledger.ts": "d5afaa4ba0702c1df9b1c0ffcb623ac09ecc7d6d741ed26f39e1c69e2d11468d",
+    "tests/frostlamp-season.test.ts": "a302b020552e7beba314f3afbe9a8ec93cafd74bca135837241a6f615ba4db72"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "9671a627a2940431478865a2fddb9091875a0278d301e1ca65619cdd5f4a08d3",
+    "lib/game/engine.ts": "de3218e2aa2a3d8c8ae86131c6360f484926dc0d98b07deed8e40c6dea6aa423",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "3df491a56b6a7e62ff428f33b99274955595593a20b71c81c6ab01caab751ad4"
+  }
+}

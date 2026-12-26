@@ -10706,3 +10706,92 @@ test("v156 actual fifth refresh Treasure Seeker reward receives golden stats and
   assert.match(reward.description,/\+2\/\+4/u);
   assert.equal(s.players[0].systemEventCounters.treasureSeeksRefreshes,0);
 });
+
+/** Actual purchased physical support and filler bodies; a controlled formal
+ * AI seat receives them before the recruit turn. No future shop is sampled. */
+function healthWindowFixture(mode:"refresh-stop"|"refresh-paid"|"hasty-blocked"|"hasty-paid"):GameState{
+  let s=createGame(123022,undefined,FROSTLAMP_SEASON_ID,S15_V156_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  // Draw one real opponent separately into hand before drafting all seven test bodies.
+  s=buyCopies(s,"BG35_801");
+  const foe=s.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId==="BG35_801")!;
+  assert.ok(foe.kind==="minion");
+  s.players[0].hand=s.players[0].hand.filter(c=>c!==foe);
+  for(const id of [S15_PAIN_PROMOTER_ID,S15_REWINDER_ID,"BG27_002","BGS_131","BG23_318","BG25_354",
+    mode.startsWith("refresh")?"s15-BG26_524":"BG35_801"])s=engineerAdd(s,id);
+  let offer:GameState["players"][number]["spellShop"]=null;
+  if(mode.startsWith("hasty")){
+    s=spellOnly(s,"tavern-spell-hasty-excavation",6);
+    offer=s.players[0].spellShop;assert.ok(offer);
+  }
+  const human=s.players[0],ai=s.players[1];
+  const actualBoard=human.board;
+  assert.equal(actualBoard.length,7);
+  s.players[1].board=[foe];
+  prepareTravelFight(s,1,1);
+  human.board=[foe];ai.board=actualBoard;
+  for(const c of ai.board){c.attack+=100;c.health+=100;}
+  human.gold=0;human.shop=[];human.hand=[];human.spellShop=null;human.additionalSpellShop=[];
+  ai.gold=mode==="refresh-paid"?3:0;ai.shop=[];ai.hand=[];ai.spellShop=offer;ai.additionalSpellShop=[];
+  ai.tavernTier=6;ai.health=mode==="hasty-blocked"?4:40;ai.armor=0;ai.freeRefreshes=0;
+  ai.heroPowerId=null;ai.trinketIds=[];ai.frozen=false;s.round=10;
+  human.isHuman=false;
+  for(const player of s.players)player.isHuman=false;
+  for(const id of Object.keys(s.pool))s.pool[id]=0;
+  for(const id of Object.keys(s.spellPool))s.spellPool[id]=0;
+  return s;
+}
+test("R154 actual zero-gold late stop identifies finite paid refresh witness; observer is detached",async()=>{
+  const {advanceHeadlessGameWithHealthResourceDiagnostics}=await import("../lib/game/engine.ts");
+  const s=healthWindowFixture("refresh-stop");let observation:ImportHealthRow|undefined;
+  const n=advanceHeadlessGameWithHealthResourceDiagnostics(s,row=>{if(row.seat==="player-1")observation=row;});
+  assert.deepEqual(n,advanceHeadlessGame(s));
+  const row=observation!;assert.ok(row);
+  const terminal=row.healthWindows?.find(w=>w.stage==="terminal");
+  assert.ok(terminal?.strictUnusedHealthRefresh);
+  assert.equal(terminal.refresh?.definitionId,"s15-BG26_524");
+  assert.equal(terminal.refresh?.remainingHealthRefreshes,2);
+  assert.equal(terminal.gold,0);assert.equal(terminal.frozen,false);
+  assert.equal(row.healthPayments?.length,0);
+  // Real legal counterpart: one human refresh through the native reducer.
+  // Keep the real board, instead of assuming the result of a hypothetical roll.
+  const actual=structuredClone(s);actual.humanPlayerId="player-1";actual.players[1].isHuman=true;
+  const p=actual.players[1],pain=p.board.find(c=>c.definitionId===S15_PAIN_PROMOTER_ID)!;
+  const r=gameReducer(actual,{type:"REFRESH_SHOP"}),after=r.players[1],grown=after.board.find(c=>c.instanceId===pain.instanceId)!;
+  assert.deepEqual([after.health,after.armor,after.gold,after.heroDamageTakenThisGame],[p.health,p.armor,p.gold,1]);
+  assert.deepEqual([grown.attack-pain.attack,grown.health-pain.health],[1,2]);
+});
+type ImportHealthRow=import("../lib/game/engine.ts").AiRecruitFlowRow;
+test("R154 actual health refresh receipts distinguish paid damage with rewind from free and future quotes",async()=>{
+  const {advanceHeadlessGameWithHealthResourceDiagnostics}=await import("../lib/game/engine.ts");
+  const s=healthWindowFixture("refresh-paid");let observation:ImportHealthRow|undefined;
+  const n=advanceHeadlessGameWithHealthResourceDiagnostics(s,row=>{if(row.seat==="player-1")observation=row;});
+  assert.deepEqual(n,advanceHeadlessGame(s));
+  const receipts=observation!.healthPayments!.filter(r=>r.kind==="refresh");
+  assert.equal(receipts.length,2);
+  for(const r of receipts){assert.equal(r.definitionId,"s15-BG26_524");assert.equal(r.cost,1);
+    assert.deepEqual([r.healthAfter,r.armorAfter,r.historyAfter-r.historyBefore],[r.healthBefore,r.armorBefore,1]);
+    const pain=r.targets.find(t=>t.definitionId===S15_PAIN_PROMOTER_ID)!;assert.deepEqual([pain.attackAfter-pain.attackBefore,pain.healthAfter-pain.healthBefore],[1,2]);
+  }
+});
+test("R154 actual low-health Hasty Excavation floor blocks native buy; healthy paid action receipts record real rewind and growth",async()=>{
+  const {advanceHeadlessGameWithHealthResourceDiagnostics}=await import("../lib/game/engine.ts");
+  for(const mode of ["hasty-blocked","hasty-paid"] as const){
+    const s=healthWindowFixture(mode);let observation:ImportHealthRow|undefined;
+    const n=advanceHeadlessGameWithHealthResourceDiagnostics(s,row=>{if(row.seat==="player-1")observation=row;});
+    assert.deepEqual(n,advanceHeadlessGame(s));
+    const row=observation!,offer=s.players[1].spellShop!;
+    if(mode==="hasty-blocked"){
+      const terminal=row.healthWindows?.find(w=>w.stage==="terminal");assert.ok(terminal);
+      assert.deepEqual(terminal.strictHastyIds,[offer.instanceId]);assert.equal(row.healthPayments?.length,0);
+      assert.equal(row.purchases.some(p=>p.instanceId===offer.instanceId),false);
+    }else{
+      const receipt=row.healthPayments?.find(r=>r.kind==="spell"&&r.instanceId===offer.instanceId);assert.ok(receipt);
+      assert.equal(receipt.definitionId,"tavern-spell-hasty-excavation");assert.equal(receipt.cost,3);
+      assert.equal(receipt.historyAfter-receipt.historyBefore,3);assert.equal(receipt.healthAfter,receipt.healthBefore);
+      const pain=receipt.targets.find(t=>t.definitionId===S15_PAIN_PROMOTER_ID)!;
+      assert.deepEqual([pain.attackAfter-pain.attackBefore,pain.healthAfter-pain.healthBefore],[3,6]);
+      assert.equal(row.purchases.some(p=>p.instanceId===offer.instanceId),true);
+    }
+  }
+});

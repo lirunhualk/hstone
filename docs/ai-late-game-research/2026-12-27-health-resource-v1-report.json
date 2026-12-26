@@ -1,0 +1,835 @@
+{
+  "range": {
+    "startSeed": 102910001,
+    "seeds": 48
+  },
+  "gate": {
+    "minSeatTurns": 12,
+    "minGames": 8,
+    "minProfiles": 4,
+    "minPhysicalLifetimes": 8
+  },
+  "lateRound": 9,
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v156",
+    "poolHash": "f021220ebd2d952fda1989412008f4454b60ace740bd245e37186befdb921db2",
+    "initialHealth": 40
+  },
+  "completed": 48,
+  "phases": 1726,
+  "formalTurns": 4793,
+  "eligibleTurns": 2725,
+  "lateEligibleTurns": 1213,
+  "eligibleGames": 27,
+  "rawSha256": "b3c46bf957447bd7498986e8d80c6b1010c82dd444a62d01ecfe4a677f06e894",
+  "trajectories": [
+    {
+      "seed": 102910001,
+      "eligible": true,
+      "phases": 30,
+      "sha256": "e41becd90a9d91cb7e8d4fd087d8e8483daf7dbf9721687cf19549ae475c9ba4"
+    },
+    {
+      "seed": 102910002,
+      "eligible": true,
+      "phases": 36,
+      "sha256": "91ac17f87895aa6069b22b8899c8379b54b05bd121414500a39f22f983b38b7d"
+    },
+    {
+      "seed": 102910003,
+      "eligible": true,
+      "phases": 36,
+      "sha256": "85e3c54a179fd17750b02c5786091abcc4437281507b10cf2be42c111200e2ba"
+    },
+    {
+      "seed": 102910004,
+      "eligible": false,
+      "phases": 30,
+      "sha256": "cd2906e7c5e46d3dfbad3b6947e6e7176d722bca003dc76118b6bf4596756b32"
+    },
+    {
+      "seed": 102910005,
+      "eligible": true,
+      "phases": 32,
+      "sha256": "e3463a6f8fa8f4cbd1f3d283fe5a02ae9d5b15d85891b398d91f4414207a2b1c"
+    },
+    {
+      "seed": 102910006,
+      "eligible": true,
+      "phases": 40,
+      "sha256": "5823f1164e54849af6d4e004808c6fa965e037f6abed577ea6c33fdae2469c71"
+    },
+    {
+      "seed": 102910007,
+      "eligible": false,
+      "phases": 36,
+      "sha256": "90c1e6dac1a5255492e4949c274f11ebf45819bb43523e0ec07e66525be19199"
+    },
+    {
+      "seed": 102910008,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "aa4f41ea1705682295189dd8683d3d8d4d53b75357b7fa639e1c8f45500c40c9"
+    },
+    {
+      "seed": 102910009,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "6152dab6faa78467d196b90aedb08f5cc4fd6b17f14b7662a51ceeb0be5044aa"
+    },
+    {
+      "seed": 102910010,
+      "eligible": true,
+      "phases": 38,
+      "sha256": "8c7b5b11d2c515959ec9fd65743a02463bace2d6e1ed0a3dfb76c90762ef1cdf"
+    },
+    {
+      "seed": 102910011,
+      "eligible": false,
+      "phases": 32,
+      "sha256": "58ef2ac3f745782be27f929ebaa35803b95c1beddbe84b2d120e2b1bd73d0bf9"
+    },
+    {
+      "seed": 102910012,
+      "eligible": false,
+      "phases": 40,
+      "sha256": "0fd624c43298b0c1957c12c4184f39a2215725d2bbf6a0c10b57da10892020f0"
+    },
+    {
+      "seed": 102910013,
+      "eligible": true,
+      "phases": 32,
+      "sha256": "91a243502c9ed0246c3a3af62e33766032562c1a3e1ca702ffc61e4b0aee82da"
+    },
+    {
+      "seed": 102910014,
+      "eligible": true,
+      "phases": 36,
+      "sha256": "b241bd4e9968103229dabb787499d24a5b7974a8f9a9718b19c61d40add4b1d4"
+    },
+    {
+      "seed": 102910015,
+      "eligible": false,
+      "phases": 36,
+      "sha256": "b19b1c330c17186d6c9d249bae9595b4013720900edde434ec92bc4d038db4a3"
+    },
+    {
+      "seed": 102910016,
+      "eligible": false,
+      "phases": 34,
+      "sha256": "f06497e0c4fd7dc1dd80b9b8f818c9d8b1fe4f784f7fcd3e854ccad0f8627849"
+    },
+    {
+      "seed": 102910017,
+      "eligible": false,
+      "phases": 40,
+      "sha256": "c3186788e2e70fb1203c0c86a3aa3b4a6f0e86df5290aea56506c2bec0e7f3cf"
+    },
+    {
+      "seed": 102910018,
+      "eligible": false,
+      "phases": 30,
+      "sha256": "5c6ebdc4324962bd218e250c09577b8901167916b7fd437da40160abd2147901"
+    },
+    {
+      "seed": 102910019,
+      "eligible": false,
+      "phases": 36,
+      "sha256": "6a14b0ae11ab2a1bbc18bdd4f11cbd54304d0813fda2a4422b7b3e52dc45f8d6"
+    },
+    {
+      "seed": 102910020,
+      "eligible": false,
+      "phases": 34,
+      "sha256": "c163d56d96343b60c8517b85a7110c486b798f87e69eedb0b8833dd5ebb84f1a"
+    },
+    {
+      "seed": 102910021,
+      "eligible": false,
+      "phases": 34,
+      "sha256": "09e8441fa7b5715b093f1d4e0527772f321d8735c7f5b45dd19d61c6b2ff7beb"
+    },
+    {
+      "seed": 102910022,
+      "eligible": true,
+      "phases": 38,
+      "sha256": "1692b811ee0e49711a3f7e887f37c6aa37c5106b5093512890f52fdb51566c94"
+    },
+    {
+      "seed": 102910023,
+      "eligible": false,
+      "phases": 40,
+      "sha256": "864138de3b9674da1af7a832b1a9f1d8dce59f67f2edf4edd81e2e005eb82b9c"
+    },
+    {
+      "seed": 102910024,
+      "eligible": true,
+      "phases": 44,
+      "sha256": "b63410508fb1152cd0d54d67ed4a0814e98ceb96e942a789c87c58d1b5b3601a"
+    },
+    {
+      "seed": 102910025,
+      "eligible": true,
+      "phases": 32,
+      "sha256": "d30a3723812068cfb39b72868ad6179caf0c52877308fa57a52dd82bd61f7122"
+    },
+    {
+      "seed": 102910026,
+      "eligible": false,
+      "phases": 34,
+      "sha256": "15c7a66ca8b55f777d81f9993feb5ec27f82b0d5631e2f6032119f83dfae4b1c"
+    },
+    {
+      "seed": 102910027,
+      "eligible": true,
+      "phases": 38,
+      "sha256": "b173689d54cc04c81d9b3a701a81d9724895766903de544973cb80d1d716cc77"
+    },
+    {
+      "seed": 102910028,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "edfa31ec8f1eaf7c3d7dfa66d88f0b7bbdf48a4be7f3b82a1c09c376166ea559"
+    },
+    {
+      "seed": 102910029,
+      "eligible": true,
+      "phases": 28,
+      "sha256": "0d3723c7839dfb865a9ccc24ab7dbb18d187394ff87f62d02c947f1d9eafd55e"
+    },
+    {
+      "seed": 102910030,
+      "eligible": true,
+      "phases": 40,
+      "sha256": "e4696089ae401db2900298261f5411b312f8103003d5fe21adc8e8302ec82404"
+    },
+    {
+      "seed": 102910031,
+      "eligible": false,
+      "phases": 42,
+      "sha256": "c6868ef40b6262467f4d539ea2627c5bfacbb133c12a70c86ad5148aa802ca93"
+    },
+    {
+      "seed": 102910032,
+      "eligible": false,
+      "phases": 36,
+      "sha256": "e811e059ad32d09acc1b01be80d3248be2974117c53a439e1be153ad484bca16"
+    },
+    {
+      "seed": 102910033,
+      "eligible": true,
+      "phases": 34,
+      "sha256": "a49b1277d82e1111b6f00b7f6946ee2f798272ae4dd9e1425ca51b11258fc074"
+    },
+    {
+      "seed": 102910034,
+      "eligible": true,
+      "phases": 38,
+      "sha256": "b3566d8f3c45d05a0daa92d9a90c098cefb3847b39a8c0ae40072e39b3f9fd9d"
+    },
+    {
+      "seed": 102910035,
+      "eligible": true,
+      "phases": 40,
+      "sha256": "d700a395d58352d5592802f836296d312adeaadd5e1b80201398ce5c47002b95"
+    },
+    {
+      "seed": 102910036,
+      "eligible": false,
+      "phases": 32,
+      "sha256": "528fd73c024c3117643696c1a9d29d1a36f4ba0f4a47f99b30630084efe41afe"
+    },
+    {
+      "seed": 102910037,
+      "eligible": true,
+      "phases": 50,
+      "sha256": "52b656f96f38cd01a9da255bf394aacfba92b1d50aa6587ec6482650875c7e48"
+    },
+    {
+      "seed": 102910038,
+      "eligible": true,
+      "phases": 30,
+      "sha256": "9c68e7f892dad88e7498358ae05311c7594c70458aa262a3b8e67ee5547404bd"
+    },
+    {
+      "seed": 102910039,
+      "eligible": true,
+      "phases": 36,
+      "sha256": "7bc8a78dfdad771ee40ed8958dc41697b9853bf687e0a7fea5f8000221937d8d"
+    },
+    {
+      "seed": 102910040,
+      "eligible": false,
+      "phases": 36,
+      "sha256": "8a09d0618a122f9a981259880ff1cc6ca0f1b9b214b0f77508ac83a82652aa0b"
+    },
+    {
+      "seed": 102910041,
+      "eligible": true,
+      "phases": 38,
+      "sha256": "e01bd28d67db73481cd2965a84109d0386416fb1700068f28272aad2627eed47"
+    },
+    {
+      "seed": 102910042,
+      "eligible": true,
+      "phases": 38,
+      "sha256": "6af73df700ba3248445968f4b239c206da6e8533e505084e96456b324259c4fa"
+    },
+    {
+      "seed": 102910043,
+      "eligible": false,
+      "phases": 36,
+      "sha256": "d4012a832c68b4f0270b012d82edf695cab662d7738ae210388825335555822c"
+    },
+    {
+      "seed": 102910044,
+      "eligible": true,
+      "phases": 32,
+      "sha256": "56fb1732fab1c2af9953e24268ac6222c3f3d37c1fd286b4ed1defcd27532914"
+    },
+    {
+      "seed": 102910045,
+      "eligible": true,
+      "phases": 44,
+      "sha256": "620b5ca77d4341308b854dd0ecd7d025fceabbf1dfae044868bb5a4ac47db06d"
+    },
+    {
+      "seed": 102910046,
+      "eligible": false,
+      "phases": 40,
+      "sha256": "c2523409a3e0191885dabeaf9fad1cbf174d0257966ef99b6fca87300b60596d"
+    },
+    {
+      "seed": 102910047,
+      "eligible": false,
+      "phases": 34,
+      "sha256": "65a59130d3e551dd83360a5fb1bd184c76bd4e43ba86bba078e04c6574f2b188"
+    },
+    {
+      "seed": 102910048,
+      "eligible": false,
+      "phases": 32,
+      "sha256": "1ebc1530529717b2a387b915bd4de321e27b676a63363f4023a327f390809525"
+    }
+  ],
+  "relevantRows": 439,
+  "paidByKind": {
+    "refresh": 99,
+    "spell": 299,
+    "minion": 4
+  },
+  "paidByDefinition": {
+    "refresh/s15-BG26_524": {
+      "charges": 99,
+      "cost": 99,
+      "netDamage": 77,
+      "zeroNetDamage": 22,
+      "lateCharges": 51,
+      "painTargetEvents": 18,
+      "painAttackGain": 18,
+      "painHealthGain": 36
+    },
+    "spell/s15-BG36_624": {
+      "charges": 6,
+      "cost": 12,
+      "netDamage": 6,
+      "zeroNetDamage": 3,
+      "lateCharges": 5,
+      "painTargetEvents": 3,
+      "painAttackGain": 6,
+      "painHealthGain": 12
+    },
+    "spell/tavern-spell-hasty-excavation": {
+      "charges": 204,
+      "cost": 607,
+      "netDamage": 568,
+      "zeroNetDamage": 13,
+      "lateCharges": 70,
+      "painTargetEvents": 21,
+      "painAttackGain": 69,
+      "painHealthGain": 138
+    },
+    "minion/BG25_041": {
+      "charges": 1,
+      "cost": 3,
+      "netDamage": 3,
+      "zeroNetDamage": 0,
+      "lateCharges": 1
+    },
+    "spell/tavern-spell-leaf-through-the-pages": {
+      "charges": 1,
+      "cost": 1,
+      "netDamage": 1,
+      "zeroNetDamage": 0,
+      "lateCharges": 1
+    },
+    "spell/tavern-spell-hostile-bounty": {
+      "charges": 1,
+      "cost": 2,
+      "netDamage": 2,
+      "zeroNetDamage": 0,
+      "lateCharges": 1,
+      "painTargetEvents": 1,
+      "painAttackGain": 2,
+      "painHealthGain": 4
+    },
+    "spell/frostlamp-kindling": {
+      "charges": 2,
+      "cost": 2,
+      "netDamage": 1,
+      "zeroNetDamage": 1,
+      "lateCharges": 2,
+      "painTargetEvents": 1,
+      "painAttackGain": 1,
+      "painHealthGain": 2
+    },
+    "spell/tavern-spell-time-management": {
+      "charges": 1,
+      "cost": 4,
+      "netDamage": 4,
+      "zeroNetDamage": 0,
+      "lateCharges": 0
+    },
+    "spell/tavern-spell-fleeting-vigor": {
+      "charges": 4,
+      "cost": 4,
+      "netDamage": 2,
+      "zeroNetDamage": 2,
+      "lateCharges": 2,
+      "painTargetEvents": 1,
+      "painAttackGain": 1,
+      "painHealthGain": 2
+    },
+    "spell/tavern-spell-eonars-favor": {
+      "charges": 3,
+      "cost": 6,
+      "netDamage": 2,
+      "zeroNetDamage": 2,
+      "lateCharges": 3,
+      "painTargetEvents": 2,
+      "painAttackGain": 4,
+      "painHealthGain": 8
+    },
+    "spell/tavern-spell-gem-confiscation": {
+      "charges": 5,
+      "cost": 5,
+      "netDamage": 3,
+      "zeroNetDamage": 2,
+      "lateCharges": 5,
+      "painTargetEvents": 6,
+      "painAttackGain": 6,
+      "painHealthGain": 12
+    },
+    "spell/tavern-spell-stir-the-graveyard": {
+      "charges": 4,
+      "cost": 8,
+      "netDamage": 0,
+      "zeroNetDamage": 4,
+      "lateCharges": 4
+    },
+    "spell/s15-BG36_884": {
+      "charges": 5,
+      "cost": 9,
+      "netDamage": 3,
+      "zeroNetDamage": 3,
+      "lateCharges": 3,
+      "painTargetEvents": 1,
+      "painAttackGain": 2,
+      "painHealthGain": 4
+    },
+    "spell/s15-BG32_337": {
+      "charges": 2,
+      "cost": 4,
+      "netDamage": 0,
+      "zeroNetDamage": 2,
+      "lateCharges": 2,
+      "painTargetEvents": 1,
+      "painAttackGain": 2,
+      "painHealthGain": 4
+    },
+    "spell/tavern-spell-reserved-corpse": {
+      "charges": 3,
+      "cost": 9,
+      "netDamage": 0,
+      "zeroNetDamage": 3,
+      "lateCharges": 3,
+      "painTargetEvents": 1,
+      "painAttackGain": 3,
+      "painHealthGain": 6
+    },
+    "spell/tavern-spell-fortify": {
+      "charges": 1,
+      "cost": 1,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 1,
+      "painTargetEvents": 1,
+      "painAttackGain": 1,
+      "painHealthGain": 2
+    },
+    "spell/tavern-spell-unmasked-identity": {
+      "charges": 1,
+      "cost": 3,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 1,
+      "painTargetEvents": 1,
+      "painAttackGain": 3,
+      "painHealthGain": 6
+    },
+    "minion/s15-BG37_008": {
+      "charges": 1,
+      "cost": 3,
+      "netDamage": 3,
+      "zeroNetDamage": 0,
+      "lateCharges": 0
+    },
+    "minion/s15-BG36_731": {
+      "charges": 1,
+      "cost": 3,
+      "netDamage": 3,
+      "zeroNetDamage": 0,
+      "lateCharges": 1
+    },
+    "minion/BG34_500": {
+      "charges": 1,
+      "cost": 3,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 1
+    },
+    "spell/s15-tavern-spell-natural-blessing": {
+      "charges": 2,
+      "cost": 4,
+      "netDamage": 0,
+      "zeroNetDamage": 2,
+      "lateCharges": 2
+    },
+    "spell/tavern-spell-search-the-past": {
+      "charges": 3,
+      "cost": 6,
+      "netDamage": 0,
+      "zeroNetDamage": 3,
+      "lateCharges": 2
+    },
+    "spell/tavern-spell-planar-telescope": {
+      "charges": 2,
+      "cost": 8,
+      "netDamage": 0,
+      "zeroNetDamage": 2,
+      "lateCharges": 2,
+      "painTargetEvents": 1,
+      "painAttackGain": 4,
+      "painHealthGain": 8
+    },
+    "spell/tavern-spell-recruit-a-trainee": {
+      "charges": 1,
+      "cost": 2,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 0
+    },
+    "spell/s15-BG37_320": {
+      "charges": 1,
+      "cost": 1,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 0,
+      "painTargetEvents": 1,
+      "painAttackGain": 1,
+      "painHealthGain": 2
+    },
+    "spell/tavern-spell-tricky-trousers": {
+      "charges": 2,
+      "cost": 2,
+      "netDamage": 0,
+      "zeroNetDamage": 2,
+      "lateCharges": 1,
+      "painTargetEvents": 2,
+      "painAttackGain": 2,
+      "painHealthGain": 4
+    },
+    "spell/tavern-spell-might-of-stormwind": {
+      "charges": 3,
+      "cost": 6,
+      "netDamage": 0,
+      "zeroNetDamage": 3,
+      "lateCharges": 3,
+      "painTargetEvents": 1,
+      "painAttackGain": 2,
+      "painHealthGain": 4
+    },
+    "spell/tavern-spell-saloons-finest": {
+      "charges": 2,
+      "cost": 4,
+      "netDamage": 0,
+      "zeroNetDamage": 2,
+      "lateCharges": 2,
+      "painTargetEvents": 2,
+      "painAttackGain": 4,
+      "painHealthGain": 8
+    },
+    "spell/tavern-spell-wealthy-bounty": {
+      "charges": 1,
+      "cost": 2,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 1,
+      "painTargetEvents": 1,
+      "painAttackGain": 2,
+      "painHealthGain": 4
+    },
+    "spell/tavern-spell-headhunter": {
+      "charges": 2,
+      "cost": 6,
+      "netDamage": 0,
+      "zeroNetDamage": 2,
+      "lateCharges": 2,
+      "painTargetEvents": 3,
+      "painAttackGain": 9,
+      "painHealthGain": 18
+    },
+    "spell/tavern-spell-overpowered": {
+      "charges": 2,
+      "cost": 6,
+      "netDamage": 3,
+      "zeroNetDamage": 1,
+      "lateCharges": 2,
+      "painTargetEvents": 2,
+      "painAttackGain": 6,
+      "painHealthGain": 12
+    },
+    "spell/s15-BG37_900": {
+      "charges": 1,
+      "cost": 1,
+      "netDamage": 1,
+      "zeroNetDamage": 0,
+      "lateCharges": 0
+    },
+    "spell/tavern-spell-them-apples": {
+      "charges": 1,
+      "cost": 1,
+      "netDamage": 1,
+      "zeroNetDamage": 0,
+      "lateCharges": 0
+    },
+    "spell/s15-tavern-spell-sanctify": {
+      "charges": 2,
+      "cost": 2,
+      "netDamage": 1,
+      "zeroNetDamage": 1,
+      "lateCharges": 2
+    },
+    "spell/tavern-spell-careful-mutation": {
+      "charges": 3,
+      "cost": 3,
+      "netDamage": 2,
+      "zeroNetDamage": 1,
+      "lateCharges": 1
+    },
+    "spell/s15-BG28_814": {
+      "charges": 3,
+      "cost": 6,
+      "netDamage": 4,
+      "zeroNetDamage": 1,
+      "lateCharges": 2
+    },
+    "spell/tavern-spell-tavern-dish-banana": {
+      "charges": 1,
+      "cost": 1,
+      "netDamage": 1,
+      "zeroNetDamage": 0,
+      "lateCharges": 0
+    },
+    "spell/tavern-spell-defenders-rites": {
+      "charges": 1,
+      "cost": 2,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 0
+    },
+    "spell/tavern-spell-new-sprout": {
+      "charges": 2,
+      "cost": 6,
+      "netDamage": 0,
+      "zeroNetDamage": 2,
+      "lateCharges": 1
+    },
+    "spell/tavern-spell-pointy-arrow": {
+      "charges": 1,
+      "cost": 1,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 1
+    },
+    "spell/tavern-spell-clone-horn": {
+      "charges": 2,
+      "cost": 8,
+      "netDamage": 4,
+      "zeroNetDamage": 1,
+      "lateCharges": 1
+    },
+    "spell/s15-BG36_880": {
+      "charges": 3,
+      "cost": 9,
+      "netDamage": 3,
+      "zeroNetDamage": 2,
+      "lateCharges": 3,
+      "painTargetEvents": 2,
+      "painAttackGain": 6,
+      "painHealthGain": 12
+    },
+    "spell/tavern-spell-golden-touch": {
+      "charges": 1,
+      "cost": 5,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 1,
+      "painTargetEvents": 1,
+      "painAttackGain": 5,
+      "painHealthGain": 10
+    },
+    "spell/tavern-spell-lost-staff-of-hamuul": {
+      "charges": 1,
+      "cost": 2,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 1,
+      "painTargetEvents": 1,
+      "painAttackGain": 2,
+      "painHealthGain": 4
+    },
+    "spell/tavern-spell-friendly-bounty": {
+      "charges": 3,
+      "cost": 4,
+      "netDamage": 3,
+      "zeroNetDamage": 1,
+      "lateCharges": 1
+    },
+    "spell/tavern-spell-selfish-bounty": {
+      "charges": 1,
+      "cost": 2,
+      "netDamage": 2,
+      "zeroNetDamage": 0,
+      "lateCharges": 0
+    },
+    "spell/tavern-spell-enchanted-lasso": {
+      "charges": 2,
+      "cost": 4,
+      "netDamage": 2,
+      "zeroNetDamage": 1,
+      "lateCharges": 0
+    },
+    "spell/tavern-spell-strike-oil": {
+      "charges": 1,
+      "cost": 3,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 1
+    },
+    "spell/tavern-spell-corrupted-cupcakes": {
+      "charges": 1,
+      "cost": 4,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 1
+    },
+    "spell/tavern-spell-wave-of-gold": {
+      "charges": 1,
+      "cost": 2,
+      "netDamage": 0,
+      "zeroNetDamage": 1,
+      "lateCharges": 1
+    },
+    "spell/tavern-spell-careful-investment": {
+      "charges": 1,
+      "cost": 1,
+      "netDamage": 1,
+      "zeroNetDamage": 0,
+      "lateCharges": 0
+    },
+    "spell/tavern-spell-chefs-choice": {
+      "charges": 1,
+      "cost": 2,
+      "netDamage": 2,
+      "zeroNetDamage": 0,
+      "lateCharges": 1
+    },
+    "spell/tavern-spell-invoke-the-devourer": {
+      "charges": 1,
+      "cost": 4,
+      "netDamage": 4,
+      "zeroNetDamage": 0,
+      "lateCharges": 1
+    },
+    "spell/tavern-spell-tavern-coin": {
+      "charges": 1,
+      "cost": 1,
+      "netDamage": 1,
+      "zeroNetDamage": 0,
+      "lateCharges": 1,
+      "painTargetEvents": 2,
+      "painAttackGain": 2,
+      "painHealthGain": 4
+    }
+  },
+  "strict": {
+    "hasty": {
+      "seatTurns": 1,
+      "games": 1,
+      "profiles": 1,
+      "physicalLifetimes": 1,
+      "gatePassed": false,
+      "witnesses": [
+        [
+          102910006,
+          "player-3",
+          "tempo",
+          9,
+          "card-730"
+        ]
+      ]
+    },
+    "refresh": {
+      "seatTurns": 3,
+      "games": 2,
+      "profiles": 2,
+      "physicalLifetimes": 2,
+      "gatePassed": false,
+      "witnesses": [
+        [
+          102910025,
+          "player-6",
+          "economy",
+          11,
+          "minion-77"
+        ],
+        [
+          102910033,
+          "player-5",
+          "powerLevel",
+          10,
+          "minion-296"
+        ],
+        [
+          102910033,
+          "player-5",
+          "powerLevel",
+          14,
+          "minion-296"
+        ]
+      ]
+    }
+  },
+  "terminalProfiles": {
+    "powerLevel": 23,
+    "economy": 19,
+    "tempo": 12,
+    "magnetic": 12,
+    "deathrattle": 6,
+    "triple": 5,
+    "balanced": 13
+  }
+}

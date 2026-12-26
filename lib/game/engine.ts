@@ -1606,6 +1606,30 @@ function damageRecruitPlayer(
   return { armorAbsorbed: 0, healthDamage: 0 };
 }
 
+export interface AiHealthPaymentReceipt {
+  kind:"minion"|"spell"|"refresh"; instanceId:string; definitionId:string;
+  cost:number; healthBefore:number; armorBefore:number; healthAfter:number; armorAfter:number;
+  historyBefore:number; historyAfter:number; liveRewinderIds:string[];
+  targets:Array<{instanceId:string;definitionId:string;golden:boolean;attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number}>;
+}
+
+/** Observe only actual charged health at the native payment point, not a
+ * quote for a bypassed/free refresh or another incidental damage event. */
+function payRecruitHealth(state:GameState,player:PlayerState,amount:number,kind:AiHealthPaymentReceipt["kind"],
+    instanceId:string,definitionId:string):void {
+  const tracker=aiRecruitFlowTrackers.get(state);
+  const payments=tracker?.player===player?tracker.healthPayments:undefined;
+  if(!payments||amount<=0){damageRecruitPlayer(player,amount);return;}
+  const beforeHealth=player.health,beforeArmor=player.armor,beforeHistory=player.heroDamageTakenThisGame??0;
+  const liveRewinderIds=player.board.filter(aiLivingRewinder).map(c=>c.instanceId);
+  const targets=player.board.filter(c=>c.health>0&&(c.definitionId===S15_PAIN_PROMOTER_ID||aiLivingRewinder(c)))
+    .map(c=>({instanceId:c.instanceId,definitionId:c.definitionId,golden:c.golden,attackBefore:c.attack,healthBefore:c.health}));
+  damageRecruitPlayer(player,amount);
+  payments.push({kind,instanceId,definitionId,cost:amount,healthBefore:beforeHealth,armorBefore:beforeArmor,
+    healthAfter:player.health,armorAfter:player.armor,historyBefore:beforeHistory,historyAfter:player.heroDamageTakenThisGame??0,liveRewinderIds,
+    targets:targets.flatMap(t=>{const c=player.board.find(c=>c.instanceId===t.instanceId);return c?[{...t,attackAfter:c.attack,healthAfter:c.health}]:[];})});
+}
+
 function playerHasHeroPower(
   player: PlayerState,
   effect: HeroPowerDefinition["effect"],
@@ -8609,6 +8633,8 @@ export interface AiDreamAcquisitionState {
   liveRewinderIds:string[];heldRewinderIds:string[];dreamBoardIds:string[];dreamHandIds:string[];dreamShopIds:string[];
 }
 type AiRecruitFlowTracker = {
+  healthWindows?:AiHealthResourceWindow[];
+  healthPayments?:AiHealthPaymentReceipt[];
   dreamAcquisition?:AiDreamAcquisitionDecision[];
   dreamPulses?:AiDreamPulseReceipt[];
   patronMissions?:AiPatronMissionReceipt[];
@@ -14531,7 +14557,7 @@ function buyMinion(
   }
   refillShopMinionSlotIfNeeded(state, player);
   if (quote.currency === "health") {
-    damageRecruitPlayer(player, quote.cost);
+    payRecruitHealth(state,player,quote.cost,"minion",minion.instanceId,minion.definitionId);
   } else {
     const freeFirst = firstMinionPurchaseIsFree(state, player);
     if (!freeFirst) {
@@ -14689,7 +14715,7 @@ function buyTavernSpell(
     fillShop(state, player, false);
   }
   if (currency === "health") {
-    damageRecruitPlayer(player, cost);
+    payRecruitHealth(state,player,cost,"spell",spell.instanceId,spell.definitionId);
   } else {
     spendGold(state, player, cost, "spell");
   }
@@ -20292,7 +20318,7 @@ function refreshShop(state: GameState, player: PlayerState,observePulse?:Refresh
     const tracker=aiResourceSpellTrackers.get(state);
     if(tracker?.player===player)tracker.freeRefreshesUsed++;
   } else if (quote.currency === "health") {
-    damageRecruitPlayer(player, quote.cost);
+    payRecruitHealth(state,player,quote.cost,"refresh",healthSource?.minion.instanceId??"",healthSource?.minion.definitionId??"");
   } else {
     spendGold(state, player, quote.cost, "refresh");
   }
@@ -28004,6 +28030,72 @@ function tryAiCapitalSale(
 }
 
 /** Aggregated own-seat evidence only; this observer is used by the offline harness. */
+export interface AiHealthResourceOffer {
+  kind:"minion"|"spell"; instanceId:string; definitionId:string; cost:number;
+  affordable:boolean; nativeAllowed:boolean; floorAllows:boolean;
+}
+export interface AiHealthResourceWindow {
+  stage:"decision"|"terminal"; round:number; actions:number;refreshes:number;
+  gold:number;health:number;armor:number;history:number;tier:number;boardSize:number;handSize:number;
+  frozen:boolean;protectedOffer:boolean;stopReason:AiRecruitStopDiagnostic["stopReason"]|null;
+  liveRewinderIds:string[];painBoardIds:string[];painHeldIds:string[];dreamBoardPulses:number;
+  offers:AiHealthResourceOffer[];
+  refresh:{sourceId:string;definitionId:string;cost:number;affordable:boolean;
+    remainingRefreshes:number;remainingHealthRefreshes:number;refreshLimit:number;actualPaymentPath:boolean}|null;
+  strictHastyIds:string[];
+  strictUnusedHealthRefresh:boolean;
+}
+
+/** Detached snapshots of current, real visible health-priced choices.
+ * These narrow witnesses certify the initial payment route only; unknown
+ * shop draws and subsequent effects are never projected by the observer. */
+function observeAiHealthResourceWindow(state:GameState,player:PlayerState,actions:number,refreshes:number,
+    protectedOffer:boolean,stopReason:AiRecruitStopDiagnostic["stopReason"]|null):void {
+  const tracker=aiRecruitFlowTrackers.get(state);
+  if(tracker?.player!==player||!tracker.healthWindows||player.heroDamageTakenThisGame===undefined||state.round<6)return;
+  const liveRewinderIds=player.board.filter(aiLivingRewinder).map(c=>c.instanceId);
+  const painBoardIds=player.board.filter(c=>c.definitionId===S15_PAIN_PROMOTER_ID&&c.health>0).map(c=>c.instanceId);
+  const painHeldIds=player.hand.filter(c=>c.kind==="minion"&&c.definitionId===S15_PAIN_PROMOTER_ID).map(c=>c.instanceId);
+  const dreamBoardPulses=aiDreamPulses(player.board);
+  const offers:AiHealthResourceOffer[]=[];
+  for(const [i,c] of player.shop.entries()){
+    const q=getMinionPurchaseQuote(state,player.id,i);
+    if(q?.currency==="health"&&q.cost>0)offers.push({kind:"minion",instanceId:c.instanceId,
+      definitionId:c.definitionId,cost:q.cost,affordable:q.affordable,nativeAllowed:canAiPurchaseMinion(state,player,i),floorAllows:canAiSpendHealth(player,q.cost)});
+  }
+  for(const c of tavernSpellShopOffers(player)){
+    const q=getTavernSpellPurchaseQuote(state,player.id,c.instanceId);
+    if(q?.currency==="health"&&q.cost>0)offers.push({kind:"spell",instanceId:c.instanceId,
+      definitionId:c.definitionId,cost:q.cost,affordable:q.affordable,nativeAllowed:canAiPurchaseTavernSpell(state,player,c),floorAllows:canAiSpendHealth(player,q.cost)});
+  }
+  const q=getTavernRefreshQuote(state,player.id),source=nextHealthRefreshSource(player);
+  const refresh=q?.currency==="health"&&q.cost>0&&source?{
+    sourceId:source.minion.instanceId,definitionId:source.minion.definitionId,cost:q.cost,
+    affordable:q.affordable,remainingRefreshes:q.remainingRefreshes,remainingHealthRefreshes:q.remainingHealthRefreshes,
+    refreshLimit:aiRefreshLimit(getAiStrategyProfile(player.id),player.tavernTier,player.board.length,player.health+player.armor),
+    actualPaymentPath:source.minion.health>0&&!hasFreeRefresh(player)&&!player.systemEventCounters.gargonnisActive
+  }:null;
+  if(!offers.length&&!refresh)return;
+  const common=(stopReason==="budget"||stopReason==="refresh-unavailable")&&actions<50&&!protectedOffer&&!player.frozen&&state.pendingInteraction===null&&
+    player.health>0&&player.gold===0&&player.hand.length<MAX_HAND_SIZE&&player.board.length===MAX_BOARD_SIZE&&
+    liveRewinderIds.length>0&&dreamBoardPulses===0;
+  // Strict terminal witnesses use only a current, legally payable health
+  // quote and a living rewind effect. Hasty is a printed +1 Gold spell.
+  // A refresh must have the actual remaining finite health charge and
+  // growth on a live Pain Promoter or self-health Rewinder.
+  const selfGrowth=player.board.some(c=>aiLivingRewinder(c)&&minionEffectSources(c)
+    .some(part=>(getMinionDefinition(part.definitionId).afterHeroDamaged?.health??0)>0));
+  const strictHastyIds=common?offers.filter(o=>o.kind==="spell"&&getTavernSpellDefinition(o.definitionId).effect==="hastyExcavation"&&
+    o.affordable&&!o.nativeAllowed&&!o.floorAllows).map(o=>o.instanceId):[];
+  const strictUnusedHealthRefresh=!!(common&&refresh&&refresh.affordable&&refresh.actualPaymentPath&&
+    refresh.remainingRefreshes>0&&refresh.remainingHealthRefreshes>0&&refreshes<refresh.refreshLimit&&
+    player.helpfulRefreshes===0&&(painBoardIds.length>0||selfGrowth));
+  tracker.healthWindows.push({stage:stopReason?"terminal":"decision",round:state.round,actions,refreshes,
+    gold:player.gold,health:player.health,armor:player.armor,history:player.heroDamageTakenThisGame,tier:player.tavernTier,
+    boardSize:player.board.length,handSize:player.hand.length,frozen:player.frozen,protectedOffer,stopReason,
+    liveRewinderIds,painBoardIds,painHeldIds,dreamBoardPulses,offers,refresh,strictHastyIds,strictUnusedHealthRefresh});
+}
+
 export interface AiRecruitStopDiagnostic {
   readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
   readonly round: number;
@@ -28393,6 +28485,8 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       galakrondChainTargetInstanceId,
     );
     observeAiDreamAcquisitionDecision(state,player,actions,refreshes,shopIndex,galakrondChainTargetInstanceId);
+    observeAiHealthResourceWindow(state,player,actions,refreshes,galakrondChainTargetInstanceId!==null&&
+      player.shop.some(c=>c.instanceId===galakrondChainTargetInstanceId),null);
     const bestMinionOffer =
       shopIndex >= 0 ? player.shop[shopIndex] : undefined;
     const minionPurchaseQuote =
@@ -28894,6 +28988,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       baselineGain:baseline.gain,alternativeGain:alternative.gain,baselineFirstPurchased:actuallyBought.has(baseline.firstId),
       alternativePurchased:Number(actuallyBought.has(alternative.firstId))+Number(alternative.secondId!==null&&actuallyBought.has(alternative.secondId))}));
   }
+  observeAiHealthResourceWindow(state,player,actions,refreshes,preservesGalakrondChain,stopReason);
   if (observeStop) observeStop(Object.freeze({
     profile: profile.id, round: state.round, tier: player.tavernTier,
     gold: player.gold, handSize: player.hand.length,
@@ -44618,6 +44713,8 @@ export interface AiRecruitFlowSnapshot {
   board:Array<{instanceId:string;definitionId:string;golden:boolean;stats:number;recurring:boolean}>;
 }
 export interface AiRecruitFlowRow {
+  healthWindows?:AiHealthResourceWindow[];
+  healthPayments?:AiHealthPaymentReceipt[];
   dreamAcquisition?:{before:AiDreamAcquisitionState;afterActions:AiDreamAcquisitionState;afterEndTurn:AiDreamAcquisitionState;decisions:AiDreamAcquisitionDecision[]};
   dreamPulses?:AiDreamPulseReceipt[];
   patronMissions?:AiPatronMissionReceipt[];
@@ -44677,7 +44774,7 @@ export interface AiBloodfinTiming {
 }
 const aiBloodfinTimingObservers=new WeakMap<GameState,(row:AiBloodfinTiming)=>void>();
 
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void,observeHeroDamageHistory?:(row:AiHeroDamageHistoryReceipt)=>void):GameState{
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void,observeHeroDamageHistory?:(row:AiHeroDamageHistoryReceipt)=>void,trackHealthResources=false):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(observeGoldenTouch)aiGoldenTouchObservers.set(next,observeGoldenTouch);
@@ -44692,7 +44789,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   if(next.phase==="recruit"){
     endTurn(next,(current,player)=>{
       const tracked:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[],
-        ...(trackTargetedBuffs?{targetedBuffs:[]}:{}),...(trackCheapPurchasePulses?{cheapPurchasePulses:[]}:{}),...(trackDreamAcquisition?{dreamAcquisition:[]}:{})};
+        ...(trackTargetedBuffs?{targetedBuffs:[]}:{}),...(trackCheapPurchasePulses?{cheapPurchasePulses:[]}:{}),...(trackDreamAcquisition?{dreamAcquisition:[]}:{}),...(trackHealthResources?{healthWindows:[],healthPayments:[]}:{})};
       const before=flowSnapshot(player);
       const dreamBefore=trackDreamAcquisition?aiDreamAcquisitionState(player):undefined;
       let stop:AiRecruitStopDiagnostic|undefined;
@@ -44718,7 +44815,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         const afterEndTurn=flowSnapshot(player);
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
-          goldSpend:{...tracked.gold},...(dreamBefore&&dreamAfterActions&&tracked.dreamAcquisition?{dreamAcquisition:{before:dreamBefore,afterActions:dreamAfterActions,afterEndTurn:aiDreamAcquisitionState(player),decisions:tracked.dreamAcquisition}}:{}),...(tracked.dreamPulses?{dreamPulses:tracked.dreamPulses}:{}),...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
+          goldSpend:{...tracked.gold},...(trackHealthResources?{healthWindows:tracked.healthWindows,healthPayments:tracked.healthPayments}:{}),...(dreamBefore&&dreamAfterActions&&tracked.dreamAcquisition?{dreamAcquisition:{before:dreamBefore,afterActions:dreamAfterActions,afterEndTurn:aiDreamAcquisitionState(player),decisions:tracked.dreamAcquisition}}:{}),...(tracked.dreamPulses?{dreamPulses:tracked.dreamPulses}:{}),...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,
           ...(trackCheapPurchasePulses?{cheapPurchasePulses:tracked.cheapPurchasePulses}:{}),...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
@@ -44739,6 +44836,11 @@ export function advanceHeadlessGameWithDreamAcquisitionDiagnostics(state:GameSta
     undefined,undefined,undefined,undefined,undefined,false,undefined,true,observeEarringCycle);
 }
 
+/** Offline-only actual health quote/payment diagnostic. */
+export function advanceHeadlessGameWithHealthResourceDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void):GameState {
+  return advanceHeadlessGameWithRecruitFlowDiagnostics(state,observe,false,false,
+    undefined,undefined,undefined,undefined,undefined,false,undefined,false,undefined,undefined,true);
+}
 /** Offline-only damage ledger audit, detached from formal policy. */
 export function advanceHeadlessGameWithHeroDamageHistoryDiagnostics(
   state:GameState,observe:(row:AiRecruitFlowRow)=>void,observeDamage:(row:AiHeroDamageHistoryReceipt)=>void,

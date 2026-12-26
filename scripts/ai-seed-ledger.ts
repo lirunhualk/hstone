@@ -2956,6 +2956,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102903008,
       retirementReason: "exact-prior-v155-compatibility",
     }),
+    Object.freeze({
+      id: "frostlamp-v156-102910001-health-resource-v1-consumed",
+      disposition: "consumed",
+      startSeed: 102910001,
+      endSeed: 102910048,
+      retirementReason: "frozen-native-health-resource-diagnostic-only-no-policy-candidate",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
