@@ -1,4 +1,6 @@
 import {auditBonusKeywordSites} from "../scripts/audit-s15-bonus-keyword-sites.ts";
+import {auditBonusKeywordSitesStage2} from "../scripts/audit-s15-bonus-keyword-sites-v2.ts";
+import {addedReceipts} from "../scripts/diagnose-ai-bonus-keyword-gain-v2.ts";
 import {summarizeBonusKeywordGains} from "../scripts/diagnose-ai-bonus-keyword-gain-v1.ts";
 import {verifyResilientRoleArchive} from "../scripts/verify-ai-resilient-role-archive.ts";
 import assert from "node:assert/strict";
@@ -1026,6 +1028,7 @@ test("immutable seed ledger protects consumed and sealed intervals", () => {
       ["consumed", 102680001, 102680048],
       ["consumed", 102690001, 102690032],
       ["consumed", 102710001, 102710048],
+      ["consumed", 102720001, 102720032],
     ],
   );
   assert.deepEqual(
@@ -3886,4 +3889,29 @@ test("Bonus Keyword receipt summary excludes ghost and player-0, counts unique w
   assert.equal(result.real.windows,1);assert.equal(result.late.events,2);
   assert.equal(result.excludedGhost,1);assert.equal(result.excludedPlayer0,1);
   assert.throws(()=>summarizeBonusKeywordGains([game,game]),/duplicate seeds/);
+});
+
+test("stage2 frozen AST inventory preserves stage1 audit and remains explicit about unreviewed combat paths",()=>{
+  const source=readFileSync("lib/game/engine.ts","utf8");
+  const protocol=JSON.parse(readFileSync("docs/card-pool-research/2026-12-26-v143-bonus-keyword-grants-v2-protocol.json","utf8"));
+  const pinned=JSON.parse(readFileSync("docs/card-pool-research/2026-12-26-v143-bonus-keyword-ast-audit-v2.json","utf8"));
+  assert.equal(pinned.sourceSha256,protocol.candidateFilesSha256["lib/game/engine.ts"]);
+  if(createHash("sha256").update(source).digest("hex")===pinned.sourceSha256)
+    assert.deepEqual(auditBonusKeywordSitesStage2(source),pinned);
+  assert.match(pinned.stage2RouteNotes.combat,/incomplete/);
+  assert.match(pinned.stage2RouteNotes.activateHeroPower,/successful native commit/);
+  assert.ok(pinned.sites.some((s:{classification:string})=>s.classification.includes("stage2 observed false to true")));
+});
+
+test("stage2 ordered delta retains repeated prior events, rejects missing or new unattributed routes",()=>{
+  const base:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt={seat:"player-1",round:9,phase:"recruit",origin:"temple",
+    targetId:"target",targetDefinitionId:"BG35_801",sourceId:"source",keyword:"taunt",temporary:true,
+    originalRecipient:null,ghost:false,retentionMultiplier:null,livingBoardSize:2};
+  const extra={...base,origin:"fortify",temporary:false};
+  const hero={...base,transaction:"heroPower" as const};
+  assert.deepEqual(addedReceipts([base,base],[extra,base,hero,base]),[extra,hero]);
+  assert.throws(()=>addedReceipts([base,base],[extra,base]),/prior ordered receipt missing/);
+  assert.throws(()=>addedReceipts([base],[base,{...extra,phase:"combat"}]),/unclassified additional receipt/);
+  assert.throws(()=>addedReceipts([base],[base,{...extra,origin:"unverified-route"}]),/unclassified additional receipt/);
+  assert.throws(()=>addedReceipts([base,{...base,keyword:"reborn"}],[{...base,keyword:"reborn"},base]),/unclassified additional receipt/);
 });

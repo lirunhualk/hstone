@@ -2711,6 +2711,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102710048,
       retirementReason: "actual-audited-bonus-keyword-gain-observation-and-prior-source-parity-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v143-102720001-bonus-keyword-gain-stage2-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102720001,
+      endSeed: 102720032,
+      retirementReason: "stage2-actual-recruit-keyword-grant-and-ordered-prior-receipt-parity-diagnostic-not-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

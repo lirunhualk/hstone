@@ -1,0 +1,20 @@
+{
+  "protocol": "audited-bonus-keyword-grants-v2",
+  "baseCommit": "f31ffd22ada9d23ad6967ecf8132a4e9c18a5c63",
+  "baseTree": "72a5af700a2231848be75c765a1eed89b33d006f",
+  "poolHash": "a336ffc31a1fb23bd9a49195f8f90db2f43afdb2c0b1a8283fc0bbeb6bbe4f0b",
+  "startSeed": 102720001,
+  "seeds": 32,
+  "maxPhases": 80,
+  "lateRound": 9,
+  "baselineEngineSha256": "df5a9b15403b87b338e5bbd3c9e3ee2d25f31a960d0fc048eb701d77a0be9d76",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "624658deaf6d8ead82d75cb5a7e8bf17440d920b5addd2aa1abb1e984e4b19a4",
+    "lib/game/s15-bonus-keywords.ts": "df9801c247babc174659905ad4c7bc7fd27dc6acd23db9949232b16a9e043e5e",
+    "scripts/diagnose-ai-bonus-keyword-gain-v1.ts": "031748863586a367aad908225b73f0e523ed11459f3a57bcaeee9c8810afc312",
+    "scripts/diagnose-ai-bonus-keyword-gain-v2.ts": "1bbc0ffbff11346d6a73682b3a5cff23ab5bdf36bf710e9ea3abcdb01133a138",
+    "tests/tavern-spells.test.ts": "21eba5a5363908890a6f95d6f6c80d6d4c0a186e04526b76a33f2f52917451d5"
+  },
+  "scope": "New recruit actual-grant routes, staged human reducer observation and successful hero-power cloned transaction only. Existing live state and prior natural grant receipt ordered subsequence must remain exact on all fresh phases. Existing pool and formal AI unchanged; no strength or complete-semantic coverage claim.",
+  "extras": "Only specified newly audited recruit origins, or actual successful hero-power transaction-marked recruits. Else stop, retire entire allocated range; no repeated seeds."
+}

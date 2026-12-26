@@ -6448,7 +6448,7 @@ function applyBloodGemStats(
   target.health += health + triggeredHealth;
   target.bloodGemAttack += attack;
   target.bloodGemHealth += health;
-  reconcileConditionalMinion(target);
+  if(reconcileConditionalMinion(target))observeRecruitBonusKeywordGain(player,target,"divineShield",true,"conditional");
   observeRecruitFriendlyAttackGain(player, target, attack);
   return triggeredHealth;
 }
@@ -6474,8 +6474,19 @@ export interface AiBonusKeywordGainReceipt {
   targetId:string; targetDefinitionId:string; sourceId:string|null;
   keyword:S15BonusKeyword; temporary:boolean; originalRecipient:boolean|null;
   ghost:boolean; retentionMultiplier:0|1|2|null; livingBoardSize:number;
+  /** Present only for receipts buffered until a hero-power transaction commits. */
+  transaction?:"heroPower";
 }
-let activeBonusKeywordObservation:{state:GameState;observe:(row:AiBonusKeywordGainReceipt)=>void}|null=null;
+let activeBonusKeywordObservation:{state:GameState;observe:(row:AiBonusKeywordGainReceipt)=>void;humanInput?:GameState}|null=null;
+
+/** Only the reducer's actual action clone can inherit the human diagnostic
+ * scope. Generic cloneState remains uninstrumented (quotes and AI projections). */
+function cloneHumanActionState(state:GameState):GameState {
+  const next=cloneState(state);
+  const tracker=activeBonusKeywordObservation;
+  if(tracker?.humanInput===state&&tracker.state===state)tracker.state=next;
+  return next;
+}
 
 function observeRecruitBonusKeywordGain(player:PlayerState|undefined,target:MinionInstance,keyword:S15BonusKeyword,
   fresh:boolean,origin:string,sourceId:string|null=null):void {
@@ -10046,10 +10057,11 @@ function applyBuff(
     target.health + effect.health * scale + triggeredHealth,
   );
   if (effect.taunt) {
-    target.taunt = true;
+    const fresh=setS15BonusKeywordPresent(target,"taunt");
     target.temporaryTaunt = false;
+    observeRecruitBonusKeywordGain(healthGainOwner,target,"taunt",fresh,"printed-buff");
   }
-  reconcileConditionalMinion(target);
+  if(reconcileConditionalMinion(target))observeRecruitBonusKeywordGain(healthGainOwner,target,"divineShield",true,"conditional");
   if (target.kind === "minion") {
     observeRecruitFriendlyAttackGain(
       healthGainOwner,
@@ -15155,6 +15167,13 @@ function chooseAiAdaptableBeetleBranch(
   })[0] ?? null;
 }
 
+function grantBeetleKeyword(player:PlayerState,target:BoardMinionInstance,keyword:"reborn"|"windfury",sourceId:string):void{
+  const fresh=setS15BonusKeywordPresent(target,keyword);
+  if(keyword==="reborn")delete target.temporaryReborn;
+  if(keyword==="windfury")delete target.temporaryWindfury;
+  observeRecruitBonusKeywordGain(player,target,keyword,fresh,"adaptable-beetle",sourceId);
+}
+
 function beginAdaptableBeetleTarget(
   state: GameState,
   player: PlayerState,
@@ -15185,9 +15204,7 @@ function beginAdaptableBeetleTarget(
       player.board,
       player,
     );
-    target[branch.keyword] = true;
-    if(branch.keyword==="reborn") delete target.temporaryReborn;
-    if(branch.keyword==="windfury") delete target.temporaryWindfury;
+    grantBeetleKeyword(player,target,branch.keyword,source.instanceId);
     return false;
   }
   state.pendingInteraction = {
@@ -15252,9 +15269,7 @@ function beginOnPlayMinionChoice(
           player.board,
           player,
         );
-        choice.target[choice.branch.keyword] = true;
-        if(choice.branch.keyword==="reborn") delete choice.target.temporaryReborn;
-        if(choice.branch.keyword==="windfury") delete choice.target.temporaryWindfury;
+        grantBeetleKeyword(player,choice.target,choice.branch.keyword,source.instanceId);
       }
     }
     return false;
@@ -16057,7 +16072,7 @@ function buffMinions(
       : 0;
     minion.attack += attack;
     minion.health += health + triggeredHealth;
-    reconcileConditionalMinion(minion);
+    if(reconcileConditionalMinion(minion))observeRecruitBonusKeywordGain(healthGainOwner,minion,"divineShield",true,"conditional");
     observeRecruitFriendlyAttackGain(
       healthGainOwner,
       minion,
@@ -16892,8 +16907,9 @@ function applySpellcraftCastPulse(
     case "ophidianStaff":
       if (target) {
         applySpellcraftStats(target, 2, 2, true, player);
-        target.reborn = true;
+        const fresh=setS15BonusKeywordPresent(target,"reborn");
         delete target.temporaryReborn;
+        observeRecruitBonusKeywordGain(player,target,"reborn",fresh,"ophidian-staff");
       }
       break;
     case "chillmereMosaic":
@@ -17044,8 +17060,9 @@ function resolveDarkmoonPrizePulse(
     case "darkmoonBuyTheHolyLight":
       if (target) {
         buffMinions([target], 10, 0, player.board, player);
-        target.divineShield = true;
+        const fresh=setS15BonusKeywordPresent(target,"divineShield");
         target.temporaryDivineShield = false;
+        observeRecruitBonusKeywordGain(player,target,"divineShield",fresh,"darkmoon-holy-light");
       }
       return;
     case "darkmoonBananas":
@@ -18781,8 +18798,9 @@ function applyTavernSpellEffect(
     case "fortify":
       if (target) {
         buffMinionsFromTavernSpell(player, [target], 0, 3);
-        target.taunt = true;
+        const fresh=setS15BonusKeywordPresent(target,"taunt");
         target.temporaryTaunt = false;
+        observeRecruitBonusKeywordGain(player,target,"taunt",fresh,"fortify");
       }
       break;
     case "commandTheElements":
@@ -18940,6 +18958,7 @@ function applyTavernSpellEffect(
         buffMinionsFromTavernSpell(player, [target], 1, 2);
         target.taunt = !target.taunt;
         target.temporaryTaunt = false;
+        observeRecruitBonusKeywordGain(player,target,"taunt",target.taunt,"tricky-trousers");
       }
       break;
     case "gainTwoGold":
@@ -19143,8 +19162,9 @@ function applyTavernSpellEffect(
     case "defendersRites":
       if (target) {
         buffMinionsFromTavernSpell(player, [target], 6, 6);
-        target.taunt = true;
+        const fresh=setS15BonusKeywordPresent(target,"taunt");
         target.temporaryTaunt = false;
+        observeRecruitBonusKeywordGain(player,target,"taunt",fresh,"defenders-rites");
       }
       break;
     case "misplacedTeaSet": {
@@ -23200,7 +23220,7 @@ function resolvePendingInteraction(
     if (!target) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     const nextTargetCandidates = nextPlayer
       ? pending.resolution?.kind === "castTaughtTavernSpell"
@@ -23357,9 +23377,9 @@ function resolvePendingInteraction(
         observeRecruitBattlecryTriggered(nextPlayer);
       }
       for (const keyword of pending.grantKeywords ?? []) {
-        nextTarget[keyword] = true;
-        if(keyword==="reborn") delete nextTarget.temporaryReborn;
-        if(keyword==="windfury") delete nextTarget.temporaryWindfury;
+        // Only the actual resolved friendly target grants a new keyword;
+        // the branch menu, invalid target and projection are not events.
+        grantBeetleKeyword(nextPlayer,nextTarget,keyword,pending.sourceInstanceId);
       }
     }
     next.pendingInteraction = null;
@@ -23377,7 +23397,7 @@ function resolvePendingInteraction(
     if (!target) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     const nextTarget = nextPlayer?.board.find(
       (minion) => minion.instanceId === action.optionInstanceId,
@@ -23416,7 +23436,7 @@ function resolvePendingInteraction(
     if (!selected) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     const nextPending = next.pendingInteraction;
     if (
@@ -23467,7 +23487,7 @@ function resolvePendingInteraction(
     if (!selected) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     const nextPending = next.pendingInteraction;
     if (
@@ -23522,7 +23542,7 @@ function resolvePendingInteraction(
     ) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     const nextPending = next.pendingInteraction;
     if (
@@ -23554,7 +23574,7 @@ function resolvePendingInteraction(
     if (!pending.optionIds.includes(action.optionInstanceId)) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     const nextPending = next.pendingInteraction;
     if (
@@ -23617,7 +23637,7 @@ function resolvePendingInteraction(
     if (!pending.optionIds.includes(action.optionInstanceId)) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     const nextPending = next.pendingInteraction;
     if (!nextPlayer || nextPending?.kind !== "secretChoice") {
@@ -23641,7 +23661,7 @@ function resolvePendingInteraction(
     } catch {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     if (
       !nextPlayer ||
@@ -23682,7 +23702,7 @@ function resolvePendingInteraction(
     if (definition.tier !== pending.trinketTier) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     if (
       !nextPlayer ||
@@ -23733,7 +23753,7 @@ function resolvePendingInteraction(
     ) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     const source = nextPlayer?.board.find(
       (minion) =>
@@ -23801,7 +23821,7 @@ function resolvePendingInteraction(
     ) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     if (!nextPlayer) {
       return state;
@@ -23882,7 +23902,7 @@ function resolvePendingInteraction(
     ) {
       return state;
     }
-    const next = cloneState(state);
+    const next = cloneHumanActionState(state);
     const nextPlayer = findPlayer(next, pending.playerId);
     const nextPending = next.pendingInteraction;
     if (!nextPlayer || nextPending?.kind !== "discover") {
@@ -23925,7 +23945,7 @@ function resolvePendingInteraction(
   ) {
     return state;
   }
-  const next = cloneState(state);
+  const next = cloneHumanActionState(state);
   const nextPlayer = findPlayer(next, pending.playerId);
   const nextPending = next.pendingInteraction;
   if (!nextPlayer || nextPending?.kind !== "discover") {
@@ -45531,9 +45551,10 @@ function activateHeroPowerMutating(
       if (!target) {
         return false;
       }
-      target.divineShield = true;
+      const fresh=setS15BonusKeywordPresent(target,"divineShield");
       target.temporaryDivineShield = false;
-      reconcileConditionalMinion(target);
+      observeRecruitBonusKeywordGain(player,target,"divineShield",fresh,"hero-divine-shield");
+      if(reconcileConditionalMinion(target))observeRecruitBonusKeywordGain(player,target,"divineShield",true,"conditional");
       refreshDynamicMinionDescription(target, player);
       break;
     }
@@ -46158,13 +46179,24 @@ function activateHeroPower(
 ): boolean {
   const next = cloneState(state);
   const nextPlayer = findPlayer(next, player.id);
-  if (
-    !nextPlayer ||
-    !activateHeroPowerMutating(next, nextPlayer, targetInstanceId)
-  ) {
-    return false;
+  if(!nextPlayer)return false;
+  const tracker=activeBonusKeywordObservation;
+  if(tracker?.state!==state){
+    if(!activateHeroPowerMutating(next,nextPlayer,targetInstanceId))return false;
+    commitClonedGameState(state,next);
+    return true;
   }
-  commitClonedGameState(state, next);
+  // The hero power runs on a transactional clone. Buffer detached rows
+  // against that exact child; neither a rejected action nor a projected
+  // (non-owned) clone can publish events.
+  const rows:AiBonusKeywordGainReceipt[]=[];
+  activeBonusKeywordObservation={state:next,observe:r=>rows.push(r)};
+  let accepted=false;
+  try{accepted=activateHeroPowerMutating(next,nextPlayer,targetInstanceId);}
+  finally{activeBonusKeywordObservation=tracker;}
+  if(!accepted)return false;
+  commitClonedGameState(state,next);
+  for(const row of rows)tracker.observe({...row,transaction:"heroPower"});
   return true;
 }
 
@@ -46224,7 +46256,7 @@ function reduceGame(
   if (state.pendingInteraction !== null) {
     return state;
   }
-  const next = cloneState(state);
+  const next = cloneHumanActionState(state);
   if (action.type === "CONTINUE") {
     if (next.phase === "combat") {
       beginNextRecruit(next);
@@ -46382,6 +46414,20 @@ export function gameTransition(
     trace,
     accepted: acceptance.accepted,
   };
+}
+
+/** Human reducer diagnostic, exact same action/trace/state. This is an
+ * observation surface only, never a dispatch path used by the client or AI. */
+export function gameTransitionWithBonusKeywordGainDiagnostics(state:GameState,action:GameAction,
+  observe:(row:AiBonusKeywordGainReceipt)=>void):GameTransition{
+  if(activeBonusKeywordObservation)throw Error("bonus keyword observation cannot nest");
+  const rows:AiBonusKeywordGainReceipt[]=[];
+  activeBonusKeywordObservation={state,observe:r=>rows.push(r),humanInput:state};
+  try{
+    const result=gameTransition(state,action);
+    if(result.accepted)for(const row of rows)observe(row);
+    return result;
+  }finally{activeBonusKeywordObservation=null;}
 }
 
 export function gameReducer(state: GameState, action: GameAction): GameState {

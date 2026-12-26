@@ -7,6 +7,12 @@ import {
   TAVERN_SPELL_DEFINITIONS,
   createGame,
   gameReducer,
+  gameTransition,
+  gameTransitionWithBonusKeywordGainDiagnostics,
+  advanceHeadlessGame,
+  advanceHeadlessGameWithBonusKeywordGainDiagnostics,
+  type AiBonusKeywordGainReceipt,
+  type GameAction,
   getLegalSpellcraftTargetIds,
   getLegalTavernSpellTargetIds,
   getRefreshCost,
@@ -5332,4 +5338,156 @@ test("v108 explicit Wisdomball Chromadrake copy cannot create a shared-pool copy
   state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:copy.instanceId});
   state=gameReducer(state,{type:"SELL_MINION",boardIndex:humanPlayer(state).board.findIndex(c=>c.instanceId===copy.instanceId)});
   assert.ok(!Object.hasOwn(state.pool,id));
+});
+
+// Stage 2 diagnostic fixtures use actual native reducer/AI actions with
+// synthetic known printed cards; no experimental AI seeds or hidden state.
+function keywordFixture() {
+  const state=createGame(0x13620);
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.pendingInteraction=null;
+  const player=humanPlayer(state),template=player.shop[0];
+  assert.ok(template);
+  player.board=[];player.hand=[];player.shop=[];player.spellShop=null;player.additionalSpellShop=[];
+  player.heroPowerId=null;player.trinketIds=[];player.gold=10;
+  const card=(definitionId:string,instanceId:string,overrides:Partial<BoardMinionInstance>={})=>
+    definitionMinion(template,definitionId,instanceId,{effectCounters:{},resilient:false,
+      temporaryTaunt:false,temporaryDivineShield:false,temporaryReborn:undefined,temporaryWindfury:undefined,...overrides});
+  return {state,player,card};
+}
+function observeKeywordAction(state:GameState,action:GameAction) {
+  const rows:AiBonusKeywordGainReceipt[]=[];
+  const before=JSON.stringify(state);
+  const result=gameTransitionWithBonusKeywordGainDiagnostics(state,action,row=>rows.push(row));
+  assert.deepEqual(result,gameTransition(state,action));
+  assert.equal(JSON.stringify(state),before);
+  if(!result.accepted)assert.equal(rows.length,0);
+  return {state:result.state,accepted:result.accepted,rows};
+}
+
+test("v143 stage2: Fortify, Defender and taunt toggle report only actual new board gains, not purchases, repeated grants or shop",()=>{
+  const {state:initialState,player,card}=keywordFixture();let state=initialState;
+  player.board=[card("BG35_801","body",{taunt:false})];
+  player.shop=[card("BG35_801","shop-body",{taunt:false})];
+  player.hand=[
+    tavernSpell("tavern-spell-fortify","fortify-1"),
+    tavernSpell("tavern-spell-fortify","fortify-2"),
+    tavernSpell("tavern-spell-tricky-trousers","toggle-off"),
+    tavernSpell("tavern-spell-tricky-trousers","toggle-on"),
+    tavernSpell("tavern-spell-tricky-trousers","toggle-off-again"),
+    tavernSpell("tavern-spell-defenders-rites","defender"),
+    tavernSpell("tavern-spell-fortify","fortify-shop"),
+  ];
+  const outcomes:[string,string,string|null][]=[
+    ["fortify-1","body","fortify"],["fortify-2","body",null],
+    ["toggle-off","body",null],["toggle-on","body","tricky-trousers"],
+    ["toggle-off-again","body",null],["defender","body","defenders-rites"],["fortify-shop","shop-body",null]
+  ];
+  for(const [cardInstanceId,targetInstanceId,origin] of outcomes){
+    const result=observeKeywordAction(state,{type:"CAST_TAVERN_SPELL",cardInstanceId,targetInstanceId});
+    assert.ok(result.accepted,cardInstanceId);
+    assert.deepEqual(result.rows.map(r=>[r.origin,r.keyword,r.targetId,r.temporary]),origin?[[origin,"taunt","body",false]]:[]);
+    state=result.state;
+  }
+  assert.equal(humanPlayer(state).board[0].taunt,true);assert.equal(humanPlayer(state).shop[0].taunt,true);
+  const invalid=observeKeywordAction(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:"missing",targetInstanceId:"body"});
+  assert.equal(invalid.accepted,false);assert.equal(invalid.state,state);
+});
+
+test("v143 stage2: printed buff grants and real conditional threshold are separate events, never printed initial ownership",()=>{
+  const {state:initialState,player,card}=keywordFixture();let state=initialState;
+  player.board=[card("BG35_814","threshold",{attack:5,health:8,taunt:false,divineShield:false}),
+    card("BG35_801","other",{taunt:false})];
+  player.hand=[card("defender-of-argus","argus"),card("BG35_801","already-taunt",{taunt:true})];
+  const result=observeKeywordAction(state,{type:"PLAY_HAND_CARD",cardInstanceId:"argus",boardIndex:1});
+  assert.equal(result.accepted,true);
+  assert.deepEqual(result.rows.map(r=>[r.origin,r.keyword,r.targetId]),[
+    ["printed-buff","taunt","threshold"],["conditional","divineShield","threshold"],["printed-buff","taunt","other"]
+  ]);
+  state=result.state;
+  const next=observeKeywordAction(state,{type:"PLAY_HAND_CARD",cardInstanceId:"already-taunt"});
+  assert.equal(next.accepted,true);assert.deepEqual(next.rows,[]);
+  assert.equal(humanPlayer(next.state).board.find(c=>c.instanceId==="threshold")?.divineShield,true);
+});
+
+test("v143 stage2: native Ophidian and Darkmoon shield distinguish missing, pre-existing, temporary upgrade",()=>{
+  for(const preexisting of [false,true]){
+    const {state:initialState,player,card}=keywordFixture();let state=initialState;
+    player.board=[card("cave-hydra","beast",{reborn:preexisting,divineShield:preexisting,
+      temporaryReborn:preexisting?true:undefined,temporaryDivineShield:preexisting})];
+    player.hand=[spellcraft("trinket-spellcraft-ophidian-staff","staff"),
+      {...spellcraft("generated-darkmoon-buy-the-holy-light","holy"),spellFamily:"generated"}];
+    for(const [id,key,origin] of [["staff","reborn","ophidian-staff"],["holy","divineShield","darkmoon-holy-light"]]){
+      const result=observeKeywordAction(state,{type:"CAST_SPELLCRAFT",cardInstanceId:id,targetInstanceId:"beast"});
+      assert.equal(result.accepted,true,id);
+      assert.deepEqual(result.rows.map(r=>[r.origin,r.keyword,r.temporary]),preexisting?[]:[[origin,key,false]]);
+      state=result.state;
+    }
+    const body=humanPlayer(state).board[0];
+    assert.equal(body.reborn,true);assert.equal(body.divineShield,true);
+    assert.equal(body.temporaryReborn??false,false);assert.equal(body.temporaryDivineShield??false,false);
+  }
+});
+
+test("v143 stage2: human Beetle branch menu, invalid target and completed target grant are distinct",()=>{
+  for(const golden of [false,true])for(const keyword of ["reborn","windfury"] as const)for(const owned of [false,true]){
+    const {state:initialState,player,card}=keywordFixture();let state=initialState;
+    player.board=[card("cave-hydra","beast",{reborn:keyword==="reborn"&&owned,windfury:keyword==="windfury"&&owned}),
+      card("BG35_801","outsider")];
+    player.hand=[card("BG27_084","beetle",{golden,attack:golden?2:1,health:golden?2:1})];
+    let result=observeKeywordAction(state,{type:"PLAY_HAND_CARD",cardInstanceId:"beetle"});
+    assert.equal(result.accepted,true);assert.deepEqual(result.rows,[]);
+    state=result.state;
+    const choice=state.pendingInteraction;assert.ok(choice?.kind==="minionChoice");
+    const option=choice.optionIds[keyword==="reborn"?0:1];
+    result=observeKeywordAction(state,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:option});
+    assert.equal(result.accepted,true);assert.deepEqual(result.rows,[]);
+    state=result.state;
+    const target=state.pendingInteraction;assert.ok(target?.kind==="target");
+    const invalid=observeKeywordAction(state,{type:"RESOLVE_INTERACTION",interactionId:target.interactionId,optionInstanceId:"outsider"});
+    assert.equal(invalid.accepted,false);
+    result=observeKeywordAction(state,{type:"RESOLVE_INTERACTION",interactionId:target.interactionId,optionInstanceId:"beast"});
+    assert.equal(result.accepted,true);
+    assert.deepEqual(result.rows.map(r=>[r.origin,r.keyword,r.targetId,r.sourceId]),owned?[]:[["adaptable-beetle",keyword,"beast","beetle"]]);
+    assert.equal(humanPlayer(result.state).board.find(c=>c.instanceId==="beast")?.[keyword],true);
+  }
+});
+
+test("v143 stage2: native AI Beetle actual target grant agrees with normal headless phase",()=>{
+  const {state,card}=keywordFixture();
+  const ai=state.players[1];
+  Object.assign(ai,{board:[card("cave-hydra","ai-beast",{attack:14,health:12,reborn:false,windfury:false})],
+    hand:[card("BG27_084","ai-beetle")],shop:[],spellShop:null,additionalSpellShop:[],gold:0,
+    heroPowerId:null,trinketIds:[],freeRefreshes:0,tavernTier:6});
+  for(const other of state.players.slice(2))Object.assign(other,{alive:false,health:0,board:[],hand:[],shop:[],gold:0});
+  Object.assign(state.players[0],{gold:0,freeRefreshes:0});
+  for(const p of state.players)p.isHuman=false;
+  const rows:AiBonusKeywordGainReceipt[]=[];
+  const observed=advanceHeadlessGameWithBonusKeywordGainDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(state));
+  const actual=rows.filter(r=>r.origin==="adaptable-beetle");
+  assert.equal(actual.length,1);assert.equal(actual[0].seat,"player-1");assert.equal(actual[0].targetId,"ai-beast");assert.equal(actual[0].sourceId,"ai-beetle");
+  const target=observed.players[1].board.find(c=>c.instanceId==="ai-beast");
+  assert.ok(target?.[actual[0].keyword]);
+});
+
+test("v143 stage2: hero transaction reports only committed board grants, excludes shop/failed and restores observer scope",()=>{
+  for(const zone of ["board","shop"] as const){
+    const {state,player,card}=keywordFixture();
+    player.heroId="hero-tb-15";player.heroPowerId="hero-power-tb_baconshop_hp_010";
+    player.heroPowerActiveThisTurn=false;player.heroPowerCounters={};player.goldSpentThisTurn=0;
+    player[zone]=[card("BG35_801","hero-target",{divineShield:false})];
+    const invalid=observeKeywordAction(state,{type:"ACTIVATE_HERO_POWER",targetInstanceId:"invalid"});
+    assert.equal(invalid.accepted,false);assert.equal(humanPlayer(state).gold,10);
+    const act={type:"ACTIVATE_HERO_POWER" as const,targetInstanceId:"hero-target"};
+    if(zone==="board"){
+      assert.throws(()=>gameTransitionWithBonusKeywordGainDiagnostics(state,act,()=>{throw Error("scope");}),/scope/);
+      assert.equal(humanPlayer(state).gold,10);
+    }
+    const result=observeKeywordAction(state,act);
+    assert.equal(result.accepted,true);assert.equal(humanPlayer(result.state).gold,9);
+    assert.deepEqual(result.rows.map(r=>[r.origin,r.keyword,r.targetId,r.transaction]),zone==="board"?[["hero-divine-shield","divineShield","hero-target","heroPower"]]:[]);
+    assert.equal(humanPlayer(result.state)[zone][0].divineShield,true);
+    const repeat=observeKeywordAction(result.state,act);
+    assert.equal(repeat.accepted,false);assert.deepEqual(repeat.rows,[]);
+  }
 });
