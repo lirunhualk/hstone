@@ -1,0 +1,58 @@
+[
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v143",
+    "progressBefore": 13,
+    "progressAfter": 0,
+    "visibleRemaining": 15,
+    "naturalTripleBeforePlay": true,
+    "reloadPreserved": true,
+    "playedSameGolden": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v143",
+    "progressBefore": 13,
+    "progressAfter": 0,
+    "visibleRemaining": 15,
+    "naturalTripleBeforePlay": true,
+    "reloadPreserved": true,
+    "playedSameGolden": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v144",
+    "progressBefore": 13,
+    "progressAfter": 13,
+    "visibleRemaining": 2,
+    "naturalTripleBeforePlay": true,
+    "reloadPreserved": true,
+    "playedSameGolden": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "version": "battlegrounds-36.0.3-247416-s15-mix-v144",
+    "progressBefore": 13,
+    "progressAfter": 13,
+    "visibleRemaining": 2,
+    "naturalTripleBeforePlay": true,
+    "reloadPreserved": true,
+    "playedSameGolden": true,
+    "pageErrors": []
+  }
+]

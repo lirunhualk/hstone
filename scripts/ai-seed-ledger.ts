@@ -2718,6 +2718,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102720032,
       retirementReason: "stage2-actual-recruit-keyword-grant-and-ordered-prior-receipt-parity-diagnostic-not-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v144-102730001-mission-rule-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102730001,
+      endSeed: 102730016,
+      retirementReason: "paired-natural-game-mission-rule-compatibility-smoke-not-ai-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,0 +1,194 @@
+{
+  "range": {
+    "startSeed": 102730001,
+    "seeds": 16
+  },
+  "identity": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v144",
+    "poolHash": "a336ffc31a1fb23bd9a49195f8f90db2f43afdb2c0b1a8283fc0bbeb6bbe4f0b",
+    "initialHealth": 40
+  },
+  "completedPairs": 16,
+  "firstDifferences": 0,
+  "oldPhases": 558,
+  "updatedPhases": 558,
+  "identicalPrefixPhases": 558,
+  "goldenMissionOwned": 7,
+  "rows": [
+    {
+      "seed": 102730001,
+      "oldPhases": 36,
+      "updatedPhases": 36,
+      "equalPhases": 36,
+      "oldSha256": "598a17c0fde4abeeed55e84564774160b7c88c9100f6c40a497d8a814ee0a250",
+      "updatedSha256": "3909d196d3b6d9f235c35854599fe5185d207216f5aa9dbb38f37a9325971a0a",
+      "firstDifference": null,
+      "goldenMissionOwned": 1
+    },
+    {
+      "seed": 102730002,
+      "oldPhases": 38,
+      "updatedPhases": 38,
+      "equalPhases": 38,
+      "oldSha256": "c4b90dde07d3e12f6fe552efbd1e0f451594ffa62076ac60cf9de87c1fe27e1d",
+      "updatedSha256": "d4683b12f1401d8a6a724a15a01a092e3f4eed8e0d6010660992f06d65e9b7bf",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730003,
+      "oldPhases": 34,
+      "updatedPhases": 34,
+      "equalPhases": 34,
+      "oldSha256": "7b7afd093ce1e7977e2e3aa569f846471534bbe694b3bf543be1d6203346847c",
+      "updatedSha256": "ecd44aa51478264fdcc1d6eb1e01f8b7fb9078b34104141442560cd07783f662",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730004,
+      "oldPhases": 32,
+      "updatedPhases": 32,
+      "equalPhases": 32,
+      "oldSha256": "68bac98019006d602a539cb666b45434eb67f1982dd4f36ffbe1509423417184",
+      "updatedSha256": "1e2417800435d3965d9a4d94dcf6ca7a957088293f8c2a0d9811e944b8b62428",
+      "firstDifference": null,
+      "goldenMissionOwned": 1
+    },
+    {
+      "seed": 102730005,
+      "oldPhases": 30,
+      "updatedPhases": 30,
+      "equalPhases": 30,
+      "oldSha256": "7103576bfceab29a1d44964bfd604622b9ed1df63ab1b04b2e8070ede4f1bc39",
+      "updatedSha256": "214285cb0ae36461c2bb27cfebdaa3ee0882c1ae929b145d0dcae5e05af55fcc",
+      "firstDifference": null,
+      "goldenMissionOwned": 2
+    },
+    {
+      "seed": 102730006,
+      "oldPhases": 40,
+      "updatedPhases": 40,
+      "equalPhases": 40,
+      "oldSha256": "462619bc72908aa26b59921fa2c41afc6c86db200f89cff830a2150ac5e1be55",
+      "updatedSha256": "df46275968d2a6efd161dd833f7b8370ecac13eb50eb7e8ee4d3e0d850d1e3a8",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730007,
+      "oldPhases": 32,
+      "updatedPhases": 32,
+      "equalPhases": 32,
+      "oldSha256": "8f208f85a42d135c2691adba78c3b598065ba30d3f8af9d20f63bf2c1e651e5d",
+      "updatedSha256": "52bf9607ba7f8cbbb6c1571ec3e2f7153493f8f3247bf1946ba9b0abe4eb3291",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730008,
+      "oldPhases": 38,
+      "updatedPhases": 38,
+      "equalPhases": 38,
+      "oldSha256": "85f04b206c19a4df918284fbed246c256449a32daaf5354422b66eb87f44eb44",
+      "updatedSha256": "3f2e7846934479113dcb2c0e1694d31463deb29a897df648e04a2ac235752b42",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730009,
+      "oldPhases": 38,
+      "updatedPhases": 38,
+      "equalPhases": 38,
+      "oldSha256": "fafb9f7e51f44ceeb6e37e12a5bbc958e1f86f20ba8c6617a2d88243923328a3",
+      "updatedSha256": "86a10212c9a338ac8bb5d0516377c0b74b1e7e39cff5d985cbe7edec1e5e266e",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730010,
+      "oldPhases": 34,
+      "updatedPhases": 34,
+      "equalPhases": 34,
+      "oldSha256": "68df75823b0d1382ae2e07d9b8ec17e863cd6d2bcfec4e2431d6e3b89a71574e",
+      "updatedSha256": "c056d3a27d27b91429bd0c1f945c621fca7cef5e9dcd5d2a0941fd4607acd7d5",
+      "firstDifference": null,
+      "goldenMissionOwned": 3
+    },
+    {
+      "seed": 102730011,
+      "oldPhases": 34,
+      "updatedPhases": 34,
+      "equalPhases": 34,
+      "oldSha256": "a275c9ee758832fccecee1a837fe31d017857812e5d0778c1b8fa793afb4c611",
+      "updatedSha256": "698f571bfe54aa2aa0679a35801d5890ccb40b7d12c8b5ff5905b3b6b9e07fdd",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730012,
+      "oldPhases": 36,
+      "updatedPhases": 36,
+      "equalPhases": 36,
+      "oldSha256": "fadd61e096db839b248c25b4df3487b9dce8c4717ea316e555a437f2ef52d935",
+      "updatedSha256": "b7e555b8de273436f566850ab6000cbb13a002789ee6d3d560b97f9087417552",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730013,
+      "oldPhases": 36,
+      "updatedPhases": 36,
+      "equalPhases": 36,
+      "oldSha256": "7d59c69bce759265edef49f0504d96b103918fda0e3ac33ab0c347edabad886c",
+      "updatedSha256": "ce9ed21543a2e80680b0532041d9773f590045edbcebe99d685cc8fa9d5b2ff0",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730014,
+      "oldPhases": 34,
+      "updatedPhases": 34,
+      "equalPhases": 34,
+      "oldSha256": "cb4ff7c49e6aebe28b6537843bef6226ca2fc83b5fef3b223a9b1109086750d4",
+      "updatedSha256": "f9fc0a57062d1299a3c1c75d9bb6f979c4eb4a03e49c2912f3b11fb5fa81c4f9",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730015,
+      "oldPhases": 32,
+      "updatedPhases": 32,
+      "equalPhases": 32,
+      "oldSha256": "b7db0034c5f26e2c130d79f2bf852396d1f7e610a0f23b0e1c25f78e633bf4e5",
+      "updatedSha256": "3478e11689a5790f5899ee813714ac8e02741bb360ffbd103d3d589f2c1eede8",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    },
+    {
+      "seed": 102730016,
+      "oldPhases": 34,
+      "updatedPhases": 34,
+      "equalPhases": 34,
+      "oldSha256": "5db9faf2942c4255c2607c25d1ae59d8e06de0772031e7156302bdaac94237a8",
+      "updatedSha256": "de0d563edc2099f96cbf2843f769f379c9c9e5b05d1e812e4294ebefe7824b01",
+      "firstDifference": null,
+      "goldenMissionOwned": 0
+    }
+  ],
+  "scope": "Observed same-roster full-lobby v143/v144 rule smoke. Golden ownership snapshots do not prove a natural Triple, and post-divergence rankings are not AI strength evidence.",
+  "originalV143SourceBaselineMatches": [
+    {
+      "seed": 102730001,
+      "phases": 36,
+      "sha256": "598a17c0fde4abeeed55e84564774160b7c88c9100f6c40a497d8a814ee0a250"
+    },
+    {
+      "seed": 102730002,
+      "phases": 38,
+      "sha256": "c4b90dde07d3e12f6fe552efbd1e0f451594ffa62076ac60cf9de87c1fe27e1d"
+    }
+  ]
+}

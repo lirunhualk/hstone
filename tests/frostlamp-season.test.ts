@@ -1,3 +1,4 @@
+import {S15_V144_ROSTER_VERSION} from "../lib/game/s15-rotation-v144.ts";
 import {advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
 import {S15_V143_ROSTER_VERSION,S15_UNBOUND_TEMPEST_ID} from "../lib/game/s15-rotation-v143.ts";
 import {S15_V142_ROSTER_VERSION,S15_GRAVEYARD_SKULKER_ID} from "../lib/game/s15-rotation-v142.ts";
@@ -622,7 +623,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V143_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V144_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -3832,8 +3833,8 @@ function castMissionSpell(state:GameState,id:string,target:string):GameState{
   const spell=state.players[0].hand.find(c=>c.definitionId===id)!;
   return gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target});
 }
-function missionState(copies=1):GameState{
-  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V110_ROSTER_VERSION);
+function missionState(copies=1,version:PlayableRosterVersion=S15_V110_ROSTER_VERSION):GameState{
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,version);
   state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
   state=buyCopies(state,V110_CANNONEER,copies);return playMinion(state,V110_CANNONEER);
 }
@@ -3892,8 +3893,9 @@ test("v110 Mission checks six Attack at end turn, rewards ordinary and golden on
   }
 });
 
-test("v110 a completed Cannoneer resets through a real Triple, not through another end-turn pulse or in-place golden",()=>{
-  let state=missionState();const id=missionSource(state).instanceId,initial=state.players[0].maxGold;
+test("v110/v144 a completed Cannoneer resets through a real Triple, not through another end-turn pulse or in-place golden",()=>{
+  for (const version of [S15_V110_ROSTER_VERSION,S15_V144_ROSTER_VERSION] as const) {
+  let state=missionState(1,version);const id=missionSource(state).instanceId,initial=state.players[0].maxGold;
   state=castMissionSpell(state,"tavern-spell-pointy-arrow",id);state=castMissionSpell(state,"tavern-spell-tavern-dish-banana",id);
   isolateMissionFight(state);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
   assert.equal(state.players[0].maxGold,initial+1);state=gameReducer(state,{type:"CONTINUE"});
@@ -3907,6 +3909,7 @@ test("v110 a completed Cannoneer resets through a real Triple, not through anoth
   assert.equal(gold.golden,true);assert.equal(gold.effectCounters?.missionCompleted??0,0);assert.ok(gold.attack>=6);
   state=playMinion(state,V110_CANNONEER);isolateMissionFight(state);state=restoreSave(gameReducer(state,{type:"END_TURN"}));
   assert.equal(state.players[0].maxGold,initial+3);assert.equal(missionSource(state).effectCounters?.missionCompleted,1);
+  }
 });
 
 test("v110 Mission in hand is inert even when threshold is met",()=>{
@@ -4147,8 +4150,8 @@ function prepareTravelFight(state:GameState,enemyAttack:number,enemyHealth:numbe
   for(const p of state.players.slice(2)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
   state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=8;
 }
-function travelState(copies=1,play=true):GameState{
-  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V112_ROSTER_VERSION);
+function travelState(copies=1,play=true,version:PlayableRosterVersion=S15_V112_ROSTER_VERSION):GameState{
+  let state=createGame(123,undefined,FROSTLAMP_SEASON_ID,version);
   state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
   state=buyCopies(state,V112_WINNER,copies);
   if(play)state=playMinion(state,V112_WINNER);
@@ -4234,8 +4237,9 @@ test("v112 Golden survival attempts both rewards but consumes Mission if the han
   }
 });
 
-test("v112 real Triple resets completed Mission, while a direct Golden conversion does not",()=>{
-  let state=travelState();
+test("v112/v144 real Triple resets completed Mission, while a direct Golden conversion does not",()=>{
+  for (const version of [S15_V112_ROSTER_VERSION,S15_V144_ROSTER_VERSION] as const) {
+  let state=travelState(1,true,version);
   state=restoreSave(gameReducer(state,{type:"END_TURN"}));assert.equal(travelSource(state).effectCounters?.missionCompleted,1);
   state=gameReducer(state,{type:"CONTINUE"});assert.equal(state.phase,"recruit");
   const id=travelSource(state).instanceId;
@@ -4253,6 +4257,7 @@ test("v112 real Triple resets completed Mission, while a direct Golden conversio
   prepareTravelFight(state,1,1);
   state=restoreSave(gameReducer(state,{type:"END_TURN"}));
   assert.equal(travelRewards(state).length,before+2);assert.equal(travelSource(state).effectCounters?.missionCompleted,1);
+  }
 });
 
 test("v112 ghost survives combat but cannot complete a persistent Mission or receive rewards",()=>{
@@ -8968,4 +8973,163 @@ test("audited Bonus Keyword grants: native Invocation gives a temporary missing 
     assert.equal(grants.length,wasPresent?0:1);
     if(!wasPresent)assert.deepEqual([grants[0].keyword,grants[0].temporary],["taunt",true]);
   }
+});
+
+const V144_PROGRESS_MISSIONS = [
+  [S15_OBSESSIVE_ARTISAN_ID, ARTISAN_PURCHASES_COUNTER, 5, "张"],
+  [S15_CRYPT_CRAWLER_ID, CRAWLER_DEATHS_COUNTER, 15, "个"],
+  [S15_IMPERIAL_ID, IMPERIAL_ATTACKS_COUNTER, 5, "次"],
+  [S15_THORN_WITCH_ID, THORN_WITCH_SPELLS_COUNTER, 8, "个"],
+  [S15_BOT_LAUNCHER_ID, BOT_LAUNCHER_SHIELD_LOSSES_COUNTER, 5, "个"],
+  [S15_LOTI_ID, LOTI_DAMAGE_COUNTER, 40, "点"],
+  [S15_TREASURE_PARROT_ID, PARROT_DAMAGE_COUNTER, 30, "点"],
+  [S15_GREYMIST_ID, GREYMIST_DAMAGE_COUNTER, 15, "点"],
+] as const;
+
+function missionTripleFixture(id:string,version:PlayableRosterVersion, copies=2):GameState{
+  let state=eligibleRotationState(id,version);
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,id,copies);
+  return state;
+}
+
+for(const [id,counter,total,unit] of V144_PROGRESS_MISSIONS){
+  test(`v144 ${id} retains unfinished natural Triple progress in hand and restores it; v143 is unchanged`,()=>{
+    for(const version of [S15_V143_ROSTER_VERSION,S15_V144_ROSTER_VERSION] as const){
+      let state=missionTripleFixture(id,version);
+      state=playMinion(state,id);
+      const source=state.players[0].board[0];
+      source.effectCounters={[counter]:2};
+      const priorId=source.instanceId;
+      state=restoreSave(buyCopies(state,id));
+      const golden=state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===id);
+      assert.ok(golden?.kind==="minion"&&golden.golden);
+      assert.notEqual(golden.instanceId,priorId);
+      const expected=version===S15_V143_ROSTER_VERSION?0:(id===S15_OBSESSIVE_ARTISAN_ID?3:2);
+      assert.equal(golden.effectCounters?.[counter]??0,expected);
+      assert.equal(golden.effectCounters?.missionCompleted??0,0);
+      assert.ok(golden.description.includes(`还剩${total-expected}${unit}！`));
+      assert.ok(!state.players[0].board.some(c=>c.definitionId===id));
+      assert.equal(state.pendingInteraction,null);
+      state=restoreSave(playMinion(state,id));
+      assert.equal(state.players[0].board[0].effectCounters?.[counter]??0,expected);
+    }
+  });
+
+  test(`v144 ${id} combines overlapping unfinished counters by max, excludes completed source, resets all-completed`,()=>{
+    for(const progresses of [[1,2],[total,1],[total,total]]){
+      let state=missionTripleFixture(id,S15_V144_ROSTER_VERSION);
+      state=playMinion(state,id);state=playMinion(state,id);
+      state.players[0].board.forEach((source,i)=>{
+        source.effectCounters={[counter]:progresses[i],...(progresses[i]===total?{missionCompleted:1}:{})};
+      });
+      state=restoreSave(buyCopies(state,id));
+      const golden=state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===id);
+      assert.ok(golden?.kind==="minion"&&golden.golden);
+      const expected=Math.max(0,...progresses.filter(progress=>progress<total).map(progress=>progress+(id===S15_OBSESSIVE_ARTISAN_ID?1:0)));
+      assert.equal(golden.effectCounters?.[counter]??0,expected);
+      assert.equal(golden.effectCounters?.missionCompleted??0,0);
+      assert.ok(golden.description.includes(`还剩${total-expected}${unit}！`));
+      assert.equal(state.pendingInteraction,null);
+    }
+  });
+}
+
+test("v144 Artisan actually earns progress, triples under hand pressure, then pays two discoveries only after the next board purchase",()=>{
+  const id=S15_OBSESSIVE_ARTISAN_ID;
+  let state=missionTripleFixture(id,S15_V144_ROSTER_VERSION);
+  state=playMinion(state,id);
+  // The other copy has never been played. Three paid spell purchases advance
+  // only the owned board source; the third copy's purchase adds one more.
+  for(let i=0;i<3;i++)state=buyArtisanCoin(state);
+  const human=state.players[0];
+  assert.equal(human.board[0].effectCounters?.[ARTISAN_PURCHASES_COUNTER],3);
+  human.hand=human.hand.filter(c=>c.kind==="minion");
+  human.hand.push(...Array.from({length:8},(_,i)=>({
+    kind:"bloodGem" as const,instanceId:"mission-v144-gem-"+i,definitionId:"blood-gem" as const,
+    cardId:"BG20_GEM" as const,name:"鲜血宝石" as const,description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem" as const,
+  })));
+  state=restoreSave(buyCopies(state,id));
+  assert.equal(state.players[0].hand.length,9);
+  const golden=state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===id);
+  assert.ok(golden?.kind==="minion"&&golden.golden);
+  assert.equal(golden.effectCounters?.[ARTISAN_PURCHASES_COUNTER],4);
+  assert.equal(state.pendingInteraction,null);
+  state=playMinion(state,id);
+  state.players[0].hand=[];
+  artisanRewardPool(state);
+  state=buyArtisanCoin(state);
+  assert.equal(state.players[0].board[0].effectCounters?.missionCompleted,1);
+  state=consumeArtisanRewards(state,2);
+  state=buyArtisanCoin(state);
+  assert.equal(state.pendingInteraction,null);
+  assert.equal(state.players[0].board[0].effectCounters?.[ARTISAN_PURCHASES_COUNTER],5);
+});
+
+test("v144 new games have exactly the v143 roster including spells, special tier-seven and save eligibility",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    assert.deepEqual(minionDefinitionsForSeason(season,S15_V144_ROSTER_VERSION),minionDefinitionsForSeason(season,S15_V143_ROSTER_VERSION));
+    assert.deepEqual(tavernSpellDefinitionsForSeason(season,S15_V144_ROSTER_VERSION),tavernSpellDefinitionsForSeason(season,S15_V143_ROSTER_VERSION));
+    const old=createGame(0x7166,undefined,season,S15_V143_ROSTER_VERSION);
+    const current=createGame(0x7166,undefined,season,S15_V144_ROSTER_VERSION);
+    assert.deepEqual(restoreSave(old).pool,old.pool);
+    assert.deepEqual(restoreSave(current).pool,current.pool);
+    assert.deepEqual({...current, contentVersion: old.contentVersion},old);
+  }
+  assert.deepEqual(rosterRotationEligibility(S15_V144_ROSTER_VERSION),rosterRotationEligibility(S15_V143_ROSTER_VERSION));
+  assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V144_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V143_ROSTER_VERSION));
+});
+
+test("v144 native in-place Golden spell preserves partial and completed Crawler progress",()=>{
+  for(const completed of [false,true]){
+    let state=missionTripleFixture(S15_CRYPT_CRAWLER_ID,S15_V144_ROSTER_VERSION,1);
+    state=playMinion(state,S15_CRYPT_CRAWLER_ID);
+    const source=crawler(state);
+    const progress=completed?15:13;
+    source.effectCounters={[CRAWLER_DEATHS_COUNTER]:progress,...(completed?{missionCompleted:1}:{})};
+    state=restoreSave(castMissionSpell(state,S15_EYES_OF_EARTH_MOTHER_ID,source.instanceId));
+    assert.equal(crawler(state).instanceId,source.instanceId);
+    assert.equal(crawler(state).golden,true);
+    assert.equal(crawlerProgress(state),progress);
+    assert.equal(crawler(state).effectCounters?.missionCompleted??0,completed?1:0);
+  }
+});
+
+test("v144 natural Crawler Triple retains final death progress and actually grants golden +20 Undead army Attack only once",()=>{
+  let state=missionTripleFixture(S15_CRYPT_CRAWLER_ID,S15_V144_ROSTER_VERSION);
+  state=playMinion(state,S15_CRYPT_CRAWLER_ID);
+  crawler(state).effectCounters={[CRAWLER_DEATHS_COUNTER]:14};
+  state=playMinion(restoreSave(buyCopies(state,S15_CRYPT_CRAWLER_ID)),S15_CRYPT_CRAWLER_ID);
+  const source=crawler(state);source.attack=100;source.health=100;
+  state=buyCopies(state,"BG35_801");state=playMinion(state,"BG35_801",0);
+  const ally=state.players[0].board[0];ally.attack=1;ally.health=1;ally.taunt=true;
+  state.players[1].board=[{...structuredClone(ally),instanceId:"v144-crawler-wall",poolCopies:0}];
+  prepareTravelFight(state,10,100);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(crawlerProgress(state),15);
+  assert.equal(crawler(state).effectCounters?.missionCompleted,1);
+  assert.equal(state.players[0].undeadArmyAttackBonus,20);
+  state=gameReducer(state,{type:"CONTINUE"});prepareTravelFight(state,10,100);
+  state=restoreSave(gameReducer(state,{type:"END_TURN"}));
+  assert.equal(state.players[0].undeadArmyAttackBonus,20);
+});
+
+test("v144 AI uses same purchase and natural Triple progress as player",()=>{
+  let state=missionTripleFixture(S15_CRYPT_CRAWLER_ID,S15_V144_ROSTER_VERSION);
+  state=playMinion(state,S15_CRYPT_CRAWLER_ID);
+  crawler(state).effectCounters={[CRAWLER_DEATHS_COUNTER]:13};
+  state=refreshOnly(state,S15_CRYPT_CRAWLER_ID,1,3);
+  const human=state.players[0],ai=state.players[1],offer=human.shop[0];
+  ai.board=human.board;human.board=[];ai.hand=human.hand;human.hand=[];
+  ai.shop=[offer];human.shop=[];
+  ai.gold=3;ai.tavernTier=3;ai.heroPowerId=null;ai.trinketIds=[];
+  ai.spellShop=null;ai.additionalSpellShop=[];ai.health=40;ai.armor=0;ai.freeRefreshes=0;
+  state.round=8;
+  state=gameReducer(state,{type:"END_TURN"});
+  const settled=state.players[1],golden=settled.board.find(c=>c.definitionId===S15_CRYPT_CRAWLER_ID&&c.golden);
+  assert.ok(golden);
+  assert.equal(golden.effectCounters?.[CRAWLER_DEATHS_COUNTER],13);
+  assert.equal(golden.effectCounters?.missionCompleted??0,0);
+  assert.ok(restoreSave(state));
 });

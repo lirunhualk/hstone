@@ -1298,7 +1298,7 @@ export interface MinionDefinition {
   divineShield?: boolean;
   reborn?: boolean;
   stealth?: boolean;
-  /** A Mission is one-time per owned minion; an actual Triple resets it. */
+  /** A Mission is one-time per owned minion; a natural Triple resets completion and retains unfinished progress from v144. */
   mission?:
     | { kind: "endTurnAttackMaxGold"; minimumAttack: number; amount: number; goldenMode: "doubleAmount" }
     | { kind: "surviveCombatTripleReward"; count: number; goldenMode: "doubleCount" }
