@@ -1,3 +1,4 @@
+import {S15_V136_ROSTER_VERSION,S15_REVERBER_DRAKE_ID} from "../lib/game/s15-rotation-v136.ts";
 import {S15_V135_ROSTER_VERSION,S15_EFFICIENT_ENGINEER_ID} from "../lib/game/s15-rotation-v135.ts";
 import {AiTrainingEnvironment} from "../lib/game/ai-training-environment.ts";
 import {S15_V134_ROSTER_VERSION,S15_SCALED_SOVEREIGN_ID,S15_ACTIVATION_USED_ROUND_COUNTER} from "../lib/game/s15-rotation-v134.ts";
@@ -612,7 +613,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V135_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V136_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -7851,4 +7852,169 @@ test("v135 benchmark guard rejects a known damaging Murk-Eye target without chan
   const next=gameReducer(state,action);
   assert.equal(next.players[0].gold,9);
   assert.ok(next.players[0].health+next.players[0].armor<p.health+p.armor);
+});
+
+function reverberState(extraTribes:("beast"|"murloc"|"naga"|"demon")[]=[],fixtureSeed?:number):GameState{
+  const state=(fixtureSeed===undefined?[2,346624,19573,123,7,346625,...Array.from({length:80},(_,i)=>i+1)]:[fixtureSeed]).map(seed=>createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V136_ROSTER_VERSION))
+    .find(s=>s.activeTribes.includes("dragon")&&extraTribes.every(t=>s.activeTribes.includes(t)));
+  assert.ok(state);state.players[0].heroPowerId=null;state.players[0].trinketIds=[];state.lobbySystemsEnabled=false;state.systemEventId=null;
+  state.round=8;return state;
+}
+function add136(state:GameState,id:string,copies=1,boardIndex?:number):GameState{
+  state=buyCopies(state,id,copies);state=playMinion(state,id,boardIndex);
+  state.players[0].hand=state.players[0].hand.filter(c=>c.kind!=="tripleReward");return state;
+}
+function host136(state:GameState,id:string){return state.players[0].board.find(c=>c.definitionId===id)!;}
+function choose136(state:GameState,targetId:string):GameState{
+  const pending=state.pendingInteraction;assert.ok(pending?.kind==="target");
+  return gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:targetId});
+}
+test("v136 verified Reverber Drake ordinary/golden print, only new version enters the pool",()=>{
+  const d=getMinionDefinition(S15_REVERBER_DRAKE_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.interactiveBattlecry],
+    ["BG31_300","BG31_300_G","混响幼龙",3,2,2,["dragon"],{kind:"targetedFixedTavernSpell",definitionId:S15_ECHOING_ROAR_ID,goldenMode:"repeat"}]);
+  const seed=reverberState().seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V135_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V136_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_REVERBER_DRAKE_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(old.spellPool,now.spellPool);assert.ok(now.pool[S15_REVERBER_DRAKE_ID]>0);
+    assert.ok(restoreSave(old));assert.ok(restoreSave(now));
+    old.pool[S15_REVERBER_DRAKE_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  assert.equal(createGame(1,undefined,FROSTLAMP_SEASON_ID,S15_V136_ROSTER_VERSION).pool[S15_REVERBER_DRAKE_ID],0);
+});
+test("v136 player may target any friendly minion including non-Dragon, and reloads pending spell safely",()=>{
+  let state=add136(reverberState(),"BG35_801");
+  const target=host136(state,"BG35_801").instanceId;
+  state=buyCopies(state,S15_REVERBER_DRAKE_ID);const p=state.players[0],gold=p.gold,casts=p.tavernSpellsCastThisTurn,stock=state.spellPool[S15_ECHOING_ROAR_ID];
+  state=playMinion(state,S15_REVERBER_DRAKE_ID);const source=host136(state,S15_REVERBER_DRAKE_ID),pending=state.pendingInteraction;
+  assert.ok(pending?.kind==="target");assert.deepEqual(pending.resolution,{kind:"castTaughtTavernSpell",definitionId:S15_ECHOING_ROAR_ID});
+  assert.deepEqual(pending.optionInstanceIds,[target,source.instanceId]);
+  assert.equal(pending.repetitions,1);assert.ok(!host136(state,"BG35_801").tribes.includes("dragon"));
+  assert.equal(choose136(state,"foreign-id"),state);
+  state=restoreSave(state);assert.deepEqual(state.pendingInteraction,pending);
+  for(const corruption of ["foreign","duplicate","wrong-spell","wrong-repeat"]){
+    const copy=structuredClone(state);
+    const p=copy.pendingInteraction!;assert.equal(p.kind,"target");
+    if(p.kind!=="target")throw Error("bad fixture");
+    if(corruption==="foreign")p.optionInstanceIds.push("foreign-id");
+    if(corruption==="duplicate")p.optionInstanceIds=[target,target];
+    if(corruption==="wrong-spell")p.resolution={kind:"castTaughtTavernSpell",definitionId:S15_DRAGONSTORM_ID};
+    if(corruption==="wrong-repeat")p.repetitions=4;
+    assert.equal(normalizePersistedGameState(copy),null);
+  }
+  const stale=structuredClone(state);
+  stale.players[0].board=stale.players[0].board.filter(c=>c.instanceId!==source.instanceId);
+  assert.equal(normalizePersistedGameState(stale),null);
+  assert.equal(choose136(stale,target),stale);
+  const originalStats=[host136(state,"BG35_801").attack,host136(state,"BG35_801").health];
+  state=choose136(state,target);const after=state.players[0];
+  assert.equal(state.pendingInteraction,null);assert.equal(after.pendingCardPlayed,null);assert.equal(after.gold,gold);
+  assert.equal(after.tavernSpellsCastThisTurn,casts+1);assert.equal(state.spellPool[S15_ECHOING_ROAR_ID],stock);
+  assert.deepEqual(recurringGrowthStats(host136(state,"BG35_801")),{attack:3,health:3});
+  assert.deepEqual([host136(state,"BG35_801").attack,host136(state,"BG35_801").health],originalStats);
+  assert.deepEqual(recurringGrowthStats(host136(state,S15_REVERBER_DRAKE_ID)),{attack:0,health:0});
+  assert.ok(restoreSave(state));
+});
+test("v136 ordinary Reverber with only itself on board is a legal choice",()=>{
+  let state=add136(reverberState(),S15_REVERBER_DRAKE_ID);const id=host136(state,S15_REVERBER_DRAKE_ID).instanceId;
+  assert.equal(state.pendingInteraction?.kind,"target");state=choose136(state,id);
+  assert.deepEqual(recurringGrowthStats(host136(state,S15_REVERBER_DRAKE_ID)),{attack:3,health:3});
+});
+test("v136 Golden Reverber with Brann repeats real casts and spell bonuses on one chosen host",()=>{
+  let state=add136(reverberState(),"BG35_801");state=add136(state,"BG_LOE_077");
+  const target=host136(state,"BG35_801").instanceId;
+  state=buyCopies(state,S15_REVERBER_DRAKE_ID,3);const p=state.players[0],casts=p.tavernSpellsCastThisTurn,bc=p.battlecriesTriggered??0;
+  p.tavernSpellAttackBonus=1;p.tavernSpellHealthBonus=2;
+  state=playMinion(state,S15_REVERBER_DRAKE_ID);const pending=state.pendingInteraction;
+  assert.ok(pending?.kind==="target");assert.equal(pending.repetitions,4);assert.equal(pending.battlecryTriggerCount,2);
+  assert.ok(host136(state,S15_REVERBER_DRAKE_ID).golden);
+  state=choose136(state,target);
+  assert.equal(state.players[0].tavernSpellsCastThisTurn,casts+4);
+  assert.equal((state.players[0].battlecriesTriggered??0)-bc,2);
+  assert.deepEqual(recurringGrowthStats(host136(state,"BG35_801")),{attack:16,health:20});
+  assert.ok(restoreSave(state));
+});
+test("v136 recruit friendly-target spell multiplier repeats actual Roar rather than inventing raw stats",()=>{
+  let state=add136(reverberState(),"BG35_883");state=add136(state,"BG35_801");
+  const before=state.players[0].tavernSpellsCastThisTurn;
+  state=add136(state,S15_REVERBER_DRAKE_ID);state=choose136(state,host136(state,"BG35_801").instanceId);
+  assert.equal(state.players[0].tavernSpellsCastThisTurn,before+2);
+  assert.deepEqual(recurringGrowthStats(host136(state,"BG35_801")),{attack:6,health:6});
+});
+test("v136 native AI actually plays Reverber and applies Roar to an existing retained host",()=>{
+  let state=add136(reverberState(),"BG35_801");
+  state=buyCopies(state,S15_REVERBER_DRAKE_ID);
+  const human=state.players[0],ai=state.players[1],target=host136(state,"BG35_801").instanceId;
+  ai.board=human.board;human.board=[];ai.hand=human.hand;human.hand=[];ai.gold=0;ai.tavernTier=3;ai.heroPowerId=null;
+  ai.trinketIds=[];ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.freeRefreshes=0;
+  for(const other of state.players.slice(2)){other.alive=false;other.health=0;other.board=[];other.hand=[];other.shop=[];other.gold=0;}
+  const allBots=structuredClone(state);for(const bot of allBots.players)bot.isHuman=false;
+  Object.assign(allBots.players[0],{gold:0,freeRefreshes:0,shop:[],spellShop:null,additionalSpellShop:[]});
+  const flow:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(allBots,row=>flow.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(allBots));
+  const actual=flow.find(r=>r.seat===ai.id)?.fixedBattlecrySpells?.[0];
+  assert.equal(actual?.sourceDefinitionId,S15_REVERBER_DRAKE_ID);assert.equal(actual?.targetId,target);
+  assert.equal(actual?.actualCasts,1);assert.deepEqual([actual?.attackGrowth,actual?.healthGrowth],[3,3]);
+  const kept=observed.players[1].board.find(c=>c.instanceId===target);assert.ok(kept);
+  assert.deepEqual(recurringGrowthStats(kept),{attack:3,health:3});
+});
+test("v136 source triggered by Murk-Eye via Engineer resolves automatically, produces a real targeted spell and no second choice",()=>{
+  let state=add136(reverberState(["murloc"]),S15_EFFICIENT_ENGINEER_ID);
+  state=add136(state,"s15-BG22_403");
+  state=add136(state,S15_REVERBER_DRAKE_ID);state=choose136(state,host136(state,S15_REVERBER_DRAKE_ID).instanceId);
+  state.players[0].gold=10;
+  const sum=(s:GameState)=>s.players[0].board.reduce((n,c)=>n+recurringGrowthStats(c).attack+recurringGrowthStats(c).health,0);
+  const initial=sum(state),casts=state.players[0].tavernSpellsCastThisTurn;
+  state=gameReducer(state,{type:"ACTIVATE_MINION",sourceInstanceId:host136(state,S15_EFFICIENT_ENGINEER_ID).instanceId,
+    targetInstanceId:host136(state,"s15-BG22_403").instanceId});
+  assert.equal(state.pendingInteraction,null);assert.equal(state.players[0].gold,9);
+  assert.equal(state.players[0].tavernSpellsCastThisTurn,casts+1);assert.equal(sum(state),initial+6);
+  assert.ok(restoreSave(state));
+});
+test("v136 combat Rylak trigger casts Roar once on actual living combat minion without advancing or persisting its future pulse",()=>{
+  let state=add136(reverberState(["beast"],346625),S15_REVERBER_DRAKE_ID);state=choose136(state,host136(state,S15_REVERBER_DRAKE_ID).instanceId);
+  state=add136(state,"BG26_801",1,0);state=add136(state,"BG29_813");
+  state=add136(state,"BG35_801");const human=state.players[0],enemy=state.players[1];
+  enemy.board=[human.board.pop()!];human.hand=[];
+  const rylak=host136(state,"BG26_801"),source=host136(state,S15_REVERBER_DRAKE_ID);
+  rylak.attack=0;rylak.health=1;source.attack=0;source.health=100;
+  prepareTravelFight(state,5,100);
+  const preGrowth=human.board.map(c=>({id:c.instanceId,g:recurringGrowthStats(c)})),casts=human.tavernSpellsCast??0;
+  state=gameReducer(state,{type:"END_TURN"});
+  const events=state.lastBattle?.events.filter(e=>e.type==="tavernSpellCast"&&e.actorInstanceId===source.instanceId&&e.cardName==="回响咆哮")??[];
+  assert.equal(events.length,1);assert.ok(events[0].targetInstanceId&&events[0].minion);
+  // Fixed synthetic seed targets Reverber, adjacent to living Persistent Poet.
+  assert.equal(events[0].targetInstanceId,source.instanceId);
+  const old=preGrowth.find(c=>c.id===events[0].targetInstanceId)!;assert.ok(old);
+  assert.deepEqual(recurringGrowthStats(events[0].minion!),{attack:old.g.attack+3,health:old.g.health+3});
+  assert.equal((state.players[0].tavernSpellsCast??0)-casts,1);
+  for(const before of preGrowth){const after=state.players[0].board.find(c=>c.instanceId===before.id)!;assert.deepEqual(recurringGrowthStats(after),before.g);}
+  assert.ok(restoreSave(state));
+});
+test("v136 existing training pending-spell schema exposes only opaque friendly board choices",()=>{
+  let state=add136(reverberState(),"BG35_801");state=buyCopies(state,S15_REVERBER_DRAKE_ID);
+  for(const p of state.players)p.isHuman=false;
+  const env=AiTrainingEnvironment.fromHeadlessState(state,0);
+  const play=env.legalActions().find(a=>a.type==="PLAY_HAND_CARD"&&a.source?.zone==="hand"&&a.source.index===0)!;
+  assert.ok(play);const played=env.step(play.token);assert.equal(played.accepted,true);
+  const choices=played.legalActions.filter(a=>a.type==="RESOLVE_INTERACTION");
+  assert.equal(choices.length,2);assert.deepEqual(choices.map(a=>a.choiceIndex).sort(),[0,1]);
+  assert.doesNotMatch(JSON.stringify(choices),/sourceInstanceId|optionInstanceId|rngState|spellPool/);
+  const choice=choices[0];const resolved=env.step(choice.token);assert.equal(resolved.accepted,true);
+  assert.equal(env.snapshotForBenchmark().pendingInteraction,null);
+  assert.equal(env.snapshotForBenchmark().players[0].board.reduce((n,c)=>n+recurringGrowthStats(c).attack,0),3);
+});
+test("v136 selected target receives the natural first end-of-turn pulse exactly once",()=>{
+  let state=add136(reverberState(),"BG35_801");state=add136(state,S15_REVERBER_DRAKE_ID);
+  const id=host136(state,"BG35_801").instanceId;
+  state=choose136(state,id);const before=[host136(state,"BG35_801").attack,host136(state,"BG35_801").health];
+  // Stand-in enemy is an actual previously purchased minion transferred before combat.
+  state=add136(state,"BG35_801");const human=state.players[0],enemy=state.players[1];enemy.board=[human.board.pop()!];
+  prepareTravelFight(state,1,1);state=gameReducer(state,{type:"END_TURN"});
+  const actual=state.players[0].board.find(c=>c.instanceId===id)!;
+  assert.deepEqual([actual.attack,actual.health],[before[0]+3,before[1]+3]);assert.deepEqual(recurringGrowthStats(actual),{attack:3,health:3});
+  assert.ok(restoreSave(state));
 });

@@ -1,0 +1,166 @@
+{
+  "build": 260747,
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "officialPreview": "https://hearthstone.blizzard.com/en-us/news/24316976",
+  "historicalCombatFix": "https://hearthstone.blizzard.com/en-gb/news/24166286/31-4-patch-notes/",
+  "currentPoetText": "https://hearthstone.blizzard.com/en-us/battlegrounds/108463-persistent-poet",
+  "scope": "Exact current 37.2.2 ordinary target any friendly minion, matched fixed/latest dataset and related Echoing Roar dbfId 104440. Current Poet/Tarecgosa explicitly retain stats/Bonus Keywords; different wording from historical enchantments. No direct S15 server combat replay proof; local conservative interpretation retains only actual stats/keywords, not future EOT enchantment. No retirement in this batch.",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG31_300": {
+      "enUS": {
+        "id": "BG31_300",
+        "dbfId": 116023,
+        "name": "Reverber Drake",
+        "techLevel": 3,
+        "attack": 2,
+        "health": 2,
+        "races": [
+          "DRAGON"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 116024,
+        "battlegroundsRelatedCard": 104440,
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "cardTextSha256": "6e9f77cef57bfde91a65bc1ca0e5922791876429c54cf2d6b788365242a099d0"
+      },
+      "zhCN": {
+        "id": "BG31_300",
+        "dbfId": 116023,
+        "name": "混响幼龙",
+        "techLevel": 3,
+        "attack": 2,
+        "health": 2,
+        "races": [
+          "DRAGON"
+        ],
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsNormalDbfId": null,
+        "battlegroundsPremiumDbfId": 116024,
+        "battlegroundsRelatedCard": 104440,
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "cardTextSha256": "7ec426ec5ef05ce28757a313acc699ead00d9d2dcf0c03cad913796b5bf5aa9d"
+      },
+      "xml": {
+        "BATTLECRY": "1",
+        "BACON_TRIPLE_UPGRADE_MINION_ID": "116024",
+        "TECH_LEVEL": "3",
+        "BACON_SUBSET_DRAGON": "1"
+      },
+      "portraitGET": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG31_300.webp",
+          "status": 200,
+          "bytes": 11886,
+          "sha256": "2340ef5c4f15ee3805303080320ad5f1402159e97a35697f98b026f8e8ba25cc",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG31_300.webp",
+          "status": 200,
+          "bytes": 34928,
+          "sha256": "c60f71d137c30e79ad8a89abfe116800bc45e2798d4410795280b871b55343c1",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    },
+    "BG31_300_G": {
+      "enUS": {
+        "id": "BG31_300_G",
+        "dbfId": 116024,
+        "name": "Reverber Drake",
+        "techLevel": 3,
+        "attack": 4,
+        "health": 4,
+        "races": [
+          "DRAGON"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsNormalDbfId": 116023,
+        "battlegroundsPremiumDbfId": null,
+        "battlegroundsRelatedCard": 104440,
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "cardTextSha256": "55fb2c7882905f089d24fa8e0c4e1fab031971c3231304f09cf2dbbadfa24935"
+      },
+      "zhCN": {
+        "id": "BG31_300_G",
+        "dbfId": 116024,
+        "name": "混响幼龙",
+        "techLevel": 3,
+        "attack": 4,
+        "health": 4,
+        "races": [
+          "DRAGON"
+        ],
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsNormalDbfId": 116023,
+        "battlegroundsPremiumDbfId": null,
+        "battlegroundsRelatedCard": 104440,
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "cardTextSha256": "b87b3a1dd738163b4924a5d21bf7a2a89b8ac53cf8063a46e90ced5fd7a26109"
+      },
+      "xml": {
+        "BATTLECRY": "1",
+        "TECH_LEVEL": "3",
+        "BACON_TRIPLED_BASE_MINION_ID": "116023"
+      },
+      "portraitGET": [
+        {
+          "url": "https://art.hearthstonejson.com/v1/256x/BG31_300_G.webp",
+          "status": 200,
+          "bytes": 11886,
+          "sha256": "2340ef5c4f15ee3805303080320ad5f1402159e97a35697f98b026f8e8ba25cc",
+          "dimensions": [
+            256,
+            256
+          ]
+        },
+        {
+          "url": "https://art.hearthstonejson.com/v1/512x/BG31_300_G.webp",
+          "status": 200,
+          "bytes": 34928,
+          "sha256": "c60f71d137c30e79ad8a89abfe116800bc45e2798d4410795280b871b55343c1",
+          "dimensions": [
+            512,
+            512
+          ]
+        }
+      ]
+    }
+  },
+  "registeredGameplayArtIds": 1004,
+  "retentionWordingHistory": "https://hearthstone.wiki.gg/wiki/Battlegrounds/Persistent_Poet",
+  "tarecgosaWordingHistory": "https://hearthstone.wiki.gg/wiki/Battlegrounds/Tarecgosa"
+}

@@ -1685,6 +1685,14 @@ function pendingInteractionMatchesPlayer(
     const source = player.board.find(
       (minion) => minion.instanceId === interaction.sourceInstanceId,
     );
+    const fixed=source?getMinionDefinition(source.definitionId).interactiveBattlecry:undefined;
+    if(fixed?.kind==="targetedFixedTavernSpell"){
+      return fixed.definitionId===interaction.resolution.definitionId&&
+        source!==undefined&&player.pendingCardPlayed?.sourceInstanceId===source.instanceId&&
+        interaction.battlecry===true&&Number.isSafeInteger(interaction.battlecryTriggerCount)&&
+        (interaction.battlecryTriggerCount??0)>0&&interaction.repetitions===interaction.battlecryTriggerCount!*(source.golden?2:1)&&
+        interaction.optionInstanceIds.every(id=>boardIds.has(id));
+    }
     return (
       source?.taughtTavernSpellDefinitionId ===
         interaction.resolution.definitionId &&
@@ -10032,7 +10040,7 @@ export default function GameClient() {
                     {magnetizeTargetInteraction
                       ? `点击发光机械，随后连续发现 ${magnetizeTargetInteraction.remainingDiscoveries} 次并立即吸附`
                       : taughtTavernSpellTargetInteraction
-                        ? `点击发光随从，由魔鳍学徒施放“${taughtTavernSpellDefinition?.name ?? "酒馆法术"}”`
+                        ? `点击发光随从，由${targetSource?.name ?? "魔鳍学徒"}施放“${taughtTavernSpellDefinition?.name ?? "酒馆法术"}”`
                        : targetInteraction?.resolution?.kind ===
                            "destroyFriendlyAndCopy"
                          ? `点击发光亡灵，将其消灭并获取 ${targetInteraction.resolution.copies} 张原始版复制`

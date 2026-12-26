@@ -693,7 +693,14 @@ export interface MakeFriendlyGoldenBattlecry {
   goldenMode: "doubleTargets";
 }
 
+/** Cast a fixed printed spell on a chosen friendly minion; not a hand card. */
+export interface TargetedFixedTavernSpellBattlecry {
+  kind: "targetedFixedTavernSpell";
+  definitionId: string;
+  goldenMode: "repeat";
+}
 export type InteractiveBattlecry =
+  | TargetedFixedTavernSpellBattlecry
   | TargetedBuffBattlecry
   | DiscoverMinionBattlecry
   | DiscoverTavernSpellBattlecry
@@ -2280,6 +2287,8 @@ export interface PendingTargetInteraction extends PendingInteractionBase {
         copies: number;
       }
     | {
+        // Historical wire kind also carries fixed printed targeted Tavern
+        // Spell Battlecries; source definition determines validation.
         kind: "castTaughtTavernSpell";
         definitionId: string;
       }
