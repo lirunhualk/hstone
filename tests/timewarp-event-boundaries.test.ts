@@ -1,3 +1,5 @@
+import { LIVE_ROSTER_VERSION } from "../lib/game/content.ts";
+import { gameTransition, gameTransitionWithPermanentDeathrattleDiagnostics, inspectPermanentDeathrattlePrints, type AiPermanentDeathrattleReceipt } from "../lib/game/engine.ts";
 import { summarizeOpeningBattleSide } from "../scripts/diagnose-ai-opening-pressure.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -1072,4 +1074,48 @@ test("v105 eliminated Batty ghost cannot consume a shop or mutate eliminated pla
   assert.ok(log.events.some(e=>e.type==="tavernSpellCast"&&e.actorInstanceId==="ghost-sanctifier"));
   assert.ok(!log.events.some(e=>e.type==="buff"&&e.actorInstanceId==="ghost-batty"));
   assert.deepEqual(next.players[3].board,before.board);assert.deepEqual(next.players[3].shop,before.shop);
+});
+
+test("native permanent Deathrattle receipts identify actual source, ordinary/golden ledger pulses and zero-target permanence",()=>{
+  for(const golden of [false,true]){
+    const state=setup(0x34e0,LIVE_ROSTER_VERSION);
+    const source=minion(S15_GOLDRINN_ID,"observed-wolf",{golden,attack:0,health:1,taunt:true});
+    human(state).board=[source,wall("non-beast-wall")];
+    const prints=inspectPermanentDeathrattlePrints(source);
+    assert.equal(prints.length,1);assert.equal(prints[0].kind,"beastArmy");
+    const rows:AiPermanentDeathrattleReceipt[]=[];
+    const result=gameTransitionWithPermanentDeathrattleDiagnostics(state,{type:"END_TURN"},r=>rows.push(r));
+    assert.deepEqual(result,gameTransition(state,{type:"END_TURN"}));
+    const matches=rows.filter(r=>r.sourceId===source.instanceId);
+    assert.equal(matches.length,1);const [r]=matches,amount=golden?12:6;
+    assert.equal(r.componentInstanceId,prints[0].componentInstanceId);
+    assert.equal(r.originalHost,true);assert.equal(r.sourceAlive,false);assert.equal(r.matchingLiving,0);
+    assert.deepEqual(r.before,{attack:0,health:0});assert.deepEqual(r.after,{attack:amount,health:amount});
+    assert.equal(human(result.state).beastArmyAttackBonus,amount);
+    assert.equal(human(state).beastArmyAttackBonus??0,0);
+  }
+});
+test("native permanent Deathrattle receipts retain repeated physical executions without altering the match",()=>{
+  const state=setup(0x34e0,LIVE_ROSTER_VERSION);
+  human(state).board=[minion(S15_GOLDRINN_ID,"observed-wolf",{attack:1,health:1,taunt:true}),minion("BG25_354","double-deaths",{attack:0,health:1_000_000}),wall("survivor")];
+  const rows:AiPermanentDeathrattleReceipt[]=[];
+  const result=gameTransitionWithPermanentDeathrattleDiagnostics(state,{type:"END_TURN"},r=>rows.push(r));
+  assert.deepEqual(result,gameTransition(state,{type:"END_TURN"}));
+  const matches=rows.filter(r=>r.sourceId==="observed-wolf");
+  assert.deepEqual(matches.map(r=>[r.repetition,r.before?.attack,r.after?.attack]),[[0,0,6],[1,6,12]]);
+});
+test("ghost Deathrattle receipt has explicit absent persistent ledger, not a false zero-growth owner",()=>{
+  const state=setup(0x34e0,LIVE_ROSTER_VERSION);
+  for(const [i,p] of state.players.entries()){
+    p.alive=i<3;p.health=i<3?10000:0;p.eliminatedRound=i<3?undefined:0;
+    p.board=i<3?[wall("living-"+i,{attack:1000})]:[];
+  }
+  for(const id of Object.keys(state.pool))state.pool[id]=0;
+  const ghost=state.players[3];ghost.board=[minion(S15_GOLDRINN_ID,"ghost-observed-wolf",{attack:0,health:1,taunt:true}),wall("ghost-survivor")];
+  assert.equal(getScheduledPairings(state).find(p=>p.isGhost)?.playerBId,ghost.id);
+  const rows:AiPermanentDeathrattleReceipt[]=[];
+  const result=gameTransitionWithPermanentDeathrattleDiagnostics(state,{type:"END_TURN"},r=>rows.push(r));
+  assert.deepEqual(result,gameTransition(state,{type:"END_TURN"}));
+  const matches=rows.filter(r=>r.sourceId==="ghost-observed-wolf");
+  assert.equal(matches.length,1);assert.equal(matches[0].ghost,true);assert.equal(matches[0].before,null);assert.equal(matches[0].after,null);
 });

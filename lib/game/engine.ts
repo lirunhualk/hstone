@@ -6494,6 +6494,8 @@ function cloneHumanActionState(state:GameState):GameState {
   const next=cloneState(state);
   const tracker=activeBonusKeywordObservation;
   if(tracker?.humanInput===state&&tracker.state===state)tracker.state=next;
+  const permanent=activePermanentDeathrattleObservation;
+  if(permanent?.humanInput===state&&permanent.state===state)permanent.state=next;
   return next;
 }
 
@@ -40046,6 +40048,69 @@ function triggerBloodAmuletAfterDeathrattle(
   }
 }
 
+/** Detached evidence of a physically executed, direct permanent ledger
+ * Deathrattle. It excludes arbitrary future spell rewards, temporary buffs,
+ * and other indirect chains. This scope is never used by AI scoring. */
+export type PermanentDeathrattleGrowthKind="undeadArmy"|"beastArmy"|"bloodGems"|"beetles"|"tavernSpells"|"elementalGrants";
+function permanentDeathrattleGrowthKind(effect:MinionEffect):PermanentDeathrattleGrowthKind|null {
+  if(effect.kind==="improveUndeadArmy")return "undeadArmy";
+  if(effect.kind==="timewarpDeathrattle"&&effect.action==="permanentBeasts")return "beastArmy";
+  if(effect.kind==="improveBloodGems")return "bloodGems";
+  if(effect.kind==="improveBeetles")return "beetles";
+  if(effect.kind==="improveTavernSpellBuffs")return "tavernSpells";
+  if(effect.kind==="improveElementalStatGrants")return "elementalGrants";
+  return null;
+}
+export interface AiPermanentDeathrattlePrint {
+  componentId:string;componentInstanceId:string;effectIndex:number;kind:PermanentDeathrattleGrowthKind;golden:boolean;
+}
+export function inspectPermanentDeathrattlePrints(minion:MinionInstance):AiPermanentDeathrattlePrint[]{
+  return minionDeathrattleSources(minion).flatMap(component=>
+    (getMinionDefinition(component.definitionId).deathrattle??[]).flatMap((effect,effectIndex)=>{
+      const kind=permanentDeathrattleGrowthKind(effect);
+      return kind?[{componentId:component.definitionId,componentInstanceId:component.sourceInstanceId,effectIndex,kind,golden:component.golden}]:[];
+    }));
+}
+export interface AiPermanentDeathrattleReceipt extends AiPermanentDeathrattlePrint{
+  seat:PlayerId;round:number;sourceId:string;sourceDefinitionId:string;repetition:number;
+  originalHost:boolean;sourceAlive:boolean;ghost:boolean;
+  eventIndexBefore:number;eventIndexAfter:number;livingFriendly:number;
+  matchingLiving:number|null;before:CombatStatBuff|null;after:CombatStatBuff|null;
+}
+let activePermanentDeathrattleObservation:{state:GameState;observe:(row:AiPermanentDeathrattleReceipt)=>void;humanInput?:GameState}|null=null;
+function permanentDeathrattleLedger(owner:PlayerState|undefined,kind:PermanentDeathrattleGrowthKind):CombatStatBuff|null{
+  if(!owner)return null;
+  switch(kind){
+    case "undeadArmy":return {attack:owner.undeadArmyAttackBonus,health:owner.undeadArmyHealthBonus};
+    case "beastArmy":return {attack:owner.beastArmyAttackBonus??0,health:owner.beastArmyHealthBonus??0};
+    case "bloodGems":return {attack:owner.bloodGemAttack,health:owner.bloodGemHealth};
+    case "beetles":return {attack:owner.beetleAttackBonus,health:owner.beetleHealthBonus};
+    case "tavernSpells":return {attack:owner.tavernSpellAttackBonus,health:owner.tavernSpellHealthBonus};
+    case "elementalGrants":return {attack:owner.elementalGrantAttackBonus,health:owner.elementalGrantHealthBonus};
+  }
+}
+function beginPermanentDeathrattleReceipt(context:CombatContext,ownerId:PlayerId,source:MinionInstance,component:MinionEffectSource,effect:MinionEffect,
+  effectIndex:number,repetition:number):Omit<AiPermanentDeathrattleReceipt,"eventIndexAfter"|"after">|null{
+  if(activePermanentDeathrattleObservation?.state!==context.state)return null;
+  const kind=permanentDeathrattleGrowthKind(effect);
+  if(!kind)return null;
+  const owner=persistentCombatOwner(context,ownerId);
+  const living=context.boards[ownerId].filter(c=>c.health>0);
+  const matching=kind==="undeadArmy"?living.filter(c=>minionHasTribe(c,"undead")).length:
+    kind==="beastArmy"?living.filter(c=>minionHasTribe(c,"beast")).length:
+    kind==="beetles"?living.filter(isBeetleToken).length:null;
+  return {seat:ownerId,round:context.state.round,sourceId:source.instanceId,sourceDefinitionId:source.definitionId,
+    componentId:component.definitionId,componentInstanceId:component.sourceInstanceId,effectIndex,kind,golden:component.golden,repetition,
+    originalHost:context.originalCombatMinionIds[ownerId].has(source.instanceId),
+    sourceAlive:source.health>0&&context.boards[ownerId].includes(source),ghost:context.ghostOwnerId===ownerId,
+    eventIndexBefore:context.events.length,livingFriendly:living.length,matchingLiving:matching,before:permanentDeathrattleLedger(owner,kind)};
+}
+function finishPermanentDeathrattleReceipt(context:CombatContext,receipt:Omit<AiPermanentDeathrattleReceipt,"eventIndexAfter"|"after">|null):void{
+  const tracker=activePermanentDeathrattleObservation;
+  if(!receipt||tracker?.state!==context.state)return;
+  tracker.observe({...receipt,eventIndexAfter:context.events.length,after:permanentDeathrattleLedger(persistentCombatOwner(context,receipt.seat),receipt.kind)});
+}
+
 function resolveOneDeathrattle(
   context: CombatContext,
   death: DeadMinion,
@@ -40080,7 +40145,8 @@ function resolveOneDeathrattle(
       if (effects.length > 0) {
         observeCombatDeathrattleTriggered(context, ownerId, source);
       }
-      for (const effect of effects) {
+      for (const [effectIndex,effect] of effects.entries()) {
+        const permanentReceipt=activePermanentDeathrattleObservation?beginPermanentDeathrattleReceipt(context,ownerId,source,component,effect,effectIndex,repetition):null;
         if (effect.kind === "timewarpDeathrattle") {
           resolveTimewarpDeathrattle(context, death, component, effect.action,effect.amount);
         } else if (effect.kind === "summonLinkedHandMinions") {
@@ -40593,6 +40659,7 @@ function resolveOneDeathrattle(
             effect,
           );
         }
+        if(permanentReceipt)finishPermanentDeathrattleReceipt(context,permanentReceipt);
       }
       if (effects.length > 0) {
         triggerBloodAmuletAfterDeathrattle(context, ownerId, source);
@@ -44077,6 +44144,18 @@ export function advanceHeadlessGameWithBonusKeywordGainDiagnostics(state:GameSta
   }finally{activeBonusKeywordObservation=null;}
 }
 
+/** One real headless phase, with no observer feedback into decisions. */
+export function advanceHeadlessGameWithPermanentDeathrattleDiagnostics(state:GameState,observe:(row:AiPermanentDeathrattleReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  if(activePermanentDeathrattleObservation)throw Error("permanent Deathrattle observation cannot nest");
+  activePermanentDeathrattleObservation={state:next,observe};
+  try{
+    if(next.phase==="recruit")endTurn(next,(current,player)=>{runAiRecruit(current,player);finishPlayerRecruit(current,player);});
+    else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");return next;
+  }finally{activePermanentDeathrattleObservation=null;}
+}
+
 /** Normal phase with read-only detached exchange observations, no policy change. */
 export function advanceHeadlessGameWithResilientExchangeDiagnostics(state:GameState,observe:(r:AiResilientExchangeReceipt)=>void):GameState{
   assertHeadlessInvariant(state,"input");const next=cloneState(state);
@@ -46806,6 +46885,19 @@ export function gameTransition(
     trace,
     accepted: acceptance.accepted,
   };
+}
+
+/** Same actual human reducer and trace, with detached permanent Deathrattle evidence. */
+export function gameTransitionWithPermanentDeathrattleDiagnostics(state:GameState,action:GameAction,
+  observe:(row:AiPermanentDeathrattleReceipt)=>void):GameTransition{
+  if(activePermanentDeathrattleObservation)throw Error("permanent Deathrattle observation cannot nest");
+  const rows:AiPermanentDeathrattleReceipt[]=[];
+  activePermanentDeathrattleObservation={state,observe:row=>rows.push(row),humanInput:state};
+  try{
+    const result=gameTransition(state,action);
+    if(result.accepted)for(const row of rows)observe(row);
+    return result;
+  }finally{activePermanentDeathrattleObservation=null;}
 }
 
 /** Human reducer diagnostic, exact same action/trace/state. This is an

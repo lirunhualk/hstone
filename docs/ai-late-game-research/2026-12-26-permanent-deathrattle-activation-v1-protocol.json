@@ -1,0 +1,17 @@
+{
+  "protocol": "v151-permanent-deathrattle-activation-native-v1",
+  "baselineCommit": "dda991ad05bbc10852845159df1b8776aad4a118",
+  "baselineEngineSha256": "732ceac55fc588bfbcd1a7f173e2fdc253cdd1650851fabb8fe31c7336027390",
+  "poolHash": "781e7b61290a4e1e4b9cb51accdff9936ee1a5253543e86585f6f042fbb361d3",
+  "range": {
+    "startSeed": 102850001,
+    "seeds": 48
+  },
+  "maxPhases": 80,
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "b765ac179bd851cdd291ff73e1de25dba734821165907a1d874d72cfeec85285",
+    "scripts/diagnose-ai-permanent-deathrattle-activation.ts": "0b36a5fa5db9625c4e74575f55a1bb6827f3e85c8caea5fc4fcff3b97b641251",
+    "tests/timewarp-event-boundaries.test.ts": "df867cf8342defe41c97555e5efaa1284776f8813a5cef0e39a29078dedc081b"
+  },
+  "scope": "One actually executed native direct permanent ledger Deathrattle receipt per printed component effect repetition; only actual seven non-ghost seats included. Detached ledger before/after, no policy or hidden future input. R9+ actual initial-board sources joined by physical and component IDs; strict survivor had no matched activation or attacks, earlier initial unit actually attacked; opportunity NOT causal. Gate >=20 separate seat-rounds, >=14 games and all 7 profiles; otherwise no position candidate. 48 all consumed on launch; exact deployed baseline state every phase."
+}

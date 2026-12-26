@@ -1,0 +1,401 @@
+{
+  "protocol": "v151-permanent-deathrattle-activation-native-v1",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v151",
+    "poolHash": "781e7b61290a4e1e4b9cb51accdff9936ee1a5253543e86585f6f042fbb361d3",
+    "initialHealth": 40
+  },
+  "range": {
+    "startSeed": 102850001,
+    "seeds": 48
+  },
+  "completed": 48,
+  "scopePhases": 1728,
+  "actualBattleSides": 4696,
+  "ignoredGhost": 33,
+  "ignoredHuman": 71,
+  "unmatchedCurrentReceipts": 33,
+  "lateStarts": 345,
+  "activated": 308,
+  "survivedNoActivation": 37,
+  "strictOpportunity": {
+    "sources": 7,
+    "windows": 6,
+    "games": 5,
+    "profiles": [
+      "balanced",
+      "deathrattle",
+      "magnetic"
+    ],
+    "passed": false
+  },
+  "byKind": {
+    "beastArmy": {
+      "actualLate": 75,
+      "uniqueGames": 12,
+      "fromLivingSource": 12,
+      "originalHost": 73,
+      "positiveLedger": 75,
+      "zeroLivingMatching": 5,
+      "attackDelta": 450,
+      "healthDelta": 450
+    },
+    "beetles": {
+      "actualLate": 45,
+      "uniqueGames": 12,
+      "fromLivingSource": 5,
+      "originalHost": 42,
+      "positiveLedger": 45,
+      "zeroLivingMatching": 40,
+      "attackDelta": 225,
+      "healthDelta": 225
+    },
+    "bloodGems": {
+      "actualLate": 70,
+      "uniqueGames": 15,
+      "fromLivingSource": 0,
+      "originalHost": 66,
+      "positiveLedger": 70,
+      "zeroLivingMatching": 0,
+      "attackDelta": 70,
+      "healthDelta": 18
+    },
+    "tavernSpells": {
+      "actualLate": 76,
+      "uniqueGames": 10,
+      "fromLivingSource": 0,
+      "originalHost": 69,
+      "positiveLedger": 76,
+      "zeroLivingMatching": 0,
+      "attackDelta": 77,
+      "healthDelta": 0
+    },
+    "undeadArmy": {
+      "actualLate": 131,
+      "uniqueGames": 16,
+      "fromLivingSource": 0,
+      "originalHost": 119,
+      "positiveLedger": 131,
+      "zeroLivingMatching": 8,
+      "attackDelta": 405,
+      "healthDelta": 0
+    }
+  },
+  "profilesSummary": {
+    "balanced": {
+      "starts": 31,
+      "activated": 29,
+      "opportunities": 1
+    },
+    "magnetic": {
+      "starts": 64,
+      "activated": 55,
+      "opportunities": 2
+    },
+    "tempo": {
+      "starts": 57,
+      "activated": 54,
+      "opportunities": 0
+    },
+    "triple": {
+      "starts": 37,
+      "activated": 34,
+      "opportunities": 0
+    },
+    "powerLevel": {
+      "starts": 42,
+      "activated": 39,
+      "opportunities": 0
+    },
+    "economy": {
+      "starts": 21,
+      "activated": 21,
+      "opportunities": 0
+    },
+    "deathrattle": {
+      "starts": 93,
+      "activated": 76,
+      "opportunities": 4
+    }
+  },
+  "phases": [
+    {
+      "seed": 102850001,
+      "count": 34,
+      "sha256": "b4176d589edee7fce8d9c66bed2ebd8487c2385669134078b5c4ef348e0bd3a4"
+    },
+    {
+      "seed": 102850002,
+      "count": 38,
+      "sha256": "62622b0960bcb21703c59d89f6db8f51b45a917375609e0c2fcd0e0f888b4aed"
+    },
+    {
+      "seed": 102850003,
+      "count": 36,
+      "sha256": "119793291c5d54c35c80cf5fe665f245c7723c19ec5b0b67f49b9bc9d42a7c4a"
+    },
+    {
+      "seed": 102850004,
+      "count": 40,
+      "sha256": "7f6d0cf531d8f47a2e37216bbddd505f9972131e27ca88d7fe273e461cfe6a8b"
+    },
+    {
+      "seed": 102850005,
+      "count": 44,
+      "sha256": "60892a7a1ab93b71e8947ccb90d4c8f6200d3b9b68fda965efc9fa79ce52c483"
+    },
+    {
+      "seed": 102850006,
+      "count": 34,
+      "sha256": "e3e984867298b6c3c9b50d5fc278435377dd02a7f939b1a7e337581ad38bf6aa"
+    },
+    {
+      "seed": 102850007,
+      "count": 38,
+      "sha256": "b3e3eeacdbf35a32b17205f85c039cf85850813bada1f0d7ba187f8ea7d1b75b"
+    },
+    {
+      "seed": 102850008,
+      "count": 34,
+      "sha256": "98317fdc69a2d019cd5fbb50d7bb8dc8f5df73d7ada9f530287392d10a822764"
+    },
+    {
+      "seed": 102850009,
+      "count": 32,
+      "sha256": "887341aa8e653441f489bd477949fe3cd67cbd5b26069e6c325a88bb8d0c746b"
+    },
+    {
+      "seed": 102850010,
+      "count": 38,
+      "sha256": "fb068edeb9c7cfa6ff67418fb7a887ffc92356a12b91b0c530ace4e937b1bb6e"
+    },
+    {
+      "seed": 102850011,
+      "count": 40,
+      "sha256": "462615ab9889ce9f45ec80538d4260dcd47c509db7ec8d145d8431baff3a0015"
+    },
+    {
+      "seed": 102850012,
+      "count": 30,
+      "sha256": "f2d898bd43f23c81714ab8ed0c51017e9f6d36ab7a7a87fbdf429f5743ac9f90"
+    },
+    {
+      "seed": 102850013,
+      "count": 42,
+      "sha256": "6740c35038ee766c44f9903c9a97c6249f6668c3ee37bbf31b3e9fa5f9e9c8fe"
+    },
+    {
+      "seed": 102850014,
+      "count": 42,
+      "sha256": "4bb11c242a406868c8ee6145eaef84e40b99e840aac85c7e4568d5d3ac9a54f9"
+    },
+    {
+      "seed": 102850015,
+      "count": 32,
+      "sha256": "6d3df0f5f427b3d65ce762cb9d52ce243f13768cde85476acbf95c8b1a9a3263"
+    },
+    {
+      "seed": 102850016,
+      "count": 36,
+      "sha256": "5b805ce67d3a34a437a5fbafb21a36d172a889a2bf7c6d6ec9a4359ef9c6ce19"
+    },
+    {
+      "seed": 102850017,
+      "count": 40,
+      "sha256": "96a169f33bfacdf7ad227323451efe492479bb6c495939abf9f0ed84c34e5532"
+    },
+    {
+      "seed": 102850018,
+      "count": 40,
+      "sha256": "4ee85b0931687ef15b44bcf6fb2292e59bafeefabde656532dcbd627bef9d009"
+    },
+    {
+      "seed": 102850019,
+      "count": 36,
+      "sha256": "4d9d8e48b94fac2bbf3db59eac89d2042275aeab765436ac13a6f1f9a23f0a2d"
+    },
+    {
+      "seed": 102850020,
+      "count": 34,
+      "sha256": "d1421d1d2369afa83e8393812e8ad9de5eb07f94afce682085d90507a8196593"
+    },
+    {
+      "seed": 102850021,
+      "count": 30,
+      "sha256": "82bfec4c70eeef4b21ec4d09e11c1a3c7dc0848124c8bfa6a2235dabdc311f57"
+    },
+    {
+      "seed": 102850022,
+      "count": 40,
+      "sha256": "746495fe6be3e1c0559a8722ae3060283d707a16162b9686624882b62d8a8546"
+    },
+    {
+      "seed": 102850023,
+      "count": 34,
+      "sha256": "d8c5771f7ab7b9f27aab6634202b10715ad4f0393b05f9fcad2d37afea27b00d"
+    },
+    {
+      "seed": 102850024,
+      "count": 32,
+      "sha256": "d59c441e4b5857697f008d5a8ec6e46c7da38dca8aa5f0e0b893bf6614162537"
+    },
+    {
+      "seed": 102850025,
+      "count": 48,
+      "sha256": "1aa5c97056d25a3e83d941c775a8ba7ecf430785b487ea93ee4ceb0a25b7484c"
+    },
+    {
+      "seed": 102850026,
+      "count": 38,
+      "sha256": "29468c20347ab2bdd78ab8cff8360a0b00f6538294e235242023b9b0f30b1ad0"
+    },
+    {
+      "seed": 102850027,
+      "count": 36,
+      "sha256": "5b617bb3afba41a572d4da3967258f500f8fdffbc701dd30724d26245224e5c0"
+    },
+    {
+      "seed": 102850028,
+      "count": 32,
+      "sha256": "f4b8cb0802a834a30abc5f48f53aac59f5608db550215823e58c945e269479f5"
+    },
+    {
+      "seed": 102850029,
+      "count": 36,
+      "sha256": "397dac2504edd97c263d092014c060788a9339d7fc7fcf97514a398076b3f265"
+    },
+    {
+      "seed": 102850030,
+      "count": 42,
+      "sha256": "bb0df660934fcf41711985dc6392ace7fc662875ec9584bc5ead998a09b158d0"
+    },
+    {
+      "seed": 102850031,
+      "count": 34,
+      "sha256": "3238f784ee81164f930ab2bf3022373777c43e6349707544c8773a19db6939f9"
+    },
+    {
+      "seed": 102850032,
+      "count": 34,
+      "sha256": "5938e9217817b904d32a8cad8f087dc8b5ea12067265cfbc62c65d5942920d1f"
+    },
+    {
+      "seed": 102850033,
+      "count": 36,
+      "sha256": "afae31a95009a0d92a0fbcecc6820a1d6f9fa49027339006fcc6f38b057efe21"
+    },
+    {
+      "seed": 102850034,
+      "count": 32,
+      "sha256": "de67072abdaff4540832eba7b051d02d190a0a449bb5bd7add1e2c482695e8e5"
+    },
+    {
+      "seed": 102850035,
+      "count": 38,
+      "sha256": "6905072173bb136b798f6b2ac8615f0b4e8c12ddbcd89f78b8718cdc2ef7085a"
+    },
+    {
+      "seed": 102850036,
+      "count": 30,
+      "sha256": "efe1b5f881d9f3abdb98af849f6c07945db80e4abf46db7e15ee0a6d41843604"
+    },
+    {
+      "seed": 102850037,
+      "count": 34,
+      "sha256": "3477688268b3cfea853d260c379d071b2ee166f54c01a763985030a0d3393eee"
+    },
+    {
+      "seed": 102850038,
+      "count": 32,
+      "sha256": "4f1153a4fdac4f37280c405bedd259cd03358b67398842d844beabec64b92695"
+    },
+    {
+      "seed": 102850039,
+      "count": 34,
+      "sha256": "90e82cd5316053144ea291ba6dbbaee4614727bb48f284bdcf50c3cf51cb5b25"
+    },
+    {
+      "seed": 102850040,
+      "count": 44,
+      "sha256": "306ea5a17d60cf2aa9c1e580298f6652690081996f2c3bb03c75a8ca323d4b7b"
+    },
+    {
+      "seed": 102850041,
+      "count": 32,
+      "sha256": "e9ee2fa0a19fab55d5b6ab481621a1d09b4a776ac73c6eaafd42692f23f8e6eb"
+    },
+    {
+      "seed": 102850042,
+      "count": 40,
+      "sha256": "29cdc8fbfb28526d0fc766a7e31d2e07994b280cc76fbb2d584401f6a068f51a"
+    },
+    {
+      "seed": 102850043,
+      "count": 38,
+      "sha256": "a8eb454fe9a12bfc27c34d643da425c99490cb1de63567d8755c74559af38396"
+    },
+    {
+      "seed": 102850044,
+      "count": 32,
+      "sha256": "0f865640749459d9d5f1e44a50784e11556f920ff56dcfab0e5b53b992bc1b88"
+    },
+    {
+      "seed": 102850045,
+      "count": 32,
+      "sha256": "bd4f8654ff297e5773a047e271f4ff3fd7edfa31d51d65fcc73af75e6e89b73d"
+    },
+    {
+      "seed": 102850046,
+      "count": 28,
+      "sha256": "476bb21cc6def5999bd0cd331f6f879a533ba58002012f454cf76d945737b2e8"
+    },
+    {
+      "seed": 102850047,
+      "count": 32,
+      "sha256": "a46568d9a5b2eabebf43159ae7090913db2d0bc2b115d159eda38208f5020345"
+    },
+    {
+      "seed": 102850048,
+      "count": 38,
+      "sha256": "0369a1444ec0254714dc0a6cf2c738b288e9289e5298f4c1b5c99c9a7e79290e"
+    }
+  ],
+  "rawArchive": {
+    "path": "2026-12-26-permanent-deathrattle-activation-v1-raw.json.gz",
+    "rawBytes": 601060,
+    "gzipBytes": 21224,
+    "rawSha256": "95a1c1885c32bf4f1f517a7622cd816286731a5dbf0bcf4ebdc7da5d6e0cc881",
+    "gzipSha256": "a4d24ab41771ae1575f405e87ab6b2e36ad9fed44273046959654d083c2f119d",
+    "startedSourceRows": 345,
+    "nativeReceiptRows": 480
+  },
+  "matchedLatePackets": 367,
+  "actualLatePackets": 397,
+  "strictOutcome": {
+    "win": 7
+  },
+  "strictDefinitions": {
+    "BG31_809": 1,
+    "BG26_160": 2,
+    "BG25_HERO_100pt": 1,
+    "BG32_880": 1,
+    "TB_BaconShop_HP_105t": 2
+  },
+  "matchingLivingInterpretation": "null for non-board ledgers bloodGems, tavernSpells, elementalGrants; zeroLivingMatching only counts actual 0 (not null).",
+  "unobservedKind": "elementalGrants",
+  "decision": "Reject development gate. No position candidate, no holdout, no change to formal seven AI v6 or v151 card pool.",
+  "validation": {
+    "testGroups": 22,
+    "tests": 3343,
+    "passed": 3343,
+    "failed": 0,
+    "lintErrors": 0,
+    "preexistingWarnings": 5,
+    "typecheck": "passed",
+    "vinextBuild": "passed",
+    "pagesBuild": "passed",
+    "stateParityPhases": 1728
+  }
+}

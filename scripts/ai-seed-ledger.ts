@@ -2858,6 +2858,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102841008,
       retirementReason: "v151-exact-prior-v150-compatibility",
     }),
+    Object.freeze({
+      id: "frostlamp-v151-102850001-permanent-deathrattle-activation-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102850001,
+      endSeed: 102850048,
+      retirementReason: "native-permanent-deathrattle-observation-not-ai-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
