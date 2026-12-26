@@ -1,3 +1,4 @@
+import {S15_V142_ROSTER_VERSION,S15_GRAVEYARD_SKULKER_ID} from "../lib/game/s15-rotation-v142.ts";
 import {S15_V141_ROSTER_VERSION,S15_SCARETAKER_ID} from "../lib/game/s15-rotation-v141.ts";
 import {S15_V140_ROSTER_VERSION,S15_THUNDERING_ABOMINATION_ID} from "../lib/game/s15-rotation-v140.ts";
 import {S15_V139_ROSTER_VERSION,S15_OSSIFIER_ID,OSSIFIER_CASTS_COUNTER} from "../lib/game/s15-rotation-v139.ts";
@@ -619,7 +620,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V141_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V142_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -8715,4 +8716,105 @@ test("v141 detached combat receipt links the exact paid ritual IDs to actual nor
   const linked=seen.filter(r=>r.seat==="player-0"&&r.hostId===target);
   assert.deepEqual(linked.map(r=>r.ritualId).sort(),[...ids].sort());
   assert.ok(linked.every(r=>r.summonedId&&r.originalHost&&!r.ghost&&r.boardBefore<7));
+});
+
+function skulkerFixture(copies=1):GameState{
+  let s=eligibleRotationState(S15_GRAVEYARD_SKULKER_ID,S15_V142_ROSTER_VERSION);
+  const p=s.players[0];p.heroPowerId=null;p.trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_GRAVEYARD_SKULKER_ID,copies);s.round=10;return s;
+}
+function skulker(s:GameState){return host136(s,S15_GRAVEYARD_SKULKER_ID);}
+function skulkerActivate(s:GameState,targetInstanceId?:string){
+  return gameReducer(s,{type:"ACTIVATE_MINION",sourceInstanceId:skulker(s).instanceId,targetInstanceId});
+}
+test("v142 Graveyard Skulker verified print and default live pool only; preserve old v141",()=>{
+  const d=getMinionDefinition(S15_GRAVEYARD_SKULKER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.tier,d.attack,d.health,d.tribes,d.activate],
+    ["BG37_870","BG37_870_G",3,5,5,["undead"],{kind:"destroyUndeadForGold",cost:0}]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const seed=skulkerFixture().seed,old=createGame(seed,undefined,season,S15_V141_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V142_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_GRAVEYARD_SKULKER_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.equal(now.pool[S15_GRAVEYARD_SKULKER_ID]>0,now.activeTribes.includes("undead"));
+    assert.deepEqual(now.spellPool,old.spellPool);assert.ok(restoreSave(now));assert.ok(restoreSave(old));
+    old.pool[S15_GRAVEYARD_SKULKER_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+test("v142 normal and Golden destroy exactly one other living Undead at zero Gold with 2/4 payout; no sale or repeat",()=>{
+  for(const copies of [1,3]){
+    let s=skulkerFixture(copies);const source=skulker(s);
+    assert.deepEqual(getMinionActivationQuote(s,s.players[0].id,source.instanceId),
+      {cost:0,affordable:true,usable:false,usedThisTurn:false,targetInstanceIds:[]});
+    s=engineerAdd(s,GARGOYLE141);s=engineerAdd(s,"BG35_801");
+    const p=s.players[0],target=host136(s,GARGOYLE141),non=host136(s,"BG35_801");
+    p.gold=0;
+    assert.deepEqual(getMinionActivationQuote(s,p.id,source.instanceId)?.targetInstanceIds,[target.instanceId]);
+    assert.equal(skulkerActivate(s,source.instanceId),s);assert.equal(skulkerActivate(s,non.instanceId),s);
+    assert.equal(skulkerActivate(s,"unknown"),s);assert.equal(skulkerActivate(s),s);
+    const spent=p.goldSpentThisTurn,pool=s.pool[GARGOYLE141],hand=p.hand.map(c=>c.instanceId);
+    s=restoreSave(skulkerActivate(s,target.instanceId));
+    assert.equal(s.players[0].gold,copies===3?4:2);assert.equal(s.players[0].goldSpentThisTurn,spent);
+    assert.equal(s.pool[GARGOYLE141],pool+target.poolCopies);
+    assert.deepEqual(s.players[0].hand.map(c=>c.instanceId),hand);
+    assert.ok(!s.players[0].board.some(c=>c.instanceId===target.instanceId));
+    assert.ok(s.players[0].board.some(c=>c.instanceId===non.instanceId));
+    assert.equal(getMinionActivationQuote(s,p.id,source.instanceId)?.usedThisTurn,true);
+    s=engineerAdd(s,GARGOYLE141);assert.equal(skulkerActivate(s,host136(s,GARGOYLE141).instanceId),s);
+  }
+});
+test("v142 actual learned Ritual death and Crawler mission trigger with ordinary Skeleton and Abomination growth",()=>{
+  let s=skulkerFixture(3);s=engineerAdd(s,GARGOYLE141);s=engineerAdd(s,S15_THUNDERING_ABOMINATION_ID);s=engineerAdd(s,S15_CRYPT_CRAWLER_ID);
+  const target=host136(s,GARGOYLE141).instanceId,spell=s.players[0].hand.find(c=>c.definitionId===RITUAL141)!;
+  assert.ok(spell);
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target});
+  assert.equal(ritualIds141(host136(s,GARGOYLE141)).length,1);
+  const a=abomination(s).attack,p=crawlerProgress(s);
+  s.players[0].gold=0;s=restoreSave(skulkerActivate(s,target));
+  assert.equal(s.players[0].gold,4);assert.equal(crawlerProgress(s),p+1);
+  assert.equal(abomination(s).attack,a+3);assert.equal(skeletons139(s).length,1);
+  assert.ok(!s.players[0].board.some(c=>c.instanceId===target));
+  assert.equal(skeletons139(s)[0].golden,false);
+  const combat=structuredClone(s);isolateV57Fight(combat);
+  const next=restoreSave(gameReducer(gameReducer(combat,{type:"END_TURN"}),{type:"CONTINUE"}));
+  assert.equal(getMinionActivationQuote(next,next.players[0].id,skulker(next).instanceId)?.usedThisTurn,false);
+});
+test("v142 AI directly receives Gold for a safe native death and retains an actual summon; never sacrifices the growth engine",()=>{
+  let s=skulkerFixture();s=engineerAdd(s,GARGOYLE141);s=engineerAdd(s,S15_THUNDERING_ABOMINATION_ID);
+  const target=host136(s,GARGOYLE141).instanceId,spell=s.players[0].hand.find(c=>c.definitionId===RITUAL141)!;
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target});
+  const p=s.players[0],source=skulker(s).instanceId,a=abomination(s).attack;
+  p.gold=0;p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  // The controlled fixture has one immediate deterministic deathrattle and one surviving engine.
+  s=bankerAllBots(s);const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(s));
+  const row=rows.find(r=>r.seat==="player-1")!,receipt=row.activations?.find(r=>r.sourceId===source);
+  assert.ok(receipt);assert.equal(receipt.targetId,target);assert.equal(receipt.destroyedId,target);
+  assert.equal(receipt.goldCost,0);assert.equal(receipt.goldGained,2);assert.equal(receipt.boardAddedIds?.length,1);
+  assert.equal(receipt.targetStatsAfter,null);
+  assert.ok(next.players[1].board.some(c=>c.definitionId===S15_THUNDERING_ABOMINATION_ID&&c.attack>=a+3));
+  assert.ok(!next.players[1].board.some(c=>c.instanceId===target));
+});
+test("v142 bad activation counters and false old roster injection reject saves",()=>{
+  let s=skulkerFixture();s=engineerAdd(s,GARGOYLE141);s=skulkerActivate(s,host136(s,GARGOYLE141).instanceId);
+  assert.ok(restoreSave(s));
+  for(const bad of [0,-1,s.round+1,1.5,Infinity]){
+    const x=structuredClone(s);skulker(x).effectCounters={[S15_ACTIVATION_USED_ROUND_COUNTER]:bad};
+    assert.equal(normalizePersistedGameState(x),null);
+  }
+  const x=structuredClone(s);x.contentVersion=S15_V141_ROSTER_VERSION;
+  assert.equal(normalizePersistedGameState(x),null);
+});
+test("v142 full warband sacrifice resolves exactly one slot and two actual overflow attempts",()=>{
+  let s=skulkerFixture(3);s=engineerAdd(s,GARGOYLE141);s=engineerAdd(s,S15_THUNDERING_ABOMINATION_ID);
+  s=engineerAdd(s,S15_SCARETAKER_ID,3);s=engineerAdd(s,S15_CRYPT_CRAWLER_ID);s=engineerAdd(s,"BG35_801");s=engineerAdd(s,S15_OSSIFIER_ID);
+  assert.equal(s.players[0].board.length,7);
+  const target=host136(s,GARGOYLE141).instanceId,spell=s.players[0].hand.find(c=>c.definitionId===RITUAL141)!;
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target});
+  s=scareActivate(s,target);assert.equal(ritualIds141(host136(s,GARGOYLE141)).length,3);
+  const before=abomination(s).attack,progress=crawlerProgress(s);
+  s.players[0].gold=0;s=restoreSave(skulkerActivate(s,target));
+  assert.equal(s.players[0].gold,4);
+  assert.equal(s.players[0].board.length,7);assert.equal(skeletons139(s).length,1);
+  assert.equal(abomination(s).attack,before+3+9+9);assert.equal(crawlerProgress(s),progress+1);
 });

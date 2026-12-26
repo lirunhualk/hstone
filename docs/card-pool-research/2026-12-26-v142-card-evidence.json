@@ -1,0 +1,152 @@
+{
+  "build": 260747,
+  "officialPreview": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "officialChinesePreview": "https://hs.blizzard.cn/news/24316976/index.html",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "scope": "Current solo Undead Tier 3 5/5 or 10/10, Activate 0 Gold destroys exactly one distinct living friendly Undead and gains 2 or 4 Gold after actual native recruit death (no sale). Native pool return, deathrattle, Reborn, mission and summon overflow apply. Existing physical activation-round counter and generated-copy behavior retained; server copy/triple corner cases not independently replay-verified.",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "latestMatches": true
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "latestURL": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "latestMatches": true
+    },
+    "xml": {
+      "url": "https://github.com/HearthSim/hsdata/blob/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+    }
+  },
+  "cards": {
+    "BG37_870": {
+      "enUS": {
+        "attack": 5,
+        "battlegroundsPremiumDbfId": 135243,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 135242,
+        "health": 5,
+        "id": "BG37_870",
+        "isBattlegroundsPoolMinion": true,
+        "name": "Graveyard Skulker",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "Destroy another friendly Undead to gain Gold.",
+        "techLevel": 3,
+        "text": "<b>Activate (0):</b> Destroy another friendly Undead to gain 2 Gold.",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 5,
+        "battlegroundsPremiumDbfId": 135243,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 135242,
+        "health": 5,
+        "id": "BG37_870",
+        "isBattlegroundsPoolMinion": true,
+        "name": "墓地潜伏者",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "消灭一个其他友方亡灵以获得铸币。",
+        "techLevel": 3,
+        "text": "<b>发动（0）：</b>消灭一个其他友方亡灵以获得2枚铸币。",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_2": "2",
+        "HEALTH": "5",
+        "ATK": "5",
+        "CARD_SET": "1453",
+        "CLASS": "1",
+        "CARDRACE": "11",
+        "CARDTYPE": "4",
+        "BACON_TRIPLE_UPGRADE_MINION_ID": "135243",
+        "TECH_LEVEL": "3",
+        "IS_BACON_POOL_MINION": "1",
+        "1": "1",
+        "BACON_SUBSET_UNDEAD": "1",
+        "INTERACTABLE_OBJECT": "1",
+        "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE": "2"
+      }
+    },
+    "BG37_870_G": {
+      "enUS": {
+        "attack": 10,
+        "battlegroundsNormalDbfId": 135242,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 135243,
+        "health": 10,
+        "id": "BG37_870_G",
+        "name": "Graveyard Skulker",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "Destroy another friendly Undead to gain Gold.",
+        "techLevel": 3,
+        "text": "<b>Activate (0):</b> Destroy another friendly Undead to gain 4 Gold.",
+        "type": "MINION"
+      },
+      "zhCN": {
+        "attack": 10,
+        "battlegroundsNormalDbfId": 135242,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 135243,
+        "health": 10,
+        "id": "BG37_870_G",
+        "name": "墓地潜伏者",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "BACON_ACTIVATE_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "targetingArrowText": "消灭一个其他友方亡灵以获得铸币。",
+        "techLevel": 3,
+        "text": "<b>发动（0）：</b>消灭一个其他友方亡灵以获得4枚铸币。",
+        "type": "MINION"
+      },
+      "xmlTags": {
+        "TAG_SCRIPT_DATA_NUM_2": "4",
+        "PREMIUM": "1",
+        "HEALTH": "10",
+        "ATK": "10",
+        "CARD_SET": "1453",
+        "CLASS": "1",
+        "CARDRACE": "11",
+        "CARDTYPE": "4",
+        "TECH_LEVEL": "3",
+        "BACON_TRIPLED_BASE_MINION_ID": "135242",
+        "1": "1",
+        "INTERACTABLE_OBJECT": "1",
+        "INTERACTABLE_OBJECT_PASSIVE_ANIMATION_TYPE": "2"
+      }
+    }
+  }
+}

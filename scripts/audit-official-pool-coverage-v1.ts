@@ -3,7 +3,7 @@
 import {readFileSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {createGame} from "../lib/game/engine.ts";
-import {getMinionDefinition,LIVE_ROSTER_VERSION,tierSevenDefinitionsForRosterVersion} from "../lib/game/content.ts";
+import {getMinionDefinition,S15_V141_ROSTER_VERSION as LIVE_ROSTER_VERSION,tierSevenDefinitionsForRosterVersion} from "../lib/game/content.ts";
 type Card={id:string;name:string;text?:string;type?:string;set?:string;isBattlegroundsPoolMinion?:boolean;isBattlegroundsDuosExclusive?:boolean;techLevel?:number;attack?:number;health?:number;race?:string;races?:string[]};
 const [enPath,zhPath]=process.argv.slice(2);
 if(!enPath||!zhPath)throw Error("Provide the fixed 260747 enUS and zhCN cards.json files");

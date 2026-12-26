@@ -9665,7 +9665,7 @@ export default function GameClient() {
                     return targets.map(target=><button key={minion.instanceId+":"+target.instanceId} type="button"
                       className="action-button secondary" data-testid="minion-activate-target"
                       disabled={interactionLocked||!quote.usable||!quote.affordable}
-                      title={quote.affordable?(minion.definitionId==="s15-BG37_312"?"使所选随从获得随机额外关键词，直到下回合":minion.definitionId==="s15-BG37_871"?"对所选另一个亡灵施放邪恶仪式":"触发所选随从的回合结束时效果"):"铸币不足"}
+                      title={quote.affordable?(minion.definitionId==="s15-BG37_312"?"使所选随从获得随机额外关键词，直到下回合":minion.definitionId==="s15-BG37_871"?"对所选另一个亡灵施放邪恶仪式":minion.definitionId==="s15-BG37_870"?"消灭所选另一个亡灵以获得铸币":"触发所选随从的回合结束时效果"):"铸币不足"}
                       onClick={()=>send({type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId,targetInstanceId:target.instanceId})}>
                       {index+1}. {minion.name} → {human.board.indexOf(target)+1}. {target.name}（{quote.cost}金）
                     </button>);

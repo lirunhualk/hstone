@@ -1,0 +1,173 @@
+{
+  "browser": "Chrome for Testing 151.0.7922.34 headless shell",
+  "browserRelease": "https://storage.googleapis.com/chrome-for-testing-public/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip",
+  "scope": "Static Pages export with /hstone base path; actual click, synthetic isolated localStorage only; image response mocked in browser to isolate mechanics; actual CDN portraits separately verified via GET.",
+  "skulker": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "legal_targets": 2,
+      "selected": "巡逻石像鬼",
+      "gold_after": 4,
+      "actual_destroyed": 1,
+      "actual_skeletons": 1,
+      "actual_abomination_growth": [
+        3,
+        3
+      ],
+      "reload_disabled_and_persisted": true,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "legal_targets": 2,
+      "selected": "巡逻石像鬼",
+      "gold_after": 4,
+      "actual_destroyed": 1,
+      "actual_skeletons": 1,
+      "actual_abomination_growth": [
+        3,
+        3
+      ],
+      "reload_disabled_and_persisted": true,
+      "page_errors": []
+    }
+  ],
+  "regressions": {
+    "scaretaker": [
+      {
+        "viewport": [
+          1368,
+          912
+        ],
+        "legal_targets": 2,
+        "selected": "化骨亡灵",
+        "gold_after": 0,
+        "actual_rituals": 2,
+        "actual_skeletons": 2,
+        "selected_only": true,
+        "reload_disabled_and_persisted": true,
+        "page_errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "legal_targets": 2,
+        "selected": "化骨亡灵",
+        "gold_after": 0,
+        "actual_rituals": 2,
+        "actual_skeletons": 2,
+        "selected_only": true,
+        "reload_disabled_and_persisted": true,
+        "page_errors": []
+      }
+    ],
+    "abomination": [
+      {
+        "viewport": [
+          1368,
+          912
+        ],
+        "actual_skeleton_counts": [
+          2,
+          4,
+          4,
+          4
+        ],
+        "watcher_stats": [
+          [
+            11,
+            15
+          ],
+          [
+            17,
+            21
+          ],
+          [
+            35,
+            39
+          ],
+          [
+            35,
+            39
+          ]
+        ],
+        "gold_after": 0,
+        "reload_retains_cap": true,
+        "page_errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "actual_skeleton_counts": [
+          2,
+          4,
+          4,
+          4
+        ],
+        "watcher_stats": [
+          [
+            11,
+            15
+          ],
+          [
+            17,
+            21
+          ],
+          [
+            35,
+            39
+          ],
+          [
+            35,
+            39
+          ]
+        ],
+        "gold_after": 0,
+        "reload_retains_cap": true,
+        "page_errors": []
+      }
+    ],
+    "ossifier": [
+      {
+        "viewport": [
+          1368,
+          912
+        ],
+        "actual_skeleton_counts": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "gold_after": 0,
+        "reload_retains_cap": true,
+        "page_errors": []
+      },
+      {
+        "viewport": [
+          1024,
+          768
+        ],
+        "actual_skeleton_counts": [
+          1,
+          2,
+          3,
+          3
+        ],
+        "gold_after": 0,
+        "reload_retains_cap": true,
+        "page_errors": []
+      }
+    ]
+  }
+}
