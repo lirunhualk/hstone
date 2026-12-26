@@ -863,3 +863,15 @@ test("combat armor uses each summary result when playback completes", () => {
     null,
   );
 });
+
+test("v153 explicit combat self-damage events reveal actual incremental Armor/Health, not the future opponent hit",()=>{
+  const self1:BattleEvent={...event("heroDamage",1),targetPlayerId:"human",actorPlayerId:"human",selfDamage:true,selfDamageRewound:false,amount:3,armorAbsorbed:2,healthDamage:1};
+  const rewind:BattleEvent={...event("heroDamage",2),targetPlayerId:"human",actorPlayerId:"human",selfDamage:true,selfDamageRewound:true,amount:2,armorAbsorbed:0,healthDamage:0};
+  const final:BattleEvent={...event("heroDamage",4),targetPlayerId:"human",actorPlayerId:"ai-1",amount:6,armorAbsorbed:0,healthDamage:6};
+  const summary=battle({playerBHealthBefore:27,playerBArmorBefore:2,playerBHealthAfter:20,playerBArmorAfter:0,events:[self1,rewind,final]});
+  for(const [revealed,h,a] of [[[],27,2],[[self1],26,0],[[self1,rewind],26,0],[[self1,rewind,final],20,0]] as const){
+    assert.equal(projectCombatHealth({battle:summary,playerId:"human",revealedEvents:revealed,playbackComplete:false}),h);
+    assert.equal(projectCombatArmor({battle:summary,playerId:"human",revealedEvents:revealed,playbackComplete:false}),a);
+  }
+  assert.equal(projectCombatHealth({battle:summary,playerId:"human",revealedEvents:[],playbackComplete:true}),20);
+});

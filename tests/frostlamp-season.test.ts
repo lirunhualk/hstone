@@ -1,3 +1,4 @@
+import { S15_V153_ROSTER_VERSION } from "../lib/game/s15-rotation-v153.ts";
 import { S15_V152_ROSTER_VERSION, S15_PATRON_GATHERER_ID } from "../lib/game/s15-rotation-v152.ts";
 import { S15_V151_ROSTER_VERSION, S15_V151_RETIRED_MINION_IDS } from "../lib/game/s15-rotation-v151.ts";
 import { S15_V150_ROSTER_VERSION, S15_BUTCHERING_ID, S15_BLOOD_GEM_BARRAGE_ID } from "../lib/game/s15-rotation-v150.ts";
@@ -631,7 +632,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V152_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V153_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -10099,4 +10100,13 @@ test("v152 ghost may complete its combat copy but cannot write mission state or 
   assert.equal(battle.events.filter(e=>e.type==="trigger"&&e.actorInstanceId===sourceId&&e.message.includes("使命已完成")).length,1);
   assert.equal(battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===sourceId&&e.retained).length,0);
   assert.equal(JSON.stringify(s.players[3].board),before);
+});
+
+test("v153 combat self-damage repair preserves identical v152 ordinary/spell pools and both saved rules",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x54a00,undefined,season,S15_V152_ROSTER_VERSION),now=createGame(0x54a00,undefined,season,S15_V153_ROSTER_VERSION);
+    assert.deepEqual(old.pool,now.pool);assert.deepEqual(old.spellPool,now.spellPool);
+    assert.deepEqual(minionDefinitionsForSeason(season,S15_V152_ROSTER_VERSION),minionDefinitionsForSeason(season,S15_V153_ROSTER_VERSION));
+    restoreSave(old);restoreSave(now);
+  }
 });

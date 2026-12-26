@@ -1,3 +1,7 @@
+import {TRINKET_DEFINITIONS} from "../lib/game/lobby-systems.ts";
+import {S15_V153_ROSTER_VERSION} from "../lib/game/s15-rotation-v153.ts";
+import {S15_V152_ROSTER_VERSION} from "../lib/game/s15-rotation-v152.ts";
+import {S15_REWINDER_ID} from "../lib/game/s15-rotation-v72.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -11,7 +15,7 @@ import {
   type PlayerState,
   type Tribe,
 } from "../lib/game/engine.ts";
-import { getMinionDefinition } from "../lib/game/content.ts";
+import { getMinionDefinition, type PlayableRosterVersion } from "../lib/game/content.ts";
 
 const ALL_LOBBY_TRIBES: Tribe[] = [
   "beast",
@@ -890,4 +894,81 @@ test("v77 combat-triggered Bubble Gunner battlecry grants distinct combat keywor
     const retained=humanPlayer(combat).board.find(c=>c.instanceId===gunner.instanceId)!;
     assert.equal([retained.divineShield,retained.reborn,retained.resilient,retained.taunt,retained.venomous,retained.windfury].filter(Boolean).length,0);
   }
+});
+
+function selfDamageV153Fixture(version:PlayableRosterVersion=S15_V153_ROSTER_VERSION,deadRewinder=false,discover=false,extra=false):GameState{
+  const state=createGame(0x15301,undefined,undefined,version);
+  const player=humanPlayer(state),rylak=minion("BG26_801","r153-rylak",{attack:1,health:1,taunt:true});
+  const damage=minion(discover?"BG26_525":"vulgar-homunculus","r153-damager",{attack:0,health:100000,taunt:false});
+  const rewinder=minion(S15_REWINDER_ID,"r153-rewinder",{attack:deadRewinder?1:0,health:deadRewinder?1:100000,taunt:false});
+  player.board=deadRewinder?[rewinder,rylak,damage]:[rylak,damage,rewinder];
+  if(extra)player.board.push(goldenMinion(S15_REWINDER_ID,"r153-golden-rewinder",{attack:0,health:100000,taunt:false}));
+  // More friendly bodies guarantee the first attack. When required, the
+  // fragile Rewinder attacks and dies before the taunt Rylak's Deathrattle.
+  prepareDuel(state,[minion("defender-of-argus","r153-wall",{attack:100,health:100000,taunt:false,divineShield:false})]);
+  player.health=100;player.armor=1;player.tavernTier=6;player.heroPowerId=null;player.trinketIds=[];
+  for(const p of state.players){p.heroPowerId=null;p.trinketIds=[];}
+  restrictMinionPool(state,discover?{"s15-BG26_524":1}:{});
+  return state;
+}
+function r153SelfDamage(state:GameState,sourceId="r153-damager"){
+  return state.lastBattle!.events.filter(e=>e.type==="heroDamage"&&e.actorInstanceId===sourceId&&e.targetPlayerId===state.humanPlayerId);
+}
+test("v153 native Rylak-triggered self-damage rewinds once on multiple living normal/Golden combat Rewinders, grants only live combat growth",()=>{
+  const s=selfDamageV153Fixture(S15_V153_ROSTER_VERSION,false,false,true);
+  const next=gameReducer(s,{type:"END_TURN"}),events=r153SelfDamage(next);assert.equal(events.length,1);
+  assert.deepEqual([events[0].amount,events[0].selfDamage,events[0].selfDamageRewound,events[0].armorAbsorbed,events[0].healthDamage],[2,true,true,0,0]);
+  const buffs=next.lastBattle!.events.filter(e=>e.type==="buff"&&["r153-rewinder","r153-golden-rewinder"].includes(e.actorInstanceId??"")&&e.actorInstanceId===e.targetInstanceId);
+  assert.deepEqual(buffs.map(e=>[e.actorInstanceId,e.healthDelta,e.retained]),[["r153-rewinder",2,false],["r153-golden-rewinder",4,false]]);
+  for(const e of buffs)assert.ok(e.index>events[0].index);
+  const p=humanPlayer(next);assert.equal(p.board.find(c=>c.instanceId==="r153-rewinder")!.health,100000);assert.equal(p.board.find(c=>c.instanceId==="r153-golden-rewinder")!.health,100000);
+  assert.equal(p.armor,1);assert.equal(p.health,100);
+});
+test("v153 dead Rewinder cannot rewind from recruit mirror; old v152 retains exact historical behavior",()=>{
+  const old=gameReducer(selfDamageV153Fixture(S15_V152_ROSTER_VERSION,true),{type:"END_TURN"});
+  const next=gameReducer(selfDamageV153Fixture(S15_V153_ROSTER_VERSION,true),{type:"END_TURN"});
+  const events=r153SelfDamage(next);assert.equal(events.length,1);
+  const dead=next.lastBattle!.events.find(e=>e.type==="death"&&e.actorInstanceId==="r153-rewinder");assert.ok(dead&&dead.index<events[0].index);
+  assert.deepEqual([events[0].amount,events[0].selfDamage,events[0].selfDamageRewound,events[0].armorAbsorbed,events[0].healthDamage],[2,true,false,1,1]);
+  assert.equal(humanPlayer(next).armor,0);assert.equal(humanPlayer(next).health,99);
+  assert.equal(humanPlayer(next).board.find(c=>c.instanceId==="r153-rewinder")!.health,1);
+  // The legacy route used the dead persistent card and rewound incorrectly.
+  assert.equal(r153SelfDamage(old).length,0);assert.equal(humanPlayer(old).armor,1);assert.equal(humanPlayer(old).health,100);
+  assert.equal(humanPlayer(old).board.find(c=>c.instanceId==="r153-rewinder")!.health,3);
+});
+test("v153 combat Discover self-damage uses actual selected tier, living response and one structured event",()=>{
+  for(const dead of [false,true]){
+    const s=selfDamageV153Fixture(S15_V153_ROSTER_VERSION,dead,true);
+    const next=gameReducer(s,{type:"END_TURN"}),ev=r153SelfDamage(next);assert.equal(ev.length,1);
+    const tier=getMinionDefinition("s15-BG26_524").tier;
+    assert.equal(ev[0].amount,tier);assert.equal(ev[0].selfDamageRewound,!dead);
+    assert.equal(ev[0].armorAbsorbed,dead?1:0);assert.equal(ev[0].healthDamage,dead?tier-1:0);
+    assert.equal(humanPlayer(next).hand.filter(c=>c.definitionId==="s15-BG26_524").length,1);
+    assert.equal(next.pool["s15-BG26_524"],0);
+  }
+});
+test("v153 an actual live Ashen Corruptor rewinds and improves the current shop once; a ghost never touches persistent health",()=>{
+  const state=selfDamageV153Fixture();const p=humanPlayer(state);
+  p.board[2]=minion("s15-BG32_873","r153-ashen",{attack:0,health:100000});
+  p.shop=[minion("BG25_001","r153-shop")];const before=[p.shop[0].attack,p.shop[0].health];
+  const next=gameReducer(state,{type:"END_TURN"});assert.equal(r153SelfDamage(next)[0].selfDamageRewound,true);
+  assert.deepEqual([humanPlayer(next).shop[0].attack,humanPlayer(next).shop[0].health],[before[0]+1,before[1]+1]);
+  const ghostState=createGame(0x15302,undefined,undefined,S15_V153_ROSTER_VERSION);
+  const ghost=prepareGhostMatch(ghostState,[minion("BG26_801","r153-ghost-rylak",{attack:1,health:1}),minion("vulgar-homunculus","r153-ghost-damage",{attack:0,health:100000}),minion(S15_REWINDER_ID,"r153-ghost-rewinder",{attack:0,health:100000})]);
+  const ghostBefore=[ghost.health,ghost.armor,JSON.stringify(ghost.board)];const result=gameReducer(ghostState,{type:"END_TURN"});
+  const b=result.lastRoundBattles.find(x=>x.isGhost&&x.playerBId===ghost.id);assert.ok(b);
+  assert.ok(!b.events.some(e=>e.type==="heroDamage"&&e.selfDamage===true&&e.targetPlayerId===ghost.id));
+  const stored=result.players.find(c=>c.id===ghost.id)!;assert.deepEqual([stored.health,stored.armor,JSON.stringify(stored.board)],ghostBefore);
+});
+
+test("v153 actual combat damage advances Nether Pendant once even if rewound, and Rewinder Portrait respects the live print",()=>{
+  const state=selfDamageV153Fixture();const p=humanPlayer(state);
+  const pendant=TRINKET_DEFINITIONS.find(d=>d.cardId==="BG30_MagicItem_541"),portrait=TRINKET_DEFINITIONS.find(d=>d.cardId==="BG30_MagicItem_868");
+  assert.ok(pendant&&portrait);p.trinketIds=[pendant.id,portrait.id];p.trinketCounters[pendant.id]=2;
+  const oldTavern=[p.tavernMinionAttackBonus,p.tavernMinionHealthBonus];
+  const next=gameReducer(state,{type:"END_TURN"}),owner=humanPlayer(next),ev=r153SelfDamage(next);
+  assert.equal(ev.length,1);assert.equal(ev[0].selfDamageRewound,true);assert.equal(owner.trinketCounters[pendant.id],0);
+  assert.deepEqual([owner.tavernMinionAttackBonus,owner.tavernMinionHealthBonus],[oldTavern[0]+1,oldTavern[1]+1]);
+  const buff=next.lastBattle!.events.find(e=>e.type==="buff"&&e.actorInstanceId==="r153-rewinder"&&e.targetInstanceId==="r153-rewinder");
+  assert.deepEqual([buff?.attackDelta,buff?.healthDelta,buff?.retained],[2,2,false]);
 });

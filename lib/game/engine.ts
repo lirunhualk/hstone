@@ -1,3 +1,4 @@
+import { hasV153Rules } from "./s15-rotation-v153.ts";
 import { S15_PATRON_GATHERER_ID, hasV152Rules } from "./s15-rotation-v152.ts";
 import { S15_BUTCHERING_ID, S15_BLOOD_GEM_BARRAGE_ID } from "./s15-rotation-v150.ts";
 import { hasV149Rules } from "./s15-rotation-v149.ts";
@@ -35526,6 +35527,43 @@ function combatBattlecryBuffTargets(
   }
 }
 
+/** Real self-damage within combat. The owner's real Armor/Health is the
+ * persistent ledger, but the responding minions are the living combat copies,
+ * never a dead minion from the saved recruit board. Rewind once per actual
+ * positive damage, even if several live observers respond. Ordinary combat
+ * stat gains remain combat-only unless the existing retention rules apply. */
+function resolveCombatSelfDamage(context:CombatContext,ownerId:PlayerId,source:MinionInstance,amount:number,sourceLabel:string):HeroDamageResult {
+  const owner=persistentCombatOwner(context,ownerId);
+  if(!owner||amount<=0)return {armorAbsorbed:0,healthDamage:0};
+  const damage=damagePlayer(owner,amount);
+  if(damage.armorAbsorbed+damage.healthDamage<=0)return damage;
+  for(const trinket of playerTrinkets(owner)){
+    if(trinket.cardId===NETHER_PENDANT_CARD_ID&&advanceTrinketCounter(owner,trinket,3))buffTavernMinionsPermanently(owner,1,1);
+  }
+  const board=context.boards[ownerId];
+  const observers=board.filter(c=>c.health>0).flatMap(watcher=>minionEffectSources(watcher).flatMap(component=>{
+    const trigger=getMinionDefinition(component.definitionId).afterHeroDamaged;
+    return trigger?[{watcher,component,trigger}]:[];
+  }));
+  const rewound=observers.length>0;
+  if(rewound){owner.armor+=damage.armorAbsorbed;owner.health+=damage.healthDamage;}
+  const net=rewound?{armorAbsorbed:0,healthDamage:0}:damage;
+  pushBattleEvent(context.events,{type:"heroDamage",actorPlayerId:ownerId,actorInstanceId:source.instanceId,targetPlayerId:ownerId,
+    amount,selfDamage:true,selfDamageRewound:rewound,armorAbsorbed:net.armorAbsorbed,healthDamage:net.healthDamage,
+    message:`${sourceLabel}对${owner.name}造成${amount}点伤害${rewound?"，伤害已回溯。":"。"}`});
+  for(const {watcher,component,trigger} of observers){
+    // A saved copy is not a live response; present combat enchantments
+    // and the established portrait/retention system determine real gains.
+    if(watcher.health<=0||!board.includes(watcher))continue;
+    const scale=component.golden?2:1,health=(trigger.health??0)*scale;
+    const attack=(component.definitionId===SOUL_REWINDER_DEFINITION_ID||component.definitionId===S15_REWINDER_ID)&&playerHasTrinketCardId(owner,REWINDER_PORTRAIT_CARD_ID)?health:0;
+    if(attack||health)pushTimewarpCombatBuff(context,ownerId,watcher,watcher,attack,health,false);
+    const ta=(trigger.tavernAttackThisTurn??0)*scale,th=(trigger.tavernHealthThisTurn??0)*scale;
+    if(ta||th)buffTavernMinionsThisTurn(owner,ta,th);
+  }
+  return net;
+}
+
 function resolveCombatBattlecryEffect(
   context: CombatContext,
   ownerId: PlayerId,
@@ -35807,7 +35845,8 @@ function resolveCombatBattlecryEffect(
   } else if (effect.kind === "gainFreeRefreshes") {
     owner.freeRefreshes += effect.count * scale;
   } else if (effect.kind === "damageHero") {
-    damageRecruitPlayer(owner, effect.amount * scale);
+    if(hasV153Rules(context.state.contentVersion))resolveCombatSelfDamage(context,ownerId,source,effect.amount*scale,rallySourceLabel(component));
+    else damageRecruitPlayer(owner, effect.amount * scale);
   } else if (effect.kind === "gainGeneratedSpell") {
     const count =
       effect.count *
@@ -36261,17 +36300,20 @@ function resolveTriggeredCombatInteractiveBattlecry(
         continue;
       }
       if (!sacrifice && ability.damageHeroByDiscoveredTier) {
-        const damage = damageRecruitPlayer(owner, gained.tier);
-        pushBattleEvent(context.events, {
-          type: "heroDamage",
-          actorPlayerId: ownerId,
-          actorInstanceId: source.instanceId,
-          targetPlayerId: ownerId,
-          amount: gained.tier,
-          armorAbsorbed: damage.armorAbsorbed,
-          healthDamage: damage.healthDamage,
-          message: `${sourceLabel}被触发的战吼对${owner.name}造成了${gained.tier}点伤害。`,
-        });
+        if(hasV153Rules(context.state.contentVersion))resolveCombatSelfDamage(context,ownerId,source,gained.tier,sourceLabel);
+        else {
+          const damage = damageRecruitPlayer(owner, gained.tier);
+          pushBattleEvent(context.events, {
+            type: "heroDamage",
+            actorPlayerId: ownerId,
+            actorInstanceId: source.instanceId,
+            targetPlayerId: ownerId,
+            amount: gained.tier,
+            armorAbsorbed: damage.armorAbsorbed,
+            healthDamage: damage.healthDamage,
+            message: `${sourceLabel}被触发的战吼对${owner.name}造成了${gained.tier}点伤害。`,
+          });
+        }
       }
       if (owner.hand.length >= MAX_HAND_SIZE) {
         returnMinionToPool(context.state, gained);

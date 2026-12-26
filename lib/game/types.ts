@@ -2255,6 +2255,10 @@ export interface BattleEvent {
   damagePreventedByCap?: number;
   armorAbsorbed?: number;
   healthDamage?: number;
+  /** Direct self-damage occurring inside combat, not capped opponent damage.
+   * Net Armor/Health fields are zero when a live rewind restored the damage. */
+  selfDamage?: true;
+  selfDamageRewound?: boolean;
   attackDelta?: number;
   healthDelta?: number;
   boardIndex?: number;

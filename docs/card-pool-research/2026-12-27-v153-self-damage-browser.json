@@ -1,0 +1,81 @@
+{
+  "browser": "Chromium 158.0.8127.0 (@sparticuz/chromium 158.0.1, ephemeral test-only dependency)",
+  "build": "/hstone actual Pages static export",
+  "art": "stubbed image route for deterministic UI logic",
+  "battleResultSummaryVerified": true,
+  "scenarios": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "deadRewinder": false,
+      "actualSelfDamageMessage": "奇瑰打击乐手对你造成3点伤害，伤害已回溯。",
+      "heroStatsAtSelfDamage": [
+        40,
+        1
+      ],
+      "finalHeroStats": [
+        35,
+        0
+      ],
+      "eventReplayVerified": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "deadRewinder": false,
+      "actualSelfDamageMessage": "奇瑰打击乐手对你造成3点伤害，伤害已回溯。",
+      "heroStatsAtSelfDamage": [
+        40,
+        1
+      ],
+      "finalHeroStats": [
+        35,
+        0
+      ],
+      "eventReplayVerified": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "deadRewinder": true,
+      "actualSelfDamageMessage": "奇瑰打击乐手对你造成3点伤害。",
+      "heroStatsAtSelfDamage": [
+        38,
+        0
+      ],
+      "finalHeroStats": [
+        32,
+        0
+      ],
+      "eventReplayVerified": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "deadRewinder": true,
+      "actualSelfDamageMessage": "奇瑰打击乐手对你造成3点伤害。",
+      "heroStatsAtSelfDamage": [
+        38,
+        0
+      ],
+      "finalHeroStats": [
+        32,
+        0
+      ],
+      "eventReplayVerified": true,
+      "pageErrors": []
+    }
+  ],
+  "scope": "Actual native purchased and played Rylak, Percussionist, Rewinder and fixture opponent; end-turn, battle log jump to self-damage event and keyboard skip, exact intermediate and final HUDs."
+}

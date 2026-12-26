@@ -1,0 +1,29 @@
+{
+  "protocol": "v153-combat-self-damage-native-v1",
+  "baselineCommit": "401c2bc3617bacfaf22e60b04b4a0dad13ccdc7a",
+  "baselineEngineSha256": "b85b78fa361b1edab34c882d98d63189362b52d7e37c917bb08107a9cea7cf70",
+  "baselineContentSha256": "d913dff33a5f971148d65740dac0fe33c84d389064c30a8b90adcec2ff116f68",
+  "poolHash": "820dab248f59cc266a8a0d0df88f090f615c5b740ac0a48c96cd461a5cb39fd0",
+  "range": {
+    "startSeed": 102870001,
+    "seeds": 48
+  },
+  "compatRange": {
+    "startSeed": 102871001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "31b8dbdb08ff460d836bc923dd38640b5a73e971261b9e4f9c90ba18cdd50e08",
+    "lib/game/engine.ts": "783821e6ba3658c01d5e0427208c8cf8f7148a9fa73a7a02b77ffc1fd5e79281",
+    "lib/game/s15-rotation-v152.ts": "fb6a90aeafb33c03da52f85ab8cdbcdff7b37e5dfcd0721f240f831d3ab1f4c4",
+    "lib/game/s15-rotation-v153.ts": "19c0a807699ed06df8b0bf7d717bc9522fff1a219659050d3af45ab9df09d9ee",
+    "lib/game/types.ts": "014945a33d2b767c684a0dfd34c43054103ce82a59301343c426ae6181b7a332",
+    "lib/game/combat-presentation.ts": "1b1fa1e398a4c8352cfa418fc0284544c6a88317ab3731c6a2ba27e1054ae258",
+    "tests/frostlamp-season.test.ts": "75783b87ed9650f53b48d6a2228186e773e9f61c3dc582e04a81d31a4da7433a",
+    "tests/rylak-interactive-battlecries.test.ts": "2d045a59d2e3d577d08afc994f6876353c4da9803f222d20192d188675bf2e8a",
+    "tests/combat-presentation.test.ts": "97bdd5d1e7dfd3b4c73dad9076192c7c397a83866d302c88824b1ddd56f90a07",
+    "scripts/smoke-s15-v153.ts": "895cfc3d4d6e477cea39061536ae3fca0455ae97231be71297b1023aff00fe4b"
+  },
+  "scope": "Actual v153 complete natural games, old deployed same-pool prefix exact state ignoring only contentVersion until first self-damage event. Every native event net armor/health must reconcile battle result, actual save accepted. Exclude ghost and simulated human for seven-AI counts; ghost cannot get persistent event. Combat Tavern-cast context measures only original printed rewinders before observed deaths, not exhaustive. Exact independent old v152 states. No AI policy promotion, no strength claim, all seeds consumed on launch."
+}

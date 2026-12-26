@@ -8652,6 +8652,13 @@ export default function GameClient() {
           : battle.damageToPlayerB
         : 0
     : 0;
+  const recordedCombatSelfDamage = battle?.events.filter(
+    (event) => event.type === "heroDamage" && event.selfDamage === true,
+  ) ?? [];
+  const netCombatSelfDamage = recordedCombatSelfDamage.reduce(
+    (total, event) => total + (event.armorAbsorbed ?? 0) + (event.healthDamage ?? 0),
+    0,
+  );
   const alivePlayersAtDamageCapSnapshot =
     game.phase === "combat" && battle
       ? (battle.alivePlayersAtCombatStart ??
@@ -9955,9 +9962,9 @@ export default function GameClient() {
                       <div className="combat-banner-result">
                         <strong>{resultLabel(battle.resultForHuman)}</strong>
                         <span>
-                          {battleDamage > 0
-                            ? `${battleDamage} 点英雄伤害`
-                            : "双方英雄未受伤害"}
+                          {recordedCombatSelfDamage.length > 0
+                            ? `战斗结算 ${battleDamage} 点 · ${netCombatSelfDamage > 0 ? `自伤 ${netCombatSelfDamage} 点` : "自伤已回溯"}`
+                            : battleDamage > 0 ? `${battleDamage} 点英雄伤害` : "双方英雄未受伤害"}
                         </span>
                       </div>
                       {cappedHeroDamageEvent && (

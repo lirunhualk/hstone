@@ -545,8 +545,12 @@ export function projectCombatHealth({
       event.type === "heroDamage" &&
       event.targetPlayerId === playerId,
   );
-  const projectedHealth =
-    playbackComplete || damageRevealed ? healthAfter : healthBefore;
+  // v153 self-damage has explicit net damage events. Reveal only the
+  // damage that has happened so far, not the later opponent damage. Old
+  // traces may lack per-event deltas and keep their historical projection.
+  const hasSelfDamage = battle.events.some(e=>e.type==="heroDamage"&&e.selfDamage===true&&e.targetPlayerId===playerId);
+  const revealedNetHealth=hasSelfDamage?revealedEvents.filter(e=>e.type==="heroDamage"&&e.targetPlayerId===playerId).reduce((sum,e)=>sum+(e.healthDamage??0),0):0;
+  const projectedHealth = playbackComplete ? healthAfter : hasSelfDamage ? healthBefore-revealedNetHealth : damageRevealed ? healthAfter : healthBefore;
 
   return Number.isFinite(projectedHealth)
     ? Math.max(0, projectedHealth)
@@ -579,8 +583,9 @@ export function projectCombatArmor({
       event.type === "heroDamage" &&
       event.targetPlayerId === playerId,
   );
-  const projectedArmor =
-    playbackComplete || damageRevealed ? armorAfter : armorBefore;
+  const hasSelfDamage=battle.events.some(e=>e.type==="heroDamage"&&e.selfDamage===true&&e.targetPlayerId===playerId);
+  const revealedNetArmor=hasSelfDamage?revealedEvents.filter(e=>e.type==="heroDamage"&&e.targetPlayerId===playerId).reduce((sum,e)=>sum+(e.armorAbsorbed??0),0):0;
+  const projectedArmor=playbackComplete ? armorAfter : hasSelfDamage ? armorBefore-revealedNetArmor : damageRevealed ? armorAfter : armorBefore;
 
   return Number.isFinite(projectedArmor)
     ? Math.max(0, projectedArmor)

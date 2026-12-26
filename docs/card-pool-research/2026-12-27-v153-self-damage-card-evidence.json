@@ -1,0 +1,143 @@
+{
+  "enUS": {
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "pinned": true,
+    "bytes": 10035095,
+    "cards": [
+      {
+        "id": "BG26_174",
+        "name": "Soul Rewinder",
+        "text": "After your hero takes damage, rewind it and give this +2 Health.",
+        "techLevel": 2,
+        "attack": 4,
+        "health": 2,
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsPremiumDbfId": 100950
+      },
+      {
+        "id": "BG26_174_G",
+        "name": "Soul Rewinder",
+        "text": "After your hero takes damage, rewind it and give this +4 Health.",
+        "techLevel": 2,
+        "attack": 8,
+        "health": 4,
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsPremiumDbfId": null
+      },
+      {
+        "id": "BG32_873",
+        "name": "Ashen Corruptor",
+        "text": "[x]After your hero takes\ndamage, rewind it and\ngive minions in the Tavern\n+1/+1 this turn.",
+        "techLevel": 4,
+        "attack": 8,
+        "health": 8,
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsPremiumDbfId": 121688
+      },
+      {
+        "id": "BG32_873_G",
+        "name": "Ashen Corruptor",
+        "text": "[x]After your hero takes\ndamage, rewind it and\ngive minions in the Tavern\n+2/+2 this turn.",
+        "techLevel": 4,
+        "attack": 16,
+        "health": 16,
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsPremiumDbfId": null
+      },
+      {
+        "id": "BG32_892",
+        "name": "Dream Inquisitor",
+        "text": "[x]Whenever you cast a Tavern\nspell, deal 1 damage to\nyour hero and give your\nDemons +1/+1.",
+        "techLevel": 5,
+        "attack": 5,
+        "health": 5,
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsPremiumDbfId": 120665
+      },
+      {
+        "id": "BG32_892_G",
+        "name": "Dream Inquisitor",
+        "text": "[x]Whenever you cast a Tavern\nspell, deal 1 damage to your\nhero and give your\n  Demons +1/+1, twice.",
+        "techLevel": 5,
+        "attack": 10,
+        "health": 10,
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsPremiumDbfId": null
+      }
+    ],
+    "url": "https://api.hearthstonejson.com/v1/latest/enUS/cards.json"
+  },
+  "zhCN": {
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "pinned": true,
+    "bytes": 10268119,
+    "cards": [
+      {
+        "id": "BG26_174",
+        "name": "灵魂回溯者",
+        "text": "在你的英雄\n受到伤害后，回溯该伤害并使本随从获得\n+2生命值。",
+        "techLevel": 2,
+        "attack": 4,
+        "health": 2,
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsPremiumDbfId": 100950
+      },
+      {
+        "id": "BG26_174_G",
+        "name": "灵魂回溯者",
+        "text": "在你的英雄\n受到伤害后，回溯该伤害并使本随从获得\n+4生命值。",
+        "techLevel": 2,
+        "attack": 8,
+        "health": 4,
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsPremiumDbfId": null
+      },
+      {
+        "id": "BG32_873",
+        "name": "灰烬腐蚀者",
+        "text": "在你的英雄受到伤害后，回溯该伤害并使酒馆中的随从在本回合中获得+1/+1。",
+        "techLevel": 4,
+        "attack": 8,
+        "health": 8,
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsPremiumDbfId": 121688
+      },
+      {
+        "id": "BG32_873_G",
+        "name": "灰烬腐蚀者",
+        "text": "在你的英雄受到伤害后，回溯该伤害并使酒馆中的随从在本回合中获得+2/+2。",
+        "techLevel": 4,
+        "attack": 16,
+        "health": 16,
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsPremiumDbfId": null
+      },
+      {
+        "id": "BG32_892",
+        "name": "梦境审判官",
+        "text": "每当你施放一个酒馆法术，对你的英雄造成1点伤害并使你的恶魔获得+1/+1。",
+        "techLevel": 5,
+        "attack": 5,
+        "health": 5,
+        "isBattlegroundsPoolMinion": true,
+        "battlegroundsPremiumDbfId": 120665
+      },
+      {
+        "id": "BG32_892_G",
+        "name": "梦境审判官",
+        "text": "每当你施放一个酒馆法术，对你的英雄造成1点伤害并使你的恶魔获得+1/+1，触发两次。",
+        "techLevel": 5,
+        "attack": 10,
+        "health": 10,
+        "isBattlegroundsPoolMinion": null,
+        "battlegroundsPremiumDbfId": null
+      }
+    ],
+    "url": "https://api.hearthstonejson.com/v1/latest/zhCN/cards.json"
+  },
+  "official": [
+    "https://hearthstone.blizzard.com/en-us/news/24296231/3642-patch-notes",
+    "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+    "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more"
+  ]
+}
