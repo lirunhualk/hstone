@@ -3370,6 +3370,65 @@ const FROSTLAMP_ARTWORK = new Map<string, { glyph: string; hue: number }>([
 ]);
 
 type CardArtworkProps={unit:{cardId:string;name:string};kind:"portrait"|"detail"};
+/** Keep physical target IDs and effect handlers identical to the native
+ * highlighted targets. The existing compact CSS hides this alternative on
+ * desktop; rendering nothing for an empty legal set prevents fake actions. */
+function CompactHandCardTargets({
+  cardName,
+  actionLabel,
+  ariaLabel,
+  testId = "compact-hand-card-target",
+  board,
+  shop = [],
+  legalTargetIds,
+  disabled,
+  onTarget,
+}: {
+  cardName: string;
+  actionLabel: string;
+  ariaLabel: string;
+  testId?: string;
+  board: readonly BoardMinionInstance[];
+  shop?: readonly BoardMinionInstance[];
+  legalTargetIds: readonly string[];
+  disabled: boolean;
+  onTarget: (targetInstanceId: string) => void;
+}) {
+  const targets = [
+    { label: "战场", units: board },
+    { label: "酒馆", units: shop },
+  ].flatMap(({ label, units }) =>
+    units.map((unit, index) => ({ label, unit, index }))
+      .filter(({ unit }) => legalTargetIds.includes(unit.instanceId)),
+  );
+  if (targets.length === 0) return null;
+  return (
+    <section
+      className="compact-spell-targets"
+      aria-label={ariaLabel}
+      data-testid={`${testId}s`}
+    >
+      <h3>选择{cardName}的目标</h3>
+      <p>直接点击目标{actionLabel}，无需关闭详情面板。</p>
+      {targets.map(({ label, unit, index }) => (
+        <button
+          type="button"
+          className="action-button primary"
+          key={unit.instanceId}
+          data-testid={testId}
+          data-target-instance-id={unit.instanceId}
+          disabled={disabled}
+          onClick={() => onTarget(unit.instanceId)}
+        >
+          {label} {index + 1}. {unit.name}
+          {unit.golden ? "（金色）" : ""} ·{" "}
+          {unit.attack}/{unit.health}
+        </button>
+      ))}
+    </section>
+  );
+}
+
 function CardArtwork(props:CardArtworkProps){
   // A replacement/triple can reuse the outer card slot with a new CardID.
   // Remount the loader so delayed image events cannot affect the new card.
@@ -10726,6 +10785,20 @@ export default function GameClient() {
               <div className="details-content">
                 {selectedSpellcraft ? (
                   <>
+                    {game.phase === "recruit" &&
+                      !dragSession?.active &&
+                      spellcraftNeedsTarget(selectedSpellcraft) && (
+                        <CompactHandCardTargets
+                          cardName={selectedSpellcraft.name}
+                          actionLabel="施放"
+                          ariaLabel="选择塑造或生成法术目标"
+                          board={human.board}
+                          shop={human.shop}
+                          legalTargetIds={spellcraftTargetIds}
+                          disabled={interactionLocked}
+                          onTarget={(id) => castSpellcraft(selectedSpellcraft.instanceId, id)}
+                        />
+                      )}
                     <CardArtwork
                       key={selectedSpellcraft.instanceId}
                       unit={selectedSpellcraft}
@@ -10791,43 +10864,18 @@ export default function GameClient() {
                       !dragSession?.active &&
                       selection?.zone === "hand" &&
                       selectedHandTavernSpell &&
-                      tavernSpellNeedsTarget(selectedHandTavernSpell) &&
-                      tavernSpellTargetIds.length > 0 && (
-                        <section
-                          className="compact-spell-targets"
-                          aria-label="选择酒馆法术目标"
-                          data-testid="compact-tavern-spell-targets"
-                        >
-                          <h3>选择{selectedHandTavernSpell.name}的目标</h3>
-                          <p>直接点击目标施放，无需关闭详情面板。</p>
-                          {[
-                            { label: "战场", units: human.board },
-                            { label: "酒馆", units: human.shop },
-                          ].flatMap(({ label, units }) =>
-                            units.map((unit, index) =>
-                              tavernSpellTargetIds.includes(unit.instanceId) ? (
-                                <button
-                                  type="button"
-                                  className="action-button primary"
-                                  key={unit.instanceId}
-                                  data-testid="compact-tavern-spell-target"
-                                  data-target-instance-id={unit.instanceId}
-                                  disabled={interactionLocked}
-                                  onClick={() =>
-                                    castTavernSpell(
-                                      selectedHandTavernSpell.instanceId,
-                                      unit.instanceId,
-                                    )
-                                  }
-                                >
-                                  {label} {index + 1}. {unit.name}
-                                  {unit.golden ? "（金色）" : ""} ·{" "}
-                                  {unit.attack}/{unit.health}
-                                </button>
-                              ) : null,
-                            ),
-                          )}
-                        </section>
+                      tavernSpellNeedsTarget(selectedHandTavernSpell) && (
+                        <CompactHandCardTargets
+                          cardName={selectedHandTavernSpell.name}
+                          actionLabel="施放"
+                          ariaLabel="选择酒馆法术目标"
+                          testId="compact-tavern-spell-target"
+                          board={human.board}
+                          shop={human.shop}
+                          legalTargetIds={tavernSpellTargetIds}
+                          disabled={interactionLocked}
+                          onTarget={(id) => castTavernSpell(selectedHandTavernSpell.instanceId, id)}
+                        />
                       )}
                     <CardArtwork
                       key={selectedTavernSpell.instanceId}
@@ -10931,6 +10979,17 @@ export default function GameClient() {
                   </>
                 ) : selectedBloodGem ? (
                   <>
+                    {game.phase === "recruit" && !dragSession?.active && (
+                      <CompactHandCardTargets
+                        cardName="鲜血宝石"
+                        actionLabel="使用"
+                        ariaLabel="选择鲜血宝石目标"
+                        board={human.board}
+                        legalTargetIds={bloodGemTargetIds}
+                        disabled={interactionLocked}
+                        onTarget={(id) => castBloodGem(selectedBloodGem.instanceId, id)}
+                      />
+                    )}
                     <CardArtwork
                       key={selectedBloodGem.instanceId}
                       unit={selectedBloodGem}
@@ -10963,6 +11022,19 @@ export default function GameClient() {
                   </>
                 ) : selectedUnit ? (
                   <>
+                    {game.phase === "recruit" &&
+                      !dragSession?.active &&
+                      selectedMagneticSource && (
+                        <CompactHandCardTargets
+                          cardName={selectedMagneticSource.name}
+                          actionLabel="吸附"
+                          ariaLabel="选择磁力吸附目标"
+                          board={human.board}
+                          legalTargetIds={selectedMagneticTargetIds}
+                          disabled={interactionLocked}
+                          onTarget={(id) => magnetizeCard(selectedMagneticSource.instanceId, id)}
+                        />
+                      )}
                     {selectedMinionActivationQuote && selectedMinionActivationStatus && selectedMinionActivationAbility && (
                       <section className="selected-minion-activation" aria-label="随从发动技能" data-testid="selected-minion-activation">
                         <h3>{selectedUnit.name} · 发动</h3>

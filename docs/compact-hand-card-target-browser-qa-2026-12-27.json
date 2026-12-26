@@ -1,0 +1,635 @@
+{
+  "protocol": "compact-hand-card-targets-v1",
+  "parent": "4cf47521b1a899f7ab624f5fdbaf405b592225df",
+  "basePath": "/hstone",
+  "browser": "Chromium 156.0.8078.159 headless with emulated mobile touch; not a physical device benchmark",
+  "baselineFourCoveredNativeTargets": [
+    {
+      "kind": "gem",
+      "viewport": [
+        390,
+        844
+      ],
+      "covered": true,
+      "legal": true,
+      "noSpend": true
+    },
+    {
+      "kind": "spellcraft",
+      "viewport": [
+        390,
+        844
+      ],
+      "covered": true,
+      "legal": true,
+      "noSpend": true
+    },
+    {
+      "kind": "magnetic",
+      "viewport": [
+        390,
+        844
+      ],
+      "covered": true,
+      "legal": true,
+      "noSpend": true
+    },
+    {
+      "kind": "sirens",
+      "viewport": [
+        390,
+        844
+      ],
+      "covered": true,
+      "legal": true,
+      "noSpend": true
+    }
+  ],
+  "scope": "presentation only; same live content v157 and AI v6. No natural-game research seeds consumed. Siren's Song is an isolated registered historical spell fixture, not a newly activated Tier-7 card.",
+  "newScenarios": [
+    {
+      "kind": "gem",
+      "viewport": [
+        1368,
+        912
+      ],
+      "touch": false,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "gem",
+      "viewport": [
+        1024,
+        768
+      ],
+      "touch": false,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "gem",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "gem",
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "spellcraft",
+      "viewport": [
+        1368,
+        912
+      ],
+      "touch": false,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "spellcraft",
+      "viewport": [
+        1024,
+        768
+      ],
+      "touch": false,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "spellcraft",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "spellcraft",
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "generated",
+      "viewport": [
+        1368,
+        912
+      ],
+      "touch": false,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "generated",
+      "viewport": [
+        1024,
+        768
+      ],
+      "touch": false,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "generated",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "generated",
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "magnetic",
+      "viewport": [
+        1368,
+        912
+      ],
+      "touch": false,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "magnetic",
+      "viewport": [
+        1024,
+        768
+      ],
+      "touch": false,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "magnetic",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "magnetic",
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "sirens",
+      "viewport": [
+        1368,
+        912
+      ],
+      "touch": false,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "sirens",
+      "viewport": [
+        1024,
+        768
+      ],
+      "touch": false,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "sirens",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "sirens",
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "legalTargetCount": 2,
+      "nativeReducerParity": true,
+      "reloadParity": true,
+      "inspectionNoSpend": true,
+      "pageErrors": []
+    },
+    {
+      "kind": "no-target",
+      "viewport": [
+        1368,
+        912
+      ],
+      "touch": false,
+      "noLegalTarget": true,
+      "noSpend": true,
+      "normalPlayParity": false
+    },
+    {
+      "kind": "no-target",
+      "viewport": [
+        1024,
+        768
+      ],
+      "touch": false,
+      "noLegalTarget": true,
+      "noSpend": true,
+      "normalPlayParity": false
+    },
+    {
+      "kind": "no-target",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "noLegalTarget": true,
+      "noSpend": true,
+      "normalPlayParity": false
+    },
+    {
+      "kind": "no-target",
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "noLegalTarget": true,
+      "noSpend": true,
+      "normalPlayParity": false
+    },
+    {
+      "kind": "magnetic-none",
+      "viewport": [
+        1368,
+        912
+      ],
+      "touch": false,
+      "noLegalTarget": true,
+      "noSpend": true,
+      "normalPlayParity": true
+    },
+    {
+      "kind": "magnetic-none",
+      "viewport": [
+        1024,
+        768
+      ],
+      "touch": false,
+      "noLegalTarget": true,
+      "noSpend": true,
+      "normalPlayParity": true
+    },
+    {
+      "kind": "magnetic-none",
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "noLegalTarget": true,
+      "noSpend": true,
+      "normalPlayParity": true
+    },
+    {
+      "kind": "magnetic-none",
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "noLegalTarget": true,
+      "noSpend": true,
+      "normalPlayParity": true
+    }
+  ],
+  "previousTavernSpellRegression": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "touch": false,
+      "golden": false,
+      "noticeableBonus": 3,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        7,
+        3
+      ],
+      "castToShop": false,
+      "unchosenTargetUnchanged": false,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "touch": false,
+      "golden": false,
+      "noticeableBonus": 3,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        7,
+        3
+      ],
+      "castToShop": false,
+      "unchosenTargetUnchanged": false,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "touch": false,
+      "golden": true,
+      "noticeableBonus": 6,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        10,
+        6
+      ],
+      "castToShop": false,
+      "unchosenTargetUnchanged": false,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "touch": false,
+      "golden": true,
+      "noticeableBonus": 6,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        10,
+        6
+      ],
+      "castToShop": false,
+      "unchosenTargetUnchanged": false,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "golden": false,
+      "noticeableBonus": 3,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        7,
+        3
+      ],
+      "castToShop": false,
+      "unchosenTargetUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "golden": false,
+      "noticeableBonus": 3,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        7,
+        3
+      ],
+      "castToShop": true,
+      "unchosenTargetUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "golden": false,
+      "noticeableBonus": 3,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        7,
+        3
+      ],
+      "castToShop": false,
+      "unchosenTargetUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "golden": false,
+      "noticeableBonus": 3,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        7,
+        3
+      ],
+      "castToShop": true,
+      "unchosenTargetUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "golden": true,
+      "noticeableBonus": 6,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        10,
+        6
+      ],
+      "castToShop": false,
+      "unchosenTargetUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "touch": true,
+      "golden": true,
+      "noticeableBonus": 6,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        10,
+        6
+      ],
+      "castToShop": true,
+      "unchosenTargetUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "golden": true,
+      "noticeableBonus": 6,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        10,
+        6
+      ],
+      "castToShop": false,
+      "unchosenTargetUnchanged": true,
+      "pageErrors": []
+    },
+    {
+      "viewport": [
+        360,
+        740
+      ],
+      "touch": true,
+      "golden": true,
+      "noticeableBonus": 6,
+      "heldTargetButtons": 2,
+      "goldSpent": 0,
+      "reloadUsedAndSettled": true,
+      "actualAttackAndHealthGain": [
+        10,
+        6
+      ],
+      "castToShop": true,
+      "unchosenTargetUnchanged": true,
+      "pageErrors": []
+    }
+  ],
+  "uniqueCandidateScenarios": 40,
+  "desktop": 18,
+  "touch": 22,
+  "exactNativeReducerAndReloadParity": 24,
+  "noLegalTargetChecks": 8,
+  "reranNoLegalTargetCasesForNormalPlayAssertion": 8
+}
