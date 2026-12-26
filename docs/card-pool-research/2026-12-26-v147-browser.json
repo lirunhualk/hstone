@@ -1,0 +1,50 @@
+{
+  "scope": "Local actual Chromium against exported Pages artifact; native saved game fixture; no remote state or user account.",
+  "results": [
+    {
+      "golden": false,
+      "menuTitle": "海礁探险者 · 发现尚未控制类型的随从",
+      "menuCopy": "未控制的类型：机械、鱼人。选择一张加入手牌；其他候选回到共享随从池。",
+      "choices": [
+        {
+          "id": "minion-40",
+          "name": "催眠机器人",
+          "tribes": [
+            "mech"
+          ]
+        }
+      ],
+      "reloadVerified": false,
+      "sourceImage": [],
+      "remainingDiscoveries": 0,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v147",
+      "pageErrors": 0
+    },
+    {
+      "golden": true,
+      "menuTitle": "海礁探险者 · 发现尚未控制类型的随从",
+      "menuCopy": "未控制的类型：机械、鱼人。选择一张加入手牌；其他候选回到共享随从池。",
+      "choices": [
+        {
+          "id": "minion-44",
+          "name": "好斗的斥候",
+          "tribes": [
+            "murloc"
+          ]
+        },
+        {
+          "id": "minion-47",
+          "name": "江河弹跳鱼",
+          "tribes": [
+            "murloc"
+          ]
+        }
+      ],
+      "reloadVerified": true,
+      "sourceImage": [],
+      "remainingDiscoveries": 0,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v147",
+      "pageErrors": 0
+    }
+  ]
+}

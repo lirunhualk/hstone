@@ -3,6 +3,7 @@ import test from "node:test";
 
 import {
   isPersistedSecretChoiceInteraction,
+  isPersistedPendingCardPlayedEvent,
   persistedGalakrondDiscoverMatchesPlayer,
   persistedSecretChoiceMatchesPlayer,
 } from "../lib/game/client-save.ts";
@@ -584,4 +585,14 @@ test("v77 preserves historical v76 pool bytes and active namespace",()=>{
   assert.ok(writeGameSave(storage,current,true));storage.map.delete(V76_GAME_SAVE_KEY);
   const next=readGameSave(storage,validGame).game;
   assert.deepEqual(next?.pool,current.pool);assert.deepEqual(next?.spellPool,current.spellPool);
+});
+
+
+test("typeless minion with pending Discover restores as a real neutral played minion, not an invalid missing tribe",()=>{
+  const event={sourceInstanceId:"source",cardKind:"minion",tier:4,tribe:"neutral",tribes:[]};
+  assert.equal(isPersistedPendingCardPlayedEvent(event),true);
+  assert.equal(isPersistedPendingCardPlayedEvent({...event,tribe:"dragon"}),false);
+  assert.equal(isPersistedPendingCardPlayedEvent({...event,tribe:"dragon",tribes:["dragon"]}),true);
+  assert.equal(isPersistedPendingCardPlayedEvent({...event,cardKind:"tavernSpell"}),false);
+  assert.equal(isPersistedPendingCardPlayedEvent({...event,cardKind:"tavernSpell",tribe:undefined}),true);
 });

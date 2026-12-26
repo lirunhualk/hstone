@@ -1,9 +1,9 @@
-import { S15_V146_ROSTER_VERSION } from "./s15-rotation-v146.ts";
+import { hasV146Rules } from "./s15-rotation-v146.ts";
 import type { MinionDefinition } from "./types.ts";
 
 /** S15 fixed build 260747: actual visible shop transfer, never a purchase. */
 export const S15_V145_ROSTER_VERSION="battlegrounds-36.0.3-247416-s15-mix-v145";
-export function hasV145Rules(version:unknown):boolean { return version===S15_V145_ROSTER_VERSION||version===S15_V146_ROSTER_VERSION; }
+export function hasV145Rules(version:unknown):boolean { return version===S15_V145_ROSTER_VERSION||hasV146Rules(version); }
 export const S15_DECOY_CONJURER_ID="s15-BG36_354";
 export const S15_V145_ADDITIONS=Object.freeze<readonly MinionDefinition[]>([
   {id:S15_DECOY_CONJURER_ID,cardId:"BG36_354",goldenCardId:"BG36_354_G",

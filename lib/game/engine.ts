@@ -1,4 +1,5 @@
-import { S15_V146_ROSTER_VERSION, S15_MAW_CASTER_ID } from "./s15-rotation-v146.ts";
+import { S15_REEF_EXPLORER_ID } from "./s15-rotation-v147.ts";
+import { hasV146Rules, S15_MAW_CASTER_ID } from "./s15-rotation-v146.ts";
 import { hasV145Rules, S15_DECOY_CONJURER_ID } from "./s15-rotation-v145.ts";
 import { hasV144MissionRules, hasV143Rules } from "./s15-rotation-v144.ts";
 import { S15_UNBOUND_TEMPEST_ID } from "./s15-rotation-v143.ts";
@@ -215,6 +216,7 @@ import type {
   ConsolationCoinSpellInstance,
   DiscoverDestination,
   DiscoverFilter,
+  DiscoverMinionBattlecry,
   DynamicWarbandEndOfTurnEffect,
   EndOfTurnEffect,
   GameAction,
@@ -7160,6 +7162,20 @@ function getRandomMinionMaximumTier(
     : effect.maximumTier;
 }
 
+/** Board, not hand or shop, controls minion types. All counts for each active
+ * tribe; dual-type bodies count for both. Typeless minions are not a type. */
+function uncontrolledActiveTribes(state:GameState,board:readonly MinionInstance[]):Tribe[]{
+  return state.activeTribes.filter(tribe=>tribe!=="neutral"&&tribe!=="all"&&
+    !board.some(c=>c.health>0&&minionHasTribe(c,tribe)));
+}
+function discoverAbilityMatches(state:GameState,board:readonly MinionInstance[],ability:DiscoverMinionBattlecry,definition:MinionDefinition):boolean{
+  if(ability.discoverUncontrolledTribes)return uncontrolledActiveTribes(state,board).some(tribe=>definitionHasTribe(definition,tribe));
+  return ability.tribe!==undefined&&definitionHasTribe(definition,ability.tribe);
+}
+function discoverUncontrolledTypeMatches(filter:DiscoverFilter,definition:MinionDefinition):boolean{
+  return filter.uncontrolledTribes===undefined||filter.uncontrolledTribes.some(tribe=>definitionHasTribe(definition,tribe));
+}
+
 function reserveDiscoverOptions(
   state: GameState,
   filter: DiscoverFilter,
@@ -7178,7 +7194,7 @@ function reserveDiscoverOptions(
             .length > 0) &&
         (filter.magnetic !== true || definition.magnetic !== undefined) &&
         (filter.tribe === undefined ||
-          definitionHasTribe(definition, filter.tribe)),
+          definitionHasTribe(definition, filter.tribe))&&discoverUncontrolledTypeMatches(filter,definition),
     );
     const options: BoardMinionInstance[] = [];
     while (candidates.length > 0 && options.length < 3) {
@@ -7233,8 +7249,8 @@ function reserveDiscoverOptions(
       return false;
     }
     return (
-      filter.tribe === undefined ||
-      definitionHasTribe(definition, filter.tribe)
+      (filter.tribe === undefined ||
+      definitionHasTribe(definition, filter.tribe))&&discoverUncontrolledTypeMatches(filter,definition)
     );
   });
   const options: BoardMinionInstance[] = [];
@@ -8444,8 +8460,15 @@ export interface AiMawCasterReceipt {
   sourceId:string;sourceGolden:boolean;victimId:string;victimDefinitionId:string;victimStats:number;
   discoveries:Array<{id:string;definitionId:string;tribe:Tribe;tribes:Tribe[];tier:MinionTier;retainedInHand:boolean}>;
 }
+/** Actual resolved Reef Discover, with public types/choices before selection. */
+export interface AiReefExplorerReceipt {
+  sourceId:string; missingTribes:Tribe[]; maximumTier:MinionTier;
+  options:Array<{id:string;definitionId:string;tribes:Tribe[];tier:MinionTier}>;
+  selectedId:string; retainedInHand:boolean;
+}
 type AiRecruitFlowTracker = {
   mawCasterSacrifices?:AiMawCasterReceipt[];
+  reefExplorerDiscoveries?:AiReefExplorerReceipt[];
   ossifierPulses?:AiOssifierPulse[];
   tempestPulses?:AiTempestPulse[];
   cheapPurchasePulses?:AiCheapPurchasePulse[];
@@ -22501,6 +22524,9 @@ function beginDiscoverInteraction(
     }
     return false;
   }
+  if(sourceDefinitionId===S15_REEF_EXPLORER_ID){
+    filter={maximumTier:player.tavernTier,uncontrolledTribes:uncontrolledActiveTribes(state,player.board)};
+  }
   const options = reserveDiscoverOptions(state, filter);
   for (const option of options) {
     reconcileWhereverMinion(
@@ -22576,6 +22602,14 @@ function beginDiscoverInteraction(
         );
         addCardToHand(state, player, selected,{aiResourceOrigin:"discover"});
         resolveTriples(state, player);
+        if(sourceDefinitionId===S15_REEF_EXPLORER_ID){
+          const tracker=aiRecruitFlowTrackers.get(state);
+          if(tracker?.player===player)(tracker.reefExplorerDiscoveries??=[]).push({
+            sourceId:sourceInstanceId,missingTribes:[...(filter.uncontrolledTribes??[])],
+            maximumTier:filter.maximumTier??player.tavernTier,
+            options:options.map(c=>({id:c.instanceId,definitionId:c.definitionId,tribes:[...c.tribes],tier:c.tier})),
+            selectedId:selected.instanceId,retainedInHand:player.hand.some(c=>c.instanceId===selected.instanceId)});
+        }
         if(sourceDefinitionId===S15_MAW_CASTER_ID){
           const tracker=aiRecruitFlowTrackers.get(state);
           if(tracker?.player===player)tracker.mawCasterSacrifices?.findLast(r=>r.sourceId===sourceInstanceId)?.discoveries.push({
@@ -22856,7 +22890,7 @@ function aiMawCasterSacrificeSafe(player:PlayerState,source:BoardMinionInstance,
     player.hand.length-(player.hand.includes(source)?1:0)<MAX_HAND_SIZE;
 }
 function resolveMawCasterSacrifice(state:GameState,player:PlayerState,source:BoardMinionInstance,target:BoardMinionInstance):boolean{
-  if(state.contentVersion!==S15_V146_ROSTER_VERSION||
+  if(!hasV146Rules(state.contentVersion)||
     !mawCasterCandidates(player.board,source.instanceId).includes(target)||
     !destroyRecruitMinion(state,player,target.instanceId))return false;
   const discoveries=source.golden?2:1;
@@ -22886,7 +22920,7 @@ function beginInteractiveBattlecry(
   const repetitions = battlecryTriggers * goldenRepetitions;
   if(ability.kind==="destroyUndeadAndDiscover"){
     const candidates=mawCasterCandidates(player.board,source.instanceId);
-    if(state.contentVersion!==S15_V146_ROSTER_VERSION||!candidates.length){
+    if(!hasV146Rules(state.contentVersion)||!candidates.length){
       observeRecruitBattlecryTriggered(player);return;
     }
     if(!player.isHuman){
@@ -22952,10 +22986,9 @@ function beginInteractiveBattlecry(
       state,
       player,
       source.instanceId,
-      {
-        maximumTier: player.tavernTier,
-        tribe: ability.tribe,
-      },
+      ability.discoverUncontrolledTribes
+        ?{maximumTier:player.tavernTier,uncontrolledTribes:uncontrolledActiveTribes(state,player.board)}
+        :{maximumTier:player.tavernTier,tribe:ability.tribe},
       repetitions,
       {
         kind: "hand",
@@ -23216,7 +23249,7 @@ function resolveTriggeredRecruitInteractiveBattlecry(
     component.golden && ability.goldenMode === "repeat" ? 2 : 1;
 
   if(ability.kind==="destroyUndeadAndDiscover"){
-    if(state.contentVersion!==S15_V146_ROSTER_VERSION||!player.board.includes(source)||source.health<=0)return;
+    if(!hasV146Rules(state.contentVersion)||!player.board.includes(source)||source.health<=0)return;
     const candidates=mawCasterCandidates(player.board,source.instanceId);
     if(!candidates.length)return;
     const target=candidates[randomIndex(state,candidates.length)];
@@ -23263,7 +23296,7 @@ function resolveTriggeredRecruitInteractiveBattlecry(
       const gained = drawMatchingFromPool(
         state,
         player.tavernTier,
-        (definition) => definitionHasTribe(definition, ability.tribe),
+        (definition) => discoverAbilityMatches(state,player.board,ability,definition),
       );
       if (!gained) {
         continue;
@@ -23430,7 +23463,7 @@ function resolvePendingInteraction(
       : 0;
     if(targetResolution?.kind==="destroyUndeadAndDiscover"){
       const source=nextPlayer.board.find(c=>c.instanceId===pending.sourceInstanceId);
-      if(next.contentVersion!==S15_V146_ROSTER_VERSION||source?.definitionId!==S15_MAW_CASTER_ID||
+      if(!hasV146Rules(next.contentVersion)||source?.definitionId!==S15_MAW_CASTER_ID||
         nextPlayer.pendingCardPlayed?.sourceInstanceId!==source.instanceId||
         !pending.battlecry||completedBattlecryTriggers!==1||pending.repetitions!==(source.golden?2:1)||
         pending.attack!==0||pending.health!==0)return state;
@@ -36045,7 +36078,7 @@ function resolveTriggeredCombatInteractiveBattlecry(
   if (ability.kind === "discoverMinion" || ability.kind==="destroyUndeadAndDiscover") {
     const sacrifice=ability.kind==="destroyUndeadAndDiscover";
     if(sacrifice){
-      if(context.state.contentVersion!==S15_V146_ROSTER_VERSION||source.health<=0||!board.includes(source))return;
+      if(!hasV146Rules(context.state.contentVersion)||source.health<=0||!board.includes(source))return;
       const candidates=mawCasterCandidates(board,source.instanceId);
       if(!candidates.length)return;
       const target=candidates[randomIndex(context.state,candidates.length)];
@@ -36092,7 +36125,7 @@ function resolveTriggeredCombatInteractiveBattlecry(
       const gained = drawMatchingFromPool(
         context.state,
         owner.tavernTier,
-        (definition) => definitionHasTribe(definition, sacrifice?"undead":ability.tribe),
+        (definition) => sacrifice?definitionHasTribe(definition,"undead"):discoverAbilityMatches(context.state,board,ability,definition),
       );
       if (!gained) {
         pushBattleEvent(context.events, {
@@ -43826,6 +43859,7 @@ export interface AiRecruitFlowSnapshot {
 }
 export interface AiRecruitFlowRow {
   mawCasterSacrifices?:AiMawCasterReceipt[];
+  reefExplorerDiscoveries?:AiReefExplorerReceipt[];
   seat:PlayerId; profile:ReturnType<typeof getAiStrategyProfile>["id"]; round:number;
   before:AiRecruitFlowSnapshot; afterActions:AiRecruitFlowSnapshot; afterEndTurn:AiRecruitFlowSnapshot;
   goldSpend:AiRecruitGoldTotals;
@@ -43917,7 +43951,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         const afterEndTurn=flowSnapshot(player);
         if(!stop)throw new Error("real recruit stop absent");
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
-          goldSpend:{...tracked.gold},...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
+          goldSpend:{...tracked.gold},...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,
           ...(trackCheapPurchasePulses?{cheapPurchasePulses:tracked.cheapPurchasePulses}:{}),...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),

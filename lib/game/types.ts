@@ -656,16 +656,19 @@ export interface TargetedBuffBattlecry {
   goldenMode: "repeat";
 }
 
-export interface DiscoverMinionBattlecry {
+export type DiscoverMinionBattlecry = {
   kind: "discoverMinion";
-  tribe: Tribe;
   requiresOtherTribe?: Tribe;
   /** Resolve this after the chosen card enters hand and Triples are checked. */
   damageHeroByDiscoveredTier?: true;
   /** Still present choices when the hand is full; the chosen card is burned. */
   allowHandOverflow?: true;
   goldenMode: "repeat";
-}
+} & (
+  | { tribe: Tribe; discoverUncontrolledTribes?: never }
+  /** Discover from actual active types absent from the current living warband. */
+  | { tribe?: never; discoverUncontrolledTribes: true }
+);
 
 export interface DiscoverTavernSpellBattlecry {
   kind: "discoverTavernSpell";
@@ -2332,6 +2335,8 @@ export interface DiscoverFilter {
   exactTier?: MinionTier;
   maximumTier?: MinionTier;
   tribe?: Tribe;
+  /** Only options representing at least one of these active non-controlled types. */
+  uncontrolledTribes?: readonly Tribe[];
   /** Restricts offers to minions with the printed Magnetic keyword. */
   magnetic?: boolean;
   ability?: "battlecry" | "deathrattle";

@@ -1,3 +1,4 @@
+import { S15_V147_ROSTER_VERSION, S15_REEF_EXPLORER_ID } from "../lib/game/s15-rotation-v147.ts";
 import {S15_V146_ROSTER_VERSION,S15_MAW_CASTER_ID} from "../lib/game/s15-rotation-v146.ts";
 import {S15_V145_ROSTER_VERSION,S15_DECOY_CONJURER_ID} from "../lib/game/s15-rotation-v145.ts";
 import {S15_V144_ROSTER_VERSION} from "../lib/game/s15-rotation-v144.ts";
@@ -625,7 +626,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V146_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V147_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -9507,4 +9508,129 @@ test("v146 AI protects a weak-bodied recurring Tavern-spell Undead engine, not o
   assert.equal(rows.find(r=>r.seat==="player-1")?.mawCasterSacrifices,undefined);
   assert.ok(next.players[1].board.some(c=>c.instanceId===weaver.instanceId));
   assert.ok(next.players[1].hand.some(c=>c.definitionId===S15_MAW_CASTER_ID));
+});
+
+/** Real five-tribe seed, ordinary source bought through the actual shop. The
+ * dual-type minion controls both Naga and Beast; a Murloc in hand is not controlled. */
+function reefFixture(copies=1,brann=false):GameState{
+  let s=createGame(0x54a00,undefined,FROSTLAMP_SEASON_ID,S15_V147_ROSTER_VERSION);
+  assert.deepEqual(s.activeTribes,["beast","mech","murloc","dragon","naga"]);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,"BG27_004");s=engineerAdd(s,"BG34_630");
+  if(brann)s=engineerAdd(s,"BG_LOE_077");
+  s=buyCopies(s,"BG32_330");
+  s=buyCopies(s,S15_REEF_EXPLORER_ID,copies);
+  for(const id of ["BG26_146","BG29_611","BG32_330","BG33_140","BG34_630","BG34_921","BG35_801"])s.pool[id]=3;
+  s.players[0].tavernTier=4;
+  return s;
+}
+function reefChoose(s:GameState,id:string):GameState{
+  const menu=s.pendingInteraction;assert.ok(menu?.kind==="discover");
+  return gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:menu.interactionId,optionInstanceId:id});
+}
+function reefResolve(s:GameState):GameState{
+  while(s.pendingInteraction?.kind==="discover")s=reefChoose(s,s.pendingInteraction.options[0].instanceId);
+  return s;
+}
+test("v147 verifies Reef Explorer ordinary and Golden data, new live pool, old v146 save isolation",()=>{
+  const d=getMinionDefinition(S15_REEF_EXPLORER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.tier,d.attack,d.health,d.tribes,d.interactiveBattlecry],
+    ["BG23_016","BG23_016_G",4,3,3,[],{kind:"discoverMinion",discoverUncontrolledTribes:true,goldenMode:"repeat"}]);
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x54a00,undefined,season,S15_V146_ROSTER_VERSION),now=createGame(0x54a00,undefined,season,S15_V147_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_REEF_EXPLORER_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.ok(restoreSave(old));assert.ok(restoreSave(now));old.pool[S15_REEF_EXPLORER_ID]=1;
+    assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+test("v147 native Reef discovery recognizes dual types, not hand cards, excludes neutral and controlled types, saves choices",()=>{
+  let s=reefFixture();const poolBefore={...s.pool};const priorBattlecries=s.players[0].battlecriesTriggered??0;
+  s=restoreSave(playMinion(s,S15_REEF_EXPLORER_ID));
+  const menu=s.pendingInteraction;assert.ok(menu?.kind==="discover");assert.deepEqual(menu.filter,{maximumTier:4,uncontrolledTribes:["mech","murloc"]});
+  assert.equal(menu.options.length,3);assert.equal(new Set(menu.options.map(c=>c.definitionId)).size,3);
+  assert.ok(menu.options.every(c=>c.tier<=4&&c.tribes.some(t=>t==="mech"||t==="murloc")));
+  const bad=structuredClone(s);if(bad.pendingInteraction?.kind==="discover")bad.pendingInteraction.filter.uncontrolledTribes=["beast"];
+  assert.equal(normalizePersistedGameState(bad),null);
+  assert.equal(reefChoose(s,"invalid"),s);
+  const chosen=menu.options[0];s=restoreSave(reefChoose(s,chosen.instanceId));
+  assert.equal(s.pendingInteraction,null);assert.ok(s.players[0].hand.some(c=>c.instanceId===chosen.instanceId));
+  assert.equal((s.players[0].battlecriesTriggered??0)-priorBattlecries,1);
+  for(const id of ["BG26_146","BG29_611","BG32_330","BG33_140","BG34_630","BG34_921","BG35_801"])
+    assert.equal(s.pool[id],poolBefore[id]-Number(id===chosen.definitionId),id);
+});
+test("v147 Golden and Brann use four sequential actual discoveries, with future choice only after prior selection",()=>{
+  let s=reefFixture(3,true);s.players[0].hand=s.players[0].hand.filter(c=>c.definitionId===S15_REEF_EXPLORER_ID);
+  const before=s.players[0].battlecriesTriggered??0;s=restoreSave(playMinion(s,S15_REEF_EXPLORER_ID));
+  const chosenIds=new Set<string>();let count=0;
+  while(s.pendingInteraction?.kind==="discover"){
+    const m=s.pendingInteraction;assert.deepEqual(m.filter.uncontrolledTribes,["mech","murloc"]);
+    assert.equal(m.remainingDiscoveries,4-count);assert.ok(m.options.every(c=>c.tribes.some(t=>t==="mech"||t==="murloc")));
+    chosenIds.add(m.options[0].instanceId);s=restoreSave(reefChoose(s,m.options[0].instanceId));count++;
+    assert.ok(count<=4);
+  }
+  assert.equal(count,4);assert.equal(chosenIds.size,4);assert.equal((s.players[0].battlecriesTriggered??0)-before,2);
+});
+test("v147 All controls all five active types: no Reef Discover, no RNG or pool consumption",()=>{
+  let s=reefFixture();s=engineerAdd(s,"BG32_111");s=buyCopies(s,S15_REEF_EXPLORER_ID);s.pool.BG26_146=3;
+  const rng=s.rngState,pool=structuredClone(s.pool);s=playMinion(s,S15_REEF_EXPLORER_ID);
+  assert.equal(s.pendingInteraction,null);assert.deepEqual(s.pool,pool);assert.equal(s.rngState,rng);
+});
+test("v147 Golden Reef with one remaining hand slot completes the choice and never overfills",()=>{
+  let s=reefFixture(3,false);const p=s.players[0];p.hand=p.hand.filter(c=>c.definitionId===S15_REEF_EXPLORER_ID);
+  // Golden play frees one slot; the Triple Reward fills it. Leave one slot for Discover.
+  while(p.hand.length<9)p.hand.push({kind:"bloodGem",instanceId:"reef-capacity-"+p.hand.length,definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"});
+  s=playMinion(s,S15_REEF_EXPLORER_ID);assert.ok(s.pendingInteraction?.kind==="discover");s=reefResolve(s);
+  assert.equal(s.players[0].hand.length,10);assert.equal(s.pendingInteraction,null);
+});
+test("v147 AI plays an actual Reef Explorer and discovers a legal current missing type",()=>{
+  let s=reefFixture();const p=s.players[0];p.hand=p.hand.filter(c=>c.definitionId===S15_REEF_EXPLORER_ID);
+  const held=p.hand;s=bankerAllBots(s);const bot=s.players[1];
+  bot.hand=held;bot.gold=0;bot.shop=[];bot.spellShop=null;bot.additionalSpellShop=[];bot.freeRefreshes=0;
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(s));
+  const row=rows.find(r=>r.seat==="player-1");assert.ok(row);
+  const actual=row.reefExplorerDiscoveries;assert.ok(actual);assert.equal(actual.length,1);
+  const receipt=actual[0];assert.deepEqual(receipt.missingTribes,["mech","murloc"]);
+  assert.ok(receipt.options.every(c=>c.tribes.some(t=>receipt.missingTribes.includes(t))));
+  assert.ok(receipt.options.some(c=>c.id===receipt.selectedId));
+  assert.ok(next.players[1].board.some(c=>c.definitionId===S15_REEF_EXPLORER_ID));
+  assert.ok([...next.players[1].board,...next.players[1].hand].some(c=>c.instanceId===receipt.selectedId));
+});
+test("v147 native triggered recruit Reef uses the currently living warband and awards real eligible pool copies",()=>{
+  let s=reefFixture();s=reefResolve(playMinion(s,S15_REEF_EXPLORER_ID));
+  s=engineerAdd(s,S15_EFFICIENT_ENGINEER_ID);s=engineerAdd(s,"s15-BG22_403");
+  const p=s.players[0],source=host136(s,S15_REEF_EXPLORER_ID),eng=host136(s,S15_EFFICIENT_ENGINEER_ID),me=host136(s,"s15-BG22_403");
+  p.board=[eng,me,source];p.hand=[];p.gold=10;
+  // Dragon + Murloc controlled, only one available Beast in an absent type.
+  s.pool["BG26_800"]=0;s.pool["s15-BG26_800"]=3;s.pool["BG34_630"]=3;s.pool["BG32_330"]=3;
+  const before=s.pool["s15-BG26_800"];
+  s=gameReducer(s,{type:"ACTIVATE_MINION",sourceInstanceId:eng.instanceId,targetInstanceId:me.instanceId});
+  assert.equal(s.pendingInteraction,null);assert.equal(s.players[0].hand.length,1);
+  assert.equal(s.players[0].hand[0].definitionId,"s15-BG26_800");assert.equal(s.pool["s15-BG26_800"],before-1);
+});
+test("v147 Rylak combat copies discover based on living combat types, not dead Beast or persistent hand",()=>{
+  let s=reefFixture();s=reefResolve(playMinion(s,S15_REEF_EXPLORER_ID));
+  s=engineerAdd(s,"BG26_801");s=engineerAdd(s,"BG35_801");
+  const p=s.players[0],enemy=s.players[1],reef=host136(s,S15_REEF_EXPLORER_ID),rylak=host136(s,"BG26_801"),dragon=host136(s,"BG34_630");
+  enemy.board=[host136(s,"BG35_801")];p.board=[rylak,reef,dragon];p.hand=[];
+  rylak.attack=0;rylak.health=1;reef.attack=0;reef.health=100;dragon.attack=0;dragon.health=100;
+  // The only available missing type is Beast, which dies before the copied battlecry.
+  s.pool["s15-BG26_800"]=3;s.pool["BG34_630"]=3;
+  prepareTravelFight(s,5,100);s=gameReducer(s,{type:"END_TURN"});
+  const gains=s.lastBattle?.events.filter(e=>e.type==="cardGain"&&e.actorInstanceId===reef.instanceId&&e.cardGainResult==="added")??[];
+  assert.equal(gains.length,1);assert.equal(gains[0].minion?.definitionId,"s15-BG26_800");
+  assert.ok(s.players[0].board.some(c=>c.instanceId===rylak.instanceId));
+});
+test("v147 inherited v146 Maw Caster remains a legal single-sacrifice menu in new saved rotation",()=>{
+  let s=eligibleRotationState(S15_MAW_CASTER_ID,S15_V147_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,GARGOYLE141);const victim=host136(s,GARGOYLE141);
+  s=buyCopies(s,S15_MAW_CASTER_ID);s.pool[GARGOYLE141]=3;
+  s=restoreSave(playMinion(s,S15_MAW_CASTER_ID));assert.ok(s.pendingInteraction?.kind==="target");
+  s=choose136(s,victim.instanceId);
+  assert.ok(!s.players[0].board.some(c=>c.instanceId===victim.instanceId));
+  assert.ok(s.pendingInteraction?.kind==="discover");s=reefResolve(s);assert.equal(s.pendingInteraction,null);
 });

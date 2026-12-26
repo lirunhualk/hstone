@@ -28,6 +28,22 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null;
 }
 
+/** Pending printed Battlecry/Discover menus must survive save restore even
+ * when the just-played source is typeless (neutral is not a minion type). */
+export function isPersistedPendingCardPlayedEvent(value:unknown):boolean{
+  const isTribe=(v:unknown):v is Tribe=>typeof v==="string"&&Object.hasOwn(TRIBE_NAMES,v);
+  const isTier=(v:unknown)=>typeof v==="number"&&Number.isInteger(v)&&v>=1&&v<=6;
+  if(!isRecord(value)||typeof value.sourceInstanceId!=="string"||
+    (value.cardKind!=="minion"&&value.cardKind!=="tavernSpell"&&value.cardKind!=="other")||
+    !Array.isArray(value.tribes)||!value.tribes.every(isTribe))return false;
+  if(value.cardKind==="minion"){
+    return isTier(value.tier)&&isTribe(value.tribe)&&
+      (value.tribes.length>0||value.tribe==="neutral");
+  }
+  if(value.cardKind==="tavernSpell")return isTier(value.tier)&&value.tribe===undefined&&value.tribes.length===0;
+  return value.tier===undefined&&value.tribe===undefined&&value.tribes.length===0;
+}
+
 export function isPersistedActiveTribes(
   value: unknown,
   lobbySystemsEnabled: unknown,
@@ -135,6 +151,7 @@ export function persistedGalakrondDiscoverMatchesPlayer(
     filter.exactTier === exactTier &&
     filter.maximumTier === undefined &&
     filter.tribe === undefined &&
+    filter.uncontrolledTribes === undefined &&
     filter.magnetic === undefined &&
     filter.ability === undefined &&
     filter.requiresMinionType === undefined &&

@@ -84,6 +84,7 @@ import {
 } from "../lib/game/engine";
 import {
   isPersistedActiveTribes,
+  isPersistedPendingCardPlayedEvent,
   isPersistedSecretChoiceInteraction,
   persistedGalakrondDiscoverMatchesPlayer,
   persistedSecretChoiceMatchesPlayer,
@@ -928,39 +929,6 @@ function isMinionTier(value: unknown): boolean {
   return isTavernTier(value) || value === 7;
 }
 
-function isPendingCardPlayedEvent(value: unknown): boolean {
-  if (
-    !isRecord(value) ||
-    typeof value.sourceInstanceId !== "string" ||
-    (value.cardKind !== "minion" &&
-      value.cardKind !== "tavernSpell" &&
-      value.cardKind !== "other") ||
-    !Array.isArray(value.tribes) ||
-    !value.tribes.every(isTribe)
-  ) {
-    return false;
-  }
-  if (value.cardKind === "minion") {
-    return (
-      isTavernTier(value.tier) &&
-      isTribe(value.tribe) &&
-      value.tribes.length > 0
-    );
-  }
-  if (value.cardKind === "tavernSpell") {
-    return (
-      isTavernTier(value.tier) &&
-      value.tribe === undefined &&
-      value.tribes.length === 0
-    );
-  }
-  return (
-    value.tier === undefined &&
-    value.tribe === undefined &&
-    value.tribes.length === 0
-  );
-}
-
 function isTavernSpellPool(
   value: unknown,
   season: GameState["season"],
@@ -1457,6 +1425,10 @@ function isPendingInteraction(
     (value.filter.maximumTier === undefined ||
       isTavernTier(value.filter.maximumTier)) &&
     (value.filter.tribe === undefined || isTribe(value.filter.tribe)) &&
+    (value.filter.uncontrolledTribes === undefined ||
+      (Array.isArray(value.filter.uncontrolledTribes) &&
+        value.filter.uncontrolledTribes.every(t=>isTribe(t)&&t!=="neutral"&&t!=="all") &&
+        new Set(value.filter.uncontrolledTribes).size===value.filter.uncontrolledTribes.length)) &&
     (value.filter.ability === undefined ||
       value.filter.ability === "battlecry" ||
       value.filter.ability === "deathrattle") &&
@@ -2107,7 +2079,7 @@ function isGameState(value: unknown): value is GameState {
         Number.isInteger(player.pendingTickatusTagPrizes) &&
         player.pendingTickatusTagPrizes >= 0 &&
         (player.pendingCardPlayed === null ||
-          isPendingCardPlayedEvent(player.pendingCardPlayed)) &&
+          isPersistedPendingCardPlayedEvent(player.pendingCardPlayed)) &&
         (player.lastTavernSpellDefinitionId === null ||
           (typeof player.lastTavernSpellDefinitionId === "string" &&
             TAVERN_SPELL_DEFINITION_IDS.has(
@@ -6621,6 +6593,8 @@ export default function GameClient() {
       : discoverInteraction.sourceDefinitionId ===
           "greater-trinket-bg32-magicitem-362t"
         ? "旅店老板的炉火 · 发现两张等级6的随从牌"
+      : discoverInteraction.filter.uncontrolledTribes !== undefined
+        ? "海礁探险者 · 发现尚未控制类型的随从"
       : discoverInteraction.filter.ability === "deathrattle"
         ? "预订遗体 · 发现一张亡语随从牌"
       : discoverInteraction.filter.ability === "battlecry"
@@ -6637,7 +6611,9 @@ export default function GameClient() {
         : "发现一个随从"
     : "";
   const discoverCopy = discoverInteraction
-    ? discoverInteraction.destination.kind === "replaceShop"
+    ? discoverInteraction.filter.uncontrolledTribes !== undefined
+      ? `未控制的类型：${discoverInteraction.filter.uncontrolledTribes.map(tribe=>TRIBE_NAMES[tribe]).join("、")}。选择一张加入手牌；其他候选回到共享随从池。`
+      : discoverInteraction.destination.kind === "replaceShop"
       ? "选择后，所选随从会替换酒馆中的目标；原目标和另外两张候选会回到共享随从池。"
       : discoverInteraction.destination.kind === "transform"
       ? "选择后，目标会变形为所选随从；原随从和另外两张候选会回到共享随从池。"

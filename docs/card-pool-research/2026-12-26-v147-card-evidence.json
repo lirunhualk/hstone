@@ -1,0 +1,175 @@
+{
+  "enUS": {
+    "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "attack": 3,
+        "battlegroundsPremiumDbfId": 80772,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 80754,
+        "health": 3,
+        "id": "BG23_016",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "name": "Reef Explorer",
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "<b><b>Battlecry:</b> Discover</b> a minion of a type you don't control.",
+        "type": "MINION"
+      },
+      {
+        "attack": 6,
+        "battlegroundsNormalDbfId": 80754,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 80772,
+        "health": 6,
+        "id": "BG23_016_G",
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "name": "Reef Explorer",
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "<b>Battlecry: Discover</b> 2 minions of a type you don't control.",
+        "type": "MINION"
+      }
+    ],
+    "latestEtagMatchesFixed": true,
+    "etag": "53d7d00b5c2cdfa1c0aa42debe4d4478-2"
+  },
+  "zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "attack": 3,
+        "battlegroundsPremiumDbfId": 80772,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 80754,
+        "health": 3,
+        "id": "BG23_016",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "name": "海礁探险者",
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "<b><b>战吼：</b>发现</b>你尚未控制的一个类型的一张随从牌。",
+        "type": "MINION"
+      },
+      {
+        "attack": 6,
+        "battlegroundsNormalDbfId": 80754,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 80772,
+        "health": 6,
+        "id": "BG23_016_G",
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "name": "海礁探险者",
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "<b>战吼：发现</b>你尚未控制的一个类型的2张随从牌。",
+        "type": "MINION"
+      }
+    ],
+    "latestEtagMatchesFixed": true,
+    "etag": "2030b4fa8e3869450949ce9caf76f1eb-2"
+  },
+  "hsdata": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "entities": [
+      {
+        "entity": {
+          "CardID": "BG23_016",
+          "ID": "80754",
+          "version": "2"
+        },
+        "tags": {
+          "HEALTH": "3",
+          "ATK": "3",
+          "CARD_SET": "1453",
+          "CLASS": "12",
+          "CARDTYPE": "4",
+          "BATTLECRY": "1",
+          "USE_DISCOVER_VISUALS": "1",
+          "BACON_TRIPLE_UPGRADE_MINION_ID": "80772",
+          "TECH_LEVEL": "4",
+          "IS_BACON_POOL_MINION": "1"
+        }
+      },
+      {
+        "entity": {
+          "CardID": "BG23_016_G",
+          "ID": "80772",
+          "version": "2"
+        },
+        "tags": {
+          "PREMIUM": "1",
+          "HEALTH": "6",
+          "ATK": "6",
+          "CARD_SET": "1453",
+          "CLASS": "12",
+          "CARDTYPE": "4",
+          "BATTLECRY": "1",
+          "USE_DISCOVER_VISUALS": "1",
+          "TECH_LEVEL": "4",
+          "BACON_TRIPLED_BASE_MINION_ID": "80754"
+        }
+      }
+    ]
+  },
+  "official": {
+    "url": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+    "verified": "Returning minions: Reef Explorer",
+    "latestPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+    "effective": "2026-12-01; retained in fixed build 260747, December 18 balance patch"
+  },
+  "art": [
+    {
+      "cardId": "BG23_016",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG23_016.webp",
+      "httpStatus": 200,
+      "dimensions": [
+        256,
+        256
+      ],
+      "format": "WEBP",
+      "sha256": "1b8400bc553100f7df39473fb1a574826018ec0192fa566d63734ff6cc595310"
+    },
+    {
+      "cardId": "BG23_016_G",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG23_016_G.webp",
+      "httpStatus": 200,
+      "dimensions": [
+        256,
+        256
+      ],
+      "format": "WEBP",
+      "sha256": "1b8400bc553100f7df39473fb1a574826018ec0192fa566d63734ff6cc595310"
+    }
+  ],
+  "scope": "Only original and golden ordinary solo flagged copy; official return and version-pinned data agree. No other card or server availability inferred; no binaries stored."
+}

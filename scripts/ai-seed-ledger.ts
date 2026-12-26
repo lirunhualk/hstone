@@ -2781,6 +2781,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102780032,
       retirementReason: "same-pool-native-conditional-shield-targeted-venomous-diagnostic-not-ai-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v147-102790001-reef-explorer-native-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102790001,
+      endSeed: 102790032,
+      retirementReason: "native-reef-explorer-discovery-legal-type-smoke-not-ai-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v146-102791001-reef-explorer-retained-compat-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102791001,
+      endSeed: 102791008,
+      retirementReason: "v147-exact-prior-v146-compatibility",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,4 +1,5 @@
-import { S15_V146_ROSTER_VERSION, S15_MAW_CASTER_ID } from "./s15-rotation-v146.ts";
+import { S15_REEF_EXPLORER_ID, S15_V147_ROSTER_VERSION } from "./s15-rotation-v147.ts";
+import { hasV146Rules, S15_MAW_CASTER_ID } from "./s15-rotation-v146.ts";
 import { hasV145Rules, S15_DECOY_CONJURER_ID } from "./s15-rotation-v145.ts";
 import { hasV143Rules } from "./s15-rotation-v144.ts";
 import { S15_UNBOUND_TEMPEST_ID } from "./s15-rotation-v143.ts";
@@ -2717,6 +2718,39 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   // Fixed printed targeted spell Battlecries reuse the historical spell-target
   // observation wire kind, but the source is not a taught-spell minion.
   const pending=value.pendingInteraction;
+  // The new Discover criterion is source-bound and cannot be injected into
+  // other menus or archived versions. Check the current controlled types.
+  if(isRecord(pending)&&(pending.sourceDefinitionId===S15_REEF_EXPLORER_ID||
+    (isRecord(pending.filter)&&pending.filter.uncontrolledTribes!==undefined))){
+    if(value.contentVersion!==S15_V147_ROSTER_VERSION||pending.kind!=="discover"||
+      pending.sourceDefinitionId!==S15_REEF_EXPLORER_ID||!isRecord(pending.filter)||
+      !Array.isArray(value.activeTribes)||!Array.isArray(value.players))return false;
+    const owner=value.players.find(p=>isRecord(p)&&p.id===pending.playerId);
+    if(!isRecord(owner)||!Array.isArray(owner.board)||!isRecord(owner.pendingCardPlayed)||
+      owner.pendingCardPlayed.sourceInstanceId!==pending.sourceInstanceId||
+      !owner.board.some(c=>isRecord(c)&&c.instanceId===pending.sourceInstanceId&&c.definitionId===S15_REEF_EXPLORER_ID)||
+      pending.battlecry!==true||!isRecord(pending.destination)||pending.destination.kind!=="hand"||
+      pending.filter.maximumTier!==owner.tavernTier||Object.keys(pending.filter).some(k=>k!=="maximumTier"&&k!=="uncontrolledTribes")||
+      !Array.isArray(pending.filter.uncontrolledTribes)||!Array.isArray(pending.options)||
+      pending.options.length<1||pending.options.length>3||
+      new Set(pending.options.map(c=>isRecord(c)?c.definitionId:null)).size!==pending.options.length||
+      new Set(pending.options.map(c=>isRecord(c)?c.instanceId:null)).size!==pending.options.length)return false;
+    const claims=(card:unknown,tribe:unknown)=>isRecord(card)&&Array.isArray(card.tribes)&&
+      (card.tribes.includes("all")||card.tribes.includes(tribe));
+    const board=owner.board;
+    const expected=value.activeTribes.filter(t=>t!=="neutral"&&t!=="all"&&
+      !board.some(c=>isRecord(c)&&typeof c.health==="number"&&c.health>0&&claims(c,t)));
+    if(JSON.stringify(pending.filter.uncontrolledTribes)!==JSON.stringify(expected)||
+      pending.options.some(c=>{
+        if(!isRecord(c)||typeof c.definitionId!=="string"||!isRecord(pool)||!Object.hasOwn(pool,c.definitionId)||
+          c.kind!=="minion"||c.golden!==false||c.poolCopies!==1||typeof owner.tavernTier!=="number")return true;
+        try{
+          const d=getMinionDefinition(c.definitionId),tribes=d.tribes??(d.tribe==="neutral"?[]:[d.tribe]);
+          return d.tier!==c.tier||d.tier>owner.tavernTier||!expected.some(t=>tribes.includes("all")||tribes.includes(t as Tribe))||
+            JSON.stringify(tribes)!==JSON.stringify(c.tribes);
+        }catch{return true;}
+      }))return false;
+  }
   if(isRecord(pending)&&pending.kind==="target"&&isRecord(pending.resolution)&&
       pending.resolution.kind==="castTaughtTavernSpell"&&Array.isArray(value.players)){
     const owner=value.players.find(p=>isRecord(p)&&p.id===pending.playerId);
@@ -2737,7 +2771,7 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
     }
   }
   if(isRecord(pending)&&pending.kind==="target"&&isRecord(pending.resolution)&&pending.resolution.kind==="destroyUndeadAndDiscover"){
-    if(value.contentVersion!==S15_V146_ROSTER_VERSION||!Array.isArray(value.players))return false;
+    if(!hasV146Rules(value.contentVersion)||!Array.isArray(value.players))return false;
     const owner=value.players.find(p=>isRecord(p)&&p.id===pending.playerId);
     if(!isRecord(owner)||!Array.isArray(owner.board)||!isRecord(owner.pendingCardPlayed))return false;
     const source=owner.board.find(c=>isRecord(c)&&c.instanceId===pending.sourceInstanceId);

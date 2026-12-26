@@ -1,0 +1,495 @@
+{
+  "protocol": "v147-reef-explorer-native-smoke-v1",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v147",
+    "poolHash": "be0c8a72cc0ad7a8a9d8eec93f47ad6f0816f6aba76fbdb490e271c0e3f1d416",
+    "initialHealth": 40
+  },
+  "range": {
+    "startSeed": 102790001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102791001,
+    "seeds": 8
+  },
+  "completed": 32,
+  "phases": 1130,
+  "scopeSeatTurns": 3173,
+  "total": {
+    "purchases": 4,
+    "discoveries": 5,
+    "lateDiscoveries": 5,
+    "retainedInHand": 5,
+    "bodyInCombat": 2
+  },
+  "profiles": {
+    "balanced": {
+      "purchases": 0,
+      "discoveries": 0,
+      "lateDiscoveries": 0,
+      "retainedInHand": 0,
+      "bodyInCombat": 0
+    },
+    "magnetic": {
+      "purchases": 0,
+      "discoveries": 0,
+      "lateDiscoveries": 0,
+      "retainedInHand": 0,
+      "bodyInCombat": 0
+    },
+    "tempo": {
+      "purchases": 2,
+      "discoveries": 2,
+      "lateDiscoveries": 2,
+      "retainedInHand": 2,
+      "bodyInCombat": 1
+    },
+    "triple": {
+      "purchases": 0,
+      "discoveries": 0,
+      "lateDiscoveries": 0,
+      "retainedInHand": 0,
+      "bodyInCombat": 0
+    },
+    "powerLevel": {
+      "purchases": 0,
+      "discoveries": 1,
+      "lateDiscoveries": 1,
+      "retainedInHand": 1,
+      "bodyInCombat": 1
+    },
+    "economy": {
+      "purchases": 0,
+      "discoveries": 0,
+      "lateDiscoveries": 0,
+      "retainedInHand": 0,
+      "bodyInCombat": 0
+    },
+    "deathrattle": {
+      "purchases": 2,
+      "discoveries": 2,
+      "lateDiscoveries": 2,
+      "retainedInHand": 2,
+      "bodyInCombat": 0
+    }
+  },
+  "activeGames": 4,
+  "activeWindows": 5,
+  "trajectories": [
+    {
+      "seed": 102790001,
+      "phases": 48,
+      "sha256": "8b3ba5069fbbbba54ccd99a26a89bc3a0eadefe7e3e9a8522953b3c12e0e2e77"
+    },
+    {
+      "seed": 102790002,
+      "phases": 36,
+      "sha256": "962173efbf336b10ea2df99c2febe7d304671e78e5606f9a99dd50525e53d552"
+    },
+    {
+      "seed": 102790003,
+      "phases": 30,
+      "sha256": "9aa2b369711d3575d6e3f6981b9f127a04142a3ccc72f2e352959f7ade59935e"
+    },
+    {
+      "seed": 102790004,
+      "phases": 36,
+      "sha256": "19cb11db310c7a5d093abda84e0485b3252053532f4686ece56df9c0d2fd39f9"
+    },
+    {
+      "seed": 102790005,
+      "phases": 34,
+      "sha256": "fb4a9e9bbd72e7300d37ff66d091a3e818e99284f49b3f3929211bd38fe82410"
+    },
+    {
+      "seed": 102790006,
+      "phases": 32,
+      "sha256": "a144b2e7c34274285fd06eea24fe452f73d995037b6e6e4dae83773c34743559"
+    },
+    {
+      "seed": 102790007,
+      "phases": 36,
+      "sha256": "b05f59ec8af0f52e2985dc67a97cf9858d1b5c536c07c88901da6b481515dba8"
+    },
+    {
+      "seed": 102790008,
+      "phases": 32,
+      "sha256": "36f8928208d7e9f52fb8cb8891f5e46169fcd2a93730da8710c76b45c8728841"
+    },
+    {
+      "seed": 102790009,
+      "phases": 36,
+      "sha256": "bc082ec9e833ccaa9324d970b198be867218a3c099e625cf793465972b54200a"
+    },
+    {
+      "seed": 102790010,
+      "phases": 36,
+      "sha256": "57ebc9cb4f61124c253d133d905020ada91ae18c3385511f76055d1b3032c4fa"
+    },
+    {
+      "seed": 102790011,
+      "phases": 44,
+      "sha256": "c3a17e5159633532250b5aae676748081384c150dbd8e33ff089312eb5e18e5e"
+    },
+    {
+      "seed": 102790012,
+      "phases": 36,
+      "sha256": "822ea3c289a6c2d9868de58db4a0c5f9e6f231ab6ef212e5fb6bb5fe4d1acf82"
+    },
+    {
+      "seed": 102790013,
+      "phases": 42,
+      "sha256": "6e20ee205d7279c3b22809ac681bf733b18d329e8c3ad00d7729c84d04a00d2d"
+    },
+    {
+      "seed": 102790014,
+      "phases": 42,
+      "sha256": "925f0b7be068cd6ea21bbe3c8e0efd3dc3646c62c4f1faf1b5516857af0a12a7"
+    },
+    {
+      "seed": 102790015,
+      "phases": 38,
+      "sha256": "f2328c18184bfa8d8245d870c025bd3e16ed5adfeaa6bf083939c214775afae1"
+    },
+    {
+      "seed": 102790016,
+      "phases": 32,
+      "sha256": "50242c2ea30d852c806a0e19837314390a58acb0a90d570d9afbdc1a91967f0f"
+    },
+    {
+      "seed": 102790017,
+      "phases": 32,
+      "sha256": "efec0e40691bde4bcae627ddf67120ee6186bb44af45c255f85d9a3cf92ca13e"
+    },
+    {
+      "seed": 102790018,
+      "phases": 34,
+      "sha256": "808fd7fe56283046abf2de17b72f69beeb5ee9d556bf544a039761203d59fee2"
+    },
+    {
+      "seed": 102790019,
+      "phases": 32,
+      "sha256": "252728fa86ea6da895765c814f6cd0284b00c7a3b365cc3a2b8bad5f46c21a26"
+    },
+    {
+      "seed": 102790020,
+      "phases": 30,
+      "sha256": "1930a0fe1aca893021c471b8aa0a083321e21e834ef74b14d8bd695d6320d6dd"
+    },
+    {
+      "seed": 102790021,
+      "phases": 36,
+      "sha256": "1bdf059bdb28d30d854100713c82c90f3b4059e07ffb93c077b85eff5eb7767d"
+    },
+    {
+      "seed": 102790022,
+      "phases": 44,
+      "sha256": "9cdef0c27a79da63f3b28e6cdc256ea4d9c47b65308556f47d96852f5ebbe0d8"
+    },
+    {
+      "seed": 102790023,
+      "phases": 30,
+      "sha256": "b7780bce2015a533c2ce39edd4ec097d93dc10a7ad9f409125059b76729ebbea"
+    },
+    {
+      "seed": 102790024,
+      "phases": 40,
+      "sha256": "cd2e3f2af1f44aa13fa661e31bd456331e63dfa3ae5fd0af6b0d7e36c4c04189"
+    },
+    {
+      "seed": 102790025,
+      "phases": 34,
+      "sha256": "50a1c583f0f5a5136ad654946ceeade823ec1cf33513b4bd9474afb3643609fa"
+    },
+    {
+      "seed": 102790026,
+      "phases": 32,
+      "sha256": "14e22d4c216ea84ace54e7dbd265a8b51eb8014d5bb8175fe1736116b5b99b1c"
+    },
+    {
+      "seed": 102790027,
+      "phases": 32,
+      "sha256": "bdb0487fa119628edb6ada13ed01d0ed20118c15472ee61894a38496488164c6"
+    },
+    {
+      "seed": 102790028,
+      "phases": 36,
+      "sha256": "c9a55914fe84a13d9a503ca761bf7e172cc655fd71e7b8062f8374a0585d224a"
+    },
+    {
+      "seed": 102790029,
+      "phases": 28,
+      "sha256": "503a63a88523ab987c2b03d56e37a2eef25567cf3aa8d5d3c3dd07fc0820b106"
+    },
+    {
+      "seed": 102790030,
+      "phases": 32,
+      "sha256": "5ffeb7a579a8096b364d6b624b1e950554564c952f25c5f0133a75017e5858bc"
+    },
+    {
+      "seed": 102790031,
+      "phases": 36,
+      "sha256": "d284eada4bc40ff1aac471e3af9795cdb7ae0d41fb2aa281ee23818c10390e76"
+    },
+    {
+      "seed": 102790032,
+      "phases": 32,
+      "sha256": "9aa1f4946811c6af816137d8f585097621a547074af6f79b9238498681fe1325"
+    }
+  ],
+  "receipts": [
+    {
+      "seed": 102790011,
+      "seat": "player-3",
+      "round": 10,
+      "receipt": {
+        "sourceId": "minion-568",
+        "missingTribes": [
+          "quilboar"
+        ],
+        "maximumTier": 4,
+        "options": [
+          {
+            "id": "minion-799",
+            "definitionId": "s15-BG33_886",
+            "tribes": [
+              "quilboar"
+            ],
+            "tier": 1
+          },
+          {
+            "id": "minion-800",
+            "definitionId": "BG34_682",
+            "tribes": [
+              "quilboar"
+            ],
+            "tier": 4
+          },
+          {
+            "id": "minion-801",
+            "definitionId": "BG26_160",
+            "tribes": [
+              "quilboar"
+            ],
+            "tier": 3
+          }
+        ],
+        "selectedId": "minion-800",
+        "retainedInHand": true
+      },
+      "bodyInCombat": false
+    },
+    {
+      "seed": 102790013,
+      "seat": "player-3",
+      "round": 9,
+      "receipt": {
+        "sourceId": "minion-658",
+        "missingTribes": [
+          "dragon",
+          "undead"
+        ],
+        "maximumTier": 4,
+        "options": [
+          {
+            "id": "minion-661",
+            "definitionId": "s15-BG36_245",
+            "tribes": [
+              "dragon"
+            ],
+            "tier": 4
+          },
+          {
+            "id": "minion-662",
+            "definitionId": "BG35_814",
+            "tribes": [
+              "dragon"
+            ],
+            "tier": 1
+          },
+          {
+            "id": "minion-663",
+            "definitionId": "BG25_010",
+            "tribes": [
+              "undead"
+            ],
+            "tier": 3
+          }
+        ],
+        "selectedId": "minion-661",
+        "retainedInHand": true
+      },
+      "bodyInCombat": true
+    },
+    {
+      "seed": 102790013,
+      "seat": "player-7",
+      "round": 10,
+      "receipt": {
+        "sourceId": "minion-723",
+        "missingTribes": [
+          "naga"
+        ],
+        "maximumTier": 4,
+        "options": [
+          {
+            "id": "minion-727",
+            "definitionId": "BG23_004",
+            "tribes": [
+              "naga"
+            ],
+            "tier": 3
+          },
+          {
+            "id": "minion-728",
+            "definitionId": "BG33_319",
+            "tribes": [
+              "naga"
+            ],
+            "tier": 4
+          },
+          {
+            "id": "minion-729",
+            "definitionId": "BG26_502",
+            "tribes": [
+              "naga"
+            ],
+            "tier": 3
+          }
+        ],
+        "selectedId": "minion-728",
+        "retainedInHand": true
+      },
+      "bodyInCombat": false
+    },
+    {
+      "seed": 102790028,
+      "seat": "player-7",
+      "round": 11,
+      "receipt": {
+        "sourceId": "minion-890",
+        "missingTribes": [
+          "murloc",
+          "naga"
+        ],
+        "maximumTier": 5,
+        "options": [
+          {
+            "id": "minion-910",
+            "definitionId": "BG23_002",
+            "tribes": [
+              "naga"
+            ],
+            "tier": 2
+          },
+          {
+            "id": "minion-911",
+            "definitionId": "BG33_319",
+            "tribes": [
+              "naga"
+            ],
+            "tier": 4
+          },
+          {
+            "id": "minion-912",
+            "definitionId": "s15-BG27_556",
+            "tribes": [
+              "murloc"
+            ],
+            "tier": 3
+          }
+        ],
+        "selectedId": "minion-910",
+        "retainedInHand": true
+      },
+      "bodyInCombat": false
+    },
+    {
+      "seed": 102790029,
+      "seat": "player-5",
+      "round": 13,
+      "receipt": {
+        "sourceId": "minion-716",
+        "missingTribes": [
+          "naga",
+          "quilboar"
+        ],
+        "maximumTier": 6,
+        "options": [
+          {
+            "id": "minion-1058",
+            "definitionId": "BG35_921",
+            "tribes": [
+              "naga"
+            ],
+            "tier": 4
+          },
+          {
+            "id": "minion-1059",
+            "definitionId": "BG30_123",
+            "tribes": [
+              "quilboar"
+            ],
+            "tier": 3
+          },
+          {
+            "id": "minion-1060",
+            "definitionId": "s15-BG33_884",
+            "tribes": [
+              "quilboar"
+            ],
+            "tier": 6
+          }
+        ],
+        "selectedId": "minion-1058",
+        "retainedInHand": true
+      },
+      "bodyInCombat": true
+    }
+  ],
+  "compatibility": [
+    {
+      "seed": 102791001,
+      "phases": 44,
+      "sha256": "2afda8dccf7fea2dc0449b1bba6c2aec2b3c6bafc0d53e27036d920c302cd824"
+    },
+    {
+      "seed": 102791002,
+      "phases": 38,
+      "sha256": "c11937664f834bdfaa93d757336b1688e4f5fde1f68b8c0a7ca18df2fa897d48"
+    },
+    {
+      "seed": 102791003,
+      "phases": 38,
+      "sha256": "f91c9aee8fb658fcb8fddeeda6ead7605542994d15e86628163038c489532743"
+    },
+    {
+      "seed": 102791004,
+      "phases": 36,
+      "sha256": "e5940feb0ba93425db07c94f5416631d0cbcda54c7993c28bc56ec551911a4fc"
+    },
+    {
+      "seed": 102791005,
+      "phases": 48,
+      "sha256": "246c0bf37e06bc2c3e9fee21eccae9a21ad291b42b335bf2c7cb9f9effb8e3b6"
+    },
+    {
+      "seed": 102791006,
+      "phases": 44,
+      "sha256": "02e69594cc602291bbc40467f6e9b80b134cfb26a6b2dd53c926f38ea2035ef2"
+    },
+    {
+      "seed": 102791007,
+      "phases": 32,
+      "sha256": "b9b923d91210be39a55b1e0bb83925919f0af8c63b210ab20e72e4a03c785863"
+    },
+    {
+      "seed": 102791008,
+      "phases": 40,
+      "sha256": "9e422f919f118926ba30a503fde57e666e869212a3936638232a5827c5422ebd"
+    }
+  ]
+}

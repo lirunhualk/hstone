@@ -184,6 +184,7 @@ export interface AiTrainingDiscoverFilterObservation {
   exactTier: MinionTier | null;
   maximumTier: MinionTier | null;
   tribe: Tribe | null;
+  uncontrolledTribes?: Tribe[];
   magnetic: boolean;
   ability: "battlecry" | "deathrattle" | null;
   requiresMinionType: boolean;
@@ -678,6 +679,7 @@ function observeFilter(
     exactTier: filter.exactTier ?? null,
     maximumTier: filter.maximumTier ?? null,
     tribe: filter.tribe ?? null,
+    ...(filter.uncontrolledTribes!==undefined?{uncontrolledTribes:[...filter.uncontrolledTribes]}:{}),
     magnetic: filter.magnetic ?? false,
     ability: filter.ability ?? null,
     requiresMinionType: filter.requiresMinionType ?? false,

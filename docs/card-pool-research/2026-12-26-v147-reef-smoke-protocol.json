@@ -1,0 +1,28 @@
+{
+  "protocol": "v147-reef-explorer-native-smoke-v1",
+  "baselineCommit": "ca07c4ae44c187daa4050aef47494d10faf83b21",
+  "baselineEngineSha256": "3aefb9ecba963931b3176e517279cb1c5fb443ac46e17114a8b298464989dd06",
+  "poolHash": "be0c8a72cc0ad7a8a9d8eec93f47ad6f0816f6aba76fbdb490e271c0e3f1d416",
+  "range": {
+    "startSeed": 102790001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102791001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "lateRound": 9,
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "f1ae3e5fc1133507fda8aab135a87c07c8698cdd89adc2b7b90a363abaf47504",
+    "lib/game/engine.ts": "bbd0f0f3e03152b99b481eb174c3fe00e3c2dea9d499eaccb6e6e64ac23d3754",
+    "lib/game/save.ts": "bf7e9d64a94c0f350614bcbffbf36a018e545963a2e376996eed318c4ec79ce7",
+    "lib/game/types.ts": "5e05ce1a60a4923cfb29e108641362fcfc0b688ca5b784fb6300b42ed9fb4c47",
+    "lib/game/s15-rotation-v145.ts": "b6f70373830323dea2bb4d2c3c5c9edcb72d1464ba3f1936623f225f8189817a",
+    "lib/game/s15-rotation-v146.ts": "6eb31585c435c14c9c94b6fa70636054736fd6459c097a9b36ad6735015aba19",
+    "lib/game/s15-rotation-v147.ts": "1e72ca0ea72199c0b077764ad20be48b8b6d4dba55a993237939be85d383ceb7",
+    "scripts/smoke-s15-v147.ts": "5109db4ea1e006426fb375ed3ecba191528ff78cf4f1811698588bf9d0445cde",
+    "tests/frostlamp-season.test.ts": "cec21c2d5739f3b3c3a9dc5bd81c16f7945ab015deda6f9528370986f3b15da1"
+  },
+  "scope": "Real actual Recruit reward receipts from Reef Explorer, seven distinct AI seats, exclude simulated player 0, old v146 phase/source parity, no cross-pool strength claim. Whole seed ranges retire on launch, no retries."
+}
