@@ -1,0 +1,46 @@
+[
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "golden": false,
+    "destroyed": 1,
+    "actualDiscoveries": 1,
+    "reloadPersisted": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "golden": false,
+    "destroyed": 1,
+    "actualDiscoveries": 1,
+    "reloadPersisted": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "golden": true,
+    "destroyed": 1,
+    "actualDiscoveries": 2,
+    "reloadPersisted": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "golden": true,
+    "destroyed": 1,
+    "actualDiscoveries": 2,
+    "reloadPersisted": true,
+    "pageErrors": []
+  }
+]

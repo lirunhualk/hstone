@@ -1,3 +1,4 @@
+import {S15_V146_ROSTER_VERSION,S15_MAW_CASTER_ID} from "../lib/game/s15-rotation-v146.ts";
 import {S15_V145_ROSTER_VERSION,S15_DECOY_CONJURER_ID} from "../lib/game/s15-rotation-v145.ts";
 import {S15_V144_ROSTER_VERSION} from "../lib/game/s15-rotation-v144.ts";
 import {advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
@@ -624,7 +625,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V145_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V146_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -9330,4 +9331,180 @@ test("v145 actual AI chooses a guaranteed same-definition triple steal even if o
   assert.ok(receipt?.decoySteals?.some(r=>r.offerId===offer.instanceId));
   assert.ok(!row.purchases.some(r=>r.instanceId===offer.instanceId));
   assert.ok([...next.players[1].board,...next.players[1].hand].some(c=>c.kind==="minion"&&c.definitionId===DECOY_DONOR&&c.golden));
+});
+
+function mawFixture(copies=1,brann=true,extraTribes:("dragon"|"murloc")[]=[]):GameState{
+  let s=extraTribes.length?Array.from({length:96},(_,i)=>createGame(0x54a00+i,undefined,FROSTLAMP_SEASON_ID,S15_V146_ROSTER_VERSION)).find(g=>g.pool[S15_MAW_CASTER_ID]>0&&extraTribes.every(t=>g.activeTribes.includes(t)))!:eligibleRotationState(S15_MAW_CASTER_ID,S15_V146_ROSTER_VERSION);
+  const p=s.players[0];p.heroPowerId=null;p.trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,GARGOYLE141);s=engineerAdd(s,S15_CRYPT_CRAWLER_ID);
+  if(brann)s=engineerAdd(s,"BG_LOE_077");
+  s=buyCopies(s,S15_MAW_CASTER_ID,copies);
+  s.pool[GARGOYLE141]=3;s.pool[S15_CRYPT_CRAWLER_ID]=3;s.pool[S15_THUNDERING_ABOMINATION_ID]=3;
+  s.round=9;return s;
+}
+test("v146 verified actual Maw Caster print, Tier 4 Undead default pool only and retained v145",()=>{
+  const d=getMinionDefinition(S15_MAW_CASTER_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.interactiveBattlecry],
+     ["BG32_340","BG32_340_G","噬渊施法者",4,4,5,["undead"],{kind:"destroyUndeadAndDiscover",goldenMode:"doubleDiscoveries"}]);
+  const seed=mawFixture().seed;
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V145_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V146_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_MAW_CASTER_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.ok(restoreSave(old));assert.ok(restoreSave(now));old.pool[S15_MAW_CASTER_ID]=1;
+    assert.equal(normalizePersistedGameState(old),null);
+  }
+});
+test("v146 ordinary and Golden sacrifice exactly one Undead even with Brann; native distinct sequential discoveries and saved menus",()=>{
+  for(const copies of [1,3]){
+    let s=mawFixture(copies);const victim=host136(s,GARGOYLE141),other=host136(s,S15_CRYPT_CRAWLER_ID),brann=host136(s,"BG_LOE_077");
+    const gold=s.players[0].gold,bc=s.players[0].battlecriesTriggered??0,progress=crawlerProgress(s);
+    s=restoreSave(playMinion(s,S15_MAW_CASTER_ID));const pending=s.pendingInteraction;
+    assert.ok(pending?.kind==="target");assert.equal(pending.resolution?.kind,"destroyUndeadAndDiscover");
+    assert.deepEqual(pending.optionInstanceIds,[victim.instanceId,other.instanceId]);assert.equal(pending.repetitions,copies===3?2:1);
+    assert.equal(pending.battlecryTriggerCount,1);
+    assert.equal(choose136(s,brann.instanceId),s);assert.equal(choose136(s,host136(s,S15_MAW_CASTER_ID).instanceId),s);
+    assert.equal(choose136(s,"unknown"),s);assert.equal(gameReducer(s,{type:"END_TURN"}),s);
+    const corrupt=structuredClone(s);if(corrupt.pendingInteraction?.kind==="target")corrupt.pendingInteraction.optionInstanceIds.push(brann.instanceId);
+    assert.equal(normalizePersistedGameState(corrupt),null);
+    const invalid=structuredClone(s);if(invalid.pendingInteraction?.kind==="target")invalid.pendingInteraction.repetitions=4;
+    assert.equal(normalizePersistedGameState(invalid),null);
+    s=restoreSave(choose136(s,victim.instanceId));
+    assert.ok(!s.players[0].board.some(c=>c.instanceId===victim.instanceId));
+    assert.ok(s.players[0].board.some(c=>c.instanceId===other.instanceId));assert.equal(crawlerProgress(s),progress+1);
+    let count=0;const obtained:string[]=[];
+    while(s.pendingInteraction?.kind==="discover"){
+      const offer=s.pendingInteraction;assert.ok(offer.options.every(c=>c.tribes.includes("undead")||c.tribes.includes("all")));
+      assert.equal(offer.filter.maximumTier,s.players[0].tavernTier);assert.equal(offer.filter.tribe,"undead");
+      const selected=offer.options.find(c=>c.definitionId===S15_THUNDERING_ABOMINATION_ID)??offer.options[0];
+      obtained.push(selected.instanceId);
+      s=restoreSave(gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:offer.interactionId,optionInstanceId:selected.instanceId}));count++;
+      assert.ok(count<=2);
+    }
+    assert.equal(count,copies===3?2:1);assert.equal(s.pendingInteraction,null);assert.equal(s.players[0].gold,gold);
+    assert.equal((s.players[0].battlecriesTriggered??0)-bc,1);assert.equal(new Set(obtained).size,count);
+    for(const id of obtained)assert.ok(s.players[0].hand.some(c=>c.instanceId===id));
+  }
+});
+test("v146 no other friendly Undead means no sacrifice or Discover; enemy or self cannot be selected",()=>{
+  let s=eligibleRotationState(S15_MAW_CASTER_ID,S15_V146_ROSTER_VERSION);
+  s.players[0].trinketIds=[];s.players[0].heroPowerId=null;s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,"BG_LOE_077");s=buyCopies(s,S15_MAW_CASTER_ID,1);const before=s.players[0].hand.length;
+  s=restoreSave(playMinion(s,S15_MAW_CASTER_ID));assert.equal(s.pendingInteraction,null);
+  assert.equal(s.players[0].hand.length,before-1);assert.ok(host136(s,S15_MAW_CASTER_ID));
+});
+
+test("v146 AI actually sacrifices a weak Undead instead of an established engine and makes a legal Discover",()=>{
+  let s=mawFixture(1,false);
+  const victim=host136(s,GARGOYLE141),core=host136(s,S15_CRYPT_CRAWLER_ID);
+  core.attack=40;core.health=40;
+  const p=s.players[0];p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  p.hand=p.hand.filter(c=>c.definitionId===S15_MAW_CASTER_ID);
+  const held=p.hand;s=bankerAllBots(s);s.players[1].hand=held;
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(s));
+  const receipt=rows.find(r=>r.seat==="player-1")?.mawCasterSacrifices?.[0];
+  assert.ok(receipt);assert.equal(receipt.victimId,victim.instanceId);assert.equal(receipt.discoveries.length,1);
+  assert.ok(receipt.discoveries[0].tribes.includes("undead"));assert.notEqual(receipt.discoveries[0].id,victim.instanceId);
+  assert.ok(next.players[1].board.some(c=>c.instanceId===core.instanceId));
+  assert.ok(!next.players[1].board.some(c=>c.instanceId===victim.instanceId));
+});
+test("v146 AI retains the held battlecry rather than destroy an established only Undead engine",()=>{
+  let s=mawFixture(1,false);
+  const p=s.players[0],core=host136(s,S15_CRYPT_CRAWLER_ID);p.board=[core];core.attack=40;core.health=40;
+  p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  p.hand=p.hand.filter(c=>c.definitionId===S15_MAW_CASTER_ID);
+  const held=p.hand;s=bankerAllBots(s);s.players[1].hand=held;const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r));
+  assert.equal(rows.find(r=>r.seat==="player-1")?.mawCasterSacrifices,undefined);
+  assert.ok(next.players[1].board.some(c=>c.instanceId===core.instanceId));
+  assert.ok(next.players[1].hand.some(c=>c.definitionId===S15_MAW_CASTER_ID));
+});
+
+test("v146 Golden Maw Caster with full hand resolves only available Discover capacity without extra destruction",()=>{
+  let s=mawFixture(3,false);const p=s.players[0];
+  // The played Golden card frees one slot; its Triple Reward uses it again.
+  while(p.hand.length<10)p.hand.push({kind:"bloodGem",instanceId:"maw-capacity-"+p.hand.length,definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"});
+  const id=host136(s,GARGOYLE141).instanceId,other=host136(s,S15_CRYPT_CRAWLER_ID).instanceId;
+  s=playMinion(s,S15_MAW_CASTER_ID);assert.equal(s.players[0].hand.length,10);
+  s=restoreSave(choose136(s,id));
+  assert.equal(s.pendingInteraction,null);assert.equal(s.players[0].hand.length,10);
+  assert.ok(!s.players[0].board.some(c=>c.instanceId===id));
+  assert.ok(s.players[0].board.some(c=>c.instanceId===other));
+});
+test("v146 native Rylak combat Golden Maw Caster consumes one combat Undead even with Brann and settles two real rewards",()=>{
+  let s=mawFixture(3);s=playMinion(s,S15_MAW_CASTER_ID);s=choose136(s,host136(s,GARGOYLE141).instanceId);
+  while(s.pendingInteraction?.kind==="discover"){const i=s.pendingInteraction;s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:i.interactionId,optionInstanceId:i.options[0].instanceId});}
+  s.players[0].hand=[];
+  // Use one real Rylak death on a board with exactly one other Undead.
+  s=engineerAdd(s,"BG26_801",1,2);s=engineerAdd(s,"BG35_801");
+  const p=s.players[0],enemy=s.players[1];
+  const source=host136(s,S15_MAW_CASTER_ID),victim=host136(s,S15_CRYPT_CRAWLER_ID),rylak=host136(s,"BG26_801"),brann=host136(s,"BG_LOE_077");
+  const opponent=p.board.pop()!;enemy.board=[opponent];p.board=[rylak,source,brann,victim];p.hand=[];
+  rylak.attack=0;rylak.health=1;source.attack=0;source.health=100;victim.attack=0;victim.health=100;brann.attack=0;brann.health=100;
+  s.pool[GARGOYLE141]=3;s.pool[S15_THUNDERING_ABOMINATION_ID]=3;
+  prepareTravelFight(s,5,100);
+  s=gameReducer(s,{type:"END_TURN"});
+  const events=s.lastBattle?.events??[];
+  assert.equal(events.filter(e=>e.type==="trigger"&&e.actorInstanceId===source.instanceId&&e.targetInstanceId===victim.instanceId).length,1);
+  const gains=events.filter(e=>e.type==="cardGain"&&e.actorInstanceId===source.instanceId&&e.cardGainResult==="added");
+  assert.equal(gains.length,2);
+  assert.ok(s.players[0].board.some(c=>c.instanceId===victim.instanceId),"combat death must not destroy the permanent recruit body");
+  assert.ok(gains.every(e=>e.minion?.tribes.includes("undead")));
+});
+test("v146 human training exposes only opaque target and native Undead discover choices",()=>{
+  const s=mawFixture(1,false);s.players[0].hand=s.players[0].hand.filter(c=>c.definitionId===S15_MAW_CASTER_ID);
+  for(const p of s.players)p.isHuman=false;
+  const env=AiTrainingEnvironment.fromHeadlessState(s,0);
+  const play=env.legalActions().find(a=>a.type==="PLAY_HAND_CARD"&&a.source?.zone==="hand")!;
+  assert.ok(play);const played=env.step(play.token);assert.equal(played.accepted,true);
+  const choices=played.legalActions.filter(a=>a.type==="RESOLVE_INTERACTION");
+  assert.equal(choices.length,2);assert.doesNotMatch(JSON.stringify(choices),/sourceInstanceId|optionInstanceId|rngState|spellPool/);
+  const resolved=env.step(choices[0].token);assert.equal(resolved.accepted,true);
+  assert.equal(env.snapshotForBenchmark().pendingInteraction?.kind,"discover");
+  assert.ok(resolved.legalActions.some(a=>a.type==="RESOLVE_INTERACTION"));
+});
+test("v146 triggered Recruit Maw Caster consumes exactly one available Undead and grants a random eligible Undead without a second prompt",()=>{
+  let s=mawFixture(1,true,["dragon","murloc"]);s=playMinion(s,S15_MAW_CASTER_ID);s=choose136(s,host136(s,GARGOYLE141).instanceId);
+  while(s.pendingInteraction?.kind==="discover"){const i=s.pendingInteraction;s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:i.interactionId,optionInstanceId:i.options[0].instanceId});}
+  s.players[0].hand=[];
+  // Genuine Engineer activation of Young Murk-Eye with Maw immediately adjacent.
+  s=engineerAdd(s,S15_EFFICIENT_ENGINEER_ID);s=engineerAdd(s,"s15-BG22_403");
+  const p=s.players[0],source=host136(s,S15_MAW_CASTER_ID),victim=host136(s,S15_CRYPT_CRAWLER_ID),me=host136(s,"s15-BG22_403"),eng=host136(s,S15_EFFICIENT_ENGINEER_ID),brann=host136(s,"BG_LOE_077");
+  p.board=[victim,brann,eng,me,source];p.hand=[];p.gold=10;
+  s.pool[GARGOYLE141]=3;s.pool[S15_THUNDERING_ABOMINATION_ID]=3;
+  const before=p.battlecriesTriggered??0;
+  s=gameReducer(s,{type:"ACTIVATE_MINION",sourceInstanceId:eng.instanceId,targetInstanceId:me.instanceId});
+  assert.equal(s.pendingInteraction,null);assert.ok(!s.players[0].board.some(c=>c.instanceId===victim.instanceId));
+  assert.equal((s.players[0].battlecriesTriggered??0)-before,1);
+  assert.equal(s.players[0].hand.length,1);
+  const gained=s.players[0].hand[0];assert.ok(gained.kind==="minion"&&gained.tribes.includes("undead"));
+});
+
+test("v146 Maw Caster consumes the first-Battlecry War Drum credit without extra sacrifice or discoveries",()=>{
+  const drum="lesser-trinket-bg32-magicitem-416";
+  let s=mawFixture(3);const p=s.players[0],victim=host136(s,GARGOYLE141);
+  p.trinketIds=[drum];p.trinketCounters={};s=playMinion(s,S15_MAW_CASTER_ID);
+  assert.equal(s.players[0].trinketCounters[drum],s.round*2+1);
+  assert.ok(s.pendingInteraction?.kind==="target");assert.equal(s.pendingInteraction.repetitions,2);
+  s=choose136(s,victim.instanceId);
+  let count=0;
+  while(s.pendingInteraction?.kind==="discover"){const i=s.pendingInteraction;s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:i.interactionId,optionInstanceId:i.options[0].instanceId});count++;}
+  assert.equal(count,2);assert.equal(s.players[0].trinketCounters[drum],s.round*2+1);
+});
+test("v146 AI protects a weak-bodied recurring Tavern-spell Undead engine, not only large or Mission units",()=>{
+  let s=mawFixture(1,false);s=engineerAdd(s,S15_WEAVER_ID);
+  const p=s.players[0],weaver=host136(s,S15_WEAVER_ID),big=host136(s,GARGOYLE141);
+  assert.ok(getMinionDefinition(weaver.definitionId).afterTavernSpellCast?.length);
+  p.board=[weaver,big];big.attack=40;big.health=40;weaver.attack=3;weaver.health=8;
+  p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  p.hand=p.hand.filter(c=>c.definitionId===S15_MAW_CASTER_ID);
+  const held=p.hand;s=bankerAllBots(s);s.players[1].hand=held;
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const next=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r));
+  assert.equal(rows.find(r=>r.seat==="player-1")?.mawCasterSacrifices,undefined);
+  assert.ok(next.players[1].board.some(c=>c.instanceId===weaver.instanceId));
+  assert.ok(next.players[1].hand.some(c=>c.definitionId===S15_MAW_CASTER_ID));
 });

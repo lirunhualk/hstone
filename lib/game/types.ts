@@ -700,7 +700,12 @@ export interface TargetedFixedTavernSpellBattlecry {
   definitionId: string;
   goldenMode: "repeat";
 }
+export interface DestroyUndeadAndDiscoverBattlecry {
+  kind: "destroyUndeadAndDiscover";
+  goldenMode: "doubleDiscoveries";
+}
 export type InteractiveBattlecry =
+  | DestroyUndeadAndDiscoverBattlecry
   | TargetedFixedTavernSpellBattlecry
   | TargetedBuffBattlecry
   | DiscoverMinionBattlecry
@@ -2294,6 +2299,7 @@ export interface PendingTargetInteraction extends PendingInteractionBase {
   grantKeywords?: Array<"reborn" | "windfury">;
   resolution?:
     | { kind: "buff" }
+    | { kind: "destroyUndeadAndDiscover" }
     | {
         kind: "destroyFriendlyAndCopy";
         copies: number;

@@ -1217,6 +1217,7 @@ function isPendingInteraction(
       (value.resolution === undefined ||
         (isRecord(value.resolution) &&
           (value.resolution.kind === "buff" ||
+            value.resolution.kind === "destroyUndeadAndDiscover" ||
             (value.resolution.kind === "destroyFriendlyAndCopy" &&
               typeof value.resolution.copies === "number" &&
               value.resolution.copies > 0) ||
@@ -10042,6 +10043,8 @@ export default function GameClient() {
                       ? "magnetize-discover"
                       : taughtTavernSpellTargetInteraction
                         ? "cast-taught-tavern-spell"
+                       : targetInteraction?.resolution?.kind === "destroyUndeadAndDiscover"
+                         ? "destroy-discover"
                        : targetInteraction?.resolution?.kind ===
                            "destroyFriendlyAndCopy"
                          ? "destroy-copy"
@@ -10058,6 +10061,8 @@ export default function GameClient() {
                       ? `为${targetSource?.name ?? "这张牌"}选择一个友方机械`
                       : taughtTavernSpellTargetInteraction
                         ? `为${targetSource?.name ?? "魔鳍学徒"}选择“${taughtTavernSpellDefinition?.name ?? "酒馆法术"}”的目标`
+                       : targetInteraction?.resolution?.kind === "destroyUndeadAndDiscover"
+                         ? `为${targetSource?.name ?? "噬渊施法者"}选择一个友方亡灵`
                        : targetInteraction?.resolution?.kind ===
                            "destroyFriendlyAndCopy"
                          ? `为${targetSource?.name ?? "这张牌"}选择一个友方亡灵`
@@ -10072,6 +10077,8 @@ export default function GameClient() {
                       ? `点击发光机械，随后连续发现 ${magnetizeTargetInteraction.remainingDiscoveries} 次并立即吸附`
                       : taughtTavernSpellTargetInteraction
                         ? `点击发光随从，由${targetSource?.name ?? "魔鳍学徒"}施放“${taughtTavernSpellDefinition?.name ?? "酒馆法术"}”`
+                       : targetInteraction?.resolution?.kind === "destroyUndeadAndDiscover"
+                         ? `点击发光亡灵，将其消灭并发现 ${targetInteraction.repetitions} 张亡灵牌`
                        : targetInteraction?.resolution?.kind ===
                            "destroyFriendlyAndCopy"
                          ? `点击发光亡灵，将其消灭并获取 ${targetInteraction.resolution.copies} 张原始版复制`

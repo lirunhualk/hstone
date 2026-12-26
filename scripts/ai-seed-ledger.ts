@@ -2746,6 +2746,34 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102751008,
       retirementReason: "v145-update-exact-prior-v144-source-compatibility",
     }),
+    Object.freeze({
+      id: "frostlamp-v146-102760001-maw-caster-native-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102760001,
+      endSeed: 102760048,
+      retirementReason: "native-maw-caster-actual-sacrifice-discover-and-phase-parity-not-ai-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v145-102761001-retained-source-compat-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102761001,
+      endSeed: 102761008,
+      retirementReason: "v146-update-exact-prior-v145-source-compatibility",
+    }),
+    Object.freeze({
+      id: "frostlamp-v146-102770001-maw-caster-final-smoke-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102770001,
+      endSeed: 102770032,
+      retirementReason: "final-native-single-sacrifice-after-war-drum-and-recurring-engine-review-not-ai-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v145-102771001-final-retained-source-compat-consumed-v1",
+      disposition: "consumed",
+      startSeed: 102771001,
+      endSeed: 102771008,
+      retirementReason: "v146-final-after-review-exact-prior-v145-source-compatibility",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

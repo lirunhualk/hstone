@@ -240,6 +240,7 @@ export interface AiTrainingPendingInteractionObservation {
   grantKeywords: Array<"reborn" | "windfury">;
   resolution:
     | { kind: "buff" }
+    | { kind: "destroyUndeadAndDiscover" }
     | { kind: "destroyFriendlyAndCopy"; copies: number }
     | { kind: "castTaughtTavernSpell"; definitionId: string }
     | { kind: "makeGolden"; maximumTier: number }
@@ -768,6 +769,8 @@ function observePendingInteraction(
           ? null
           : interaction.resolution.kind === "buff"
             ? { kind: "buff" }
+            : interaction.resolution.kind === "destroyUndeadAndDiscover"
+              ? { kind: "destroyUndeadAndDiscover" }
             : interaction.resolution.kind === "destroyFriendlyAndCopy"
               ? {
                   kind: "destroyFriendlyAndCopy",

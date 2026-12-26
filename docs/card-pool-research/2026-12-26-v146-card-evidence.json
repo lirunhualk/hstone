@@ -1,0 +1,190 @@
+{
+  "enUS": {
+    "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "artist": "Alex Horley Orlandelli",
+        "attack": 4,
+        "battlegroundsPremiumDbfId": 121509,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 121508,
+        "health": 5,
+        "id": "BG32_340",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "name": "Maw Caster",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "<b>Battlecry:</b> Destroy a friendly Undead to <b>Discover</b> an Undead.",
+        "type": "MINION"
+      },
+      {
+        "attack": 8,
+        "battlegroundsNormalDbfId": 121508,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 121509,
+        "health": 10,
+        "id": "BG32_340_G",
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "name": "Maw Caster",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "<b>Battlecry:</b> Destroy a friendly Undead to <b>Discover</b> 2 Undead.",
+        "type": "MINION"
+      }
+    ]
+  },
+  "zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "artist": "Alex Horley Orlandelli",
+        "attack": 4,
+        "battlegroundsPremiumDbfId": 121509,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 121508,
+        "health": 5,
+        "id": "BG32_340",
+        "isBattlegroundsPoolMinion": true,
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "name": "噬渊施法者",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "<b>战吼：</b>消灭一个\n友方亡灵以<b>发现</b>一张亡灵牌。",
+        "type": "MINION"
+      },
+      {
+        "attack": 8,
+        "battlegroundsNormalDbfId": 121508,
+        "cardClass": "DEATHKNIGHT",
+        "cost": 0,
+        "dbfId": 121509,
+        "health": 10,
+        "id": "BG32_340_G",
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "name": "噬渊施法者",
+        "race": "UNDEAD",
+        "races": [
+          "UNDEAD"
+        ],
+        "referencedTags": [
+          "DISCOVER"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 4,
+        "text": "<b>战吼：</b>消灭一个\n友方亡灵以<b>发现</b>2张亡灵牌。",
+        "type": "MINION"
+      }
+    ]
+  },
+  "hsdata": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "entities": [
+      {
+        "entity": {
+          "CardID": "BG32_340",
+          "ID": "121508",
+          "version": "2"
+        },
+        "tags": {
+          "HEALTH": "5",
+          "ATK": "4",
+          "CARD_SET": "1453",
+          "CLASS": "1",
+          "CARDRACE": "11",
+          "CARDTYPE": "4",
+          "BATTLECRY": "1",
+          "USE_DISCOVER_VISUALS": "1",
+          "BACON_TRIPLE_UPGRADE_MINION_ID": "121509",
+          "TECH_LEVEL": "4",
+          "IS_BACON_POOL_MINION": "1",
+          "BACON_SUBSET_UNDEAD": "1",
+          "1": "1"
+        }
+      },
+      {
+        "entity": {
+          "CardID": "BG32_340_G",
+          "ID": "121509",
+          "version": "2"
+        },
+        "tags": {
+          "PREMIUM": "1",
+          "HEALTH": "10",
+          "ATK": "8",
+          "CARD_SET": "1453",
+          "CLASS": "1",
+          "CARDRACE": "11",
+          "CARDTYPE": "4",
+          "BATTLECRY": "1",
+          "USE_DISCOVER_VISUALS": "1",
+          "TECH_LEVEL": "4",
+          "BACON_TRIPLED_BASE_MINION_ID": "121508",
+          "1": "1"
+        }
+      }
+    ]
+  },
+  "officialRuleCorrection": {
+    "url": "https://hearthstone.blizzard.com/en-us/news/24205944/32-4-2-patch-notes",
+    "interpretation": "A Golden Maw Caster cannot multiply discoveries through Brann-style repeat effects because one target is destroyed; exactly two Discover rewards for the one sacrifice."
+  },
+  "art": [
+    {
+      "cardId": "BG32_340",
+      "url": "https://art.hearthstonejson.com/v1/512x/BG32_340.webp",
+      "httpStatus": 200,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sha256": "815373ad13e57f99dccfb4ae1b37b462ae982a6e91007a0f04364cef3b02fef0"
+    },
+    {
+      "cardId": "BG32_340_G",
+      "url": "https://art.hearthstonejson.com/v1/512x/BG32_340_G.webp",
+      "httpStatus": 200,
+      "dimensions": [
+        512,
+        512
+      ],
+      "sha256": "815373ad13e57f99dccfb4ae1b37b462ae982a6e91007a0f04364cef3b02fef0"
+    }
+  ],
+  "scope": "Fixed build 260747 ordinary Undead pool print, Gold linked variant, explicit historic official correction. No protected card images stored."
+}

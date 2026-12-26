@@ -1,0 +1,360 @@
+{
+  "range": {
+    "startSeed": 102760001,
+    "seeds": 48
+  },
+  "compatRange": {
+    "startSeed": 102761001,
+    "seeds": 8
+  },
+  "identity": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v146",
+    "poolHash": "f223b03224c0e5ba8ffae0a0a3efcdd21dda1bec4aa3aff9b00d1b6fd3c8b0bc",
+    "initialHealth": 40
+  },
+  "completed": 48,
+  "phases": 1790,
+  "parity": 1790,
+  "eligibleGames": 31,
+  "activeGames": 7,
+  "physicalSources": 8,
+  "total": {
+    "shop": 107,
+    "hand": 175,
+    "board": 80,
+    "purchases": 17,
+    "sacrifices": 8,
+    "goldenSacrifices": 1,
+    "discoveries": 9,
+    "lateSacrifices": 6,
+    "lateDiscoveries": 7,
+    "retainedInHand": 9,
+    "bodyInInitialCombat": 4
+  },
+  "profiles": {
+    "balanced": {
+      "shop": 17,
+      "hand": 29,
+      "board": 0,
+      "purchases": 1,
+      "sacrifices": 0,
+      "goldenSacrifices": 0,
+      "discoveries": 0,
+      "lateSacrifices": 0,
+      "lateDiscoveries": 0,
+      "retainedInHand": 0,
+      "bodyInInitialCombat": 0
+    },
+    "magnetic": {
+      "shop": 16,
+      "hand": 26,
+      "board": 13,
+      "purchases": 2,
+      "sacrifices": 1,
+      "goldenSacrifices": 0,
+      "discoveries": 1,
+      "lateSacrifices": 1,
+      "lateDiscoveries": 1,
+      "retainedInHand": 1,
+      "bodyInInitialCombat": 0
+    },
+    "tempo": {
+      "shop": 15,
+      "hand": 14,
+      "board": 2,
+      "purchases": 3,
+      "sacrifices": 1,
+      "goldenSacrifices": 0,
+      "discoveries": 1,
+      "lateSacrifices": 1,
+      "lateDiscoveries": 1,
+      "retainedInHand": 1,
+      "bodyInInitialCombat": 1
+    },
+    "triple": {
+      "shop": 17,
+      "hand": 4,
+      "board": 0,
+      "purchases": 1,
+      "sacrifices": 0,
+      "goldenSacrifices": 0,
+      "discoveries": 0,
+      "lateSacrifices": 0,
+      "lateDiscoveries": 0,
+      "retainedInHand": 0,
+      "bodyInInitialCombat": 0
+    },
+    "powerLevel": {
+      "shop": 15,
+      "hand": 66,
+      "board": 50,
+      "purchases": 7,
+      "sacrifices": 4,
+      "goldenSacrifices": 0,
+      "discoveries": 4,
+      "lateSacrifices": 2,
+      "lateDiscoveries": 2,
+      "retainedInHand": 4,
+      "bodyInInitialCombat": 2
+    },
+    "economy": {
+      "shop": 10,
+      "hand": 10,
+      "board": 0,
+      "purchases": 1,
+      "sacrifices": 0,
+      "goldenSacrifices": 0,
+      "discoveries": 0,
+      "lateSacrifices": 0,
+      "lateDiscoveries": 0,
+      "retainedInHand": 0,
+      "bodyInInitialCombat": 0
+    },
+    "deathrattle": {
+      "shop": 17,
+      "hand": 26,
+      "board": 15,
+      "purchases": 2,
+      "sacrifices": 2,
+      "goldenSacrifices": 1,
+      "discoveries": 3,
+      "lateSacrifices": 2,
+      "lateDiscoveries": 3,
+      "retainedInHand": 3,
+      "bodyInInitialCombat": 1
+    }
+  },
+  "receipts": [
+    {
+      "seed": 102760005,
+      "seat": "player-7",
+      "round": 13,
+      "sourceId": "minion-760",
+      "sourceGolden": false,
+      "victimId": "minion-1259",
+      "victimDefinitionId": "BG28_300",
+      "victimStats": 33,
+      "discoveries": [
+        {
+          "id": "minion-1353",
+          "definitionId": "BG35_334",
+          "tribe": "undead",
+          "tribes": [
+            "undead"
+          ],
+          "tier": 5,
+          "retainedInHand": true
+        }
+      ]
+    },
+    {
+      "seed": 102760015,
+      "seat": "player-5",
+      "round": 6,
+      "sourceId": "minion-397",
+      "sourceGolden": false,
+      "victimId": "minion-133",
+      "victimDefinitionId": "s15-BG37_041",
+      "victimStats": 6,
+      "discoveries": [
+        {
+          "id": "minion-403",
+          "definitionId": "s15-BG37_039",
+          "tribe": "undead",
+          "tribes": [
+            "undead"
+          ],
+          "tier": 4,
+          "retainedInHand": true
+        }
+      ]
+    },
+    {
+      "seed": 102760020,
+      "seat": "player-5",
+      "round": 13,
+      "sourceId": "minion-1212",
+      "sourceGolden": false,
+      "victimId": "minion-565",
+      "victimDefinitionId": "s15-BG37_041",
+      "victimStats": 42,
+      "discoveries": [
+        {
+          "id": "minion-1328",
+          "definitionId": "s15-BG34_690",
+          "tribe": "undead",
+          "tribes": [
+            "undead"
+          ],
+          "tier": 4,
+          "retainedInHand": true
+        }
+      ]
+    },
+    {
+      "seed": 102760027,
+      "seat": "player-7",
+      "round": 10,
+      "sourceId": "minion-941",
+      "sourceGolden": true,
+      "victimId": "minion-1065",
+      "victimDefinitionId": "s15-BG34_690",
+      "victimStats": 20,
+      "discoveries": [
+        {
+          "id": "minion-1069",
+          "definitionId": "s15-BG37_042",
+          "tribe": "undead",
+          "tribes": [
+            "undead"
+          ],
+          "tier": 3,
+          "retainedInHand": true
+        },
+        {
+          "id": "minion-1070",
+          "definitionId": "s15-BG37_042",
+          "tribe": "undead",
+          "tribes": [
+            "undead"
+          ],
+          "tier": 3,
+          "retainedInHand": true
+        }
+      ]
+    },
+    {
+      "seed": 102760028,
+      "seat": "player-5",
+      "round": 8,
+      "sourceId": "minion-754",
+      "sourceGolden": false,
+      "victimId": "minion-753",
+      "victimDefinitionId": "BG32_880",
+      "victimStats": 25,
+      "discoveries": [
+        {
+          "id": "minion-766",
+          "definitionId": "s15-BG37_870",
+          "tribe": "undead",
+          "tribes": [
+            "undead"
+          ],
+          "tier": 3,
+          "retainedInHand": true
+        }
+      ]
+    },
+    {
+      "seed": 102760028,
+      "seat": "player-2",
+      "round": 9,
+      "sourceId": "minion-670",
+      "sourceGolden": false,
+      "victimId": "minion-231",
+      "victimDefinitionId": "BG28_309",
+      "victimStats": 11,
+      "discoveries": [
+        {
+          "id": "minion-875",
+          "definitionId": "s15-BG37_042",
+          "tribe": "undead",
+          "tribes": [
+            "undead"
+          ],
+          "tier": 3,
+          "retainedInHand": true
+        }
+      ]
+    },
+    {
+      "seed": 102760032,
+      "seat": "player-5",
+      "round": 13,
+      "sourceId": "minion-1011",
+      "sourceGolden": false,
+      "victimId": "minion-1010",
+      "victimDefinitionId": "BG34_694",
+      "victimStats": 20,
+      "discoveries": [
+        {
+          "id": "minion-1321",
+          "definitionId": "s15-BG30_124",
+          "tribe": "undead",
+          "tribes": [
+            "undead"
+          ],
+          "tier": 5,
+          "retainedInHand": true
+        }
+      ]
+    },
+    {
+      "seed": 102760037,
+      "seat": "player-3",
+      "round": 16,
+      "sourceId": "minion-1043",
+      "sourceGolden": false,
+      "victimId": "minion-504",
+      "victimDefinitionId": "s15-BG34_690",
+      "victimStats": 95,
+      "discoveries": [
+        {
+          "id": "minion-1705",
+          "definitionId": "BG28_308",
+          "tribe": "undead",
+          "tribes": [
+            "undead"
+          ],
+          "tier": 5,
+          "retainedInHand": true
+        }
+      ]
+    }
+  ],
+  "compatibility": [
+    {
+      "seed": 102761001,
+      "phases": 36,
+      "sha256": "0dee6cedcfe4c2f476632cd494f8153ced1e72e3e5a07bbbc5951f1a0e91b42c"
+    },
+    {
+      "seed": 102761002,
+      "phases": 38,
+      "sha256": "add9517ed544504f4f36399a2f65e4e941e531ea99d51c059b9a922be966f443"
+    },
+    {
+      "seed": 102761003,
+      "phases": 40,
+      "sha256": "0e42b2f44b3a94d145c9b103d9451a495bddb9c6ccf87e7252f3a3f6ab117acb"
+    },
+    {
+      "seed": 102761004,
+      "phases": 34,
+      "sha256": "e476bc4fbf9237b4786f24b91a67ee93491edf7211874815a4526f0a42e58913"
+    },
+    {
+      "seed": 102761005,
+      "phases": 36,
+      "sha256": "ef53af8d000e719d983ccf681a643348df39f6abef7345bcafe6de6986286b83"
+    },
+    {
+      "seed": 102761006,
+      "phases": 46,
+      "sha256": "bef2f0b7dea40a81c2c0c84eb76c7548d871e42c84274fe0910ff4403fda1ce2"
+    },
+    {
+      "seed": 102761007,
+      "phases": 34,
+      "sha256": "d84f8871c602f9ebda192654f71e6479a0a40b873d5b5b8b2abb3d076b062253"
+    },
+    {
+      "seed": 102761008,
+      "phases": 38,
+      "sha256": "a055415cdd220bc11209812d7f7ddd1ebd5ce85af8bdc3eab2f784dcddd88a02"
+    }
+  ],
+  "scope": "Fresh native recruit sacrifice and Discover smoke; actual victim removed, printed cap and faction, real initial combat identity where observed, and exact v145 source compatibility. No rank or AI strength evidence."
+}

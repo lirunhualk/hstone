@@ -1,0 +1,26 @@
+{
+  "scope": "Fresh exact printed Maw Caster native recruitment and v145 compatibility (not AI promotion). All reserved smoke seeds run exactly once; no selection or tuning.",
+  "range": {
+    "startSeed": 102760001,
+    "seeds": 48
+  },
+  "compatRange": {
+    "startSeed": 102761001,
+    "seeds": 8
+  },
+  "baselineCommit": "13c36af605dbaf53afd9b2c8a63686b48b238995",
+  "baselineEngineSha256": "b2f1752f132f8b64ebd8cf0eb111f37ab061e85c2ff9bd345d6ada567b7d8543",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "81920bebc1ff6a3dbec80992605361c4e2c65bad4b640636cd46f03bd2cf4667",
+    "lib/game/content.ts": "248af0e59eb2a58a38a2499564fb83a30f01c21affa80262d844e71b203f7672",
+    "lib/game/types.ts": "faa677239651bfa06f601f07c8b0c854d6a9d10f0f2688a03e6a790e22a4e7f2",
+    "lib/game/save.ts": "86d432c6a80dc1036fd2180b5d9165a2b323362d6d8202bb8263c23a4081b323",
+    "lib/game/ai-training.ts": "6b11c2a46f2d0225cb0e509428937f69f9636cfa393b54f75e6023499d9e86b8",
+    "lib/game/s15-rotation-v144.ts": "e0f371574e8f99e6766403fbc56c061d2eea5ab9f2458b82532a71ee31140694",
+    "lib/game/s15-rotation-v145.ts": "b6a431a33bf515876c53a085d9fe7053530b17951692e8a2b5206aaa71a15d82",
+    "lib/game/s15-rotation-v146.ts": "99a417dbbba043e5b2c843ea6de67d84cb0a8990d5bd68cfdec6c49a5c9a9c2b",
+    "app/GameClient.tsx": "7e09605e2ceb5e326987c53959403cd17a99c24e86c1a4e44c597b26300233c2",
+    "scripts/smoke-s15-v146.ts": "cbec567786e8f4dced8edcef4703606595799441fa9fbf3a2cf0cd5e9532a575"
+  },
+  "poolHash": "f223b03224c0e5ba8ffae0a0a3efcdd21dda1bec4aa3aff9b00d1b6fd3c8b0bc"
+}
