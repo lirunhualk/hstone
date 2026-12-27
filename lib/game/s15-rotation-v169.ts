@@ -1,3 +1,4 @@
+import {hasV170Rules} from "./s15-rotation-v170.ts";
 import type { MinionDefinition } from "./types.ts";
 
 /** Fixed build 260747: current solo Tier 7 Stalwart Kodo. */
@@ -5,7 +6,7 @@ export const S15_V169_ROSTER_VERSION = "battlegrounds-36.0.3-247416-s15-mix-v169
 export const S15_KODO_ID = "s15-BG34_322";
 export const S15_V169_RETIRED = Object.freeze(["BG34_322"]);
 export function hasV169Rules(version: unknown): boolean {
-  return version === S15_V169_ROSTER_VERSION;
+  return version === S15_V169_ROSTER_VERSION || hasV170Rules(version);
 }
 export const S15_V169_ADDITIONS = Object.freeze<readonly MinionDefinition[]>([
   {

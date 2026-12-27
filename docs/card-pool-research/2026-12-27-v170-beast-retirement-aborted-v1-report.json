@@ -1,0 +1,16 @@
+{
+  "completeNewGames": 27,
+  "abortedSeed": 103251428,
+  "error": "retired entity BG26_801",
+  "legacyGamesStarted": 0,
+  "rawSHA256": "8d00cb3060aee9f8efb6d5257d0242666191e5ad49d45c2cf987e64dbd55535b",
+  "cause": "inherited Rylak Portrait BG35_MagicItem_834 directly grants retired BG26_801; blocked in new v170 across all three offer paths and native purchase guards, historical v169 preserved",
+  "consumed": [
+    103250001,
+    103252000
+  ],
+  "abandonedCompatibility": [
+    103253001,
+    103253008
+  ]
+}

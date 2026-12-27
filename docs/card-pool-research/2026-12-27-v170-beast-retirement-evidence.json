@@ -1,0 +1,358 @@
+{
+  "build": 260747,
+  "officialNotes": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "latestPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "source": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba"
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+    }
+  },
+  "retired": {
+    "BG27_004": {
+      "enUS": {
+        "name": "Surf n' Surf",
+        "id": "BG27_004",
+        "tier": 1,
+        "tribes": [
+          "NAGA",
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG27_004_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "海上双雄",
+        "id": "BG27_004",
+        "tier": 1,
+        "tribes": [
+          "NAGA",
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG27_004_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG34_781": {
+      "enUS": {
+        "name": "Felhorn",
+        "id": "BG34_781",
+        "tier": 3,
+        "tribes": [
+          "DEMON",
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG34_781_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "邪能恐角龙",
+        "id": "BG34_781",
+        "tier": 3,
+        "tribes": [
+          "DEMON",
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG34_781_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG34_312": {
+      "enUS": {
+        "name": "Hardy Orca",
+        "id": "BG34_312",
+        "tier": 3,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG34_312_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "强韧的虎鲸",
+        "id": "BG34_312",
+        "tier": 3,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG34_312_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG26_801": {
+      "enUS": {
+        "name": "Rylak Metalhead",
+        "id": "BG26_801",
+        "tier": 4,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG26_801_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "重金属双头飞龙",
+        "id": "BG26_801",
+        "tier": 4,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG26_801_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG29_807": {
+      "enUS": {
+        "name": "Trigore the Lasher",
+        "id": "BG29_807",
+        "tier": 4,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG29_807_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "鞭笞者特里高雷",
+        "id": "BG29_807",
+        "tier": 4,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG29_807_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG34_523": {
+      "enUS": {
+        "name": "Hunting Tiger Shark",
+        "id": "BG34_523",
+        "tier": 4,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG34_523_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "猎食的虎鲨",
+        "id": "BG34_523",
+        "tier": 4,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG34_523_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG35_601": {
+      "enUS": {
+        "name": "Wyvern Outrider",
+        "id": "BG35_601",
+        "tier": 4,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG35_601_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "双足飞龙前锋",
+        "id": "BG35_601",
+        "tier": 4,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG35_601_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG29_806": {
+      "enUS": {
+        "name": "Iridescent Skyblazer",
+        "id": "BG29_806",
+        "tier": 5,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG29_806_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "炫彩灼天者",
+        "id": "BG29_806",
+        "tier": 5,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG29_806_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG29_808": {
+      "enUS": {
+        "name": "Spiked Savior",
+        "id": "BG29_808",
+        "tier": 5,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG29_808_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "尖角救星",
+        "id": "BG29_808",
+        "tier": 5,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG29_808_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG31_809": {
+      "enUS": {
+        "name": "Turquoise Skitterer",
+        "id": "BG31_809",
+        "tier": 5,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG31_809_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "绿松石飞掠虫",
+        "id": "BG31_809",
+        "tier": 5,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG31_809_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG32_204": {
+      "enUS": {
+        "name": "Silky Shimmermoth",
+        "id": "BG32_204",
+        "tier": 6,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG32_204_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "丝柔烁光蛾",
+        "id": "BG32_204",
+        "tier": 6,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG32_204_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG34_321": {
+      "enUS": {
+        "name": "Rabid Panther",
+        "id": "BG34_321",
+        "tier": 6,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG34_321_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "狂乱的猎豹",
+        "id": "BG34_321",
+        "tier": 6,
+        "tribes": [
+          "BEAST"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG34_321_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    }
+  },
+  "scope": "Current local active ordinary, fixed official client no active flags, historical definitions retained."
+}

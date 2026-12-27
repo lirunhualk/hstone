@@ -1,0 +1,51 @@
+{
+  "spec": {
+    "blockStart": 103260001,
+    "blockSize": 2000,
+    "salt": "r188-v170-beast-retirement-v2",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103263001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v170",
+    "poolHash": "dd48f4ab863a7db20174639bc590f8c6d142accfffc70fab54eb675cc7514a6f",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v169",
+    "poolHash": "1c40949be0dd5ea495a6d865e680a51e0647f1c8c8082d450cbe6b589bce6d8a",
+    "initialHealth": 40
+  },
+  "protocolSha256": "d1d6b978cf1238a679225539694d3b4d08f53b46ffc1af9d7e53b0f0939ce5d7",
+  "manifestSha256": "220c29b149a3829590fa3bb551b04e3270ee0f8d1dcfbbe54864e149b884074b",
+  "journalSha256": "360f2ac7a10cfd731e08f824e6611cc222aa0a0bff14c35e69b36500041e9b09",
+  "summary": {
+    "completed": 32,
+    "phases": 1198,
+    "verifiedSaves": 1198,
+    "beastPurchases": 422,
+    "beastBoardPhases": 3402,
+    "beastPurchasesBySeat": {
+      "player-1": 55,
+      "player-0": 51,
+      "player-4": 28,
+      "player-2": 40,
+      "player-5": 49,
+      "player-7": 97,
+      "player-6": 21,
+      "player-3": 81
+    },
+    "beastGames": 25,
+    "legacyCompleted": 8,
+    "legacyPhases": 290,
+    "legacyRetiredSeen": 990,
+    "promotion": false
+  }
+}

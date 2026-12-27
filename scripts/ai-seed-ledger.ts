@@ -3285,6 +3285,34 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103242000,
       retirementReason: "fixed-initial-only-slamma-beetle-actual-attack-and-sale-observational-audit",
     }),
+    Object.freeze({
+      id: "frostlamp-v170-103250001-beast-retirement-smoke",
+      disposition: "consumed",
+      startSeed: 103250001,
+      endSeed: 103252000,
+      retirementReason: "first-protocol-aborted-after-27-games-coupled-rylak-portrait-reintroduced-retired-minion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v169-103253001-beast-retirement-compatibility",
+      disposition: "consumed",
+      startSeed: 103253001,
+      endSeed: 103253008,
+      retirementReason: "abandoned-compatibility-envelope-of-aborted-first-protocol",
+    }),
+    Object.freeze({
+      id: "frostlamp-v170-103260001-beast-retirement-smoke-v2",
+      disposition: "consumed",
+      startSeed: 103260001,
+      endSeed: 103262000,
+      retirementReason: "new-fixed-beast-retirement-and-coupled-portrait-exclusion-release-smoke",
+    }),
+    Object.freeze({
+      id: "frostlamp-v169-103263001-beast-retirement-compatibility-v2",
+      disposition: "consumed",
+      startSeed: 103263001,
+      endSeed: 103263008,
+      retirementReason: "frozen-v169-parent-parity-for-v170-second-protocol",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

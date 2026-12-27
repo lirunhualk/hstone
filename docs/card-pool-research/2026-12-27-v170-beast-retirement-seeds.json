@@ -1,0 +1,209 @@
+{
+  "spec": {
+    "blockStart": 103260001,
+    "blockSize": 2000,
+    "salt": "r188-v170-beast-retirement-v2",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103263001,
+    "seeds": 8
+  },
+  "unconditionalCount": 16,
+  "targetedCount": 16,
+  "playedGames": 0,
+  "schedule": [
+    {
+      "seed": 103260037,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-light-the-way"
+    },
+    {
+      "seed": 103261158,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103260269,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103260003,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-sindorei-mirror"
+    },
+    {
+      "seed": 103260384,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103261473,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103261969,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-sindorei-mirror"
+    },
+    {
+      "seed": 103261836,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-titan-grip"
+    },
+    {
+      "seed": 103260528,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-sindorei-mirror"
+    },
+    {
+      "seed": 103261461,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-refund-trick"
+    },
+    {
+      "seed": 103260544,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-money-match"
+    },
+    {
+      "seed": 103260788,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103260271,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-match-fixing"
+    },
+    {
+      "seed": 103261994,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103261782,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-mimiron-clockwork"
+    },
+    {
+      "seed": 103260457,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103261021,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-refund-trick"
+    },
+    {
+      "seed": 103261028,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103260655,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-match-fixing"
+    },
+    {
+      "seed": 103261239,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-light-the-way"
+    },
+    {
+      "seed": 103261142,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-final-hour"
+    },
+    {
+      "seed": 103260458,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103261026,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103260237,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103261247,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103261484,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-perfected-alchemy"
+    },
+    {
+      "seed": 103261117,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-match-fixing"
+    },
+    {
+      "seed": 103261814,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103260294,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103261596,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103261355,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-perfected-alchemy"
+    },
+    {
+      "seed": 103261908,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-gold-carryover"
+    }
+  ]
+}

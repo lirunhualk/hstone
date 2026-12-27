@@ -1,3 +1,4 @@
+import {isV170TrinketAvailable} from "./s15-rotation-v170.ts";
 import {hasV167Rules,S15_STONE_AGE_SLAB_ID} from "./s15-rotation-v167.ts";
 import {hasV166Rules,S15_VOIDTOUCHED_GEOPRIESTESS_ID} from "./s15-rotation-v166.ts";
 import {hasV165Rules,S15_V165_ROSTER_VERSION,S15_GENERATED_SURPRISE_ID} from "./s15-rotation-v165.ts";
@@ -2483,7 +2484,7 @@ function grantRandomAdditionalTrinket(
   );
   const candidates = getEligibleTrinketOfferCandidates(
     trinketsForTier(tier, player.heroPowerId).filter(
-      (candidate) => !player.trinketIds.includes(candidate.id),
+      (candidate) => isV170TrinketAvailable(state.contentVersion,candidate.cardId) && !player.trinketIds.includes(candidate.id),
     ),
     tier,
     context,
@@ -4113,7 +4114,7 @@ function grantTrinketDefinitionWithoutCost(
   player: PlayerState,
   definition: TrinketDefinition,
 ): boolean {
-  if (player.trinketIds.includes(definition.id)) {
+  if (!isV170TrinketAvailable(state.contentVersion,definition.cardId)||player.trinketIds.includes(definition.id)) {
     return false;
   }
   player.trinketIds.push(definition.id);
@@ -4173,6 +4174,7 @@ function applyTrinketDefinition(
   definition: TrinketDefinition,
 ): boolean {
   if (
+    !isV170TrinketAvailable(state.contentVersion,definition.cardId) ||
     player.trinketIds.includes(definition.id) ||
     playerHasRawTrinketOfTier(player, definition.tier) ||
     player.gold < definition.cost ||
@@ -4199,6 +4201,7 @@ function replaceTripVouchersWithGreaterTrinket(
 ): boolean {
   const replaceIndex = player.trinketIds.indexOf(replaceTrinketId);
   if (
+    !isV170TrinketAvailable(state.contentVersion,definition.cardId) ||
     replaceIndex < 0 ||
     getTrinketDefinition(replaceTrinketId).cardId !==
       TRIP_VOUCHERS_CARD_ID ||
@@ -4236,6 +4239,7 @@ function grantAdditionalLesserFromMysteriousOrb(
   definition: TrinketDefinition,
 ): boolean {
   if (
+    !isV170TrinketAvailable(state.contentVersion,definition.cardId) ||
     !player.trinketIds.includes(sourceId) ||
     getTrinketDefinition(sourceId).cardId !== MYSTERIOUS_ORB_CARD_ID ||
     player.trinketCounters[sourceId] !== 1 ||
@@ -4284,7 +4288,7 @@ function mysteryCubeReplacementOptions(
   );
   const eligible = getEligibleTrinketOfferCandidates(
     trinketsForTier("lesser", player.heroPowerId).filter(
-      (definition) => !excludedCardIds.has(definition.cardId),
+      (definition) => isV170TrinketAvailable(state.contentVersion,definition.cardId) && !excludedCardIds.has(definition.cardId),
     ),
     "lesser",
     context,
@@ -4313,6 +4317,7 @@ function replaceMysteryCubeWithLesserTrinket(
 ): boolean {
   const replaceIndex = player.trinketIds.indexOf(replaceTrinketId);
   if (
+    !isV170TrinketAvailable(state.contentVersion,definition.cardId) ||
     replaceIndex < 0 ||
     !isMysteryCubeTrinketSlotId(replaceTrinketId) ||
     definition.tier !== "lesser" ||
@@ -4489,7 +4494,7 @@ function offerTrinkets(
   const human = humanPlayer(state);
   const isEligible = options.eligible ?? (() => true);
   const drawOptions = (player: PlayerState): TrinketDefinition[] => {
-    const candidates = trinketsForTier(tier, player.heroPowerId);
+    const candidates = trinketsForTier(tier, player.heroPowerId).filter(definition=>isV170TrinketAvailable(state.contentVersion,definition.cardId));
     return selectTrinketOffers({
       tier,
       candidates: options.candidateEligible
@@ -24753,7 +24758,7 @@ function resolvePendingInteraction(
     } catch {
       return state;
     }
-    if (definition.tier !== pending.trinketTier) {
+    if (definition.tier !== pending.trinketTier || !isV170TrinketAvailable(state.contentVersion,definition.cardId)) {
       return state;
     }
     const next = cloneHumanActionState(state);

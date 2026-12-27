@@ -1,3 +1,4 @@
+import {hasV170Rules,isV170TrinketAvailable} from "./s15-rotation-v170.ts";
 import {hasV169Rules,S15_KODO_ID} from "./s15-rotation-v169.ts";
 import {hasV168Rules,S15_V168_ADDITIONS} from "./s15-rotation-v168.ts";
 import {hasV167Rules,S15_STONE_AGE_SLAB_ID} from "./s15-rotation-v167.ts";
@@ -2741,6 +2742,11 @@ function hasGeneratedSurprisePoolOwnership(value:unknown):boolean{
 
 function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const pool = value.pool;
+  if(hasV170Rules(value.contentVersion)){
+    const retiredTrinket=(id:unknown)=>typeof id==="string"&&isTrinketDefinitionId(id)&&!isV170TrinketAvailable(value.contentVersion,getTrinketDefinition(id).cardId);
+    if(Array.isArray(value.players)&&value.players.some(p=>isRecord(p)&&Array.isArray(p.trinketIds)&&p.trinketIds.some(retiredTrinket)))return false;
+    if(isRecord(value.pendingInteraction)&&value.pendingInteraction.kind==="trinketChoice"&&Array.isArray(value.pendingInteraction.optionIds)&&value.pendingInteraction.optionIds.some(retiredTrinket))return false;
+  }
   const rotation = isS15RotationRosterVersion(value.contentVersion);
   const eligibility = rosterRotationEligibility(value.contentVersion);
   const spellEligibility=tavernSpellRotationEligibility(value.contentVersion);

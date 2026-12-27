@@ -1,0 +1,209 @@
+{
+  "spec": {
+    "blockStart": 103250001,
+    "blockSize": 2000,
+    "salt": "r188-v170-beast-retirement-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103253001,
+    "seeds": 8
+  },
+  "unconditionalCount": 16,
+  "targetedCount": 16,
+  "playedGames": 0,
+  "schedule": [
+    {
+      "seed": 103251653,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-money-match"
+    },
+    {
+      "seed": 103251264,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-mimiron-clockwork"
+    },
+    {
+      "seed": 103250700,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103251508,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-mimiron-clockwork"
+    },
+    {
+      "seed": 103250926,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103250503,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103251228,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103250716,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103251222,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-match-fixing"
+    },
+    {
+      "seed": 103251104,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103250618,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-light-the-way"
+    },
+    {
+      "seed": 103251057,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-final-hour"
+    },
+    {
+      "seed": 103250625,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-titan-grip"
+    },
+    {
+      "seed": 103251386,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103250588,
+      "stratum": "unconditional",
+      "beast": true,
+      "event": "system-event-match-fixing"
+    },
+    {
+      "seed": 103250668,
+      "stratum": "unconditional",
+      "beast": false,
+      "event": "system-event-perfected-alchemy"
+    },
+    {
+      "seed": 103250761,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-sindorei-mirror"
+    },
+    {
+      "seed": 103250777,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103251219,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-mimiron-clockwork"
+    },
+    {
+      "seed": 103251858,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103251120,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103251578,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103251031,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103251934,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-titan-grip"
+    },
+    {
+      "seed": 103251351,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-perfected-alchemy"
+    },
+    {
+      "seed": 103250660,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103250987,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103251428,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-sindorei-mirror"
+    },
+    {
+      "seed": 103251247,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103250942,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103250169,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103250348,
+      "stratum": "beast",
+      "beast": true,
+      "event": "system-event-treasure-seeker"
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {S15_V170_ROSTER_VERSION,S15_V170_RETIRED_MINION_IDS,isV170RetiredMinion} from "../lib/game/s15-rotation-v170.ts";
 import {S15_V169_ROSTER_VERSION,S15_KODO_ID} from "../lib/game/s15-rotation-v169.ts";
 import {S15_V168_ROSTER_VERSION,S15_CHAMPION_ID,S15_RAVAGER_ID} from "../lib/game/s15-rotation-v168.ts";
 import {S15_V167_ROSTER_VERSION} from "../lib/game/s15-rotation-v167.ts";
@@ -652,7 +653,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V169_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V170_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12346,4 +12347,48 @@ test("v169 Kodo replaces only the historical Tier 7 identity, respects native sh
   const recruit=state.players[0].board.find(c=>c.definitionId==="BG35_801")!;
   assert.deepEqual([recruit.attack,recruit.health],[2,3],"recruitment does not trigger combat observer");
   restoreSave(state);
+});
+
+test("v170 removes exactly twelve confirmed Beast/dual-Beast retirees from all new season pools, without changing spell or Tier 7 definitions",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x17001,undefined,season,S15_V169_ROSTER_VERSION),now=createGame(0x17001,undefined,season,S15_V170_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)).sort(),[...S15_V170_RETIRED_MINION_IDS].sort());
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[]);
+    assert.deepEqual(old.spellPool,now.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V170_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V169_ROSTER_VERSION));
+    for(const id of S15_V170_RETIRED_MINION_IDS){assert.ok(getMinionDefinition(id));const forged=structuredClone(now);forged.pool[id]=0;assert.equal(normalizePersistedGameState(forged),null);}
+    restoreSave(old);restoreSave(now);
+  }
+});
+test("v170 historical normal/golden Beast retirees retain native acquisition/three copies and old save; forged v170 owned prints rejected",()=>{
+  for(const id of S15_V170_RETIRED_MINION_IDS)for(const copies of [1,3]){
+    let old=Array.from({length:32},(_,i)=>createGame(0x17000+i*65537,undefined,FROSTLAMP_SEASON_ID,S15_V169_ROSTER_VERSION)).find(s=>s.pool[id]>0);
+    assert.ok(old);old.players[0].heroPowerId=null;old.players[0].trinketIds=[];old.lobbySystemsEnabled=false;old.systemEventId=null;
+    old=engineerAdd(old,id,copies);const owned=[...old.players[0].board,...old.players[0].hand].filter(c=>c.kind==="minion"&&c.definitionId===id);
+    assert.equal(owned.length,1);assert.equal(owned[0].kind==="minion"&&owned[0].golden,copies===3);restoreSave(old);
+    const forged=structuredClone(old);forged.contentVersion=S15_V170_ROSTER_VERSION;for(const retired of S15_V170_RETIRED_MINION_IDS)delete forged.pool[retired];
+    assert.equal(normalizePersistedGameState(forged),null);
+  }
+});
+test("v170 current Beast lobby has positive ordinary stock in each tier and native shop never draws retirees",()=>{
+  const n=Array.from({length:60},(_,i)=>createLobbyGame(1000003+i*7919,undefined,FROSTLAMP_SEASON_ID,S15_V170_ROSTER_VERSION)).find(s=>s.activeTribes.includes("beast")&&s.activeTribes.length===5);
+  assert.ok(n);const choice=n.pendingInteraction;assert.ok(choice?.kind==="heroChoice");let s=gameReducer(n,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:choice.optionIds[0]});
+  const positive=Object.entries(s.pool).filter(([id,count])=>count>0&&getMinionDefinition(id).tribes?.includes("beast"));for(let tier=1;tier<=6;tier++)assert.ok(positive.some(([id])=>getMinionDefinition(id).tier===tier),"empty Beast tier "+tier);
+  restoreSave(s); // natural lobby, before isolated shop probes
+  s=createGame(n.seed,undefined,FROSTLAMP_SEASON_ID,S15_V170_ROSTER_VERSION);
+  s.players[0].tavernTier=6;
+  for(let i=0;i<30;i++){s.players[0].gold=10;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(s.players[0].shop.length>0&&!s.players[0].shop.some(c=>isV170RetiredMinion(c.definitionId)));}
+  restoreSave(s);
+});
+
+test("v170 blocks coupled Rylak Portrait choice without spending and old v169 still grants actual historical minion",()=>{
+  const id="lesser-trinket-bg35-magicitem-834";
+  for(const version of [S15_V169_ROSTER_VERSION,S15_V170_ROSTER_VERSION] as const){
+    const s=createGame(0x17020,undefined,FROSTLAMP_SEASON_ID,version),p=s.players[0];p.gold=10;s.round=6;
+    s.pendingInteraction={kind:"trinketChoice",interactionId:"v170-portrait-source",playerId:p.id,sourceInstanceId:"v170-portrait",trinketTier:"lesser",optionIds:[id]};
+    const next=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"v170-portrait-source",optionInstanceId:id});
+    if(version===S15_V169_ROSTER_VERSION){assert.ok(next.players[0].trinketIds.includes(id));assert.ok(next.players[0].hand.some(c=>c.definitionId==="BG26_801"));}
+    else {assert.deepEqual(next,s);assert.equal(next.players[0].gold,10);assert.ok(!next.players[0].hand.some(c=>c.definitionId==="BG26_801"));}
+  }
+  const forged=createGame(0x17021,undefined,FROSTLAMP_SEASON_ID,S15_V170_ROSTER_VERSION);forged.players[0].trinketIds=[id];forged.players[0].trinketCounters={[id]:0};assert.equal(normalizePersistedGameState(forged),null);
 });

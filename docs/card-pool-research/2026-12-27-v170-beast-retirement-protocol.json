@@ -1,0 +1,37 @@
+{
+  "protocol": "r188-v170-beast-retirement-v2",
+  "parent": "3179545859f99aa317f03e8b3d9f15641d95f9b5",
+  "spec": {
+    "blockStart": 103260001,
+    "blockSize": 2000,
+    "salt": "r188-v170-beast-retirement-v2",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103263001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "manifestSha256": "220c29b149a3829590fa3bb551b04e3270ee0f8d1dcfbbe54864e149b884074b",
+  "poolHash": "dd48f4ab863a7db20174639bc590f8c6d142accfffc70fab54eb675cc7514a6f",
+  "baselinePoolHash": "1c40949be0dd5ea495a6d865e680a51e0647f1c8c8082d450cbe6b589bce6d8a",
+  "candidateFilesSha256": {
+    "scripts/smoke-s15-v170.ts": "ddb6e513f7a5d3f01ffcd54d67f168adfaa5d7cba7af44e918385e96c50ddaf3",
+    "lib/game/engine.ts": "89b3f0495da2682010cc0d70ba1279ba2983f9a501c251087990174a829b5323",
+    "lib/game/content.ts": "cf650d3477c1b26b3eec4233a98be74cbd059c76d3d0d23285cd7354e1635c8e",
+    "lib/game/save.ts": "7697f2f03f078576b2df1bda166f2d2f722a2eae19fed243f1197320dc05b5f6",
+    "lib/game/s15-rotation-v169.ts": "c4d06ce9973d61b2b73010cb16679658900ca42059151f45ae304dd269867ded",
+    "lib/game/s15-rotation-v170.ts": "8e699042517d2496e60f49d34d21bf77ca7833a11c13663386543c48dcfdb931",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "6040f699067a06a4e17e03f945814542b6ba9607567a3e65814f18e1c214c115"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "4239140928f8dc31f0125ab1974087644bd170555e364aa21d9488a9e1b406c7",
+    "lib/game/content.ts": "a382c8a7fe373dc342f19ae03672979681dd92cecdb1cb6e192a26d827b9161c",
+    "lib/game/save.ts": "c829f92ace3520304b1c1b612351e2d0719377998ebe8bd6d6918108e864d023",
+    "lib/game/s15-rotation-v169.ts": "c232ffbccfb74478d3dc0ec8a41bc77ee1b77988f0361e5d89670bc0758f4da5",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "a435b18b185d9a53a4992a27d48787f6dd0f6a878843e800775c5edf34bb6cbd"
+  },
+  "scope": "New seeds after first abort: 16 unconditional +16 initial Beast; no retired identity anywhere, no Rylak portrait ownership/offer, native phase parity, save validation; independent 8 old v169 games exact frozen-parent phase parity. No AI strength claim."
+}
