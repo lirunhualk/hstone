@@ -1,0 +1,51 @@
+{
+  "spec": {
+    "blockStart": 103300001,
+    "blockSize": 2000,
+    "salt": "r192-v173-murloc-retirement-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103303001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v173",
+    "poolHash": "337bddf4017266fb5e7284c0e242cc2b9fa2122dd0b0e0b9561c2d82ecb9c7c9",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v172",
+    "poolHash": "89a40ae5d868b80ab1058c4172a980370db3de49dba7b56915865bb856ea08d5",
+    "initialHealth": 40
+  },
+  "protocolSha256": "e28aa21a1e9611239fc860a1d4e03cef1067d0cdeb6f9f8e50a73ce82de38d61",
+  "manifestSha256": "1f3c9c022fd8d24895d1c84602d29edb1dc67737682dc5768b82c45e4e525756",
+  "journalSha256": "0b740728af285aee4bfeb83ba663e706804b76ed2e7eebc8cc3a4fb32d1821b1",
+  "summary": {
+    "completed": 32,
+    "phases": 1184,
+    "verifiedSaves": 1184,
+    "murlocPurchases": 322,
+    "murlocBoardPhases": 2326,
+    "murlocPurchasesBySeat": {
+      "player-2": 37,
+      "player-6": 38,
+      "player-3": 57,
+      "player-5": 26,
+      "player-4": 41,
+      "player-7": 46,
+      "player-1": 40,
+      "player-0": 37
+    },
+    "murlocGames": 25,
+    "legacyCompleted": 8,
+    "legacyPhases": 298,
+    "legacyRetiredSeen": 216,
+    "promotion": false
+  }
+}

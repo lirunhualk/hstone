@@ -1,0 +1,209 @@
+{
+  "spec": {
+    "blockStart": 103300001,
+    "blockSize": 2000,
+    "salt": "r192-v173-murloc-retirement-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103303001,
+    "seeds": 8
+  },
+  "unconditionalCount": 16,
+  "targetedCount": 16,
+  "playedGames": 0,
+  "schedule": [
+    {
+      "seed": 103300195,
+      "stratum": "unconditional",
+      "murloc": false,
+      "event": "system-event-titan-grip"
+    },
+    {
+      "seed": 103301546,
+      "stratum": "unconditional",
+      "murloc": true,
+      "event": "system-event-sandglass"
+    },
+    {
+      "seed": 103301717,
+      "stratum": "unconditional",
+      "murloc": false,
+      "event": "system-event-sindorei-mirror"
+    },
+    {
+      "seed": 103301887,
+      "stratum": "unconditional",
+      "murloc": true,
+      "event": "system-event-titan-grip"
+    },
+    {
+      "seed": 103301675,
+      "stratum": "unconditional",
+      "murloc": false,
+      "event": "system-event-perfected-alchemy"
+    },
+    {
+      "seed": 103300509,
+      "stratum": "unconditional",
+      "murloc": true,
+      "event": "system-event-refund-trick"
+    },
+    {
+      "seed": 103300081,
+      "stratum": "unconditional",
+      "murloc": false,
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103300816,
+      "stratum": "unconditional",
+      "murloc": false,
+      "event": "system-event-match-fixing"
+    },
+    {
+      "seed": 103300156,
+      "stratum": "unconditional",
+      "murloc": false,
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103300305,
+      "stratum": "unconditional",
+      "murloc": true,
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103301272,
+      "stratum": "unconditional",
+      "murloc": true,
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103300349,
+      "stratum": "unconditional",
+      "murloc": true,
+      "event": "system-event-light-the-way"
+    },
+    {
+      "seed": 103300482,
+      "stratum": "unconditional",
+      "murloc": true,
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103300179,
+      "stratum": "unconditional",
+      "murloc": true,
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103300176,
+      "stratum": "unconditional",
+      "murloc": true,
+      "event": "system-event-money-match"
+    },
+    {
+      "seed": 103300972,
+      "stratum": "unconditional",
+      "murloc": false,
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103301465,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103301208,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103301927,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103300226,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103301869,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103301041,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-mimiron-clockwork"
+    },
+    {
+      "seed": 103300209,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103300897,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-titan-grip"
+    },
+    {
+      "seed": 103300317,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103301022,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103301259,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103300993,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103301134,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103300088,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103301401,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103301346,
+      "stratum": "murloc",
+      "murloc": true,
+      "event": "system-event-full-house"
+    }
+  ]
+}

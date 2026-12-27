@@ -1,0 +1,138 @@
+{
+  "build": 260747,
+  "officialNotes": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "latestPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "source": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba"
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+    }
+  },
+  "retired": [
+    {
+      "id": "BG33_140",
+      "nameEN": "River Skipper",
+      "nameZH": "江河弹跳鱼",
+      "tier": 1,
+      "normalDbf": 122092,
+      "goldenId": "BG33_140_G",
+      "goldenDbf": 122093,
+      "currentPoolEN": false,
+      "currentPoolZH": false
+    },
+    {
+      "id": "BG26_360",
+      "nameEN": "Scourfin",
+      "nameZH": "寻宝鱼人",
+      "tier": 3,
+      "normalDbf": 100930,
+      "goldenId": "BG26_360_G",
+      "goldenDbf": 100931,
+      "currentPoolEN": false,
+      "currentPoolZH": false
+    },
+    {
+      "id": "BG33_894",
+      "nameEN": "Coldlight Diver",
+      "nameZH": "寒光潜水鱼人",
+      "tier": 3,
+      "normalDbf": 122283,
+      "goldenId": "BG33_894_G",
+      "goldenDbf": 122284,
+      "currentPoolEN": false,
+      "currentPoolZH": false
+    },
+    {
+      "id": "BGS_030",
+      "nameEN": "King Bagurgle",
+      "nameZH": "拜戈尔格国王",
+      "tier": 4,
+      "normalDbf": 60247,
+      "goldenId": "TB_BaconUps_100",
+      "goldenDbf": 60396,
+      "currentPoolEN": false,
+      "currentPoolZH": false
+    },
+    {
+      "id": "BG30_122",
+      "nameEN": "Mrglin' Burglar",
+      "nameZH": "鱼人蟊贼",
+      "tier": 5,
+      "normalDbf": 114391,
+      "goldenId": "BG30_122_G",
+      "goldenDbf": 114392,
+      "currentPoolEN": false,
+      "currentPoolZH": false
+    },
+    {
+      "id": "BG33_318",
+      "nameEN": "Bile Spitter",
+      "nameZH": "怒胆喷毒鱼人",
+      "tier": 5,
+      "normalDbf": 122219,
+      "goldenId": "BG33_318_G",
+      "goldenDbf": 122220,
+      "currentPoolEN": false,
+      "currentPoolZH": false
+    },
+    {
+      "id": "BG35_895",
+      "nameEN": "Tidecaller Prophet",
+      "nameZH": "招潮者先知",
+      "tier": 5,
+      "normalDbf": 131608,
+      "goldenId": "BG35_895_G",
+      "goldenDbf": 131609,
+      "currentPoolEN": false,
+      "currentPoolZH": false
+    },
+    {
+      "id": "BG33_891",
+      "nameEN": "Magicfin Mycologist",
+      "nameZH": "魔鳍真菌学家",
+      "tier": 6,
+      "normalDbf": 122277,
+      "goldenId": "BG33_891_G",
+      "goldenDbf": 122278,
+      "currentPoolEN": false,
+      "currentPoolZH": false
+    }
+  ],
+  "withheld": [
+    {
+      "id": "BG35_140",
+      "reason": "legacy Errgl Sticker BG35_MagicItem_309 grants family, and Cousin depends on family; retained in Frostlamp pending isolated transition",
+      "currentPool": false
+    },
+    {
+      "id": "BG35_141",
+      "reason": "legacy Errgl Sticker BG35_MagicItem_309 grants family, and Cousin depends on family; retained in Frostlamp pending isolated transition",
+      "currentPool": false
+    },
+    {
+      "id": "BG35_142",
+      "reason": "legacy Errgl Sticker BG35_MagicItem_309 grants family, and Cousin depends on family; retained in Frostlamp pending isolated transition",
+      "currentPool": false
+    }
+  ],
+  "positiveMurlocTiersBefore": [
+    3,
+    3,
+    7,
+    4,
+    10,
+    4
+  ],
+  "positiveMurlocTiersAfter": [
+    2,
+    3,
+    5,
+    3,
+    7,
+    3
+  ]
+}

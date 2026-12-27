@@ -1,3 +1,4 @@
+import {S15_V173_ROSTER_VERSION,S15_V173_RETIRED_MINION_IDS,isV173RetiredMinion} from "../lib/game/s15-rotation-v173.ts";
 import {S15_V172_ROSTER_VERSION,S15_V172_RETIRED_MINION_IDS,isV172RetiredMinion} from "../lib/game/s15-rotation-v172.ts";
 import {S15_V171_ROSTER_VERSION,S15_V171_RETIRED_MINION_IDS,isV171RetiredMinion} from "../lib/game/s15-rotation-v171.ts";
 import {S15_V170_ROSTER_VERSION,S15_V170_RETIRED_MINION_IDS,isV170RetiredMinion} from "../lib/game/s15-rotation-v170.ts";
@@ -655,7 +656,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V172_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V173_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12482,4 +12483,47 @@ test("v172 blocks two removed Mech portraits; v171 retains each real historical 
     }
     const forged=createGame(0x17221,undefined,FROSTLAMP_SEASON_ID,S15_V172_ROSTER_VERSION);forged.players[0].trinketIds=[id];forged.players[0].trinketCounters={[id]:0};assert.equal(normalizePersistedGameState(forged),null);
   }
+});
+
+test("v173 removes exactly eight confirmed Murloc retirees from all new season pools, without changing spell or Tier 7 definitions",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x17301,undefined,season,S15_V172_ROSTER_VERSION),now=createGame(0x17301,undefined,season,S15_V173_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)).sort(),[...S15_V173_RETIRED_MINION_IDS].sort());
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[]);
+    assert.deepEqual(old.spellPool,now.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V173_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V172_ROSTER_VERSION));
+    for(const id of S15_V173_RETIRED_MINION_IDS){assert.ok(getMinionDefinition(id));const forged=structuredClone(now);forged.pool[id]=0;assert.equal(normalizePersistedGameState(forged),null);}
+    restoreSave(old);restoreSave(now);
+  }
+});
+test("v173 historical normal/golden Murloc retirees retain native acquisition/three copies and old save; forged v173 owned prints rejected",()=>{
+  for(const id of S15_V173_RETIRED_MINION_IDS)for(const copies of [1,3]){
+    let old=Array.from({length:32},(_,i)=>createGame(0x17300+i*65537,undefined,FROSTLAMP_SEASON_ID,S15_V172_ROSTER_VERSION)).find(s=>s.pool[id]>0);
+    assert.ok(old);old.players[0].heroPowerId=null;old.players[0].trinketIds=[];old.lobbySystemsEnabled=false;old.systemEventId=null;
+    old=engineerAdd(old,id,copies);const owned=[...old.players[0].board,...old.players[0].hand].filter(c=>c.kind==="minion"&&c.definitionId===id);
+    assert.equal(owned.length,1);assert.equal(owned[0].kind==="minion"&&owned[0].golden,copies===3);restoreSave(old);
+    const forged=structuredClone(old);forged.contentVersion=S15_V173_ROSTER_VERSION;for(const retired of S15_V173_RETIRED_MINION_IDS)delete forged.pool[retired];
+    assert.equal(normalizePersistedGameState(forged),null);
+  }
+});
+test("v173 current Murloc lobby has positive ordinary stock in each tier and native shop never draws retirees",()=>{
+  const n=Array.from({length:60},(_,i)=>createLobbyGame(1000003+i*7919,undefined,FROSTLAMP_SEASON_ID,S15_V173_ROSTER_VERSION)).find(s=>s.activeTribes.includes("murloc")&&s.activeTribes.length===5);
+  assert.ok(n);const choice=n.pendingInteraction;assert.ok(choice?.kind==="heroChoice");let s=gameReducer(n,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:choice.optionIds[0]});
+  const positive=Object.entries(s.pool).filter(([id,count])=>count>0&&getMinionDefinition(id).tribes?.includes("murloc"));for(let tier=1;tier<=6;tier++)assert.ok(positive.some(([id])=>getMinionDefinition(id).tier===tier),"empty Murloc tier "+tier);
+  restoreSave(s); // natural lobby, before isolated shop probes
+  s=createGame(n.seed,undefined,FROSTLAMP_SEASON_ID,S15_V173_ROSTER_VERSION);
+  s.players[0].tavernTier=6;
+  for(let i=0;i<30;i++){s.players[0].gold=10;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(s.players[0].shop.length>0&&!s.players[0].shop.some(c=>isV173RetiredMinion(c.definitionId)));}
+  restoreSave(s);
+});
+
+test("v173 preserves the three retired-but-coupled Mrrglton family cards and original Errgl Sticker rule",()=>{
+  const ids=["BG35_140","BG35_141","BG35_142"];
+  const id="lesser-trinket-bg35-magicitem-309";
+  const s=Array.from({length:64},(_,i)=>createGame(0x17320+i*65537,undefined,FROSTLAMP_SEASON_ID,S15_V173_ROSTER_VERSION)).find(g=>ids.every(c=>g.pool[c]>0));
+  assert.ok(s);const p=s.players[0];p.gold=10;s.round=6;
+  s.pendingInteraction={kind:"trinketChoice",interactionId:"v173-sticker-source",playerId:p.id,sourceInstanceId:"v173-sticker",trinketTier:"lesser",optionIds:[id]};
+  const next=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"v173-sticker-source",optionInstanceId:id});
+  assert.ok(next.players[0].trinketIds.includes(id));assert.ok(next.players[0].hand.some(c=>c.definitionId==="BG35_140"||c.definitionId==="BG35_141"));
+  restoreSave(next);
 });

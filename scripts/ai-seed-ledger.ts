@@ -3348,6 +3348,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103293008,
       retirementReason: "frozen-v171-parent-parity-for-v172-protocol",
     }),
+    Object.freeze({
+      id: "frostlamp-v173-103300001-murloc-retirement-smoke",
+      disposition: "consumed",
+      startSeed: 103300001,
+      endSeed: 103302000,
+      retirementReason: "fixed-murloc-retirement-release-smoke",
+    }),
+    Object.freeze({
+      id: "frostlamp-v172-103303001-murloc-retirement-compatibility",
+      disposition: "consumed",
+      startSeed: 103303001,
+      endSeed: 103303008,
+      retirementReason: "frozen-v172-parent-parity-for-v173-protocol",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
