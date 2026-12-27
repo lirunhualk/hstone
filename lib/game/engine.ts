@@ -12081,7 +12081,7 @@ function stealHighestAttackMinions(state:GameState,player:PlayerState,count:numb
   }
 }
 
-function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:string,targetInstanceId?:string):boolean{
+function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:string,targetInstanceId?:string,timing?:TempleTimingNativeChoice):boolean{
   const quote=getMinionActivationQuote(state,player.id,sourceInstanceId);
   if(!quote?.usable||!quote.affordable||!validActivationTarget(quote,targetInstanceId))return false;
   const source=player.board.find(c=>c.instanceId===sourceInstanceId)!;
@@ -12103,6 +12103,7 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
   const decoySteals=tracker&&ability.kind==="stealHighestAttackMinions"?[] as NonNullable<AiMinionActivationReceipt["decoySteals"]>:undefined;
   const goldBeforeDestroy=player.gold;
   const beforeDestroyBoard=tracker&&ability.kind==="destroyUndeadForGold"?new Set(player.board.map(c=>c.instanceId)):undefined;
+  const finishTempleTiming=ability.kind==="grantTemporaryBonusKeywords"?beginTempleAcquisitionTiming(state,player,source,targetInstanceId!,quote.targetInstanceIds!,timing):undefined;
   setEffectCounter(source,S15_ACTIVATION_USED_ROUND_COUNTER,state.round);
   if(!spendGold(state,player,quote.cost,"activation"))throw Error("validated minion activation budget drift");
   if(ability.kind==="castDragonstorm"){
@@ -12136,6 +12137,7 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
     const finishKeywordTrace=beginTempleKeywordObservation(state,player,source,target,quote.targetInstanceIds!,2*repetitions);
     grantRandomRecruitBonusKeywords(state,player,target,2*repetitions,true,"temple",source.instanceId);
     finishKeywordTrace?.();
+    finishTempleTiming?.();
   }else if(ability.kind==="destroyUndeadForGold"){
     // Golden changes the payout, not the target count. Destroy once through
     // the native recruit death path (including deathrattles, Reborn, missions,
@@ -29363,7 +29365,8 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       (plannedActivation.source.definitionId===S15_CROOKED_BANKER_ID||plannedActivation.source.definitionId===S15_GRAVEYARD_SKULKER_ID||
         plannedActivation.efficiency>=Math.max(1.7,minionEfficiency*0.85,spellEfficiency))){
       const before=beforeBudgetAction();
-      if(activateMinion(state,player,plannedActivation.source.instanceId,plannedActivation.targetInstanceId)){
+      const timing=templeAcquisitionTrackers.has(state)?{phase:"loop" as const,actions,refreshes,bestMinionId:bestMinionOffer?.instanceId??null,bestSpellId:spellOffer?.instanceId??null,protectedId:galakrondChainTargetInstanceId}:undefined;
+      if(activateMinion(state,player,plannedActivation.source.instanceId,plannedActivation.targetInstanceId,timing)){
         settleBudgetAction(before,"activation");actions+=1;continue;
       }
     }
@@ -29700,7 +29703,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       const best=player.board.filter(c=>quote.targetInstanceIds?.includes(c.instanceId))
         .map(target=>({target,value:aiTempleKeywordValue(player,target,source.golden?4:2)}))
         .filter(row=>row.value>0).sort((a,b)=>b.value-a.value||a.target.instanceId.localeCompare(b.target.instanceId))[0];
-      if(best&&activateMinion(state,player,source.instanceId,best.target.instanceId))actions++;
+      if(best&&activateMinion(state,player,source.instanceId,best.target.instanceId,templeAcquisitionTrackers.has(state)?{phase:"final",actions,refreshes,bestMinionId:null,bestSpellId:null,protectedId:galakrondChainTargetInstanceId}:undefined))actions++;
     }
   }
   if (stopForDeath()) return;
@@ -45924,6 +45927,82 @@ export interface AiShopFunnelRow{
   afterActionHandIds:string[];afterActionShopIds:string[];afterEndTurnHandIds:string[];afterEndTurnShopIds:string[];
   frozen:boolean;
 }
+type TempleTimingNativeChoice={phase:"loop"|"final";actions:number;refreshes:number;bestMinionId:string|null;bestSpellId:string|null;protectedId:string|null};
+const TEMPLE_PAYOFF_IDS=new Set([S15_VOIDTOUCHED_GEOPRIESTESS_ID,S15_DRIFTAWAY_DJINNI_ID,S15_DESERT_DUELIST_ID,S15_CRAFTY_COOKFIRE_ID]);
+export interface AiTempleAcquisitionTiming {
+  sourceId:string;targetId:string;golden:boolean;native:TempleTimingNativeChoice|null;
+  gold:number;tier:number;handSize:number;boardSize:number;gemAttack:number;gemHealth:number;
+  beforePayoffs:Array<{id:string;definitionId:string;golden:boolean}>;
+  targetKeywordsBefore:string[];targetKeywordsAfter:string[];actualTempleGains:string[];
+  legalTargets:Array<{id:string;definitionId:string;keywords:string[];nativeScore:number;freshCapacity:number}>;
+  purchasesBefore:number;salesBefore:number;refreshesBefore:number;
+  offers:Array<{id:string;definitionId:string;golden:boolean;cost:number|null;currency:"gold"|"health"|null;
+    canBuy:boolean;safeToPlay:boolean;rawDamage:number;copies:number;certifiedReplace:boolean;soldId:string|null;growthLoss:number|null}>;
+  held:Array<{id:string;definitionId:string;golden:boolean}>;
+  gemPulses:AiGeopriestessGemReceipt[];
+}
+export interface AiTempleAcquisitionRow {
+  seat:PlayerId;profile:string;round:number;tier:number;activations:AiTempleAcquisitionTiming[];
+  purchases:RecruitCardPurchase[];sales:AiRecruitFlowTracker["sales"];refreshes:AiRecruitFlowTracker["refreshes"];
+  afterActions:AiRecruitFlowSnapshot;afterEndTurn:AiRecruitFlowSnapshot;afterEndTurnHandIds:string[];
+}
+const templeAcquisitionTrackers=new WeakMap<GameState,{player:PlayerState;rows:AiTempleAcquisitionTiming[];gems:AiGeopriestessGemReceipt[];keywords:AiBonusKeywordGainReceipt[]}>();
+function beginTempleAcquisitionTiming(state:GameState,player:PlayerState,source:BoardMinionInstance,targetId:string,legalIds:readonly string[],native:TempleTimingNativeChoice|undefined):(()=>void)|undefined{
+  const track=templeAcquisitionTrackers.get(state),flow=aiRecruitFlowTrackers.get(state);
+  if(track?.player!==player||flow?.player!==player||state.round<6||player.id==="player-0")return;
+  const target=player.board.find(c=>c.instanceId===targetId);if(!target)return;
+  const keys=(c:BoardMinionInstance)=>S15_RANDOM_BONUS_KEYWORDS.filter(k=>c[k]===true);
+  const snapshot=(c:BoardMinionInstance)=>({id:c.instanceId,definitionId:c.definitionId,golden:c.golden});
+  const beforePayoffs=player.board.filter(c=>c.health>0&&TEMPLE_PAYOFF_IDS.has(c.definitionId)).map(snapshot);
+  const held=player.hand.filter((c):c is BoardMinionInstance=>c.kind==="minion"&&TEMPLE_PAYOFF_IDS.has(c.definitionId)).map(snapshot);
+  const offers=player.shop.flatMap((offer,index)=>{
+    if(!TEMPLE_PAYOFF_IDS.has(offer.definitionId))return [];
+    const q=getMinionPurchaseQuote(state,player.id,index),copies=tripleProgressForCandidate(player,offer),canBuy=canAiPurchaseMinion(state,player,index);
+    const plan=canBuy&&copies<2?aiReplacementPlan(player,offer):null;
+    const details=plan?aiReplacementOptions(player,offer).find(o=>o.boardIndex===plan.boardIndex):undefined;
+    return [{...snapshot(offer),cost:q?.cost??null,currency:q?.currency??null,canBuy,safeToPlay:canAiSafelyPlayMinion(state,player,offer),
+      rawDamage:projectedAiMinionPlayDamage(state,player,offer).rawDamage,copies,certifiedReplace:plan!==null,
+      soldId:plan?player.board[plan.boardIndex].instanceId:null,growthLoss:details?.growthLoss??null}];
+  });
+  const row:AiTempleAcquisitionTiming={sourceId:source.instanceId,targetId, golden:source.golden,native:native?{...native}:null,
+    gold:player.gold,tier:player.tavernTier,handSize:player.hand.length,boardSize:player.board.length,gemAttack:player.bloodGemAttack,gemHealth:player.bloodGemHealth,
+    beforePayoffs,targetKeywordsBefore:keys(target),targetKeywordsAfter:[],actualTempleGains:[],
+    legalTargets:player.board.filter(c=>legalIds.includes(c.instanceId)).map(c=>({id:c.instanceId,definitionId:c.definitionId,keywords:keys(c),
+      nativeScore:aiTempleKeywordValue(player,c,source.golden?4:2),freshCapacity:Math.min(source.golden?4:2,S15_RANDOM_BONUS_KEYWORDS.length-keys(c).length)})),
+    purchasesBefore:flow.freshPurchases.length,
+    salesBefore:flow.sales.length,refreshesBefore:flow.refreshes.length,offers,held,gemPulses:[]};
+  const g=track.gems.length,k=track.keywords.length;
+  return ()=>{
+    row.targetKeywordsAfter=keys(target);
+    row.actualTempleGains=track.keywords.slice(k).filter(r=>r.phase==="recruit"&&r.origin==="temple"&&r.sourceId===source.instanceId&&r.targetId===targetId).map(r=>r.keyword);
+    row.gemPulses=track.gems.slice(g);track.rows.push(row);
+  };
+}
+/** Native timing observations before real paid/zero-cost decisions. The
+ * callbacks never change decisions, and no alternative state is simulated. */
+export function advanceHeadlessGameWithTempleAcquisitionTimingDiagnostics(state:GameState,observe:(row:AiTempleAcquisitionRow)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  if(activeBonusKeywordObservation)throw Error("bonus keyword observation cannot nest");
+  const gems:AiGeopriestessGemReceipt[]=[],keywords:AiBonusKeywordGainReceipt[]=[];
+  activeBonusKeywordObservation={state:next,observe:r=>keywords.push(r)};geopriestessObservers.set(next,r=>gems.push(r));
+  try{
+    if(next.phase==="recruit")endTurn(next,(current,player)=>{
+      if(player.id==="player-0"||current.round<6){runAiRecruit(current,player);finishPlayerRecruit(current,player);return;}
+      const flow:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[]};
+      const rows:AiTempleAcquisitionTiming[]=[];
+      aiRecruitFlowTrackers.set(current,flow);templeAcquisitionTrackers.set(current,{player,rows,gems,keywords});
+      try{
+        runAiRecruit(current,player);const afterActions=flowSnapshot(player);finishPlayerRecruit(current,player);
+        observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,tier:player.tavernTier,activations:rows,
+          purchases:flow.freshPurchases.map(p=>({...p})),sales:flow.sales.map(s=>({...s})),refreshes:flow.refreshes.map(r=>({...r})),
+          afterActions,afterEndTurn:flowSnapshot(player),afterEndTurnHandIds:player.hand.map(c=>c.instanceId)});
+      }finally{aiRecruitFlowTrackers.delete(current);templeAcquisitionTrackers.delete(current);}
+    });
+    else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");return next;
+  }finally{activeBonusKeywordObservation=null;geopriestessObservers.delete(next);}
+}
+
 /** Offline-only actual native offer funnel. Observation snapshots only; the
  * formal gameplay policy cannot access the tracker or callbacks. */
 export function advanceHeadlessGameWithShopFunnelDiagnostics(state:GameState,observe:(row:AiShopFunnelRow)=>void):GameState{

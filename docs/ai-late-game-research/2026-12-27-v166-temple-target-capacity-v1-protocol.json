@@ -1,0 +1,25 @@
+{
+  "protocol": "v166-temple-target-capacity-v1",
+  "baselineCommit": "3b9042d51f6692f2b2933d2acd19426b4ad87dbe",
+  "spec": {
+    "blockStart": 103170001,
+    "blockSize": 2000,
+    "salt": "r181-v166-temple-target-capacity-v1",
+    "candidateCount": 64
+  },
+  "maxPhases": 80,
+  "manifestSha256": "0c709f2717238cbb61c34f5a8dcee909cae7c529849e052db1d6adbd35b920d8",
+  "poolHash": "4ddba5838e6b010517f6e492287525799d90173629a87334fac1f20d8563fe66",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "7276dbf1fd63209a3687edf6a6dcb086e8346039590d94b586e2dd2d68f455da",
+    "lib/game/ai-composition.ts": "859fb07adf7bd5c281fa8ef4a6ade2e87b01cf5b631eedb14f07c21ba9175611",
+    "lib/game/content.ts": "935974c12aba1b4c72d396b0fd70630525120546690c83009d4210081700c6ea",
+    "scripts/diagnose-ai-temple-target-capacity-v1.ts": "b0816bcd03b760f1d4f7232d380bfaab16e7cb0571070675fdc8d0d35a5a4ce2"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "2513efb44974451505aa4646209b213b1435083ea0128a21463be8df71b3e893",
+    "lib/game/ai-composition.ts": "859fb07adf7bd5c281fa8ef4a6ade2e87b01cf5b631eedb14f07c21ba9175611",
+    "lib/game/content.ts": "935974c12aba1b4c72d396b0fd70630525120546690c83009d4210081700c6ea"
+  },
+  "scope": "Unconditional fixed hashed seats, no initialization read or balancing. Native R6+ Temple actual choice, R9+ actual Geopriestess trigger and strictly higher legal fresh-keyword capacity on alternative surviving to same combat. At least 12 games/4 profiles for independent candidate; no causal prediction. First acquisition question cancelled because static native final-only path and failed initial balance; new target-capacity audit is independent."
+}

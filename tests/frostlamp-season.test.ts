@@ -12094,3 +12094,25 @@ test("v166 two distinct physical Geopriestesses observe the same event independe
     assert.deepEqual([after.bloodGemAttack-c.a,after.bloodGemHealth-c.h],[count*2,count*3]);}
   restoreSave(next);
 });
+
+test("v166 Temple timing observer records actual keyword grants and exact synchronous Geopriestess gem pulses, no state drift",async()=>{
+  const {advanceHeadlessGameWithTempleAcquisitionTimingDiagnostics}=await import("../lib/game/engine.ts");
+  let s=geopriestessFixture();s.players[0].gold=0;s.players[0].freeRefreshes=0;s=bankerAllBots(s);
+  s.players[1].bloodGemAttack=2;s.players[1].bloodGemHealth=3;
+  const before=JSON.stringify(s),rows:import("../lib/game/engine.ts").AiTempleAcquisitionRow[]=[];
+  const next=advanceHeadlessGameWithTempleAcquisitionTimingDiagnostics(s,row=>rows.push(row));
+  assert.deepEqual(next,advanceHeadlessGame(s));assert.equal(JSON.stringify(s),before);
+  const row=rows.find(r=>r.seat==="player-1")!;assert.ok(row);
+  assert.equal(row.activations.length,1);
+  const a=row.activations[0];assert.equal(a.actualTempleGains.length,2);assert.equal(new Set(a.actualTempleGains).size,2);
+  assert.ok(a.native?.phase==="loop"||a.native?.phase==="final");
+  assert.equal(a.beforePayoffs.length,1);assert.equal(a.beforePayoffs[0].definitionId,S15_VOIDTOUCHED_GEOPRIESTESS_ID);
+  assert.equal(a.gemPulses.length,8);assert.ok(a.gemPulses.every(g=>g.sourceId===a.beforePayoffs[0].id&&g.targetId!==g.sourceId));
+  assert.equal(a.gemPulses.reduce((n,g)=>n+g.gemAttackDelta+g.gemHealthDelta,0),40);
+  const chosen=a.legalTargets.find(t=>t.id===a.targetId)!;assert.ok(chosen);assert.equal(chosen.freshCapacity,2);
+  assert.equal(Math.max(...a.legalTargets.map(t=>t.freshCapacity)),2);
+  assert.equal(chosen.id,[...a.legalTargets].filter(t=>t.nativeScore>0).sort((x,y)=>y.nativeScore-x.nativeScore||x.id.localeCompare(y.id))[0].id);
+  assert.equal(a.purchasesBefore,0);assert.equal(row.purchases.length,0);assert.ok(row.afterEndTurn.board.some(c=>c.instanceId===a.beforePayoffs[0].id));
+  const mutated=advanceHeadlessGameWithTempleAcquisitionTimingDiagnostics(s,r=>{r.activations.length=0;r.afterEndTurn.board.length=0;});
+  assert.deepEqual(mutated,next);
+});

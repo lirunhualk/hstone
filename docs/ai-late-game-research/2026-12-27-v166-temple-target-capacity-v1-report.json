@@ -1,0 +1,143 @@
+{
+  "spec": {
+    "blockStart": 103170001,
+    "blockSize": 2000,
+    "salt": "r181-v166-temple-target-capacity-v1",
+    "candidateCount": 64
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v166",
+    "poolHash": "4ddba5838e6b010517f6e492287525799d90173629a87334fac1f20d8563fe66",
+    "initialHealth": 40
+  },
+  "manifestSha256": "0c709f2717238cbb61c34f5a8dcee909cae7c529849e052db1d6adbd35b920d8",
+  "protocolSha256": "40a8199a5ccc6e0598143b2951ba27c007b520ed0f660b5513a3bb019aa03452",
+  "journalSha256": "2f5698e7be5389973993f33e5b29b3f37ff622a8ac92d96719b22dda526247ec",
+  "summary": {
+    "games": 64,
+    "phases": 2330,
+    "allRecruitRows": 4186,
+    "activations": 56,
+    "late": 54,
+    "loop": 0,
+    "final": 56,
+    "withWatcher": 4,
+    "actualGains": 112,
+    "gems": 0,
+    "lateGems": 0,
+    "heldLaterCombat": 0,
+    "offerEpisodes": 3,
+    "lateOfferEpisodes": 3,
+    "ready": 0,
+    "laterBought": 0,
+    "laterBoughtOnBoard": 0,
+    "strict": 0,
+    "strictGames": 0,
+    "strictProfiles": 0,
+    "acquisitionGate": false,
+    "capacityTies": 56,
+    "capacityGap": 0,
+    "lateCapacityGap": 0,
+    "watcherGap": 0,
+    "priestGap": 0,
+    "targetStrict": 0,
+    "targetStrictGames": 0,
+    "targetStrictProfiles": 0,
+    "targetGate": false,
+    "targetWindows": [],
+    "perProfile": {
+      "powerLevel": {
+        "activations": 10,
+        "late": 9,
+        "gems": 0,
+        "strict": 0
+      },
+      "economy": {
+        "activations": 10,
+        "late": 9,
+        "gems": 0,
+        "strict": 0
+      },
+      "triple": {
+        "activations": 7,
+        "late": 7,
+        "gems": 0,
+        "strict": 0
+      },
+      "magnetic": {
+        "activations": 7,
+        "late": 7,
+        "gems": 0,
+        "strict": 0
+      },
+      "tempo": {
+        "activations": 10,
+        "late": 10,
+        "gems": 0,
+        "strict": 0
+      },
+      "deathrattle": {
+        "activations": 1,
+        "late": 1,
+        "gems": 0,
+        "strict": 0
+      },
+      "balanced": {
+        "activations": 11,
+        "late": 11,
+        "gems": 0,
+        "strict": 0
+      }
+    },
+    "episodes": [
+      {
+        "seed": 103170376,
+        "seat": "player-2",
+        "profile": "magnetic",
+        "round": 14,
+        "sourceId": "minion-890",
+        "targetId": "minion-471",
+        "offerId": "minion-1294",
+        "definitionId": "s15-BG37_887",
+        "ready": false,
+        "laterBought": false,
+        "onBoard": false,
+        "sourceAndTargetCombat": true,
+        "strict": false
+      },
+      {
+        "seed": 103171927,
+        "seat": "player-2",
+        "profile": "magnetic",
+        "round": 15,
+        "sourceId": "minion-1168",
+        "targetId": "minion-126",
+        "offerId": "minion-1229",
+        "definitionId": "s15-BG37_888",
+        "ready": false,
+        "laterBought": false,
+        "onBoard": false,
+        "sourceAndTargetCombat": true,
+        "strict": false
+      },
+      {
+        "seed": 103171927,
+        "seat": "player-2",
+        "profile": "magnetic",
+        "round": 15,
+        "sourceId": "minion-1168",
+        "targetId": "minion-126",
+        "offerId": "minion-1234",
+        "definitionId": "s15-BG37_888",
+        "ready": false,
+        "laterBought": false,
+        "onBoard": false,
+        "sourceAndTargetCombat": true,
+        "strict": false
+      }
+    ],
+    "promotion": false
+  }
+}
