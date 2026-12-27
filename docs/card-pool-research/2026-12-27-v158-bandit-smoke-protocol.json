@@ -1,0 +1,36 @@
+{
+  "protocol": "bandit-v158-native-smoke-20261227-v1",
+  "range": {
+    "startSeed": 102960001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102961001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "parent": "618e99adbaf60e176ffa02b989d46d606c848aba",
+  "poolHash": "a470e6557878c85674f22e474a26adcbc9bb9542c66dddf6985affaa8097a308",
+  "baselinePoolHash": "e7b710b30a4e948293d93aa5885cf1374de7182c6bdeb501d801214f1ceaebe6",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "7990308a902d9419859d6abd8ca1c0f5f8f101749f94fd007f4c37aee9b82896",
+    "lib/game/content.ts": "72b4043093b2e6d837a0d180c5dfc317fb7ad58e27985f3cefaa01701adca310",
+    "lib/game/save.ts": "d052c68b96ad577c7c6c5c03251c9d27210f6e5e991107262e63ec6344e2a679",
+    "lib/game/types.ts": "b51e9725bdf4473e6d3ce084247e2bad4aa22adf9ad3cd333821f364edf92cec",
+    "lib/game/s15-rotation-v157.ts": "aa8126da9df39ce422d40df0e1dd76145952951413925fceeb67698211e7183b",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "02825e8421dfe1ad963d9a8870b60025bc84b8a9f6ec10f8f45e6ff76d3c2979",
+    "lib/game/s15-rotation-v158.ts": "9ceaec02a26a7ed7224d5df4c2dbb6198db1ed995210494585835445a5bf6e7d",
+    "scripts/smoke-s15-v158.ts": "c9ab7bea6022373cb6bbb8466368f059ac4c2163333a63af0af22c964bfbe519"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "6cbe248a1a1e83691189bcd9db8d5e610e4ee5b1fa4ff4d8d1c6e99daca436d9",
+    "lib/game/content.ts": "8de98b33f2763ab9a17c8bf6b2a22e8cc1b340a807250db2dafb4ff09fc0f27e",
+    "lib/game/save.ts": "10282b8f5012fdf1e3ed3286a77c01627ab86f8e700c81198a0479ae38c307ca",
+    "lib/game/types.ts": "5b787da859c43e451283e211782d7222637cad05c967d1b314e98a6e72be49cc",
+    "lib/game/s15-rotation-v157.ts": "6c28fee0d8dded6be2cc60d6a42b403b30cd9d1695e6673beabd63855f796567",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "b89dd3bfe47cb5ed1dcd5b6257580252c8e5ca0080988d00d7277d353a6f4db2"
+  },
+  "gate": "32 complete natural games, exact observed/plain parity, every actual new card activation 0 gold and ordinary gem target, independent previous v157 8 entire games exact parity; no promotion"
+}

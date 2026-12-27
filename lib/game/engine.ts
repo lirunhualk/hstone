@@ -1,3 +1,4 @@
+import {hasV158Rules,S15_MANGLED_BANDIT_ID} from "./s15-rotation-v158.ts";
 import {hasV157Rules,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "./s15-rotation-v157.ts";
 import { hasV156Rules, S15_PAIN_PROMOTER_ID } from "./s15-rotation-v156.ts";
 import { hasV154Rules, S15_DREAM_INQUISITOR_ID } from "./s15-rotation-v154.ts";
@@ -11708,11 +11709,12 @@ export function getMinionActivationQuote(state:GameState,playerId:PlayerId,sourc
   if(ability.kind==="destroyUndeadForGold"&&(state.contentVersion !== S15_V142_ROSTER_VERSION && !hasV143Rules(state.contentVersion)))return null;
   if(ability.kind==="stealHighestAttackMinions"&&!hasV145Rules(state.contentVersion))return null;
   if(ability.kind==="improveHeldTavernSpell"&&!hasV157Rules(state.contentVersion))return null;
+  if(ability.kind==="discardHeldCardForBloodGems"&&!hasV158Rules(state.contentVersion))return null;
   const unavailableReason=ability.kind==="stealHighestAttackMinions"
     ?player.hand.length>=MAX_HAND_SIZE?"hand-full" as const:player.shop.length===0?"empty-tavern" as const:undefined
     :undefined;
   const usedThisTurn=effectCounter(source,S15_ACTIVATION_USED_ROUND_COUNTER,0)===state.round;
-  const targets=ability.kind==="improveHeldTavernSpell"
+  const targets=ability.kind==="discardHeldCardForBloodGems"?player.hand.map(c=>c.instanceId):ability.kind==="improveHeldTavernSpell"
     ?player.hand.filter((c):c is TavernSpellInstance=>c.kind==="tavernSpell"&&squirkyCanImproveSpell(getTavernSpellDefinition(c.definitionId))).map(c=>c.instanceId)
     :ability.kind==="triggerEndOfTurn"
     ?player.board.filter(c=>c.instanceId!==sourceInstanceId&&manuallyTriggerableEndOfTurn(c)).map(c=>c.instanceId):ability.kind==="grantTemporaryBonusKeywords"
@@ -11763,7 +11765,7 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
   const targetStatsBefore=targetBefore?targetBefore.attack+targetBefore.health:null;
   const ritualBefore=tracker&&ability.kind==="castUnholyRitual"?new Set(
     (targetBefore?.learnedDeathrattles??[]).filter(r=>r.definitionId===S15_UNHOLY_RITUAL_DEATHRATTLE_ID).map(r=>r.sourceInstanceId)):undefined;
-  const targetDefinitionBefore=targetBefore?.definitionId??(ability.kind==="improveHeldTavernSpell"?player.hand.find(c=>c.instanceId===targetInstanceId)?.definitionId:null)??null;
+  const targetDefinitionBefore=targetBefore?.definitionId??((ability.kind==="improveHeldTavernSpell"||ability.kind==="discardHeldCardForBloodGems")?player.hand.find(c=>c.instanceId===targetInstanceId)?.definitionId:null)??null;
   const sourceDefinitionBefore=source.definitionId,sourceGoldenBefore=source.golden;
   const squirkyBefore=tracker&&ability.kind==="improveHeldTavernSpell"
     ?player.hand.find((c):c is TavernSpellInstance=>c.kind==="tavernSpell"&&c.instanceId===targetInstanceId):undefined;
@@ -11782,6 +11784,15 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
     const held=player.hand.find((c):c is TavernSpellInstance=>c.kind==="tavernSpell"&&c.instanceId===targetInstanceId);
     if(!held)throw Error("validated held spell disappeared");
     held.squirkyStatBonus=Math.min(Number.MAX_SAFE_INTEGER-Number.MAX_SAFE_INTEGER%3,(held.squirkyStatBonus??0)+3*repetitions);
+  }else if(ability.kind==="discardHeldCardForBloodGems"){
+    // Discard one exact hand card, not a sale or spell cast. A Golden source
+    // doubles only the payout. Bought spells already returned their stock on
+    // purchase; only the physical minion's owned copies leave ownership here.
+    const index=player.hand.findIndex(c=>c.instanceId===targetInstanceId);
+    if(index<0)throw Error("validated discard target disappeared");
+    const [discarded]=player.hand.splice(index,1);
+    if(discarded.kind==="minion")returnMinionToPool(state,discarded);
+    addBloodGems(state,player,3*repetitions);
   }else if(ability.kind==="stealHighestAttackMinions"){
     stealHighestAttackMinions(state,player,repetitions,decoySteals);
   }else if(ability.kind==="discountCurrentTavern"){
@@ -12069,7 +12080,7 @@ function aiMinionActivationPlan(state:GameState,player:PlayerState,onlyDragonsto
       return score>0?[{source,quote,score,efficiency:score/Math.max(1,quote.cost),dragons:0}]:[];
     }
     if(quote.targetInstanceIds!==undefined){
-      if(onlyDragonstorm||source.definitionId===S15_TEMPLE_KEEPER_ID||source.definitionId===S15_SQUIRKY_ID)return [];
+      if(onlyDragonstorm||source.definitionId===S15_TEMPLE_KEEPER_ID||source.definitionId===S15_SQUIRKY_ID||source.definitionId===S15_MANGLED_BANDIT_ID)return [];
       return player.board.filter(c=>quote.targetInstanceIds!.includes(c.instanceId)).flatMap(target=>{
         const score=source.definitionId===S15_SCARETAKER_ID?aiScaretakerTargetValue(player,source,target):source.definitionId===S15_GRAVEYARD_SKULKER_ID?aiSkulkerTargetValue(state,player,source,target):aiEngineerTargetValue(player,target,source.golden?2:1);
         return score>0?[{source,quote,score,efficiency:score/Math.max(1,quote.cost),dragons:0,targetInstanceId:target.instanceId}]:[];
@@ -21952,6 +21963,10 @@ function baseMinionScore(
   for (const component of minionEffectSources(minion)) {
     const definition = getMinionDefinition(component.definitionId);
     const scale = component.golden ? 2 : 1;
+    if(definition.id===S15_MANGLED_BANDIT_ID&&player.hand.some(c=>c.kind==="bloodGem"&&!c.bonusKeyword)){
+      const gain=Math.max(0,Math.min(3*scale,MAX_HAND_SIZE-player.hand.length+1)-1);
+      score+=Math.min(10,gain*(player.bloodGemAttack+player.bloodGemHealth))*0.6;
+    }
     if(definition.id===S15_SQUIRKY_ID){
       const value=player.hand.reduce((best,c)=>c.kind==="tavernSpell"&&squirkyCanImproveSpell(getTavernSpellDefinition(c.definitionId))
         ?Math.max(best,squirkyAiTargetValue(player,c)):best,0);
@@ -24902,6 +24917,20 @@ function playBestAiBloodGem(
   state: GameState,
   player: PlayerState,
 ): boolean {
+  if(hasV158Rules(state.contentVersion)&&player.hand.length<MAX_HAND_SIZE){
+    // Only exchange an ordinary held gem for strictly more actual hand gems.
+    // No deletion of valuable minions, triple rewards, special gems, or spells
+    // based on a speculative valuation. Full hand: cast a gem first.
+    const ordinary=player.hand.find(c=>c.kind==="bloodGem"&&!c.bonusKeyword);
+    if(ordinary){
+      for(const source of player.board){
+        if(source.definitionId!==S15_MANGLED_BANDIT_ID)continue;
+        const q=getMinionActivationQuote(state,player.id,source.instanceId);
+        if(q?.usable&&q.affordable&&q.targetInstanceIds?.includes(ordinary.instanceId)&&
+          activateMinion(state,player,source.instanceId,ordinary.instanceId))return true;
+      }
+    }
+  }
   const gem = player.hand.find(
     (card): card is BloodGemSpellInstance => card.kind === "bloodGem",
   );

@@ -1,0 +1,516 @@
+{
+  "protocol": "bandit-v158-native-smoke-20261227-v1",
+  "range": {
+    "startSeed": 102960001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102961001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v158",
+    "poolHash": "a470e6557878c85674f22e474a26adcbc9bb9542c66dddf6985affaa8097a308",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v157",
+    "poolHash": "e7b710b30a4e948293d93aa5885cf1374de7182c6bdeb501d801214f1ceaebe6",
+    "initialHealth": 40
+  },
+  "completed": 32,
+  "phases": 1166,
+  "eligibleGames": 23,
+  "allFormalTurns": 3219,
+  "lateFormalTurns": 1427,
+  "verifiedSaves": 7,
+  "activationCount": 7,
+  "activatedGames": 2,
+  "activatedProfiles": [
+    "balanced",
+    "triple"
+  ],
+  "lateActivations": 4,
+  "goldenActivations": 5,
+  "totalGemsAdded": 36,
+  "activations": [
+    {
+      "sourceId": "minion-294",
+      "sourceDefinitionId": "s15-BG28_582",
+      "targetId": "card-274",
+      "targetDefinitionId": "blood-gem",
+      "goldCost": 0,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "blood-gem",
+        "blood-gem",
+        "blood-gem"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "seed": 102960008,
+      "round": 5,
+      "seat": "player-1",
+      "profile": "balanced",
+      "gemsAdded": 3
+    },
+    {
+      "sourceId": "minion-294",
+      "sourceDefinitionId": "s15-BG28_582",
+      "targetId": "card-396",
+      "targetDefinitionId": "blood-gem",
+      "goldCost": 0,
+      "sourceGolden": false,
+      "handAddedDefinitionIds": [
+        "blood-gem",
+        "blood-gem",
+        "blood-gem"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "seed": 102960008,
+      "round": 6,
+      "seat": "player-1",
+      "profile": "balanced",
+      "gemsAdded": 3
+    },
+    {
+      "sourceId": "minion-532",
+      "sourceDefinitionId": "s15-BG28_582",
+      "targetId": "card-533",
+      "targetDefinitionId": "blood-gem",
+      "goldCost": 0,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "seed": 102960026,
+      "round": 8,
+      "seat": "player-4",
+      "profile": "triple",
+      "gemsAdded": 6
+    },
+    {
+      "sourceId": "minion-513",
+      "sourceDefinitionId": "s15-BG28_582",
+      "targetId": "card-707",
+      "targetDefinitionId": "blood-gem",
+      "goldCost": 0,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "seed": 102960026,
+      "round": 10,
+      "seat": "player-1",
+      "profile": "balanced",
+      "gemsAdded": 6
+    },
+    {
+      "sourceId": "minion-513",
+      "sourceDefinitionId": "s15-BG28_582",
+      "targetId": "card-804",
+      "targetDefinitionId": "blood-gem",
+      "goldCost": 0,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "seed": 102960026,
+      "round": 11,
+      "seat": "player-1",
+      "profile": "balanced",
+      "gemsAdded": 6
+    },
+    {
+      "sourceId": "minion-513",
+      "sourceDefinitionId": "s15-BG28_582",
+      "targetId": "card-960",
+      "targetDefinitionId": "blood-gem",
+      "goldCost": 0,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "seed": 102960026,
+      "round": 12,
+      "seat": "player-1",
+      "profile": "balanced",
+      "gemsAdded": 6
+    },
+    {
+      "sourceId": "minion-513",
+      "sourceDefinitionId": "s15-BG28_582",
+      "targetId": "card-1164",
+      "targetDefinitionId": "blood-gem",
+      "goldCost": 0,
+      "sourceGolden": true,
+      "handAddedDefinitionIds": [
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem",
+        "blood-gem"
+      ],
+      "targetStatsBefore": null,
+      "targetStatsAfter": null,
+      "seed": 102960026,
+      "round": 14,
+      "seat": "player-1",
+      "profile": "balanced",
+      "gemsAdded": 6
+    }
+  ],
+  "purchases": [
+    {
+      "seed": 102960013,
+      "round": 11,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "minion-831",
+      "currency": "gold",
+      "cost": 3,
+      "boardAfterActions": true
+    },
+    {
+      "seed": 102960013,
+      "round": 11,
+      "seat": "player-3",
+      "profile": "tempo",
+      "instanceId": "minion-828",
+      "currency": "gold",
+      "cost": 3,
+      "boardAfterActions": true
+    },
+    {
+      "seed": 102960021,
+      "round": 6,
+      "seat": "player-5",
+      "profile": "powerLevel",
+      "instanceId": "minion-315",
+      "currency": "gold",
+      "cost": 3,
+      "boardAfterActions": true
+    },
+    {
+      "seed": 102960021,
+      "round": 7,
+      "seat": "player-5",
+      "profile": "powerLevel",
+      "instanceId": "minion-393",
+      "currency": "gold",
+      "cost": 3,
+      "boardAfterActions": true
+    },
+    {
+      "seed": 102960026,
+      "round": 7,
+      "seat": "player-4",
+      "profile": "triple",
+      "instanceId": "minion-341",
+      "currency": "gold",
+      "cost": 3,
+      "boardAfterActions": true
+    },
+    {
+      "seed": 102960026,
+      "round": 8,
+      "seat": "player-1",
+      "profile": "balanced",
+      "instanceId": "minion-503",
+      "currency": "gold",
+      "cost": 3,
+      "boardAfterActions": false
+    },
+    {
+      "seed": 102960026,
+      "round": 8,
+      "seat": "player-1",
+      "profile": "balanced",
+      "instanceId": "minion-508",
+      "currency": "gold",
+      "cost": 3,
+      "boardAfterActions": false
+    },
+    {
+      "seed": 102960026,
+      "round": 8,
+      "seat": "player-4",
+      "profile": "triple",
+      "instanceId": "minion-476",
+      "currency": "gold",
+      "cost": 3,
+      "boardAfterActions": false
+    }
+  ],
+  "trajectories": [
+    {
+      "seed": 102960001,
+      "eligible": false,
+      "steps": 34,
+      "sha256": "a10020bc105207996221e4cc9e2f44d3d2fa5f15f638e3cca881361b3a671dfa"
+    },
+    {
+      "seed": 102960002,
+      "eligible": true,
+      "steps": 32,
+      "sha256": "8a4ad63ee372cc9dac79898687e29e4546ec0fe1fab0d9503f49db8b0d883b0d"
+    },
+    {
+      "seed": 102960003,
+      "eligible": true,
+      "steps": 42,
+      "sha256": "c55a16e50d39d17e46bf386101b6b0238d47fd14d70fdf0590ddce7bdde133bb"
+    },
+    {
+      "seed": 102960004,
+      "eligible": false,
+      "steps": 40,
+      "sha256": "bfff11705f97ec11098d2b3cab0890bef717f49b4f2ec93274b3e72288a8df34"
+    },
+    {
+      "seed": 102960005,
+      "eligible": false,
+      "steps": 34,
+      "sha256": "2fd55dc5b6fc6ddeb0cb6cbae8a64ed5eb6af4d9374a5171e7209f5c08d29e8f"
+    },
+    {
+      "seed": 102960006,
+      "eligible": true,
+      "steps": 34,
+      "sha256": "4e09827de9461d0a80f3e1e78b3012d6df36ab1bcea2bf33813b592009b3ae65"
+    },
+    {
+      "seed": 102960007,
+      "eligible": true,
+      "steps": 38,
+      "sha256": "3c2d44afc64977702f8e3b5ae0e403d865f11cdf3bc74233f4ff690434271f53"
+    },
+    {
+      "seed": 102960008,
+      "eligible": true,
+      "steps": 32,
+      "sha256": "c1bb161623e07bfa04d7a78b297b977ea588d104e0eb852fa2901f5e20299b9b"
+    },
+    {
+      "seed": 102960009,
+      "eligible": false,
+      "steps": 48,
+      "sha256": "fbb22bf160724e924bd4215396b9b23c2c7aa0c82c859432674f612f6146eac5"
+    },
+    {
+      "seed": 102960010,
+      "eligible": true,
+      "steps": 30,
+      "sha256": "ac9195cf01c06ce76b1588c2292df41ad9f835bfde44c4e07402ed5d3d8c4799"
+    },
+    {
+      "seed": 102960011,
+      "eligible": true,
+      "steps": 34,
+      "sha256": "dfec76d415d4430f11887c3a4dd4f4269c108f429d672354ee24375e924fe865"
+    },
+    {
+      "seed": 102960012,
+      "eligible": true,
+      "steps": 34,
+      "sha256": "61e6c7cf1db5c61bf07bc8937feb0af768b18627461f2b26e768c7be6f4021f3"
+    },
+    {
+      "seed": 102960013,
+      "eligible": true,
+      "steps": 38,
+      "sha256": "e7074e526421fb19a9d35f73f36218c4c4700264613d72ed24e7ac9f9768e989"
+    },
+    {
+      "seed": 102960014,
+      "eligible": true,
+      "steps": 34,
+      "sha256": "d515df00c8d6a05bb4e905191d78e03a93ca2aa2fca23a07d480979135b485d2"
+    },
+    {
+      "seed": 102960015,
+      "eligible": false,
+      "steps": 38,
+      "sha256": "1f96e3d09b3250cece687d5926484dbc40303031d34b61e9e53c2998fb0642d8"
+    },
+    {
+      "seed": 102960016,
+      "eligible": false,
+      "steps": 44,
+      "sha256": "644d6e3407770fa40d8edeb6133b7298ef2d6d52b50adfa46e8dfbf296e9ba3b"
+    },
+    {
+      "seed": 102960017,
+      "eligible": true,
+      "steps": 46,
+      "sha256": "06779e1339038f12164ce28304b3bb284e9be23633de8758285ff37f4878cd2f"
+    },
+    {
+      "seed": 102960018,
+      "eligible": true,
+      "steps": 36,
+      "sha256": "90434137da4924c8dd4ebf303f2dc8a422ea6b68bf7fa52c9144344040b936a6"
+    },
+    {
+      "seed": 102960019,
+      "eligible": true,
+      "steps": 38,
+      "sha256": "bb3297eb3441ae37a7281c693572c2812ad1cf9e22c07e066cf41690c1d35cf0"
+    },
+    {
+      "seed": 102960020,
+      "eligible": true,
+      "steps": 34,
+      "sha256": "669863350160c749095d2a1ead358fc1f09daadff870029f4836f5b3924dff4e"
+    },
+    {
+      "seed": 102960021,
+      "eligible": true,
+      "steps": 36,
+      "sha256": "d5455551e1fbeaffde41d2c5b56a34687136893c6d00727cf7160b24f095e20b"
+    },
+    {
+      "seed": 102960022,
+      "eligible": true,
+      "steps": 34,
+      "sha256": "f1b20d6036708dfe0006afa5cef7451689e645664980d4231d1a9f4adc123b07"
+    },
+    {
+      "seed": 102960023,
+      "eligible": false,
+      "steps": 32,
+      "sha256": "ab9a89e391159e89cd4e2f895cad184840627304f9fb6994e87699e947635784"
+    },
+    {
+      "seed": 102960024,
+      "eligible": true,
+      "steps": 44,
+      "sha256": "d13abd217933df0f0b8a4a3ac3f9d5f3646cbd26193099e2d93816455d62473d"
+    },
+    {
+      "seed": 102960025,
+      "eligible": true,
+      "steps": 36,
+      "sha256": "2e0f10c3f1304aa7a3295969662252e10afb9639d35ad268c1934189fb0ff71e"
+    },
+    {
+      "seed": 102960026,
+      "eligible": true,
+      "steps": 34,
+      "sha256": "9a5fbc252c39f92f1ef4d0e31e160e3de4ee169c775bafa9a0ba6b2a3fc7efb9"
+    },
+    {
+      "seed": 102960027,
+      "eligible": true,
+      "steps": 38,
+      "sha256": "b7411418843b4e41d1ba03d1f5c4655af6064e4a419b30da8503025931123c99"
+    },
+    {
+      "seed": 102960028,
+      "eligible": false,
+      "steps": 36,
+      "sha256": "2b6e1c2547182d13083f97b9228c0405129c9537fbea25ed5a5864158634170c"
+    },
+    {
+      "seed": 102960029,
+      "eligible": true,
+      "steps": 34,
+      "sha256": "8856ced3c60842194f9dd26ae381b217bdf1dc4adda7993c522575e4a5552a50"
+    },
+    {
+      "seed": 102960030,
+      "eligible": true,
+      "steps": 30,
+      "sha256": "a62305fa7bbd5045accf6ce841213cf4fa7b401fe92c5748476cb3d47c1b1f33"
+    },
+    {
+      "seed": 102960031,
+      "eligible": false,
+      "steps": 34,
+      "sha256": "952369205a0bf763b4a7568035feb4aecb76c84226d02280e1205db3c70aa53e"
+    },
+    {
+      "seed": 102960032,
+      "eligible": true,
+      "steps": 38,
+      "sha256": "8a8ec1a408db036c521482e46d7f6444c5d6a7bd835aa12fd3c56f49a365d683"
+    }
+  ],
+  "compatibility": [
+    {
+      "seed": 102961001,
+      "steps": 34,
+      "sha256": "2c6a57d3e71e21604b38f246b035756d662ace8209f380afa20ece50e782d154"
+    },
+    {
+      "seed": 102961002,
+      "steps": 36,
+      "sha256": "e2ceaebd0b57ef5e7fc0452e5b7a3d3e28206f4d4498a51a850ef5ce018e124b"
+    },
+    {
+      "seed": 102961003,
+      "steps": 34,
+      "sha256": "68f7780516711eda0734ffb19ba6f01c130bed2879009053c5d547fc9649918a"
+    },
+    {
+      "seed": 102961004,
+      "steps": 40,
+      "sha256": "2767f275c254039ae78c8e86d5e3dd2f1a283e6a8390631ff77c2d24a8e6d14f"
+    },
+    {
+      "seed": 102961005,
+      "steps": 36,
+      "sha256": "01a22f73d0371b1363f851d8f3406a22b24820feb2440e9d14a5839a959c8a4d"
+    },
+    {
+      "seed": 102961006,
+      "steps": 36,
+      "sha256": "7193147208882ab3452d3e975a8e14821548d415a84e4c9f44cb901afd9f9ad9"
+    },
+    {
+      "seed": 102961007,
+      "steps": 30,
+      "sha256": "2df0c511ef97988ac693a66a8cb01db471784da5011a352fbb822e8cc50849ae"
+    },
+    {
+      "seed": 102961008,
+      "steps": 36,
+      "sha256": "dfad1c2ffed268c0b775c3d7ac0799abf8ac5b6327fa219774d19b64674b5111"
+    }
+  ],
+  "rawSha256": "cf23ea76bd2df65b31f39fc504030d230bebeb95c981efae9845b10c8a9f24d8"
+}

@@ -1335,7 +1335,8 @@ export interface MinionDefinition {
     | { kind:"castUnholyRitual"; cost:1; refreshAfterPlayedTribe?:never }
     | { kind:"destroyUndeadForGold"; cost:0; refreshAfterPlayedTribe?:never }
     | { kind:"stealHighestAttackMinions"; cost:2; refreshAfterPlayedTribe?:never }
-    | { kind:"improveHeldTavernSpell"; cost:0; refreshAfterPlayedTribe?:never };
+    | { kind:"improveHeldTavernSpell"; cost:0; refreshAfterPlayedTribe?:never }
+    | { kind:"discardHeldCardForBloodGems"; cost:0; refreshAfterPlayedTribe?:never };
   battlecry?: readonly MinionEffect[];
   interactiveBattlecry?: InteractiveBattlecry;
   deathrattle?: readonly MinionEffect[];

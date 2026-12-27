@@ -9735,7 +9735,7 @@ export default function GameClient() {
                   const title=disabled?status.label:minionActivationEffectLabel(ability);
                   const label=quote.usedThisTurn?"已发动":status.state==="ready"?`发动（${quote.cost}金）`:status.label;
                   if(quote.targetInstanceIds!==undefined){
-                    const targetZone=ability.kind==="improveHeldTavernSpell"?human.hand:human.board;
+                    const targetZone=(ability.kind==="improveHeldTavernSpell"||ability.kind==="discardHeldCardForBloodGems")?human.hand:human.board;
                     const targets=targetZone.filter(c=>quote.targetInstanceIds!.includes(c.instanceId));
                     if(quote.usedThisTurn||targets.length===0||disabled)return [<button key={minion.instanceId} type="button"
                       className="action-button secondary" data-testid="minion-activate" disabled title={title}>
@@ -9745,7 +9745,7 @@ export default function GameClient() {
                       className="action-button secondary" data-testid="minion-activate-target"
                       disabled={disabled} title={title}
                       onClick={()=>send({type:"ACTIVATE_MINION",sourceInstanceId:minion.instanceId,targetInstanceId:target.instanceId})}>
-                      {index+1}. {minion.name} → {targetZone.findIndex(c=>c.instanceId===target.instanceId)+1}. {target.name}（{quote.cost}金）
+                      {index+1}. {minion.name} → {ability.kind==="discardHeldCardForBloodGems"?"弃掉":""}{targetZone.findIndex(c=>c.instanceId===target.instanceId)+1}. {target.name}（{quote.cost}金）
                     </button>);
                   }
                   return [<button key={minion.instanceId} type="button" className="action-button secondary"
@@ -11051,11 +11051,11 @@ export default function GameClient() {
                               onClick={()=>activateInspectedMinion()}>
                               发动（{selectedMinionActivationQuote.cost}金）
                             </button>
-                          ) : (selectedMinionActivationAbility.kind==="improveHeldTavernSpell"?human.hand:human.board).filter(target => selectedMinionActivationQuote.targetInstanceIds?.includes(target.instanceId)).map(target => (
+                          ) : ((selectedMinionActivationAbility.kind==="improveHeldTavernSpell"||selectedMinionActivationAbility.kind==="discardHeldCardForBloodGems")?human.hand:human.board).filter(target => selectedMinionActivationQuote.targetInstanceIds?.includes(target.instanceId)).map(target => (
                             <button key={target.instanceId} type="button" className="action-button primary" data-testid="activate-selected-minion-target"
                               disabled={selectedMinionActivationStatus.state !== "ready"}
                               onClick={()=>activateInspectedMinion(target.instanceId)}>
-                              {selectedMinionActivationAbility.kind === "destroyUndeadForGold" ? "消灭" : "对"} {(selectedMinionActivationAbility.kind==="improveHeldTavernSpell"?human.hand:human.board).findIndex(c=>c.instanceId===target.instanceId)+1}. {target.name}{selectedMinionActivationAbility.kind === "destroyUndeadForGold" ? "" : " 发动"}（{selectedMinionActivationQuote.cost}金）
+                              {selectedMinionActivationAbility.kind === "destroyUndeadForGold" ? "消灭" : selectedMinionActivationAbility.kind === "discardHeldCardForBloodGems" ? "弃掉" : "对"} {((selectedMinionActivationAbility.kind==="improveHeldTavernSpell"||selectedMinionActivationAbility.kind==="discardHeldCardForBloodGems")?human.hand:human.board).findIndex(c=>c.instanceId===target.instanceId)+1}. {target.name}{selectedMinionActivationAbility.kind === "destroyUndeadForGold" ? "" : " 发动"}（{selectedMinionActivationQuote.cost}金）
                             </button>
                           ))}
                         </div>

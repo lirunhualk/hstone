@@ -2998,6 +2998,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102960000,
       retirementReason: "frozen-initial-public-tribe-conditional-envelope-48-outcome-games-no-policy-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v158-102960001-bandit-native-smoke-consumed",
+      disposition: "consumed",
+      startSeed: 102960001,
+      endSeed: 102960032,
+      retirementReason: "frozen-natural-bandit-rules-smoke-no-policy-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v157-102961001-bandit-compatibility-consumed",
+      disposition: "consumed",
+      startSeed: 102961001,
+      endSeed: 102961008,
+      retirementReason: "frozen-v157-native-compatibility-check",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

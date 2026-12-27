@@ -1,3 +1,4 @@
+import {S15_V158_ROSTER_VERSION,S15_MANGLED_BANDIT_ID} from "../lib/game/s15-rotation-v158.ts";
 import {S15_V157_ROSTER_VERSION,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "../lib/game/s15-rotation-v157.ts";
 import {S15_V156_ROSTER_VERSION,S15_PAIN_PROMOTER_ID} from "../lib/game/s15-rotation-v156.ts";
 import {S15_V155_ROSTER_VERSION} from "../lib/game/s15-rotation-v155.ts";
@@ -636,7 +637,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V157_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V158_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -10983,4 +10984,124 @@ test("v157 Squirky uses actual reserved leftmost Bloodfin spell, not a larger on
   const copy=row.squirkyCasts?.find(c=>c.kind==="copy");assert.ok(copy);
   assert.deepEqual([copy.physicalHeldId,copy.bonus],[arrow,3]);
   assert.ok(n.players[1].hand.some(c=>c.instanceId===arrow&&c.kind==="tavernSpell"&&c.squirkyStatBonus===3));
+});
+
+function banditFixture(copies=1):GameState{
+  let s=createGame(3,undefined,FROSTLAMP_SEASON_ID,S15_V158_ROSTER_VERSION);
+  assert.ok(s.pool[S15_MANGLED_BANDIT_ID]>0&&s.activeTribes.includes("quilboar"));
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_MANGLED_BANDIT_ID,copies);
+  s.round=10;s.players[0].gold=10;return s;
+}
+function banditSource(s:GameState){return s.players[0].board.find(c=>c.definitionId===S15_MANGLED_BANDIT_ID)!;}
+function activateBandit(s:GameState,id?:string,sourceId=banditSource(s).instanceId){
+  return gameReducer(s,{type:"ACTIVATE_MINION",sourceInstanceId:sourceId,targetInstanceId:id});
+}
+test("v158 Mangled Bandit fixed print, new active Quilboar pool only, legacy v157 save isolation",()=>{
+  const d=getMinionDefinition(S15_MANGLED_BANDIT_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.attack,d.health,d.tribes,d.activate],
+    ["BG28_582","BG28_582_G","重伤的强盗",3,3,3,["quilboar"],{kind:"discardHeldCardForBloodGems",cost:0}]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(3,undefined,season,S15_V157_ROSTER_VERSION),now=createGame(3,undefined,season,S15_V158_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_MANGLED_BANDIT_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.ok(now.pool[S15_MANGLED_BANDIT_ID]>0&&restoreSave(now)&&restoreSave(old));
+    assert.deepEqual(now.spellPool,old.spellPool);old.pool[S15_MANGLED_BANDIT_ID]=1;assert.equal(normalizePersistedGameState(old),null);
+  }
+  const off=Array.from({length:30},(_,i)=>createGame(i+1,undefined,FROSTLAMP_SEASON_ID,S15_V158_ROSTER_VERSION)).find(s=>!s.activeTribes.includes("quilboar"))!;
+  assert.equal(off.pool[S15_MANGLED_BANDIT_ID],0);
+});
+test("v158 ordinary and golden Bandit discard one selected physical card, native no cast or gold cost, save",()=>{
+  for(const copies of [1,3]){
+    let s=banditFixture(copies);s=buyMissionSpell(s,"tavern-spell-pointy-arrow");s=buyMissionSpell(s,"tavern-spell-pointy-arrow");
+    const p=s.players[0],source=banditSource(s),[first,second]=p.hand.filter(c=>c.kind==="tavernSpell");
+    assert.equal(source.golden,copies===3);
+    assert.deepEqual(getMinionActivationQuote(s,p.id,source.instanceId)?.targetInstanceIds,[first.instanceId,second.instanceId]);
+    assert.equal(activateBandit(s,source.instanceId),s);assert.equal(activateBandit(s),s);assert.equal(activateBandit(s,"invalid"),s);
+    const gold=p.gold,spent=p.goldSpentThisTurn,count=p.tavernSpellsCastThisTurn,rng=s.rngState,pool=structuredClone(s.spellPool);
+    s=activateBandit(s,first.instanceId);
+    const after=s.players[0];assert.equal(after.gold,gold);assert.equal(after.goldSpentThisTurn,spent);
+    assert.equal(after.tavernSpellsCastThisTurn,count);assert.equal(s.rngState,rng);
+    assert.deepEqual(s.spellPool,pool);assert.ok(after.hand.some(c=>c.instanceId===second.instanceId));assert.ok(!after.hand.some(c=>c.instanceId===first.instanceId));
+    assert.equal(after.hand.filter(c=>c.kind==="bloodGem").length,copies===3?6:3);
+    assert.equal(activateBandit(s,second.instanceId),s);
+    s=restoreSave(s);assert.equal(activateBandit(s,second.instanceId),s);
+    s.round++;assert.ok(getMinionActivationQuote(s,s.players[0].id,source.instanceId)?.usable);
+  }
+});
+test("v158 discarding a purchased minion releases only actual ownership, no sale/battlecry/board change",()=>{
+  let s=banditFixture();s=buyCopies(s,"BG20_100");
+  const p=s.players[0],target=p.hand.find(c=>c.kind==="minion"&&c.definitionId==="BG20_100")!;
+  assert.ok(target.kind==="minion"&&target.poolCopies===1);
+  const pool=s.pool.BG20_100,board=structuredClone(p.board),gold=p.gold;
+  s=activateBandit(s,target.instanceId);
+  assert.equal(s.pool.BG20_100,pool+1);assert.equal(s.players[0].gold,gold);
+  assert.equal(s.players[0].hand.filter(c=>c.kind==="bloodGem").length,3);
+  const clean=structuredClone(s.players[0].board);delete clean[0].effectCounters?.s15ActivationUsedRound;
+  delete board[0].effectCounters?.s15ActivationUsedRound;
+  assert.deepEqual(clean,board);
+  assert.ok(restoreSave(s));
+});
+test("v158 full hand frees only one slot, empty hand blocks, physical source independence and opaque training",()=>{
+  let s=banditFixture();assert.equal(getMinionActivationQuote(s,s.players[0].id,banditSource(s).instanceId)?.usable,false);
+  s=engineerAdd(s,S15_MANGLED_BANDIT_ID);
+  for(let i=0;i<10;i++)s=buyMissionSpell(s,"tavern-spell-tavern-coin");
+  const p=s.players[0],first=p.hand[0],sources=p.board.filter(c=>c.definitionId===S15_MANGLED_BANDIT_ID);
+  assert.equal(p.hand.length,10);
+  s=activateBandit(s,first.instanceId,sources[0].instanceId);
+  assert.equal(s.players[0].hand.length,10);assert.equal(s.players[0].hand.filter(c=>c.kind==="bloodGem").length,1);
+  assert.equal(getMinionActivationQuote(s,s.players[0].id,sources[0].instanceId)?.usable,false);
+  assert.equal(getMinionActivationQuote(s,s.players[0].id,sources[1].instanceId)?.usable,true);
+  for(const p of s.players)p.isHuman=false;
+  const env=AiTrainingEnvironment.fromHeadlessState(s,0),actions=env.legalActions().filter(x=>x.type==="ACTIVATE_MINION");
+  assert.equal(actions.length,10);assert.deepEqual(actions[0].source,{zone:"board",index:1});
+  assert.ok(actions.every(a=>a.target?.zone==="hand"));assert.doesNotMatch(JSON.stringify(actions),/sourceInstanceId|player-|rngState|spellPool/);
+  const result=env.step(actions[0].token);assert.ok(result.accepted);assert.ok(!result.legalActions.some(a=>a.type==="ACTIVATE_MINION"));
+});
+test("v158 actual native AI exchanges an ordinary held gem before casting, no paid/valuable-card discard",()=>{
+  let s=banditFixture();s=engineerAdd(s,"BG20_100");
+  const h=s.players[0],ai=s.players[1],source=banditSource(s),foe=h.board.find(c=>c.definitionId==="BG20_100")!;
+  ai.board=[source];h.board=[foe];prepareTravelFight(s,1,1);ai.hand=h.hand;h.hand=[];
+  ai.gold=0;ai.tavernTier=6;ai.heroPowerId=null;ai.trinketIds=[];ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];
+  h.gold=0;h.freeRefreshes=0;ai.bloodGemAttack=1;ai.bloodGemHealth=1;
+  s.round=10;for(const p of s.players)p.isHuman=false;
+  const rows:ImportHealthRow[]=[];const result=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r));
+  assert.deepEqual(result,advanceHeadlessGame(s));
+  const row=rows.find(r=>r.seat===ai.id)!,a=row.activations?.find(a=>a.sourceId===source.instanceId);
+  assert.ok(a);assert.equal(a.targetDefinitionId,"blood-gem");assert.equal(a.goldCost,0);
+  assert.deepEqual(a.handAddedDefinitionIds,["blood-gem","blood-gem","blood-gem"]);
+  assert.equal(row.afterActions.board.find(c=>c.instanceId===source.instanceId)!.stats,row.before.board.find(c=>c.instanceId===source.instanceId)!.stats+8);
+});
+test("v158 Bandit golden hand minion returns three actual pool copies; separate reward stays intact",()=>{
+  let s=banditFixture();s=buyCopies(s,"BG20_100",3);
+  const p=s.players[0],golden=p.hand.find(c=>c.kind==="minion"&&c.definitionId==="BG20_100")!;
+  assert.ok(golden.kind==="minion"&&golden.golden&&golden.poolCopies===3);
+  const pool=s.pool.BG20_100,other=p.hand.filter(c=>c.instanceId!==golden.instanceId).map(c=>c.instanceId);
+  s=activateBandit(s,golden.instanceId);
+  assert.equal(s.pool.BG20_100,pool+3);
+  assert.ok(other.every(id=>s.players[0].hand.some(c=>c.instanceId===id)));
+  assert.equal(s.players[0].hand.filter(c=>c.kind==="bloodGem").length,3);
+  assert.ok(restoreSave(s));
+});
+test("v158 Bandit cannot inject a new card or its activation marker into old v157 games",()=>{
+  let s=banditFixture();s=buyMissionSpell(s,"tavern-spell-pointy-arrow");s=activateBandit(s,s.players[0].hand[0].instanceId);
+  const source=banditSource(s);assert.equal(source.effectCounters?.s15ActivationUsedRound,10);
+  const old=createGame(3,undefined,FROSTLAMP_SEASON_ID,S15_V157_ROSTER_VERSION);
+  old.players[0].board=[structuredClone(source)];
+  assert.equal(getMinionActivationQuote(old,old.players[0].id,source.instanceId),null);
+  assert.equal(normalizePersistedGameState(old),null);
+  const foreign=structuredClone(s);foreign.players[0].board[0].definitionId="BG20_100";
+  assert.equal(normalizePersistedGameState(foreign),null);
+});
+test("v158 Bandit does not consume a spell or ordinary hand reward as a cast; target is exact physical hand identity",()=>{
+  let s=banditFixture();s=engineerAdd(s,"BG23_004");s=playMinion(buyCopies(s,"BG29_611",3),"BG29_611");
+  const p=s.players[0],spell=p.hand.find(c=>c.kind==="spellcraft")!,reward=p.hand.find(c=>c.kind==="tripleReward")!;
+  assert.ok(spell&&reward);
+  const before=p.playerSpellsCast;
+  s=activateBandit(s,spell.instanceId);assert.ok(!s.players[0].hand.some(c=>c.instanceId===spell.instanceId));
+  assert.ok(s.players[0].hand.some(c=>c.instanceId===reward.instanceId));assert.equal(s.players[0].playerSpellsCast,before);
+  s.round++;s=activateBandit(s,reward.instanceId);
+  assert.equal(s.players[0].hand.filter(c=>c.kind==="bloodGem").length,6);
+  assert.equal(s.players[0].playerSpellsCast,before);
+  assert.ok(restoreSave(s));
 });
