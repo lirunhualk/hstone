@@ -1,0 +1,29 @@
+{
+  "protocol": {
+    "startSeed": 103060001,
+    "seeds": 32,
+    "maxPhases": 80,
+    "lateRound": 9
+  },
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v161",
+    "poolHash": "b525e79a26891a61d8c0fd1c665dd8652d0d8e97461442c7518c600fb851c4f3",
+    "initialHealth": 40
+  },
+  "baselineCommit": "0ed2c4af2c9f3920944f0da43d4c2df0833d2808",
+  "baselineTree": "3724db7d66b2d01352c768dfe59898ade56fdad5",
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "d3317b734e517757a7129aa96b26780b77b7a0a787233f71c035de3a73d51fa8",
+    "lib/game/types.ts": "21b30a6ade25a53f7e9182183969c325e4268609dd12fab80b5978e39b2a4068"
+  },
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "757e313adce76721f6c1c0aa0c3a5e2a8c094eb380981ee47662cf824692daef",
+    "lib/game/types.ts": "081e1173973c8e6c90052b9978ee1ff0012230de872a8c10ed17c458d4bf53b3",
+    "tests/frostlamp-season.test.ts": "da0a2599c3953ec963d69167df0f439f312b4be7c37e01debf335a3beee81fb2",
+    "tests/tavern-spells.test.ts": "52973e6545e1ea9af01535ed9e7b6a404b63b970f028191f1c07baaffc07e844",
+    "scripts/verify-recruit-keyword-growth-parity.ts": "b64beae68cb2cf94c9b4a84f56f8409291d9febbcaffdf564355cddec89cb3cb"
+  },
+  "gate": "All 32 natural games complete in each of three arms; exact initial and every-phase full state and ordered prior receipt equality; any failure retires all scheduled seeds; no performance/AI-strength promotion."
+}

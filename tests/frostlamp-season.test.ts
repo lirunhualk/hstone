@@ -20,7 +20,7 @@ import { S15_V147_ROSTER_VERSION, S15_REEF_EXPLORER_ID } from "../lib/game/s15-r
 import {S15_V146_ROSTER_VERSION,S15_MAW_CASTER_ID} from "../lib/game/s15-rotation-v146.ts";
 import {S15_V145_ROSTER_VERSION,S15_DECOY_CONJURER_ID} from "../lib/game/s15-rotation-v145.ts";
 import {S15_V144_ROSTER_VERSION} from "../lib/game/s15-rotation-v144.ts";
-import {advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
+import {advanceHeadlessGameWithBonusKeywordGainDiagnostics,gameTransitionWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
 import {S15_V143_ROSTER_VERSION,S15_UNBOUND_TEMPEST_ID} from "../lib/game/s15-rotation-v143.ts";
 import {S15_V142_ROSTER_VERSION,S15_GRAVEYARD_SKULKER_ID} from "../lib/game/s15-rotation-v142.ts";
 import {S15_V141_ROSTER_VERSION,S15_SCARETAKER_ID} from "../lib/game/s15-rotation-v141.ts";
@@ -11494,4 +11494,76 @@ test("v161 Winner's Bread sold physical recipient never buffs a replacement with
   s=breadAfterFight(s,"win");
   assert.deepEqual([s.players[0].board[0].attack,s.players[0].board[0].health],[100,100]);
   assert.deepEqual(pendingWinnersBread(s.players[0].board[0]),{attack:0,health:0});
+});
+
+// R171: controlled future native effect fixtures. No production definition
+// carries this effect yet; never introduce the unfinished Djinni into a pool.
+test("native recruit keyword growth runs without diagnostics; individual golden pulses and self grants",()=>{
+  const template=getMinionDefinition(S15_TEMPLE_KEEPER_ID);
+  const old=template.afterFriendlyGainsBonusKeyword;
+  try {
+    for(const copies of [1,3]){
+      const current=templeFixture(copies),source=templeSource(current),target=templeTarget(current);
+      for(const [key,marker] of V117_KEYWORDS){target[key]=false;delete target[marker];}
+      target.divineShield=true;
+      template.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+      const before={attack:source.attack,health:source.health};
+      const action={type:"ACTIVATE_MINION" as const,sourceInstanceId:source.instanceId,targetInstanceId:target.instanceId};
+      const ordinary=gameReducer(current,action);
+      const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+      const traced=gameTransitionWithBonusKeywordGainDiagnostics(current,action,row=>rows.push(row));
+      assert.deepEqual(traced.state,ordinary);
+      const grants=copies===3?4:2,pulses=grants*(copies===3?2:1);
+      assert.equal(rows.filter(r=>r.targetId===target.instanceId).length,grants);
+      assert.deepEqual([templeSource(ordinary).attack,templeSource(ordinary).health],[before.attack+3*pulses,before.health+4*pulses]);
+      assert.deepEqual([source.attack,source.health],[before.attack,before.health]);
+      assert.equal(gameReducer(ordinary,action),ordinary);
+      const restored=restoreSave(ordinary);
+      assert.deepEqual([templeSource(restored).attack,templeSource(restored).health],[before.attack+3*pulses,before.health+4*pulses]);
+      assert.equal(temporaryCount(templeTarget(restored)),grants);
+      delete template.afterFriendlyGainsBonusKeyword;
+    }
+    // A physical receiver is also a friendly watcher; an existing keyword
+    // cannot produce an extra pulse, and unrelated enemy/hand watchers do not count.
+    const current=templeFixture(),target=templeTarget(current);
+    const self=getMinionDefinition(target.definitionId);
+    const own=self.afterFriendlyGainsBonusKeyword;
+    try {
+      for(const [key,marker] of V117_KEYWORDS){target[key]=key!=="resilient";delete target[marker];}
+      self.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+      const handCopy=structuredClone(target);handCopy.instanceId="controlled-keyword-hand";
+      current.players[0].hand.push(handCopy);
+      const enemyCopy=structuredClone(target);enemyCopy.instanceId="controlled-keyword-enemy";
+      current.players[1].board=[enemyCopy];
+      const result=templeActivate(current);
+      assert.equal(templeTarget(result).attack,target.attack+3);
+      assert.equal(templeTarget(result).health,target.health+4);
+      assert.deepEqual(result.players[0].hand.find(c=>c.instanceId===handCopy.instanceId),handCopy);
+      assert.deepEqual(result.players[1].board[0],enemyCopy);
+    } finally {if(own)self.afterFriendlyGainsBonusKeyword=own;else delete self.afterFriendlyGainsBonusKeyword;}
+  } finally {if(old)template.afterFriendlyGainsBonusKeyword=old;else delete template.afterFriendlyGainsBonusKeyword;}
+});
+
+test("native recruit keyword growth queues a genuine nested conditional shield, not a stale repair",()=>{
+  const def=getMinionDefinition("BG35_814"),prior=def.afterFriendlyGainsBonusKeyword;
+  try {
+    for(const alreadyCrossed of [false,true]){
+      let current=templeFixture();
+      if(!current.activeTribes.includes("dragon"))current.activeTribes[0]="dragon";
+      current=playMinion(buyCopies(current,"BG35_814"),"BG35_814");
+      const watcher=current.players[0].board.find(c=>c.definitionId==="BG35_814")!;
+      assert.equal(watcher.attack,3);
+      const target=templeTarget(current);
+      for(const [key,marker] of V117_KEYWORDS){target[key]=key!=="resilient";delete target[marker];}
+      if(alreadyCrossed)watcher.attack=6; // deliberately stale controlled fixture
+      const before={attack:watcher.attack,health:watcher.health};
+      def.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+      const result=templeActivate(current),after=result.players[0].board.find(c=>c.instanceId===watcher.instanceId)!;
+      const pulses=alreadyCrossed?1:2;
+      assert.equal(after.divineShield,true);
+      assert.deepEqual([after.attack,after.health],[before.attack+3*pulses,before.health+4*pulses]);
+      assert.equal(watcher.divineShield,false);
+      delete def.afterFriendlyGainsBonusKeyword;
+    }
+  } finally {if(prior)def.afterFriendlyGainsBonusKeyword=prior;else delete def.afterFriendlyGainsBonusKeyword;}
 });

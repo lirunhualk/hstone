@@ -1,0 +1,24 @@
+[
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "label": "1. 神殿守卫 → 2. 贪吃的穴居人（0金）",
+    "actualPointer": true,
+    "nativeFullStateParity": true,
+    "reloadPreservesKeywordAndUsedActivation": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "label": "1. 神殿守卫 → 2. 贪吃的穴居人（0金）",
+    "actualPointer": true,
+    "nativeFullStateParity": true,
+    "reloadPreservesKeywordAndUsedActivation": true,
+    "pageErrors": []
+  }
+]

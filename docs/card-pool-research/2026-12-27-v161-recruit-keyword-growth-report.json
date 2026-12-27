@@ -1,0 +1,476 @@
+{
+  "kind": "summary",
+  "protocol": {
+    "startSeed": 103060001,
+    "seeds": 32,
+    "maxPhases": 80,
+    "lateRound": 9
+  },
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v161",
+    "poolHash": "b525e79a26891a61d8c0fd1c665dd8652d0d8e97461442c7518c600fb851c4f3",
+    "initialHealth": 40
+  },
+  "frozen": {
+    "protocol": {
+      "startSeed": 103060001,
+      "seeds": 32,
+      "maxPhases": 80,
+      "lateRound": 9
+    },
+    "rules": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v161",
+      "poolHash": "b525e79a26891a61d8c0fd1c665dd8652d0d8e97461442c7518c600fb851c4f3",
+      "initialHealth": 40
+    },
+    "baselineCommit": "0ed2c4af2c9f3920944f0da43d4c2df0833d2808",
+    "baselineTree": "3724db7d66b2d01352c768dfe59898ade56fdad5",
+    "baselineFilesSha256": {
+      "lib/game/engine.ts": "d3317b734e517757a7129aa96b26780b77b7a0a787233f71c035de3a73d51fa8",
+      "lib/game/types.ts": "21b30a6ade25a53f7e9182183969c325e4268609dd12fab80b5978e39b2a4068"
+    },
+    "candidateFilesSha256": {
+      "lib/game/engine.ts": "757e313adce76721f6c1c0aa0c3a5e2a8c094eb380981ee47662cf824692daef",
+      "lib/game/types.ts": "081e1173973c8e6c90052b9978ee1ff0012230de872a8c10ed17c458d4bf53b3",
+      "tests/frostlamp-season.test.ts": "da0a2599c3953ec963d69167df0f439f312b4be7c37e01debf335a3beee81fb2",
+      "tests/tavern-spells.test.ts": "52973e6545e1ea9af01535ed9e7b6a404b63b970f028191f1c07baaffc07e844",
+      "scripts/verify-recruit-keyword-growth-parity.ts": "b64beae68cb2cf94c9b4a84f56f8409291d9febbcaffdf564355cddec89cb3cb"
+    },
+    "gate": "All 32 natural games complete in each of three arms; exact initial and every-phase full state and ordered prior receipt equality; any failure retires all scheduled seeds; no performance/AI-strength promotion."
+  },
+  "scope": "Native recruit growth effect infrastructure, no registered consumers or gameplay/policy changes; exact natural ordinary/diagnostic/prior state and previous receipt equality.",
+  "summary": {
+    "completed": 32,
+    "phaseParity": 1146,
+    "initialParity": 32,
+    "orderedLegacyReceiptsPreserved": 2285,
+    "summary": {
+      "completed": 32,
+      "phases": 1146,
+      "allObserved": 2285,
+      "excludedGhost": 12,
+      "excludedPlayer0": 302,
+      "real": {
+        "events": 1971,
+        "lateEvents": 1247,
+        "temporary": 571,
+        "games": 32,
+        "windows": 1082,
+        "profiles": [
+          "balanced",
+          "deathrattle",
+          "economy",
+          "magnetic",
+          "powerLevel",
+          "tempo",
+          "triple"
+        ],
+        "keywords": {
+          "divineShield": 634,
+          "taunt": 625,
+          "venomous": 60,
+          "reborn": 308,
+          "windfury": 304,
+          "resilient": 40
+        }
+      },
+      "late": {
+        "events": 1247,
+        "lateEvents": 1247,
+        "temporary": 470,
+        "games": 32,
+        "windows": 618,
+        "profiles": [
+          "balanced",
+          "deathrattle",
+          "economy",
+          "magnetic",
+          "powerLevel",
+          "tempo",
+          "triple"
+        ],
+        "keywords": {
+          "divineShield": 411,
+          "reborn": 242,
+          "taunt": 322,
+          "windfury": 196,
+          "venomous": 43,
+          "resilient": 33
+        }
+      },
+      "byOrigin": {
+        "combat/combat-enchanting": {
+          "events": 787,
+          "lateEvents": 466,
+          "temporary": 0,
+          "games": 26,
+          "windows": 349,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "venomous": 1,
+            "divineShield": 391,
+            "windfury": 154,
+            "taunt": 176,
+            "reborn": 55,
+            "resilient": 10
+          }
+        },
+        "combat/combat-hero-all-threshold": {
+          "events": 3,
+          "lateEvents": 0,
+          "temporary": 0,
+          "games": 3,
+          "windows": 3,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "triple"
+          ],
+          "keywords": {
+            "divineShield": 3
+          }
+        },
+        "combat/combat-targeted-venomous": {
+          "events": 7,
+          "lateEvents": 4,
+          "temporary": 7,
+          "games": 3,
+          "windows": 7,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "powerLevel"
+          ],
+          "keywords": {
+            "venomous": 7
+          }
+        },
+        "combat/conditional": {
+          "events": 17,
+          "lateEvents": 3,
+          "temporary": 0,
+          "games": 4,
+          "windows": 15,
+          "profiles": [
+            "deathrattle",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "divineShield": 17
+          }
+        },
+        "combat/prototype-builder": {
+          "events": 21,
+          "lateEvents": 20,
+          "temporary": 0,
+          "games": 1,
+          "windows": 10,
+          "profiles": [
+            "powerLevel"
+          ],
+          "keywords": {
+            "reborn": 10,
+            "taunt": 8,
+            "divineShield": 3
+          }
+        },
+        "recruit/blood-gem": {
+          "events": 130,
+          "lateEvents": 55,
+          "temporary": 0,
+          "games": 18,
+          "windows": 127,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "reborn": 18,
+            "taunt": 105,
+            "divineShield": 7
+          }
+        },
+        "recruit/conditional": {
+          "events": 21,
+          "lateEvents": 1,
+          "temporary": 0,
+          "games": 11,
+          "windows": 20,
+          "profiles": [
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "divineShield": 21
+          }
+        },
+        "recruit/defenders-rites": {
+          "events": 49,
+          "lateEvents": 39,
+          "temporary": 0,
+          "games": 24,
+          "windows": 49,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "taunt": 49
+          }
+        },
+        "recruit/fortify": {
+          "events": 80,
+          "lateEvents": 19,
+          "temporary": 0,
+          "games": 30,
+          "windows": 80,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "taunt": 80
+          }
+        },
+        "recruit/grant-recruit-keyword": {
+          "events": 3,
+          "lateEvents": 3,
+          "temporary": 0,
+          "games": 3,
+          "windows": 3,
+          "profiles": [
+            "deathrattle",
+            "triple"
+          ],
+          "keywords": {
+            "reborn": 3
+          }
+        },
+        "recruit/hero-divine-shield": {
+          "events": 60,
+          "lateEvents": 27,
+          "temporary": 0,
+          "games": 10,
+          "windows": 60,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "divineShield": 60
+          }
+        },
+        "recruit/invocation": {
+          "events": 388,
+          "lateEvents": 325,
+          "temporary": 388,
+          "games": 22,
+          "windows": 244,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "windfury": 114,
+            "taunt": 65,
+            "divineShield": 75,
+            "reborn": 134
+          }
+        },
+        "recruit/magnetization": {
+          "events": 110,
+          "lateEvents": 79,
+          "temporary": 0,
+          "games": 23,
+          "windows": 95,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "divineShield": 15,
+            "reborn": 55,
+            "taunt": 34,
+            "windfury": 6
+          }
+        },
+        "recruit/methodical-madness": {
+          "events": 9,
+          "lateEvents": 9,
+          "temporary": 0,
+          "games": 3,
+          "windows": 7,
+          "profiles": [
+            "deathrattle",
+            "economy",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "taunt": 4,
+            "reborn": 1,
+            "divineShield": 2,
+            "venomous": 1,
+            "windfury": 1
+          }
+        },
+        "recruit/random-recruit": {
+          "events": 110,
+          "lateEvents": 80,
+          "temporary": 49,
+          "games": 18,
+          "windows": 81,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "divineShield": 21,
+            "venomous": 20,
+            "windfury": 19,
+            "reborn": 17,
+            "taunt": 17,
+            "resilient": 16
+          }
+        },
+        "recruit/spellcraft": {
+          "events": 50,
+          "lateEvents": 22,
+          "temporary": 44,
+          "games": 18,
+          "windows": 48,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "taunt": 40,
+            "divineShield": 10
+          }
+        },
+        "recruit/targeted-spell-trigger": {
+          "events": 20,
+          "lateEvents": 12,
+          "temporary": 19,
+          "games": 7,
+          "windows": 20,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "venomous": 20
+          }
+        },
+        "recruit/temple": {
+          "events": 64,
+          "lateEvents": 62,
+          "temporary": 64,
+          "games": 8,
+          "windows": 29,
+          "profiles": [
+            "deathrattle",
+            "economy",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "resilient": 14,
+            "divineShield": 9,
+            "reborn": 15,
+            "venomous": 11,
+            "windfury": 10,
+            "taunt": 5
+          }
+        },
+        "recruit/tricky-trousers": {
+          "events": 42,
+          "lateEvents": 21,
+          "temporary": 0,
+          "games": 25,
+          "windows": 42,
+          "profiles": [
+            "balanced",
+            "deathrattle",
+            "economy",
+            "magnetic",
+            "powerLevel",
+            "tempo",
+            "triple"
+          ],
+          "keywords": {
+            "taunt": 42
+          }
+        }
+      },
+      "originalCombat": 775,
+      "nonOriginalCombat": 60,
+      "combatRetentionEligible": 19,
+      "maxEventsInSameSeatTurn": 10,
+      "zeroObservedGames": 0
+    }
+  }
+}

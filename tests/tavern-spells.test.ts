@@ -14,6 +14,7 @@ import {
   type AiBonusKeywordGainReceipt,
   type GameAction,
   getLegalSpellcraftTargetIds,
+  getHeroPowerActivationQuote,
   getLegalTavernSpellTargetIds,
   getRefreshCost,
   getSpellcraftDefinition,
@@ -5490,4 +5491,101 @@ test("v143 stage2: hero transaction reports only committed board grants, exclude
     const repeat=observeKeywordAction(result.state,act);
     assert.equal(repeat.accepted,false);assert.deepEqual(repeat.rows,[]);
   }
+});
+
+test("native recruit growth distinguishes removal/regrant, duplicated permanent upgrade, Tavern and printed ownership",()=>{
+  const definition=getMinionDefinition("BG35_801"),prior=definition.afterFriendlyGainsBonusKeyword;
+  try {
+    const {state,player,card}=keywordFixture();
+    player.board=[card("BG35_801","grower"),card("cave-hydra","target",{taunt:false,reborn:true,temporaryReborn:true})];
+    player.shop=[card("cave-hydra","shop-target",{taunt:false})];
+    player.hand=[tavernSpell("tavern-spell-fortify","one"),tavernSpell("tavern-spell-fortify","dup"),
+      tavernSpell("tavern-spell-tricky-trousers","off"),tavernSpell("tavern-spell-tricky-trousers","back"),
+      tavernSpell("tavern-spell-fortify","shop"),
+      spellcraft("trinket-spellcraft-ophidian-staff","staff"),
+      card("cave-hydra","printed",{taunt:true})];
+    definition.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    let current=state,count=0;
+    const initial=player.board[0];
+    for(const [cardInstanceId,targetInstanceId,pulse] of [
+      ["one","target",1],["dup","target",0],["off","target",0],["back","target",1],["shop","shop-target",0],
+    ] as const){
+      const r=observeKeywordAction(current,{type:"CAST_TAVERN_SPELL",cardInstanceId,targetInstanceId});
+      assert.ok(r.accepted);current=r.state;count+=pulse;
+      assert.deepEqual([humanPlayer(current).board[0].attack,humanPlayer(current).board[0].health],[initial.attack+3*count,initial.health+4*count]);
+    }
+    for(const action of [
+      {type:"CAST_SPELLCRAFT" as const,cardInstanceId:"staff",targetInstanceId:"target"},
+      {type:"PLAY_HAND_CARD" as const,cardInstanceId:"printed"},
+    ]){
+      const next=observeKeywordAction(current,action);assert.ok(next.accepted);current=next.state;
+      assert.deepEqual([humanPlayer(current).board[0].attack,humanPlayer(current).board[0].health],[initial.attack+3*count,initial.health+4*count]);
+    }
+    assert.equal(humanPlayer(current).board[1].temporaryReborn??false,false);
+  }finally{if(prior)definition.afterFriendlyGainsBonusKeyword=prior;else delete definition.afterFriendlyGainsBonusKeyword;}
+});
+
+test("native recruit growth on hero-power transaction does not mutate quote or failed input and settles exactly once",()=>{
+  const definition=getMinionDefinition("BG35_801"),prior=definition.afterFriendlyGainsBonusKeyword;
+  try{
+    for(const zone of ["board","shop"] as const){
+      const {state,player,card}=keywordFixture();
+      player.heroId="hero-tb-15";player.heroPowerId="hero-power-tb_baconshop_hp_010";
+      player.heroPowerActiveThisTurn=false;player.heroPowerCounters={};
+      player.board=[card("BG35_801","grower")];
+      player[zone].push(card("cave-hydra","target",{divineShield:false}));
+      definition.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+      const before=JSON.stringify(state),initial=player.board[0];
+      assert.equal(getHeroPowerActivationQuote(state,player.id,"target")?.usable,true);
+      assert.equal(JSON.stringify(state),before);
+      assert.equal(observeKeywordAction(state,{type:"ACTIVATE_HERO_POWER",targetInstanceId:"missing"}).accepted,false);
+      const act={type:"ACTIVATE_HERO_POWER" as const,targetInstanceId:"target"};
+      const next=observeKeywordAction(state,act);
+      assert.ok(next.accepted);
+      assert.equal(JSON.stringify(state),before);
+      const delta=zone==="board"?1:0;
+      assert.deepEqual([humanPlayer(next.state).board[0].attack,humanPlayer(next.state).board[0].health],[initial.attack+3*delta,initial.health+4*delta]);
+      assert.equal(observeKeywordAction(next.state,act).accepted,false);
+    }
+  }finally{if(prior)definition.afterFriendlyGainsBonusKeyword=prior;else delete definition.afterFriendlyGainsBonusKeyword;}
+});
+
+test("native recruit golden growth emits two separate attack-gain pulses rather than doubled stats",()=>{
+  const definition=getMinionDefinition("BG35_801"),watcherDef=getMinionDefinition("cave-hydra");
+  const prior=definition.afterFriendlyGainsBonusKeyword,priorWatcher=watcherDef.afterFriendlyGainsAttack;
+  try{
+    const {state,player,card}=keywordFixture();
+    player.board=[card("BG35_801","grower",{golden:true,tribe:"pirate",tribes:["pirate"]}),card("cave-hydra","listener",{taunt:false})];
+    player.hand=[tavernSpell("tavern-spell-fortify","fortify")];
+    definition.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    watcherDef.afterFriendlyGainsAttack={tribe:"pirate",otherOnly:true,health:5,goldenMode:"doubleStats"};
+    const before=player.board[1].health;
+    const next=observeKeywordAction(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:"fortify",targetInstanceId:"listener"});
+    assert.ok(next.accepted);
+    // Fortify gives the target its own +3 Health; the two distinct native
+    // Attack packets each grant the listener +5 Health.
+    const plain=structuredClone(state);
+    delete definition.afterFriendlyGainsBonusKeyword;
+    const baseline=gameReducer(plain,{type:"CAST_TAVERN_SPELL",cardInstanceId:"fortify",targetInstanceId:"listener"});
+    assert.equal(humanPlayer(next.state).board[1].health,humanPlayer(baseline).board[1].health+10);
+    assert.ok(humanPlayer(baseline).board[1].health>=before);
+  }finally{
+    if(prior)definition.afterFriendlyGainsBonusKeyword=prior;else delete definition.afterFriendlyGainsBonusKeyword;
+    if(priorWatcher)watcherDef.afterFriendlyGainsAttack=priorWatcher;else delete watcherDef.afterFriendlyGainsAttack;
+  }
+});
+
+test("compound printed buff preserves both taunt and crossed shield even when the receiver itself grows",()=>{
+  const definition=getMinionDefinition("BG35_814"),prior=definition.afterFriendlyGainsBonusKeyword;
+  try {
+    const {state,player,card}=keywordFixture();
+    player.board=[card("BG35_814","threshold",{attack:5,health:8,taunt:false,divineShield:false})];
+    player.hand=[card("defender-of-argus","argus")];
+    definition.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    const next=observeKeywordAction(state,{type:"PLAY_HAND_CARD",cardInstanceId:"argus",boardIndex:1});
+    assert.ok(next.accepted);
+    assert.deepEqual(next.rows.map(r=>r.keyword),["taunt","divineShield"]);
+    const body=humanPlayer(next.state).board[0];
+    assert.deepEqual([body.attack,body.health,body.taunt,body.divineShield],[12,17,true,true]);
+  }finally{if(prior)definition.afterFriendlyGainsBonusKeyword=prior;else delete definition.afterFriendlyGainsBonusKeyword;}
 });
