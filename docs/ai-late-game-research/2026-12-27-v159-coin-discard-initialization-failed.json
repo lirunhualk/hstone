@@ -1,0 +1,16 @@
+{
+  "protocol": "v159-coin-discard-conditional-native-observer-20261227-v1",
+  "protocolSha256": "e3c7e928366d183b6cc9d5605258a731ed7fb3d2aca6664750069d05ba3fd4cf",
+  "baseline": "f30512e9f37bb39634f34802dc93a29cbc90ddae",
+  "poolHash": "783f58be5cd67a141dffdeea0a61ed159ae0f9aac3081bc9c224a8039ffbe85f",
+  "initializationEnvelope": {"startSeed": 102980001, "endSeed": 102980128, "count": 128, "allConsumed": true},
+  "requiredQuilboarInitializations": 48,
+  "observedEligibleCount": null,
+  "eligibleCountUpperBound": 47,
+  "playedGames": 0,
+  "phases": 0,
+  "status": "initial-public-tribe-gate-failed",
+  "failure": "Error: not enough initial public tribe candidates; retire entire envelope without outcomes",
+  "details": "The array of 128 public initial states was created and counted before the gate. The exact count and initial rows were not written: the intentionally frozen script aborted before writing the manifest or opening the journal. No game outcomes were executed; no rescanning the retired interval and no same-protocol rescue sample. The initialization result is not evidence about the Coin policy effect.",
+  "formalPolicyChanged": false
+}

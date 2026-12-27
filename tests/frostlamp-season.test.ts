@@ -1,3 +1,4 @@
+import {advanceHeadlessGameWithCoinDiscardDiagnostics,type AiCoinDiscardSeatRound} from "../lib/game/engine.ts";
 import {S15_CORRUPTED_COIN_ID,S15_V159_ROSTER_VERSION} from "../lib/game/s15-rotation-v159.ts";
 import {S15_V158_ROSTER_VERSION,S15_MANGLED_BANDIT_ID} from "../lib/game/s15-rotation-v158.ts";
 import {S15_V157_ROSTER_VERSION,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "../lib/game/s15-rotation-v157.ts";
@@ -11156,4 +11157,37 @@ test("v159 new Coin cannot be injected in a v158 physical hand or offered in the
   const coin=s.players[0].hand.find(c=>c.definitionId===S15_CORRUPTED_COIN_ID)!;
   const old=createGame(3,undefined,FROSTLAMP_SEASON_ID,S15_V158_ROSTER_VERSION);
   old.players[0].hand.push(coin);assert.equal(normalizePersistedGameState(old),null);
+});
+
+test("v159 real Coin cast observer distinguishes legal and spent Bandits, exact identity and native state parity",()=>{
+  for(const copies of [1,3])for(const spent of [false,true]){
+    let s=coinFixture(copies);s=buyMissionSpell(s,S15_CORRUPTED_COIN_ID);
+    const gemIds=new Set<string>();
+    if(spent){
+      s=buyMissionSpell(s,"tavern-spell-pointy-arrow");
+      const arrow=s.players[0].hand.find(c=>c.definitionId==="tavern-spell-pointy-arrow")!;
+      const prior=new Set(s.players[0].hand.map(c=>c.instanceId));
+      s=activateBandit(s,arrow.instanceId);
+      for(const c of s.players[0].hand)if(c.kind==="bloodGem"&&!prior.has(c.instanceId))gemIds.add(c.instanceId);
+    }
+    s=engineerAdd(s,"BG20_100");const h=s.players[0],ai=s.players[1],source=banditSource(s);
+    const coin=h.hand.find(c=>c.definitionId===S15_CORRUPTED_COIN_ID)!;
+    ai.board=[source];h.board=[h.board.find(c=>c.definitionId==="BG20_100")!];
+    prepareTravelFight(s,1,1);ai.hand=h.hand.filter(c=>c.instanceId===coin.instanceId||gemIds.has(c.instanceId));h.hand=[];
+    ai.gold=0;ai.tavernTier=6;ai.heroPowerId=null;ai.trinketIds=[];ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];
+    h.gold=0;h.freeRefreshes=0;s.round=10;for(const p of s.players)p.isHuman=false;
+    const rows:AiCoinDiscardSeatRound[]=[];
+    const native=advanceHeadlessGameWithCoinDiscardDiagnostics(s,row=>rows.push(row));
+    assert.deepEqual(native,advanceHeadlessGame(s));
+    const row=rows.find(r=>r.seat===ai.id)!;
+    assert.ok(row.initialBanditIds.includes(source.instanceId));
+    const receipt=row.casts.find(c=>c.coinId===coin.instanceId)!;assert.ok(receipt);
+    const opt=receipt.sources.find(c=>c.id===source.instanceId)!;assert.ok(opt);
+    assert.deepEqual([opt.golden,opt.usedThisTurn,opt.usable,opt.affordable,opt.legalCoin],[copies===3,spent,!spent,true,true]);
+    assert.equal(opt.gemCapacity,copies===3?(spent?4:6):3);
+    assert.equal(receipt.ordinaryGemCount,spent?(copies===3?6:3):0);
+    assert.equal(receipt.goldAfter-receipt.goldBefore,2);
+    assert.equal(receipt.maxGoldAfter,receipt.maxGoldBefore);
+    assert.equal(receipt.castsAfter-receipt.castsBefore,1);
+  }
 });

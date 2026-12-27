@@ -1,0 +1,36 @@
+{
+  "protocol": "v159-coin-discard-conditional-native-observer-20261227-v1",
+  "spec": {
+    "startSeed": 102980001,
+    "initializationCount": 128,
+    "selectedCount": 48,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "healthyLife": 16,
+    "minGemCapacity": 2,
+    "minIndependentGames": 8,
+    "minProfiles": 4
+  },
+  "parent": "f30512e9f37bb39634f34802dc93a29cbc90ddae",
+  "poolHash": "783f58be5cd67a141dffdeea0a61ed159ae0f9aac3081bc9c224a8039ffbe85f",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "c411f10d1ff2fd883b5fd52a38b0017c5edb568161b91b365558afbe4719f8ea",
+    "lib/game/content.ts": "a18095bc63b968aeb9d1c1495de4d469d26a81ac73b2e047739afd2233e3c3a8",
+    "lib/game/s15-rotation-v159.ts": "344234626ecf079edc1bf6550623a44e718cc052423351cc9696699cd4a5b691",
+    "lib/game/s15-rotation-v158.ts": "db539756ce4f2b2f5248bc9cda74002a7439e0f23ec107da79930fc9c45081e0",
+    "lib/game/tavern-spells.ts": "3e1e1ded61e54d7e86d88ced47b412acba20025fb123f2c1da59e241e3903e63",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "6fc341e598bf8906f6814fa65d82bb4391a557d7eb1c4b958258650ed7b3aae9",
+    "scripts/diagnose-ai-coin-discard.ts": "269a2c2886a885b8b5abf6ce98295ca3014745723e6247d237487a559130f33d"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "01f1e1417dd029a6b4211fae22c1c24ae2d9d6b86313eadcb4258f1aab135785",
+    "lib/game/content.ts": "a18095bc63b968aeb9d1c1495de4d469d26a81ac73b2e047739afd2233e3c3a8",
+    "lib/game/s15-rotation-v159.ts": "344234626ecf079edc1bf6550623a44e718cc052423351cc9696699cd4a5b691",
+    "lib/game/s15-rotation-v158.ts": "db539756ce4f2b2f5248bc9cda74002a7439e0f23ec107da79930fc9c45081e0",
+    "lib/game/tavern-spells.ts": "3e1e1ded61e54d7e86d88ced47b412acba20025fb123f2c1da59e241e3903e63",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "87bb0705dad8bd9babc9f1630c031c8915d3a935620a4253018b3027d519fe7e"
+  },
+  "gate": "First 48 publicly initialized Quilboar lobbies from fixed 128 sequential seed envelope, never inspect outcomes for selection. Actual Coin cast receipt exact physical eligible source, late R9+, life>=16, actual +2 current and exactly one cast, no change max, valid alive target and capacity>=2. At least 8 distinct games and >=4 formal profiles with strict opportunities needed even to design a separate new policy candidate; not promotion or estimated benefit. Entire initialization envelope consumed, no rescue resampling. Exact deployed baseline parity for each phase."
+}

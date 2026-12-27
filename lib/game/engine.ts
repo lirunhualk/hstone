@@ -25254,6 +25254,41 @@ function squirkyAiTargetValue(player:PlayerState,spell:TavernSpellInstance):numb
   return tavernSpellNeedsTarget(d)?(tavernSpellLegalTargets(player,d).length?1:0):1;
 }
 
+/** Detached actual v159 Coin cast receipt, with legal pre-action
+ * alternatives from the acting player's own physical held/board cards. The
+ * production policy never sees it, and no counterfactual is executed. */
+export interface AiCoinDiscardCastReceipt {
+  coinId:string; goldBefore:number;goldAfter:number;maxGoldBefore:number;maxGoldAfter:number;
+  castsBefore:number;castsAfter:number;health:number;armor:number;tier:number;handSize:number;boardSize:number;
+  gemAttack:number;gemHealth:number;ordinaryGemCount:number;aliveTargetCount:number;
+  sources:Array<{id:string;golden:boolean;usable:boolean;affordable:boolean;usedThisTurn:boolean;legalCoin:boolean;gemCapacity:number}>;
+}
+export interface AiCoinDiscardSeatRound {
+  seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];round:number;
+  initialBanditIds:string[];endBanditIds:string[];casts:AiCoinDiscardCastReceipt[];
+}
+const aiCoinDiscardTrackers=new WeakMap<GameState,{player:PlayerState;casts:AiCoinDiscardCastReceipt[]}>();
+function beginCoinDiscardReceipt(state:GameState,player:PlayerState,spell:TavernSpellInstance){
+  const tracker=aiCoinDiscardTrackers.get(state);
+  if(tracker?.player!==player||!hasV159Rules(state.contentVersion)||spell.definitionId!==S15_CORRUPTED_COIN_ID)return;
+  const before={
+    coinId:spell.instanceId,goldBefore:player.gold,maxGoldBefore:player.maxGold,castsBefore:player.tavernSpellsCastThisTurn,
+    health:player.health,armor:player.armor,tier:player.tavernTier,handSize:player.hand.length,boardSize:player.board.length,
+    gemAttack:player.bloodGemAttack,gemHealth:player.bloodGemHealth,
+    ordinaryGemCount:player.hand.filter(c=>c.kind==="bloodGem"&&!c.bonusKeyword).length,
+    aliveTargetCount:player.board.filter(c=>c.health>0).length,
+    sources:player.board.filter(c=>c.definitionId===S15_MANGLED_BANDIT_ID).map(c=>{
+      const q=getMinionActivationQuote(state,player.id,c.instanceId);
+      return {id:c.instanceId,golden:c.golden,usable:q?.usable===true,affordable:q?.affordable===true,usedThisTurn:q?.usedThisTurn===true,
+        legalCoin:q?.targetInstanceIds?.includes(spell.instanceId)===true,
+        gemCapacity:Math.min(c.golden?6:3,MAX_HAND_SIZE-player.hand.length+1)};
+    }),
+  };
+  return (cast:boolean)=>{
+    if(cast)tracker.casts.push({...before,goldAfter:player.gold,maxGoldAfter:player.maxGold,castsAfter:player.tavernSpellsCastThisTurn});
+  };
+}
+
 function playBestAiTavernSpell(
   state: GameState,
   player: PlayerState,
@@ -25405,7 +25440,10 @@ function playBestAiTavernSpell(
       if(cast&&observation)observeBlessing?.(observation);
       return cast;
     }
-    return castTavernSpell(state, player, spell.instanceId);
+    const coinReceipt=beginCoinDiscardReceipt(state,player,spell);
+    const cast=castTavernSpell(state,player,spell.instanceId);
+    coinReceipt?.(cast);
+    return cast;
   }
   return false;
 }
@@ -45667,6 +45705,31 @@ export function advanceHeadlessGameWithTwoReplacementDiagnostics(state:GameState
   assertHeadlessInvariant(next,"output");
   return next;
 }
+/** Read-only observer of the same natural AI recruitment path, including
+ * seats with no realized Coin cast. Do not count the headless shadow human
+ * as a formal seventh-profile result in research consumers. */
+export function advanceHeadlessGameWithCoinDiscardDiagnostics(
+  state:GameState,observe:(row:AiCoinDiscardSeatRound)=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit"){
+    endTurn(next,(current,player)=>{
+      const initialBanditIds=player.board.filter(c=>c.definitionId===S15_MANGLED_BANDIT_ID).map(c=>c.instanceId);
+      const tracker={player,casts:[] as AiCoinDiscardCastReceipt[]};
+      aiCoinDiscardTrackers.set(current,tracker);
+      try{
+        runAiRecruit(current,player);
+        observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,initialBanditIds,
+          endBanditIds:player.board.filter(c=>c.definitionId===S15_MANGLED_BANDIT_ID).map(c=>c.instanceId),casts:tracker.casts});
+      }finally{aiCoinDiscardTrackers.delete(current);}
+      finishPlayerRecruit(current,player);
+    });
+  }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
 /** Same legal recruit path; only paid/free purchases actually completed on this state
  * are observed. Subsequent gold/refresh use is temporal, not causal attribution. */
 export function advanceHeadlessGameWithResourceSpellDiagnostics(
