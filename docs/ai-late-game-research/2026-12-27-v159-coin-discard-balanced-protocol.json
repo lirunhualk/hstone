@@ -1,0 +1,45 @@
+{
+  "protocol": "v159-coin-discard-hash-balanced-conditional-native-observer-r164-20261227-v1",
+  "spec": {
+    "blockStart": 102990001,
+    "blockSize": 10000,
+    "candidateCount": 256,
+    "salt": "coin-discard-conditional-r164-20261227-v1",
+    "selectedCount": 48,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "healthyLife": 16,
+    "minGemCapacity": 2,
+    "minIndependentGames": 8,
+    "minProfiles": 4
+  },
+  "parent": "135b5356602b1a8224d8f9f78fd9ceccb33fe746",
+  "poolHash": "783f58be5cd67a141dffdeea0a61ed159ae0f9aac3081bc9c224a8039ffbe85f",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "c411f10d1ff2fd883b5fd52a38b0017c5edb568161b91b365558afbe4719f8ea",
+    "lib/game/content.ts": "a18095bc63b968aeb9d1c1495de4d469d26a81ac73b2e047739afd2233e3c3a8",
+    "lib/game/s15-rotation-v159.ts": "344234626ecf079edc1bf6550623a44e718cc052423351cc9696699cd4a5b691",
+    "lib/game/tavern-spells.ts": "3e1e1ded61e54d7e86d88ced47b412acba20025fb123f2c1da59e241e3903e63",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "e1681df32d5f927330c46643757a8da2aec01ca8f65ed4175819728644d5db6d",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/diagnose-ai-coin-discard-balanced.ts": "4b1d44e3d6fedf5983b4038d6290418cae2bb29a02814742278bdcb793de6d74"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "c411f10d1ff2fd883b5fd52a38b0017c5edb568161b91b365558afbe4719f8ea",
+    "lib/game/content.ts": "a18095bc63b968aeb9d1c1495de4d469d26a81ac73b2e047739afd2233e3c3a8",
+    "lib/game/s15-rotation-v159.ts": "344234626ecf079edc1bf6550623a44e718cc052423351cc9696699cd4a5b691",
+    "lib/game/tavern-spells.ts": "3e1e1ded61e54d7e86d88ced47b412acba20025fb123f2c1da59e241e3903e63",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "6fc341e598bf8906f6814fa65d82bb4391a557d7eb1c4b958258650ed7b3aae9",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  },
+  "gate": "Hash-spaced 256 public initial states from a fresh 10000-seed envelope; select 48 Quilboar lobbies by minimum squared other-tribe marginal and pair discrepancy, max marginal deviation 2, never look at outcomes. Manifest written even on failure. Unchanged R163 substantive gate: actual Coin cast receipt exact physical eligible source, late R9+, life>=16, actual +2 current and exactly one cast, no change max, valid alive target and capacity>=2. At least 8 distinct games and >=4 formal profiles with strict opportunities needed even to design separate policy; not promotion. Entire initialization envelope consumed. Exact deployed baseline parity for each phase.",
+  "preInitializationCorrection": {
+    "supersededProtocolSha256": "94cfd66e7369773c145c04f28f723b94d6b7cae90fa3bfcafa5e2318b30df351",
+    "error": "The candidate's own newly retired ledger correctly rejected hashedCandidateSeeds before it returned any seed or initialized any game.",
+    "priorInitialized": 0,
+    "priorPlayedGames": 0,
+    "fix": "Use the same frozen hash helper from the independently verified parent with its historical seed ledger. Its access check permits this then-fresh entire envelope; keep the new ledger entry consumed for every future generic benchmark. All selection and substantive gates unchanged."
+  }
+}

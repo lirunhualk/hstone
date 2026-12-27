@@ -1,0 +1,326 @@
+{
+  "protocol": "v159-coin-discard-hash-balanced-conditional-native-observer-r164-20261227-v1",
+  "spec": {
+    "blockStart": 102990001,
+    "blockSize": 10000,
+    "candidateCount": 256,
+    "salt": "coin-discard-conditional-r164-20261227-v1",
+    "selectedCount": 48,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "healthyLife": 16,
+    "minGemCapacity": 2,
+    "minIndependentGames": 8,
+    "minProfiles": 4
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v159",
+    "poolHash": "783f58be5cd67a141dffdeea0a61ed159ae0f9aac3081bc9c224a8039ffbe85f",
+    "initialHealth": 40
+  },
+  "initialized": 256,
+  "eligibleInitialized": 101,
+  "maxMarginalDeviation": 0.6666666666666679,
+  "completed": 48,
+  "phases": 1716,
+  "formalTurns": 4726,
+  "lateTurns": 2038,
+  "shadowCastsExcluded": 13,
+  "initialBanditTurns": 13,
+  "endBanditTurns": 14,
+  "statistics": {
+    "cast": {
+      "casts": 48,
+      "games": 28,
+      "profiles": [
+        "balanced",
+        "deathrattle",
+        "economy",
+        "magnetic",
+        "powerLevel",
+        "tempo",
+        "triple"
+      ]
+    },
+    "coHeld": {
+      "casts": 0,
+      "games": 0,
+      "profiles": []
+    },
+    "legal": {
+      "casts": 0,
+      "games": 0,
+      "profiles": []
+    },
+    "late": {
+      "casts": 0,
+      "games": 0,
+      "profiles": []
+    },
+    "strict": {
+      "casts": 0,
+      "games": 0,
+      "profiles": []
+    },
+    "lateWithExistingOrdinaryGem": {
+      "casts": 0,
+      "games": 0,
+      "profiles": []
+    },
+    "lateWithNoOrdinaryGem": {
+      "casts": 0,
+      "games": 0,
+      "profiles": []
+    }
+  },
+  "sufficientForSeparateCandidateStudy": false,
+  "formalPolicyChanged": false,
+  "coHeld": [],
+  "strict": [],
+  "rawSha256": "12c32b4d9fe91a92c0cbc822cd4baf33f9b7b4d538b58e94a536d5fcda0315e8",
+  "manifestSha256": "65d44a5214e467f7d2b83a76ef438e910e3b80ed5365a01786064b756332a1a8",
+  "trajectories": [
+    {
+      "seed": 102999838,
+      "phases": 32,
+      "trajectorySha256": "460fda31788fdf59a16d1d62d83c4553384b9c6cb6186af6366cd62a83f93b66"
+    },
+    {
+      "seed": 102991974,
+      "phases": 34,
+      "trajectorySha256": "4e19a28d6147a004fb8c6da43b3cce8d72f4b9cfa8d8323a469eaffd52c47812"
+    },
+    {
+      "seed": 102998793,
+      "phases": 42,
+      "trajectorySha256": "138b84df4f4d6a9d7a54ec603f1a0366f53c511c6a9e955954908b83970996e4"
+    },
+    {
+      "seed": 102992975,
+      "phases": 36,
+      "trajectorySha256": "d63b40bd9ac3450aac93bc40bfea2611b8024dfeb8ee4164971ea97fbee3285f"
+    },
+    {
+      "seed": 102994196,
+      "phases": 34,
+      "trajectorySha256": "273cd6d18f0d8c5d2899c2abeecfd9c5a8cd719b2b495f04699d9c298dfff8a8"
+    },
+    {
+      "seed": 102992401,
+      "phases": 30,
+      "trajectorySha256": "88a2cf2949368afb26a83e410d9faf37e62feac6fc4607c676dc15595344d6b1"
+    },
+    {
+      "seed": 102994261,
+      "phases": 34,
+      "trajectorySha256": "bb7fc1a347b863191f92ce9fe4f7df03c919c0456989352150bb04ec39c5bac9"
+    },
+    {
+      "seed": 102994853,
+      "phases": 38,
+      "trajectorySha256": "00c990ce3f463d3ad8eafe5805f97f9f8c35fb46fae101485fad212b78faf374"
+    },
+    {
+      "seed": 102990276,
+      "phases": 38,
+      "trajectorySha256": "0029866d6ebbb54b354feab29ad8ec36b69b5ba9f8d6493169af4e75376f5d30"
+    },
+    {
+      "seed": 102990733,
+      "phases": 34,
+      "trajectorySha256": "29a39db1d9430f557c4596b9ccd43cda8067a5ad3d2c5f853a1281ce0ea1ebfc"
+    },
+    {
+      "seed": 102991396,
+      "phases": 38,
+      "trajectorySha256": "13ce704e049654724c9565029c4b7831aca6a277bbd067b6381864ba4735ca4d"
+    },
+    {
+      "seed": 102999022,
+      "phases": 36,
+      "trajectorySha256": "992f0103ce75c4054874198e60148c03c45e19633bbcc3ec9e0907e762293454"
+    },
+    {
+      "seed": 102990084,
+      "phases": 40,
+      "trajectorySha256": "41eb459f90cb007d8b6c77b8db7fac918ce0893f05b91eb372bd3c933595fefb"
+    },
+    {
+      "seed": 102999062,
+      "phases": 38,
+      "trajectorySha256": "618479c2b233de839f07baf965a9bb8604148783c09bbcf5b8db9451df12ae01"
+    },
+    {
+      "seed": 102991064,
+      "phases": 32,
+      "trajectorySha256": "0805d2ee0a86496c005bebeaf4c199c7a178083bb7b21c87c82ee405a6e90df7"
+    },
+    {
+      "seed": 102994664,
+      "phases": 30,
+      "trajectorySha256": "d758a0cc7f968aeba23dfb256eff5333b9118d60f123ba560dbf8de372dcda71"
+    },
+    {
+      "seed": 102998784,
+      "phases": 36,
+      "trajectorySha256": "b45fc0b1b095314193af564644a9f23cc0043bc9acd848fc2f3fcc8426525b9e"
+    },
+    {
+      "seed": 102991989,
+      "phases": 34,
+      "trajectorySha256": "32f51f9aa7fd597a22d8c347c6f919da9e9a5096ead8a2c91bc81530bb8aab92"
+    },
+    {
+      "seed": 102995868,
+      "phases": 34,
+      "trajectorySha256": "c661f59fe038dde1674905ac9d14460b1ab10b0705b219129e94007d04154024"
+    },
+    {
+      "seed": 102991079,
+      "phases": 32,
+      "trajectorySha256": "c40f3e4d953c1d9c65f0cb74e463c1a843f3e794500bbdab7daf8d52bd8af79b"
+    },
+    {
+      "seed": 102997753,
+      "phases": 36,
+      "trajectorySha256": "6241d6c99c785c954a1ef5ef5947a57b01b00278b01162e588ce2b9b44565a1a"
+    },
+    {
+      "seed": 102999635,
+      "phases": 34,
+      "trajectorySha256": "8b722016dccdbfe689c803b256f614885ff69e512107ffcbd456a9c59e84db5f"
+    },
+    {
+      "seed": 102999931,
+      "phases": 32,
+      "trajectorySha256": "3748e6f75ef81c3100f896cc750a56e1bf9d2055eac4e4051b5b41fc93b7228c"
+    },
+    {
+      "seed": 102995523,
+      "phases": 38,
+      "trajectorySha256": "dcb6e3b3d9cd4e7726fa88aafdeca724c3bc6ee3446280ea2128590c17a44bdd"
+    },
+    {
+      "seed": 102995620,
+      "phases": 34,
+      "trajectorySha256": "3e75bb6cb2cabf624e3a96b89b40437b7cd1650d9a90acf169754c31594a7c80"
+    },
+    {
+      "seed": 102993245,
+      "phases": 32,
+      "trajectorySha256": "bdf084a4d8c078abaab6f17f8d69875f864269435ece4757c5a83e56e03980f6"
+    },
+    {
+      "seed": 102992286,
+      "phases": 32,
+      "trajectorySha256": "5fa766f213be4c9f34102d7e82e882f4f702ecee65738aa8e5bfd5811643df9e"
+    },
+    {
+      "seed": 102990985,
+      "phases": 44,
+      "trajectorySha256": "f2c641837c81237ba31b4d128731c94818b582440f71e5d85370309532891b88"
+    },
+    {
+      "seed": 102997223,
+      "phases": 44,
+      "trajectorySha256": "429e719472d54c1ba152dd2b4c531a1ccb4116170893e8865f8ab357eec6d98b"
+    },
+    {
+      "seed": 102995902,
+      "phases": 32,
+      "trajectorySha256": "07050ffd5072f9ce4d26c15b834cd6bbf328cb16373710831bb522f6db88029a"
+    },
+    {
+      "seed": 102991883,
+      "phases": 40,
+      "trajectorySha256": "24e6904c6ba573e418a9b319ec98e6c35d27e7cdc951d2d35c0adbf8b992f2d6"
+    },
+    {
+      "seed": 102990272,
+      "phases": 44,
+      "trajectorySha256": "99a4d869869ef051d347cfbe572f2419c421babf297f33bcab41238412ba318e"
+    },
+    {
+      "seed": 102994337,
+      "phases": 36,
+      "trajectorySha256": "4ec6c5b5fd2003ab2c3ee5aecc80250592829b8ac57ddc8c8804ab59c8a1d73f"
+    },
+    {
+      "seed": 102997183,
+      "phases": 40,
+      "trajectorySha256": "27b33f80422d601f1085ff2fc47cff9d2a258e39c9c63cb08ef719b39c665552"
+    },
+    {
+      "seed": 102992786,
+      "phases": 38,
+      "trajectorySha256": "9b8f62ca7479d88d8388585ccccefa0d2676886e910b622ba113368a0939b7df"
+    },
+    {
+      "seed": 102992962,
+      "phases": 32,
+      "trajectorySha256": "7333de5bbe1120431544f04ee88db2328341d7cc6f4c9e016e171a58e35db6e4"
+    },
+    {
+      "seed": 102997350,
+      "phases": 30,
+      "trajectorySha256": "2486c27961f30a78b1dd95a3ff41735397d1a8fb003a5a5fcad47274a30cae09"
+    },
+    {
+      "seed": 102991703,
+      "phases": 36,
+      "trajectorySha256": "fcbacb45b167c8e3f911cfcceb191b67974d18af576ae1e9ebe0502ff3c0f743"
+    },
+    {
+      "seed": 102994833,
+      "phases": 38,
+      "trajectorySha256": "088a5f61ee9640bf40f3b6ad6633485fbfe8b9c65f3600ee6d8b83673bf44cbd"
+    },
+    {
+      "seed": 102998217,
+      "phases": 32,
+      "trajectorySha256": "78ae3aa82acdca143ab574863422fcd4de7fa41adfdf561cbb6cf8b274ea6ef1"
+    },
+    {
+      "seed": 102993100,
+      "phases": 36,
+      "trajectorySha256": "540f0fef4a83bfb9cd7cfa56edf4d9f96e6acea9a3c611c3e977961a3b371efc"
+    },
+    {
+      "seed": 102990273,
+      "phases": 38,
+      "trajectorySha256": "40e675b79322ba7eddd102bc2b3f512e864b1e88df94f4293fbb3ff7a1b8304d"
+    },
+    {
+      "seed": 102998098,
+      "phases": 32,
+      "trajectorySha256": "85478ee39d3508d9c8b3e6e79d82aa8652cbef56ecc7962bcda04f3a9355af99"
+    },
+    {
+      "seed": 102999330,
+      "phases": 36,
+      "trajectorySha256": "ec5276d787c778ce94e8a7708ca7f2c76c25d2b1fa0fc90012ffa1ec5d9805fb"
+    },
+    {
+      "seed": 102998531,
+      "phases": 36,
+      "trajectorySha256": "033114be4b5609f2d6f85a9f600aef5a6faef65334b9607024c1b8554f4a6d72"
+    },
+    {
+      "seed": 102992854,
+      "phases": 38,
+      "trajectorySha256": "49138c632df2cb60519f747592c02b26de50dc5a3383965b85f0ff775d310ad3"
+    },
+    {
+      "seed": 102993391,
+      "phases": 36,
+      "trajectorySha256": "03c939169f854f5ed524fe372a056672fb73e65a2ac2b47c132c52be7e053c03"
+    },
+    {
+      "seed": 102992531,
+      "phases": 38,
+      "trajectorySha256": "4877270ead14e8d741430b0074d8f03af79faa08c8eb6a2c3d0fcb8497f5adb2"
+    }
+  ]
+}
