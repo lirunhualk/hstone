@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "policy": "late-game-v6-slot-tier",
+    "protocol": {
+      "startSeed": 103040001,
+      "seeds": 32,
+      "maxPhases": 80,
+      "minStrictSeatRounds": 8,
+      "minStrictProfiles": 4,
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160"
+    },
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160",
+      "poolHash": "1d382d08c7efe916415339ea4ca7e571a85332bd73682299a3e2f646798ed6e1",
+      "initialHealth": 40
+    },
+    "games": 32,
+    "undeadGames": 15,
+    "phases": 1166,
+    "parity": 1166,
+    "formalTurns": 3168,
+    "lateTurns": 1358,
+    "actualCasts": 6,
+    "baseUnlocks": 3,
+    "combos": 15,
+    "outcomeCounts": {
+      "no-slot": 15
+    },
+    "saleCounts": {
+      "unresolved": 15
+    },
+    "played": 0,
+    "physicalSettled": 0,
+    "deterministic": 0,
+    "strictTargets": 0,
+    "strictSeatRounds": 0,
+    "strictGames": 0,
+    "strictProfiles": [],
+    "candidateEvidenceSufficient": false,
+    "promotion": false,
+    "strict": []
+  },
+  "rawSha256": "acff85f8f5c689f72e0fb3a9a33161fcfe695ee889f16bc2dc1c097df1e81736",
+  "gzipSha256": "842f67f2c8706d5c639145ec08486ed7171151857906ffab3287b50df3923efe"
+}

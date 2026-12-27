@@ -44950,7 +44950,16 @@ export interface AiEndActivationWindow {
 /** Private offline counterfactual. Never feeds a production AI decision:
  * the own-board action is applied only to a detached state, and RNG-changing
  * outcomes are not eligible for a deterministic improvement hypothesis. */
+export interface AiSkulkerBundleProbe {
+  offerId:string;offerDefinitionId:string;initialGold:number;initialCost:number;postDestroyGold:number;purchaseCost:number;
+  saleAlternative:"same-offer-affordable"|"same-offer-unaffordable"|"unresolved";
+  outcome:"no-slot"|"protected-offer"|"unpayable"|"purchase-rejected"|"physical-card-lost"|"play-rejected"|"played";
+  final:{boardSize:number;gold:number;attackDelta:number;healthDelta:number;keywordLoss:boolean;
+    otherBodyLost:boolean;handLost:boolean;sourceRetained:boolean;heroSafe:boolean;rngUnchanged:boolean;
+    pendingInteraction:boolean;physicalOfferOnBoard:boolean}|null;
+}
 export interface AiSkulkerSettlementWindow {
+  bundleProbes?:AiSkulkerBundleProbe[];
   sourceId:string;sourceGolden:boolean;targetId:string;targetDefinitionId:string;nativeValue:number;
   targetStats:{attack:number;health:number};beforeBoardSize:number;afterBoardSize:number|null;
   protectedReason:"golden-or-attachment"|"engine-or-pair"|"complex-deathrattle"|null;
@@ -44958,7 +44967,7 @@ export interface AiSkulkerSettlementWindow {
     handLost:boolean;heroSafe:boolean;rngUnchanged:boolean;pendingInteraction:boolean;sourceRetained:boolean;
     newBodyIds:string[];armyAttackDelta:number;armyHealthDelta:number;newlyAffordableOfferIds:string[]}|null;
 }
-function observeSkulkerSettlementWindows(state:GameState,player:PlayerState):AiSkulkerSettlementWindow[]{
+function observeSkulkerSettlementWindows(state:GameState,player:PlayerState,includeBundles=false):AiSkulkerSettlementWindow[]{
   if(state.round<9||player.tavernTier<4||player.health+player.armor<15)return [];
   const rows:AiSkulkerSettlementWindow[]=[];
   const keyNames=["taunt","divineShield","reborn","windfury","venomous","resilient","stealth","poisonous","cleave"] as const;
@@ -45002,6 +45011,53 @@ function observeSkulkerSettlementWindows(state:GameState,player:PlayerState):AiS
         sourceRetained:p.board.some(c=>c.instanceId===source.instanceId),newBodyIds:p.board.filter(c=>!beforeIds.has(c.instanceId)).map(c=>c.instanceId),
         armyAttackDelta:p.undeadArmyAttackBonus-player.undeadArmyAttackBonus,armyHealthDelta:p.undeadArmyHealthBonus-player.undeadArmyHealthBonus,
         newlyAffordableOfferIds:affordable(copy,p).filter(id=>!beforeAffordable.has(id))};
+      if(!includeBundles)continue;
+      row.bundleProbes=[];
+      if(row.nativeValue>0||row.beforeBoardSize!==MAX_BOARD_SIZE||!row.settlement.rngUnchanged||!row.settlement.heroSafe||
+        row.settlement.pendingInteraction||row.settlement.otherBodyLost||row.settlement.handLost||!row.settlement.sourceRetained)continue;
+      for(const id of row.settlement.newlyAffordableOfferIds){
+        const beforeOffer=player.shop.find(c=>c.instanceId===id),initialIndex=player.shop.findIndex(c=>c.instanceId===id);
+        const initialQuote=getMinionPurchaseQuote(state,player.id,initialIndex);
+        const index=p.shop.findIndex(c=>c.instanceId===id),offer=p.shop[index],q=getMinionPurchaseQuote(copy,p.id,index);
+        if(!beforeOffer||!offer||!initialQuote||!q||initialQuote.currency!=="gold"||initialQuote.affordable||
+          initialQuote.cost<=player.gold||q.currency!=="gold"||!q.affordable)continue;
+        const probe:AiSkulkerBundleProbe={offerId:id,offerDefinitionId:offer.definitionId,initialGold:player.gold,initialCost:initialQuote.cost,
+          postDestroyGold:p.gold,purchaseCost:q.cost,saleAlternative:"unresolved",outcome:"unpayable",final:null};
+        row.bundleProbes.push(probe);
+        if(p.board.length>=MAX_BOARD_SIZE){probe.outcome="no-slot";continue;}
+        if(offer.golden||offer.definitionId!==beforeOffer.definitionId||[...p.board,...p.hand].some(c=>c.kind==="minion"&&c.definitionId===offer.definitionId)||
+          p.hand.length>=MAX_HAND_SIZE||projectedAiMinionPlayDamage(copy,p,offer).rawDamage!==0){
+          probe.outcome="protected-offer";continue;
+        }
+        const sale=cloneState(state),seller=findPlayer(sale,player.id);
+        if(seller&&sellMinion(sale,seller,seller.board.findIndex(c=>c.instanceId===target.instanceId))&&sale.rngState===state.rngState&&
+          sale.pendingInteraction===null&&seller.alive&&seller.health>=player.health&&seller.armor>=player.armor){
+          const saleIndex=seller.shop.findIndex(c=>c.instanceId===id),sq=getMinionPurchaseQuote(sale,seller.id,saleIndex);
+          if(saleIndex>=0&&sq?.currency==="gold"){
+            if(sq.affordable&&canAiPurchaseMinion(sale,seller,saleIndex))probe.saleAlternative="same-offer-affordable";
+            else if(!sq.affordable&&sq.cost>seller.gold)probe.saleAlternative="same-offer-unaffordable";
+          }
+        }
+        // Each candidate starts from the same exact detached post-destruction
+        // state; no sequential reuse of Gold, offers or sampled RNG.
+        const bundle=cloneState(copy),b=findPlayer(bundle,player.id);
+        if(!b||!canAiPurchaseMinion(bundle,b,b.shop.findIndex(c=>c.instanceId===id)))continue;
+        if(!buyMinion(bundle,b,b.shop.findIndex(c=>c.instanceId===id))){
+          probe.outcome="purchase-rejected";continue;
+        }
+        const held=b.hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.instanceId===id&&c.definitionId===offer.definitionId);
+        if(!held||held.golden){probe.outcome="physical-card-lost";continue;}
+        if(bundle.pendingInteraction!==null||b.board.length>=MAX_BOARD_SIZE||!canAiSafelyPlayMinion(bundle,b,held)||
+          !playHandCard(bundle,b,id)){probe.outcome="play-rejected";continue;}
+        const finalStats=stats(b.board);
+        probe.outcome="played";
+        probe.final={boardSize:b.board.length,gold:b.gold,attackDelta:finalStats.attack-beforeStats.attack,healthDelta:finalStats.health-beforeStats.health,
+          keywordLoss:keyNames.some(k=>b.board.filter(c=>c[k]).length<player.board.filter(c=>c[k]).length),
+          otherBodyLost:player.board.some(c=>c.instanceId!==target.instanceId&&!b.board.some(n=>n.instanceId===c.instanceId)),
+          handLost:player.hand.some(c=>!b.hand.some(n=>n.instanceId===c.instanceId)),sourceRetained:b.board.some(c=>c.instanceId===source.instanceId),
+          heroSafe:b.alive&&b.health>=player.health&&b.armor>=player.armor,rngUnchanged:bundle.rngState===state.rngState,
+          pendingInteraction:bundle.pendingInteraction!==null,physicalOfferOnBoard:b.board.some(c=>c.instanceId===id&&c.definitionId===offer.definitionId)};
+      }
     }
   }
   return rows;
@@ -45072,7 +45128,7 @@ export interface AiBloodfinTiming {
 }
 const aiBloodfinTimingObservers=new WeakMap<GameState,(row:AiBloodfinTiming)=>void>();
 
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void,observeHeroDamageHistory?:(row:AiHeroDamageHistoryReceipt)=>void,trackHealthResources=false,trackSquirkyShopWindows=false,trackEndActivationWindows=false,trackSkulkerSettlementWindows=false):GameState{
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void,observeHeroDamageHistory?:(row:AiHeroDamageHistoryReceipt)=>void,trackHealthResources=false,trackSquirkyShopWindows=false,trackEndActivationWindows=false,trackSkulkerSettlementWindows=false,trackSkulkerBundleWindows=false):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(observeGoldenTouch)aiGoldenTouchObservers.set(next,observeGoldenTouch);
@@ -45097,7 +45153,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
       try{
         runAiRecruit(current,player,row=>{stop=row;});
         const afterActions=flowSnapshot(player);
-        const skulkerSettlementWindows=trackSkulkerSettlementWindows?observeSkulkerSettlementWindows(current,player):undefined;
+        const skulkerSettlementWindows=trackSkulkerSettlementWindows||trackSkulkerBundleWindows?observeSkulkerSettlementWindows(current,player,trackSkulkerBundleWindows):undefined;
         const endActivationWindows=trackEndActivationWindows?(()=>{
           const sources=player.board.filter(source=>getMinionDefinition(source.definitionId).activate!==undefined);
           const plan=sources.length?aiMinionActivationPlan(current,player):undefined;

@@ -11282,3 +11282,33 @@ test("Skulker settlement diagnostic confines a rejected sacrifice to its detache
   assert.equal(protectedWindow?.protectedReason,"engine-or-pair");assert.equal(protectedWindow?.settlement,null);
   const serialized=JSON.stringify(observed);window.settlement.newBodyIds.push("detached");assert.equal(JSON.stringify(observed),serialized);
 });
+
+test("Skulker bundle diagnostic buys and plays the same newly affordable physical offer only in its clone",()=>{
+  let s=skulkerFixture(3);
+  const available=createGame(s.seed,undefined,FROSTLAMP_SEASON_ID,S15_V142_ROSTER_VERSION);
+  const filler=Object.entries(available.pool).filter(([id,n])=>{
+    const d=getMinionDefinition(id);
+    return n>0&&d.collectible&&!d.tribes?.includes("undead")&&!d.activate&&!d.mission&&!d.battlecry&&!d.interactiveBattlecry&&!d.endOfTurn&&!d.deathrattle&&
+      !d.afterFriendlyDied&&!d.afterFriendlySummoned&&!d.afterFriendlyPlayed&&!d.afterCardPurchased&&!d.afterCardPlayed&&!d.afterGoldSpent&&!d.afterCardAddedToHand;
+  }).slice(0,6).map(([id])=>id);
+  assert.equal(filler.length,6);
+  s=engineerAdd(s,GARGOYLE141);
+  for(const id of filler.slice(0,5))s=engineerAdd(s,id);
+  const source=skulker(s).instanceId,victim=host136(s,GARGOYLE141).instanceId;
+  s=refreshOnly(s,filler[5],1,6);
+  const p=s.players[0],target=p.board.find(c=>c.instanceId===victim)!,offer=p.shop[0];
+  target.attack=50;target.health=50;offer.attack=100;offer.health=100;
+  p.hand=[];p.gold=0;p.spellShop=null;p.additionalSpellShop=[];p.freeRefreshes=0;
+  const offerId=offer.instanceId;assert.equal(p.board.length,7);
+  s=bankerAllBots(s);
+  const rows:ImportHealthRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r),false,false,undefined,undefined,undefined,undefined,undefined,false,undefined,false,undefined,undefined,false,false,false,false,true);
+  assert.deepEqual(observed,advanceHeadlessGame(s));
+  const row=rows.find(r=>r.seat==="player-1")!;
+  const w=row.skulkerSettlementWindows?.find(w=>w.sourceId===source&&w.targetId===victim),b=w?.bundleProbes?.find(b=>b.offerId===offerId);
+  assert.ok(b);assert.equal(w?.nativeValue,0);assert.equal(b.saleAlternative,"same-offer-unaffordable");
+  assert.equal(b.outcome,"played");assert.ok(b.final?.physicalOfferOnBoard);assert.equal(b.final.boardSize,7);
+  assert.equal(b.final.gold,1);assert.ok(b.final.attackDelta>=50&&b.final.healthDelta>=50);
+  assert.ok(row.afterActions.board.some(c=>c.instanceId===victim));
+  assert.ok(!row.afterActions.board.some(c=>c.instanceId===offerId));
+});

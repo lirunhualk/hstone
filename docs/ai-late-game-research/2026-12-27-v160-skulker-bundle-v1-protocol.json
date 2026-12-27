@@ -1,0 +1,26 @@
+{
+  "baseCommit": "3611507bbf3e3d4650804020e64d664c8c74aeed",
+  "protocol": {
+    "startSeed": 103040001,
+    "seeds": 32,
+    "maxPhases": 80,
+    "minStrictSeatRounds": 8,
+    "minStrictProfiles": 4,
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160"
+  },
+  "files": {
+    "lib/game/engine.ts": "83246faf64a9ad7ea2a8204dc30c3e995c4c0b968a9666dd19b5db0fcbe15c05",
+    "lib/game/content.ts": "50607719a0e45f0ffaa4f09370f2b63b1ebe2c41710a39f501d9577e02343d6a",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/diagnose-ai-skulker-bundle.ts": "550dd04be17504a92a61fe5889d33ed966856214c45d2c9c906b0d4e53d9afef",
+    "scripts/ai-seed-ledger.ts": "bf33ed24f25dfe9821197df2a101c18da26d48b5ab36880c4db2373166b06178"
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160",
+    "poolHash": "1d382d08c7efe916415339ea4ca7e571a85332bd73682299a3e2f646798ed6e1",
+    "initialHealth": 40
+  },
+  "hypothesis": "R167 found 29 price unlock windows but zero direct strict gains. Fresh sample tests actual deterministic destroy -> same physical offer buy -> play, compared to ordinary same-target sale affordability; strict full-board immediate stats +4, distinct 8 seat-rounds and 4 profiles. No promotion or strength estimate."
+}
