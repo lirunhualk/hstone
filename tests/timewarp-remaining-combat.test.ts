@@ -572,3 +572,73 @@ test("v150 Timewarp Cowboy combat Barrages add one current print packet per actu
   assert.deepEqual([human(next).tavernBloodGemBarrageCount,human(next).tavernBloodGemBarrageAttack,human(next).tavernBloodGemBarrageHealth],[4,4,4]);
   assert.equal(next.players[1].tavernBloodGemBarrageCount,0);
 });
+
+test("native combat keyword growth applies to actual ghost warband only, no former-owner writeback",()=>{
+  const definition=getMinionDefinition("annihilan-battlemaster"),prior=definition.afterFriendlyGainsBonusKeyword;
+  try{
+    const state=setup();
+    for(const [index,p] of state.players.entries()){
+      p.alive=index<3;p.health=index<3?10000:0;p.board=index<3?[inert("living-"+index,{attack:1000})]:[];
+      p.heroPowerId=null;p.trinketIds=[];p.secretIds=[];
+    }
+    const ghost=state.players[3];ghost.eliminatedRound=0;
+    ghost.board=[minion("BG34_Giant_068","native-ghost-bodyguard",{attack:1,health:1,taunt:true}),inert("native-ghost-ally")];
+    assert.equal(getScheduledPairings(state).find(pair=>pair.isGhost)?.playerBId,ghost.id);
+    const before=structuredClone(ghost.board);
+    definition.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    const {next,rows}=observedFight(state);
+    const grants=rows.filter(r=>r.origin==="combat-rally-shield");
+    assert.equal(grants.length,1);assert.equal(grants[0].ghost,true);
+    const combat=next.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id)!;
+    assert.ok(combat);
+    const growth=combat.events.filter(e=>e.message.includes("因友方获得额外关键词"));
+    assert.deepEqual(growth.map(e=>[e.targetPlayerId,e.targetInstanceId,e.attackDelta,e.healthDelta,e.retained]),
+      [[ghost.id,"native-ghost-ally",3,4,false]]);
+    const cause=combat.events.find(e=>e.targetInstanceId==="native-ghost-ally"&&e.actorInstanceId==="native-ghost-bodyguard"&&e.minion?.divineShield);
+    assert.ok(cause&&growth[0].index>cause.index);
+    assert.deepEqual(next.players[3].board,before);
+  }finally{if(prior)definition.afterFriendlyGainsBonusKeyword=prior;else delete definition.afterFriendlyGainsBonusKeyword;}
+});
+
+test("native combat gain on inserted Reborn and restored Deflect shield is bound to each correct cause",()=>{
+  const definition=getMinionDefinition("annihilan-battlemaster"),prior=definition.afterFriendlyGainsBonusKeyword;
+  try{
+    definition.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    const state=setup();
+    human(state).board=[
+      minion("BG34_Giant_332","native-embalmer",{attack:0,health:1_000_000}),
+      minion("harvest-golem","native-victim",{attack:0,health:1,taunt:true}),
+      minion("deflect-o-bot","native-deflect",{attack:0,health:1000,divineShield:false}),
+      inert("native-grower"),
+    ];
+    const {next,rows}=observedFight(state),combat=battle(next);
+    const reborn=rows.find(r=>r.origin==="combat-timewarp-reborn-summon");
+    const shield=rows.find(r=>r.keyword==="divineShield"&&r.targetId==="native-deflect");
+    assert.ok(reborn&&shield);
+    const summon=combat.events.find(e=>e.type==="summon"&&e.targetInstanceId===reborn.targetId);
+    const shieldCause=combat.events.find(e=>e.type==="buff"&&e.targetInstanceId==="native-deflect"&&e.minion?.divineShield);
+    assert.ok(summon&&shieldCause);
+    const growth=combat.events.filter(e=>e.message.includes("因友方获得额外关键词")&&e.targetInstanceId==="native-grower");
+    assert.ok(growth.length>=2);
+    assert.ok(summon.index<growth[0].index&&growth[0].index<shieldCause.index&&shieldCause.index<growth[1].index);
+    assert.equal(owned(next,"native-grower").attack,0);
+  }finally{if(prior)definition.afterFriendlyGainsBonusKeyword=prior;else delete definition.afterFriendlyGainsBonusKeyword;}
+});
+
+test("native recruit inserted-summon Reborn fires once under two actual Embalmers",()=>{
+  const definition=getMinionDefinition("annihilan-battlemaster"),prior=definition.afterFriendlyGainsBonusKeyword;
+  try{
+    definition.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    const state=setup(0x9900,S15_V150_ROSTER_VERSION);
+    human(state).board=[minion("s15-BG37_870","native-skulker"),minion("BG34_Giant_332","native-first",{attack:0,health:100}),
+      minion("BG34_Giant_332","native-second",{attack:0,health:100}),
+      minion("harvest-golem","native-victim",{attack:0,health:1,tribes:["mech","undead"]}),
+      inert("native-recruit-grower")];
+    const original=human(state).board.find(c=>c.instanceId==="native-recruit-grower")!;
+    const next=gameReducer(state,{type:"ACTIVATE_MINION",sourceInstanceId:"native-skulker",targetInstanceId:"native-victim"});
+    assert.notEqual(next,state);
+    const grower=owned(next,original.instanceId);
+    assert.deepEqual([grower.attack,grower.health],[original.attack+3,original.health+4]);
+    assert.equal(human(next).board.filter(c=>c.definitionId==="damaged-golem-token"&&c.reborn).length,1,JSON.stringify(human(next).board.map(c=>[c.definitionId,c.reborn])));
+  }finally{if(prior)definition.afterFriendlyGainsBonusKeyword=prior;else delete definition.afterFriendlyGainsBonusKeyword;}
+});

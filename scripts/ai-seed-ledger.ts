@@ -3096,6 +3096,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103060032,
       retirementReason: "frozen-native-recruit-keyword-growth-three-path-parity",
     }),
+    Object.freeze({
+      id: "frostlamp-v161-103070001-combat-keyword-growth-parity-consumed",
+      disposition: "consumed",
+      startSeed: 103070001,
+      endSeed: 103070032,
+      retirementReason: "frozen-native-combat-keyword-growth-three-path-parity",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,0 +1,29 @@
+{
+  "protocol": {
+    "startSeed": 103070001,
+    "seeds": 32,
+    "maxPhases": 80,
+    "lateRound": 9
+  },
+  "rules": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v161",
+    "poolHash": "b525e79a26891a61d8c0fd1c665dd8652d0d8e97461442c7518c600fb851c4f3",
+    "initialHealth": 40
+  },
+  "baselineCommit": "c1965870b3d4e70548e102b29c6558df3b2ed311",
+  "baselineTree": "0992d0dfc5fbbd8d27b11205b5e12cccd6695509",
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "757e313adce76721f6c1c0aa0c3a5e2a8c094eb380981ee47662cf824692daef",
+    "lib/game/types.ts": "081e1173973c8e6c90052b9978ee1ff0012230de872a8c10ed17c458d4bf53b3"
+  },
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "c5dd24ec1d0ca969157f3b379d3358d0ef7d6e1373a57114dfbf7b7b5698a397",
+    "tests/card-effect-batch-v43.test.ts": "c8393df80f0ba0f251ac459bf75f8a483c02435b9497519589e7a277e5f523f7",
+    "tests/timewarp-remaining-combat.test.ts": "e84cfa344e11bc2cec18db5b4bae6e46a96671efdb58b6faf121856f727db611",
+    "tests/trinket-combat-effects.test.ts": "8e8474630ae56bbc95b4dc56d3fb818ea7d0069f674730b886b291913fe421bc",
+    "scripts/verify-combat-keyword-growth-parity.ts": "4462e92e06ad477408266d0b5f76ec08854ef1d1882401da1c31122fcfdb9609"
+  },
+  "gate": "All 32 natural games complete in each of three arms, exact initial and every-phase full state and ordered prior receipt equality; any failure retires all scheduled seeds; no performance/AI-strength promotion."
+}

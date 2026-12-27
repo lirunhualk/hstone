@@ -655,3 +655,131 @@ test("stage4 controlled Naga health watcher creates threshold shield at its actu
   assert.deepEqual([gain[0].sourceId,gain[0].keyword,gain[0].retentionMultiplier],[watcher.instanceId,"divineShield",0]);
   assert.ok(battle.events.some(e=>e.type==="buff"&&e.actorInstanceId===watcher.instanceId&&e.targetInstanceId===target.instanceId&&e.minion?.divineShield));
 });
+
+// Controlled future effect only: no production card currently consumes this
+// event layer. Every fixture calls the actual native combat reducer.
+const growthMessage = "因友方获得额外关键词";
+test("native combat keyword growth after opening aura: normal/golden pulses, owner isolation and non-retention",()=>{
+  const def=getMinionDefinition("BG35_801"),prior=def.afterFriendlyGainsBonusKeyword;
+  try{
+    def.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    for(const golden of [false,true]){
+      const grower=(golden?goldenMinion:definitionMinion)("BG35_801","native-grower",{attack:5,health:200});
+      const target=stage4Survivor("native-aura-target",4,{tribes:["dragon","murloc"]});
+      const stale=stage4Survivor("native-stale-target",6,{tribes:["dragon","murloc"]});
+      const aura=definitionMinion("murloc-warleader","native-aura");
+      const {battle,state,rows,humanId}=stage4Combat(0xfa104,[aura,target,stale,grower],[stage4Wall()]);
+      assert.equal(rows.filter(r=>r.origin==="combat-initial-aura-threshold").length,1);
+      const growth=battle.events.filter(e=>e.message.includes(growthMessage));
+      assert.equal(growth.length,golden?2:1);
+      assert.deepEqual(growth.map(e=>[e.actorPlayerId,e.targetInstanceId,e.attackDelta,e.healthDelta,e.retained]),
+        Array.from({length:golden?2:1},()=>[humanId,grower.instanceId,3,4,false]));
+      assert.ok(growth.every(e=>e.index>battle.events.find(x=>x.type==="battleStart")!.index));
+      assert.equal(battle.initialBoards[humanId].find(c=>c.instanceId===grower.instanceId)?.attack,grower.attack);
+      assert.equal(growth.at(-1)?.minion?.attack,grower.attack+3*(golden?2:1));
+      assert.equal(humanPlayer(state).board.find(c=>c.instanceId===grower.instanceId)?.attack,grower.attack);
+    }
+  }finally{if(prior)def.afterFriendlyGainsBonusKeyword=prior;else delete def.afterFriendlyGainsBonusKeyword;}
+});
+
+test("native combat keyword growth follows actual enchantment retention for an original normal/golden Tarecgosa",()=>{
+  const def=getMinionDefinition("BG21_015"),prior=def.afterFriendlyGainsBonusKeyword;
+  try{
+    def.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    for(const golden of [false,true]){
+      const grower=(golden?goldenMinion:definitionMinion)("BG21_015","native-retaining",{attack:4,health:300});
+      const target=stage4Survivor("native-retention-target",4,{tribes:["dragon","murloc"]});
+      const aura=definitionMinion("murloc-warleader","native-retention-aura");
+      const {battle,state}=stage4Combat(0xfa104,[aura,target,grower],[stage4Wall()]);
+      const growth=battle.events.filter(e=>e.message.includes(growthMessage));
+      const factor=golden?2:1;
+      assert.equal(growth.length,factor);
+      assert.ok(growth.every(e=>e.retained&&e.retentionMultiplier===factor&&e.attackDelta===3&&e.healthDelta===4));
+      const saved=humanPlayer(state).board.find(c=>c.instanceId===grower.instanceId)!;
+      assert.deepEqual([saved.attack,saved.health],[grower.attack+3*factor*factor,grower.health+4*factor*factor]);
+    }
+  }finally{if(prior)def.afterFriendlyGainsBonusKeyword=prior;else delete def.afterFriendlyGainsBonusKeyword;}
+});
+
+test("native combat nested keyword growth queues newly crossed shield once during a pulse",()=>{
+  const def=getMinionDefinition("BG35_814"),prior=def.afterFriendlyGainsBonusKeyword;
+  try{
+    def.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    const target=stage4Survivor("native-nested-first",4,{tribes:["dragon","murloc"]});
+    const second=stage4Survivor("native-nested-second",3);
+    const aura=definitionMinion("murloc-warleader","native-nested-aura");
+    const {battle,rows,state}=stage4Combat(0xfa104,[aura,target,second],[stage4Wall()]);
+    assert.equal(rows.filter(r=>r.origin==="combat-initial-aura-threshold").length,1);
+    assert.equal(rows.filter(r=>r.origin==="conditional"&&r.targetId===second.instanceId).length,1);
+    const growth=battle.events.filter(e=>e.message.includes(growthMessage));
+    assert.deepEqual(growth.map(e=>e.targetInstanceId),[target.instanceId,second.instanceId,target.instanceId,second.instanceId]);
+    assert.equal(growth[1].minion?.divineShield,true);
+    assert.equal(growth[3].minion?.attack,9);
+    assert.equal(humanPlayer(state).board.find(c=>c.instanceId===second.instanceId)?.attack,3);
+  }finally{if(prior)def.afterFriendlyGainsBonusKeyword=prior;else delete def.afterFriendlyGainsBonusKeyword;}
+});
+
+test("native combat returned aura and Health-gain cause events precede their keyword growth",()=>{
+  const def=getMinionDefinition("BG35_801"),prior=def.afterFriendlyGainsBonusKeyword;
+  try{
+    def.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    for(const kind of ["aura","health"] as const){
+      const grower=definitionMinion("BG35_801","native-cause-grower",{attack:0,health:1000});
+      const target=stage4Survivor("native-cause-target",4,{tribes:["dragon",kind==="aura"?"murloc":"naga"]});
+      const source=kind==="aura"?definitionMinion("s15-BG27_556","native-forager"):definitionMinion("s15-BG36_245","native-caster");
+      const extras=kind==="aura"?[]:[definitionMinion("BG33_920","native-health-watcher")];
+      const {battle,rows}=stage4Combat(0xfa105,[source,...extras,target,grower],[stage4Wall()],(_s,h)=>{
+        if(kind==="aura")h.hand=[definitionMinion("murloc-warleader","native-held-aura")];
+      });
+      const row=rows.find(r=>r.origin===(kind==="aura"?"combat-new-aura-threshold":"combat-health-trigger-threshold")&&r.targetId===target.instanceId);
+      assert.ok(row,kind);
+      const cause=battle.events.find(e=>e.type==="buff"&&e.actorInstanceId===row.sourceId&&e.targetInstanceId===target.instanceId&&e.minion?.divineShield);
+      assert.ok(cause,kind);
+      const growth=battle.events.filter(e=>e.message.includes(growthMessage)&&e.targetInstanceId===grower.instanceId);
+      assert.ok(growth.length>=1,kind);
+      assert.ok(growth[0].index>cause.index,kind);
+    }
+  }finally{if(prior)def.afterFriendlyGainsBonusKeyword=prior;else delete def.afterFriendlyGainsBonusKeyword;}
+});
+
+test("native targeted Venomous growth ignores temporary-to-permanent and follows visible grant",()=>{
+  const def=getMinionDefinition("BG35_801"),prior=def.afterFriendlyGainsBonusKeyword;
+  try{
+    def.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    for(const already of [false,true]){
+      const caster=definitionMinion("BG26_867","native-gem-caster",{attack:0,health:1,taunt:true});
+      const puffer=goldenMinion("BG25_039","native-puffer",{attack:0,health:100,venomous:already,temporaryVenomous:already});
+      const grower=definitionMinion("BG35_801","native-venom-grower",{attack:0,health:1000});
+      const {battle,rows}=stage4Combat(0xf480,[caster,puffer,grower],[stage4Wall()]);
+      const actual=rows.filter(r=>r.origin==="combat-targeted-venomous"&&r.targetId===puffer.instanceId);
+      assert.equal(actual.length,already?0:1);
+      const growth=battle.events.filter(e=>e.message.includes(growthMessage)&&e.targetInstanceId===grower.instanceId);
+      assert.equal(growth.length,already?0:1);
+      if(!already){
+        const cause=battle.events.find(e=>e.targetInstanceId===puffer.instanceId&&e.message.includes("因法术施放获得了烈毒"));
+        assert.ok(cause&&growth[0].index>cause.index);
+      }
+    }
+  }finally{if(prior)def.afterFriendlyGainsBonusKeyword=prior;else delete def.afterFriendlyGainsBonusKeyword;}
+});
+
+test("native golden combat keyword growth preserves two separate downstream Attack gain observers",()=>{
+  const def=getMinionDefinition("BG35_801"),listenerDef=getMinionDefinition("cave-hydra");
+  const prior=def.afterFriendlyGainsBonusKeyword,priorListener=listenerDef.afterFriendlyGainsAttack;
+  try{
+    def.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    listenerDef.afterFriendlyGainsAttack={tribe:"pirate",otherOnly:true,health:5,goldenMode:"doubleStats"};
+    const grower=goldenMinion("BG35_801","native-pirate-grower",{tribes:["pirate"],tribe:"pirate",attack:0,health:300});
+    const listener=definitionMinion("cave-hydra","native-pirate-listener",{attack:0,health:300});
+    const target=stage4Survivor("native-pirate-target",4,{tribes:["dragon","murloc"]});
+    const aura=definitionMinion("murloc-warleader","native-pirate-aura");
+    const {battle}=stage4Combat(0xfa104,[aura,target,grower,listener],[stage4Wall()]);
+    const growth=battle.events.filter(e=>e.message.includes(growthMessage));
+    const downstream=battle.events.filter(e=>e.targetInstanceId===listener.instanceId&&e.healthDelta===5&&e.message.includes("点攻击力"));
+    assert.equal(growth.length,2);assert.equal(downstream.length,2);
+    assert.ok(growth[0].index<downstream[0].index&&downstream[0].index<growth[1].index&&growth[1].index<downstream[1].index);
+  }finally{
+    if(prior)def.afterFriendlyGainsBonusKeyword=prior;else delete def.afterFriendlyGainsBonusKeyword;
+    if(priorListener)listenerDef.afterFriendlyGainsAttack=priorListener;else delete listenerDef.afterFriendlyGainsAttack;
+  }
+});

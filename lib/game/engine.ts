@@ -6683,6 +6683,118 @@ function observeCombatBonusKeywordGain(context:CombatContext,ownerId:PlayerId,ta
     retentionMultiplier,livingBoardSize:context.boards[ownerId].filter(c=>c.health>0).length});
 }
 
+/** Capture actual living combat watchers at the fresh gain, never a
+ * persistent mirror or later board snapshot. Resolve buffs after the cause. */
+type CombatBonusKeywordGrowthPulse = {
+  context: CombatContext;
+  ownerId: PlayerId;
+  watcher: MinionInstance;
+  component: MinionEffectSource;
+  attack: number;
+  health: number;
+};
+const COMBAT_KEYWORD_GROWTH = new WeakMap<BattleEvent[], CombatBonusKeywordGrowthPulse[]>();
+const COMBAT_KEYWORD_GROWTH_CAUSES = new WeakMap<Omit<BattleEvent, "index">, CombatBonusKeywordGrowthPulse[]>();
+const COMBAT_KEYWORD_GROWTH_DRAINING = new WeakSet<BattleEvent[]>();
+// Includes bound-but-not-yet-emitted cause events, so a genuinely captured
+// pulse can never disappear silently from the battle's settlement.
+const COMBAT_KEYWORD_GROWTH_OUTSTANDING = new WeakMap<BattleEvent[], number>();
+
+function captureCombatKeywordGrowth(context: CombatContext, ownerId: PlayerId,
+  target: MinionInstance, keyword: CombatBonusKeyword): CombatBonusKeywordGrowthPulse[] {
+  if (!isS15BonusKeyword(keyword) || target.health <= 0 || target[keyword] !== true ||
+      !context.boards[ownerId].includes(target)) return [];
+  const pulses: CombatBonusKeywordGrowthPulse[] = [];
+  for (const watcher of context.boards[ownerId]) {
+    if (watcher.health <= 0) continue;
+    for (const component of minionEffectSources(watcher)) {
+      const trigger = getMinionDefinition(component.definitionId).afterFriendlyGainsBonusKeyword;
+      if (!trigger) continue;
+      for (let i = 0; i < (component.golden ? 2 : 1); i++)
+        pulses.push({ context, ownerId, watcher, component, attack: trigger.attack, health: trigger.health });
+    }
+  }
+  return pulses;
+}
+
+function enqueueCombatKeywordGrowth(events: BattleEvent[], pulses: readonly CombatBonusKeywordGrowthPulse[],
+  alreadyCaptured = false): void {
+  if (!pulses.length) return;
+  if (!alreadyCaptured) {
+    COMBAT_KEYWORD_GROWTH_OUTSTANDING.set(events, (COMBAT_KEYWORD_GROWTH_OUTSTANDING.get(events) ?? 0) + pulses.length);
+  }
+  const queue = COMBAT_KEYWORD_GROWTH.get(events) ?? [];
+  queue.push(...pulses);
+  COMBAT_KEYWORD_GROWTH.set(events, queue);
+}
+
+function resolveCombatBonusKeywordGain(context: CombatContext, ownerId: PlayerId,
+  target: MinionInstance, keyword: CombatBonusKeyword, origin: string,
+  retentionMultiplier: CombatRetentionMultiplier, sourceId: string | null = null): void {
+  observeCombatBonusKeywordGain(context, ownerId, target, keyword, origin, retentionMultiplier, sourceId);
+  enqueueCombatKeywordGrowth(context.events, captureCombatKeywordGrowth(context, ownerId, target, keyword));
+}
+
+/** A direct native stat mutation that already reconciles its combat
+ * recipient can generate a genuine threshold gain without rewriting historical
+ * diagnostic origins. Persistent-only mirrors must not use this helper. */
+function reconcileNativeCombatKeywordThreshold(context: CombatContext, ownerId: PlayerId,
+  target: MinionInstance, pending: boolean): void {
+  if (reconcileConditionalMinion(target) && pending)
+    enqueueCombatKeywordGrowth(context.events, captureCombatKeywordGrowth(context, ownerId, target, "divineShield"));
+}
+
+/** Some native effects return already constructed cause events. Bind just
+ * the pulses produced by that mutation to the exact cause event. */
+function combatKeywordGrowthBoundary(events: BattleEvent[]): number {
+  return COMBAT_KEYWORD_GROWTH.get(events)?.length ?? 0;
+}
+function bindCombatKeywordGrowthCause(events: BattleEvent[], boundary: number,
+  cause: Omit<BattleEvent, "index">): Omit<BattleEvent, "index"> {
+  const pending = COMBAT_KEYWORD_GROWTH.get(events);
+  if (pending && pending.length > boundary) {
+    COMBAT_KEYWORD_GROWTH_CAUSES.set(cause, pending.splice(boundary));
+  }
+  return cause;
+}
+
+function activateBoundCombatKeywordGrowth(events: BattleEvent[], cause: Omit<BattleEvent, "index">): void {
+  const pulses = COMBAT_KEYWORD_GROWTH_CAUSES.get(cause);
+  if (pulses) {
+    COMBAT_KEYWORD_GROWTH_CAUSES.delete(cause);
+    enqueueCombatKeywordGrowth(events, pulses, true);
+  }
+}
+
+function drainCombatKeywordGrowth(events: BattleEvent[]): void {
+  const queue = COMBAT_KEYWORD_GROWTH.get(events);
+  if (!queue?.length || COMBAT_KEYWORD_GROWTH_DRAINING.has(events)) return;
+  COMBAT_KEYWORD_GROWTH_DRAINING.add(events);
+  try {
+    // Appended nested gains wait behind previously captured pulses.
+    for (let i = 0; i < queue.length; i++) {
+      const { context, ownerId, watcher, component, attack, health } = queue[i];
+      const outstanding = (COMBAT_KEYWORD_GROWTH_OUTSTANDING.get(events) ?? 0) - 1;
+      if (outstanding < 0) throw Error("combat keyword growth pulse accounting underflow");
+      if (outstanding === 0) COMBAT_KEYWORD_GROWTH_OUTSTANDING.delete(events);
+      else COMBAT_KEYWORD_GROWTH_OUTSTANDING.set(events, outstanding);
+      if (watcher.health <= 0 || !context.boards[ownerId].includes(watcher)) continue;
+      const gain = applyCombatEnchantingGain(context, ownerId, watcher, { attack, health });
+      pushBattleEvent(events, {
+        type: "buff", actorPlayerId: ownerId, actorInstanceId: watcher.instanceId,
+        targetPlayerId: ownerId, targetInstanceId: watcher.instanceId,
+        attackDelta: attack, healthDelta: health + gain.attackGainHealth,
+        minion: cloneMinion(watcher), retained: gain.retentionMultiplier > 0,
+        ...(gain.retentionMultiplier > 0 ? { retentionMultiplier: gain.retentionMultiplier } : {}),
+        message: `${rallySourceLabel(component)}因友方获得额外关键词，获得+${attack}/+${health}。`,
+      });
+    }
+  } finally {
+    COMBAT_KEYWORD_GROWTH.delete(events);
+    COMBAT_KEYWORD_GROWTH_DRAINING.delete(events);
+  }
+}
+
 interface RecruitBloodGemPulseOptions {
   attackBonus?: number;
   bonusKeyword?: BloodGemBonusKeyword;
@@ -12478,7 +12590,8 @@ function observeTimewarpRecruitSummon(state: GameState, player: PlayerState, sum
       const mechanic = getMinionDefinition(component.definitionId).timewarp;
       const scale = component.golden ? 2 : 1;
       if (mechanic === "rebornSummons" && watcher.instanceId !== summoned.instanceId && spendTimewarpTurnTrigger(watcher, "timewarpSummons", state.round, scale)) {
-        summoned.reborn = true;
+        const fresh = setS15BonusKeywordPresent(summoned, "reborn");
+        dispatchRecruitBonusKeywordGrowth(player, summoned, "reborn", fresh);
       }
       if (mechanic === "growingBeastSummon" && watcher.instanceId !== summoned.instanceId && minionHasTribe(summoned, "beast")) {
         const upgrades = effectCounter(watcher, "timewarpGrowth", 0);
@@ -29391,13 +29504,15 @@ function pushBattleEvent(
 ): void {
   events.push({ ...event, index: events.length });
   const queued = DEFERRED_BATTLE_EVENTS.get(events);
-  if (!queued || queued.length === 0) {
-    return;
-  }
-  DEFERRED_BATTLE_EVENTS.delete(events);
-  for (const factory of queued) {
+  if (queued?.length) DEFERRED_BATTLE_EVENTS.delete(events);
+  // Detach older deferred observers before growth creates its stat packets.
+  activateBoundCombatKeywordGrowth(events, event);
+  drainCombatKeywordGrowth(events);
+  for (const factory of queued ?? []) {
     for (const deferredEvent of factory()) {
       events.push({ ...deferredEvent, index: events.length });
+      activateBoundCombatKeywordGrowth(events, deferredEvent);
+      drainCombatKeywordGrowth(events);
     }
   }
 }
@@ -29725,7 +29840,7 @@ function resolveFriendlyAttackedHeroSecrets(
         continue;
       }
       target.divineShield = true;
-      observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-secret-matrix",0,secret.id);
+      resolveCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-secret-matrix",0,secret.id);
       removeHeroSecret(owner, secret.id);
       pushBattleEvent(context.events, {
         type: "trigger",
@@ -30220,16 +30335,17 @@ function resolveCombatFriendlyHealthGainTriggers(
         ? 2
         : 1;
     const attackDelta = healthGain * queued.attackPerHealth * scale;
-    const pending=activeBonusKeywordObservation!==null&&pendingConditionalShieldThreshold(liveTarget);
+    const pending=pendingConditionalShieldThreshold(liveTarget);
+    const keywordBoundary = combatKeywordGrowthBoundary(context.events);
     liveTarget.attack += attackDelta;
-    if(reconcileConditionalMinion(liveTarget)&&pending)observeCombatBonusKeywordGain(context,ownerId,liveTarget,"divineShield","combat-health-trigger-threshold",0,watcher.instanceId);
+    if(reconcileConditionalMinion(liveTarget)&&pending)resolveCombatBonusKeywordGain(context,ownerId,liveTarget,"divineShield","combat-health-trigger-threshold",0,watcher.instanceId);
     const retentionMultiplier = retainCombatAttackGain(
       context,
       ownerId,
       liveTarget,
       attackDelta,
     );
-    events.push({
+    events.push(bindCombatKeywordGrowthCause(context.events, keywordBoundary, {
       type: "buff",
       actorPlayerId: ownerId,
       actorInstanceId: watcher.instanceId,
@@ -30241,7 +30357,7 @@ function resolveCombatFriendlyHealthGainTriggers(
       retained: retentionMultiplier > 0,
       ...(retentionMultiplier > 0 ? { retentionMultiplier } : {}),
       message: `${rallySourceLabel(queued.component)}看到${liveTarget.name}获得${healthGain}点生命值，使其获得+${attackDelta}攻击力。`,
-    });
+    }));
   }
   return events;
 }
@@ -30432,7 +30548,8 @@ function applyCombatEnchantingGain(
   gain: CombatEnchantingGain,
   deferFriendlyHealthGain = true,
 ): CombatEnchantingGainResult {
-  const wasLiving=activeBonusKeywordObservation!==null&&target.health>0&&context.boards[ownerId].includes(target);
+  const wasLiving=target.health>0&&context.boards[ownerId].includes(target);
+  const pendingShield=wasLiving&&pendingConditionalShieldThreshold(target);
   const attack = gain.attack ?? 0;
   const health = gain.health ?? 0;
   const attackGainHealth = healthGainedFromExternalAttack(target, attack);
@@ -30472,7 +30589,7 @@ function applyCombatEnchantingGain(
     gain.keywords ?? [],
   );
   if(wasLiving)for(const keyword of gainedKeywords){
-    observeCombatBonusKeywordGain(context,ownerId,target,keyword,"combat-enchanting",retentionMultiplier);
+    resolveCombatBonusKeywordGain(context,ownerId,target,keyword,"combat-enchanting",retentionMultiplier);
   }
   if (
     reconcileConditionalMinion(target) &&
@@ -30480,6 +30597,7 @@ function applyCombatEnchantingGain(
   ) {
     gainedKeywords.push("divineShield");
     if(wasLiving)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","conditional",retentionMultiplier);
+    if(pendingShield)enqueueCombatKeywordGrowth(context.events,captureCombatKeywordGrowth(context,ownerId,target,"divineShield"));
   }
 
   const retainableAttack = Math.max(0, attack);
@@ -30731,7 +30849,7 @@ function applyExplicitPermanentCombatStatGain(
   gain: CombatStatBuff,
   sourceId:string,
 ): ExplicitPermanentCombatGainResult {
-  const pending=activeBonusKeywordObservation!==null&&context.boards[ownerId].includes(target)&&pendingConditionalShieldThreshold(target);
+  const pending=context.boards[ownerId].includes(target)&&pendingConditionalShieldThreshold(target);
   const attackGainHealth = healthGainedFromExternalAttack(
     target,
     gain.attack,
@@ -30770,7 +30888,7 @@ function applyExplicitPermanentCombatStatGain(
   );
 
   if (!context.originalCombatMinionIds[ownerId].has(target.instanceId)) {
-    if(fresh)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-permanent-stat-threshold",0,sourceId);
+    if(fresh)resolveCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-permanent-stat-threshold",0,sourceId);
     return { persisted: false, attackGainHealth };
   }
   const owner = persistentCombatOwner(context, ownerId);
@@ -30783,13 +30901,13 @@ function applyExplicitPermanentCombatStatGain(
       )
     : undefined;
   if (!persistent) {
-    if(fresh)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-permanent-stat-threshold",0,sourceId);
+    if(fresh)resolveCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-permanent-stat-threshold",0,sourceId);
     return { persisted: false, attackGainHealth };
   }
   persistent.attack = Math.max(0, persistent.attack + gain.attack);
   persistent.health += gain.health;
   const mirrorFresh=reconcileConditionalMinion(persistent);
-  if(fresh)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-permanent-stat-threshold",mirrorFresh?1:0,sourceId);
+  if(fresh)resolveCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-permanent-stat-threshold",mirrorFresh?1:0,sourceId);
   refreshDynamicMinionDescription(persistent, owner);
   return { persisted: true, attackGainHealth };
 }
@@ -30993,6 +31111,7 @@ function improveBeetlesInCombat(
     if (!isBeetleToken(target) || target.health <= 0) {
       continue;
     }
+    const pendingShield = pendingConditionalShieldThreshold(target);
     target.attack += attackDelta;
     target.health += healthDelta;
     adjustCombatMaximumHealth(
@@ -31001,7 +31120,7 @@ function improveBeetlesInCombat(
       target,
       healthDelta,
     );
-    reconcileConditionalMinion(target);
+    reconcileNativeCombatKeywordThreshold(context, ownerId, target, pendingShield);
     observeDirectCombatStatGain(context, ownerId, target, attackDelta, healthDelta);
 
     const persistentTarget = owner?.board.find(
@@ -31695,12 +31814,13 @@ function applyStartOfCombatTrinkets(
     for (const target of targets) {
       // Ironforge Anvil sets current stats to exactly triple rather than
       // emitting a conventional stat-gain enchantment.
+      const pendingShield = pendingConditionalShieldThreshold(target);
       const attackDelta = target.attack * 2;
       const healthDelta = target.health * 2;
       target.attack *= 3;
       target.health *= 3;
       adjustCombatMaximumHealth(context, ownerId, target, healthDelta);
-      reconcileConditionalMinion(target);
+      reconcileNativeCombatKeywordThreshold(context, ownerId, target, pendingShield);
       pushBattleEvent(context.events, {
         type: "buff",
         actorPlayerId: ownerId,
@@ -32179,9 +32299,10 @@ function triggerCombatSummonTrinkets(
     COMBAT_TRINKET_CARD_IDS.slammaSticker,
   )) {
     if (slamma && minionHasTribe(summoned, "beast")) {
+      const pendingShield = pendingConditionalShieldThreshold(summoned);
       const attackDelta = summoned.attack;
       summoned.attack *= 2;
-      reconcileConditionalMinion(summoned);
+      reconcileNativeCombatKeywordThreshold(context, ownerId, summoned, pendingShield);
       pushBattleEvent(context.events, {
         type: "buff",
         actorPlayerId: ownerId,
@@ -32339,6 +32460,7 @@ function pushCombatTargetedSpellCastTriggerEvent(
   target: MinionInstance,
   result: TargetedSpellCastTriggerResult,
 ): void {
+  const keywordGrowth = result.newlyGained ? captureCombatKeywordGrowth(context,ownerId,target,"venomous") : [];
   if(result.newlyGained){
     // This native targeted-spell effect changes the live combat copy; the
     // regular keyword enchantment ledger did not grant a permanent mirror.
@@ -32422,6 +32544,7 @@ function pushCombatTargetedSpellCastTriggerEvent(
   if (!result.changed) {
     return;
   }
+  enqueueCombatKeywordGrowth(context.events, keywordGrowth);
   pushBattleEvent(context.events, {
     type: "buff",
     actorPlayerId: ownerId,
@@ -32818,7 +32941,7 @@ function observeTimewarpCombatSummon(context: CombatContext, ownerId: PlayerId, 
         const fresh=summoned.reborn!==true;
         summoned.reborn=true;
         // Summon is already inserted into the actual combat board, not a printed keyword.
-        if(fresh)observeCombatBonusKeywordGain(context,ownerId,summoned,"reborn","combat-timewarp-reborn-summon",0,watcher.instanceId);
+        if(fresh)resolveCombatBonusKeywordGain(context,ownerId,summoned,"reborn","combat-timewarp-reborn-summon",0,watcher.instanceId);
       }
       if (mechanic === "growingBeastSummon" && minionHasTribe(summoned, "beast")) {
         growers.push({ watcher, component });
@@ -32829,11 +32952,12 @@ function observeTimewarpCombatSummon(context: CombatContext, ownerId: PlayerId, 
   const events: Omit<BattleEvent, "index">[] = [];
   for (const { watcher, component } of growers) {
     const growth = (1 + effectCounter(watcher, "timewarpGrowth", 0)) * (component.golden ? 2 : 1);
+    const keywordBoundary = combatKeywordGrowthBoundary(context.events);
     const gain = applyCombatEnchantingGain(context, ownerId, summoned, { attack: 4 * growth, health: 3 * growth }, false);
-    events.push({ type: "buff", actorPlayerId: ownerId, actorInstanceId: watcher.instanceId,
+    events.push(bindCombatKeywordGrowthCause(context.events, keywordBoundary, { type: "buff", actorPlayerId: ownerId, actorInstanceId: watcher.instanceId,
       targetPlayerId: ownerId, targetInstanceId: summoned.instanceId, attackDelta: 4 * growth,
       healthDelta: 3 * growth + gain.attackGainHealth, minion: cloneMinion(summoned),
-      retained: gain.retentionMultiplier > 0, message: `${watcher.name}使召唤的野兽获得+${4 * growth}/+${3 * growth}。` });
+      retained: gain.retentionMultiplier > 0, message: `${watcher.name}使召唤的野兽获得+${4 * growth}/+${3 * growth}。` }));
   }
   return { events, ...(before ? { summonSnapshotBeforeBuff: before } : {}) };
 }
@@ -32972,11 +33096,11 @@ function applyCombatWideAttack(context: CombatContext, ownerId: PlayerId, target
   if (attack === 0) return { attack: 0, health: 0 };
   // Same direct stat handling as combat auras. Unlike a buff enchantment,
   // this must never enter the retention or hand-stat ledger.
-  const pending=activeBonusKeywordObservation!==null&&context.boards[ownerId].includes(target)&&pendingConditionalShieldThreshold(target);
+  const pending=context.boards[ownerId].includes(target)&&pendingConditionalShieldThreshold(target);
   const health = healthGainedFromExternalAttack(target, attack);
   target.attack += attack;
   target.health += health;
-  if(reconcileConditionalMinion(target)&&pending)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-wide-attack-threshold",0,sourceId);
+  if(reconcileConditionalMinion(target)&&pending)resolveCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-wide-attack-threshold",0,sourceId);
   return { attack, health };
 }
 
@@ -33438,7 +33562,8 @@ function applyNewAuraSource(
         attackDelta,
       );
       const totalHealthDelta = healthDelta + triggeredHealth;
-      const pending=activeBonusKeywordObservation!==null&&pendingConditionalShieldThreshold(target);
+      const pending=pendingConditionalShieldThreshold(target);
+      const keywordBoundary = combatKeywordGrowthBoundary(context.events);
       target.attack += attackDelta;
       target.health += totalHealthDelta;
       adjustCombatMaximumHealth(
@@ -33447,8 +33572,8 @@ function applyNewAuraSource(
         target,
         totalHealthDelta,
       );
-      if(reconcileConditionalMinion(target)&&pending)observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-new-aura-threshold",0,source.instanceId);
-      events.push({
+      if(reconcileConditionalMinion(target)&&pending)resolveCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-new-aura-threshold",0,source.instanceId);
+      events.push(bindCombatKeywordGrowthCause(context.events, keywordBoundary, {
         type: "buff",
         actorPlayerId: ownerId,
         actorInstanceId: source.instanceId,
@@ -33458,7 +33583,7 @@ function applyNewAuraSource(
         healthDelta: totalHealthDelta,
         minion: cloneMinion(target),
         message: `${source.name}的光环使${target.name}获得+${attackDelta}/+${healthDelta}。`,
-      });
+      }));
     }
   }
   return events;
@@ -33657,7 +33782,9 @@ function triggerAfterFriendlySummoned(
       const definition=getMinionDefinition(component.definitionId);
       const growth=definition.selfGrowthOnFriendlySummon;
       if(growth&&watcher.health>0&&minionHasTribe(summoned,growth.tribe)){
-        events.push(permanentSummonObserverGrowth(context,ownerId,watcher,component,growth.attack,growth.health,false));
+        const keywordBoundary = combatKeywordGrowthBoundary(context.events);
+        events.push(bindCombatKeywordGrowthCause(context.events, keywordBoundary,
+          permanentSummonObserverGrowth(context,ownerId,watcher,component,growth.attack,growth.health,false)));
       }
       const trigger = definition.afterFriendlySummoned;
       if (
@@ -33690,6 +33817,7 @@ function triggerAfterFriendlySummoned(
         const attackDelta = watcher.attack * statScale;
         const healthDelta =
           combatMaximumHealth(context, ownerId, watcher) * statScale;
+        const keywordBoundary = combatKeywordGrowthBoundary(context.events);
         const gain = applyCombatEnchantingGain(
           context,
           ownerId,
@@ -33697,7 +33825,7 @@ function triggerAfterFriendlySummoned(
           { attack: attackDelta, health: healthDelta },
           false,
         );
-        events.push({
+        events.push(bindCombatKeywordGrowthCause(context.events, keywordBoundary, {
           type: "buff",
           actorPlayerId: ownerId,
           actorInstanceId: watcher.instanceId,
@@ -33712,7 +33840,7 @@ function triggerAfterFriendlySummoned(
             ? { retentionMultiplier: gain.retentionMultiplier }
             : {}),
           message: `${rallySourceLabel(component)}在${summoned.name}被召唤后使其获得+${attackDelta}/+${healthDelta}（本场第${previousTriggers + 1}次）。`,
-        });
+        }));
         appendHealthGainTriggers(
           summoned,
           healthDelta + gain.attackGainHealth,
@@ -33726,6 +33854,7 @@ function triggerAfterFriendlySummoned(
             SUMMON_ATTACK_GROWTH_COUNTER,
             0,
           );
+        const keywordBoundary = combatKeywordGrowthBoundary(context.events);
         const gain = applyCombatEnchantingGain(
           context,
           ownerId,
@@ -33746,7 +33875,7 @@ function triggerAfterFriendlySummoned(
             SUMMON_ATTACK_GROWTH_COUNTER,
             0,
           );
-        events.push({
+        events.push(bindCombatKeywordGrowthCause(context.events, keywordBoundary, {
           type: "buff",
           actorPlayerId: ownerId,
           actorInstanceId: watcher.instanceId,
@@ -33761,7 +33890,7 @@ function triggerAfterFriendlySummoned(
             ? { retentionMultiplier: gain.retentionMultiplier }
             : {}),
           message: `${rallySourceLabel(component)}使${summoned.name}获得+${attackDelta}攻击力。`,
-        });
+        }));
         appendHealthGainTriggers(summoned, gain.attackGainHealth);
         events.push({
           type: "trigger",
@@ -33781,6 +33910,7 @@ function triggerAfterFriendlySummoned(
           ? (trigger.goldenAttackMultiplier ?? trigger.attackMultiplier)
           : trigger.attackMultiplier;
         const attackDelta = summoned.attack * (multiplier - 1);
+        const keywordBoundary = combatKeywordGrowthBoundary(context.events);
         const gain = applyCombatEnchantingGain(
           context,
           ownerId,
@@ -33788,7 +33918,7 @@ function triggerAfterFriendlySummoned(
           { attack: attackDelta },
           false,
         );
-        events.push({
+        events.push(bindCombatKeywordGrowthCause(context.events, keywordBoundary, {
           type: "buff",
           actorPlayerId: ownerId,
           actorInstanceId: watcher.instanceId,
@@ -33803,11 +33933,12 @@ function triggerAfterFriendlySummoned(
             ? { retentionMultiplier: gain.retentionMultiplier }
             : {}),
           message: `${rallySourceLabel(component)}使${summoned.name}的攻击力变为${multiplier}倍。`,
-        });
+        }));
         appendHealthGainTriggers(summoned, gain.attackGainHealth);
       } else if (trigger.grantShield) {
         const attackDelta = (trigger.attack ?? 0) * scale;
         const healthDelta = (trigger.health ?? 0) * scale;
+        const keywordBoundary = combatKeywordGrowthBoundary(context.events);
         const gain = applyCombatEnchantingGain(
           context,
           ownerId,
@@ -33819,7 +33950,7 @@ function triggerAfterFriendlySummoned(
           },
           false,
         );
-        events.push({
+        events.push(bindCombatKeywordGrowthCause(context.events, keywordBoundary, {
           type: "buff",
           actorPlayerId: ownerId,
           actorInstanceId: summoned.instanceId,
@@ -33833,7 +33964,7 @@ function triggerAfterFriendlySummoned(
             ? { retentionMultiplier: gain.retentionMultiplier }
             : {}),
           message: `${summoned.name}被召唤后，${watcher.name}获得+${attackDelta}/+${healthDelta}和圣盾。`,
-        });
+        }));
         appendHealthGainTriggers(
           watcher,
           healthDelta + gain.attackGainHealth,
@@ -33842,6 +33973,7 @@ function triggerAfterFriendlySummoned(
         summonSnapshotBeforeBuff ??= cloneMinion(summoned);
         const attackDelta = (trigger.attack ?? 0) * scale;
         const healthDelta = (trigger.health ?? 0) * scale;
+        const keywordBoundary = combatKeywordGrowthBoundary(context.events);
         const gain = applyCombatEnchantingGain(
           context,
           ownerId,
@@ -33849,7 +33981,7 @@ function triggerAfterFriendlySummoned(
           { attack: attackDelta, health: healthDelta },
           false,
         );
-        events.push({
+        events.push(bindCombatKeywordGrowthCause(context.events, keywordBoundary, {
           type: "buff",
           actorPlayerId: ownerId,
           actorInstanceId: watcher.instanceId,
@@ -33864,7 +33996,7 @@ function triggerAfterFriendlySummoned(
             ? { retentionMultiplier: gain.retentionMultiplier }
             : {}),
           message: `${rallySourceLabel(component)}在${summoned.name}被召唤后使其获得+${attackDelta}/+${healthDelta}。`,
-        });
+        }));
         appendHealthGainTriggers(
           summoned,
           healthDelta + gain.attackGainHealth,
@@ -34109,7 +34241,7 @@ function summonPrototypeBuildersWhenSpace(context:CombatContext,ownerId:PlayerId
     const copied=S15_RANDOM_BONUS_KEYWORDS.filter(keyword=>source[keyword]===true);
     const gained=gainCombatBonusKeywords(summoned,copied);
     if(gained.length){
-      for(const keyword of gained)observeCombatBonusKeywordGain(context,ownerId,summoned,keyword,"prototype-builder",0,source.instanceId);
+      for(const keyword of gained)resolveCombatBonusKeywordGain(context,ownerId,summoned,keyword,"prototype-builder",0,source.instanceId);
       pushBattleEvent(context.events,{type:"buff",actorPlayerId:ownerId,actorInstanceId:source.instanceId,
         targetPlayerId:ownerId,targetInstanceId:summoned.instanceId,minion:cloneMinion(summoned),
         message:`${source.name}使${summoned.name}获得其额外关键词。`});
@@ -35569,6 +35701,7 @@ function resolveCombatImproveUndeadArmy(
     if (!minionHasTribe(target, "undead")) {
       continue;
     }
+    const pendingShield = pendingConditionalShieldThreshold(target);
     target.attack += attackDelta;
     target.health += healthDelta;
     observeDirectCombatStatGain(context, ownerId, target, attackDelta, healthDelta);
@@ -35580,7 +35713,7 @@ function resolveCombatImproveUndeadArmy(
         healthDelta,
       );
     }
-    reconcileConditionalMinion(target);
+    reconcileNativeCombatKeywordThreshold(context, ownerId, target, pendingShield);
     pushBattleEvent(context.events, {
       type: "buff",
       actorPlayerId: ownerId,
@@ -37545,7 +37678,7 @@ function resolveCombatCastTavernSpellOnAdjacent(
         );
       }
       const keyword=grantInvocationKeyword(target,definition.effect);
-      if(keyword)observeCombatBonusKeywordGain(context,ownerId,target,keyword,"invocation",0,source.instanceId);
+      if(keyword)resolveCombatBonusKeywordGain(context,ownerId,target,keyword,"invocation",0,source.instanceId);
       if(keyword)pushBattleEvent(context.events,{type:"buff",actorPlayerId:ownerId,actorInstanceId:source.instanceId,
         targetPlayerId:ownerId,targetInstanceId:target.instanceId,minion:cloneMinion(target),
         message:`${definition.name}使${target.name}获得临时${({taunt:"嘲讽",divineShield:"圣盾",reborn:"复生",windfury:"风怒"})[keyword]}。`});
@@ -38588,7 +38721,7 @@ function triggerRallyOnce(
         const persistent = owner && context.originalCombatMinionIds[ownerId].has(target.instanceId) ? findCombatWritebackMinion(context, owner, ownerId, target.instanceId) : undefined;
         if (persistent) { persistent.divineShield = true; persistent.temporaryDivineShield = false; }
         // Native permanent writeback happened at most once; it is not a second gain.
-        observeCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-rally-shield",persistent?1:0,attacker.instanceId);
+        resolveCombatBonusKeywordGain(context,ownerId,target,"divineShield","combat-rally-shield",persistent?1:0,attacker.instanceId);
         pushBattleEvent(context.events, { type: "buff", actorPlayerId: ownerId, actorInstanceId: attacker.instanceId,
           targetPlayerId: ownerId, targetInstanceId: target.instanceId, minion: cloneMinion(target), retained: !!persistent,
           message: `${attacker.name}的进击使${target.name}永久获得圣盾。` });
@@ -41755,7 +41888,7 @@ function restoreRebornWithDeathtouchApple(
     continue;
   }
   reborn.reborn = true;
-  observeCombatBonusKeywordGain(context,ownerId,reborn,"reborn","combat-deathtouch-apple",0,trinket.id);
+  resolveCombatBonusKeywordGain(context,ownerId,reborn,"reborn","combat-deathtouch-apple",0,trinket.id);
   setTrinketCombatCounter(
     context,
     ownerId,
@@ -42323,7 +42456,7 @@ function applyStartOfCombatHeroPowers(
       for (const targetPlayerId of context.playerIds) {
         for (const target of context.boards[targetPlayerId]) {
           const triggeredHealth = healthGainedFromExternalAttack(target, 2);
-          const pending=activeBonusKeywordObservation!==null&&pendingConditionalShieldThreshold(target);
+          const pending=pendingConditionalShieldThreshold(target);
           target.attack += 2;
           target.health += triggeredHealth;
           if (triggeredHealth > 0) {
@@ -42348,7 +42481,7 @@ function applyStartOfCombatHeroPowers(
               persistentOwner,
             );
           }
-          if(fresh)observeCombatBonusKeywordGain(context,targetPlayerId,target,"divineShield","combat-hero-all-threshold",mirrorFresh?1:0,owner.heroPowerId);
+          if(fresh)resolveCombatBonusKeywordGain(context,targetPlayerId,target,"divineShield","combat-hero-all-threshold",mirrorFresh?1:0,owner.heroPowerId);
           pushBattleEvent(context.events, {
             type: "buff",
             actorPlayerId: owner.id,
@@ -42390,7 +42523,7 @@ function applyStartOfCombatHeroPowers(
         });
         for (const target of uniqueTargets) {
           const triggeredHealth = healthGainedFromExternalAttack(target, 2);
-          const pending=activeBonusKeywordObservation!==null&&pendingConditionalShieldThreshold(target);
+          const pending=pendingConditionalShieldThreshold(target);
           target.attack += 2;
           target.health += 1 + triggeredHealth;
           if (triggeredHealth > 0) {
@@ -42416,7 +42549,7 @@ function applyStartOfCombatHeroPowers(
               persistentOwner,
             );
           }
-          if(fresh)observeCombatBonusKeywordGain(context,owner.id,target,"divineShield","combat-hero-flanks-threshold",mirrorFresh?1:0,owner.heroPowerId);
+          if(fresh)resolveCombatBonusKeywordGain(context,owner.id,target,"divineShield","combat-hero-flanks-threshold",mirrorFresh?1:0,owner.heroPowerId);
           pushBattleEvent(context.events, {
             type: "buff",
             actorPlayerId: owner.id,
@@ -42472,7 +42605,7 @@ function applyStartOfCombatHeroPowers(
             target,
             buffAttack,
           );
-          const pending=activeBonusKeywordObservation!==null&&pendingConditionalShieldThreshold(target);
+          const pending=pendingConditionalShieldThreshold(target);
           target.attack += buffAttack;
           target.health += buffHealth + triggeredHealth;
           if (triggeredHealth > 0) {
@@ -42498,7 +42631,7 @@ function applyStartOfCombatHeroPowers(
               persistentOwner,
             );
           }
-          if(fresh)observeCombatBonusKeywordGain(context,owner.id,target,"divineShield","combat-hero-menagerie-threshold",mirrorFresh?1:0,owner.heroPowerId);
+          if(fresh)resolveCombatBonusKeywordGain(context,owner.id,target,"divineShield","combat-hero-menagerie-threshold",mirrorFresh?1:0,owner.heroPowerId);
           pushBattleEvent(context.events, {
             type: "buff",
             actorPlayerId: owner.id,
@@ -43047,10 +43180,9 @@ function simulateBattle(
   playerA.nextCombatHealthBonus = 0;
   playerB.nextCombatAttackBonus = 0;
   playerB.nextCombatHealthBonus = 0;
-  const auraReceipts=activeBonusKeywordObservation?.state===state
-    ?[] as Array<{ownerId:PlayerId;target:MinionInstance}>:undefined;
-  applyCombatAuras(boardA,auraReceipts?target=>auraReceipts.push({ownerId:playerA.id,target}):undefined);
-  applyCombatAuras(boardB,auraReceipts?target=>auraReceipts.push({ownerId:playerB.id,target}):undefined);
+  const auraReceipts: Array<{ownerId:PlayerId;target:MinionInstance}> = [];
+  applyCombatAuras(boardA,target=>auraReceipts.push({ownerId:playerA.id,target}));
+  applyCombatAuras(boardB,target=>auraReceipts.push({ownerId:playerB.id,target}));
   const initialBoards: Record<PlayerId, MinionInstance[]> = {
     [playerA.id]: cloneBoard(boardA),
     [playerB.id]: cloneBoard(boardB),
@@ -43230,10 +43362,10 @@ function simulateBattle(
       ),
     },
   };
-  if(auraReceipts)for(const gain of auraReceipts){
+  for(const gain of auraReceipts){
     // The opening aura is an aggregate over current aura sources; no single
     // source is fabricated, and the original board itself was not modified.
-    observeCombatBonusKeywordGain(context,gain.ownerId,gain.target,"divineShield","combat-initial-aura-threshold",0);
+    resolveCombatBonusKeywordGain(context,gain.ownerId,gain.target,"divineShield","combat-initial-aura-threshold",0);
   }
   const healthABefore = playerA.health;
   const healthBBefore = playerB.health;
@@ -43377,6 +43509,8 @@ function simulateBattle(
     attackingPlayerId = defenderOwner.id;
   }
 
+  if (COMBAT_KEYWORD_GROWTH_OUTSTANDING.get(events))
+    throw Error("combat ended with unsettled native keyword growth");
   playerA.nextCombatBeetles =
     context.pendingBeetles[playerA.id];
   if (!isGhost) {

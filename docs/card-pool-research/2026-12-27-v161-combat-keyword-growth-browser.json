@@ -1,0 +1,26 @@
+[
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "actualEndTurnPointer": true,
+    "nativeCombatFullStateParity": true,
+    "actualContinuePointer": true,
+    "nativeRecruitFullStateParity": true,
+    "existingConditionalShieldEvent": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "actualEndTurnPointer": true,
+    "nativeCombatFullStateParity": true,
+    "actualContinuePointer": true,
+    "nativeRecruitFullStateParity": true,
+    "existingConditionalShieldEvent": true,
+    "pageErrors": []
+  }
+]

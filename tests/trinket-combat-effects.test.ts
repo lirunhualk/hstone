@@ -1734,3 +1734,23 @@ test(`${version} Automaton Portrait still waits on a full board and summons only
   );
 });
 }
+
+test("native direct Anvil threshold creates one temporary growth pulse after the actual combat buff",()=>{
+  const definition=getMinionDefinition("BG35_801"),prior=definition.afterFriendlyGainsBonusKeyword;
+  try{
+    definition.afterFriendlyGainsBonusKeyword={attack:3,health:4};
+    const state=createGame(401),[human,enemy]=preparePlayers(state);
+    human.heroPowerId=null;enemy.heroPowerId=null;
+    const trinketId=equipTrinket(human,"BG30_MagicItem_403");
+    // Synthetic typeless conditional card isolates the real Anvil stat path.
+    human.board=[minion("BG35_814","native-anvil-target",{tribe:"neutral",tribes:[],attack:2,health:10,divineShield:false}),
+      minion("BG35_801","native-anvil-grower",{tribe:"dragon",tribes:["dragon"],attack:1,health:100})];
+    enemy.board=[passiveWall("native-anvil-wall",{attack:100})];
+    const {battle}=fight(state);
+    const cause=battle.events.find(e=>e.actorInstanceId===trinketId&&e.type==="buff");
+    assert.ok(cause?.minion?.divineShield);
+    const growth=battle.events.filter(e=>e.message.includes("因友方获得额外关键词"));
+    assert.deepEqual(growth.map(e=>[e.targetInstanceId,e.attackDelta,e.healthDelta,e.retained]),[["native-anvil-grower",3,4,false]]);
+    assert.ok(growth[0].index>cause.index);
+  }finally{if(prior)definition.afterFriendlyGainsBonusKeyword=prior;else delete definition.afterFriendlyGainsBonusKeyword;}
+});
