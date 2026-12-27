@@ -1,0 +1,28 @@
+{
+  "baseCommit": "6d3cb89a0c0621cda02326db04d21120feb4c30a",
+  "protocol": {
+    "startSeed": 103020001,
+    "seeds": 48,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "lateTier": 4,
+    "minStrictSeatRounds": 12,
+    "minStrictProfiles": 4,
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160"
+  },
+  "files": {
+    "lib/game/engine.ts": "880722ab87b7c0584ac67be163e699f42e12d354566efa83e915a872a1a08c68",
+    "lib/game/content.ts": "50607719a0e45f0ffaa4f09370f2b63b1ebe2c41710a39f501d9577e02343d6a",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/diagnose-ai-end-activation-window.ts": "05df7b27e55899cab0d7c89a6aea64d03db8649bd5d51e28d15cfb48a50a6635",
+    "scripts/ai-seed-ledger.ts": "20b1f790b0ffafaf8254e0d8ff9b5ed1482375c3b2be6a29bf4230d504595d79"
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160",
+    "poolHash": "1d382d08c7efe916415339ea4ca7e571a85332bd73682299a3e2f646798ed6e1",
+    "initialHealth": 40
+  },
+  "hypothesis": "At actual final actions before settlement, a positive existing paid native activation may remain affordable. At least 12 distinct strict late seat-rounds across 4 profiles are needed before considering a final-action policy candidate. No strength comparison or promotion."
+}

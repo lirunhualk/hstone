@@ -3054,6 +3054,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103011008,
       retirementReason: "frozen-historical-v159-exact-state-parity-with-v160",
     }),
+    Object.freeze({
+      id: "frostlamp-v160-103020001-end-activation-window-consumed",
+      disposition: "consumed",
+      startSeed: 103020001,
+      endSeed: 103020048,
+      retirementReason: "frozen-native-post-recruit-activation-quote-diagnostic",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,0 +1,112 @@
+{
+  "summary": {
+    "policy": "late-game-v6-slot-tier",
+    "protocol": {
+      "startSeed": 103020001,
+      "seeds": 48,
+      "maxPhases": 80,
+      "lateRound": 9,
+      "lateTier": 4,
+      "minStrictSeatRounds": 12,
+      "minStrictProfiles": 4,
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160"
+    },
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160",
+      "poolHash": "1d382d08c7efe916415339ea4ca7e571a85332bd73682299a3e2f646798ed6e1",
+      "initialHealth": 40
+    },
+    "games": 48,
+    "phases": 1734,
+    "parity": 1734,
+    "formalTurns": 4757,
+    "lateTurns": 2056,
+    "byAbility": {
+      "destroyUndeadForGold": {
+        "sourceWindows": 142,
+        "readyAffordable": 107,
+        "lateReadyAffordable": 85,
+        "nativePaidPlans": 0,
+        "strictLatePlans": 0
+      },
+      "discountCurrentTavern": {
+        "sourceWindows": 43,
+        "readyAffordable": 16,
+        "lateReadyAffordable": 13,
+        "nativePaidPlans": 0,
+        "strictLatePlans": 0
+      },
+      "stealHighestAttackMinions": {
+        "sourceWindows": 131,
+        "readyAffordable": 25,
+        "lateReadyAffordable": 9,
+        "nativePaidPlans": 1,
+        "strictLatePlans": 0
+      },
+      "improveHeldTavernSpell": {
+        "sourceWindows": 6,
+        "readyAffordable": 0,
+        "lateReadyAffordable": 0,
+        "nativePaidPlans": 0,
+        "strictLatePlans": 0
+      },
+      "grantTemporaryBonusKeywords": {
+        "sourceWindows": 71,
+        "readyAffordable": 0,
+        "lateReadyAffordable": 0,
+        "nativePaidPlans": 0,
+        "strictLatePlans": 0
+      },
+      "castUnholyRitual": {
+        "sourceWindows": 68,
+        "readyAffordable": 4,
+        "lateReadyAffordable": 1,
+        "nativePaidPlans": 3,
+        "strictLatePlans": 0
+      },
+      "discardHeldCardForBloodGems": {
+        "sourceWindows": 10,
+        "readyAffordable": 3,
+        "lateReadyAffordable": 2,
+        "nativePaidPlans": 0,
+        "strictLatePlans": 0
+      },
+      "triggerEndOfTurn": {
+        "sourceWindows": 9,
+        "readyAffordable": 0,
+        "lateReadyAffordable": 0,
+        "nativePaidPlans": 0,
+        "strictLatePlans": 0
+      },
+      "castDragonstorm": {
+        "sourceWindows": 2,
+        "readyAffordable": 0,
+        "lateReadyAffordable": 0,
+        "nativePaidPlans": 0,
+        "strictLatePlans": 0
+      }
+    },
+    "castByDefinition": {
+      "s15-BG37_231": 25,
+      "s15-BG37_862": 7,
+      "s15-BG37_312": 71,
+      "s15-BG36_354": 61,
+      "s15-BG37_871": 49,
+      "s15-BG28_582": 2,
+      "s15-BG37_870": 6,
+      "s15-BG31_301": 10,
+      "s15-BG37_011": 1
+    },
+    "strictLatePlans": 0,
+    "strictSeatRounds": 0,
+    "strictGames": 0,
+    "strictProfiles": [],
+    "candidateEvidenceSufficient": false,
+    "promotion": false,
+    "lateStrict": []
+  },
+  "rawSha256": "2d1c6042dd8eddb9d640671810590dd3e7020a1b43a92913e3be282c78984d2d",
+  "gzipSha256": "f1e0ed8fafd7278924dc1bbf4766e4388a6d563c9dc0260114085c953479351c"
+}

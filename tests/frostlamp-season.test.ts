@@ -11231,3 +11231,29 @@ test("v160 excludes retired minions from recruit and refuses forged ownership; o
     restoreSave(refreshed);
   }
 });
+
+test("end activation diagnostic is opt-in, physical, detached and exactly parity preserving",()=>{
+  for(const gold of [0,2]){
+    const s=sovereignFixture();
+    const sourceId=sovereign(s).instanceId;
+    s.players[0].gold=gold;
+    s.players[0].shop=[];s.players[0].spellShop=null;s.players[0].additionalSpellShop=[];
+    bankerAllBots(s);
+    const rows:ImportHealthRow[]=[];
+    const without:ImportHealthRow[]=[];
+    const plain=advanceHeadlessGame(s);
+    const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r),false,false,undefined,undefined,undefined,undefined,undefined,false,undefined,false,undefined,undefined,false,false,true);
+    const defaultObserved=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>without.push(r));
+    assert.deepEqual(observed,plain);assert.deepEqual(defaultObserved,plain);
+    assert.ok(without.every(r=>r.endActivationWindows===undefined));
+    const row=rows.find(r=>r.seat==="player-1")!;
+    const quote=row.endActivationWindows?.find(w=>w.sourceId===sourceId);
+    assert.ok(quote);assert.equal(quote.definitionId,S15_SCALED_SOVEREIGN_ID);
+    assert.equal(quote.ability,"castDragonstorm");assert.equal(quote.cost,2);
+    assert.equal(quote.targetIds,null);assert.equal(quote.affordable,row.afterActions.gold>=2);
+    if(gold===0){assert.equal(quote.usable,true);assert.equal(quote.affordable,false);assert.equal(quote.nativePlan,null);}
+    const saved=JSON.stringify(observed);
+    quote.sourceId="detached";
+    assert.equal(JSON.stringify(observed),saved);
+  }
+});

@@ -44939,7 +44939,16 @@ export interface AiRecruitFlowSnapshot {
   gold:number; goldSpent:number; tier:number; health:number; armor:number; handSize:number;
   board:Array<{instanceId:string;definitionId:string;golden:boolean;stats:number;recurring:boolean}>;
 }
+/** Read-only pre-settlement quote for a physical board source. The selected
+ * plan is the existing native AI planner's preferred action, not a treatment. */
+export interface AiEndActivationWindow {
+  sourceId:string; definitionId:string; golden:boolean; ability:string;
+  cost:number; usable:boolean; affordable:boolean; usedThisTurn:boolean;
+  targetIds:string[]|null;
+  nativePlan:{score:number;efficiency:number;dragons:number;targetId:string|null}|null;
+}
 export interface AiRecruitFlowRow {
+  endActivationWindows?:AiEndActivationWindow[];
   squirkyShopWindows?:AiSquirkyShopWindow[];
   squirkyCasts?:AiSquirkyCastReceipt[];
   healthWindows?:AiHealthResourceWindow[];
@@ -45003,7 +45012,7 @@ export interface AiBloodfinTiming {
 }
 const aiBloodfinTimingObservers=new WeakMap<GameState,(row:AiBloodfinTiming)=>void>();
 
-export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void,observeHeroDamageHistory?:(row:AiHeroDamageHistoryReceipt)=>void,trackHealthResources=false,trackSquirkyShopWindows=false):GameState{
+export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,trackPaidCycle=false,trackTargetedBuffs=false,observeGoldenTouch?:(row:AiGoldenTouchObservation)=>void,observeGoldenTiming?:(row:AiGoldenTouchTimingObservation)=>void,observeFuturefin?:(row:AiFuturefinGrant)=>void,observeBloodfin?:(row:AiBloodfinCopy)=>void,observeBloodfinTiming?:(row:AiBloodfinTiming)=>void,trackCheapPurchasePulses=false,observeRitualCombat?:(row:AiRitualCombatReceipt)=>void,trackDreamAcquisition=false,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void,observeHeroDamageHistory?:(row:AiHeroDamageHistoryReceipt)=>void,trackHealthResources=false,trackSquirkyShopWindows=false,trackEndActivationWindows=false):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(observeGoldenTouch)aiGoldenTouchObservers.set(next,observeGoldenTouch);
@@ -45028,6 +45037,20 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
       try{
         runAiRecruit(current,player,row=>{stop=row;});
         const afterActions=flowSnapshot(player);
+        const endActivationWindows=trackEndActivationWindows?(()=>{
+          const sources=player.board.filter(source=>getMinionDefinition(source.definitionId).activate!==undefined);
+          const plan=sources.length?aiMinionActivationPlan(current,player):undefined;
+          return sources.flatMap<AiEndActivationWindow>(source=>{
+            const quote=getMinionActivationQuote(current,player.id,source.instanceId);
+            const ability=getMinionDefinition(source.definitionId).activate;
+            if(!quote||!ability)return [];
+            return [{sourceId:source.instanceId,definitionId:source.definitionId,golden:source.golden,ability:ability.kind,
+              cost:quote.cost,usable:quote.usable,affordable:quote.affordable,usedThisTurn:quote.usedThisTurn,
+              targetIds:quote.targetInstanceIds?[...quote.targetInstanceIds]:null,
+              nativePlan:plan?.source.instanceId===source.instanceId?{score:plan.score,efficiency:plan.efficiency,
+                dragons:plan.dragons,targetId:plan.targetInstanceId??null}:null}];
+          });
+        })():undefined;
         const dreamAfterActions=trackDreamAcquisition?aiDreamAcquisitionState(player):undefined;
         const goldenAfterActions=observeGoldenTouch?goldenTouchZoneSnapshot(current,player):undefined;
         const goldMinions=player.shop.filter((_,index)=>{
@@ -45046,6 +45069,7 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
         observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn,
           goldSpend:{...tracked.gold},...(trackSquirkyShopWindows?{squirkyShopWindows:tracked.squirkyShopWindows}:{}),...(tracked.squirkyCasts?{squirkyCasts:tracked.squirkyCasts}:{}),...(trackHealthResources?{healthWindows:tracked.healthWindows,healthPayments:tracked.healthPayments}:{}),...(dreamBefore&&dreamAfterActions&&tracked.dreamAcquisition?{dreamAcquisition:{before:dreamBefore,afterActions:dreamAfterActions,afterEndTurn:aiDreamAcquisitionState(player),decisions:tracked.dreamAcquisition}}:{}),...(tracked.dreamPulses?{dreamPulses:tracked.dreamPulses}:{}),...(tracked.patronMissions?{patronMissions:tracked.patronMissions}:{}),...(tracked.mawCasterSacrifices?{mawCasterSacrifices:tracked.mawCasterSacrifices}:{}),...(tracked.reefExplorerDiscoveries?{reefExplorerDiscoveries:tracked.reefExplorerDiscoveries}:{}),...(tracked.ossifierPulses?{ossifierPulses:tracked.ossifierPulses}:{}),...(tracked.activations?{activations:tracked.activations}:{}),...(tracked.tempestPulses?{tempestPulses:tracked.tempestPulses}:{}),...(tracked.fixedBattlecrySpells?{fixedBattlecrySpells:tracked.fixedBattlecrySpells}:{}),purchases:tracked.freshPurchases.map(x=>({...x})),sales:tracked.sales.map(x=>({...x})),
           refreshes:tracked.refreshes.map(x=>({...x})),stop:{...stop},visible,
+          ...(endActivationWindows?{endActivationWindows}:{}),
           ...(trackCheapPurchasePulses?{cheapPurchasePulses:tracked.cheapPurchasePulses}:{}),...(trackPaidCycle?{cycleTransactions:cycle.rows.sort((a,b)=>a.index-b.index),cycleEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(trackTargetedBuffs?{targetedBuffs:tracked.targetedBuffs,targetedBuffEndHandIds:player.hand.map(c=>c.instanceId)}:{}),
           ...(goldenAfterActions?{goldenTouchZones:{afterActions:goldenAfterActions,afterEndTurn:goldenTouchZoneSnapshot(current,player)}}:{})});
