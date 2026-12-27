@@ -1,0 +1,82 @@
+{
+  "patch": "37.2.2",
+  "build": 260747,
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG34_322",
+          "dbfId": 127113,
+          "name": "Stalwart Kodo",
+          "techLevel": 7,
+          "race": "BEAST",
+          "attack": 15,
+          "health": 30,
+          "isBattlegroundsPoolMinion": true,
+          "battlegroundsPremiumDbfId": 127114,
+          "battlegroundsNormalDbfId": null,
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you summon a different\nminion in combat, give it double\nthis minion's maximum stats.\n<i>(3 times per combat.)</i>"
+        },
+        {
+          "id": "BG34_322_G",
+          "dbfId": 127114,
+          "name": "Stalwart Kodo",
+          "techLevel": 7,
+          "race": "BEAST",
+          "attack": 30,
+          "health": 60,
+          "isBattlegroundsPoolMinion": null,
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsNormalDbfId": 127113,
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you summon a different\nminion in combat, give it triple\nthis minion's maximum stats.\n<i>(3 times per combat.)</i>"
+        }
+      ]
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG34_322",
+          "dbfId": 127113,
+          "name": "坚韧的科多兽",
+          "techLevel": 7,
+          "race": "BEAST",
+          "attack": 15,
+          "health": 30,
+          "isBattlegroundsPoolMinion": true,
+          "battlegroundsPremiumDbfId": 127114,
+          "battlegroundsNormalDbfId": null,
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在战斗中，在你召唤一个不同的随从后，使其获得本随从的双倍最大属性值。<i>（每场战斗限3次。）</i>"
+        },
+        {
+          "id": "BG34_322_G",
+          "dbfId": 127114,
+          "name": "坚韧的科多兽",
+          "techLevel": 7,
+          "race": "BEAST",
+          "attack": 30,
+          "health": 60,
+          "isBattlegroundsPoolMinion": null,
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsNormalDbfId": 127113,
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在战斗中，在你召唤一个不同的随从后，使其获得本随从的三倍最大属性值。<i>（每场战斗限3次。）</i>"
+        }
+      ]
+    }
+  }
+}

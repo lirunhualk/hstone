@@ -1,3 +1,4 @@
+import {hasV169Rules,S15_KODO_ID} from "./s15-rotation-v169.ts";
 import {hasV168Rules,S15_V168_ADDITIONS} from "./s15-rotation-v168.ts";
 import {hasV167Rules,S15_STONE_AGE_SLAB_ID} from "./s15-rotation-v167.ts";
 import {hasV165Rules,S15_GENERATED_SURPRISE_ID} from "./s15-rotation-v165.ts";
@@ -2761,6 +2762,8 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
     (!hasV167Rules(value.contentVersion)||!isRecord(p.slabPurchaseBuffs)||p.slabPurchaseBuffs.round!==value.round||
       !Array.isArray(p.slabPurchaseBuffs.multipliers)||p.slabPurchaseBuffs.multipliers.length===0||
       !p.slabPurchaseBuffs.multipliers.every(x=>x===2||x===3))))return false;
+  if(hasV169Rules(value.contentVersion)&&isRecord(pool)&&typeof pool[S15_KODO_ID]==="number"&&
+    pool[S15_KODO_ID]>0&&!(value.lobbySystemsEnabled===true&&value.systemEventId==="system-event-norgannon"))return false;
   if(hasV168Rules(value.contentVersion)&&isRecord(pool)&&
     S15_V168_ADDITIONS.some(d=>typeof pool[d.id]==="number"&&Number(pool[d.id])>0)&&
     !(value.lobbySystemsEnabled===true&&value.systemEventId==="system-event-norgannon"))return false;

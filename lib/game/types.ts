@@ -736,6 +736,9 @@ export interface FriendlyTribeTrigger {
   grantShield?: boolean;
   /** Grants the summoned minion this observer's Attack and maximum Health. */
   giveSourceMaximumStats?: boolean;
+  /** Explicit printed multiplier, distinct from the historical 1x/2x rules. */
+  sourceMaximumStatsMultiplier?: number;
+  goldenSourceMaximumStatsMultiplier?: number;
   maximumTriggersPerCombat?: number;
   goldenMode?: "doubleStats";
 }

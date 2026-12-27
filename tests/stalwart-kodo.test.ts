@@ -1,3 +1,4 @@
+import {S15_KODO_ID,S15_V169_ROSTER_VERSION} from "../lib/game/s15-rotation-v169.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -132,14 +133,14 @@ function prepareDuel(
   }
 }
 
-function runKodoCombat(golden: boolean): {
+function runKodoCombat(golden: boolean, current = false): {
   state: GameState;
   kodo: BoardMinionInstance;
 } {
-  const state = createGame(golden ? 0xc0d02 : 0xc0d01);
+  const state = createGame(golden ? 0xc0d02 : 0xc0d01, undefined, undefined, current ? S15_V169_ROSTER_VERSION : undefined);
   const player = humanPlayer(state);
   const kodo = (golden ? goldenMinion : minion)(
-    "BG34_322",
+    current ? S15_KODO_ID : "BG34_322",
     golden ? "golden-stalwart-kodo" : "stalwart-kodo",
     { attack: 21, health: 50, taunt: false },
   );
@@ -244,5 +245,29 @@ for (const golden of [false, true]) {
           ),
       ),
     );
+  });
+}
+
+test("v169 Kodo has the verified current normal and Golden stats and multiplier definition",()=>{
+  const d=getMinionDefinition(S15_KODO_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.tier,d.tribe,d.attack,d.health,d.collectible],["BG34_322","BG34_322_G",7,"beast",15,30,false]);
+  assert.deepEqual(d.afterFriendlySummoned,{tribe:"all",combatOnly:true,giveSourceMaximumStats:true,maximumTriggersPerCombat:3,sourceMaximumStatsMultiplier:2,goldenSourceMaximumStatsMultiplier:3});
+  assert.match(d.description,/双倍最大属性值/);assert.match(d.goldenDescription!,/三倍最大属性值/);
+  const historical=getMinionDefinition("BG34_322");assert.deepEqual([historical.attack,historical.health],[16,32]);
+  assert.equal(historical.afterFriendlySummoned?.sourceMaximumStatsMultiplier,undefined);
+});
+for(const golden of [false,true]){
+  test(`v169 ${golden?"golden":"normal"} Kodo grants correct maximum stats on first three actual other summons only`,()=>{
+    const {state,kodo}=runKodoCombat(golden,true),battle=state.lastBattle;
+    assert.ok(battle);const summons=battle.events.filter(e=>e.type==="summon"&&e.minion?.definitionId==="live-skeleton-token");
+    const receipts=battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===kodo.instanceId);
+    assert.equal(summons.length,6);assert.equal(receipts.length,3);
+    const multiplier=golden?3:2;
+    assert.deepEqual(receipts.map(e=>[e.attackDelta,e.healthDelta]),Array.from({length:3},()=>[21*multiplier,50*multiplier]));
+    assert.ok(receipts.every(e=>e.actorMinion?.health===40&&e.targetInstanceId!==kodo.instanceId&&!e.retained));
+    assert.ok(receipts.every(e=>summons.some(x=>x.targetInstanceId===e.targetInstanceId)));
+    assert.deepEqual(receipts.map(e=>e.targetInstanceId),summons.slice(0,3).map(e=>e.targetInstanceId));
+    const persistent=humanPlayer(state).board.find(c=>c.instanceId===kodo.instanceId);
+    assert.ok(persistent);assert.deepEqual([persistent.attack,persistent.health],[21,50]);
   });
 }

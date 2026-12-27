@@ -1,0 +1,59 @@
+{
+  "chromium": "158.0.8127.0",
+  "result": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "golden": false,
+      "actualEndTurn": true,
+      "descriptionVisible": true,
+      "multiplier": 2,
+      "combatStateEqual": true,
+      "actualReceipts": [
+        [
+          42,
+          100
+        ],
+        [
+          42,
+          100
+        ],
+        [
+          42,
+          100
+        ]
+      ],
+      "pageErrors": [],
+      "art": "mocked external portraits; no art changes"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "golden": true,
+      "actualEndTurn": true,
+      "descriptionVisible": true,
+      "multiplier": 3,
+      "combatStateEqual": true,
+      "actualReceipts": [
+        [
+          63,
+          150
+        ],
+        [
+          63,
+          150
+        ],
+        [
+          63,
+          150
+        ]
+      ],
+      "pageErrors": [],
+      "art": "mocked external portraits; no art changes"
+    }
+  ]
+}

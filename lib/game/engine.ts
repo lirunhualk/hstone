@@ -34233,9 +34233,10 @@ function triggerAfterFriendlySummoned(
         triggerCounts[triggerKey] = previousTriggers + 1;
         summonSnapshotBeforeBuff ??= cloneMinion(summoned);
         const statScale =
-          component.golden && trigger.goldenMode === "doubleStats"
-            ? 2
-            : 1;
+          component.golden
+            ? (trigger.goldenSourceMaximumStatsMultiplier ??
+              (trigger.goldenMode === "doubleStats" ? 2 : trigger.sourceMaximumStatsMultiplier ?? 1))
+            : (trigger.sourceMaximumStatsMultiplier ?? 1);
         const attackDelta = watcher.attack * statScale;
         const healthDelta =
           combatMaximumHealth(context, ownerId, watcher) * statScale;

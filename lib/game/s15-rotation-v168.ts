@@ -1,3 +1,4 @@
+import {hasV169Rules} from "./s15-rotation-v169.ts";
 import type { MinionDefinition } from "./types.ts";
 
 /** Fixed 37.2.2 client build 260747: two existing solo Tier 7 prints. */
@@ -6,7 +7,7 @@ export const S15_V168_RETIRED = Object.freeze(["BG27_016", "BG27_017"]);
 export const S15_CHAMPION_ID = "s15-BG27_016";
 export const S15_RAVAGER_ID = "s15-BG27_017";
 export function hasV168Rules(version: unknown): boolean {
-  return version === S15_V168_ROSTER_VERSION;
+  return version === S15_V168_ROSTER_VERSION || hasV169Rules(version);
 }
 export const S15_V168_ADDITIONS = Object.freeze<readonly MinionDefinition[]>([
   {

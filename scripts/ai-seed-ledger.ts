@@ -3243,6 +3243,34 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103203008,
       retirementReason: "frozen-v167-parent-parity-for-v168",
     }),
+    Object.freeze({
+      id: "frostlamp-v169-103210001-kodo-release-smoke",
+      disposition: "consumed",
+      startSeed: 103210001,
+      endSeed: 103212000,
+      retirementReason: "aborted-before-selection-ledger-was-retired-prematurely-no-games-played",
+    }),
+    Object.freeze({
+      id: "frostlamp-v168-103213001-kodo-release-compatibility",
+      disposition: "consumed",
+      startSeed: 103213001,
+      endSeed: 103213008,
+      retirementReason: "abandoned-compatibility-envelope-of-aborted-first-protocol",
+    }),
+    Object.freeze({
+      id: "frostlamp-v169-103220001-kodo-release-smoke",
+      disposition: "consumed",
+      startSeed: 103220001,
+      endSeed: 103222000,
+      retirementReason: "fixed-unconditional-and-initial-only-norgannon-beast-release-smoke",
+    }),
+    Object.freeze({
+      id: "frostlamp-v168-103223001-kodo-release-compatibility",
+      disposition: "consumed",
+      startSeed: 103223001,
+      endSeed: 103223008,
+      retirementReason: "frozen-v168-parent-parity-for-v169",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

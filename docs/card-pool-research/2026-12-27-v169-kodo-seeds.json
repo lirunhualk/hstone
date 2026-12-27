@@ -1,0 +1,185 @@
+{
+  "spec": {
+    "blockStart": 103220001,
+    "blockSize": 2000,
+    "salt": "r185-v169-kodo-v2",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103223001,
+    "seeds": 8
+  },
+  "unconditionalCount": 16,
+  "targetedCount": 12,
+  "playedGames": 0,
+  "schedule": [
+    {
+      "seed": 103220983,
+      "stratum": "unconditional",
+      "event": "system-event-tavern-special",
+      "beast": true
+    },
+    {
+      "seed": 103220159,
+      "stratum": "unconditional",
+      "event": "system-event-titan-grip",
+      "beast": true
+    },
+    {
+      "seed": 103221392,
+      "stratum": "unconditional",
+      "event": "system-event-perfected-alchemy",
+      "beast": false
+    },
+    {
+      "seed": 103220423,
+      "stratum": "unconditional",
+      "event": "system-event-refund-trick",
+      "beast": false
+    },
+    {
+      "seed": 103221657,
+      "stratum": "unconditional",
+      "event": "system-event-mimiron-clockwork",
+      "beast": false
+    },
+    {
+      "seed": 103221359,
+      "stratum": "unconditional",
+      "event": "system-event-full-house",
+      "beast": false
+    },
+    {
+      "seed": 103221579,
+      "stratum": "unconditional",
+      "event": "system-event-plane-alignment",
+      "beast": false
+    },
+    {
+      "seed": 103220439,
+      "stratum": "unconditional",
+      "event": "system-event-money-match",
+      "beast": true
+    },
+    {
+      "seed": 103220962,
+      "stratum": "unconditional",
+      "event": "system-event-match-fixing",
+      "beast": true
+    },
+    {
+      "seed": 103220116,
+      "stratum": "unconditional",
+      "event": "system-event-perfected-alchemy",
+      "beast": true
+    },
+    {
+      "seed": 103221714,
+      "stratum": "unconditional",
+      "event": "system-event-full-house",
+      "beast": false
+    },
+    {
+      "seed": 103220009,
+      "stratum": "unconditional",
+      "event": "system-event-plane-alignment",
+      "beast": false
+    },
+    {
+      "seed": 103220182,
+      "stratum": "unconditional",
+      "event": "system-event-amanthul",
+      "beast": true
+    },
+    {
+      "seed": 103220400,
+      "stratum": "unconditional",
+      "event": "system-event-full-house",
+      "beast": false
+    },
+    {
+      "seed": 103221436,
+      "stratum": "unconditional",
+      "event": "system-event-perfected-alchemy",
+      "beast": false
+    },
+    {
+      "seed": 103220599,
+      "stratum": "unconditional",
+      "event": "system-event-mimiron-clockwork",
+      "beast": true
+    },
+    {
+      "seed": 103220377,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103220972,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103220241,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103220120,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103220601,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103220316,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103220074,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103220288,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103221229,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103220993,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103221165,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103220002,
+      "stratum": "norgannon-beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    }
+  ]
+}
