@@ -1,0 +1,29 @@
+{
+  "baseCommit": "19dea308d123f54ba28c94d628a8d7468134fcd6",
+  "protocol": {
+    "startSeed": 103030001,
+    "seeds": 32,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "lateTier": 4,
+    "minHealthArmor": 15,
+    "minStrictSeatRounds": 8,
+    "minStrictProfiles": 4,
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160"
+  },
+  "files": {
+    "lib/game/engine.ts": "34daed9a88fe25172b7e4aae2845d8071eff43c11d063b1ffa561d1282cc1b47",
+    "lib/game/content.ts": "50607719a0e45f0ffaa4f09370f2b63b1ebe2c41710a39f501d9577e02343d6a",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/diagnose-ai-skulker-settlement.ts": "ea62429915ec71f5f285c5277664c0775c11544326c5d0e14d25da56a519e430",
+    "scripts/ai-seed-ledger.ts": "cddfe19e48701d1575ce921da8d9c1b3d3aed56c552b642518f34c34864ea852"
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160",
+    "poolHash": "1d382d08c7efe916415339ea4ca7e571a85332bd73682299a3e2f646798ed6e1",
+    "initialHealth": 40
+  },
+  "hypothesis": "Actual R9+ end-of-action legal Skulker offers with native nonpositive target value may have deterministic immediate net combat growth. Require >=8 distinct strict seat-rounds and >=4 profiles to develop a candidate. No claim of strength, no sampled random benefits or future shop spend."
+}

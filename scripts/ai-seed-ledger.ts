@@ -3061,6 +3061,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103020048,
       retirementReason: "frozen-native-post-recruit-activation-quote-diagnostic",
     }),
+    Object.freeze({
+      id: "frostlamp-v160-103030001-skulker-settlement-consumed",
+      disposition: "consumed",
+      startSeed: 103030001,
+      endSeed: 103030032,
+      retirementReason: "frozen-native-end-action-skulker-own-board-settlement-diagnostic",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -11257,3 +11257,28 @@ test("end activation diagnostic is opt-in, physical, detached and exactly parity
     assert.equal(JSON.stringify(observed),saved);
   }
 });
+
+test("Skulker settlement diagnostic confines a rejected sacrifice to its detached clone",()=>{
+  let s=skulkerFixture();
+  s=engineerAdd(s,GARGOYLE141);s=engineerAdd(s,S15_THUNDERING_ABOMINATION_ID);
+  const source=skulker(s).instanceId,target=host136(s,GARGOYLE141).instanceId,engine=abomination(s).instanceId;
+  const spell=s.players[0].hand.find(c=>c.definitionId===RITUAL141)!;
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target});
+  const p=s.players[0];p.gold=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.hand=[];p.freeRefreshes=0;
+  const expensive=p.board.find(c=>c.instanceId===target)!;expensive.attack=100;expensive.health=100;
+  s=bankerAllBots(s);
+  const seen:ImportHealthRow[]=[],defaults:ImportHealthRow[]=[];
+  const observed=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>seen.push(r),false,false,undefined,undefined,undefined,undefined,undefined,false,undefined,false,undefined,undefined,false,false,false,true);
+  assert.deepEqual(observed,advanceHeadlessGame(s));
+  assert.deepEqual(advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>defaults.push(r)),observed);
+  assert.ok(defaults.every(r=>r.skulkerSettlementWindows===undefined));
+  const row=seen.find(r=>r.seat==="player-1")!;
+  const window=row.skulkerSettlementWindows?.find(w=>w.sourceId===source&&w.targetId===target);
+  assert.ok(window?.settlement);assert.equal(window.nativeValue,0);assert.equal(window.settlement.goldDelta,2);
+  assert.equal(window.settlement.rngUnchanged,true);assert.equal(window.settlement.sourceRetained,true);
+  assert.ok(window.settlement.attackDelta<0);assert.ok(window.settlement.healthDelta<0);
+  assert.ok(row.afterActions.board.some(c=>c.instanceId===target));assert.ok(observed.players[1].board.some(c=>c.instanceId===target));
+  const protectedWindow=row.skulkerSettlementWindows?.find(w=>w.sourceId===source&&w.targetId===engine);
+  assert.equal(protectedWindow?.protectedReason,"engine-or-pair");assert.equal(protectedWindow?.settlement,null);
+  const serialized=JSON.stringify(observed);window.settlement.newBodyIds.push("detached");assert.equal(JSON.stringify(observed),serialized);
+});
