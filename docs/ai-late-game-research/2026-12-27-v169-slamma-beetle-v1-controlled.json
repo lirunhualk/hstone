@@ -1,0 +1,229 @@
+{
+  "scope": "Four fixed synthetic native v169 combat fixtures; original seven scorer profiles, ledger changed only on own player. Not a natural seed or counterfactual rank test.",
+  "forms": [
+    {
+      "golden": false,
+      "ledger": 0,
+      "scores": [
+        {
+          "seat": "player-1",
+          "profile": "balanced",
+          "owned": 1005,
+          "held": 1004.1999999999999
+        },
+        {
+          "seat": "player-2",
+          "profile": "magnetic",
+          "owned": 985.68,
+          "held": 984.53
+        },
+        {
+          "seat": "player-3",
+          "profile": "tempo",
+          "owned": 1085.2800000000002,
+          "held": 1084.3800000000003
+        },
+        {
+          "seat": "player-4",
+          "profile": "triple",
+          "owned": 955.7499999999999,
+          "held": 954.55
+        },
+        {
+          "seat": "player-5",
+          "profile": "powerLevel",
+          "owned": 1008.7,
+          "held": 1007.65
+        },
+        {
+          "seat": "player-6",
+          "profile": "economy",
+          "owned": 985.78,
+          "held": 984.78
+        },
+        {
+          "seat": "player-7",
+          "profile": "deathrattle",
+          "owned": 1007.9,
+          "held": 1005.765
+        }
+      ],
+      "actual": {
+        "summonAttack": 7,
+        "delta": 7,
+        "finalAttack": 14,
+        "subsequentAttacks": [
+          14
+        ]
+      }
+    },
+    {
+      "golden": false,
+      "ledger": 30,
+      "scores": [
+        {
+          "seat": "player-1",
+          "profile": "balanced",
+          "owned": 1005,
+          "held": 1004.1999999999999
+        },
+        {
+          "seat": "player-2",
+          "profile": "magnetic",
+          "owned": 985.68,
+          "held": 984.53
+        },
+        {
+          "seat": "player-3",
+          "profile": "tempo",
+          "owned": 1085.2800000000002,
+          "held": 1084.3800000000003
+        },
+        {
+          "seat": "player-4",
+          "profile": "triple",
+          "owned": 955.7499999999999,
+          "held": 954.55
+        },
+        {
+          "seat": "player-5",
+          "profile": "powerLevel",
+          "owned": 1008.7,
+          "held": 1007.65
+        },
+        {
+          "seat": "player-6",
+          "profile": "economy",
+          "owned": 985.78,
+          "held": 984.78
+        },
+        {
+          "seat": "player-7",
+          "profile": "deathrattle",
+          "owned": 1007.9,
+          "held": 1005.765
+        }
+      ],
+      "actual": {
+        "summonAttack": 37,
+        "delta": 37,
+        "finalAttack": 74,
+        "subsequentAttacks": [
+          74
+        ]
+      }
+    },
+    {
+      "golden": true,
+      "ledger": 0,
+      "scores": [
+        {
+          "seat": "player-1",
+          "profile": "balanced",
+          "owned": 1007.4,
+          "held": 1006.5999999999999
+        },
+        {
+          "seat": "player-2",
+          "profile": "magnetic",
+          "owned": 988.0799999999999,
+          "held": 986.93
+        },
+        {
+          "seat": "player-3",
+          "profile": "tempo",
+          "owned": 1087.68,
+          "held": 1086.7800000000002
+        },
+        {
+          "seat": "player-4",
+          "profile": "triple",
+          "owned": 958.1499999999999,
+          "held": 956.9499999999999
+        },
+        {
+          "seat": "player-5",
+          "profile": "powerLevel",
+          "owned": 1011.1,
+          "held": 1010.05
+        },
+        {
+          "seat": "player-6",
+          "profile": "economy",
+          "owned": 988.18,
+          "held": 987.18
+        },
+        {
+          "seat": "player-7",
+          "profile": "deathrattle",
+          "owned": 1010.3,
+          "held": 1008.165
+        }
+      ],
+      "actual": {
+        "summonAttack": 7,
+        "delta": 14,
+        "finalAttack": 21,
+        "subsequentAttacks": [
+          21
+        ]
+      }
+    },
+    {
+      "golden": true,
+      "ledger": 30,
+      "scores": [
+        {
+          "seat": "player-1",
+          "profile": "balanced",
+          "owned": 1007.4,
+          "held": 1006.5999999999999
+        },
+        {
+          "seat": "player-2",
+          "profile": "magnetic",
+          "owned": 988.0799999999999,
+          "held": 986.93
+        },
+        {
+          "seat": "player-3",
+          "profile": "tempo",
+          "owned": 1087.68,
+          "held": 1086.7800000000002
+        },
+        {
+          "seat": "player-4",
+          "profile": "triple",
+          "owned": 958.1499999999999,
+          "held": 956.9499999999999
+        },
+        {
+          "seat": "player-5",
+          "profile": "powerLevel",
+          "owned": 1011.1,
+          "held": 1010.05
+        },
+        {
+          "seat": "player-6",
+          "profile": "economy",
+          "owned": 988.18,
+          "held": 987.18
+        },
+        {
+          "seat": "player-7",
+          "profile": "deathrattle",
+          "owned": 1010.3,
+          "held": 1008.165
+        }
+      ],
+      "actual": {
+        "summonAttack": 37,
+        "delta": 74,
+        "finalAttack": 111,
+        "subsequentAttacks": [
+          111
+        ]
+      }
+    }
+  ]
+}

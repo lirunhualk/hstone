@@ -1,0 +1,404 @@
+{
+  "spec": {
+    "blockStart": 103240001,
+    "blockSize": 2000,
+    "salt": "r187-v169-slamma-beetle-v1",
+    "candidateCount": 2000
+  },
+  "counts": {
+    "unconditional": 16,
+    "targeted": 48,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "minPulse": 20,
+    "minGames": 12,
+    "minProfiles": 4
+  },
+  "playedGames": 0,
+  "schedule": [
+    {
+      "seed": 103240926,
+      "stratum": "unconditional",
+      "event": "system-event-gold-carryover",
+      "beast": true
+    },
+    {
+      "seed": 103240930,
+      "stratum": "unconditional",
+      "event": "system-event-final-hour",
+      "beast": false
+    },
+    {
+      "seed": 103241749,
+      "stratum": "unconditional",
+      "event": "system-event-norgannon",
+      "beast": false
+    },
+    {
+      "seed": 103240362,
+      "stratum": "unconditional",
+      "event": "system-event-refund-trick",
+      "beast": true
+    },
+    {
+      "seed": 103240048,
+      "stratum": "unconditional",
+      "event": "system-event-perfected-alchemy",
+      "beast": false
+    },
+    {
+      "seed": 103241513,
+      "stratum": "unconditional",
+      "event": "system-event-false-idols",
+      "beast": false
+    },
+    {
+      "seed": 103241483,
+      "stratum": "unconditional",
+      "event": "system-event-titan-grip",
+      "beast": true
+    },
+    {
+      "seed": 103241911,
+      "stratum": "unconditional",
+      "event": "system-event-amanthul",
+      "beast": false
+    },
+    {
+      "seed": 103241614,
+      "stratum": "unconditional",
+      "event": "system-event-golden-arrow",
+      "beast": true
+    },
+    {
+      "seed": 103240663,
+      "stratum": "unconditional",
+      "event": "system-event-plane-alignment",
+      "beast": true
+    },
+    {
+      "seed": 103240377,
+      "stratum": "unconditional",
+      "event": "system-event-golden-arrow",
+      "beast": false
+    },
+    {
+      "seed": 103241249,
+      "stratum": "unconditional",
+      "event": "system-event-full-house",
+      "beast": true
+    },
+    {
+      "seed": 103241830,
+      "stratum": "unconditional",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103241587,
+      "stratum": "unconditional",
+      "event": "system-event-light-the-way",
+      "beast": true
+    },
+    {
+      "seed": 103240568,
+      "stratum": "unconditional",
+      "event": "system-event-norgannon",
+      "beast": false
+    },
+    {
+      "seed": 103240560,
+      "stratum": "unconditional",
+      "event": "system-event-plane-alignment",
+      "beast": true
+    },
+    {
+      "seed": 103241969,
+      "stratum": "beast",
+      "event": "system-event-plane-alignment",
+      "beast": true
+    },
+    {
+      "seed": 103240499,
+      "stratum": "beast",
+      "event": "system-event-light-the-way",
+      "beast": true
+    },
+    {
+      "seed": 103241887,
+      "stratum": "beast",
+      "event": "system-event-titan-grip",
+      "beast": true
+    },
+    {
+      "seed": 103241871,
+      "stratum": "beast",
+      "event": "system-event-sandglass",
+      "beast": true
+    },
+    {
+      "seed": 103241093,
+      "stratum": "beast",
+      "event": "system-event-gold-carryover",
+      "beast": true
+    },
+    {
+      "seed": 103241715,
+      "stratum": "beast",
+      "event": "system-event-match-fixing",
+      "beast": true
+    },
+    {
+      "seed": 103240439,
+      "stratum": "beast",
+      "event": "system-event-refund-trick",
+      "beast": true
+    },
+    {
+      "seed": 103241726,
+      "stratum": "beast",
+      "event": "system-event-final-hour",
+      "beast": true
+    },
+    {
+      "seed": 103240523,
+      "stratum": "beast",
+      "event": "system-event-false-idols",
+      "beast": true
+    },
+    {
+      "seed": 103241371,
+      "stratum": "beast",
+      "event": "system-event-mimiron-clockwork",
+      "beast": true
+    },
+    {
+      "seed": 103240306,
+      "stratum": "beast",
+      "event": "system-event-false-idols",
+      "beast": true
+    },
+    {
+      "seed": 103240351,
+      "stratum": "beast",
+      "event": "system-event-tavern-special",
+      "beast": true
+    },
+    {
+      "seed": 103241232,
+      "stratum": "beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103241486,
+      "stratum": "beast",
+      "event": "system-event-sandglass",
+      "beast": true
+    },
+    {
+      "seed": 103241679,
+      "stratum": "beast",
+      "event": "system-event-money-match",
+      "beast": true
+    },
+    {
+      "seed": 103240337,
+      "stratum": "beast",
+      "event": "system-event-false-idols",
+      "beast": true
+    },
+    {
+      "seed": 103240642,
+      "stratum": "beast",
+      "event": "system-event-full-house",
+      "beast": true
+    },
+    {
+      "seed": 103240341,
+      "stratum": "beast",
+      "event": "system-event-final-hour",
+      "beast": true
+    },
+    {
+      "seed": 103240490,
+      "stratum": "beast",
+      "event": "system-event-sandglass",
+      "beast": true
+    },
+    {
+      "seed": 103241222,
+      "stratum": "beast",
+      "event": "system-event-refund-trick",
+      "beast": true
+    },
+    {
+      "seed": 103241766,
+      "stratum": "beast",
+      "event": "system-event-light-the-way",
+      "beast": true
+    },
+    {
+      "seed": 103240706,
+      "stratum": "beast",
+      "event": "system-event-treasure-seeker",
+      "beast": true
+    },
+    {
+      "seed": 103240125,
+      "stratum": "beast",
+      "event": "system-event-gold-carryover",
+      "beast": true
+    },
+    {
+      "seed": 103241187,
+      "stratum": "beast",
+      "event": "system-event-plane-alignment",
+      "beast": true
+    },
+    {
+      "seed": 103240953,
+      "stratum": "beast",
+      "event": "system-event-full-house",
+      "beast": true
+    },
+    {
+      "seed": 103241927,
+      "stratum": "beast",
+      "event": "system-event-gold-carryover",
+      "beast": true
+    },
+    {
+      "seed": 103240414,
+      "stratum": "beast",
+      "event": "system-event-mimiron-clockwork",
+      "beast": true
+    },
+    {
+      "seed": 103240790,
+      "stratum": "beast",
+      "event": "system-event-tavern-special",
+      "beast": true
+    },
+    {
+      "seed": 103241817,
+      "stratum": "beast",
+      "event": "system-event-sindorei-mirror",
+      "beast": true
+    },
+    {
+      "seed": 103241008,
+      "stratum": "beast",
+      "event": "system-event-golden-arrow",
+      "beast": true
+    },
+    {
+      "seed": 103240342,
+      "stratum": "beast",
+      "event": "system-event-mimiron-clockwork",
+      "beast": true
+    },
+    {
+      "seed": 103240392,
+      "stratum": "beast",
+      "event": "system-event-match-fixing",
+      "beast": true
+    },
+    {
+      "seed": 103241156,
+      "stratum": "beast",
+      "event": "system-event-amanthul",
+      "beast": true
+    },
+    {
+      "seed": 103241930,
+      "stratum": "beast",
+      "event": "system-event-norgannon",
+      "beast": true
+    },
+    {
+      "seed": 103241539,
+      "stratum": "beast",
+      "event": "system-event-tavern-special",
+      "beast": true
+    },
+    {
+      "seed": 103241475,
+      "stratum": "beast",
+      "event": "system-event-mimiron-clockwork",
+      "beast": true
+    },
+    {
+      "seed": 103240792,
+      "stratum": "beast",
+      "event": "system-event-plane-alignment",
+      "beast": true
+    },
+    {
+      "seed": 103240073,
+      "stratum": "beast",
+      "event": "system-event-golden-arrow",
+      "beast": true
+    },
+    {
+      "seed": 103241213,
+      "stratum": "beast",
+      "event": "system-event-plane-alignment",
+      "beast": true
+    },
+    {
+      "seed": 103241879,
+      "stratum": "beast",
+      "event": "system-event-perfected-alchemy",
+      "beast": true
+    },
+    {
+      "seed": 103241795,
+      "stratum": "beast",
+      "event": "system-event-mimiron-clockwork",
+      "beast": true
+    },
+    {
+      "seed": 103240786,
+      "stratum": "beast",
+      "event": "system-event-treasure-seeker",
+      "beast": true
+    },
+    {
+      "seed": 103241331,
+      "stratum": "beast",
+      "event": "system-event-final-hour",
+      "beast": true
+    },
+    {
+      "seed": 103240507,
+      "stratum": "beast",
+      "event": "system-event-perfected-alchemy",
+      "beast": true
+    },
+    {
+      "seed": 103240969,
+      "stratum": "beast",
+      "event": "system-event-tavern-special",
+      "beast": true
+    },
+    {
+      "seed": 103240012,
+      "stratum": "beast",
+      "event": "system-event-plane-alignment",
+      "beast": true
+    },
+    {
+      "seed": 103240457,
+      "stratum": "beast",
+      "event": "system-event-tavern-special",
+      "beast": true
+    },
+    {
+      "seed": 103241265,
+      "stratum": "beast",
+      "event": "system-event-false-idols",
+      "beast": true
+    }
+  ]
+}

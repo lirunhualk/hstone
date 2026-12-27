@@ -1,0 +1,14 @@
+{
+  "protocol": "r187-v169-slamma-beetle-v1",
+  "parent": "9588d68bef62489e85201f8ced09db2d7f42f38f",
+  "manifestSha256": "25570a16c2597fa812ab9d7f859cb57c8b0d2ae5086cce6ba64cd6e9fe6e131d",
+  "poolHash": "1c40949be0dd5ea495a6d865e680a51e0647f1c8c8082d450cbe6b589bce6d8a",
+  "files": {
+    "scripts/diagnose-ai-slamma-beetle-v1.ts": "d09a5f696d24f9f2bafc6e7df4b78307d11809b8c8ef608c6ef7b8d6613ba4f9",
+    "lib/game/engine.ts": "4239140928f8dc31f0125ab1974087644bd170555e364aa21d9488a9e1b406c7",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "dab2d5777ed4ca1cff31f07a45842e1f82d131640b8fe4fb199fdf066683a773",
+    "lib/game/s15-rotation-v169.ts": "c232ffbccfb74478d3dc0ec8a41bc77ee1b77988f0361e5d89670bc0758f4da5"
+  },
+  "scope": "16 unconditional + 48 initial-only Beast with positive Slamma stock. R9+ seven formal seats, non-ghost. Actual summon and later attack events; strict native sale screen of prior actual >=20 attack transfer with recipient attacked and other partner retained in healthy full board. Gate 12 games/4 profiles; non-causal, no treatment or promotion."
+}

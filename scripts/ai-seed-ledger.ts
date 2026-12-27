@@ -3278,6 +3278,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103232000,
       retirementReason: "fixed-initial-only-kodo-combat-receipt-and-sale-observational-audit",
     }),
+    Object.freeze({
+      id: "frostlamp-v169-103240001-slamma-beetle-v1",
+      disposition: "consumed",
+      startSeed: 103240001,
+      endSeed: 103242000,
+      retirementReason: "fixed-initial-only-slamma-beetle-actual-attack-and-sale-observational-audit",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

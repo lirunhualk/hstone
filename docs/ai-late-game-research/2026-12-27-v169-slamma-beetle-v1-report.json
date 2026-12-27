@@ -1,0 +1,63 @@
+{
+  "spec": {
+    "blockStart": 103240001,
+    "blockSize": 2000,
+    "salt": "r187-v169-slamma-beetle-v1",
+    "candidateCount": 2000
+  },
+  "counts": {
+    "unconditional": 16,
+    "targeted": 48,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "minPulse": 20,
+    "minGames": 12,
+    "minProfiles": 4
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v169",
+    "poolHash": "1c40949be0dd5ea495a6d865e680a51e0647f1c8c8082d450cbe6b589bce6d8a",
+    "initialHealth": 40
+  },
+  "protocolSha256": "5b43918647da19c5943818d6fa1749101ec47b4069797daef2d3fb1ad4d14929",
+  "manifestSha256": "25570a16c2597fa812ab9d7f859cb57c8b0d2ae5086cce6ba64cd6e9fe6e131d",
+  "journalSha256": "00493bea6c8aac1d379607e44a82d4709a58426525b18a623abdfdd1fef3bb9a",
+  "summary": {
+    "games": 64,
+    "phases": 2356,
+    "allSides": 2798,
+    "sourceGames": 19,
+    "sourceSides": 76,
+    "zeroPulseSides": 28,
+    "purchases": 12,
+    "sales": 15,
+    "allPulses": 135,
+    "goldenSourcePulses": 0,
+    "beetleGames": 8,
+    "beetlePulses": 20,
+    "beetleDelta": 409,
+    "highBeetlePulses": 5,
+    "highGames": 2,
+    "highProfiles": 1,
+    "highBeetlesWithAttack": 3,
+    "highAttackingBeetles": 3,
+    "windows": [
+      {
+        "seed": 103240012,
+        "seat": "player-5",
+        "profile": "powerLevel",
+        "round": 15,
+        "kind": "summoner-sale",
+        "sourceId": "minion-772",
+        "summonerId": "minion-1165",
+        "delta": 126
+      }
+    ],
+    "screenGames": 1,
+    "screenProfiles": 1,
+    "exposureGate": false,
+    "promotion": false
+  }
+}
