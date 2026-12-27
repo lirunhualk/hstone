@@ -1,0 +1,822 @@
+{
+  "spec": {
+    "blockStart": 103280001,
+    "blockSize": 2000,
+    "salt": "r190-v171-spell-ledger-cashout-v1",
+    "candidateCount": 2000
+  },
+  "counts": {
+    "unconditional": 24,
+    "targeted": 40,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "minGames": 12,
+    "minProfiles": 4
+  },
+  "playedGames": 0,
+  "schedule": [
+    {
+      "seed": 103281935,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "pirate"
+      ],
+      "event": "system-event-money-match"
+    },
+    {
+      "seed": 103280398,
+      "stratum": "unconditional",
+      "tribes": [
+        "demon",
+        "dragon",
+        "elemental",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-mimiron-clockwork"
+    },
+    {
+      "seed": 103281832,
+      "stratum": "unconditional",
+      "tribes": [
+        "demon",
+        "dragon",
+        "pirate",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103280482,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "naga",
+        "undead"
+      ],
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103281368,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental"
+      ],
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103280500,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "naga"
+      ],
+      "event": "system-event-sandglass"
+    },
+    {
+      "seed": 103281603,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-titan-grip"
+    },
+    {
+      "seed": 103280389,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "murloc",
+        "elemental",
+        "quilboar",
+        "undead"
+      ],
+      "event": "system-event-perfected-alchemy"
+    },
+    {
+      "seed": 103281264,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "mech",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ],
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103281312,
+      "stratum": "unconditional",
+      "tribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103280985,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "pirate",
+        "naga"
+      ],
+      "event": "system-event-perfected-alchemy"
+    },
+    {
+      "seed": 103281515,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "pirate",
+        "elemental"
+      ],
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103280315,
+      "stratum": "unconditional",
+      "tribes": [
+        "demon",
+        "murloc",
+        "elemental",
+        "quilboar",
+        "undead"
+      ],
+      "event": "system-event-final-hour"
+    },
+    {
+      "seed": 103280091,
+      "stratum": "unconditional",
+      "tribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103281774,
+      "stratum": "unconditional",
+      "tribes": [
+        "demon",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga"
+      ],
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103280848,
+      "stratum": "unconditional",
+      "tribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental"
+      ],
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103280986,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "naga"
+      ],
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103280317,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103280959,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103281913,
+      "stratum": "unconditional",
+      "tribes": [
+        "mech",
+        "dragon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ],
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103281523,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "pirate",
+        "elemental"
+      ],
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103281039,
+      "stratum": "unconditional",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "naga"
+      ],
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103281325,
+      "stratum": "unconditional",
+      "tribes": [
+        "mech",
+        "murloc",
+        "pirate",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103281022,
+      "stratum": "unconditional",
+      "tribes": [
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103281049,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "elemental",
+        "naga"
+      ],
+      "event": "system-event-final-hour"
+    },
+    {
+      "seed": 103281353,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "dragon",
+        "quilboar"
+      ],
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103281272,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga"
+      ],
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103280904,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-mimiron-clockwork"
+    },
+    {
+      "seed": 103281177,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "pirate",
+        "elemental"
+      ],
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103281496,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental"
+      ],
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103281277,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "naga"
+      ],
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103280103,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "elemental",
+        "naga",
+        "undead"
+      ],
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103280394,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103281542,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103281268,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "elemental",
+        "naga"
+      ],
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103280468,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "dragon",
+        "elemental",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103281331,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103280725,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "quilboar"
+      ],
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103281790,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103280633,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103280963,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "elemental"
+      ],
+      "event": "system-event-sandglass"
+    },
+    {
+      "seed": 103281291,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ],
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103281584,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "elemental",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103280686,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ],
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103281871,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "elemental",
+        "quilboar"
+      ],
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103281512,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103280737,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "mech",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga"
+      ],
+      "event": "system-event-refund-trick"
+    },
+    {
+      "seed": 103281468,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "pirate",
+        "elemental"
+      ],
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103280449,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "mech",
+        "dragon",
+        "elemental",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103281238,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103281928,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "naga",
+        "quilboar"
+      ],
+      "event": "system-event-sandglass"
+    },
+    {
+      "seed": 103280480,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "elemental",
+        "naga",
+        "undead"
+      ],
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103281585,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "dragon",
+        "pirate",
+        "elemental"
+      ],
+      "event": "system-event-final-hour"
+    },
+    {
+      "seed": 103281841,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "pirate"
+      ],
+      "event": "system-event-mimiron-clockwork"
+    },
+    {
+      "seed": 103281606,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "elemental",
+        "naga"
+      ],
+      "event": "system-event-mimiron-clockwork"
+    },
+    {
+      "seed": 103280170,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ],
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103280136,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "elemental",
+        "naga",
+        "undead"
+      ],
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103281879,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental"
+      ],
+      "event": "system-event-sandglass"
+    },
+    {
+      "seed": 103280174,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "quilboar",
+        "undead"
+      ],
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103281215,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "pirate"
+      ],
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103280076,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ],
+      "event": "system-event-light-the-way"
+    },
+    {
+      "seed": 103280036,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "dragon",
+        "undead"
+      ],
+      "event": "system-event-refund-trick"
+    },
+    {
+      "seed": 103280494,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "undead"
+      ],
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103281167,
+      "stratum": "two-engine-tribes",
+      "tribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "pirate",
+        "naga"
+      ],
+      "event": "system-event-mimiron-clockwork"
+    }
+  ]
+}

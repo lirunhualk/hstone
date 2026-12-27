@@ -3327,6 +3327,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103273008,
       retirementReason: "frozen-v170-parent-parity-for-v171-protocol",
     }),
+    Object.freeze({
+      id: "frostlamp-v171-103280001-spell-ledger-cashout-v1",
+      disposition: "consumed",
+      startSeed: 103280001,
+      endSeed: 103282000,
+      retirementReason: "native-persistent-spell-improvement-and-next-recruit-cashout-observation",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,0 +1,110 @@
+{
+  "spec": {
+    "blockStart": 103280001,
+    "blockSize": 2000,
+    "salt": "r190-v171-spell-ledger-cashout-v1",
+    "candidateCount": 2000
+  },
+  "counts": {
+    "unconditional": 24,
+    "targeted": 40,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "minGames": 12,
+    "minProfiles": 4
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v171",
+    "poolHash": "e4ce914e8552ad2271932502bdd8015a97ef8485360f33908ae9ecfa9a33d986",
+    "initialHealth": 40
+  },
+  "protocolSha256": "5546537d1011b97f5e341dfadaa8e6cc5154d98f72a17cfd00115d3f631f04e4",
+  "manifestSha256": "d6ba68c85480e029eae4683c21e075bec0f2611641254a70f7199e685cf04fd1",
+  "journalSha256": "53138e680f7a8ff08db204d3eb5fe8f855e863dedaade5b31fe44c9aacc7143a",
+  "summary": {
+    "games": 64,
+    "phases": 2324,
+    "allSides": 2756,
+    "sourceSides": 78,
+    "zeroPulseSides": 15,
+    "pulses": 91,
+    "attack": 156,
+    "health": 75,
+    "pulseGames": 14,
+    "priorSides": 57,
+    "nextPhysicalCasts": 71,
+    "nextRetainedCasts": 71,
+    "nextPositiveStats": 1443,
+    "nextGames": 10,
+    "roundsWithPriorAndNoCast": 27,
+    "actualSales": 18,
+    "purchases": 16,
+    "strictSales": 1,
+    "strictGames": 1,
+    "strictProfiles": 1,
+    "exposureGate": false,
+    "bySource": {
+      "s15-BG37_178": {
+        "sides": 14,
+        "pulses": 17,
+        "attack": 34,
+        "health": 0,
+        "golden": 0
+      },
+      "s15-BG37_323": {
+        "sides": 49,
+        "pulses": 60,
+        "attack": 122,
+        "health": 61,
+        "golden": 1
+      },
+      "s15-BG33_924": {
+        "sides": 15,
+        "pulses": 14,
+        "attack": 0,
+        "health": 14,
+        "golden": 0
+      }
+    },
+    "byProfile": {
+      "triple": {
+        "sides": 14,
+        "pulses": 14,
+        "strict": 1
+      },
+      "balanced": {
+        "sides": 7,
+        "pulses": 6,
+        "strict": 0
+      },
+      "magnetic": {
+        "sides": 17,
+        "pulses": 22,
+        "strict": 0
+      },
+      "powerLevel": {
+        "sides": 9,
+        "pulses": 15,
+        "strict": 0
+      },
+      "deathrattle": {
+        "sides": 21,
+        "pulses": 23,
+        "strict": 0
+      },
+      "tempo": {
+        "sides": 9,
+        "pulses": 11,
+        "strict": 0
+      },
+      "economy": {
+        "sides": 1,
+        "pulses": 0,
+        "strict": 0
+      }
+    },
+    "promotion": false
+  }
+}

@@ -1119,3 +1119,31 @@ test("ghost Deathrattle receipt has explicit absent persistent ledger, not a fal
   const matches=rows.filter(r=>r.sourceId==="ghost-observed-wolf");
   assert.equal(matches.length,1);assert.equal(matches[0].ghost,true);assert.equal(matches[0].before,null);assert.equal(matches[0].after,null);
 });
+
+test("spell-ledger audit reads physical ordinary/golden persistent receipts, excludes ghost and rejects fabricated amounts",async()=>{
+  const {spellLedgerReceipts}=await import("../scripts/diagnose-ai-spell-ledger-cashout-v1.ts");
+  for(const golden of [false,true]){
+    const scale=golden?2:1;
+    const state=setup(0x8411,LIVE_ROSTER_VERSION);
+    human(state).board=[minion("s15-BG33_924","blue",{golden,attack:1,health:40,windfury:true}),wall("ally")];
+    human(state).tavernSpellHealthBonus=3;human(state).tavernSpellAttackBonus=5;
+    state.players[1].board=[wall("enemy",{attack:0,health:2})];
+    const next=gameReducer(state,{type:"END_TURN"}),log=battle(next),owner=human(state).id;
+    const receipts=spellLedgerReceipts(log,owner);
+    assert.equal(receipts.length,2);assert.deepEqual(receipts.map(r=>[r.source,r.attack,r.health]),[["blue",0,scale],["blue",0,scale]]);
+    assert.equal(human(next).tavernSpellHealthBonus,3+receipts.reduce((n,r)=>n+r.health,0));
+    assert.deepEqual(spellLedgerReceipts({...log,isGhost:true,playerBId:owner},owner),[]);
+    const forged=structuredClone(log),e=forged.events.find(e=>e.index===receipts[0].index)!;e.message=e.message.replace(/\+\d+。$/u,"+999。");
+    assert.throws(()=>spellLedgerReceipts(forged,owner),/unexpected printed gain/);
+  }
+  const cases=[
+    {id:"s15-BG37_178",name:"generator",board:[wall("left",{divineShield:true}),minion("s15-BG37_178","generator",{taunt:true,divineShield:true,health:1000,attack:0}),wall("right",{divineShield:true})],enemy:[wall("cleave",{attack:50,health:10000,cleave:true}),wall("f1"),wall("f2"),wall("f3")],amount:[2,0],expected:3},
+    {id:"s15-BG37_323",name:"magician",board:[...Array.from({length:6},(_,i)=>wall("fragile-"+i,{attack:1,health:1})),minion("s15-BG37_323","magician",{attack:20,health:1000})],enemy:[wall("enemy",{attack:1000,health:20,alwaysAttacksLowestAttack:true})],amount:[2,1],expected:2},
+  ];
+  for(const c of cases){
+    const state=setup(0x8412,LIVE_ROSTER_VERSION);human(state).board=c.board;state.players[1].board=c.enemy;
+    const next=gameReducer(state,{type:"END_TURN"}),rows=spellLedgerReceipts(battle(next),human(state).id);
+    assert.equal(rows.length,c.expected);assert.ok(rows.every(r=>r.definitionId===c.id&&r.source===c.name&&r.attack===c.amount[0]&&r.health===c.amount[1]));
+    assert.equal(human(next).tavernSpellAttackBonus,rows.reduce((n,r)=>n+r.attack,0));assert.equal(human(next).tavernSpellHealthBonus,rows.reduce((n,r)=>n+r.health,0));
+  }
+});
