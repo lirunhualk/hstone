@@ -1,0 +1,254 @@
+{
+  "build": 260747,
+  "officialNotes": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "latestPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "source": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba"
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+    }
+  },
+  "retired": {
+    "BG32_170": {
+      "enUS": {
+        "name": "Metallic Hunter",
+        "id": "BG32_170",
+        "tier": 2,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG32_170_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "钢铁猎人",
+        "id": "BG32_170",
+        "tier": 2,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG32_170_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG35_340": {
+      "enUS": {
+        "name": "Alert Alarmist",
+        "id": "BG35_340",
+        "tier": 2,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG35_340_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "通报警告机",
+        "id": "BG35_340",
+        "tier": 2,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG35_340_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG31_178": {
+      "enUS": {
+        "name": "Marquee Ticker",
+        "id": "BG31_178",
+        "tier": 4,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG31_178_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "招牌计时机",
+        "id": "BG31_178",
+        "tier": 4,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG31_178_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG28_741": {
+      "enUS": {
+        "name": "Charging Czarina",
+        "id": "BG28_741",
+        "tier": 5,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG28_741_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "蓄能女沙皇",
+        "id": "BG28_741",
+        "tier": 5,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG28_741_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG31_175": {
+      "enUS": {
+        "name": "Holo Rover",
+        "id": "BG31_175",
+        "tier": 5,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG31_175_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "移动投影仪",
+        "id": "BG31_175",
+        "tier": 5,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG31_175_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG31_171": {
+      "enUS": {
+        "name": "Moonsteel Juggernaut",
+        "id": "BG31_171",
+        "tier": 6,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG31_171_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "月铁毁灭战舰",
+        "id": "BG31_171",
+        "tier": 6,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG31_171_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG35_342": {
+      "enUS": {
+        "name": "Falling Sky Golem",
+        "id": "BG35_342",
+        "tier": 6,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG35_342_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "坠落的飞天魔像",
+        "id": "BG35_342",
+        "tier": 6,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG35_342_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG35_890": {
+      "enUS": {
+        "name": "Ingenious Inventor",
+        "id": "BG35_890",
+        "tier": 6,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG35_890_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "机巧发明机",
+        "id": "BG35_890",
+        "tier": 6,
+        "tribes": [
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG35_890_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    }
+  },
+  "scope": "Ordinary Mech retirements, prior exact prints and historical saves preserved. Both directly coupled Greater Portraits were also listed as removed by official 37.2 patch notes.",
+  "retiredPortraits": [
+    {
+      "cardId": "BG32_MagicItem_283",
+      "name": "Czarina Portrait",
+      "grants": "BG28_741"
+    },
+    {
+      "cardId": "BG35_MagicItem_740",
+      "name": "Sky Golem Portrait",
+      "grants": "BG35_342"
+    }
+  ]
+}

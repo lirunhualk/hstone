@@ -1,0 +1,51 @@
+{
+  "spec": {
+    "blockStart": 103290001,
+    "blockSize": 2000,
+    "salt": "r191-v172-mech-retirement-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103293001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v172",
+    "poolHash": "89a40ae5d868b80ab1058c4172a980370db3de49dba7b56915865bb856ea08d5",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v171",
+    "poolHash": "e4ce914e8552ad2271932502bdd8015a97ef8485360f33908ae9ecfa9a33d986",
+    "initialHealth": 40
+  },
+  "protocolSha256": "eb36120291256337e28a2b8f7b44f1c67a8a745435ac04c053e34f87dfabcb29",
+  "manifestSha256": "bf9e0fca5e5cd4ceda7160bb794aff2455412428d19278212b351c72403456d6",
+  "journalSha256": "2c07845b0bb903831f5f9af94377f7aedbfd6521417a54ded723c953273ce45c",
+  "summary": {
+    "completed": 32,
+    "phases": 1144,
+    "verifiedSaves": 1144,
+    "mechPurchases": 759,
+    "mechBoardPhases": 3342,
+    "mechPurchasesBySeat": {
+      "player-7": 95,
+      "player-0": 166,
+      "player-6": 56,
+      "player-2": 117,
+      "player-4": 78,
+      "player-1": 99,
+      "player-5": 63,
+      "player-3": 85
+    },
+    "mechGames": 26,
+    "legacyCompleted": 8,
+    "legacyPhases": 286,
+    "legacyRetiredSeen": 543,
+    "promotion": false
+  }
+}

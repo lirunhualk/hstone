@@ -1,0 +1,39 @@
+{
+  "protocol": "r191-v172-mech-retirement-v1",
+  "parent": "bf7a3df29d2bfa804de36a80dbbad183e3399b1c",
+  "spec": {
+    "blockStart": 103290001,
+    "blockSize": 2000,
+    "salt": "r191-v172-mech-retirement-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103293001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "manifestSha256": "bf9e0fca5e5cd4ceda7160bb794aff2455412428d19278212b351c72403456d6",
+  "poolHash": "89a40ae5d868b80ab1058c4172a980370db3de49dba7b56915865bb856ea08d5",
+  "baselinePoolHash": "e4ce914e8552ad2271932502bdd8015a97ef8485360f33908ae9ecfa9a33d986",
+  "candidateFilesSha256": {
+    "scripts/smoke-s15-v172.ts": "e3f16edf6e30ddd53ac4b7d910c07250019d999fc93f483842c1c1fd667f1d23",
+    "lib/game/engine.ts": "89b3f0495da2682010cc0d70ba1279ba2983f9a501c251087990174a829b5323",
+    "lib/game/content.ts": "7a4869af35680b57f9bba944eb240b332d7d3d93447c15d7d8c2fb29fb0fb30b",
+    "lib/game/save.ts": "7697f2f03f078576b2df1bda166f2d2f722a2eae19fed243f1197320dc05b5f6",
+    "lib/game/s15-rotation-v170.ts": "d8b59bb340233309d1fd2a9183700bfee3ac39a96536884af895cca3659913d3",
+    "lib/game/s15-rotation-v171.ts": "b3a7e4c89327bb254e0768396564bc3b3f186d02f5dc62224758fe1604032f55",
+    "lib/game/s15-rotation-v172.ts": "704090c686aaf906420f2352f6d2bb91b81ee7058d3715f32f121a055f4b4e70",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "7b0fb4e69b77a66aac0993b286da2474ce5c5814899c1fc8cd9ffd94fb48ec4d"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "89b3f0495da2682010cc0d70ba1279ba2983f9a501c251087990174a829b5323",
+    "lib/game/content.ts": "43d1385ca29f99b3900c7e9878cce1d967814b154cc55320fc546ae3026e7a4b",
+    "lib/game/save.ts": "7697f2f03f078576b2df1bda166f2d2f722a2eae19fed243f1197320dc05b5f6",
+    "lib/game/s15-rotation-v170.ts": "d8b59bb340233309d1fd2a9183700bfee3ac39a96536884af895cca3659913d3",
+    "lib/game/s15-rotation-v171.ts": "41a6e9618aed5e5bbb660be023164c4e68d1122c813937cc4e3539aa0a96ce3d",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "7b0fb4e69b77a66aac0993b286da2474ce5c5814899c1fc8cd9ffd94fb48ec4d"
+  },
+  "scope": "16 unconditional +16 initial Mech; all 25 cumulative retired IDs and four portraits absent from new pool/ownership/actual buys; native parity and save; 8 frozen v171 parent games. No AI strength claim."
+}

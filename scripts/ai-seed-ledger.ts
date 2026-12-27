@@ -3334,6 +3334,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103282000,
       retirementReason: "native-persistent-spell-improvement-and-next-recruit-cashout-observation",
     }),
+    Object.freeze({
+      id: "frostlamp-v172-103290001-mech-retirement-smoke",
+      disposition: "consumed",
+      startSeed: 103290001,
+      endSeed: 103292000,
+      retirementReason: "fixed-mech-retirement-and-removed-portraits-release-smoke",
+    }),
+    Object.freeze({
+      id: "frostlamp-v171-103293001-mech-retirement-compatibility",
+      disposition: "consumed",
+      startSeed: 103293001,
+      endSeed: 103293008,
+      retirementReason: "frozen-v171-parent-parity-for-v172-protocol",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,0 +1,31 @@
+{
+  "chromium": "158.0.8127.0",
+  "result": [
+    {
+      "viewport": [
+        1368,
+        912
+      ],
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v171",
+      "oldGoldenAndFrozenRestored": true,
+      "oldReloadVersionPreserved": true,
+      "nativeStartVersion": "battlegrounds-36.0.3-247416-s15-mix-v172",
+      "retiredPoolAbsent": 8,
+      "pageErrors": [],
+      "art": "mocked external portraits; no art changes"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v171",
+      "oldGoldenAndFrozenRestored": true,
+      "oldReloadVersionPreserved": true,
+      "nativeStartVersion": "battlegrounds-36.0.3-247416-s15-mix-v172",
+      "retiredPoolAbsent": 8,
+      "pageErrors": [],
+      "art": "mocked external portraits; no art changes"
+    }
+  ]
+}

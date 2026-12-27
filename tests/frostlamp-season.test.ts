@@ -1,3 +1,4 @@
+import {S15_V172_ROSTER_VERSION,S15_V172_RETIRED_MINION_IDS,isV172RetiredMinion} from "../lib/game/s15-rotation-v172.ts";
 import {S15_V171_ROSTER_VERSION,S15_V171_RETIRED_MINION_IDS,isV171RetiredMinion} from "../lib/game/s15-rotation-v171.ts";
 import {S15_V170_ROSTER_VERSION,S15_V170_RETIRED_MINION_IDS,isV170RetiredMinion} from "../lib/game/s15-rotation-v170.ts";
 import {S15_V169_ROSTER_VERSION,S15_KODO_ID} from "../lib/game/s15-rotation-v169.ts";
@@ -654,7 +655,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V171_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V172_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12436,4 +12437,49 @@ test("v171 blocks the coupled Felemental portrait without spending; v170 still g
     else {assert.deepEqual(next,s);assert.equal(next.players[0].gold,10);assert.ok(!next.players[0].hand.some(c=>c.definitionId===card));assert.equal(normalizePersistedGameState(s),null);}
   }
   const forged=createGame(0x17121,undefined,FROSTLAMP_SEASON_ID,S15_V171_ROSTER_VERSION);forged.players[0].trinketIds=[id];forged.players[0].trinketCounters={[id]:0};assert.equal(normalizePersistedGameState(forged),null);
+});
+
+test("v172 removes exactly eight confirmed Mech retirees from all new season pools, without changing spell or Tier 7 definitions",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x17201,undefined,season,S15_V171_ROSTER_VERSION),now=createGame(0x17201,undefined,season,S15_V172_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)).sort(),[...S15_V172_RETIRED_MINION_IDS].sort());
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[]);
+    assert.deepEqual(old.spellPool,now.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V172_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V171_ROSTER_VERSION));
+    for(const id of S15_V172_RETIRED_MINION_IDS){assert.ok(getMinionDefinition(id));const forged=structuredClone(now);forged.pool[id]=0;assert.equal(normalizePersistedGameState(forged),null);}
+    restoreSave(old);restoreSave(now);
+  }
+});
+test("v172 historical normal/golden Mech retirees retain native acquisition/three copies and old save; forged v172 owned prints rejected",()=>{
+  for(const id of S15_V172_RETIRED_MINION_IDS)for(const copies of [1,3]){
+    let old=Array.from({length:32},(_,i)=>createGame(0x17200+i*65537,undefined,FROSTLAMP_SEASON_ID,S15_V171_ROSTER_VERSION)).find(s=>s.pool[id]>0);
+    assert.ok(old);old.players[0].heroPowerId=null;old.players[0].trinketIds=[];old.lobbySystemsEnabled=false;old.systemEventId=null;
+    old=engineerAdd(old,id,copies);const owned=[...old.players[0].board,...old.players[0].hand].filter(c=>c.kind==="minion"&&c.definitionId===id);
+    assert.equal(owned.length,1);assert.equal(owned[0].kind==="minion"&&owned[0].golden,copies===3);restoreSave(old);
+    const forged=structuredClone(old);forged.contentVersion=S15_V172_ROSTER_VERSION;for(const retired of S15_V172_RETIRED_MINION_IDS)delete forged.pool[retired];
+    assert.equal(normalizePersistedGameState(forged),null);
+  }
+});
+test("v172 current Mech lobby has positive ordinary stock in each tier and native shop never draws retirees",()=>{
+  const n=Array.from({length:60},(_,i)=>createLobbyGame(1000003+i*7919,undefined,FROSTLAMP_SEASON_ID,S15_V172_ROSTER_VERSION)).find(s=>s.activeTribes.includes("mech")&&s.activeTribes.length===5);
+  assert.ok(n);const choice=n.pendingInteraction;assert.ok(choice?.kind==="heroChoice");let s=gameReducer(n,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:choice.optionIds[0]});
+  const positive=Object.entries(s.pool).filter(([id,count])=>count>0&&getMinionDefinition(id).tribes?.includes("mech"));for(let tier=1;tier<=6;tier++)assert.ok(positive.some(([id])=>getMinionDefinition(id).tier===tier),"empty Mech tier "+tier);
+  restoreSave(s); // natural lobby, before isolated shop probes
+  s=createGame(n.seed,undefined,FROSTLAMP_SEASON_ID,S15_V172_ROSTER_VERSION);
+  s.players[0].tavernTier=6;
+  for(let i=0;i<30;i++){s.players[0].gold=10;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(s.players[0].shop.length>0&&!s.players[0].shop.some(c=>isV172RetiredMinion(c.definitionId)));}
+  restoreSave(s);
+});
+
+test("v172 blocks two removed Mech portraits; v171 retains each real historical grant",()=>{
+  for(const [id,card] of [["greater-trinket-bg32-magicitem-283","BG28_741"],["greater-trinket-bg35-magicitem-740","BG35_342"]] as const){
+    for(const version of [S15_V171_ROSTER_VERSION,S15_V172_ROSTER_VERSION] as const){
+      const s=createGame(0x17220,undefined,FROSTLAMP_SEASON_ID,version),p=s.players[0];p.gold=10;s.round=9;
+      s.pendingInteraction={kind:"trinketChoice",interactionId:"v172-portrait-source",playerId:p.id,sourceInstanceId:"v172-portrait",trinketTier:"greater",optionIds:[id]};
+      const next=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"v172-portrait-source",optionInstanceId:id});
+      if(version===S15_V171_ROSTER_VERSION){assert.ok(next.players[0].trinketIds.includes(id));assert.ok(next.players[0].hand.some(c=>c.definitionId===card));}
+      else {assert.deepEqual(next,s);assert.equal(next.players[0].gold,10);assert.ok(!next.players[0].hand.some(c=>c.definitionId===card));assert.equal(normalizePersistedGameState(s),null);}
+    }
+    const forged=createGame(0x17221,undefined,FROSTLAMP_SEASON_ID,S15_V172_ROSTER_VERSION);forged.players[0].trinketIds=[id];forged.players[0].trinketCounters={[id]:0};assert.equal(normalizePersistedGameState(forged),null);
+  }
 });
