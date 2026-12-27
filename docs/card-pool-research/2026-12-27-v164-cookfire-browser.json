@@ -1,0 +1,109 @@
+{
+  "chromium": "156.0.8078.159",
+  "result": [
+    {
+      "golden": false,
+      "viewport": [
+        1368,
+        912
+      ],
+      "realPointer": true,
+      "actualRewards": 1,
+      "fullNativeStateEqual": true,
+      "reloadEqual": true,
+      "completeDescriptionVisible": true,
+      "actualArtServed": [
+        [
+          "256",
+          "BG26_175"
+        ],
+        [
+          "256",
+          "BG37_886"
+        ]
+      ],
+      "pageErrors": []
+    },
+    {
+      "golden": true,
+      "viewport": [
+        1024,
+        768
+      ],
+      "realPointer": true,
+      "actualRewards": 2,
+      "fullNativeStateEqual": true,
+      "reloadEqual": true,
+      "completeDescriptionVisible": true,
+      "actualArtServed": [
+        [
+          "256",
+          "BG26_175"
+        ],
+        [
+          "256",
+          "BG37_886_G"
+        ]
+      ],
+      "pageErrors": []
+    }
+  ],
+  "artSourceChecks": [
+    {
+      "id": "BG37_886",
+      "size": 256,
+      "url": "https://art.hearthstonejson.com/v1/256x/BG37_886.webp",
+      "bytes": 11038,
+      "sha256": "61dda46a6f161946d5f5e1e1531adcc15bc3accae4b858d8682789ddba4d11fb"
+    },
+    {
+      "id": "BG37_886",
+      "size": 512,
+      "url": "https://art.hearthstonejson.com/v1/512x/BG37_886.webp",
+      "bytes": 30756,
+      "sha256": "a2e28157070d8f69a49540cad4d421a7acbdc6271dbb081f4d8e28211a5b98ed"
+    },
+    {
+      "id": "BG37_886_G",
+      "size": 256,
+      "url": "https://art.hearthstonejson.com/v1/256x/BG37_886_G.webp",
+      "bytes": 11038,
+      "sha256": "61dda46a6f161946d5f5e1e1531adcc15bc3accae4b858d8682789ddba4d11fb"
+    },
+    {
+      "id": "BG37_886_G",
+      "size": 512,
+      "url": "https://art.hearthstonejson.com/v1/512x/BG37_886_G.webp",
+      "bytes": 30756,
+      "sha256": "a2e28157070d8f69a49540cad4d421a7acbdc6271dbb081f4d8e28211a5b98ed"
+    },
+    {
+      "id": "BG26_175",
+      "size": 256,
+      "url": "https://art.hearthstonejson.com/v1/256x/BG26_175.webp",
+      "bytes": 11980,
+      "sha256": "87134807e4240ff7dc58660a17c0feb513984da3be769ec10fb3b0b94d71cdb1"
+    },
+    {
+      "id": "BG26_175",
+      "size": 512,
+      "url": "https://art.hearthstonejson.com/v1/512x/BG26_175.webp",
+      "bytes": 33028,
+      "sha256": "a5d1c46d0c3a58a712fcee8b029ee17d9782acdc08b1a0ffa5f57c9eeb9f3af3"
+    },
+    {
+      "id": "BG26_175_G",
+      "size": 256,
+      "url": "https://art.hearthstonejson.com/v1/256x/BG26_175_G.webp",
+      "bytes": 11980,
+      "sha256": "87134807e4240ff7dc58660a17c0feb513984da3be769ec10fb3b0b94d71cdb1"
+    },
+    {
+      "id": "BG26_175_G",
+      "size": 512,
+      "url": "https://art.hearthstonejson.com/v1/512x/BG26_175_G.webp",
+      "bytes": 33028,
+      "sha256": "a5d1c46d0c3a58a712fcee8b029ee17d9782acdc08b1a0ffa5f57c9eeb9f3af3"
+    }
+  ]
+}

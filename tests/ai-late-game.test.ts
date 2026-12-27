@@ -1,3 +1,4 @@
+import {S15_V163_ROSTER_VERSION} from "../lib/game/s15-rotation-v163.ts";
 import {advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
 import * as targetedBuffClassifier from "../scripts/diagnose-ai-targeted-buff-retention.ts";
 import {classifyPaidCycle,extractPaidCycles} from "../scripts/diagnose-ai-paid-cycle-value.ts";
@@ -2131,7 +2132,7 @@ test("offline multi-strike order uses the actual final combat board: disabled pa
 test("offline marginal spell compares actual full-board purchases and preserves disabled native play",async()=>{
   const {advanceHeadlessGameWithMarginalSpellDevelopment}=await import("../lib/game/engine.ts");
   const fixture=()=>{
-    const {state,player}=lateRecruit(0x175001,LIVE_ROSTER_VERSION);
+    const {state,player}=lateRecruit(0x175001,S15_V163_ROSTER_VERSION);
     for(const p of state.players)p.isHuman=false;
     player.heroPowerId=null;player.trinketIds=[];player.gold=3;
     player.board=plainBodies(7,32);

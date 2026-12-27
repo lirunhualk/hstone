@@ -1,0 +1,203 @@
+{
+  "build": 260747,
+  "patch": "37.2.2",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": {
+        "BG26_175": {
+          "id": "BG26_175",
+          "dbfId": 101280,
+          "name": "Elemental of Surprise",
+          "text": "<b>Divine Shield</b>\nThis minion can triple with any Elemental.",
+          "attack": 8,
+          "health": 8,
+          "techLevel": 6,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "DIVINE_SHIELD"
+          ],
+          "battlegroundsPremiumDbfId": 101281
+        },
+        "BG26_175_G": {
+          "id": "BG26_175_G",
+          "dbfId": 101281,
+          "name": "Elemental of Surprise",
+          "text": "<b>Divine Shield</b>\nThis minion can triple with any Elemental.",
+          "attack": 16,
+          "health": 16,
+          "techLevel": 6,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "DIVINE_SHIELD"
+          ],
+          "battlegroundsNormalDbfId": 101280
+        },
+        "BG37_886": {
+          "id": "BG37_886",
+          "dbfId": 135872,
+          "name": "Crafty Cookfire",
+          "text": "[x]<b>Mission:</b> Once friendly\nminions gain <b><b>Bonus Keyword</b>s</b>\n8 times, get an Elemental of\nSurprise. <i>(8 left!)</i>",
+          "attack": 7,
+          "health": 7,
+          "techLevel": 4,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "BACON_MISSION",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 135873
+        },
+        "BG37_886_G": {
+          "id": "BG37_886_G",
+          "dbfId": 135873,
+          "name": "Crafty Cookfire",
+          "text": "[x]<b>Mission:</b> Once friendly\nminions gain <b><b>Bonus Keyword</b>s</b>\n8 times, get two Elementals\nof Surprise. <i>(8 left!)</i>",
+          "attack": 14,
+          "health": 14,
+          "techLevel": 4,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "BACON_MISSION",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsNormalDbfId": 135872
+        }
+      }
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": {
+        "BG26_175": {
+          "id": "BG26_175",
+          "dbfId": 101280,
+          "name": "惊喜元素",
+          "text": "<b>圣盾</b>。可以与任意元素三连。",
+          "attack": 8,
+          "health": 8,
+          "techLevel": 6,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "DIVINE_SHIELD"
+          ],
+          "battlegroundsPremiumDbfId": 101281
+        },
+        "BG26_175_G": {
+          "id": "BG26_175_G",
+          "dbfId": 101281,
+          "name": "惊喜元素",
+          "text": "<b>圣盾</b>。可以与任意元素三连。",
+          "attack": 16,
+          "health": 16,
+          "techLevel": 6,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "DIVINE_SHIELD"
+          ],
+          "battlegroundsNormalDbfId": 101280
+        },
+        "BG37_886": {
+          "id": "BG37_886",
+          "dbfId": 135872,
+          "name": "整蛊灶火",
+          "text": "<b>使命：</b>一旦友方随从获得<b><b>额外关键词</b></b>总计8次，获取一张惊喜元素。<i>（还剩8次！）</i>",
+          "attack": 7,
+          "health": 7,
+          "techLevel": 4,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "BACON_MISSION",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 135873
+        },
+        "BG37_886_G": {
+          "id": "BG37_886_G",
+          "dbfId": 135873,
+          "name": "整蛊灶火",
+          "text": "<b>使命：</b>一旦友方随从获得<b><b>额外关键词</b></b>总计8次，获取两张惊喜元素。<i>（还剩8次！）</i>",
+          "attack": 14,
+          "health": 14,
+          "techLevel": 4,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "BACON_MISSION",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsNormalDbfId": 135872
+        }
+      }
+    },
+    "xml": {
+      "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+      "cards": {
+        "BG26_175": {
+          "BACON_TRIPLE_UPGRADE_MINION_ID": "101281",
+          "TECH_LEVEL": "6",
+          "BACON_SUBSET_ELEMENTALS": "1"
+        },
+        "BG26_175_G": {
+          "PREMIUM": "1",
+          "TECH_LEVEL": "6",
+          "BACON_TRIPLED_BASE_MINION_ID": "101280"
+        },
+        "BG37_886": {
+          "TAG_SCRIPT_DATA_NUM_1": "8",
+          "TAG_SCRIPT_DATA_NUM_2": "8",
+          "BACON_TRIPLE_UPGRADE_MINION_ID": "135873",
+          "TECH_LEVEL": "4",
+          "IS_BACON_POOL_MINION": "1",
+          "BACON_SUBSET_ELEMENTALS": "1",
+          "BACON_EVOLUTION_CARD_ID": "101280",
+          "BACON_TRIGGER_XY": "1",
+          "BACON_MISSION": "1"
+        },
+        "BG37_886_G": {
+          "TAG_SCRIPT_DATA_NUM_1": "8",
+          "TAG_SCRIPT_DATA_NUM_2": "8",
+          "PREMIUM": "1",
+          "TECH_LEVEL": "4",
+          "BACON_TRIPLED_BASE_MINION_ID": "135872",
+          "BACON_EVOLUTION_CARD_ID": "101280",
+          "BACON_TRIGGER_XY": "1",
+          "BACON_MISSION": "1"
+        }
+      }
+    }
+  }
+}

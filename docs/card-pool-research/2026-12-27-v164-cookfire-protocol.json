@@ -1,0 +1,33 @@
+{
+  "protocol": "cookfire-v164-native-32-plus-8-v1",
+  "baseCommit": "58e61f424a04b49b847c91d5d2ab6fc13e076685",
+  "range": {
+    "startSeed": 103110001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103111001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "poolHash": "a8d38206ba83f8f94dcdbbbe5f5940548ff86c245f8782d044009aedeb760d61",
+  "baselinePoolHash": "64cff6659c5cd6e931e8088f3686d8cf7f30d51d0c48dd90a977cdf189e81acb",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "127909906877c3de28f4f493eab5e7cbff348db2b5d051b5606fc424c4e2644e",
+    "lib/game/content.ts": "1aa63c19343bf2d883f70f2de0f1ec74fee76a914b8d1bb8351d2c8f05ba2c6a",
+    "lib/game/save.ts": "3edcb8ce935ffd52c5de512f7d5cde757c9a9ba6687a5926beffdb7e4663dab1",
+    "lib/game/types.ts": "46a3a7a159a7ddec0ab40c4afb070ebf399ea1a85c9aa30307a2f75d580070da",
+    "lib/game/s15-rotation-v163.ts": "da016e718fdcc2e5646058b3d62084de9e3e38e1370b76d6e31be0279562bbce",
+    "lib/game/s15-rotation-v164.ts": "5a6b2c08297eebefbd0461eccb09ba4c77502fe7dce44ce28bf77653fd694c51",
+    "scripts/smoke-s15-v164.ts": "07420d8cf947b9ba11fa76af0552d816156397b397dc841cbe3c15d59cdbd283",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "f7f5914b0e17326182ffb5fe830fa053b9ce22e9cc0a612754cf73d7dac9d008",
+    "lib/game/content.ts": "cda6b69c7c678528088403b4ee33030c893b667ba8b0664d59d6c713a931c6ad",
+    "lib/game/save.ts": "94953569b12053b69716ad70a638ea2a6eb30ffe0491a6fa98ac388c6de63806",
+    "lib/game/types.ts": "849cd1e2726712d05254cefc599a35dbd3b7e0cc6968662da5d002af42054bf8",
+    "lib/game/s15-rotation-v163.ts": "6f4939e785f6c5870c4521bc260f40cb27d01eeaf9d602dea86dd6cea3b41b28",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  }
+}

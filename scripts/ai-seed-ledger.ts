@@ -3138,6 +3138,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103100016,
       retirementReason: "frozen-seven-same-seat-development-no-actual-exposure-not-promoted",
     }),
+    Object.freeze({
+      id: "frostlamp-v164-103110001-cookfire-natural-smoke-consumed",
+      disposition: "consumed",
+      startSeed: 103110001,
+      endSeed: 103110032,
+      retirementReason: "frozen-new-Cookfire-mission-three-path-parity",
+    }),
+    Object.freeze({
+      id: "frostlamp-v163-103111001-cookfire-legacy-parity-consumed",
+      disposition: "consumed",
+      startSeed: 103111001,
+      endSeed: 103111008,
+      retirementReason: "frozen-v163-exact-legacy-compatibility-for-v164",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,3 +1,4 @@
+import {hasV164Rules,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_KEYWORD_GAINS_COUNTER,cookfireMissionDescription} from "./s15-rotation-v164.ts";
 import {S15_V163_ROSTER_VERSION,S15_DESERT_DUELIST_ID} from "./s15-rotation-v163.ts";
 import {hasV162Rules,S15_DRIFTAWAY_DJINNI_ID} from "./s15-rotation-v162.ts";
 import {hasV161Rules,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
@@ -867,8 +868,18 @@ interface MinionEffectSource {
   count?: number;
 }
 
+// Native reward creation needs the owning state, including its instance
+// allocator and triple resolution. The event bus takes physical PlayerState
+// objects; bind only v164 state clones (including speculative clones to
+// themselves), never a shared projection or the input's original owner.
+const recruitKeywordRewardOwners=new WeakMap<PlayerState,GameState>();
+function bindRecruitKeywordRewardOwners(state:GameState):void{
+  if(hasV164Rules(state.contentVersion))for(const player of state.players)recruitKeywordRewardOwners.set(player,state);
+}
 function cloneState(state: GameState): GameState {
-  return JSON.parse(JSON.stringify(state)) as GameState;
+  const next=JSON.parse(JSON.stringify(state)) as GameState;
+  bindRecruitKeywordRewardOwners(next);
+  return next;
 }
 
 function cloneMagneticAttachment(
@@ -5063,6 +5074,7 @@ function copiesPlayerTavernSpell(definition: MinionDefinition): boolean {
 function initialEffectCounters(
   definitionId: string,
 ): Record<string, number> {
+  if(definitionId===S15_CRAFTY_COOKFIRE_ID)return {[COOKFIRE_KEYWORD_GAINS_COUNTER]:0};
   if (definitionId === PATIENT_SCOUT_DEFINITION_ID) {
     return { [PATIENT_SCOUT_TIER_COUNTER]: 1 };
   }
@@ -5255,6 +5267,10 @@ function refreshPrintedDynamicMinionDescription(
     const remaining = definition.mission.attacks - effectCounter(minion, IMPERIAL_ATTACKS_COUNTER, 0);
     minion.description = printedDescription.replace(/（还剩\d+次！）/u,
       remaining === 0 ? "（使命已完成。）" : `（还剩${remaining}次！）`);
+    return;
+  }
+  if(definition.mission?.kind==="friendlyKeywordGainsGetMinion"){
+    minion.description=cookfireMissionDescription(printedDescription,effectCounter(minion,COOKFIRE_KEYWORD_GAINS_COUNTER,0));
     return;
   }
   if (definition.mission?.kind === "friendlyDeathsUndeadAttack") {
@@ -6612,6 +6628,7 @@ type RecruitBonusKeywordGrowthPulse = {
   attack: number;
   health: number;
   allFriendly: boolean;
+  mission?:true;
 };
 const pendingRecruitBonusKeywordGrowth = new WeakMap<PlayerState, RecruitBonusKeywordGrowthPulse[]>();
 
@@ -6627,6 +6644,8 @@ function dispatchRecruitBonusKeywordGrowth(
   const pulses: RecruitBonusKeywordGrowthPulse[] = [];
   for (const watcher of player.board) {
     if (watcher.health <= 0) continue;
+    if(watcher.definitionId===S15_CRAFTY_COOKFIRE_ID&&effectCounter(watcher,MISSION_COMPLETED_COUNTER,0)!==1)
+      pulses.push({watcher,attack:0,health:0,allFriendly:false,mission:true});
     for (const component of minionEffectSources(watcher)) {
       const trigger = getMinionDefinition(component.definitionId).afterFriendlyGainsBonusKeyword;
       if (!trigger) continue;
@@ -6645,8 +6664,19 @@ function dispatchRecruitBonusKeywordGrowth(
   try {
     // Nested grants append to this queue rather than interrupting an event.
     for (let i = 0; i < pulses.length; i++) {
-      const { watcher, attack, health, allFriendly } = pulses[i];
+      const { watcher, attack, health, allFriendly, mission } = pulses[i];
       if (watcher.health > 0 && player.board.includes(watcher)) {
+        if(mission){
+          const state=recruitKeywordRewardOwners.get(player);
+          if(!state||!state.players.includes(player)||!hasV164Rules(state.contentVersion))
+            throw Error("missing native Cookfire recruit owner");
+          const reward=advanceCookfireMission(watcher);
+          if(reward&&effectCounter(watcher,MISSION_COMPLETED_COUNTER,0)===1){
+            const count=reward.count*(watcher.golden?2:1);
+            for(let j=0;j<count;j++)addGeneratedMinionCopyToHand(state,player,reward.definitionId);
+          }
+          continue;
+        }
         // Each printed pulse sees the living recipients at its start.
         // Re-entrant keyword events wait until the captured pulse finishes.
         const targets=allFriendly?player.board.filter(c=>c.health>0):[watcher];
@@ -6657,6 +6687,18 @@ function dispatchRecruitBonusKeywordGrowth(
   } finally {
     pendingRecruitBonusKeywordGrowth.delete(player);
   }
+}
+
+/** One physical event, one step even on a Golden watcher. Mark the final
+ * step before delivering any reward (which may itself trigger a true triple). */
+function advanceCookfireMission(source:MinionInstance):Extract<NonNullable<MinionDefinition["mission"]>,{kind:"friendlyKeywordGainsGetMinion"}>|null{
+  const mission=getMinionDefinition(source.definitionId).mission;
+  if(mission?.kind!=="friendlyKeywordGainsGetMinion"||effectCounter(source,MISSION_COMPLETED_COUNTER,0)===1)return null;
+  const progress=Math.min(mission.gains,effectCounter(source,COOKFIRE_KEYWORD_GAINS_COUNTER,0)+1);
+  setEffectCounter(source,COOKFIRE_KEYWORD_GAINS_COUNTER,progress);
+  if(progress===mission.gains)setEffectCounter(source,MISSION_COMPLETED_COUNTER,1);
+  refreshDynamicMinionDescription(source);
+  return mission;
 }
 
 function resolveRecruitBonusKeywordGain(
@@ -6700,6 +6742,7 @@ type CombatBonusKeywordGrowthPulse = {
   attack: number;
   health: number;
   allFriendly: boolean;
+  mission?:true;
 };
 const COMBAT_KEYWORD_GROWTH = new WeakMap<BattleEvent[], CombatBonusKeywordGrowthPulse[]>();
 const COMBAT_KEYWORD_GROWTH_CAUSES = new WeakMap<Omit<BattleEvent, "index">, CombatBonusKeywordGrowthPulse[]>();
@@ -6715,6 +6758,9 @@ function captureCombatKeywordGrowth(context: CombatContext, ownerId: PlayerId,
   const pulses: CombatBonusKeywordGrowthPulse[] = [];
   for (const watcher of context.boards[ownerId]) {
     if (watcher.health <= 0) continue;
+    if(watcher.definitionId===S15_CRAFTY_COOKFIRE_ID&&effectCounter(watcher,MISSION_COMPLETED_COUNTER,0)!==1)
+      pulses.push({context,ownerId,watcher,component:{sourceInstanceId:watcher.instanceId,definitionId:watcher.definitionId,golden:watcher.golden},
+        attack:0,health:0,allFriendly:false,mission:true});
     for (const component of minionEffectSources(watcher)) {
       const trigger = getMinionDefinition(component.definitionId).afterFriendlyGainsBonusKeyword;
       if (!trigger) continue;
@@ -6781,12 +6827,30 @@ function drainCombatKeywordGrowth(events: BattleEvent[]): void {
   try {
     // Appended nested gains wait behind previously captured pulses.
     for (let i = 0; i < queue.length; i++) {
-      const { context, ownerId, watcher, component, attack, health, allFriendly } = queue[i];
+      const { context, ownerId, watcher, component, attack, health, allFriendly, mission } = queue[i];
       const outstanding = (COMBAT_KEYWORD_GROWTH_OUTSTANDING.get(events) ?? 0) - 1;
       if (outstanding < 0) throw Error("combat keyword growth pulse accounting underflow");
       if (outstanding === 0) COMBAT_KEYWORD_GROWTH_OUTSTANDING.delete(events);
       else COMBAT_KEYWORD_GROWTH_OUTSTANDING.set(events, outstanding);
       if (watcher.health <= 0 || !context.boards[ownerId].includes(watcher)) continue;
+      if(mission){
+        const reward=advanceCookfireMission(watcher);
+        if(!reward)continue;
+        const progress=effectCounter(watcher,COOKFIRE_KEYWORD_GAINS_COUNTER,0);
+        const owner=persistentCombatOwner(context,ownerId);
+        const persistent=owner&&context.originalCombatMinionIds[ownerId].has(watcher.instanceId)?
+          findCombatWritebackMinion(context,owner,ownerId,watcher.instanceId):undefined;
+        if(persistent?.definitionId===watcher.definitionId){
+          setEffectCounter(persistent,COOKFIRE_KEYWORD_GAINS_COUNTER,progress);
+          if(progress===reward.gains)setEffectCounter(persistent,MISSION_COMPLETED_COUNTER,1);
+          refreshDynamicMinionDescription(persistent,owner);
+        }
+        pushBattleEvent(events,{type:"trigger",actorPlayerId:ownerId,actorInstanceId:watcher.instanceId,actorMinion:cloneMinion(watcher),
+          message:`${rallySourceLabel(component)}因友方获得额外关键词，使命进度${progress}/${reward.gains}。`});
+        if(progress===reward.gains&&owner)resolveCombatGainRandomGeneratedMinion(context,ownerId,watcher,component,
+          {kind:"gainRandomGeneratedMinion",definitionIds:[reward.definitionId],count:reward.count,goldenMode:reward.goldenMode},false,true);
+        continue;
+      }
       const targets=allFriendly?context.boards[ownerId].filter(c=>c.health>0):[watcher];
       for(const recipient of targets){
         if(recipient.health<=0||!context.boards[ownerId].includes(recipient))continue;
@@ -10698,6 +10762,9 @@ function applyPersistentTavernTierBuff(
 /** Resilient replaces Stealth in the six-keyword pool in S15. */
 function grantRandomRecruitBonusKeywords(state: GameState, player:PlayerState, source: BoardMinionInstance, count: number, untilNextTurn = false, origin="random-recruit", sourceId:string|null=null): void {
   for(let i=0;i<count;i++){
+    // A Cookfire reward can immediately triple the physical recipient.
+    // Do not consume RNG or apply a later keyword to a departed target.
+    if(hasV164Rules(state.contentVersion)&&(!player.board.includes(source)||source.health<=0))break;
     const missing=S15_RANDOM_BONUS_KEYWORDS.filter(keyword=>source[keyword]!==true);
     if(missing.length===0)break;
     const keyword=missing[randomIndex(state,missing.length)];
@@ -12140,9 +12207,12 @@ function aiTempleKeywordValue(player:PlayerState,target:BoardMinionInstance,coun
   const growerValue=player.board.filter(c=>c.health>0&&c.definitionId===S15_DRIFTAWAY_DJINNI_ID)
     .reduce((sum,c)=>sum+7*(c.golden?2:1),0);
   const living=player.board.filter(c=>c.health>0).length;
+  const cookfires=player.board.filter(c=>c.health>0&&c.definitionId===S15_CRAFTY_COOKFIRE_ID&&
+    effectCounter(c,MISSION_COMPLETED_COUNTER,0)!==1&&player.hand.length<MAX_HAND_SIZE)
+    .reduce((sum,c)=>sum+Math.min(4,4/Math.max(1,8-effectCounter(c,COOKFIRE_KEYWORD_GAINS_COUNTER,0)))*(c.golden?2:1),0);
   const duelists=player.board.filter(c=>c.health>0&&c.definitionId===S15_DESERT_DUELIST_ID)
     .reduce((sum,c)=>sum+12*living*(c.golden?2:1),0);
-  return Math.min(count,missing.length)*(missing.reduce((sum,k)=>sum+values[k],0)/missing.length+Math.min(14,growerValue)+Math.min(84,duelists));
+  return Math.min(count,missing.length)*(missing.reduce((sum,k)=>sum+values[k],0)/missing.length+Math.min(14,growerValue)+Math.min(84,duelists)+Math.min(8,cookfires));
 }
 
 /** Conservative visible, payable plan: one minion and one spell at most,
@@ -13866,6 +13936,7 @@ function retainUnfinishedMissionProgress(
   let counter: string;
   switch (mission.kind) {
     case "buyCardsDiscover": counter = ARTISAN_PURCHASES_COUNTER; break;
+    case "friendlyKeywordGainsGetMinion": counter=COOKFIRE_KEYWORD_GAINS_COUNTER; break;
     case "friendlyDeathsUndeadAttack": counter = CRAWLER_DEATHS_COUNTER; break;
     case "attackedGetGoldenDemons": counter = IMPERIAL_ATTACKS_COUNTER; break;
     case "targetedSpellsImproveBloodGems": counter = THORN_WITCH_SPELLS_COUNTER; break;
@@ -21178,6 +21249,13 @@ function baseMinionScore(
       S15_RANDOM_BONUS_KEYWORDS.some(k=>!c[k]));
     score+=Math.min(7,sources.length*3.5)*(minion.golden?2:1);
   }
+  if(purpose==="card"&&minion.definitionId===S15_CRAFTY_COOKFIRE_ID&&effectCounter(minion,MISSION_COMPLETED_COUNTER,0)!==1&&
+    player.hand.length<MAX_HAND_SIZE){
+    const sources=player.board.filter(c=>c.health>0&&
+      (getMinionDefinition(c.definitionId).activate?.kind==="grantTemporaryBonusKeywords"&&player.board.some(b=>b!==c&&b.health>0&&S15_RANDOM_BONUS_KEYWORDS.some(k=>!b[k]))||
+      getMinionDefinition(c.definitionId).endOfTurn?.kind==="gainRandomBonusKeywords"&&S15_RANDOM_BONUS_KEYWORDS.some(k=>!c[k])));
+    score+=Math.min(10,Math.min(2,sources.length)*2+effectCounter(minion,COOKFIRE_KEYWORD_GAINS_COUNTER,0)*0.5)*(minion.golden?2:1);
+  }
   if(purpose==="card"&&minion.definitionId===S15_TEMPLE_KEEPER_ID){
     score+=Math.min(9,Math.max(0,...player.board.filter(c=>c.instanceId!==minion.instanceId).map(c=>aiTempleKeywordValue(player,c,minion.golden?4:2))));
   }
@@ -27136,6 +27214,7 @@ function arrangeAiBoard(
     );
   const isSupport = (minion: BoardMinionInstance) =>
     minion.definitionId===S15_PROTOTYPE_BUILDER_ID || minion.definitionId===S15_DESERT_DUELIST_ID ||
+    (minion.definitionId===S15_CRAFTY_COOKFIRE_ID&&effectCounter(minion,MISSION_COMPLETED_COUNTER,0)!==1) ||
     Boolean(pendingSurvivalMission(minion)) ||
     (minion.definitionId === S15_CRYPT_CRAWLER_ID && effectCounter(minion, MISSION_COMPLETED_COUNTER, 0) !== 1) ||
     minionEffectSources(minion).some((component) => {
@@ -35293,6 +35372,7 @@ function resolveCombatGainRandomGeneratedMinion(
   component: MinionEffectSource,
   effect: GainRandomGeneratedMinionEffect,
   goldenReward = false,
+  fixedReward = false,
 ): void {
   const owner = persistentCombatOwner(context, ownerId);
   if (!owner) {
@@ -35342,7 +35422,7 @@ function resolveCombatGainRandomGeneratedMinion(
       });
       continue;
     }
-    const definitionId =
+    const definitionId = fixedReward?effect.definitionIds[0]:
       effect.definitionIds[
         randomIndex(context.state, effect.definitionIds.length)
       ];
@@ -45117,6 +45197,7 @@ export function createGame(
     humanScoutingReports: {},
     winnerId: null,
   };
+  bindRecruitKeywordRewardOwners(state);
   const shuffledTribes = [...LOBBY_TRIBES];
   shuffleInPlace(state, shuffledTribes);
   const chosenTribes = new Set(shuffledTribes.slice(0, 5));
@@ -48220,6 +48301,7 @@ function commitClonedGameState(
   });
   Object.assign(state, next);
   state.players = committedPlayers;
+  bindRecruitKeywordRewardOwners(state);
 }
 
 function activateHeroPower(

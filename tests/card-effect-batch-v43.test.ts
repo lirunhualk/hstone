@@ -837,3 +837,55 @@ test("v163 Duelist combat growth applies retention separately to normal and gold
       [keeper.attack+(golden?12:6),keeper.health+(golden?12:6)]);
   }
 });
+
+test("v164 Cookfire real combat keyword completion settles one/two generated cards and same-source mission writeback",async()=>{
+  const {S15_V164_ROSTER_VERSION,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_REWARD_ID,COOKFIRE_KEYWORD_GAINS_COUNTER}=await import("../lib/game/s15-rotation-v164.ts");
+  for(const golden of [false,true]){
+    const cook=(golden?goldenMinion:definitionMinion)(S15_CRAFTY_COOKFIRE_ID,"combat-cook",{health:200,effectCounters:{[COOKFIRE_KEYWORD_GAINS_COUNTER]:7}});
+    const bird=definitionMinion("s15-BG26_805","combat-cook-bird",{health:100});
+    const dragon=stage4Survivor("combat-cook-dragon",5);
+    const {battle,state,rows,humanId}=stage4Combat(0xfa101,[bird,dragon,cook],[stage4Wall()],undefined,S15_V164_ROSTER_VERSION);
+    assert.equal(rows.filter(r=>r.targetId===dragon.instanceId&&r.origin==="combat-wide-attack-threshold").length,1);
+    const grants=battle.events.filter(e=>e.actorInstanceId===cook.instanceId&&e.type==="cardGain");
+    assert.equal(grants.length,golden?2:1);
+    assert.ok(grants.every(e=>e.targetPlayerId===humanId&&e.cardGainResult==="added"&&e.minion?.definitionId===COOKFIRE_REWARD_ID));
+    const owner=humanPlayer(state),persisted=owner.board.find(c=>c.instanceId===cook.instanceId)!;
+    assert.equal(persisted.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER],8);
+    assert.equal(persisted.effectCounters!.missionCompleted,1);
+    assert.match(persisted.description,/使命已完成/);
+    assert.equal(owner.hand.filter(c=>c.definitionId===COOKFIRE_REWARD_ID).length,golden?2:1);
+    assert.equal(battle.events.filter(e=>e.actorInstanceId===cook.instanceId&&e.type==="trigger"&&e.message.includes("使命进度8/8")).length,1);
+  }
+});
+test("v164 Cookfire actual combat partial gain persists, overflow completes without deferred reward, enemy/ghost isolation",async()=>{
+  const {S15_V164_ROSTER_VERSION,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_REWARD_ID,COOKFIRE_KEYWORD_GAINS_COUNTER}=await import("../lib/game/s15-rotation-v164.ts");
+  for(const start of [5,7]){
+    const cook=definitionMinion(S15_CRAFTY_COOKFIRE_ID,"combat-cook-2",{health:200,effectCounters:{[COOKFIRE_KEYWORD_GAINS_COUNTER]:start}});
+    const enemyCook=definitionMinion(S15_CRAFTY_COOKFIRE_ID,"enemy-cook",{health:200,effectCounters:{[COOKFIRE_KEYWORD_GAINS_COUNTER]:7}});
+    const bird=definitionMinion("s15-BG26_805","combat-cook-bird-2",{health:100});
+    const dragon=stage4Survivor("combat-cook-dragon-2",5);
+    const {battle,state,enemyId}=stage4Combat(0xfa101,[bird,dragon,cook],[stage4Wall(),enemyCook],(s,p)=>{
+      if(start===7)for(let i=0;i<10;i++)p.hand.push(definitionMinion("BG35_801","overflow-"+i,{golden:true}));
+    },S15_V164_ROSTER_VERSION);
+    const owner=humanPlayer(state),saved=owner.board.find(c=>c.instanceId===cook.instanceId)!;
+    assert.equal(saved.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER],start+1);
+    assert.equal(saved.effectCounters!.missionCompleted??0,start===7?1:0);
+    assert.equal(owner.hand.filter(c=>c.definitionId===COOKFIRE_REWARD_ID).length,0);
+    assert.equal(battle.events.filter(e=>e.actorInstanceId===cook.instanceId&&e.type==="cardGain"&&e.cardGainResult==="handFull").length,start===7?1:0);
+    assert.equal(state.players.find(p=>p.id===enemyId)!.board.find(c=>c.instanceId===enemyCook.instanceId)?.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER],7);
+  }
+  const ghostCook=definitionMinion(S15_CRAFTY_COOKFIRE_ID,"ghost-cook",{health:200,effectCounters:{[COOKFIRE_KEYWORD_GAINS_COUNTER]:7}});
+  const ghostBird=definitionMinion("s15-BG26_805","ghost-cook-bird",{health:100});
+  const ghostDragon=stage4Survivor("ghost-cook-dragon",5);
+  const {state}=stage4Combat(0xfa101,[stage4Wall("human-wall")],[stage4Wall("enemy-wall")],(s)=>{
+    const ghost=s.players[3],p=s.players[2];
+    ghost.alive=false;ghost.health=0;ghost.eliminatedRound=7;ghost.board=[ghostBird,ghostDragon,ghostCook];ghost.hand=[];ghost.ghostHand=[];
+    p.alive=true;p.health=40;p.gold=0;p.shop=[];p.hand=[];p.spellShop=null;p.additionalSpellShop=[];p.board=[stage4Wall("third-wall")];
+  },S15_V164_ROSTER_VERSION);
+  const ghost=state.players[3],battle=state.lastRoundBattles.find(b=>b.isGhost&&b.playerBId===ghost.id)!;
+  assert.ok(battle);
+  assert.equal(battle.events.filter(e=>e.actorInstanceId===ghostCook.instanceId&&e.type==="trigger"&&e.message.includes("使命进度8/8")).length,1);
+  assert.equal(battle.events.filter(e=>e.actorInstanceId===ghostCook.instanceId&&e.type==="cardGain").length,0);
+  assert.equal(ghost.board.find(c=>c.instanceId===ghostCook.instanceId)?.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER],7);
+  assert.equal(ghost.hand.length,0);
+});

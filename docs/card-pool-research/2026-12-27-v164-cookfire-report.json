@@ -1,0 +1,54 @@
+{
+  "protocol": "cookfire-v164-native-32-plus-8-v1",
+  "range": {
+    "startSeed": 103110001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103111001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v164",
+    "poolHash": "a8d38206ba83f8f94dcdbbbe5f5940548ff86c245f8782d044009aedeb760d61",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v163",
+    "poolHash": "64cff6659c5cd6e931e8088f3686d8cf7f30d51d0c48dd90a977cdf189e81acb",
+    "initialHealth": 40
+  },
+  "completed": 32,
+  "phases": 1166,
+  "eligibleGames": 19,
+  "purchaseCount": 6,
+  "watcherBoardPhases": 38,
+  "realFormalCombatProgress": 0,
+  "formalCombatCompletions": 0,
+  "formalCombatRewardsAdded": 0,
+  "formalCombatRewardsBlocked": 0,
+  "formalPersistentProgress": 12,
+  "formalPersistentCompletions": 0,
+  "lateFormalPersistentProgress": 10,
+  "verifiedSaves": 14,
+  "profiles": [
+    "balanced",
+    "magnetic",
+    "powerLevel"
+  ],
+  "legacyCompleted": 8,
+  "legacyPhases": 290,
+  "journalSha256": "2fcd4c8668ef96d5ae65fe64e25090d9ec61185603a44edc77bd317072df8ae1",
+  "promotion": false,
+  "gzipSha256": "5614a0817ce0af50f3d3d27ce6fa6088124f4b55de8503aee56293fc362389e7",
+  "postFreezeTypeOnlyRunner": {
+    "archivedPath": "2026-12-27-v164-cookfire-frozen-runner.ts.txt",
+    "originalSha256": "07420d8cf947b9ba11fa76af0552d816156397b397dc841cbe3c15d59cdbd283",
+    "currentSha256": "ce8a1be63a308d895cdec032b32dc6c7c67b8b27f537dd094d0f65525aa0899c",
+    "identicalNodeTransformedJavaScriptSha256": "d5f20da15a25fd0e7b8e9ba0b2e7189371c8e6a24dd535abf1d6f3a431ba54cb"
+  }
+}

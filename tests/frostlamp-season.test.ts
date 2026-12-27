@@ -1,3 +1,4 @@
+import {S15_V164_ROSTER_VERSION,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_KEYWORD_GAINS_COUNTER,COOKFIRE_REWARD_ID} from "../lib/game/s15-rotation-v164.ts";
 import {S15_V163_ROSTER_VERSION,S15_DESERT_DUELIST_ID} from "../lib/game/s15-rotation-v163.ts";
 import {S15_V162_ROSTER_VERSION,S15_DRIFTAWAY_DJINNI_ID} from "../lib/game/s15-rotation-v162.ts";
 import {S15_V161_ROSTER_VERSION,S15_WINNERS_BREAD_ID} from "../lib/game/s15-rotation-v161.ts";
@@ -646,7 +647,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V163_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V164_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -11756,5 +11757,164 @@ test("v163 all seven AI profiles legally activate a Temple with Duelist for actu
       const after=actual.afterActions.board.find(c=>c.instanceId===row.instanceId);
       assert.ok(after&&after.stats>=row.stats+24,actual.profile);
     }
+  }
+});
+
+test("v164 Crafty Cookfire exact ordinary/golden print and isolated active pool",()=>{
+  const d=getMinionDefinition(S15_CRAFTY_COOKFIRE_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.tribe,d.attack,d.health,d.mission],
+    ["BG37_886","BG37_886_G","整蛊灶火",4,"elemental",7,7,{kind:"friendlyKeywordGainsGetMinion",gains:8,definitionId:COOKFIRE_REWARD_ID,count:1,goldenMode:"doubleCount"}]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V163_ROSTER_VERSION),now=createGame(123,undefined,season,S15_V164_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_CRAFTY_COOKFIRE_ID]);
+    assert.equal(now.pool[S15_CRAFTY_COOKFIRE_ID]>0,now.activeTribes.includes("elemental"));
+    restoreSave(old);restoreSave(now);
+    old.pool[S15_CRAFTY_COOKFIRE_ID]=0;assert.equal(normalizePersistedGameState(old),null);
+    delete now.pool[S15_CRAFTY_COOKFIRE_ID];assert.equal(normalizePersistedGameState(now),null);
+  }
+});
+function cookfireFixture(copies=1,progress=0):GameState{
+  let s=eligibleRotationState(S15_CRAFTY_COOKFIRE_ID,S15_V164_ROSTER_VERSION);
+  const p=s.players[0];p.heroPowerId=null;p.trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_CRAFTY_COOKFIRE_ID,copies);s=engineerAdd(s,S15_TEMPLE_KEEPER_ID);
+  s=engineerAdd(s,"BG35_801");s.round=9;
+  const owner=s.players[0],source=owner.board.find(c=>c.definitionId===S15_CRAFTY_COOKFIRE_ID)!;
+  source.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER]=progress;
+  const target=owner.board.find(c=>c.definitionId==="BG35_801")!;
+  for(const [key,marker] of V117_KEYWORDS){target[key]=false;delete target[marker];}
+  return restoreSave(s);
+}
+test("v164 Cookfire gains exactly two native keywords, keeps progress on reload and rejects forged completion",()=>{
+  let s=cookfireFixture();
+  const source=s.players[0].board.find(c=>c.definitionId===S15_CRAFTY_COOKFIRE_ID)!;
+  assert.match(source.description,/还剩8次/);
+  const target=s.players[0].board.find(c=>c.definitionId==="BG35_801")!;
+  const action={type:"ACTIVATE_MINION" as const,sourceInstanceId:templeSource(s).instanceId,targetInstanceId:target.instanceId};
+  const before=JSON.stringify(s),rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const actual=gameTransitionWithBonusKeywordGainDiagnostics(s,action,r=>rows.push(r)).state;
+  assert.deepEqual(actual,gameReducer(s,action));assert.equal(JSON.stringify(s),before);
+  assert.equal(rows.filter(r=>r.origin==="temple").length,2);
+  s=restoreSave(actual);
+  const owned=s.players[0].board.find(c=>c.instanceId===source.instanceId)!;
+  assert.equal(owned.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER],2);assert.match(owned.description,/还剩6次/);
+  assert.equal(gameReducer(s,action),s);
+  for(const [counter,done] of [[8,0],[7,1],[9,1],[-1,0],[2.5,0]]){
+    const invalid=JSON.parse(JSON.stringify(s)) as GameState;
+    const c=invalid.players[0].board.find(c=>c.instanceId===owned.instanceId)!;
+    c.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER]=counter;c.effectCounters!.missionCompleted=done;
+    assert.equal(normalizePersistedGameState(invalid),null);
+  }
+});
+test("v164 Cookfire eighth gain pays one ordinary Surprise or two for Golden, zero pool stock, no repeats",()=>{
+  for(const copies of [1,3]){
+    let s=cookfireFixture(copies,6);
+    const p=s.players[0],target=p.board.find(c=>c.definitionId==="BG35_801")!,source=p.board.find(c=>c.definitionId===S15_CRAFTY_COOKFIRE_ID)!;
+    const poolBefore=s.pool[COOKFIRE_REWARD_ID];
+    assert.equal(source.golden,copies===3);
+    s=templeActivate(s,target.instanceId);
+    const after=s.players[0].board.find(c=>c.instanceId===source.instanceId)!;
+    assert.equal(after.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER],8);
+    assert.equal(after.effectCounters!.missionCompleted,1);assert.match(after.description,/使命已完成/);
+    const rewards=s.players[0].hand.filter(c=>c.definitionId===COOKFIRE_REWARD_ID);
+    assert.equal(rewards.length,copies===3?2:1);
+    assert.ok(rewards.every(c=>c.kind==="minion"&&!c.golden&&c.attack===8&&c.health===8&&c.divineShield&&c.poolCopies===0));
+    assert.equal(new Set(rewards.map(c=>c.instanceId)).size,rewards.length);
+    assert.equal(s.pool[COOKFIRE_REWARD_ID],poolBefore);
+    s=restoreSave(s);
+    s.round++;
+    const t=s.players[0].board.find(c=>c.instanceId===target.instanceId)!;
+    for(const [k,marker] of V117_KEYWORDS){t[k]=false;delete t[marker];}
+    s=templeActivate(s,t.instanceId);
+    assert.equal(s.players[0].hand.filter(c=>c.definitionId===COOKFIRE_REWARD_ID).length,rewards.length);
+  }
+});
+test("v164 Cookfire golden completion respects a one-slot hand, and an ordinary reward completes a real Elemental pair",()=>{
+  let s=cookfireFixture(3,7);
+  const p=s.players[0];for(let i=0;i<9;i++)p.hand.push({...p.board.find(c=>c.definitionId==="BG35_801")!,instanceId:"held-block-"+i,golden:true});
+  const target=p.board.find(c=>c.definitionId==="BG35_801")!;
+  for(const [key,marker] of V117_KEYWORDS){target[key]=key!=="resilient";delete target[marker];}
+  s=templeActivate(s,target.instanceId);
+  assert.equal(s.players[0].hand.length,10);
+  assert.equal(s.players[0].hand.filter(c=>c.definitionId===COOKFIRE_REWARD_ID).length,1);
+  assert.equal(s.players[0].board.find(c=>c.definitionId===S15_CRAFTY_COOKFIRE_ID)?.effectCounters!.missionCompleted,1);
+  // Use two genuine ordinary copies of another Elemental. The reward is
+  // created from zero stock and the native wildcard triple consumes them.
+  s=cookfireFixture(1,7);
+  s=engineerAdd(s,S15_DRIFTAWAY_DJINNI_ID);s=buyCopies(s,S15_DRIFTAWAY_DJINNI_ID);
+  const t=s.players[0].board.find(c=>c.definitionId==="BG35_801")!;
+  for(const [key,marker] of V117_KEYWORDS){t[key]=key!=="resilient";delete t[marker];}
+  s=templeActivate(s,t.instanceId);
+  assert.ok(s.players[0].hand.some(c=>c.definitionId===S15_DRIFTAWAY_DJINNI_ID&&c.kind==="minion"&&c.golden));
+  assert.equal(s.players[0].hand.filter(c=>c.definitionId===COOKFIRE_REWARD_ID).length,0);
+  assert.equal(s.players[0].board.find(c=>c.definitionId===S15_CRAFTY_COOKFIRE_ID)?.effectCounters!.missionCompleted,1);
+  restoreSave(s);
+});
+test("v164 Cookfire true triple retains greatest incomplete mission progress, not completed or sum",()=>{
+  let s=cookfireFixture(1,3);
+  const first=s.players[0].board.find(c=>c.definitionId===S15_CRAFTY_COOKFIRE_ID)!;
+  first.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER]=3;
+  s=engineerAdd(s,S15_CRAFTY_COOKFIRE_ID);
+  const second=s.players[0].board.find(c=>c.definitionId===S15_CRAFTY_COOKFIRE_ID&&c.instanceId!==first.instanceId)!;
+  second.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER]=5;
+  s=buyCopies(s,S15_CRAFTY_COOKFIRE_ID);
+  const golden=s.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===S15_CRAFTY_COOKFIRE_ID)!;
+  assert.ok(golden.kind==="minion"&&golden.golden);
+  assert.equal(golden.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER],5);
+  assert.notEqual(golden.effectCounters!.missionCompleted,1);
+  assert.match(golden.description,/还剩3次/);
+  restoreSave(s);
+});
+
+test("v164 Cookfire George quote remains detached while committed hero action delivers exactly one reward",async()=>{
+  const {getHeroPowerActivationQuote}=await import("../lib/game/engine.ts");
+  let s=cookfireFixture(1,7);
+  const p=s.players[0],target=p.board.find(c=>c.definitionId==="BG35_801")!;
+  p.heroPowerId="hero-power-tb_baconshop_hp_010";p.gold=10;
+  const before=JSON.stringify(s);
+  assert.ok(getHeroPowerActivationQuote(s,p.id,target.instanceId)?.usable);
+  assert.equal(JSON.stringify(s),before);
+  const a={type:"ACTIVATE_HERO_POWER" as const,targetInstanceId:target.instanceId};
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const result=gameTransitionWithBonusKeywordGainDiagnostics(s,a,r=>rows.push(r));
+  assert.ok(result.accepted);assert.deepEqual(result.state,gameReducer(s,a));
+  assert.equal(rows.filter(r=>r.origin==="hero-divine-shield").length,1);
+  assert.equal(result.state.players[0].hand.filter(c=>c.definitionId===COOKFIRE_REWARD_ID).length,1);
+  assert.equal(JSON.stringify(s),before);
+  s=restoreSave(result.state);
+  assert.equal(s.players[0].board.find(c=>c.definitionId===S15_CRAFTY_COOKFIRE_ID)?.effectCounters!.missionCompleted,1);
+});
+test("v164 Cookfire stops a multi-keyword grant when the first reward triples its physical target",()=>{
+  let s=cookfireFixture(1,7);
+  s=engineerAdd(s,S15_DRIFTAWAY_DJINNI_ID);s=buyCopies(s,S15_DRIFTAWAY_DJINNI_ID);
+  const p=s.players[0],target=p.board.find(c=>c.definitionId===S15_DRIFTAWAY_DJINNI_ID)!;
+  for(const [k,marker] of V117_KEYWORDS){target[k]=false;delete target[marker];}
+  const action={type:"ACTIVATE_MINION" as const,sourceInstanceId:templeSource(s).instanceId,targetInstanceId:target.instanceId};
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const result=gameTransitionWithBonusKeywordGainDiagnostics(s,action,r=>rows.push(r));
+  assert.ok(result.accepted);assert.deepEqual(result.state,gameReducer(s,action));
+  assert.equal(rows.filter(r=>r.origin==="temple"&&r.targetId===target.instanceId).length,1);
+  assert.ok(!result.state.players[0].board.some(c=>c.instanceId===target.instanceId));
+  assert.ok(result.state.players[0].hand.some(c=>c.kind==="minion"&&c.definitionId===S15_DRIFTAWAY_DJINNI_ID&&c.golden));
+  restoreSave(result.state);
+});
+test("v164 seven AI profiles legally use Temple to complete a Cookfire and receive a real reward",()=>{
+  for(let seat=1;seat<=7;seat++){
+    let s=cookfireFixture(1,6);
+    s.players[0].gold=0;s.players[0].freeRefreshes=0;
+    s=bankerAllBots(s);
+    if(seat!==1){
+      const previous=s.players[1],actual=s.players[seat];
+      Object.assign(actual,{alive:true,health:40,armor:0,board:previous.board,hand:previous.hand,shop:previous.shop,spellShop:previous.spellShop,
+        additionalSpellShop:previous.additionalSpellShop,gold:0,tavernTier:6,heroPowerId:null,trinketIds:[],freeRefreshes:0});
+      Object.assign(previous,{alive:false,health:0,board:[],hand:[],shop:[],spellShop:null,additionalSpellShop:[]});
+    }
+    const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+    const result=advanceHeadlessGameWithRecruitFlowDiagnostics(s,row=>rows.push(row));
+    assert.deepEqual(result,advanceHeadlessGame(s));
+    const flow=rows.find(r=>r.seat==="player-"+seat)!;
+    assert.ok(flow.activations?.some(r=>r.sourceDefinitionId===S15_TEMPLE_KEEPER_ID&&r.goldCost===0),flow.profile);
+    const own=result.players[seat],cook=own.board.find(c=>c.definitionId===S15_CRAFTY_COOKFIRE_ID);
+    assert.equal(cook?.effectCounters!.missionCompleted,1,flow.profile);
+    assert.ok([...own.board,...own.hand].some(c=>c.definitionId===COOKFIRE_REWARD_ID),flow.profile);
   }
 });
