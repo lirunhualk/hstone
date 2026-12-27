@@ -15386,10 +15386,12 @@ function sellMinion(
   boardIndex: number,
 ): boolean {
   const record=beginGrowthEngineSale(state,player,boardIndex);
+  const slabSale=beginSlabFateSale(state,player,boardIndex);
   const sold = sellMinionTransaction(state, player, boardIndex) !== null;
   if (sold) {
     applyGoldThresholdTrinket(state, player);
     record?.();
+    slabSale?.();
   }
   return sold;
 }
@@ -26750,6 +26752,7 @@ function playAiHand(state: GameState, player: PlayerState, observeSpellcraft?:Ai
       const planned=aiMinionActivationPlan(state,player,true);
       if(planned&&planned.dragons>=2&&planned.score>=8&&activateMinion(state,player,planned.source.instanceId))continue;
     }
+    recordSlabFateHandDecision(state,player,minions,action);
     recordHandCapacityChoice(state,player,action);
     recordAiMinionDecisionDivergence(
       state,
@@ -46119,6 +46122,93 @@ export function advanceHeadlessGameWithBonusKeywordGainDiagnostics(state:GameSta
 }
 
 /** Exact native headless settlement with read-only, same-state Gem receipts. */
+/** Actual purchased-card settlement only; no speculative clone can emit a receipt. */
+export interface AiSlabFateOffer{
+  id:string;definitionId:string;golden:boolean;attack:number;health:number;
+  currency:"gold"|"health"|null;cost:number|null;affordable:boolean;canBuy:boolean;safe:boolean;rawDamage:number;copies:number;
+}
+export interface AiSlabFateSale{
+  sourceId:string;golden:boolean;sourceStats:number;goldBefore:number;goldAfter:number;
+  usable:boolean;affordable:boolean;usedThisTurn:boolean;pendingBefore:number;pendingAfter:number;
+  purchasesBefore:number;afterOffers:AiSlabFateOffer[];boardAfterIds:string[];
+}
+export interface AiSlabFateHandWindow{
+  id:string;golden:boolean;stats:number;healthy:boolean;eligible:boolean;boardSize:number;gold:number;handSize:number;
+  margin:number;native:{kind:string;id:string;soldId:string|null}|null;offers:AiSlabFateOffer[];
+  options:Array<{id:string;gain:number;growthLoss:number;stats:number;golden:boolean;recurring:boolean;special:boolean;refund:number}>;
+}
+type SlabFateZone={board:AiRecruitFlowSnapshot["board"];hand:Array<{id:string;golden:boolean;stats:number}>;shopIds:string[];gold:number;health:number;armor:number};
+export interface AiSlabFateRow{
+  seat:PlayerId;profile:string;round:number;tier:number;
+  before:SlabFateZone;afterActions:SlabFateZone;afterEnd:SlabFateZone;
+  handWindows:AiSlabFateHandWindow[];slabSales:AiSlabFateSale[];
+  purchases:RecruitCardPurchase[];sales:AiRecruitFlowTracker["sales"];
+  activations:AiMinionActivationReceipt[];receipts:AiSlabPurchaseReceipt[];
+}
+const slabFateTrackers=new WeakMap<GameState,{player:PlayerState;handWindows:AiSlabFateHandWindow[];slabSales:AiSlabFateSale[];seen:Set<string>}>();
+function slabFateOffers(state:GameState,player:PlayerState):AiSlabFateOffer[]{
+  return player.shop.map((card,index)=>{
+    const quote=getMinionPurchaseQuote(state,player.id,index);
+    return {id:card.instanceId,definitionId:card.definitionId,golden:card.golden,attack:card.attack,health:card.health,
+      currency:quote?.currency??null,cost:quote?.cost??null,affordable:quote?.affordable??false,canBuy:canAiPurchaseMinion(state,player,index),
+      safe:canAiSafelyPlayMinion(state,player,card),rawDamage:projectedAiMinionPlayDamage(state,player,card).rawDamage,copies:tripleProgressForCandidate(player,card)};
+  });
+}
+function recordSlabFateHandDecision(state:GameState,player:PlayerState,minions:readonly BoardMinionInstance[],action:AiHandMinionAction|null):void{
+  const track=slabFateTrackers.get(state);
+  if(track?.player!==player||state.round<9)return;
+  const held=player.hand.filter((c):c is BoardMinionInstance=>c.kind==="minion"&&c.definitionId===S15_STONE_AGE_SLAB_ID);
+  if(!held.length)return;
+  const eligibleIds=new Set(minions.map(c=>c.instanceId));
+  const margin=usesLateGameAiPolicy(player.id)?0:getAiStrategyProfile(player.id).replacementMargin;
+  const native=action?{kind:action.kind,id:action.source.instanceId,soldId:action.kind==="replace"?player.board[action.boardIndex]?.instanceId??null:null}:null;
+  const offers=slabFateOffers(state,player);
+  for(const c of held){
+    const options=player.board.length===MAX_BOARD_SIZE&&eligibleIds.has(c.instanceId)?aiReplacementOptions(player,c).map(o=>{
+      const source=player.board[o.boardIndex],d=getMinionDefinition(source.definitionId);
+      return {id:source.instanceId,gain:o.gain,growthLoss:o.growthLoss,stats:flowStats(source),golden:source.golden,
+        recurring:flowRecurringSource(source),special:Boolean(d.activate||d.mission||d.deathrattle?.length||d.afterSold?.length||d.sellDiscover||d.aura||d.rally?.length||d.avenge||d.startOfCombat?.length||source.attachments.length),refund:getMinionSellValue(state,player.id,source)};
+    }):[];
+    const row={id:c.instanceId,golden:c.golden,stats:flowStats(c),healthy:player.health+player.armor>=15,eligible:eligibleIds.has(c.instanceId),
+      boardSize:player.board.length,gold:player.gold,handSize:player.hand.length,margin,native,offers,options};
+    const key=JSON.stringify(row);if(!track.seen.has(key)){track.seen.add(key);track.handWindows.push(row);}
+  }
+}
+function beginSlabFateSale(state:GameState,player:PlayerState,index:number):(()=>void)|undefined{
+  const track=slabFateTrackers.get(state),flow=aiRecruitFlowTrackers.get(state),source=player.board[index];
+  if(track?.player!==player||flow?.player!==player||source?.definitionId!==S15_STONE_AGE_SLAB_ID)return;
+  const quote=getMinionActivationQuote(state,player.id,source.instanceId);
+  const base={sourceId:source.instanceId,golden:source.golden,sourceStats:flowStats(source),goldBefore:player.gold,
+    usable:quote?.usable??false,affordable:quote?.affordable??false,usedThisTurn:quote?.usedThisTurn??false,
+    pendingBefore:player.slabPurchaseBuffs?.multipliers.length??0,purchasesBefore:flow.freshPurchases.length};
+  return ()=>track.slabSales.push({...base,goldAfter:player.gold,pendingAfter:player.slabPurchaseBuffs?.multipliers.length??0,
+    afterOffers:slabFateOffers(state,player),boardAfterIds:player.board.map(c=>c.instanceId)});
+}
+function slabFateZone(player:PlayerState):SlabFateZone{
+  return {board:flowSnapshot(player).board,hand:player.hand.filter((c):c is BoardMinionInstance=>c.kind==="minion"&&c.definitionId===S15_STONE_AGE_SLAB_ID)
+    .map(c=>({id:c.instanceId,golden:c.golden,stats:flowStats(c)})),shopIds:player.shop.map(c=>c.instanceId),gold:player.gold,health:player.health,armor:player.armor};
+}
+/** Observational native sale and hand-action boundaries. No alternative
+ * state, hidden information, or feedback into the live strategy. */
+export function advanceHeadlessGameWithSlabFateDiagnostics(state:GameState,observe:(row:AiSlabFateRow)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);const receipts:AiSlabPurchaseReceipt[]=[];
+  slabPurchaseObservers.set(next,r=>receipts.push(r));
+  try{
+    if(next.phase==="recruit")endTurn(next,(current,player)=>{
+      if(player.id==="player-0"||current.round<9){runAiRecruit(current,player);finishPlayerRecruit(current,player);return;}
+      const flow:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[]};
+      const handWindows:AiSlabFateHandWindow[]=[],slabSales:AiSlabFateSale[]=[],before=slabFateZone(player);
+      aiRecruitFlowTrackers.set(current,flow);slabFateTrackers.set(current,{player,handWindows,slabSales,seen:new Set()});
+      try{runAiRecruit(current,player);const afterActions=slabFateZone(player);finishPlayerRecruit(current,player);
+        observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,tier:player.tavernTier,
+          before,afterActions,afterEnd:slabFateZone(player),handWindows,slabSales,
+          purchases:flow.freshPurchases.map(p=>({...p})),sales:flow.sales.map(s=>({...s})),
+          activations:flow.activations??[],receipts:receipts.filter(r=>r.seat===player.id&&r.round===current.round)});
+      }finally{aiRecruitFlowTrackers.delete(current);slabFateTrackers.delete(current);}
+    });else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");return next;
+  }finally{slabPurchaseObservers.delete(next);}
+}
 /** Actual purchased-card settlement only; no speculative clone can emit a receipt. */
 export function advanceHeadlessGameWithSlabDiagnostics(state:GameState,observe:(row:AiSlabPurchaseReceipt)=>void):GameState{
   assertHeadlessInvariant(state,"input");const next=cloneState(state);

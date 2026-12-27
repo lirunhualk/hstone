@@ -1,0 +1,29 @@
+{
+  "protocol": "v167-slab-fate-v1",
+  "baselineCommit": "bb5824f3acd4e4b7d38c901cb86c01317a402690",
+  "spec": {
+    "blockStart": 103190001,
+    "blockSize": 2000,
+    "salt": "r183-v167-slab-fate-v1",
+    "candidateCount": 2000
+  },
+  "maxPhases": 80,
+  "manifestSha256": "807c44a2330ce40be7a541b61c4315b005cd1ba72191e9efa2da72585e85be3e",
+  "poolHash": "10bd87db1baf168b2abd6bcbaedc048062149cfd4203bec86adb0fd78780db98",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "6ea5d4d37929f0469de90a98fd863e76c78409cabd61074b0070b14299526dba",
+    "lib/game/content.ts": "a207a913fbd6ba14936b8ce39ccadb5376a776da8786da807aec327ecd12ce94",
+    "lib/game/ai-composition.ts": "859fb07adf7bd5c281fa8ef4a6ade2e87b01cf5b631eedb14f07c21ba9175611",
+    "lib/game/s15-rotation-v167.ts": "a7d649350442a13ce6a6f42f977e6436d3b80642fe160fdba14de02f6b0c3c56",
+    "scripts/diagnose-ai-slab-fate-v1.ts": "6020fd10dfa3264f6892b4b898016a2f8c3088a2d8ca2209d5f0a7effbec5259",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "64f846effb60c94df71d00fbfa7d52dbd74731cfa4463adf9f1195ee4e17c2b9",
+    "lib/game/content.ts": "a207a913fbd6ba14936b8ce39ccadb5376a776da8786da807aec327ecd12ce94",
+    "lib/game/ai-composition.ts": "859fb07adf7bd5c281fa8ef4a6ade2e87b01cf5b631eedb14f07c21ba9175611",
+    "lib/game/s15-rotation-v167.ts": "a7d649350442a13ce6a6f42f977e6436d3b80642fe160fdba14de02f6b0c3c56",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  },
+  "scope": "24 unconditional hashed games then 24 Norgannon+Elemental initial-only games, no outcome conditioning. Formal 7 R9+ native actual hand/sale decisions; exact parent per-phase state. Strict sale is unarmed legal free source actually sold before same visible affordable ordinary safe minion bought and retained in actual combat without Slab receipt. Held screen is observational only, not alternative payoff. At least 12 independent games/4 formal profiles for either candidate. No treatment or policy change."
+}

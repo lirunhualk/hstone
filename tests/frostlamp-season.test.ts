@@ -12230,3 +12230,56 @@ test("v167 separate activations settle sequentially before true triple, with cur
   assert.deepEqual([bought.attack,bought.health],[((a+32)*2+32)*3+a,((h+33)*2+33)*3+h]);
   assert.equal(s.players[0].slabPurchaseBuffs,undefined);restoreSave(s);
 });
+
+test("v167 Slab fate observer captures the actual sale before an affordable physical purchase, without altering native decisions",async()=>{
+  const {advanceHeadlessGameWithSlabFateDiagnostics}=await import("../lib/game/engine.ts");
+  let s=slab167Fixture();
+  for(const id of ["BG35_814","BGS_119","BG21_015","BG24_500","BG24_707","BG25_039"]){
+    s=engineerAdd(s,id);
+  }
+  const h=s.players[0];assert.equal(h.board.length,7);
+  const source=h.board.find(c=>c.definitionId===SLAB167)!;
+  for(const card of h.board)if(card!==source){card.attack=100;card.health=100;}
+  s=buyCopies(s,"BG35_801");
+  const held=s.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId==="BG35_801");assert.ok(held?.kind==="minion");
+  held.attack=300;held.health=300;
+  s=refreshOnly(s,"BG31_816",1,6);const a=s.players[0],b=s.players[1],offer=a.shop[0];assert.ok(offer);
+  offer.attack=400;offer.health=400;s.round=12;
+  Object.assign(b,{board:a.board,hand:[held],shop:[offer],gold:3,tavernTier:6,heroPowerId:null,trinketIds:[],spellShop:null,additionalSpellShop:[],freeRefreshes:0});
+  Object.assign(a,{board:[],hand:[],shop:[],gold:0,spellShop:null,additionalSpellShop:[],freeRefreshes:0});
+  for(const other of s.players)if(other!==a&&other!==b)Object.assign(other,{alive:false,health:0,board:[],hand:[],shop:[],gold:0});
+  for(const player of s.players)player.isHuman=false;
+  const rows:import("../lib/game/engine.ts").AiSlabFateRow[]=[];
+  const observed=advanceHeadlessGameWithSlabFateDiagnostics(s,row=>rows.push(row));
+  assert.deepEqual(observed,advanceHeadlessGame(s));
+  const row=rows.find(r=>r.seat===b.id)!;assert.ok(row);
+  const sale=row.slabSales.find(x=>x.sourceId===source.instanceId);assert.ok(sale);
+  assert.equal(sale.usable,true);assert.equal(sale.usedThisTurn,false);assert.equal(sale.pendingBefore,0);
+  assert.ok(sale.afterOffers.some(o=>o.id===offer.instanceId&&o.canBuy&&o.safe));
+  const later=row.purchases.slice(sale.purchasesBefore).find(p=>p.kind==="minion");assert.equal(later?.instanceId,offer.instanceId);
+  assert.equal(row.receipts.length,0);assert.ok(row.afterEnd.board.some(c=>c.instanceId===offer.instanceId));
+  const battle=observed.lastRoundBattles.find(i=>i.round===row.round&&(i.playerAId===row.seat||(!i.isGhost&&i.playerBId===row.seat)));
+  assert.ok(battle);const {summarizeSlabFate}=await import("../scripts/diagnose-ai-slab-fate-v1.ts");
+  const report=summarizeSlabFate([{seed:1,stratum:"unconditional",event:null,elemental:true,steps:1,allRows:1,sha256:"controlled",rows:[{...row,battle:true,ghost:battle.isGhost,battleIds:battle.initialBoards[row.seat].map(c=>c.instanceId)}]}]);
+  assert.equal(report.strictSale,1);assert.equal(report.saleGate,false);
+  const mutated=advanceHeadlessGameWithSlabFateDiagnostics(s,r=>{r.slabSales.length=0;r.afterEnd.board.length=0;});
+  assert.deepEqual(mutated,observed);
+});
+test("v167 Slab fate observer keeps actual blocked full-board held choices separate from sale receipts",async()=>{
+  const {advanceHeadlessGameWithSlabFateDiagnostics}=await import("../lib/game/engine.ts");
+  let s=slab167Fixture();
+  const p=s.players[0],slab=p.board.shift()!;p.hand.push(slab);
+  for(const id of ["BG35_814","BGS_119","BG21_015","BG24_500","BG24_707","BG25_039","BG35_801"])s=engineerAdd(s,id);
+  const a=s.players[0];assert.equal(a.board.length,7);assert.ok(a.hand.some(c=>c.instanceId===slab.instanceId));
+  for(const card of a.board){card.attack=200;card.health=200;}
+  s=refreshOnly(s,"BG31_816",1,6);const human=s.players[0],b=s.players[1];s.round=12;
+  Object.assign(b,{board:human.board,hand:[slab],shop:human.shop,gold:3,tavernTier:6,heroPowerId:null,trinketIds:[],spellShop:null,additionalSpellShop:[],freeRefreshes:0});
+  Object.assign(human,{board:[],hand:[],shop:[],gold:0,spellShop:null,additionalSpellShop:[],freeRefreshes:0});
+  for(const other of s.players)if(other!==human&&other!==b)Object.assign(other,{alive:false,health:0,board:[],hand:[],shop:[],gold:0});
+  for(const player of s.players)player.isHuman=false;
+  const rows:import("../lib/game/engine.ts").AiSlabFateRow[]=[];
+  const observed=advanceHeadlessGameWithSlabFateDiagnostics(s,r=>rows.push(r));assert.deepEqual(observed,advanceHeadlessGame(s));
+  const row=rows.find(r=>r.seat===b.id)!;assert.ok(row);
+  assert.ok(row.handWindows.some(w=>w.id===slab.instanceId&&w.eligible&&w.boardSize===7&&w.native===null&&w.options.length>0&&w.options.every(o=>o.gain<w.margin)));
+  assert.ok(row.afterEnd.hand.some(c=>c.id===slab.instanceId));assert.equal(row.slabSales.length,0);
+});

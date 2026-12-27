@@ -3222,6 +3222,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103183008,
       retirementReason: "frozen-v166-parent-compatibility-for-v167",
     }),
+    Object.freeze({
+      id: "frostlamp-v167-103190001-slab-fate",
+      disposition: "consumed",
+      startSeed: 103190001,
+      endSeed: 103192000,
+      retirementReason: "fixed-initial-only-slab-sale-before-buy-and-held-fate-observational-audit",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
