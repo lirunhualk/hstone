@@ -1,0 +1,970 @@
+[
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "touch": false,
+    "losing": false,
+    "reportRemainedOpen": true,
+    "result": {
+      "battle-result-step-back": {
+        "x": 683,
+        "y": 449,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 777,
+        "y": 449,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 871,
+        "y": 449,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {
+      "battle-replay-restart": {
+        "x": 694,
+        "y": 449,
+        "width": 44,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-replay-restart",
+        "sideRail": false
+      },
+      "battle-step-back": {
+        "x": 743,
+        "y": 449,
+        "width": 44,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-step-back",
+        "sideRail": false
+      },
+      "battle-play-pause": {
+        "x": 792,
+        "y": 449,
+        "width": 58,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-play-pause",
+        "sideRail": false
+      },
+      "battle-step-forward": {
+        "x": 855,
+        "y": 449,
+        "width": 44,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-step-forward",
+        "sideRail": false
+      },
+      "skip-battle-animation": {
+        "x": 904,
+        "y": 449,
+        "width": 84,
+        "height": 44,
+        "hit": true,
+        "owner": "skip-battle-animation",
+        "sideRail": false
+      },
+      "battle-playback-scrubber": {
+        "x": 196,
+        "y": 455,
+        "width": 486,
+        "height": 36,
+        "hit": true,
+        "owner": "battle-playback-scrubber",
+        "sideRail": false
+      }
+    },
+    "reportLeft": 1060,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1281,
+      800
+    ],
+    "touch": false,
+    "losing": false,
+    "reportRemainedOpen": true,
+    "result": {
+      "battle-result-step-back": {
+        "x": 641,
+        "y": 420,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 735,
+        "y": 420,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 829,
+        "y": 420,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {
+      "battle-replay-restart": {
+        "x": 656,
+        "y": 422,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-replay-restart",
+        "sideRail": false
+      },
+      "battle-step-back": {
+        "x": 705,
+        "y": 422,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-back",
+        "sideRail": false
+      },
+      "battle-play-pause": {
+        "x": 754,
+        "y": 422,
+        "width": 58,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-play-pause",
+        "sideRail": false
+      },
+      "battle-step-forward": {
+        "x": 817,
+        "y": 422,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-forward",
+        "sideRail": false
+      },
+      "skip-battle-animation": {
+        "x": 866,
+        "y": 422,
+        "width": 80,
+        "height": 40,
+        "hit": true,
+        "owner": "skip-battle-animation",
+        "sideRail": false
+      },
+      "battle-playback-scrubber": {
+        "x": 154,
+        "y": 426,
+        "width": 494,
+        "height": 36,
+        "hit": true,
+        "owner": "battle-playback-scrubber",
+        "sideRail": false
+      }
+    },
+    "reportLeft": 973,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1280,
+      800
+    ],
+    "touch": false,
+    "losing": false,
+    "reportRemainedOpen": true,
+    "result": {
+      "battle-result-step-back": {
+        "x": 560,
+        "y": 420,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 654,
+        "y": 420,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 748,
+        "y": 420,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {
+      "battle-replay-restart": {
+        "x": 324,
+        "y": 460,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-replay-restart",
+        "sideRail": false
+      },
+      "battle-step-back": {
+        "x": 373,
+        "y": 460,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-back",
+        "sideRail": false
+      },
+      "battle-play-pause": {
+        "x": 422,
+        "y": 460,
+        "width": 58,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-play-pause",
+        "sideRail": false
+      },
+      "battle-step-forward": {
+        "x": 485,
+        "y": 460,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-forward",
+        "sideRail": false
+      },
+      "skip-battle-animation": {
+        "x": 534,
+        "y": 460,
+        "width": 80,
+        "height": 40,
+        "hit": true,
+        "owner": "skip-battle-animation",
+        "sideRail": false
+      },
+      "battle-playback-scrubber": {
+        "x": 73,
+        "y": 402,
+        "width": 792,
+        "height": 36,
+        "hit": true,
+        "owner": "battle-playback-scrubber",
+        "sideRail": false
+      }
+    },
+    "reportLeft": 972,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1100,
+      768
+    ],
+    "touch": false,
+    "losing": false,
+    "reportRemainedOpen": true,
+    "result": {
+      "battle-result-step-back": {
+        "x": 456,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 550,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 644,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {
+      "battle-replay-restart": {
+        "x": 243,
+        "y": 444,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-replay-restart",
+        "sideRail": false
+      },
+      "battle-step-back": {
+        "x": 292,
+        "y": 444,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-back",
+        "sideRail": false
+      },
+      "battle-play-pause": {
+        "x": 341,
+        "y": 444,
+        "width": 58,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-play-pause",
+        "sideRail": false
+      },
+      "battle-step-forward": {
+        "x": 404,
+        "y": 444,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-forward",
+        "sideRail": false
+      },
+      "skip-battle-animation": {
+        "x": 453,
+        "y": 444,
+        "width": 80,
+        "height": 40,
+        "hit": true,
+        "owner": "skip-battle-animation",
+        "sideRail": false
+      },
+      "battle-playback-scrubber": {
+        "x": 45,
+        "y": 386,
+        "width": 686,
+        "height": 36,
+        "hit": true,
+        "owner": "battle-playback-scrubber",
+        "sideRail": false
+      }
+    },
+    "reportLeft": 792,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "touch": false,
+    "losing": false,
+    "reportRemainedOpen": true,
+    "result": {
+      "battle-result-step-back": {
+        "x": 380,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 474,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 568,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {
+      "battle-replay-restart": {
+        "x": 205,
+        "y": 444,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-replay-restart",
+        "sideRail": false
+      },
+      "battle-step-back": {
+        "x": 254,
+        "y": 444,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-back",
+        "sideRail": false
+      },
+      "battle-play-pause": {
+        "x": 303,
+        "y": 444,
+        "width": 58,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-play-pause",
+        "sideRail": false
+      },
+      "battle-step-forward": {
+        "x": 366,
+        "y": 444,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-forward",
+        "sideRail": false
+      },
+      "skip-battle-animation": {
+        "x": 415,
+        "y": 444,
+        "width": 80,
+        "height": 40,
+        "hit": true,
+        "owner": "skip-battle-animation",
+        "sideRail": false
+      },
+      "battle-playback-scrubber": {
+        "x": 45,
+        "y": 386,
+        "width": 610,
+        "height": 36,
+        "hit": true,
+        "owner": "battle-playback-scrubber",
+        "sideRail": false
+      }
+    },
+    "reportLeft": 716,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      901,
+      700
+    ],
+    "touch": false,
+    "losing": false,
+    "reportRemainedOpen": true,
+    "result": {
+      "battle-result-step-back": {
+        "x": 257,
+        "y": 370,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 351,
+        "y": 370,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 445,
+        "y": 370,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {
+      "battle-replay-restart": {
+        "x": 144,
+        "y": 410,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-replay-restart",
+        "sideRail": false
+      },
+      "battle-step-back": {
+        "x": 193,
+        "y": 410,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-back",
+        "sideRail": false
+      },
+      "battle-play-pause": {
+        "x": 242,
+        "y": 410,
+        "width": 58,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-play-pause",
+        "sideRail": false
+      },
+      "battle-step-forward": {
+        "x": 305,
+        "y": 410,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-forward",
+        "sideRail": false
+      },
+      "skip-battle-animation": {
+        "x": 354,
+        "y": 410,
+        "width": 80,
+        "height": 40,
+        "hit": true,
+        "owner": "skip-battle-animation",
+        "sideRail": false
+      },
+      "battle-playback-scrubber": {
+        "x": 45,
+        "y": 352,
+        "width": 487,
+        "height": 36,
+        "hit": true,
+        "owner": "battle-playback-scrubber",
+        "sideRail": false
+      }
+    },
+    "reportLeft": 593,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      900,
+      768
+    ],
+    "touch": false,
+    "losing": false,
+    "reportRemainedOpen": false,
+    "result": {
+      "battle-result-step-back": {
+        "x": 431,
+        "y": 421,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 525,
+        "y": 421,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 619,
+        "y": 421,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {
+      "battle-replay-restart": {
+        "x": 263,
+        "y": 444,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-replay-restart",
+        "sideRail": false
+      },
+      "battle-step-back": {
+        "x": 312,
+        "y": 444,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-back",
+        "sideRail": false
+      },
+      "battle-play-pause": {
+        "x": 361,
+        "y": 444,
+        "width": 58,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-play-pause",
+        "sideRail": false
+      },
+      "battle-step-forward": {
+        "x": 424,
+        "y": 444,
+        "width": 44,
+        "height": 40,
+        "hit": true,
+        "owner": "battle-step-forward",
+        "sideRail": false
+      },
+      "skip-battle-animation": {
+        "x": 473,
+        "y": 444,
+        "width": 80,
+        "height": 40,
+        "hit": true,
+        "owner": "skip-battle-animation",
+        "sideRail": false
+      },
+      "battle-playback-scrubber": {
+        "x": 189,
+        "y": 386,
+        "width": 438,
+        "height": 36,
+        "hit": true,
+        "owner": "battle-playback-scrubber",
+        "sideRail": false
+      }
+    },
+    "reportLeft": null,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "losing": false,
+    "reportRemainedOpen": false,
+    "result": {
+      "battle-result-step-back": {
+        "x": 79,
+        "y": 390,
+        "width": 88,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 173,
+        "y": 390,
+        "width": 88,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 267,
+        "y": 390,
+        "width": 88,
+        "height": 48,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {
+      "battle-replay-restart": {
+        "x": 52,
+        "y": 417,
+        "width": 44,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-replay-restart",
+        "sideRail": false
+      },
+      "battle-step-back": {
+        "x": 101,
+        "y": 417,
+        "width": 44,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-step-back",
+        "sideRail": false
+      },
+      "battle-play-pause": {
+        "x": 150,
+        "y": 417,
+        "width": 58,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-play-pause",
+        "sideRail": false
+      },
+      "battle-step-forward": {
+        "x": 213,
+        "y": 417,
+        "width": 44,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-step-forward",
+        "sideRail": false
+      },
+      "skip-battle-animation": {
+        "x": 262,
+        "y": 417,
+        "width": 76,
+        "height": 48,
+        "hit": true,
+        "owner": "skip-battle-animation",
+        "sideRail": false
+      },
+      "battle-playback-scrubber": {
+        "x": 35,
+        "y": 347,
+        "width": 320,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-playback-scrubber",
+        "sideRail": false
+      }
+    },
+    "reportLeft": null,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      360,
+      740
+    ],
+    "touch": true,
+    "losing": false,
+    "reportRemainedOpen": false,
+    "result": {
+      "battle-result-step-back": {
+        "x": 51,
+        "y": 369,
+        "width": 88,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 145,
+        "y": 369,
+        "width": 88,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 239,
+        "y": 369,
+        "width": 88,
+        "height": 48,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {
+      "battle-replay-restart": {
+        "x": 37,
+        "y": 396,
+        "width": 44,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-replay-restart",
+        "sideRail": false
+      },
+      "battle-step-back": {
+        "x": 86,
+        "y": 396,
+        "width": 44,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-step-back",
+        "sideRail": false
+      },
+      "battle-play-pause": {
+        "x": 135,
+        "y": 396,
+        "width": 58,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-play-pause",
+        "sideRail": false
+      },
+      "battle-step-forward": {
+        "x": 198,
+        "y": 396,
+        "width": 44,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-step-forward",
+        "sideRail": false
+      },
+      "skip-battle-animation": {
+        "x": 247,
+        "y": 396,
+        "width": 76,
+        "height": 48,
+        "hit": true,
+        "owner": "skip-battle-animation",
+        "sideRail": false
+      },
+      "battle-playback-scrubber": {
+        "x": 33,
+        "y": 327,
+        "width": 294,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-playback-scrubber",
+        "sideRail": false
+      }
+    },
+    "reportLeft": null,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "touch": false,
+    "losing": true,
+    "reportRemainedOpen": true,
+    "result": {
+      "battle-result-step-back": {
+        "x": 350,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 444,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 538,
+        "y": 404,
+        "width": 118,
+        "height": 44,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {},
+    "reportLeft": 716,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "losing": true,
+    "reportRemainedOpen": false,
+    "result": {
+      "battle-result-step-back": {
+        "x": 49,
+        "y": 390,
+        "width": 88,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 143,
+        "y": 390,
+        "width": 88,
+        "height": 48,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 237,
+        "y": 390,
+        "width": 118,
+        "height": 48,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "playback": {},
+    "reportLeft": null,
+    "actualPointerContinue": true,
+    "fullStateParity": true,
+    "pageErrors": []
+  }
+]

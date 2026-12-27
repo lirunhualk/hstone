@@ -13687,3 +13687,39 @@ button.battle-log-event[aria-current="step"] {
     min-width: 0;
   }
 }
+
+/* The battle report is an absolute drawer: on narrow desktop layouts its
+   300px width extends left of the standings rail. Center combat controls in
+   the uncovered part of the board instead of raising them over the report.
+   Keep cards, normal recruitment, battle-log interaction and wide layouts
+   unchanged. Compact touch layouts retain their explicit close control. */
+@media (min-width: 901px) and (max-width: 1280px) {
+  .game-shell[data-phase="combat"]:has(.info-panel[data-open="true"]) {
+    --combat-report-overlap-reserve: 160px;
+  }
+
+  .game-shell[data-phase="combat"]:has(.info-panel[data-open="true"]) .combat-banner,
+  .game-shell[data-phase="combat"]:has(.info-panel[data-open="true"]) .combat-playback {
+    left: calc((100% - var(--combat-report-overlap-reserve)) / 2);
+  }
+
+  .game-shell[data-phase="combat"]:has(.info-panel[data-open="true"]) .combat-banner {
+    width: min(760px, calc(100% - var(--combat-report-overlap-reserve) - 24px));
+  }
+
+  .game-shell[data-phase="combat"]:has(.info-panel[data-open="true"]) .combat-playback {
+    width: min(820px, calc(100% - var(--combat-report-overlap-reserve) - 24px));
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+
+  .game-shell[data-phase="combat"]:has(.info-panel[data-open="true"]) .combat-playback-controls {
+    justify-content: center;
+  }
+
+  .game-shell[data-phase="combat"] .mobile-info-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

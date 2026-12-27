@@ -1,0 +1,76 @@
+[
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "result": {
+      "battle-result-step-back": {
+        "x": 521,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 615,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 709,
+        "y": 404,
+        "width": 88,
+        "height": 44,
+        "hit": false,
+        "owner": "battle-log-event-7",
+        "sideRail": true
+      }
+    },
+    "baseline": true,
+    "obstructed": true
+  },
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "result": {
+      "battle-result-step-back": {
+        "x": 683,
+        "y": 449,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-step-back",
+        "sideRail": false
+      },
+      "battle-result-replay": {
+        "x": 777,
+        "y": 449,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "battle-result-replay",
+        "sideRail": false
+      },
+      "continue-after-combat": {
+        "x": 871,
+        "y": 449,
+        "width": 88,
+        "height": 44,
+        "hit": true,
+        "owner": "continue-after-combat",
+        "sideRail": false
+      }
+    },
+    "baseline": true,
+    "obstructed": false
+  }
+]
