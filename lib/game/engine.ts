@@ -1,3 +1,4 @@
+import {hasV162Rules,S15_DRIFTAWAY_DJINNI_ID} from "./s15-rotation-v162.ts";
 import {hasV161Rules,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
 import {addWinnersBread,pendingWinnersBread,takeWinnersBread,winnersBreadRound} from "./winners-bread.ts";
 import {hasV159Rules,S15_CORRUPTED_COIN_ID} from "./s15-rotation-v159.ts";
@@ -12124,7 +12125,9 @@ function aiTempleKeywordValue(player:PlayerState,target:BoardMinionInstance,coun
   const values={divineShield:body+2,reborn:Math.min(5,body+1),resilient:body,
     windfury:Math.min(8,4*target.attack/Math.max(1,averageStats/2)),venomous:4,
     taunt:target.health>=averageStats/2?1:-2};
-  return Math.min(count,missing.length)*missing.reduce((sum,k)=>sum+values[k],0)/missing.length;
+  const growerValue=player.board.filter(c=>c.health>0&&c.definitionId===S15_DRIFTAWAY_DJINNI_ID)
+    .reduce((sum,c)=>sum+7*(c.golden?2:1),0);
+  return Math.min(count,missing.length)*(missing.reduce((sum,k)=>sum+values[k],0)/missing.length+Math.min(14,growerValue));
 }
 
 /** Conservative visible, payable plan: one minion and one spell at most,
@@ -19791,6 +19794,7 @@ function applyTavernSpellEffect(
           target,
           stolenAttack,
         );
+        const pendingShield = hasV162Rules(state.contentVersion) && pendingConditionalShieldThreshold(target);
         target.attack += stolenAttack;
         target.health += stolenHealth + triggeredHealth;
         observeRecruitFriendlyAttackGain(player, target, stolenAttack);
@@ -19801,6 +19805,7 @@ function applyTavernSpellEffect(
         );
         target.bloodGemAttack += stolenAttack;
         target.bloodGemHealth += stolenHealth;
+        if(pendingShield && stolenAttack>0)reconcileRecruitBonusKeywordThreshold(player,target,true);
       }
       break;
     }
@@ -21150,6 +21155,11 @@ function baseMinionScore(
     score+=Math.max(0,Math.min(12,best)-2);
   }
 
+  if(purpose==="card"&&minion.definitionId===S15_DRIFTAWAY_DJINNI_ID&&player.tavernTier<4){
+    const sources=player.board.filter(c=>c.health>0&&getMinionDefinition(c.definitionId).endOfTurn?.kind==="gainRandomBonusKeywords"&&
+      S15_RANDOM_BONUS_KEYWORDS.some(k=>!c[k]));
+    score+=Math.min(7,sources.length*3.5)*(minion.golden?2:1);
+  }
   if(purpose==="card"&&minion.definitionId===S15_TEMPLE_KEEPER_ID){
     score+=Math.min(9,Math.max(0,...player.board.filter(c=>c.instanceId!==minion.instanceId).map(c=>aiTempleKeywordValue(player,c,minion.golden?4:2))));
   }

@@ -1,0 +1,33 @@
+{
+  "protocol": "R173 v162 fixed card rule smoke, not strength evidence",
+  "baselineCommit": "454b0f9eacb10177414c4d320868d74930fd39b3",
+  "range": {
+    "startSeed": 103080001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103081001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "poolHash": "3d40c4d3b0b862f4f47b27fa760cabda41c53c6a1533ff879af82a72856c6b95",
+  "baselinePoolHash": "b525e79a26891a61d8c0fd1c665dd8652d0d8e97461442c7518c600fb851c4f3",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "ef2ca889453c7559005c074be2009bd99aa6ff42d7c9c2f52c991373fa4501a0",
+    "lib/game/engine.ts": "2d84b2be61d7470635ec9f7778d8c6c03a9c7beaa092b31e5ac5cc2aeaae3f60",
+    "lib/game/ai-composition.ts": "27b562072560c41f7e37f9668ef939b170058a384334cbd085f825c223c3cb1e",
+    "lib/game/s15-rotation-v161.ts": "625028e8b6c24fc37e9cc3b913b274a129179f7ddfe9b6ff54725b89733da4ad",
+    "lib/game/s15-rotation-v162.ts": "d42886b26d2523382b5401b78db8f243371209e285c34c52654a562d50f8d15b",
+    "scripts/smoke-s15-v162.ts": "f5269dd4b30aae0746eebf03a6a579e0b41f767772254b04e7febdfb2603f83e",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "lib/game/save.ts": "94953569b12053b69716ad70a638ea2a6eb30ffe0491a6fa98ac388c6de63806"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "f4d04b01a55ccb05c7bb4c2dbf044fbf299910922647c990ae0d1dad80ba9561",
+    "lib/game/engine.ts": "c5dd24ec1d0ca969157f3b379d3358d0ef7d6e1373a57114dfbf7b7b5698a397",
+    "lib/game/ai-composition.ts": "24df1dfaf7c8ab3b84d6333b6dd394966c411c376b6156840b5a2c738a1a6b93",
+    "lib/game/s15-rotation-v161.ts": "270b31f9013b0436eeb6f779b8962f34456a34bc367dae3770411bdc388c40a3",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "lib/game/save.ts": "94953569b12053b69716ad70a638ea2a6eb30ffe0491a6fa98ac388c6de63806"
+  }
+}

@@ -1,3 +1,4 @@
+import {S15_V162_ROSTER_VERSION,S15_DRIFTAWAY_DJINNI_ID} from "../lib/game/s15-rotation-v162.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -554,8 +555,9 @@ function stage4Combat(
   humanBoard:BoardMinionInstance[],
   enemyBoard:BoardMinionInstance[],
   configure?:(state:GameState,human:PlayerState,enemy:PlayerState)=>void,
+  version:import("../lib/game/content.ts").PlayableRosterVersion="battlegrounds-36.0.3-247416-s15-mix-v146",
 ){
-  const state=createGame(seed,undefined,undefined,"battlegrounds-36.0.3-247416-s15-mix-v146");
+  const state=createGame(seed,undefined,undefined,version);
   state.lobbySystemsEnabled=false;state.systemEventId=null;state.round=10;
   const human=humanPlayer(state),enemy=keepOnlyOneOpponent(state);
   for(const p of state.players){p.heroPowerId=null;p.trinketIds=[];p.freeRefreshes=0;}
@@ -781,5 +783,23 @@ test("native golden combat keyword growth preserves two separate downstream Atta
   }finally{
     if(prior)def.afterFriendlyGainsBonusKeyword=prior;else delete def.afterFriendlyGainsBonusKeyword;
     if(priorListener)listenerDef.afterFriendlyGainsAttack=priorListener;else delete listenerDef.afterFriendlyGainsAttack;
+  }
+});
+
+
+test("v162 printed Djinni normal/golden combat growth follows a Dragon shield, with temporary stats and no enemy growth",()=>{
+  for(const golden of [false,true]){
+    const grower=(golden?goldenMinion:definitionMinion)(S15_DRIFTAWAY_DJINNI_ID,"real-djinni",{health:200});
+    const bird=definitionMinion("s15-BG26_805","real-djinni-bird");
+    const dragon=stage4Survivor("real-djinni-dragon",5);
+    const foe=definitionMinion(S15_DRIFTAWAY_DJINNI_ID,"enemy-djinni",{health:1000,taunt:true});
+    const {battle,rows,state,humanId}=stage4Combat(0xfa101,[bird,dragon,grower],[foe],undefined,S15_V162_ROSTER_VERSION);
+    assert.equal(rows.filter(r=>r.origin==="combat-wide-attack-threshold"&&r.targetId===dragon.instanceId).length,1);
+    const growth=battle.events.filter(e=>e.message.includes(growthMessage));
+    assert.deepEqual(growth.map(e=>[e.actorPlayerId,e.targetInstanceId,e.attackDelta,e.healthDelta,e.retained]),
+      Array.from({length:golden?2:1},()=>[humanId,grower.instanceId,3,4,false]));
+    const cause=battle.events.find(e=>e.targetInstanceId===dragon.instanceId&&e.minion?.divineShield);
+    assert.ok(cause&&growth[0].index>cause.index);
+    assert.equal(humanPlayer(state).board.find(c=>c.instanceId===grower.instanceId)?.attack,grower.attack);
   }
 });

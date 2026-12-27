@@ -1,0 +1,164 @@
+{
+  "build": 260747,
+  "patch": "37.2.2",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": {
+        "BG37_887": {
+          "id": "BG37_887",
+          "dbfId": 135874,
+          "name": "Driftaway Djinni",
+          "text": "Whenever a friendly minion gains a <b>Bonus Keyword</b>, gain +3/+4.",
+          "attack": 6,
+          "health": 5,
+          "techLevel": 3,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 135875
+        },
+        "BG37_887_G": {
+          "id": "BG37_887_G",
+          "dbfId": 135875,
+          "name": "Driftaway Djinni",
+          "text": "Whenever a friendly minion gains a <b>Bonus Keyword</b>, gain +3/+4 twice.",
+          "attack": 12,
+          "health": 10,
+          "techLevel": 3,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsNormalDbfId": 135874
+        }
+      }
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": {
+        "BG37_887": {
+          "id": "BG37_887",
+          "dbfId": 135874,
+          "name": "飘荡灯神",
+          "text": "每当一个友方随从获得一个<b>额外关键词</b>，获得+3/+4。",
+          "attack": 6,
+          "health": 5,
+          "techLevel": 3,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 135875
+        },
+        "BG37_887_G": {
+          "id": "BG37_887_G",
+          "dbfId": 135875,
+          "name": "飘荡灯神",
+          "text": "每当一个友方随从获得一个<b>额外关键词</b>，获得+3/+4，触发两次。",
+          "attack": 12,
+          "health": 10,
+          "techLevel": 3,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsNormalDbfId": 135874
+        }
+      }
+    }
+  },
+  "xml": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "cards": {
+      "BG37_887": {
+        "dbfId": 135874,
+        "tags": {
+          "TAG_SCRIPT_DATA_NUM_1": 3,
+          "TAG_SCRIPT_DATA_NUM_2": 4,
+          "HEALTH": 5,
+          "ATK": 6,
+          "CARDRACE": 18,
+          "CARDTYPE": 4,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 135875,
+          "TECH_LEVEL": 3,
+          "IS_BACON_POOL_MINION": 1,
+          "BACON_SUBSET_ELEMENTALS": 1
+        }
+      },
+      "BG37_887_G": {
+        "dbfId": 135875,
+        "tags": {
+          "TAG_SCRIPT_DATA_NUM_1": 3,
+          "TAG_SCRIPT_DATA_NUM_2": 4,
+          "PREMIUM": 1,
+          "HEALTH": 10,
+          "ATK": 12,
+          "CARDRACE": 18,
+          "CARDTYPE": 4,
+          "TECH_LEVEL": 3,
+          "BACON_TRIPLED_BASE_MINION_ID": 135874
+        }
+      }
+    }
+  },
+  "art": {
+    "BG37_887": {
+      "url": "https://art.hearthstonejson.com/v1/512x/BG37_887.webp",
+      "sha256": "132e1a9a5f49d54c055d728f7869cae453e393b849692a9f22159b18ebc4fef3",
+      "type": "image/webp",
+      "width": 512,
+      "height": 512,
+      "httpSuccess": true,
+      "compact256": {
+        "url": "https://art.hearthstonejson.com/v1/256x/BG37_887.webp",
+        "sha256": "e199984082d0c15467961787fa508567edf8b9b2f18c0df6cde055822760db10",
+        "width": 256,
+        "height": 256,
+        "httpSuccess": true
+      }
+    },
+    "BG37_887_G": {
+      "url": "https://art.hearthstonejson.com/v1/512x/BG37_887_G.webp",
+      "sha256": "132e1a9a5f49d54c055d728f7869cae453e393b849692a9f22159b18ebc4fef3",
+      "type": "image/webp",
+      "width": 512,
+      "height": 512,
+      "httpSuccess": true,
+      "compact256": {
+        "url": "https://art.hearthstonejson.com/v1/256x/BG37_887_G.webp",
+        "sha256": "e199984082d0c15467961787fa508567edf8b9b2f18c0df6cde055822760db10",
+        "width": 256,
+        "height": 256,
+        "httpSuccess": true
+      }
+    }
+  },
+  "officialEnglish": "https://hearthstone.blizzard.com/en-gb/news/24316976",
+  "officialChinesePreview": "https://hs.blizzard.cn/news/24316976/",
+  "latestEtagMatchesFixed": {
+    "enUS": "53d7d00b5c2cdfa1c0aa42debe4d4478-2",
+    "zhCN": "2030b4fa8e3869450949ce9caf76f1eb-2"
+  },
+  "note": "Earlier Chinese preview incorrectly restricted target to friendly Elementals; fixed EN and CN card text both say friendly minion."
+}

@@ -3103,6 +3103,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103070032,
       retirementReason: "frozen-native-combat-keyword-growth-three-path-parity",
     }),
+    Object.freeze({
+      id: "frostlamp-v162-103080001-djinni-natural-smoke-consumed",
+      disposition: "consumed",
+      startSeed: 103080001,
+      endSeed: 103080032,
+      retirementReason: "frozen-new-Djinni-rule-smoke-three-path-parity",
+    }),
+    Object.freeze({
+      id: "frostlamp-v161-103081001-djinni-legacy-parity-consumed",
+      disposition: "consumed",
+      startSeed: 103081001,
+      endSeed: 103081008,
+      retirementReason: "frozen-v161-exact-legacy-compatibility-for-v162",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

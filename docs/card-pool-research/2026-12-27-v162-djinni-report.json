@@ -1,0 +1,45 @@
+{
+  "protocol": "R173 v162 fixed card rule smoke, not strength evidence",
+  "range": {
+    "startSeed": 103080001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103081001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v162",
+    "poolHash": "3d40c4d3b0b862f4f47b27fa760cabda41c53c6a1533ff879af82a72856c6b95",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v161",
+    "poolHash": "b525e79a26891a61d8c0fd1c665dd8652d0d8e97461442c7518c600fb851c4f3",
+    "initialHealth": 40
+  },
+  "completed": 32,
+  "phases": 1178,
+  "eligibleGames": 21,
+  "purchaseCount": 23,
+  "watcherBoardPhases": 100,
+  "aiCombatPulses": 5,
+  "aiLateCombatPulses": 1,
+  "templeTargetActivations": 0,
+  "verifiedSaves": 22,
+  "profiles": [
+    "balanced",
+    "deathrattle",
+    "economy",
+    "magnetic",
+    "powerLevel",
+    "tempo",
+    "triple"
+  ],
+  "legacyCompleted": 8,
+  "legacyPhases": 290
+}

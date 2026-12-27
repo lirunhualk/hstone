@@ -1,4 +1,4 @@
-import { countS15DistinctBonusKeywords } from "./s15-bonus-keywords.ts";
+import { countS15DistinctBonusKeywords, S15_RANDOM_BONUS_KEYWORDS } from "./s15-bonus-keywords.ts";
 import { getAiStrategyProfile } from "./ai.ts";
 import { getMinionDefinition, TRIBE_NAMES } from "./content.ts";
 import { FROSTLAMP_KINDLING_SPELL_ID } from "./frostlamp-season.ts";
@@ -187,6 +187,29 @@ export function aiCompositionValue(
   const edible = player.shop.filter((offer) => !boardIds.has(offer.instanceId))
     .map((offer) => ({ attack: offer.attack, health: offer.health }));
   let growth = 0;
+  // Actual living keyword sources, never a future shop roll. Bound a single
+  // recruit turn and credit only a recipient with at least one missing keyword.
+  const keywordGrowers=sources.filter(({source,definition})=>source.health>0&&definition.afterFriendlyGainsBonusKeyword);
+  if(keywordGrowers.length){
+    let opportunities=0;
+    for(const {source,definition,scale} of sources){
+      if(source.health<=0)continue;
+      const missing=S15_RANDOM_BONUS_KEYWORDS.filter(k=>!source[k]).length;
+      if(definition.endOfTurn?.kind==="gainRandomBonusKeywords")
+        opportunities+=Math.min(missing,definition.endOfTurn.count*scale*repetitions);
+      if(definition.activate?.kind==="grantTemporaryBonusKeywords"){
+        const best=Math.max(0,...board.filter(c=>c!==source&&c.health>0)
+          .map(c=>S15_RANDOM_BONUS_KEYWORDS.filter(k=>!c[k]).length));
+        opportunities+=Math.min(best,2*scale);
+      }
+    }
+    // One source's projected target could overlap another's, or an activation
+    // may already have been used. Discount this forward-looking slot value.
+    growth+=Math.min(3,opportunities)*0.65*keywordGrowers.reduce((sum,{definition,scale})=>{
+      const e=definition.afterFriendlyGainsBonusKeyword!;
+      return sum+(e.attack+e.health)*scale;
+    },0);
+  }
   const spellSources = sources.filter(({ definition }) =>
     definition.id === "frostlamp-night-navigator" ||
     definition.id === "frostlamp-ember-mechanic");

@@ -1,3 +1,4 @@
+import {S15_V162_ROSTER_VERSION,S15_DRIFTAWAY_DJINNI_ID} from "../lib/game/s15-rotation-v162.ts";
 import {S15_V161_ROSTER_VERSION,S15_WINNERS_BREAD_ID} from "../lib/game/s15-rotation-v161.ts";
 import {pendingWinnersBread,WINNERS_BREAD_ATTACK_COUNTER,WINNERS_BREAD_HEALTH_COUNTER,WINNERS_BREAD_ROUND_COUNTER} from "../lib/game/winners-bread.ts";
 import {minionDetailRules as breadDetailRules} from "../lib/game/minion-presentation.ts";
@@ -644,7 +645,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V161_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V162_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -11496,8 +11497,7 @@ test("v161 Winner's Bread sold physical recipient never buffs a replacement with
   assert.deepEqual(pendingWinnersBread(s.players[0].board[0]),{attack:0,health:0});
 });
 
-// R171: controlled future native effect fixtures. No production definition
-// carries this effect yet; never introduce the unfinished Djinni into a pool.
+// R171 historical controlled fixtures exercise the native effect on older pools.
 test("native recruit keyword growth runs without diagnostics; individual golden pulses and self grants",()=>{
   const template=getMinionDefinition(S15_TEMPLE_KEEPER_ID);
   const old=template.afterFriendlyGainsBonusKeyword;
@@ -11566,4 +11566,99 @@ test("native recruit keyword growth queues a genuine nested conditional shield, 
       delete def.afterFriendlyGainsBonusKeyword;
     }
   } finally {if(prior)def.afterFriendlyGainsBonusKeyword=prior;else delete def.afterFriendlyGainsBonusKeyword;}
+});
+
+test("v162 Driftaway Djinni verified print, Elemental-only natural pool and old-roster exclusion",()=>{
+  const d=getMinionDefinition(S15_DRIFTAWAY_DJINNI_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.tier,d.tribe,d.attack,d.health,d.afterFriendlyGainsBonusKeyword],
+    ["BG37_887","BG37_887_G",3,"elemental",6,5,{attack:3,health:4}]);
+  assert.match(d.goldenDescription!,/触发两次/);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V161_ROSTER_VERSION),now=createGame(123,undefined,season,S15_V162_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_DRIFTAWAY_DJINNI_ID]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.equal(now.pool[S15_DRIFTAWAY_DJINNI_ID]>0,now.activeTribes.includes("elemental"));
+    restoreSave(old);restoreSave(now);
+    old.pool[S15_DRIFTAWAY_DJINNI_ID]=0;assert.equal(normalizePersistedGameState(old),null);
+    delete now.pool[S15_DRIFTAWAY_DJINNI_ID];assert.equal(normalizePersistedGameState(now),null);
+  }
+  const eligible=eligibleRotationState(S15_DRIFTAWAY_DJINNI_ID,S15_V162_ROSTER_VERSION);
+  assert.ok(eligible.activeTribes.includes("elemental"));
+  let absent:GameState|undefined;
+  for(let seed=1;seed<100&&!absent;seed++){
+    const s=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V162_ROSTER_VERSION);
+    if(!s.activeTribes.includes("elemental"))absent=s;
+  }
+  assert.ok(absent);assert.equal(absent.pool[S15_DRIFTAWAY_DJINNI_ID],0);
+});
+function djinniFixture(copies=1,dragonRequired=false):GameState{
+  let s=eligibleRotationState(S15_DRIFTAWAY_DJINNI_ID,S15_V162_ROSTER_VERSION);
+  if(dragonRequired){
+    for(let seed=1;seed<200;seed++){
+      const candidate=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V162_ROSTER_VERSION);
+      if(candidate.pool[S15_DRIFTAWAY_DJINNI_ID]>0&&candidate.pool.BG35_814>0){s=candidate;break;}
+    }
+    assert.ok(s.pool.BG35_814>0);
+  }
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_DRIFTAWAY_DJINNI_ID,copies);
+  return s;
+}
+function djinni(s:GameState){return s.players[0].board.find(c=>c.definitionId===S15_DRIFTAWAY_DJINNI_ID)!;}
+test("v162 purchased normal and real triple Golden Djinni grow from a non-Elemental Temple target and self",()=>{
+  for(const copies of [1,3]){
+    let s=djinniFixture(copies);
+    s=engineerAdd(s,S15_TEMPLE_KEEPER_ID);s=engineerAdd(s,"BG35_801");
+    const grow=djinni(s),target=templeTarget(s),base=[grow.attack,grow.health];
+    assert.equal(grow.golden,copies===3);
+    assert.equal(grow.cardId,copies===3?"BG37_887_G":"BG37_887");
+    assert.ok(!target.tribes.includes("elemental"));
+    for(const [key,marker] of V117_KEYWORDS){target[key]=false;delete target[marker];}
+    const action={type:"ACTIVATE_MINION" as const,sourceInstanceId:templeSource(s).instanceId,targetInstanceId:target.instanceId};
+    const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+    const traced=gameTransitionWithBonusKeywordGainDiagnostics(s,action,row=>rows.push(row));
+    const actual=gameReducer(s,action);assert.deepEqual(traced.state,actual);
+    assert.equal(rows.filter(r=>r.origin==="temple").length,2);
+    const factor=copies===3?2:1;
+    s=restoreSave(actual);assert.deepEqual([djinni(s).attack,djinni(s).health],[base[0]+6*factor,base[1]+8*factor]);
+    assert.equal(gameReducer(s,action),s);
+    // A different physical Temple can award the grower itself.
+    s=engineerAdd(s,S15_TEMPLE_KEEPER_ID);const second=s.players[0].board.filter(c=>c.definitionId===S15_TEMPLE_KEEPER_ID)[1];
+    const before=[djinni(s).attack,djinni(s).health];
+    s=gameReducer(s,{type:"ACTIVATE_MINION",sourceInstanceId:second.instanceId,targetInstanceId:djinni(s).instanceId});
+    assert.deepEqual([djinni(s).attack,djinni(s).health],[before[0]+6*factor,before[1]+8*factor]);
+    restoreSave(s);
+  }
+});
+test("v162 Gem Confiscation real transferred adjacent gems cross Dragon mission threshold exactly once",()=>{
+  for(const initial of [3,4]){
+    let s=djinniFixture(1,true);
+    s=engineerAdd(s,"BG35_814");s=engineerAdd(s,"BG35_801");
+    const dragon=s.players[0].board[1],neighbor=s.players[0].board[2];
+    assert.equal(dragon.definitionId,"BG35_814");
+    dragon.attack=initial;dragon.divineShield=false;dragon.effectCounters={};
+    neighbor.bloodGemAttack=3;neighbor.bloodGemHealth=3;neighbor.attack+=3;neighbor.health+=3;
+    s.players[0].bloodGemAttack=1;s.players[0].bloodGemHealth=1;
+    const base=[djinni(s).attack,djinni(s).health];const target=dragon.instanceId;
+    s=castMissionSpell(s,"tavern-spell-gem-confiscation",target);
+    assert.equal(s.players[0].board.find(c=>c.instanceId===target)?.divineShield,true);
+    assert.deepEqual([djinni(s).attack,djinni(s).health],[base[0]+3,base[1]+4]);
+    restoreSave(s);
+  }
+});
+
+test("v162 AI legally spends zero Gold on a real Temple activation with a Djinni on board",()=>{
+  let s=djinniFixture();
+  s=engineerAdd(s,S15_TEMPLE_KEEPER_ID);s=engineerAdd(s,"BG35_801");
+  const p=s.players[0];p.gold=0;p.freeRefreshes=0;
+  for(const c of p.board)if(c.definitionId!==S15_TEMPLE_KEEPER_ID)for(const [k,marker] of V117_KEYWORDS){c[k]=false;delete c[marker];}
+  s=bankerAllBots(s);
+  const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+  const result=advanceHeadlessGameWithRecruitFlowDiagnostics(s,row=>rows.push(row));
+  assert.deepEqual(result,advanceHeadlessGame(s));
+  const actual=rows.find(r=>r.seat==="player-1")!;
+  assert.ok(actual.activations?.some(r=>r.sourceDefinitionId===S15_TEMPLE_KEEPER_ID&&r.goldCost===0));
+  const before=actual.before.board.find(c=>c.definitionId===S15_DRIFTAWAY_DJINNI_ID);
+  const after=actual.afterActions.board.find(c=>c.definitionId===S15_DRIFTAWAY_DJINNI_ID);
+  assert.ok(before&&after&&after.stats>=before.stats+14);
 });

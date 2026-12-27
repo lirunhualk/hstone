@@ -1,0 +1,35 @@
+{
+  "chromium": "156.0.8078.159",
+  "result": [
+    {
+      "golden": false,
+      "viewport": {
+        "width": 1368,
+        "height": 912
+      },
+      "realPointer": true,
+      "stats": [
+        12,
+        13
+      ],
+      "fullNativeStateEqual": true,
+      "reloadEqual": true,
+      "pageErrors": []
+    },
+    {
+      "golden": true,
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "realPointer": true,
+      "stats": [
+        24,
+        26
+      ],
+      "fullNativeStateEqual": true,
+      "reloadEqual": true,
+      "pageErrors": []
+    }
+  ]
+}
