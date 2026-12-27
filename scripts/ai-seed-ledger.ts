@@ -3012,6 +3012,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 102961008,
       retirementReason: "frozen-v157-native-compatibility-check",
     }),
+    Object.freeze({
+      id: "frostlamp-v159-102970001-coin-native-smoke-consumed",
+      disposition: "consumed",
+      startSeed: 102970001,
+      endSeed: 102970032,
+      retirementReason: "frozen-natural-coin-resource-smoke-no-policy-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v158-102971001-coin-compatibility-consumed",
+      disposition: "consumed",
+      startSeed: 102971001,
+      endSeed: 102971008,
+      retirementReason: "frozen-v158-native-compatibility-check",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

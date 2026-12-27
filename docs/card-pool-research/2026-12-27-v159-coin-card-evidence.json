@@ -1,0 +1,104 @@
+{
+  "build": 260747,
+  "officialEN": "https://hearthstone.blizzard.com/en-us/news/24302091",
+  "officialCN": "https://hs.blizzard.cn/news/24302091/index.html",
+  "currentPatch": "https://hearthstone.blizzard.com/en-us/news/24323167",
+  "priorFixedDataEvidence": "2026-12-27-v158-bandit-card-evidence.json",
+  "hearthstonejson": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "size": 10035095,
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "artist": "Rafael Zanchetin",
+          "cardClass": "NEUTRAL",
+          "cost": 2,
+          "dbfId": 132153,
+          "id": "BG36_303",
+          "isBattlegroundsPoolSpell": true,
+          "mechanics": [
+            "InvisibleDeathrattle"
+          ],
+          "name": "Corrupted Coin",
+          "set": "BATTLEGROUNDS",
+          "spellSchool": "TAVERN",
+          "techLevel": 5,
+          "text": "[x]Gain 2 Gold.\nIf you discard this,\nincrease your maximum\nGold by 2.",
+          "type": "BATTLEGROUND_SPELL"
+        }
+      ]
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "size": 10268119,
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "artist": "Rafael Zanchetin",
+          "cardClass": "NEUTRAL",
+          "cost": 2,
+          "dbfId": 132153,
+          "id": "BG36_303",
+          "isBattlegroundsPoolSpell": true,
+          "mechanics": [
+            "InvisibleDeathrattle"
+          ],
+          "name": "腐蚀的铸币",
+          "set": "BATTLEGROUNDS",
+          "spellSchool": "TAVERN",
+          "techLevel": 5,
+          "text": "获得2枚铸币。如果你弃掉本牌，你的铸币上限提高2枚。",
+          "type": "BATTLEGROUND_SPELL"
+        }
+      ]
+    }
+  },
+  "art": [
+    {
+      "url": "https://art.hearthstonejson.com/v1/512x/BG36_303.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "size": 29598,
+      "sha256": "09548fe260abfbccbdf24720a558dd821669f61467a1345cfc49d49a58777192"
+    },
+    {
+      "url": "https://art.hearthstonejson.com/v1/256x/BG36_303.webp",
+      "status": 200,
+      "type": "image/webp",
+      "size": 8546,
+      "sha256": "520588a187b39fd23f1c7774d800b27cebed3dd244b94f2486a428be53c31e99"
+    }
+  ],
+  "settlement": "Current Gold cast +2, discard max Gold +2 no cast. Printed text distinguishes gain from maximum. Existing increaseMaxGold/Strike Oil rules likewise do not grant current Gold, recruitGoldCapacity applies the permanent bonus next recruitment. Official server implementation not independently replayed. The only currently registered native discard source is Mangled Bandit; unavailable sources not enabled.",
+  "xml": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "size": 17364420,
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "card": {
+      "CardID": "BG36_303",
+      "ID": "132153",
+      "version": "2"
+    },
+    "tags": [
+      {
+        "enumID": "48",
+        "name": "COST",
+        "type": "Int",
+        "value": "2"
+      },
+      {
+        "enumID": "1440",
+        "name": "TECH_LEVEL",
+        "type": "Int",
+        "value": "5"
+      },
+      {
+        "enumID": "3081",
+        "name": "IS_BACON_POOL_SPELL",
+        "type": "Int",
+        "value": "1"
+      }
+    ]
+  }
+}

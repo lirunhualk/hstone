@@ -1,0 +1,146 @@
+[
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "touch": false,
+    "quickEntry": true,
+    "golden": false,
+    "gems": 3,
+    "discardedOnlySecond": true,
+    "reloadUsed": true,
+    "playedGemGain": [
+      3,
+      4
+    ],
+    "gold": 10,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "touch": false,
+    "quickEntry": false,
+    "golden": false,
+    "gems": 3,
+    "discardedOnlySecond": true,
+    "reloadUsed": true,
+    "playedGemGain": [
+      3,
+      4
+    ],
+    "gold": 10,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "quickEntry": false,
+    "golden": false,
+    "gems": 3,
+    "discardedOnlySecond": true,
+    "reloadUsed": true,
+    "playedGemGain": [
+      3,
+      4
+    ],
+    "gold": 10,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      360,
+      740
+    ],
+    "touch": true,
+    "quickEntry": false,
+    "golden": false,
+    "gems": 3,
+    "discardedOnlySecond": true,
+    "reloadUsed": true,
+    "playedGemGain": [
+      3,
+      4
+    ],
+    "gold": 10,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "touch": false,
+    "quickEntry": true,
+    "golden": true,
+    "gems": 6,
+    "discardedOnlySecond": true,
+    "reloadUsed": true,
+    "playedGemGain": [
+      3,
+      4
+    ],
+    "gold": 10,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1024,
+      768
+    ],
+    "touch": false,
+    "quickEntry": false,
+    "golden": true,
+    "gems": 6,
+    "discardedOnlySecond": true,
+    "reloadUsed": true,
+    "playedGemGain": [
+      3,
+      4
+    ],
+    "gold": 10,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "quickEntry": false,
+    "golden": true,
+    "gems": 6,
+    "discardedOnlySecond": true,
+    "reloadUsed": true,
+    "playedGemGain": [
+      3,
+      4
+    ],
+    "gold": 10,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      360,
+      740
+    ],
+    "touch": true,
+    "quickEntry": false,
+    "golden": true,
+    "gems": 6,
+    "discardedOnlySecond": true,
+    "reloadUsed": true,
+    "playedGemGain": [
+      3,
+      4
+    ],
+    "gold": 10,
+    "pageErrors": []
+  }
+]

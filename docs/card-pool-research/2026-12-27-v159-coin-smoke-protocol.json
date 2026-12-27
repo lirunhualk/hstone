@@ -1,0 +1,38 @@
+{
+  "protocol": "coin-v159-native-smoke-20261227-v1",
+  "range": {
+    "startSeed": 102970001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 102971001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "parent": "b8f91bd95dfcc056b9a4682f62d3f0acf1cc4109",
+  "poolHash": "783f58be5cd67a141dffdeea0a61ed159ae0f9aac3081bc9c224a8039ffbe85f",
+  "baselinePoolHash": "a470e6557878c85674f22e474a26adcbc9bb9542c66dddf6985affaa8097a308",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "01f1e1417dd029a6b4211fae22c1c24ae2d9d6b86313eadcb4258f1aab135785",
+    "lib/game/content.ts": "a18095bc63b968aeb9d1c1495de4d469d26a81ac73b2e047739afd2233e3c3a8",
+    "lib/game/save.ts": "d052c68b96ad577c7c6c5c03251c9d27210f6e5e991107262e63ec6344e2a679",
+    "lib/game/types.ts": "b51e9725bdf4473e6d3ce084247e2bad4aa22adf9ad3cd333821f364edf92cec",
+    "lib/game/s15-rotation-v158.ts": "db539756ce4f2b2f5248bc9cda74002a7439e0f23ec107da79930fc9c45081e0",
+    "lib/game/tavern-spells.ts": "3e1e1ded61e54d7e86d88ced47b412acba20025fb123f2c1da59e241e3903e63",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "87bb0705dad8bd9babc9f1630c031c8915d3a935620a4253018b3027d519fe7e",
+    "lib/game/s15-rotation-v159.ts": "344234626ecf079edc1bf6550623a44e718cc052423351cc9696699cd4a5b691",
+    "scripts/smoke-s15-v159.ts": "779dbafff330bd8d6c81dba1d134da465711569946eba6b9d36bc75ebab3df90"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "7990308a902d9419859d6abd8ca1c0f5f8f101749f94fd007f4c37aee9b82896",
+    "lib/game/content.ts": "72b4043093b2e6d837a0d180c5dfc317fb7ad58e27985f3cefaa01701adca310",
+    "lib/game/save.ts": "d052c68b96ad577c7c6c5c03251c9d27210f6e5e991107262e63ec6344e2a679",
+    "lib/game/types.ts": "b51e9725bdf4473e6d3ce084247e2bad4aa22adf9ad3cd333821f364edf92cec",
+    "lib/game/s15-rotation-v158.ts": "9ceaec02a26a7ed7224d5df4c2dbb6198db1ed995210494585835445a5bf6e7d",
+    "lib/game/tavern-spells.ts": "e2dd42498712fe25592140801fe11fd4eac2490e613a956e85436c9cb412c022",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "02825e8421dfe1ad963d9a8870b60025bc84b8a9f6ec10f8f45e6ff76d3c2979"
+  },
+  "gate": "32 complete natural games, exact resource-observer/plain state parity, actual Coin purchase and native Gold-cast receipt if exposed, 8 independently seeded previous v158 games exact initial and per-phase parity; no strategy strength promotion"
+}

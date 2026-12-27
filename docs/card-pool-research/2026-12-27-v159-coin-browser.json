@@ -1,0 +1,98 @@
+[
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "touch": false,
+    "golden": false,
+    "discardedOnlySecond": true,
+    "discardMaxGoldGain": 2,
+    "discardCurrentGoldGain": 0,
+    "discardGems": 3,
+    "reloadExact": true,
+    "castCurrentGoldGain": 2,
+    "castMaxGoldGain": 0,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "golden": false,
+    "discardedOnlySecond": true,
+    "discardMaxGoldGain": 2,
+    "discardCurrentGoldGain": 0,
+    "discardGems": 3,
+    "reloadExact": true,
+    "castCurrentGoldGain": 2,
+    "castMaxGoldGain": 0,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      360,
+      740
+    ],
+    "touch": true,
+    "golden": false,
+    "discardedOnlySecond": true,
+    "discardMaxGoldGain": 2,
+    "discardCurrentGoldGain": 0,
+    "discardGems": 3,
+    "reloadExact": true,
+    "castCurrentGoldGain": 2,
+    "castMaxGoldGain": 0,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      1368,
+      912
+    ],
+    "touch": false,
+    "golden": true,
+    "discardedOnlySecond": true,
+    "discardMaxGoldGain": 2,
+    "discardCurrentGoldGain": 0,
+    "discardGems": 6,
+    "reloadExact": true,
+    "castCurrentGoldGain": 2,
+    "castMaxGoldGain": 0,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "golden": true,
+    "discardedOnlySecond": true,
+    "discardMaxGoldGain": 2,
+    "discardCurrentGoldGain": 0,
+    "discardGems": 6,
+    "reloadExact": true,
+    "castCurrentGoldGain": 2,
+    "castMaxGoldGain": 0,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      360,
+      740
+    ],
+    "touch": true,
+    "golden": true,
+    "discardedOnlySecond": true,
+    "discardMaxGoldGain": 2,
+    "discardCurrentGoldGain": 0,
+    "discardGems": 6,
+    "reloadExact": true,
+    "castCurrentGoldGain": 2,
+    "castMaxGoldGain": 0,
+    "pageErrors": []
+  }
+]

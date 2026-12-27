@@ -1,3 +1,4 @@
+import {hasV159Rules,S15_CORRUPTED_COIN_ID} from "./s15-rotation-v159.ts";
 import {hasV158Rules,S15_MANGLED_BANDIT_ID} from "./s15-rotation-v158.ts";
 import {hasV157Rules,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "./s15-rotation-v157.ts";
 import { hasV156Rules, S15_PAIN_PROMOTER_ID } from "./s15-rotation-v156.ts";
@@ -11792,6 +11793,9 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
     if(index<0)throw Error("validated discard target disappeared");
     const [discarded]=player.hand.splice(index,1);
     if(discarded.kind==="minion")returnMinionToPool(state,discarded);
+    // One discarded physical Coin grants its printed max Gold once, even
+    // when a Golden source doubles the gem payout. No cast or current Gold.
+    if(hasV159Rules(state.contentVersion)&&discarded.kind==="tavernSpell"&&discarded.definitionId===S15_CORRUPTED_COIN_ID)player.maxGold+=2;
     addBloodGems(state,player,3*repetitions);
   }else if(ability.kind==="stealHighestAttackMinions"){
     stealHighestAttackMinions(state,player,repetitions,decoySteals);

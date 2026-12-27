@@ -1,0 +1,28 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "initialHand": 10,
+    "minimumWidth": 34.1875,
+    "allInsideRow": true,
+    "playedLastGem": true,
+    "castFirstCoin": true,
+    "pageErrors": []
+  },
+  {
+    "viewport": [
+      360,
+      740
+    ],
+    "touch": true,
+    "initialHand": 10,
+    "minimumWidth": 31.59375,
+    "allInsideRow": true,
+    "playedLastGem": true,
+    "castFirstCoin": true,
+    "pageErrors": []
+  }
+]

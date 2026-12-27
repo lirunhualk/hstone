@@ -1,3 +1,4 @@
+import {S15_CORRUPTED_COIN_ID,S15_V159_ROSTER_VERSION} from "../lib/game/s15-rotation-v159.ts";
 import {S15_V158_ROSTER_VERSION,S15_MANGLED_BANDIT_ID} from "../lib/game/s15-rotation-v158.ts";
 import {S15_V157_ROSTER_VERSION,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "../lib/game/s15-rotation-v157.ts";
 import {S15_V156_ROSTER_VERSION,S15_PAIN_PROMOTER_ID} from "../lib/game/s15-rotation-v156.ts";
@@ -637,7 +638,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V158_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V159_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -11104,4 +11105,55 @@ test("v158 Bandit does not consume a spell or ordinary hand reward as a cast; ta
   assert.equal(s.players[0].hand.filter(c=>c.kind==="bloodGem").length,6);
   assert.equal(s.players[0].playerSpellsCast,before);
   assert.ok(restoreSave(s));
+});
+
+function coinFixture(copies=1):GameState{
+  let s=createGame(3,undefined,FROSTLAMP_SEASON_ID,S15_V159_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_MANGLED_BANDIT_ID,copies);
+  s.round=10;return s;
+}
+test("v159 Corrupted Coin alone enters current tier-five Tavern spell pool; legacy and current saves isolated",()=>{
+  const def=getTavernSpellDefinition(S15_CORRUPTED_COIN_ID);
+  assert.deepEqual([def.cardId,def.name,def.tier,def.cost,def.effect,def.target],["BG36_303","腐蚀的铸币",5,2,"gainTwoGold","none"]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const a=createGame(3,undefined,season,S15_V158_ROSTER_VERSION),b=createGame(3,undefined,season,S15_V159_ROSTER_VERSION);
+    assert.deepEqual(a.pool,b.pool);
+    assert.deepEqual(Object.keys(b.spellPool).filter(k=>!Object.hasOwn(a.spellPool,k)),[S15_CORRUPTED_COIN_ID]);
+    assert.ok(b.spellPool[S15_CORRUPTED_COIN_ID]>0);assert.ok(restoreSave(a)&&restoreSave(b));
+    a.spellPool[S15_CORRUPTED_COIN_ID]=1;assert.equal(normalizePersistedGameState(a),null);
+    delete b.spellPool[S15_CORRUPTED_COIN_ID];assert.equal(normalizePersistedGameState(b),null);
+  }
+});
+test("v159 coin cast grants only two current Gold; genuine purchase and cast are mutually exclusive with discard",()=>{
+  let s=coinFixture();s=buyMissionSpell(s,S15_CORRUPTED_COIN_ID);
+  const p=s.players[0],c=p.hand.find(c=>c.definitionId===S15_CORRUPTED_COIN_ID)!;
+  assert.ok(c);assert.equal(p.gold,7);
+  const max=p.maxGold,casts=p.tavernSpellsCastThisTurn;
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:c.instanceId});
+  assert.equal(s.players[0].gold,9);assert.equal(s.players[0].maxGold,max);
+  assert.equal(s.players[0].tavernSpellsCastThisTurn,casts+1);
+  assert.equal(activateBandit(s,c.instanceId),s);assert.ok(restoreSave(s));
+});
+test("v159 exact discarded Coin grants +2 max Gold once with ordinary or Golden Bandit, never +2 current Gold or cast",()=>{
+  for(const copies of [1,3]){
+    let s=coinFixture(copies);s=buyMissionSpell(s,S15_CORRUPTED_COIN_ID);s=buyMissionSpell(s,S15_CORRUPTED_COIN_ID);
+    const p=s.players[0],[first,second]=p.hand.filter(c=>c.definitionId===S15_CORRUPTED_COIN_ID);
+    const stock=structuredClone(s.spellPool),gold=p.gold,max=p.maxGold,casts=p.tavernSpellsCastThisTurn;
+    s=activateBandit(s,second.instanceId);const after=s.players[0];
+    assert.equal(after.maxGold,max+2);assert.equal(after.gold,gold);assert.equal(after.tavernSpellsCastThisTurn,casts);
+    assert.deepEqual(s.spellPool,stock);assert.ok(after.hand.some(c=>c.instanceId===first.instanceId));
+    assert.ok(!after.hand.some(c=>c.instanceId===second.instanceId));
+    assert.equal(after.hand.filter(c=>c.kind==="bloodGem").length,copies===3?6:3);
+    assert.equal(activateBandit(s,first.instanceId),s);s=restoreSave(s);
+    assert.equal(s.players[0].maxGold,max+2);assert.equal(recruitGoldCapacity(s,s.players[0]),max+2);
+    s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:first.instanceId});
+    assert.equal(s.players[0].gold,gold+2);assert.equal(s.players[0].maxGold,max+2);
+  }
+});
+test("v159 new Coin cannot be injected in a v158 physical hand or offered in the old pool",()=>{
+  let s=coinFixture();s=buyMissionSpell(s,S15_CORRUPTED_COIN_ID);
+  const coin=s.players[0].hand.find(c=>c.definitionId===S15_CORRUPTED_COIN_ID)!;
+  const old=createGame(3,undefined,FROSTLAMP_SEASON_ID,S15_V158_ROSTER_VERSION);
+  old.players[0].hand.push(coin);assert.equal(normalizePersistedGameState(old),null);
 });

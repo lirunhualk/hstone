@@ -13678,3 +13678,12 @@ button.battle-log-event[aria-current="step"] {
     text-align: center;
   }
 }
+
+/* A mixed hand must shrink every physical card together. Fixed 72px minima
+   on gems/rewards previously pushed the first spell completely offscreen
+   after a Golden Bandit generated six gems on a narrow viewport. */
+@media (max-width: 900px) {
+  .hand-panel .card-row > button {
+    min-width: 0;
+  }
+}
