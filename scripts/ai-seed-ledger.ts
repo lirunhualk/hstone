@@ -3166,6 +3166,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103121008,
       retirementReason: "frozen-v164-exact-legacy-compatibility-for-v165",
     }),
+    Object.freeze({
+      id: "frostlamp-v165-103130001-shop-funnel-balanced-envelope-consumed",
+      disposition: "consumed",
+      startSeed: 103130001,
+      endSeed: 103132000,
+      retirementReason: "frozen-balanced-initialization-envelope-and-observational-shop-funnel-not-promoted",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

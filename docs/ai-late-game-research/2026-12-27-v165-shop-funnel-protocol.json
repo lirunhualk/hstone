@@ -1,0 +1,38 @@
+{
+  "protocol": "actual-v165-shop-decision-funnel-r178-v1",
+  "baseCommit": "38278e07e8d4fffe760d620a978d53526825a653",
+  "spec": {
+    "blockStart": 103130001,
+    "blockSize": 2000,
+    "salt": "r178-v165-shop-funnel-v1",
+    "candidateCount": 256,
+    "selectCount": 48
+  },
+  "maxPhases": 80,
+  "poolHash": "bc8803a068792b65b903ed28d64f7cae0d184dfeea4a1688b612026d95e15ae9",
+  "manifestSha256": "65ed21ee79e6e8f84b227d6b05c2defe6d7d5e129c0e70aaaeb640900609aa0e",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "25a0f1f4c75fe330878e21139227ff76612d14e1139556ace6e9605439c6ec9e",
+    "lib/game/content.ts": "a431465154db3fab91b004e92a041ab2f2215063c58d406d95d650cf7f6aaf3e",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/types.ts": "46a3a7a159a7ddec0ab40c4afb070ebf399ea1a85c9aa30307a2f75d580070da",
+    "lib/game/save.ts": "65b20bdf71ebc75533b9550961f42672f361fae4a7e42097d143e07e4e4a2e31",
+    "lib/game/s15-rotation-v165.ts": "f76abab4870882cbae637945c354b2797c5cd7055d24f687148aa49cacab50ce",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/verify-balanced-seed-manifest.ts": "c81f7077ebfc18df2cd5ec627ac6fcd73fbd5647af1c9d1c1f4104fe37ce8b7b",
+    "scripts/diagnose-ai-shop-funnel-v1.ts": "d5df19815225d2966217447df52c56ce78a82991a980e34ae140b561fb86df7b"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "e5eab1bd6204ac9565c99999675acabdd88cf1d665828d5540cb8c609303ca87",
+    "lib/game/content.ts": "a431465154db3fab91b004e92a041ab2f2215063c58d406d95d650cf7f6aaf3e",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/types.ts": "46a3a7a159a7ddec0ab40c4afb070ebf399ea1a85c9aa30307a2f75d580070da",
+    "lib/game/save.ts": "65b20bdf71ebc75533b9550961f42672f361fae4a7e42097d143e07e4e4a2e31",
+    "lib/game/s15-rotation-v165.ts": "f76abab4870882cbae637945c354b2797c5cd7055d24f687148aa49cacab50ce",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/verify-balanced-seed-manifest.ts": "c81f7077ebfc18df2cd5ec627ac6fcd73fbd5647af1c9d1c1f4104fe37ce8b7b"
+  },
+  "scope": "R6+ native selector boundary, seven formal seats, exact parent parity. Dedup physical ID + definition within actual seat/round and group. Descriptive; no candidate or causal rank claim."
+}

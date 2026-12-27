@@ -546,3 +546,61 @@ test("native triple reward visibly switches an unsafe Demon to a safe physical b
   assert.deepEqual(advanceHeadlessGameWithDiscoverRouteDevelopment(state,"player-2",true,r=>untouched.push(r)),baseline);
   assert.equal(untouched.length,0);
 });
+
+test("v165 shop funnel traces actual full-board offers, native rank, purchase and final identity without altering play",async()=>{
+  const {advanceHeadlessGameWithShopFunnelDiagnostics}=await import("../lib/game/engine.ts");
+  const {S15_V165_ROSTER_VERSION}=await import("../lib/game/s15-rotation-v165.ts");
+  const state=createHeadlessLobbyGame(0x17801,40,FROSTLAMP_SEASON_ID,S15_V165_ROSTER_VERSION);
+  const focal=state.players[1],template=focal.shop[0]!;
+  state.round=12;state.phase="recruit";state.pendingInteraction=null;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  for(const p of state.players){p.health=40;p.armor=0;p.gold=0;p.heroPowerId=null;p.trinketIds=[];p.board=[];p.hand=[];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];}
+  const body=(definitionId:string,id:string,stats:number)=>{
+    const d=getMinionDefinition(definitionId);
+    return clonedMinion(template,id,{definitionId,cardId:d.cardId,name:d.name,tier:d.tier,tribe:d.tribe,tribes:[...(d.tribes??[d.tribe])],
+      attack:stats,health:stats,taunt:!!d.taunt,divineShield:!!d.divineShield,reborn:!!d.reborn,windfury:!!d.windfury,
+      cleave:!!d.cleave,temporaryAttack:0,temporaryHealth:0,attachments:[],effectCounters:{}});
+  };
+  focal.board=["BGS_004","BG24_009","BG31_330","BG35_150","BG34_781","s15-BG37_005","s15-BG36_730"].map((id,i)=>body(id,"funnel-board-"+i,20));
+  focal.shop=[body("alleycat","funnel-rejected",1),body("BG26_148","funnel-chosen",100)];
+  focal.tavernTier=5;focal.gold=3;
+  const before=JSON.stringify(state),rows:import("../lib/game/engine.ts").AiShopFunnelRow[]=[];
+  const result=advanceHeadlessGameWithShopFunnelDiagnostics(state,row=>rows.push(row));
+  assert.deepEqual(result,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),before);
+  assert.deepEqual(rows.map(row=>row.seat).sort(),state.players.slice(1).map(p=>p.id).sort());
+  const row=rows.find(row=>row.seat===focal.id)!;
+  const first=row.windows.find(w=>w.offers.some(c=>c.id==="funnel-chosen"))!;
+  assert.equal(first.boardSize,7);assert.equal(first.bestMinionId,"funnel-chosen");
+  const rejected=first.offers.find(c=>c.id==="funnel-rejected")!,chosen=first.offers.find(c=>c.id==="funnel-chosen")!;
+  assert.ok(rejected.canBuy&&rejected.affordable&&!rejected.certifiedReplacement&&rejected.rankScore===null);
+  assert.ok(chosen.canBuy&&chosen.certifiedReplacement&&chosen.bestReplacement&&chosen.rankScore!==null);
+  assert.equal(chosen.bestReplacement.statsDelta,160);
+  assert.ok(row.purchases.some(p=>p.instanceId===chosen.id&&p.cost===3));
+  assert.ok(row.afterActions.board.some(c=>c.instanceId===chosen.id));assert.ok(!row.purchases.some(p=>p.instanceId===rejected.id));
+  const {summarizeShopFunnel}=await import("../scripts/diagnose-ai-shop-funnel-v1.ts");
+  const game={seed:1,steps:2,trajectorySha256:"controlled",rows:[{...row,windows:[first,first],battle:null}]};
+  const summary=summarizeShopFunnel([game]);
+  assert.equal(summary.lateFull.windows,2);assert.equal(summary.lateFull.episodes,2);
+  assert.equal(summary.lateFull.certifiedOrdinary.episodes,1);
+  assert.equal(summary.lateFull.certifiedOrdinary.bought,1);
+  assert.deepEqual(summary.lateFull.certifiedOrdinary.fates,{"bought-board-same-print":1});
+  assert.throws(()=>summarizeShopFunnel([game,game]),/duplicate seed/);
+  assert.throws(()=>summarizeShopFunnel([{...game,rows:[...game.rows,...game.rows]}]),/duplicate seat-turn/);
+
+  // Callback mutation cannot mutate the physical input, state or next combat.
+  const mutated=advanceHeadlessGameWithShopFunnelDiagnostics(state,r=>{
+    if(r.windows[0]?.offers[0])r.windows[0].offers[0].stats=-999;
+    r.afterEndTurn.board.length=0;r.afterEndTurnHandIds.push("synthetic");
+  });
+  assert.deepEqual(mutated,result);
+});
+
+test("shop funnel never samples early turns or the anchor seat and does not change a combat transition",async()=>{
+  const {advanceHeadlessGameWithShopFunnelDiagnostics}=await import("../lib/game/engine.ts");
+  const {S15_V165_ROSTER_VERSION}=await import("../lib/game/s15-rotation-v165.ts");
+  let s=createHeadlessLobbyGame(0x17802,40,FROSTLAMP_SEASON_ID,S15_V165_ROSTER_VERSION);
+  for(let i=0;i<4;i++){
+    const rows:unknown[]=[];
+    const next=advanceHeadlessGameWithShopFunnelDiagnostics(s,r=>rows.push(r));
+    assert.deepEqual(next,advanceHeadlessGame(s));assert.equal(rows.length,0);s=next;
+  }
+});

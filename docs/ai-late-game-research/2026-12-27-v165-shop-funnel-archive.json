@@ -1,0 +1,74 @@
+{
+  "protocol": "v165-shop-funnel-r178-contiguous-gzip-archive-v1",
+  "records": 48,
+  "rawBytes": 47360629,
+  "rawSha256": "cabb37ca187d21524c32a1c0618304dc1f441a57c25e7391c437e1dfd877db4b",
+  "parts": [
+    {
+      "file": "2026-12-27-v165-shop-funnel-raw-01.jsonl.gz",
+      "firstRecord": 1,
+      "lastRecord": 8,
+      "firstSeed": 103130476,
+      "lastSeed": 103131578,
+      "rawBytes": 7926872,
+      "gzipBytes": 382214,
+      "rawSha256": "c63107d7f3edf520e75259cf49ee2e771a77c9b474deb4700f036beb80a2450c",
+      "gzipSha256": "291ed577b764e1e31cd4981e14db9331977cb4ffed923322e5c661ccbe86ad7e"
+    },
+    {
+      "file": "2026-12-27-v165-shop-funnel-raw-02.jsonl.gz",
+      "firstRecord": 9,
+      "lastRecord": 16,
+      "firstSeed": 103131083,
+      "lastSeed": 103130454,
+      "rawBytes": 7584542,
+      "gzipBytes": 371485,
+      "rawSha256": "3bb0851c722e38b6d0b2ef3b9516ca06882baddd84dd4ec2294c060aeae3cf61",
+      "gzipSha256": "30c61c614483ea535fa6bd8034e9e2e274fed4a3389334c50547e1c4c29c2a5e"
+    },
+    {
+      "file": "2026-12-27-v165-shop-funnel-raw-03.jsonl.gz",
+      "firstRecord": 17,
+      "lastRecord": 24,
+      "firstSeed": 103130069,
+      "lastSeed": 103130293,
+      "rawBytes": 7716455,
+      "gzipBytes": 377587,
+      "rawSha256": "86562525645ed3ee519d6d621f4d6183df12720ad9782c3cf374958d8e577a44",
+      "gzipSha256": "e4fe957424c347e8316eb85bc3725b7616087514ac7c1210f63c420a9b61f9cd"
+    },
+    {
+      "file": "2026-12-27-v165-shop-funnel-raw-04.jsonl.gz",
+      "firstRecord": 25,
+      "lastRecord": 32,
+      "firstSeed": 103130798,
+      "lastSeed": 103130599,
+      "rawBytes": 8082569,
+      "gzipBytes": 385856,
+      "rawSha256": "f5482463ab6ec9362cead2af0d1eb1cdbcb83c9e7d71c7beb42a09d05c3cbb44",
+      "gzipSha256": "d7326d1df6b9d593da4e1b3adb4e7544315223206370cf678b335916d3e002e5"
+    },
+    {
+      "file": "2026-12-27-v165-shop-funnel-raw-05.jsonl.gz",
+      "firstRecord": 33,
+      "lastRecord": 40,
+      "firstSeed": 103131025,
+      "lastSeed": 103131622,
+      "rawBytes": 7750729,
+      "gzipBytes": 378084,
+      "rawSha256": "a4793f4d3e57a75a65462d6903eeca52305c4709279e1d0d244ed44f83c1f9a1",
+      "gzipSha256": "8938289665f7063df7b45a7bb32770614591873755dc4427ec002bdd849acd4b"
+    },
+    {
+      "file": "2026-12-27-v165-shop-funnel-raw-06.jsonl.gz",
+      "firstRecord": 41,
+      "lastRecord": 48,
+      "firstSeed": 103130891,
+      "lastSeed": 103131579,
+      "rawBytes": 8299462,
+      "gzipBytes": 389163,
+      "rawSha256": "7cb46da741363bd13e9d1ed3a1eba4c6a3bfe8a3fe02466cb5925faced3a4d6a",
+      "gzipSha256": "ac83fc9f9a55fa22b182fd08136332352d412bec795590e4247ac3e5bdee72cb"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "scope": "post-hoc exposure only; no independent strength or outcome inference; same physical ID and print per seat/round; intervals can contain multiple actions",
+  "games": 48,
+  "phases": 1728,
+  "strata": {
+    "belowMarginUnbought": {
+      "observations": 287,
+      "episodes": 194,
+      "seatTurns": 151,
+      "games": 44,
+      "profiles": {
+        "balanced": 38,
+        "deathrattle": 24,
+        "economy": 19,
+        "magnetic": 27,
+        "powerLevel": 28,
+        "tempo": 23,
+        "triple": 35
+      }
+    },
+    "noRank": {
+      "observations": 120,
+      "episodes": 76,
+      "seatTurns": 64,
+      "games": 34,
+      "profiles": {
+        "balanced": 11,
+        "deathrattle": 11,
+        "economy": 8,
+        "magnetic": 10,
+        "powerLevel": 16,
+        "tempo": 6,
+        "triple": 14
+      }
+    },
+    "noRankNoIntervalBuy": {
+      "observations": 48,
+      "episodes": 47,
+      "seatTurns": 39,
+      "games": 25,
+      "profiles": {
+        "balanced": 5,
+        "deathrattle": 9,
+        "economy": 7,
+        "magnetic": 6,
+        "powerLevel": 8,
+        "tempo": 4,
+        "triple": 8
+      }
+    },
+    "noRankRefresh": {
+      "observations": 32,
+      "episodes": 32,
+      "seatTurns": 26,
+      "games": 19,
+      "profiles": {
+        "balanced": 3,
+        "deathrattle": 6,
+        "economy": 5,
+        "magnetic": 4,
+        "powerLevel": 5,
+        "tempo": 3,
+        "triple": 6
+      }
+    },
+    "noRankNoSpellNoActivationPreserveGrowth": {
+      "observations": 44,
+      "episodes": 43,
+      "seatTurns": 35,
+      "games": 22,
+      "profiles": {
+        "balanced": 5,
+        "deathrattle": 8,
+        "economy": 6,
+        "magnetic": 6,
+        "powerLevel": 7,
+        "tempo": 4,
+        "triple": 7
+      }
+    },
+    "strictRefresh": {
+      "observations": 28,
+      "episodes": 28,
+      "seatTurns": 22,
+      "games": 16,
+      "profiles": {
+        "balanced": 3,
+        "deathrattle": 5,
+        "economy": 4,
+        "magnetic": 4,
+        "powerLevel": 4,
+        "tempo": 3,
+        "triple": 5
+      }
+    },
+    "strictFinalBudget": {
+      "observations": 20,
+      "episodes": 19,
+      "seatTurns": 17,
+      "games": 13,
+      "profiles": {
+        "balanced": 2,
+        "deathrattle": 3,
+        "economy": 2,
+        "magnetic": 3,
+        "powerLevel": 2,
+        "tempo": 3,
+        "triple": 4
+      }
+    },
+    "strictLastWindow": {
+      "observations": 13,
+      "episodes": 13,
+      "seatTurns": 12,
+      "games": 12,
+      "profiles": {
+        "balanced": 1,
+        "deathrattle": 2,
+        "economy": 2,
+        "magnetic": 2,
+        "powerLevel": 3,
+        "tempo": 1,
+        "triple": 2
+      }
+    }
+  }
+}

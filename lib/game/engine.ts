@@ -8911,6 +8911,7 @@ export interface AiDreamAcquisitionState {
   liveRewinderIds:string[];heldRewinderIds:string[];dreamBoardIds:string[];dreamHandIds:string[];dreamShopIds:string[];
 }
 type AiRecruitFlowTracker = {
+  shopDecisionWindows?:AiShopDecisionWindow[];
   squirkyShopWindows?:AiSquirkyShopWindow[];
   squirkyCasts?:AiSquirkyCastReceipt[];
   healthWindows?:AiHealthResourceWindow[];
@@ -28902,6 +28903,77 @@ function observeAiSquirkyShopWindow(state:GameState,player:PlayerState,actions:n
     })});
 }
 
+/** A detached quote/rank snapshot of the actual shop at a native decision
+ * boundary. "Certified" means native scoring passes, not a guaranteed
+ * subsequent transaction. No probes, clones, or outcome information. */
+export interface AiShopDecisionOffer{
+  id:string;definitionId:string;tier:number;golden:boolean;stats:number;
+  currency:"gold"|"health"|null;cost:number|null;affordable:boolean;canBuy:boolean;excluded:boolean;
+  copies:number;magnetic:boolean;safeToPlay:boolean|null;rawPlayDamage:number|null;
+  acquiredStats:number|null;rankScore:number|null;
+  bestReplacement:{soldId:string;gain:number;growthLoss:number;refund:number;statsDelta:number}|null;
+  certifiedReplacement:boolean;
+}
+export interface AiShopDecisionSpell{
+  id:string;definitionId:string;currency:"gold"|"health"|null;cost:number|null;affordable:boolean;
+  canBuy:boolean;score:number|null;
+}
+export interface AiShopDecisionWindow{
+  actions:number;refreshes:number;gold:number;health:number;armor:number;tier:number;
+  handSize:number;boardSize:number;boardStats:number;targetBoardSize:number;replacementMargin:number;
+  bestMinionId:string|null;bestSpellId:string|null;plannedActivationId:string|null;
+  protectedShopId:string|null;purchasesBefore:number;salesBefore:number;refreshesBefore:number;
+  offers:AiShopDecisionOffer[];spells:AiShopDecisionSpell[];
+}
+function observeAiShopDecisionWindow(state:GameState,player:PlayerState,actions:number,refreshes:number,
+  bestMinionId:string|null,bestSpellId:string|null,plannedActivationId:string|null,protectedShopId:string|null):void{
+  const tracker=aiRecruitFlowTrackers.get(state);
+  if(tracker?.player!==player||!tracker.shopDecisionWindows||state.round<6||player.id==="player-0")return;
+  const profile=getAiStrategyProfile(player.id),margin=profile.replacementMargin;
+  const finite=(value:number):number|null=>Number.isFinite(value)?value:null;
+  const offers=player.shop.map((offer,index):AiShopDecisionOffer=>{
+    const quote=getMinionPurchaseQuote(state,player.id,index),canBuy=canAiPurchaseMinion(state,player,index);
+    const excluded=offer.instanceId===protectedShopId,copies=tripleProgressForCandidate(player,offer);
+    const magnetic=player.board.some(target=>canMagnetize(offer,target));
+    let bestReplacement:AiShopDecisionOffer["bestReplacement"]=null;
+    let certifiedReplacement=false,rankScore:number|null=null;
+    let safeToPlay:boolean|null=null,rawPlayDamage:number|null=null,acquiredStats:number|null=null;
+    if(canBuy&&!excluded){
+      safeToPlay=canAiSafelyPlayMinion(state,player,offer);
+      rawPlayDamage=projectedAiMinionPlayDamage(state,player,offer).rawDamage;
+      acquiredStats=flowStats(aiAcquisitionView(player,offer));
+      if(player.board.length===MAX_BOARD_SIZE&&copies<2&&!magnetic){
+        for(const option of aiReplacementOptions(player,offer)){
+          if(!bestReplacement||option.gain>bestReplacement.gain){
+            const sold=player.board[option.boardIndex];
+            bestReplacement={soldId:sold.instanceId,gain:option.gain,growthLoss:option.growthLoss,
+              refund:getMinionSellValue(state,player.id,sold),statsDelta:acquiredStats-flowStats(sold)};
+          }
+        }
+        certifiedReplacement=bestReplacement!==null&&bestReplacement.gain>=margin;
+        if(certifiedReplacement&&aiDreamCanDeploy(player,offer))rankScore=finite(bestReplacement!.gain+cheapGoldPurchaseValue(player,quote));
+      }else rankScore=finite(aiShopMinionScore(player,offer)+cheapGoldPurchaseValue(player,quote));
+    }
+    return {id:offer.instanceId,definitionId:offer.definitionId,tier:offer.tier,golden:offer.golden,stats:flowStats(offer),
+      currency:quote?.currency??null,cost:quote?.cost??null,affordable:quote?.affordable===true,canBuy,excluded,copies,magnetic,
+      safeToPlay,rawPlayDamage,acquiredStats,rankScore,bestReplacement,certifiedReplacement};
+  });
+  // The diagnostic must reproduce the native selector's strict first-on-tie
+  // ranking, including protected offers and null (negative infinity) scores.
+  let selected:AiShopDecisionOffer|undefined;
+  for(const row of offers)if(row.rankScore!==null&&(!selected||row.rankScore>selected.rankScore!))selected=row;
+  if((selected?.id??null)!==bestMinionId)throw Error("shop decision rank mismatch");
+  const spells=tavernSpellShopOffers(player).map((spell):AiShopDecisionSpell=>{
+    const quote=getTavernSpellPurchaseQuote(state,player.id,spell.instanceId),canBuy=canAiPurchaseTavernSpell(state,player,spell);
+    return {id:spell.instanceId,definitionId:spell.definitionId,currency:quote?.currency??null,cost:quote?.cost??null,
+      affordable:quote?.affordable===true,canBuy,score:canBuy?finite(tavernSpellShopAiScore(state,player,spell)):null};
+  });
+  tracker.shopDecisionWindows.push({actions,refreshes,gold:player.gold,health:player.health,armor:player.armor,tier:player.tavernTier,
+    handSize:player.hand.length,boardSize:player.board.length,boardStats:player.board.reduce((n,c)=>n+flowStats(c),0),
+    targetBoardSize:aiTargetBoardSize(state.round),replacementMargin:margin,bestMinionId,bestSpellId,plannedActivationId,protectedShopId,
+    purchasesBefore:tracker.freshPurchases.length,salesBefore:tracker.sales.length,refreshesBefore:tracker.refreshes.length,offers,spells});
+}
+
 /** Research-only R9+ full-board final-budget tradeoff. The native shop
  * selector ranks replacements by net formation gain, but its spell comparison
  * uses gross minion score. Compare conservative permanent warband spell value
@@ -29194,6 +29266,8 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       !needsBoardMinion ||
       aiSpellPreservesTempo(state, player, spellOffer);
     const plannedActivation=aiMinionActivationPlan(state,player);
+    observeAiShopDecisionWindow(state,player,actions,refreshes,bestMinionOffer?.instanceId??null,spellOffer?.instanceId??null,
+      plannedActivation?.source.instanceId??null,galakrondChainTargetInstanceId);
     const decoyPlanned=plannedActivation?.source.definitionId===S15_DECOY_CONJURER_ID;
     // Preserve an available triple except when every highest-Attack tie is
     // that exact triple definition: stealing it then saves a real Gold.
@@ -45710,6 +45784,42 @@ export function advanceHeadlessGameWithRecruitFlowDiagnostics(state:GameState,ob
   assertHeadlessInvariant(next,"output");
   return next;
   }finally{aiGoldenTouchObservers.delete(next);aiGoldenTouchTimingObservers.delete(next);aiFuturefinObservers.delete(next);aiBloodfinObservers.delete(next);aiBloodfinTimingObservers.delete(next);aiRitualCombatObservers.delete(next);earringCycleObservers.delete(next); if(observeHeroDamageHistory)for(const p of next.players)aiHeroDamageHistoryObservers.delete(p);}
+}
+
+export interface AiShopFunnelRow{
+  seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];round:number;
+  before:AiRecruitFlowSnapshot;afterActions:AiRecruitFlowSnapshot;afterEndTurn:AiRecruitFlowSnapshot;
+  purchases:RecruitCardPurchase[];sales:AiRecruitFlowTracker["sales"];refreshes:AiRecruitFlowTracker["refreshes"];
+  windows:AiShopDecisionWindow[];stop:AiRecruitStopDiagnostic;
+  afterActionHandIds:string[];afterActionShopIds:string[];afterEndTurnHandIds:string[];afterEndTurnShopIds:string[];
+  frozen:boolean;
+}
+/** Offline-only actual native offer funnel. Observation snapshots only; the
+ * formal gameplay policy cannot access the tracker or callbacks. */
+export function advanceHeadlessGameWithShopFunnelDiagnostics(state:GameState,observe:(row:AiShopFunnelRow)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit")endTurn(next,(current,player)=>{
+    const tracking=player.id!=="player-0"&&current.round>=6;
+    if(!tracking){runAiRecruit(current,player);finishPlayerRecruit(current,player);return;}
+    const tracker:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[],shopDecisionWindows:[]};
+    const before=flowSnapshot(player);let stop:AiRecruitStopDiagnostic|undefined;
+    aiRecruitFlowTrackers.set(current,tracker);
+    try{
+      runAiRecruit(current,player,row=>{stop=row;});
+      if(!stop)throw Error("missing native shop stop");
+      const afterActions=flowSnapshot(player),afterActionHandIds=player.hand.map(c=>c.instanceId),
+        afterActionShopIds=[...player.shop,...tavernSpellShopOffers(player)].map(c=>c.instanceId);
+      finishPlayerRecruit(current,player);
+      observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn:flowSnapshot(player),
+        purchases:tracker.freshPurchases.map(x=>({...x})),sales:tracker.sales.map(x=>({...x})),refreshes:tracker.refreshes.map(x=>({...x})),
+        windows:tracker.shopDecisionWindows!,stop,afterActionHandIds,afterActionShopIds,afterEndTurnHandIds:player.hand.map(c=>c.instanceId),
+        afterEndTurnShopIds:[...player.shop,...tavernSpellShopOffers(player)].map(c=>c.instanceId),frozen:player.frozen});
+    }finally{aiRecruitFlowTrackers.delete(current);}
+  });
+  else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
 }
 
 /** Narrow offline entry point; normal gameplay and other research callers
