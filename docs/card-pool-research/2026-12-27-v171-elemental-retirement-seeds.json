@@ -1,0 +1,209 @@
+{
+  "spec": {
+    "blockStart": 103270001,
+    "blockSize": 2000,
+    "salt": "r189-v171-elemental-retirement-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103273001,
+    "seeds": 8
+  },
+  "unconditionalCount": 16,
+  "targetedCount": 16,
+  "playedGames": 0,
+  "schedule": [
+    {
+      "seed": 103271792,
+      "stratum": "unconditional",
+      "elemental": false,
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103271739,
+      "stratum": "unconditional",
+      "elemental": true,
+      "event": "system-event-money-match"
+    },
+    {
+      "seed": 103270211,
+      "stratum": "unconditional",
+      "elemental": false,
+      "event": "system-event-titan-grip"
+    },
+    {
+      "seed": 103270247,
+      "stratum": "unconditional",
+      "elemental": false,
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103270977,
+      "stratum": "unconditional",
+      "elemental": false,
+      "event": "system-event-titan-grip"
+    },
+    {
+      "seed": 103271361,
+      "stratum": "unconditional",
+      "elemental": true,
+      "event": "system-event-sandglass"
+    },
+    {
+      "seed": 103271229,
+      "stratum": "unconditional",
+      "elemental": false,
+      "event": "system-event-match-fixing"
+    },
+    {
+      "seed": 103271901,
+      "stratum": "unconditional",
+      "elemental": false,
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103271633,
+      "stratum": "unconditional",
+      "elemental": true,
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103271866,
+      "stratum": "unconditional",
+      "elemental": true,
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103270978,
+      "stratum": "unconditional",
+      "elemental": true,
+      "event": "system-event-final-hour"
+    },
+    {
+      "seed": 103270475,
+      "stratum": "unconditional",
+      "elemental": true,
+      "event": "system-event-sandglass"
+    },
+    {
+      "seed": 103270164,
+      "stratum": "unconditional",
+      "elemental": true,
+      "event": "system-event-full-house"
+    },
+    {
+      "seed": 103271705,
+      "stratum": "unconditional",
+      "elemental": true,
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103271859,
+      "stratum": "unconditional",
+      "elemental": false,
+      "event": "system-event-refund-trick"
+    },
+    {
+      "seed": 103270288,
+      "stratum": "unconditional",
+      "elemental": true,
+      "event": "system-event-sindorei-mirror"
+    },
+    {
+      "seed": 103270547,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103271488,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103270895,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-light-the-way"
+    },
+    {
+      "seed": 103270806,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-sandglass"
+    },
+    {
+      "seed": 103270359,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103270215,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-gold-carryover"
+    },
+    {
+      "seed": 103270531,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-money-match"
+    },
+    {
+      "seed": 103271684,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103270791,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103270857,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103270385,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103270404,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-money-match"
+    },
+    {
+      "seed": 103271769,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103270356,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-norgannon"
+    },
+    {
+      "seed": 103271179,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103271158,
+      "stratum": "elemental",
+      "elemental": true,
+      "event": "system-event-amanthul"
+    }
+  ]
+}

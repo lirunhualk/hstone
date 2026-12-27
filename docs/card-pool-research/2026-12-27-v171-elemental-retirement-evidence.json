@@ -1,0 +1,162 @@
+{
+  "build": 260747,
+  "officialNotes": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "latestPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "source": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba"
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+    }
+  },
+  "retired": {
+    "BG25_041": {
+      "enUS": {
+        "name": "Felemental",
+        "id": "BG25_041",
+        "tier": 3,
+        "tribes": [
+          "ELEMENTAL",
+          "DEMON"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG25_041_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "邪能元素",
+        "id": "BG25_041",
+        "tier": 3,
+        "tribes": [
+          "ELEMENTAL",
+          "DEMON"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG25_041_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG31_859": {
+      "enUS": {
+        "name": "Technical Element",
+        "id": "BG31_859",
+        "tier": 3,
+        "tribes": [
+          "ELEMENTAL",
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG31_859_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "科技元素体",
+        "id": "BG31_859",
+        "tier": 3,
+        "tribes": [
+          "ELEMENTAL",
+          "MECHANICAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG31_859_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG32_842": {
+      "enUS": {
+        "name": "Glowing Cinder",
+        "id": "BG32_842",
+        "tier": 4,
+        "tribes": [
+          "ELEMENTAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG32_842_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "辐光余烬",
+        "id": "BG32_842",
+        "tier": 4,
+        "tribes": [
+          "ELEMENTAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG32_842_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BGS_116": {
+      "enUS": {
+        "name": "Refreshing Anomaly",
+        "id": "BGS_116",
+        "tier": 4,
+        "tribes": [
+          "ELEMENTAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "TB_BaconUps_167",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "刷新畸体",
+        "id": "BGS_116",
+        "tier": 4,
+        "tribes": [
+          "ELEMENTAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "TB_BaconUps_167",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    },
+    "BG26_162": {
+      "enUS": {
+        "name": "Dancing Barnstormer",
+        "id": "BG26_162",
+        "tier": 5,
+        "tribes": [
+          "ELEMENTAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG26_162_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      },
+      "zhCN": {
+        "name": "农场热舞旋风",
+        "id": "BG26_162",
+        "tier": 5,
+        "tribes": [
+          "ELEMENTAL"
+        ],
+        "poolMinion": null,
+        "premiumId": "BG26_162_G",
+        "premiumPoolMinion": null,
+        "priorPoolCategory": "minion:ordinary-candidate",
+        "currentCategory": null
+      }
+    }
+  },
+  "scope": "Versioned ordinary Elemental retirements only. Felemental portrait explicitly generates old print; exclude from local mixed-pool availability in v171, not an official blanket assertion. Naga retired cohort withheld because local Naga still selected and only two current matching cards remain."
+}

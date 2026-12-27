@@ -1,0 +1,37 @@
+{
+  "protocol": "r189-v171-elemental-retirement-v1",
+  "parent": "fbc12754446562819980d217c0d637c8d79d9019",
+  "spec": {
+    "blockStart": 103270001,
+    "blockSize": 2000,
+    "salt": "r189-v171-elemental-retirement-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103273001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "manifestSha256": "57645557dcf7313a6a1691ca24b52c9bd63462d8ead573c6c30a22d123a9ed53",
+  "poolHash": "e4ce914e8552ad2271932502bdd8015a97ef8485360f33908ae9ecfa9a33d986",
+  "baselinePoolHash": "dd48f4ab863a7db20174639bc590f8c6d142accfffc70fab54eb675cc7514a6f",
+  "candidateFilesSha256": {
+    "scripts/smoke-s15-v171.ts": "36c3b90e65f9db46321935e8661cdf0c5b734d93f80e08dda9cda34f9be4aab9",
+    "lib/game/engine.ts": "89b3f0495da2682010cc0d70ba1279ba2983f9a501c251087990174a829b5323",
+    "lib/game/content.ts": "43d1385ca29f99b3900c7e9878cce1d967814b154cc55320fc546ae3026e7a4b",
+    "lib/game/save.ts": "7697f2f03f078576b2df1bda166f2d2f722a2eae19fed243f1197320dc05b5f6",
+    "lib/game/s15-rotation-v170.ts": "d8b59bb340233309d1fd2a9183700bfee3ac39a96536884af895cca3659913d3",
+    "lib/game/s15-rotation-v171.ts": "41a6e9618aed5e5bbb660be023164c4e68d1122c813937cc4e3539aa0a96ce3d",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "59ea9325b7cf35bffd0da60917656493d2f82a878c48fa0e5f7a63bc6959becb"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "89b3f0495da2682010cc0d70ba1279ba2983f9a501c251087990174a829b5323",
+    "lib/game/content.ts": "cf650d3477c1b26b3eec4233a98be74cbd059c76d3d0d23285cd7354e1635c8e",
+    "lib/game/save.ts": "7697f2f03f078576b2df1bda166f2d2f722a2eae19fed243f1197320dc05b5f6",
+    "lib/game/s15-rotation-v170.ts": "8e699042517d2496e60f49d34d21bf77ca7833a11c13663386543c48dcfdb931",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "59ea9325b7cf35bffd0da60917656493d2f82a878c48fa0e5f7a63bc6959becb"
+  },
+  "scope": "16 unconditional + 16 initial Elemental lobbies, no new or prior retired identities or coupled portrait, native/save parity; 8 frozen v170 parent matches. No AI strength claim."
+}
