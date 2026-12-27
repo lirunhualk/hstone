@@ -1,3 +1,4 @@
+import {S15_V163_ROSTER_VERSION,S15_DESERT_DUELIST_ID} from "../lib/game/s15-rotation-v163.ts";
 import {S15_V162_ROSTER_VERSION,S15_DRIFTAWAY_DJINNI_ID} from "../lib/game/s15-rotation-v162.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -801,5 +802,38 @@ test("v162 printed Djinni normal/golden combat growth follows a Dragon shield, w
     const cause=battle.events.find(e=>e.targetInstanceId===dragon.instanceId&&e.minion?.divineShield);
     assert.ok(cause&&growth[0].index>cause.index);
     assert.equal(humanPlayer(state).board.find(c=>c.instanceId===grower.instanceId)?.attack,grower.attack);
+  }
+});
+
+test("v163 printed Duelist normal/golden combat pulses cover a living board and nested Dragon shield exactly once",()=>{
+  for(const golden of [false,true]){
+    const duel=(golden?goldenMinion:definitionMinion)(S15_DESERT_DUELIST_ID,"duel-source",{health:200});
+    const bird=definitionMinion("s15-BG26_805","duel-bird",{health:100});
+    const a=stage4Survivor("duel-dragon-a",5),b=stage4Survivor("duel-dragon-b",3);
+    const enemy=definitionMinion(S15_DESERT_DUELIST_ID,"duel-enemy",{health:1000,taunt:true});
+    const own=[bird,a,b,duel];
+    const {battle,state,humanId}=stage4Combat(0xfa101,own,[enemy],undefined,S15_V163_ROSTER_VERSION);
+    const growth=battle.events.filter(e=>e.message.includes("因友方获得额外关键词")&&e.actorInstanceId===duel.instanceId);
+    assert.equal(growth.length,own.length*(golden?4:2));
+    assert.deepEqual(growth.map(e=>e.targetInstanceId),Array.from({length:golden?4:2},()=>own.map(c=>c.instanceId)).flat());
+    assert.ok(growth.every(e=>e.actorPlayerId===humanId&&e.targetPlayerId===humanId&&e.attackDelta===6&&e.healthDelta===6&&!e.retained));
+    assert.equal(battle.events.filter(e=>e.message.includes("因友方获得额外关键词")&&e.actorInstanceId===enemy.instanceId).length,0);
+    assert.equal(humanPlayer(state).board.find(c=>c.instanceId===duel.instanceId)?.attack,duel.attack);
+  }
+});
+test("v163 Duelist combat growth applies retention separately to normal and golden Tarecgosa",()=>{
+  for(const golden of [false,true]){
+    const duel=definitionMinion(S15_DESERT_DUELIST_ID,"duel-retention-source",{health:200});
+    const bird=definitionMinion("s15-BG26_805","duel-retention-bird",{health:100});
+    const a=stage4Survivor("duel-retention-dragon",5);
+    const keeper=(golden?goldenMinion:definitionMinion)("BG21_015","duel-retention-keeper",{health:200});
+    const {battle,state}=stage4Combat(0xfa101,[bird,a,duel,keeper],[stage4Wall()],undefined,S15_V163_ROSTER_VERSION);
+    const own=battle.events.filter(e=>e.message.includes("因友方获得额外关键词")&&e.actorInstanceId===duel.instanceId);
+    assert.equal(own.length,4);
+    assert.equal(own.filter(e=>e.retained).length,1);
+    const retained=own.find(e=>e.targetInstanceId===keeper.instanceId)!;
+    assert.deepEqual([retained.attackDelta,retained.healthDelta,retained.retentionMultiplier],[6,6,golden?2:1]);
+    assert.deepEqual([humanPlayer(state).board.find(c=>c.instanceId===keeper.instanceId)?.attack,humanPlayer(state).board.find(c=>c.instanceId===keeper.instanceId)?.health],
+      [keeper.attack+(golden?12:6),keeper.health+(golden?12:6)]);
   }
 });

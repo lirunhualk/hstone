@@ -1,3 +1,4 @@
+import {S15_V163_ROSTER_VERSION,S15_DESERT_DUELIST_ID} from "../lib/game/s15-rotation-v163.ts";
 import {S15_V162_ROSTER_VERSION,S15_DRIFTAWAY_DJINNI_ID} from "../lib/game/s15-rotation-v162.ts";
 import {S15_V161_ROSTER_VERSION,S15_WINNERS_BREAD_ID} from "../lib/game/s15-rotation-v161.ts";
 import {pendingWinnersBread,WINNERS_BREAD_ATTACK_COUNTER,WINNERS_BREAD_HEALTH_COUNTER,WINNERS_BREAD_ROUND_COUNTER} from "../lib/game/winners-bread.ts";
@@ -645,7 +646,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V162_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V163_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -11661,4 +11662,99 @@ test("v162 AI legally spends zero Gold on a real Temple activation with a Djinni
   const before=actual.before.board.find(c=>c.definitionId===S15_DRIFTAWAY_DJINNI_ID);
   const after=actual.afterActions.board.find(c=>c.definitionId===S15_DRIFTAWAY_DJINNI_ID);
   assert.ok(before&&after&&after.stats>=before.stats+14);
+});
+
+test("v163 Desert Duelist exact six-star print, Elemental pool and v162 isolation",()=>{
+  const d=getMinionDefinition(S15_DESERT_DUELIST_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.tribe,d.attack,d.health,d.afterFriendlyGainsBonusKeyword],
+    ["BG37_888","BG37_888_G","沙漠决斗者",6,"elemental",6,6,{attack:6,health:6,target:"allFriendly"}]);
+  assert.match(d.goldenDescription!,/触发两次/);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V162_ROSTER_VERSION),now=createGame(123,undefined,season,S15_V163_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_DESERT_DUELIST_ID]);
+    assert.deepEqual(now.spellPool,old.spellPool);
+    assert.equal(now.pool[S15_DESERT_DUELIST_ID]>0,now.activeTribes.includes("elemental"));
+    restoreSave(old);restoreSave(now);
+    old.pool[S15_DESERT_DUELIST_ID]=0;assert.equal(normalizePersistedGameState(old),null);
+    delete now.pool[S15_DESERT_DUELIST_ID];assert.equal(normalizePersistedGameState(now),null);
+  }
+});
+function duelistFixture(copies=1,requiresDragon=false):GameState{
+  let s=eligibleRotationState(S15_DESERT_DUELIST_ID,S15_V163_ROSTER_VERSION);
+  if(requiresDragon){
+    for(let seed=1;seed<200;seed++){
+      const candidate=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V163_ROSTER_VERSION);
+      if(candidate.pool[S15_DESERT_DUELIST_ID]>0&&candidate.pool.BG35_814>0){s=candidate;break;}
+    }
+    assert.ok(s.pool.BG35_814>0);
+  }
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_DESERT_DUELIST_ID,copies);s=engineerAdd(s,S15_TEMPLE_KEEPER_ID);
+  s=engineerAdd(s,"BG35_801");s.round=9;
+  return s;
+}
+test("v163 actual Duelist ordinary/golden +6/+6 to every board minion per non-Elemental Temple keyword, not hand or enemy",()=>{
+  for(const copies of [1,3]){
+    let s=duelistFixture(copies);
+    s=buyCopies(s,"BG35_801");
+    const p=s.players[0],target=templeTarget(s),source=templeSource(s),own=p.board[0],before=p.board.map(c=>[c.instanceId,c.attack,c.health] as const);
+    const held=p.hand.find(c=>c.definitionId==="BG35_801");assert.ok(held&&held.kind==="minion");
+    const opponent=s.players[1].board;
+    assert.equal(own.golden,copies===3);
+    for(const [key,marker] of V117_KEYWORDS){target[key]=false;delete target[marker];}
+    const action={type:"ACTIVATE_MINION" as const,sourceInstanceId:source.instanceId,targetInstanceId:target.instanceId};
+    const actual=gameReducer(s,action);
+    const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+    assert.deepEqual(gameTransitionWithBonusKeywordGainDiagnostics(s,action,row=>rows.push(row)).state,actual);
+    assert.equal(rows.filter(r=>r.origin==="temple").length,2);
+    const delta=copies===3?24:12;
+    for(const [id,a,h] of before){
+      const c=actual.players[0].board.find(c=>c.instanceId===id)!;
+      assert.deepEqual([c.attack,c.health],[a+delta,h+delta]);
+    }
+    assert.deepEqual(actual.players[0].hand.find(c=>c.instanceId===held.instanceId),held);
+    assert.deepEqual(actual.players[1].board,opponent);
+    s=restoreSave(actual);assert.equal(gameReducer(s,action),s);
+  }
+});
+test("v163 normal/golden Duelist nested Dragon mission grant and Djinni each fire once per physical keyword",()=>{
+  for(const copies of [1,3]){
+    let s=duelistFixture(copies,true);
+    s=engineerAdd(s,"BG35_814");s=engineerAdd(s,S15_DRIFTAWAY_DJINNI_ID);
+    const p=s.players[0],target=templeTarget(s),dragon=p.board.find(c=>c.definitionId==="BG35_814")!;
+    for(const [key,marker] of V117_KEYWORDS){target[key]=key!=="resilient";delete target[marker];}
+    dragon.attack=3;dragon.divineShield=false;dragon.effectCounters={};
+    const before=p.board.map(c=>({id:c.instanceId,a:c.attack,h:c.health,definitionId:c.definitionId}));
+    s=restoreSave(templeActivate(s,target.instanceId));
+    const factor=copies===3?2:1;
+    for(const row of before){
+      const c=s.players[0].board.find(c=>c.instanceId===row.id)!;
+      const ownExtra=row.definitionId===S15_DRIFTAWAY_DJINNI_ID;
+      assert.deepEqual([c.attack,c.health],[row.a+12*factor+(ownExtra?6:0),row.h+12*factor+(ownExtra?8:0)]);
+    }
+    assert.equal(s.players[0].board.find(c=>c.instanceId===dragon.instanceId)?.divineShield,true);
+  }
+});
+test("v163 all seven AI profiles legally activate a Temple with Duelist for actual full-team stats",()=>{
+  for(let seat=1;seat<=7;seat++){
+    let s=duelistFixture();
+    s.players[0].gold=0;s.players[0].freeRefreshes=0;
+    for(const c of s.players[0].board)if(c.definitionId!==S15_TEMPLE_KEEPER_ID)for(const [k,marker] of V117_KEYWORDS){c[k]=false;delete c[marker];}
+    s=bankerAllBots(s);
+    if(seat!==1){
+      const previous=s.players[1],actual=s.players[seat];
+      Object.assign(actual,{alive:true,health:40,armor:0,board:previous.board,hand:previous.hand,shop:previous.shop,spellShop:previous.spellShop,
+        additionalSpellShop:previous.additionalSpellShop,gold:0,tavernTier:6,heroPowerId:null,trinketIds:[],freeRefreshes:0});
+      Object.assign(previous,{alive:false,health:0,board:[],hand:[],shop:[],spellShop:null,additionalSpellShop:[]});
+    }
+    const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+    const result=advanceHeadlessGameWithRecruitFlowDiagnostics(s,row=>rows.push(row));
+    assert.deepEqual(result,advanceHeadlessGame(s));
+    const actual=rows.find(r=>r.seat==="player-"+seat)!;
+    assert.ok(actual.activations?.some(r=>r.sourceDefinitionId===S15_TEMPLE_KEEPER_ID&&r.goldCost===0));
+    for(const row of actual.before.board){
+      const after=actual.afterActions.board.find(c=>c.instanceId===row.instanceId);
+      assert.ok(after&&after.stats>=row.stats+24,actual.profile);
+    }
+  }
 });

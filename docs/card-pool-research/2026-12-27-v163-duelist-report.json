@@ -1,0 +1,37 @@
+{
+  "protocol": "R174 v163 fixed Desert Duelist card rule smoke, not strength evidence",
+  "range": {
+    "startSeed": 103090001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103091001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v163",
+    "poolHash": "64cff6659c5cd6e931e8088f3686d8cf7f30d51d0c48dd90a977cdf189e81acb",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v162",
+    "poolHash": "3d40c4d3b0b862f4f47b27fa760cabda41c53c6a1533ff879af82a72856c6b95",
+    "initialHealth": 40
+  },
+  "completed": 32,
+  "phases": 1162,
+  "eligibleGames": 15,
+  "purchaseCount": 0,
+  "watcherBoardPhases": 6,
+  "aiCombatPulses": 0,
+  "aiLateCombatPulses": 0,
+  "templeTargetActivations": 0,
+  "verifiedSaves": 0,
+  "profiles": [],
+  "legacyCompleted": 8,
+  "legacyPhases": 294
+}

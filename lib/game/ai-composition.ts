@@ -207,7 +207,7 @@ export function aiCompositionValue(
     // may already have been used. Discount this forward-looking slot value.
     growth+=Math.min(3,opportunities)*0.65*keywordGrowers.reduce((sum,{definition,scale})=>{
       const e=definition.afterFriendlyGainsBonusKeyword!;
-      return sum+(e.attack+e.health)*scale;
+      return sum+(e.attack+e.health)*scale*(e.target==="allFriendly"?board.filter(c=>c.health>0).length:1);
     },0);
   }
   const spellSources = sources.filter(({ definition }) =>

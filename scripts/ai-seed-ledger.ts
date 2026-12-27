@@ -3117,6 +3117,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103081008,
       retirementReason: "frozen-v161-exact-legacy-compatibility-for-v162",
     }),
+    Object.freeze({
+      id: "frostlamp-v163-103090001-duelist-natural-smoke-consumed",
+      disposition: "consumed",
+      startSeed: 103090001,
+      endSeed: 103090032,
+      retirementReason: "frozen-new-Duelist-rule-smoke-three-path-parity",
+    }),
+    Object.freeze({
+      id: "frostlamp-v162-103091001-duelist-legacy-parity-consumed",
+      disposition: "consumed",
+      startSeed: 103091001,
+      endSeed: 103091008,
+      retirementReason: "frozen-v162-exact-legacy-compatibility-for-v163",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

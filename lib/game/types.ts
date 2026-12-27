@@ -1396,10 +1396,9 @@ export interface MinionDefinition {
   afterFriendlyGainsHealth?: FriendlyHealthGainTrigger;
   /** Fires once after another friendly board minion actually gains positive Attack. */
   afterFriendlyGainsAttack?: FriendlyAttackGainTrigger;
-  /** Native fresh Bonus Keyword gain: self stats per pulse. Golden repeats the
-   * pulse twice, rather than combining it with a second stat packet. Not yet
-   * assigned to a playable definition until recruit/combat coverage is complete. */
-  afterFriendlyGainsBonusKeyword?: { attack: number; health: number };
+  /** Native fresh Bonus Keyword gain: default self or all living friendlies
+   * per pulse. Golden repeats the effect twice as independent stat packets. */
+  afterFriendlyGainsBonusKeyword?: { attack: number; health: number; target?: "allFriendly" };
 
   /** Fires once after each Battlecry pulse actually finishes resolving. */
   afterBattlecryTriggered?: BattlecryTriggeredTrigger;

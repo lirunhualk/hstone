@@ -1,0 +1,170 @@
+{
+  "build": 260747,
+  "patch": "37.2.2",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": {
+        "BG37_888": {
+          "id": "BG37_888",
+          "dbfId": 135876,
+          "name": "Desert Duelist",
+          "text": "Whenever a friendly minion gains a <b>Bonus Keyword</b>, give your minions +6/+6.",
+          "attack": 6,
+          "health": 6,
+          "techLevel": 6,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 135877
+        },
+        "BG37_888_G": {
+          "id": "BG37_888_G",
+          "dbfId": 135877,
+          "name": "Desert Duelist",
+          "text": "Whenever a friendly minion gains a <b>Bonus Keyword</b>, give your minions +6/+6 twice.",
+          "attack": 12,
+          "health": 12,
+          "techLevel": 6,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsNormalDbfId": 135876
+        }
+      }
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": {
+        "BG37_888": {
+          "id": "BG37_888",
+          "dbfId": 135876,
+          "name": "沙漠决斗者",
+          "text": "每当一个友方随从获得一个<b>额外关键词</b>，使你的随从获得+6/+6。",
+          "attack": 6,
+          "health": 6,
+          "techLevel": 6,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 135877
+        },
+        "BG37_888_G": {
+          "id": "BG37_888_G",
+          "dbfId": 135877,
+          "name": "沙漠决斗者",
+          "text": "每当一个友方随从获得一个<b>额外关键词</b>，使你的随从获得+6/+6，触发两次。",
+          "attack": 12,
+          "health": 12,
+          "techLevel": 6,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsNormalDbfId": 135876
+        }
+      }
+    }
+  },
+  "xml": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "cards": {
+      "BG37_888": {
+        "dbfId": 135876,
+        "tags": {
+          "TAG_SCRIPT_DATA_NUM_1": 6,
+          "TAG_SCRIPT_DATA_NUM_2": 6,
+          "HEALTH": 6,
+          "ATK": 6,
+          "CARDRACE": 18,
+          "CARDTYPE": 4,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 135877,
+          "TECH_LEVEL": 6,
+          "IS_BACON_POOL_MINION": 1,
+          "BACON_SUBSET_ELEMENTALS": 1
+        }
+      },
+      "BG37_888_G": {
+        "dbfId": 135877,
+        "tags": {
+          "TAG_SCRIPT_DATA_NUM_1": 6,
+          "TAG_SCRIPT_DATA_NUM_2": 6,
+          "PREMIUM": 1,
+          "HEALTH": 12,
+          "ATK": 12,
+          "CARDRACE": 18,
+          "CARDTYPE": 4,
+          "TECH_LEVEL": 6,
+          "BACON_TRIPLED_BASE_MINION_ID": 135876
+        }
+      }
+    }
+  },
+  "art": {
+    "BG37_888": {
+      "256": {
+        "url": "https://art.hearthstonejson.com/v1/256x/BG37_888.webp",
+        "sha256": "c8272be8a35361952ff4f85c640dec3bb20c8d7479524b83b2d0ca0cbbaee2a8",
+        "type": "image/webp",
+        "width": 256,
+        "height": 256,
+        "httpSuccess": true
+      },
+      "512": {
+        "url": "https://art.hearthstonejson.com/v1/512x/BG37_888.webp",
+        "sha256": "7d824263bb11b6d401a9d368b541fd1afe51cf32a67d5203ff7b34e16346ba70",
+        "type": "image/webp",
+        "width": 512,
+        "height": 512,
+        "httpSuccess": true
+      }
+    },
+    "BG37_888_G": {
+      "256": {
+        "url": "https://art.hearthstonejson.com/v1/256x/BG37_888_G.webp",
+        "sha256": "c8272be8a35361952ff4f85c640dec3bb20c8d7479524b83b2d0ca0cbbaee2a8",
+        "type": "image/webp",
+        "width": 256,
+        "height": 256,
+        "httpSuccess": true
+      },
+      "512": {
+        "url": "https://art.hearthstonejson.com/v1/512x/BG37_888_G.webp",
+        "sha256": "7d824263bb11b6d401a9d368b541fd1afe51cf32a67d5203ff7b34e16346ba70",
+        "type": "image/webp",
+        "width": 512,
+        "height": 512,
+        "httpSuccess": true
+      }
+    }
+  },
+  "officialEnglish": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "officialChinesePreview": "https://hs.blizzard.cn/news/24316976/",
+  "note": "Earlier Chinese preview incorrectly restricted trigger to friendly Elementals; fixed EN and CN card text both say friendly minion.",
+  "latestEtagMatchesFixed": {
+    "enUS": "53d7d00b5c2cdfa1c0aa42debe4d4478-2",
+    "zhCN": "2030b4fa8e3869450949ce9caf76f1eb-2"
+  }
+}

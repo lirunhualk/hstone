@@ -1,3 +1,4 @@
+import {S15_DESERT_DUELIST_ID} from "./s15-rotation-v163.ts";
 import {hasV162Rules,S15_DRIFTAWAY_DJINNI_ID} from "./s15-rotation-v162.ts";
 import {hasV161Rules,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
 import {addWinnersBread,pendingWinnersBread,takeWinnersBread,winnersBreadRound} from "./winners-bread.ts";
@@ -6610,6 +6611,7 @@ type RecruitBonusKeywordGrowthPulse = {
   watcher: BoardMinionInstance;
   attack: number;
   health: number;
+  allFriendly: boolean;
 };
 const pendingRecruitBonusKeywordGrowth = new WeakMap<PlayerState, RecruitBonusKeywordGrowthPulse[]>();
 
@@ -6629,7 +6631,7 @@ function dispatchRecruitBonusKeywordGrowth(
       const trigger = getMinionDefinition(component.definitionId).afterFriendlyGainsBonusKeyword;
       if (!trigger) continue;
       for (let i = 0; i < (component.golden ? 2 : 1); i++) {
-        pulses.push({ watcher, attack: trigger.attack, health: trigger.health });
+        pulses.push({ watcher, attack: trigger.attack, health: trigger.health, allFriendly: trigger.target==="allFriendly" });
       }
     }
   }
@@ -6643,9 +6645,13 @@ function dispatchRecruitBonusKeywordGrowth(
   try {
     // Nested grants append to this queue rather than interrupting an event.
     for (let i = 0; i < pulses.length; i++) {
-      const { watcher, attack, health } = pulses[i];
+      const { watcher, attack, health, allFriendly } = pulses[i];
       if (watcher.health > 0 && player.board.includes(watcher)) {
-        buffMinions([watcher], attack, health, player.board, player);
+        // Each printed pulse sees the living recipients at its start.
+        // Re-entrant keyword events wait until the captured pulse finishes.
+        const targets=allFriendly?player.board.filter(c=>c.health>0):[watcher];
+        for(const recipient of targets)if(recipient.health>0&&player.board.includes(recipient))
+          buffMinions([recipient], attack, health, player.board, player);
       }
     }
   } finally {
@@ -6693,6 +6699,7 @@ type CombatBonusKeywordGrowthPulse = {
   component: MinionEffectSource;
   attack: number;
   health: number;
+  allFriendly: boolean;
 };
 const COMBAT_KEYWORD_GROWTH = new WeakMap<BattleEvent[], CombatBonusKeywordGrowthPulse[]>();
 const COMBAT_KEYWORD_GROWTH_CAUSES = new WeakMap<Omit<BattleEvent, "index">, CombatBonusKeywordGrowthPulse[]>();
@@ -6712,7 +6719,7 @@ function captureCombatKeywordGrowth(context: CombatContext, ownerId: PlayerId,
       const trigger = getMinionDefinition(component.definitionId).afterFriendlyGainsBonusKeyword;
       if (!trigger) continue;
       for (let i = 0; i < (component.golden ? 2 : 1); i++)
-        pulses.push({ context, ownerId, watcher, component, attack: trigger.attack, health: trigger.health });
+        pulses.push({ context, ownerId, watcher, component, attack: trigger.attack, health: trigger.health, allFriendly: trigger.target==="allFriendly" });
     }
   }
   return pulses;
@@ -6774,21 +6781,26 @@ function drainCombatKeywordGrowth(events: BattleEvent[]): void {
   try {
     // Appended nested gains wait behind previously captured pulses.
     for (let i = 0; i < queue.length; i++) {
-      const { context, ownerId, watcher, component, attack, health } = queue[i];
+      const { context, ownerId, watcher, component, attack, health, allFriendly } = queue[i];
       const outstanding = (COMBAT_KEYWORD_GROWTH_OUTSTANDING.get(events) ?? 0) - 1;
       if (outstanding < 0) throw Error("combat keyword growth pulse accounting underflow");
       if (outstanding === 0) COMBAT_KEYWORD_GROWTH_OUTSTANDING.delete(events);
       else COMBAT_KEYWORD_GROWTH_OUTSTANDING.set(events, outstanding);
       if (watcher.health <= 0 || !context.boards[ownerId].includes(watcher)) continue;
-      const gain = applyCombatEnchantingGain(context, ownerId, watcher, { attack, health });
-      pushBattleEvent(events, {
-        type: "buff", actorPlayerId: ownerId, actorInstanceId: watcher.instanceId,
-        targetPlayerId: ownerId, targetInstanceId: watcher.instanceId,
-        attackDelta: attack, healthDelta: health + gain.attackGainHealth,
-        minion: cloneMinion(watcher), retained: gain.retentionMultiplier > 0,
-        ...(gain.retentionMultiplier > 0 ? { retentionMultiplier: gain.retentionMultiplier } : {}),
-        message: `${rallySourceLabel(component)}因友方获得额外关键词，获得+${attack}/+${health}。`,
-      });
+      const targets=allFriendly?context.boards[ownerId].filter(c=>c.health>0):[watcher];
+      for(const recipient of targets){
+        if(recipient.health<=0||!context.boards[ownerId].includes(recipient))continue;
+        const gain = applyCombatEnchantingGain(context, ownerId, recipient, { attack, health });
+        pushBattleEvent(events, {
+          type: "buff", actorPlayerId: ownerId, actorInstanceId: watcher.instanceId,
+          targetPlayerId: ownerId, targetInstanceId: recipient.instanceId,
+          attackDelta: attack, healthDelta: health + gain.attackGainHealth,
+          minion: cloneMinion(recipient), retained: gain.retentionMultiplier > 0,
+          ...(gain.retentionMultiplier > 0 ? { retentionMultiplier: gain.retentionMultiplier } : {}),
+          message: allFriendly?`${rallySourceLabel(component)}因友方获得额外关键词，使${recipient.name}获得+${attack}/+${health}。`:
+            `${rallySourceLabel(component)}因友方获得额外关键词，获得+${attack}/+${health}。`,
+        });
+      }
     }
   } finally {
     COMBAT_KEYWORD_GROWTH.delete(events);
@@ -12127,7 +12139,10 @@ function aiTempleKeywordValue(player:PlayerState,target:BoardMinionInstance,coun
     taunt:target.health>=averageStats/2?1:-2};
   const growerValue=player.board.filter(c=>c.health>0&&c.definitionId===S15_DRIFTAWAY_DJINNI_ID)
     .reduce((sum,c)=>sum+7*(c.golden?2:1),0);
-  return Math.min(count,missing.length)*(missing.reduce((sum,k)=>sum+values[k],0)/missing.length+Math.min(14,growerValue));
+  const living=player.board.filter(c=>c.health>0).length;
+  const duelists=player.board.filter(c=>c.health>0&&c.definitionId===S15_DESERT_DUELIST_ID)
+    .reduce((sum,c)=>sum+12*living*(c.golden?2:1),0);
+  return Math.min(count,missing.length)*(missing.reduce((sum,k)=>sum+values[k],0)/missing.length+Math.min(14,growerValue)+Math.min(84,duelists));
 }
 
 /** Conservative visible, payable plan: one minion and one spell at most,
@@ -27117,7 +27132,7 @@ function arrangeAiBoard(
         undefined,
     );
   const isSupport = (minion: BoardMinionInstance) =>
-    minion.definitionId===S15_PROTOTYPE_BUILDER_ID ||
+    minion.definitionId===S15_PROTOTYPE_BUILDER_ID || minion.definitionId===S15_DESERT_DUELIST_ID ||
     Boolean(pendingSurvivalMission(minion)) ||
     (minion.definitionId === S15_CRYPT_CRAWLER_ID && effectCounter(minion, MISSION_COMPLETED_COUNTER, 0) !== 1) ||
     minionEffectSources(minion).some((component) => {
