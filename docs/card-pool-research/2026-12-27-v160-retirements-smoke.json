@@ -1,0 +1,472 @@
+{
+  "protocol": "v160-six-retirements-natural-smoke-20261227-v1",
+  "range": {
+    "startSeed": 103010001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103011001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160",
+    "poolHash": "1d382d08c7efe916415339ea4ca7e571a85332bd73682299a3e2f646798ed6e1",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v159",
+    "poolHash": "783f58be5cd67a141dffdeea0a61ed159ae0f9aac3081bc9c224a8039ffbe85f",
+    "initialHealth": 40
+  },
+  "completed": 32,
+  "phases": 1212,
+  "verifiedSaves": 574,
+  "retiredIds": [
+    "BG32_841",
+    "BG33_323",
+    "BG31_824",
+    "BG32_846",
+    "BG33_155",
+    "BG34_684"
+  ],
+  "retiredPoolOrPhysicalBodyOccurrences": 0,
+  "legacyExactPhases": 300,
+  "trajectories": [
+    {
+      "seed": 103010001,
+      "steps": 38,
+      "tribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental",
+        "naga"
+      ],
+      "sha256": "b8c18d13533c9641d1598b0d9b8b391b93c1f20403bfa28def0ec7050d206565"
+    },
+    {
+      "seed": 103010002,
+      "steps": 46,
+      "tribes": [
+        "beast",
+        "demon",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "4718052f647ef6247514d4756159b51da44d538456bf71bc437a86051c1bf927"
+    },
+    {
+      "seed": 103010003,
+      "steps": 38,
+      "tribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental",
+        "undead"
+      ],
+      "sha256": "79720615d5fb9b7df17be10d1848d6bd0aa38ad7748416b5b419e4a4d17a227d"
+    },
+    {
+      "seed": 103010004,
+      "steps": 34,
+      "tribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "41df9bfc87190efd40a66ee469035166c91dc93d04f5e8ed171ab956ff21126e"
+    },
+    {
+      "seed": 103010005,
+      "steps": 36,
+      "tribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "elemental",
+        "naga"
+      ],
+      "sha256": "1dd735be62de9048c0d001a5970585c004a5fa7857dd06cc42653dcfdc06a01e"
+    },
+    {
+      "seed": 103010006,
+      "steps": 42,
+      "tribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "naga",
+        "quilboar"
+      ],
+      "sha256": "4fe9d6d7c8f947b09a638151b1779865990bd7f10e25e304de51c3856a7c2902"
+    },
+    {
+      "seed": 103010007,
+      "steps": 38,
+      "tribes": [
+        "beast",
+        "murloc",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "6cb733140b21aa970af24bc3f810404317b051f0378ad663975cbfdbf9c29f8f"
+    },
+    {
+      "seed": 103010008,
+      "steps": 34,
+      "tribes": [
+        "mech",
+        "murloc",
+        "elemental",
+        "naga",
+        "undead"
+      ],
+      "sha256": "3f15c17ad1b8a472f10f59164ac3bbcf9172ccc43219eecffc919b22c9695d27"
+    },
+    {
+      "seed": 103010009,
+      "steps": 36,
+      "tribes": [
+        "mech",
+        "demon",
+        "elemental",
+        "naga",
+        "quilboar"
+      ],
+      "sha256": "7451d2b815ffeb8189e78c9be68d1f7b26485d192eb6822526965ffbc6e1a333"
+    },
+    {
+      "seed": 103010010,
+      "steps": 46,
+      "tribes": [
+        "demon",
+        "dragon",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "31b6d3f7926cf651283e577fa234f022601d5ad3949ea9b5e4bed01d32b17257"
+    },
+    {
+      "seed": 103010011,
+      "steps": 36,
+      "tribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "naga"
+      ],
+      "sha256": "2352530a6f7f54ea84ab3348129fb9dd35407c5f2dcec96f9b8dc1731fa12663"
+    },
+    {
+      "seed": 103010012,
+      "steps": 36,
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "55078cca3e442d5ac614521384f65b193b8bb84776f6c93b69048ca05bd8ee58"
+    },
+    {
+      "seed": 103010013,
+      "steps": 34,
+      "tribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "178041d68106d74b04021898a413907761eaa460d534e1127c2b7d8992e58fce"
+    },
+    {
+      "seed": 103010014,
+      "steps": 38,
+      "tribes": [
+        "demon",
+        "dragon",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "1554066cd8ca7b3fa7c1aaa00ae6914b64eaecf415a31db49975dc99090a47f8"
+    },
+    {
+      "seed": 103010015,
+      "steps": 30,
+      "tribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental"
+      ],
+      "sha256": "4065bbc7f5e8a443d86b8340faae31a957848210ae676e66b6ec7f9f8ad9a506"
+    },
+    {
+      "seed": 103010016,
+      "steps": 36,
+      "tribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "elemental",
+        "undead"
+      ],
+      "sha256": "fc605af7e8228adb2f578eceddd9a3711b7f25832191b33c2f47bec28f0f2e9d"
+    },
+    {
+      "seed": 103010017,
+      "steps": 38,
+      "tribes": [
+        "beast",
+        "dragon",
+        "elemental",
+        "naga",
+        "undead"
+      ],
+      "sha256": "b6a1a8bc80610aa9c2dbf4e827f21f54ebff88ebe4437681ca996aa4bde0459f"
+    },
+    {
+      "seed": 103010018,
+      "steps": 34,
+      "tribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "naga",
+        "undead"
+      ],
+      "sha256": "c4947d967f09b9d8670ae5b7c190da1d714408ab7c961a18db643785ca54e744"
+    },
+    {
+      "seed": 103010019,
+      "steps": 34,
+      "tribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "elemental",
+        "undead"
+      ],
+      "sha256": "4a4013a281f99f2c50b52bd49ae3261c72d81c57b87cae8c4dab0519bf36766d"
+    },
+    {
+      "seed": 103010020,
+      "steps": 44,
+      "tribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "quilboar"
+      ],
+      "sha256": "f18a4b40bbefb0b3f930e4ce04613f1d67b52c39e1fb663ad2280f2151a88818"
+    },
+    {
+      "seed": 103010021,
+      "steps": 42,
+      "tribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "naga",
+        "undead"
+      ],
+      "sha256": "24831b4b2f724634fb8a9bd0ffcba5632327bd731b48cfa110307d3b951717ab"
+    },
+    {
+      "seed": 103010022,
+      "steps": 32,
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "elemental"
+      ],
+      "sha256": "5c53d1b4b9390ec32bfd24cd6bf1eb9fdb382b79c7db5febfffe3059775b7e25"
+    },
+    {
+      "seed": 103010023,
+      "steps": 38,
+      "tribes": [
+        "mech",
+        "dragon",
+        "elemental",
+        "naga",
+        "undead"
+      ],
+      "sha256": "8ac0f56bcd1d99368a50ccd0d1ac98a63d02819a2659e7266eb856c4b52dd705"
+    },
+    {
+      "seed": 103010024,
+      "steps": 42,
+      "tribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "elemental",
+        "quilboar"
+      ],
+      "sha256": "c5741de1dce2f8c438947c13f83b83e421f95160b4e80ee26925139301220c92"
+    },
+    {
+      "seed": 103010025,
+      "steps": 40,
+      "tribes": [
+        "beast",
+        "mech",
+        "murloc",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "8a6b2f527d534c9de7778ae4ab47022657eb2ad1d14afa34ee25bf634f85511a"
+    },
+    {
+      "seed": 103010026,
+      "steps": 46,
+      "tribes": [
+        "beast",
+        "demon",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ],
+      "sha256": "400efda9d99e2340c99a25aa491718803fb3eadbe7bdbabc2c7f8e818ba88376"
+    },
+    {
+      "seed": 103010027,
+      "steps": 38,
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "elemental"
+      ],
+      "sha256": "fc81a2ec87f218e91fbcfb250b132161dd36403f969a76943eb3ed58a3d27058"
+    },
+    {
+      "seed": 103010028,
+      "steps": 40,
+      "tribes": [
+        "mech",
+        "demon",
+        "dragon",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "0c037457c0b869377a6eed44f6b40f6f2d89a7521e5bb407853405598f7b0b2b"
+    },
+    {
+      "seed": 103010029,
+      "steps": 38,
+      "tribes": [
+        "beast",
+        "mech",
+        "naga",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "5826b614244a04bd8dd91388fa3fa0304b336c13cf70017f0992819dc4806b9a"
+    },
+    {
+      "seed": 103010030,
+      "steps": 32,
+      "tribes": [
+        "demon",
+        "murloc",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ],
+      "sha256": "c0f9009da9109afdd8913b31a465dd4843bb46ac5a642b14abcd28bdaf5fda16"
+    },
+    {
+      "seed": 103010031,
+      "steps": 34,
+      "tribes": [
+        "mech",
+        "murloc",
+        "dragon",
+        "elemental",
+        "quilboar"
+      ],
+      "sha256": "06adb316f5e05a2fc50978db7b3629cb8bcad50661f9a6b394b392922cc5d27a"
+    },
+    {
+      "seed": 103010032,
+      "steps": 42,
+      "tribes": [
+        "beast",
+        "murloc",
+        "dragon",
+        "quilboar",
+        "undead"
+      ],
+      "sha256": "b4ab5f96af9910d2b6ef8bf3f7ee9cd903f3c446945f38b7073edbd496ca473d"
+    }
+  ],
+  "compatibility": [
+    {
+      "seed": 103011001,
+      "steps": 30,
+      "sha256": "49b3731ce9a8963882335891005d09636cd20dfb4e7e23e26bf0420a5df86a8c"
+    },
+    {
+      "seed": 103011002,
+      "steps": 34,
+      "sha256": "2484c083d17e9e4834da1efcc234a3323ac566b78ca0ff802a877f5696e57abd"
+    },
+    {
+      "seed": 103011003,
+      "steps": 46,
+      "sha256": "2e0e30d15d8b960be615d3a53c32722aaf6bb2d24d6fa145e5f996cce7d5042d"
+    },
+    {
+      "seed": 103011004,
+      "steps": 36,
+      "sha256": "10ebde0bbaf60926dfb5c57789a2fe795efec0cfaf81088975ed79adaa93e775"
+    },
+    {
+      "seed": 103011005,
+      "steps": 42,
+      "sha256": "e34c97c242246b517fe6074fc3de816231887163c97fe1b0dc2cbcee7a673808"
+    },
+    {
+      "seed": 103011006,
+      "steps": 40,
+      "sha256": "6443eb39b2584dce005d8ae09c09afde6587578393589b51706cf56c32526fb0"
+    },
+    {
+      "seed": 103011007,
+      "steps": 34,
+      "sha256": "8a3d733396ece17070f32f8ed910a00e43ab2f09ecdaae1c88e561ce3678ce11"
+    },
+    {
+      "seed": 103011008,
+      "steps": 38,
+      "sha256": "636d2f95be1cc1d520fd6c46e1aca66c5596492f5974f2c016ccb73492157539"
+    }
+  ],
+  "rawSha256": "d1cb39b8ec541a3f1d2a712b2514204979004a9e438d3527d98288e18bc358a1"
+}

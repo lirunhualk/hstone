@@ -1,3 +1,4 @@
+import {S15_V160_ROSTER_VERSION,S15_V160_RETIRED_MINION_IDS} from "../lib/game/s15-rotation-v160.ts";
 import {advanceHeadlessGameWithCoinDiscardDiagnostics,type AiCoinDiscardSeatRound} from "../lib/game/engine.ts";
 import {S15_CORRUPTED_COIN_ID,S15_V159_ROSTER_VERSION} from "../lib/game/s15-rotation-v159.ts";
 import {S15_V158_ROSTER_VERSION,S15_MANGLED_BANDIT_ID} from "../lib/game/s15-rotation-v158.ts";
@@ -639,7 +640,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V159_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V160_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -1032,7 +1033,7 @@ test("v57 Emerald Proto-Whelp trades zero attack for real permanent normal and G
 
 test("v57 Gentle Djinni unlocks at five and dies to draw one or two eligible Elementals",()=>{
   for(const n of [1,3]){
-    let state=refreshOnly(eligibleRotationState(V57_DJINNI),V57_DJINNI,n,4);
+    let state=refreshOnly(eligibleRotationState(V57_DJINNI,S15_V159_ROSTER_VERSION),V57_DJINNI,n,4);
     assert.equal(state.players[0].shop.length,0);
     state=refreshOnly(state,V57_DJINNI,n,5);
     assert.equal(state.players[0].shop.length,n);
@@ -1054,7 +1055,7 @@ test("v57 Gentle Djinni unlocks at five and dies to draw one or two eligible Ele
 });
 
 test("v57 Djinni is not a Battlecry and generates nothing if the legal Elemental pool is exhausted",()=>{
-  let state=buyCopies(eligibleRotationState(V57_DJINNI),V57_DJINNI);
+  let state=buyCopies(eligibleRotationState(V57_DJINNI,S15_V159_ROSTER_VERSION),V57_DJINNI);
   state=playMinion(state,V57_DJINNI);
   assert.equal(state.players[0].hand.length,0);
   isolateV57Fight(state);
@@ -1066,7 +1067,7 @@ test("v57 Djinni is not a Battlecry and generates nothing if the legal Elemental
 });
 
 test("v57 Golden Djinni respects the single remaining hand slot without draining the extra copy",()=>{
-  let state=buyCopies(eligibleRotationState(V57_DJINNI),V57_DJINNI,3);
+  let state=buyCopies(eligibleRotationState(V57_DJINNI,S15_V159_ROSTER_VERSION),V57_DJINNI,3);
   state=playMinion(state,V57_DJINNI);isolateV57Fight(state);
   const human=state.players[0],fillCard=human.spellShop;
   assert.ok(fillCard);
@@ -11189,5 +11190,44 @@ test("v159 real Coin cast observer distinguishes legal and spent Bandits, exact 
     assert.equal(receipt.goldAfter-receipt.goldBefore,2);
     assert.equal(receipt.maxGoldAfter,receipt.maxGoldBefore);
     assert.equal(receipt.castsAfter-receipt.castsBefore,1);
+  }
+});
+
+
+test("v160 removes six confirmed ordinary-pool retirees in every local season, preserving v159 and spell stock",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const prior=createGame(0x16001,undefined,season,S15_V159_ROSTER_VERSION);
+    const current=createGame(0x16001,undefined,season,S15_V160_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(prior.pool).filter(k=>!Object.hasOwn(current.pool,k)).sort(),[...S15_V160_RETIRED_MINION_IDS].sort());
+    assert.deepEqual(Object.keys(current.pool).filter(k=>!Object.hasOwn(prior.pool,k)),[]);
+    assert.deepEqual(prior.spellPool,current.spellPool);
+    for(const id of S15_V160_RETIRED_MINION_IDS){
+      assert.ok(getMinionDefinition(id));
+      const forged=structuredClone(current);forged.pool[id]=0;
+      assert.equal(normalizePersistedGameState(forged),null);
+    }
+    restoreSave(prior);restoreSave(current);
+  }
+});
+test("v160 excludes retired minions from recruit and refuses forged ownership; ordinary and golden v159 saves remain playable",()=>{
+  for(const id of S15_V160_RETIRED_MINION_IDS){
+    for(const copies of [1,3]){
+      let old=Array.from({length:32},(_,i)=>createGame(0x16000+i*65537,undefined,FROSTLAMP_SEASON_ID,S15_V159_ROSTER_VERSION)).find(s=>s.pool[id]>0);
+      assert.ok(old);
+      old.players[0].heroPowerId=null;old.players[0].trinketIds=[];old.lobbySystemsEnabled=false;old.systemEventId=null;
+      old=engineerAdd(old,id,copies);
+      const owned=[...old.players[0].board,...old.players[0].hand].filter(c=>c.kind==="minion"&&c.definitionId===id);
+      assert.equal(owned.length,1);
+      assert.equal(owned[0].kind==="minion"&&owned[0].golden,copies===3);
+      restoreSave(old);
+      const forged=structuredClone(old);forged.contentVersion=S15_V160_ROSTER_VERSION;
+      for(const retired of S15_V160_RETIRED_MINION_IDS)delete forged.pool[retired];
+      assert.equal(normalizePersistedGameState(forged),null);
+    }
+    const now=createGame(0x16002,undefined,FROSTLAMP_SEASON_ID,S15_V160_ROSTER_VERSION);
+    const p=now.players[0];p.gold=20;p.tavernTier=6;
+    const refreshed=gameReducer(now,{type:"REFRESH_SHOP"});
+    assert.ok(refreshed.players[0].shop.length>0&&!refreshed.players[0].shop.some(c=>S15_V160_RETIRED_MINION_IDS.some(retired=>retired===c.definitionId)));
+    restoreSave(refreshed);
   }
 });

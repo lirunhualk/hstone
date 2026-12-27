@@ -3040,6 +3040,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103000000,
       retirementReason: "frozen-hash-spaced-public-tribe-initialization-envelope-and-native-coin-discard-diagnostic",
     }),
+    Object.freeze({
+      id: "frostlamp-v160-103010001-six-retirements-natural-smoke-consumed",
+      disposition: "consumed",
+      startSeed: 103010001,
+      endSeed: 103010032,
+      retirementReason: "frozen-natural-v160-ordinary-pool-removal-and-save-diagnostic",
+    }),
+    Object.freeze({
+      id: "frostlamp-v159-103011001-v160-legacy-parity-consumed",
+      disposition: "consumed",
+      startSeed: 103011001,
+      endSeed: 103011008,
+      retirementReason: "frozen-historical-v159-exact-state-parity-with-v160",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

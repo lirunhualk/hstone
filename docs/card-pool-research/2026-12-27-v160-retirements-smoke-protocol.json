@@ -1,0 +1,38 @@
+{
+  "protocol": "v160-six-retirements-natural-smoke-20261227-v1",
+  "range": {
+    "startSeed": 103010001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103011001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "parent": "1604ba7c2fdf557f85ca4f88d14be6b1a12b41f9",
+  "poolHash": "1d382d08c7efe916415339ea4ca7e571a85332bd73682299a3e2f646798ed6e1",
+  "baselinePoolHash": "783f58be5cd67a141dffdeea0a61ed159ae0f9aac3081bc9c224a8039ffbe85f",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "50607719a0e45f0ffaa4f09370f2b63b1ebe2c41710a39f501d9577e02343d6a",
+    "lib/game/engine.ts": "c411f10d1ff2fd883b5fd52a38b0017c5edb568161b91b365558afbe4719f8ea",
+    "lib/game/save.ts": "d052c68b96ad577c7c6c5c03251c9d27210f6e5e991107262e63ec6344e2a679",
+    "lib/game/types.ts": "b51e9725bdf4473e6d3ce084247e2bad4aa22adf9ad3cd333821f364edf92cec",
+    "lib/game/s15-rotation-v159.ts": "30888c20feb4e9f8e908141518b9a853da0579ed28b6db264879ecf85beae96a",
+    "lib/game/tavern-spells.ts": "3e1e1ded61e54d7e86d88ced47b412acba20025fb123f2c1da59e241e3903e63",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "e1681df32d5f927330c46643757a8da2aec01ca8f65ed4175819728644d5db6d",
+    "lib/game/s15-rotation-v160.ts": "c3bed3f3c9548805e2441b6fe1addae574d8ea2170dc200468c4583a0d1755e5",
+    "scripts/smoke-s15-v160.ts": "54c796556d8f2eb0b72bf41d237e90dcc2290915d843098432bc3f5dc0ef76f1"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "a18095bc63b968aeb9d1c1495de4d469d26a81ac73b2e047739afd2233e3c3a8",
+    "lib/game/engine.ts": "c411f10d1ff2fd883b5fd52a38b0017c5edb568161b91b365558afbe4719f8ea",
+    "lib/game/save.ts": "d052c68b96ad577c7c6c5c03251c9d27210f6e5e991107262e63ec6344e2a679",
+    "lib/game/types.ts": "b51e9725bdf4473e6d3ce084247e2bad4aa22adf9ad3cd333821f364edf92cec",
+    "lib/game/s15-rotation-v159.ts": "344234626ecf079edc1bf6550623a44e718cc052423351cc9696699cd4a5b691",
+    "lib/game/tavern-spells.ts": "3e1e1ded61e54d7e86d88ced47b412acba20025fb123f2c1da59e241e3903e63",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "e1681df32d5f927330c46643757a8da2aec01ca8f65ed4175819728644d5db6d"
+  },
+  "gate": "32 complete natural v160 games with zero retired pool keys or physical cards and validated recruit saves; 8 independent v159 games exact state parity vs parent. No strength comparison."
+}

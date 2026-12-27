@@ -1,0 +1,961 @@
+{
+  "build": 260747,
+  "officialRemovedLists": [
+    {
+      "url": "https://hearthstone.blizzard.com/en-us/news/24302091",
+      "ids": [
+        "BG32_841",
+        "BG33_323",
+        "BG31_824",
+        "BG32_846"
+      ]
+    },
+    {
+      "url": "https://hearthstone.blizzard.com/en-us/news/24316976",
+      "ids": [
+        "BG33_155",
+        "BG34_684"
+      ]
+    }
+  ],
+  "currentPatch": "https://hs.blizzard.cn/news/24323167/index.html",
+  "fixedAudit": "37.2.2-260747-audit.json",
+  "hearthstonejson": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "bytes": 10035095,
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG32_841",
+          "name": "Sand Swirler",
+          "dbfId": 119949,
+          "techLevel": 3,
+          "attack": 3,
+          "health": 2,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "battlegroundsPremiumDbfId": 119950,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG32_841_G",
+          "name": "Sand Swirler",
+          "dbfId": 119950,
+          "techLevel": 3,
+          "attack": 6,
+          "health": 4,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG33_323",
+          "name": "Dustbone Devastator",
+          "dbfId": 122229,
+          "techLevel": 3,
+          "attack": 2,
+          "health": 6,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "mechanics": [
+            "BACON_RALLY"
+          ],
+          "battlegroundsPremiumDbfId": 122230,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG33_323_G",
+          "name": "Dustbone Devastator",
+          "dbfId": 122230,
+          "techLevel": 3,
+          "attack": 4,
+          "health": 12,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "mechanics": [
+            "BACON_RALLY"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG31_824",
+          "name": "Dual-Wield Corsair",
+          "dbfId": 115708,
+          "techLevel": 5,
+          "attack": 4,
+          "health": 5,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 115709,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG31_824_G",
+          "name": "Dual-Wield Corsair",
+          "dbfId": 115709,
+          "techLevel": 5,
+          "attack": 8,
+          "health": 10,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG32_846",
+          "name": "Unleashed Mana Surge",
+          "dbfId": 120674,
+          "techLevel": 6,
+          "attack": 6,
+          "health": 9,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 120675,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG32_846_G",
+          "name": "Unleashed Mana Surge",
+          "dbfId": 120675,
+          "techLevel": 6,
+          "attack": 12,
+          "health": 18,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG33_155",
+          "name": "Devout Hellcaller",
+          "dbfId": 122586,
+          "techLevel": 3,
+          "attack": 4,
+          "health": 4,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 122587,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG33_155_G",
+          "name": "Devout Hellcaller",
+          "dbfId": 122587,
+          "techLevel": 3,
+          "attack": 8,
+          "health": 8,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG34_684",
+          "name": "Trench Fighter",
+          "dbfId": 126671,
+          "techLevel": 3,
+          "attack": 3,
+          "health": 3,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "battlegroundsPremiumDbfId": 126672,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG34_684_G",
+          "name": "Trench Fighter",
+          "dbfId": 126672,
+          "techLevel": 3,
+          "attack": 6,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        }
+      ]
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "bytes": 10268119,
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG32_841",
+          "name": "沙尘旋流",
+          "dbfId": 119949,
+          "techLevel": 3,
+          "attack": 3,
+          "health": 2,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "battlegroundsPremiumDbfId": 119950,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG32_841_G",
+          "name": "沙尘旋流",
+          "dbfId": 119950,
+          "techLevel": 3,
+          "attack": 6,
+          "health": 4,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG33_323",
+          "name": "尘骨毁灭者",
+          "dbfId": 122229,
+          "techLevel": 3,
+          "attack": 2,
+          "health": 6,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "mechanics": [
+            "BACON_RALLY"
+          ],
+          "battlegroundsPremiumDbfId": 122230,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG33_323_G",
+          "name": "尘骨毁灭者",
+          "dbfId": 122230,
+          "techLevel": 3,
+          "attack": 4,
+          "health": 12,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "mechanics": [
+            "BACON_RALLY"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG31_824",
+          "name": "双持海盗",
+          "dbfId": 115708,
+          "techLevel": 5,
+          "attack": 4,
+          "health": 5,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 115709,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG31_824_G",
+          "name": "双持海盗",
+          "dbfId": 115709,
+          "techLevel": 5,
+          "attack": 8,
+          "health": 10,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG32_846",
+          "name": "狂放的法力涌流",
+          "dbfId": 120674,
+          "techLevel": 6,
+          "attack": 6,
+          "health": 9,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 120675,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG32_846_G",
+          "name": "狂放的法力涌流",
+          "dbfId": 120675,
+          "techLevel": 6,
+          "attack": 12,
+          "health": 18,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG33_155",
+          "name": "虔诚的萨特唤魔者",
+          "dbfId": 122586,
+          "techLevel": 3,
+          "attack": 4,
+          "health": 4,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 122587,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG33_155_G",
+          "name": "虔诚的萨特唤魔者",
+          "dbfId": 122587,
+          "techLevel": 3,
+          "attack": 8,
+          "health": 8,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG34_684",
+          "name": "堑壕斗士",
+          "dbfId": 126671,
+          "techLevel": 3,
+          "attack": 3,
+          "health": 3,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "battlegroundsPremiumDbfId": 126672,
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        },
+        {
+          "id": "BG34_684_G",
+          "name": "堑壕斗士",
+          "dbfId": 126672,
+          "techLevel": 3,
+          "attack": 6,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "isBattlegroundsPoolMinion": null,
+          "poolFlagPresent": false
+        }
+      ]
+    }
+  },
+  "clientXml": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "bytes": 17364420,
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "cards": [
+      {
+        "id": "BG32_841",
+        "dbfId": 119949,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "2"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "3"
+          },
+          {
+            "enumID": "1429",
+            "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+            "type": "Int",
+            "value": "119950"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "id": "BG32_841_G",
+        "dbfId": 119950,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "12",
+            "name": "PREMIUM",
+            "type": "Int",
+            "value": "1"
+          },
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "4"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "6"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "3"
+          },
+          {
+            "enumID": "1471",
+            "name": "BACON_TRIPLED_BASE_MINION_ID",
+            "type": "Int",
+            "value": "119949"
+          }
+        ]
+      },
+      {
+        "id": "BG33_323",
+        "dbfId": 122229,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "6"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "2"
+          },
+          {
+            "enumID": "1429",
+            "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+            "type": "Int",
+            "value": "122230"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "id": "BG33_323_G",
+        "dbfId": 122230,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "12",
+            "name": "PREMIUM",
+            "type": "Int",
+            "value": "1"
+          },
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "12"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "4"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "3"
+          },
+          {
+            "enumID": "1471",
+            "name": "BACON_TRIPLED_BASE_MINION_ID",
+            "type": "Int",
+            "value": "122229"
+          }
+        ]
+      },
+      {
+        "id": "BG31_824",
+        "dbfId": 115708,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "5"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "4"
+          },
+          {
+            "enumID": "1429",
+            "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+            "type": "Int",
+            "value": "115709"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "id": "BG31_824_G",
+        "dbfId": 115709,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "12",
+            "name": "PREMIUM",
+            "type": "Int",
+            "value": "1"
+          },
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "10"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "8"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "5"
+          },
+          {
+            "enumID": "1471",
+            "name": "BACON_TRIPLED_BASE_MINION_ID",
+            "type": "Int",
+            "value": "115708"
+          }
+        ]
+      },
+      {
+        "id": "BG32_846",
+        "dbfId": 120674,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "9"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "6"
+          },
+          {
+            "enumID": "1429",
+            "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+            "type": "Int",
+            "value": "120675"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "6"
+          }
+        ]
+      },
+      {
+        "id": "BG32_846_G",
+        "dbfId": 120675,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "12",
+            "name": "PREMIUM",
+            "type": "Int",
+            "value": "1"
+          },
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "18"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "12"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "6"
+          },
+          {
+            "enumID": "1471",
+            "name": "BACON_TRIPLED_BASE_MINION_ID",
+            "type": "Int",
+            "value": "120674"
+          }
+        ]
+      },
+      {
+        "id": "BG33_155",
+        "dbfId": 122586,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "4"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "4"
+          },
+          {
+            "enumID": "1429",
+            "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+            "type": "Int",
+            "value": "122587"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "id": "BG33_155_G",
+        "dbfId": 122587,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "12",
+            "name": "PREMIUM",
+            "type": "Int",
+            "value": "1"
+          },
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "8"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "8"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "3"
+          },
+          {
+            "enumID": "1471",
+            "name": "BACON_TRIPLED_BASE_MINION_ID",
+            "type": "Int",
+            "value": "122586"
+          }
+        ]
+      },
+      {
+        "id": "BG34_684",
+        "dbfId": 126671,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "3"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "3"
+          },
+          {
+            "enumID": "1429",
+            "name": "BACON_TRIPLE_UPGRADE_MINION_ID",
+            "type": "Int",
+            "value": "126672"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "3"
+          }
+        ]
+      },
+      {
+        "id": "BG34_684_G",
+        "dbfId": 126672,
+        "tag1456": [],
+        "tags": [
+          {
+            "enumID": "12",
+            "name": "PREMIUM",
+            "type": "Int",
+            "value": "1"
+          },
+          {
+            "enumID": "45",
+            "name": "HEALTH",
+            "type": "Int",
+            "value": "6"
+          },
+          {
+            "enumID": "47",
+            "name": "ATK",
+            "type": "Int",
+            "value": "6"
+          },
+          {
+            "enumID": "1440",
+            "name": "TECH_LEVEL",
+            "type": "Int",
+            "value": "3"
+          },
+          {
+            "enumID": "1471",
+            "name": "BACON_TRIPLED_BASE_MINION_ID",
+            "type": "Int",
+            "value": "126671"
+          }
+        ]
+      }
+    ]
+  },
+  "historicalArt": [
+    {
+      "id": "BG32_841",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG32_841.webp",
+      "status": 200,
+      "bytes": 8384,
+      "sha256": "d1e424a0a213ca3df3ee1b9cf47a8013395ab48db377259675e98f28a5c8cfe0"
+    },
+    {
+      "id": "BG32_841_G",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG32_841_G.webp",
+      "status": 200,
+      "bytes": 8384,
+      "sha256": "d1e424a0a213ca3df3ee1b9cf47a8013395ab48db377259675e98f28a5c8cfe0"
+    },
+    {
+      "id": "BG33_323",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG33_323.webp",
+      "status": 200,
+      "bytes": 12686,
+      "sha256": "c2a20dcb8247cd299c4ae10659e7f1ba8413db32e51c704fee56143cde3bb442"
+    },
+    {
+      "id": "BG33_323_G",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG33_323_G.webp",
+      "status": 200,
+      "bytes": 12686,
+      "sha256": "c2a20dcb8247cd299c4ae10659e7f1ba8413db32e51c704fee56143cde3bb442"
+    },
+    {
+      "id": "BG31_824",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG31_824.webp",
+      "status": 200,
+      "bytes": 8746,
+      "sha256": "aa3fc3c59429c718b3d0370c3496c4fbfcb5413a785993cfe417c434637d50f9"
+    },
+    {
+      "id": "BG31_824_G",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG31_824_G.webp",
+      "status": 200,
+      "bytes": 8746,
+      "sha256": "aa3fc3c59429c718b3d0370c3496c4fbfcb5413a785993cfe417c434637d50f9"
+    },
+    {
+      "id": "BG32_846",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG32_846.webp",
+      "status": 200,
+      "bytes": 11862,
+      "sha256": "c22a8d7593732eda92d16de1d7855da3bd875c333500cb8585cf949a3879ede7"
+    },
+    {
+      "id": "BG32_846_G",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG32_846_G.webp",
+      "status": 200,
+      "bytes": 11862,
+      "sha256": "c22a8d7593732eda92d16de1d7855da3bd875c333500cb8585cf949a3879ede7"
+    },
+    {
+      "id": "BG33_155",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG33_155.webp",
+      "status": 200,
+      "bytes": 10802,
+      "sha256": "e22604db35d163973c609c281506ae87777cc272c3f4314dedabaddb671627c3"
+    },
+    {
+      "id": "BG33_155_G",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG33_155_G.webp",
+      "status": 200,
+      "bytes": 10802,
+      "sha256": "e22604db35d163973c609c281506ae87777cc272c3f4314dedabaddb671627c3"
+    },
+    {
+      "id": "BG34_684",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG34_684.webp",
+      "status": 200,
+      "bytes": 9030,
+      "sha256": "7abd52924395054cab4fd63b9800d1d8b9eb5fce055c88739aba9e36565053a2"
+    },
+    {
+      "id": "BG34_684_G",
+      "url": "https://art.hearthstonejson.com/v1/256x/BG34_684_G.webp",
+      "status": 200,
+      "bytes": 9030,
+      "sha256": "7abd52924395054cab4fd63b9800d1d8b9eb5fce055c88739aba9e36565053a2"
+    }
+  ],
+  "interpretation": "Both normal and golden definitions remain registered; new ordinary recruitment excludes the six ordinary definition IDs. No new print is enabled from absent flags."
+}
