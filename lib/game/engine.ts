@@ -1,3 +1,4 @@
+import {hasV167Rules,S15_STONE_AGE_SLAB_ID} from "./s15-rotation-v167.ts";
 import {hasV166Rules,S15_VOIDTOUCHED_GEOPRIESTESS_ID} from "./s15-rotation-v166.ts";
 import {hasV165Rules,S15_V165_ROSTER_VERSION,S15_GENERATED_SURPRISE_ID} from "./s15-rotation-v165.ts";
 import {hasV164Rules,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_KEYWORD_GAINS_COUNTER,cookfireMissionDescription} from "./s15-rotation-v164.ts";
@@ -9289,6 +9290,38 @@ interface RecruitCardPurchase {
   bankerGoldSaved?:number;
 }
 
+/** Each pending player enchant affects the same next physical purchase, in
+ * activation order. The charge is not a future shop enchant or attached to
+ * the source minion: selling the source cannot remove it. */
+function slabStats(attack:number,health:number,multipliers:readonly (2|3)[],player:PlayerState):{attack:number;health:number}{
+  // Preserve the existing mixed-mode Elemental stat-grant aura at settlement.
+  const aura=timewarpElementalGrantAura(player.board);
+  for(const multiplier of multipliers){attack=(attack+30+player.elementalGrantAttackBonus+aura.attack)*multiplier;health=(health+30+player.elementalGrantHealthBonus+aura.health)*multiplier;}
+  return {attack,health};
+}
+export interface AiSlabPurchaseReceipt{
+  seat:PlayerId;round:number;instanceId:string;definitionId:string;multipliers:Array<2|3>;
+  beforeAttack:number;beforeHealth:number;afterAttack:number;afterHealth:number;bonusAttack:number;bonusHealth:number;
+}
+const slabPurchaseObservers=new WeakMap<GameState,(row:AiSlabPurchaseReceipt)=>void>();
+function settleSlabPurchase(state:GameState,player:PlayerState,card:BoardMinionInstance):void{
+  const pending=player.slabPurchaseBuffs;
+  if(!hasV167Rules(state.contentVersion)||!pending||pending.round!==state.round)return;
+  delete player.slabPurchaseBuffs;
+  const beforeAttack=card.attack,beforeHealth=card.health;
+  const stats=slabStats(beforeAttack,beforeHealth,pending.multipliers,player);
+  card.attack=stats.attack;card.health=stats.health;
+  const observe=slabPurchaseObservers.get(state);
+  if(observe){const aura=timewarpElementalGrantAura(player.board);
+    observe({seat:player.id,round:state.round,instanceId:card.instanceId,definitionId:card.definitionId,
+      multipliers:[...pending.multipliers],beforeAttack,beforeHealth,afterAttack:card.attack,afterHealth:card.health,
+      bonusAttack:player.elementalGrantAttackBonus+aura.attack,bonusHealth:player.elementalGrantHealthBonus+aura.health});
+  }
+  observeRecruitFriendlyAttackGain(player,card,card.attack-beforeAttack);
+  observeRecruitFriendlyHealthGain(player,card,card.health-beforeHealth);
+  refreshDynamicMinionDescription(card,player);
+}
+
 function observeCardPurchase(
   state: GameState,
   player: PlayerState,
@@ -9309,6 +9342,7 @@ function observeCardPurchase(
             card.instanceId === purchase.instanceId,
         )
       : undefined;
+  if(purchasedMinion)settleSlabPurchase(state,player,purchasedMinion);
   for (const source of [...player.board]) {
     const definition = getMinionDefinition(source.definitionId);
     // A printed Gold discount is evaluated using the successful pre-purchase
@@ -12037,6 +12071,7 @@ export function getMinionActivationQuote(state:GameState,playerId:PlayerId,sourc
   if(ability.kind==="stealHighestAttackMinions"&&!hasV145Rules(state.contentVersion))return null;
   if(ability.kind==="improveHeldTavernSpell"&&!hasV157Rules(state.contentVersion))return null;
   if(ability.kind==="discardHeldCardForBloodGems"&&!hasV158Rules(state.contentVersion))return null;
+  if(ability.kind==="armSlabPurchase"&&!hasV167Rules(state.contentVersion))return null;
   const unavailableReason=ability.kind==="stealHighestAttackMinions"
     ?player.hand.length>=MAX_HAND_SIZE?"hand-full" as const:player.shop.length===0?"empty-tavern" as const:undefined
     :undefined;
@@ -12124,6 +12159,9 @@ function activateMinion(state:GameState,player:PlayerState,sourceInstanceId:stri
     // when a Golden source doubles the gem payout. No cast or current Gold.
     if(hasV159Rules(state.contentVersion)&&discarded.kind==="tavernSpell"&&discarded.definitionId===S15_CORRUPTED_COIN_ID)player.maxGold+=2;
     addBloodGems(state,player,3*repetitions);
+  }else if(ability.kind==="armSlabPurchase"){
+    const pending=player.slabPurchaseBuffs?.round===state.round?player.slabPurchaseBuffs.multipliers:[];
+    player.slabPurchaseBuffs={round:state.round,multipliers:[...pending,source.golden?3:2]};
   }else if(ability.kind==="stealHighestAttackMinions"){
     stealHighestAttackMinions(state,player,repetitions,decoySteals);
   }else if(ability.kind==="discountCurrentTavern"){
@@ -12411,6 +12449,7 @@ function aiMinionActivationPlan(state:GameState,player:PlayerState,onlyDragonsto
   const best=player.board.flatMap<Plan>(source=>{
     const quote=getMinionActivationQuote(state,player.id,source.instanceId);
     if(!quote?.usable||!quote.affordable)return [];
+    if(source.definitionId===S15_STONE_AGE_SLAB_ID)return []; // armed by the actual shop decision path
     if(getMinionDefinition(source.definitionId).activate?.kind==="stealHighestAttackMinions"){
       if(onlyDragonstorm)return [];
       const score=aiDecoyActivationValue(player,source);
@@ -22727,6 +22766,10 @@ function aiAcquisitionView(
     attack += player.undeadArmyAttackBonus;
     health += player.undeadArmyHealthBonus;
   }
+  const pending=player.slabPurchaseBuffs;
+  if(pending&&player.shop.some(offer=>offer.instanceId===minion.instanceId)){
+    return {...minion,...slabStats(minion.attack+attack,minion.health+health,pending.multipliers,player)};
+  }
   return attack === 0 && health === 0
     ? minion
     : { ...minion, attack: minion.attack + attack, health: minion.health + health };
@@ -29163,7 +29206,15 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       }
     }
   };
+  const armSlabs=():void=>{
+    if(!hasV167Rules(state.contentVersion)||!player.shop.some((_,index)=>canAiPurchaseMinion(state,player,index)))return;
+    for(const source of [...player.board]){
+      if(actions>=49)break;
+      if(source.definitionId===S15_STONE_AGE_SLAB_ID&&activateMinion(state,player,source.instanceId))actions+=1;
+    }
+  };
   const buyTracked=(index:number):boolean=>{
+    if(canAiPurchaseMinion(state,player,index))armSlabs();
     const id=player.shop[index]?.instanceId;
     const pulse=id?tracked?.get(id):undefined;
     const row=pulse&&id?describeRefreshConversion(state,player,id,pulse,"bought"):undefined;
@@ -29258,6 +29309,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     observeVisibleOpportunities();
     playAiHand(state, player, observeSpellcraft, observeBlessing,observeAssembler,observeGrowth,observeReplacement);
     if (stopForDeath()) return;
+    armSlabs();
     actions += sellAiMaturePatientScouts(state, player);
     if (stopForDeath()) return;
     actions += sellAiLossBonusMinions(state, player);
@@ -44339,6 +44391,7 @@ function applyEndTurnMissions(state: GameState, player: PlayerState): void {
 }
 
 function finishPlayerRecruit(state: GameState, player: PlayerState): void {
+  if(hasV167Rules(state.contentVersion))delete player.slabPurchaseBuffs;
   if (hasV154Rules(state.contentVersion) && (state.phase === "gameOver" || !player.alive || isLethalRecruitHealth(state,player))) {
     settleRecruitDeaths(state); return;
   }
@@ -46066,6 +46119,15 @@ export function advanceHeadlessGameWithBonusKeywordGainDiagnostics(state:GameSta
 }
 
 /** Exact native headless settlement with read-only, same-state Gem receipts. */
+/** Actual purchased-card settlement only; no speculative clone can emit a receipt. */
+export function advanceHeadlessGameWithSlabDiagnostics(state:GameState,observe:(row:AiSlabPurchaseReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  slabPurchaseObservers.set(next,observe);
+  try{if(next.phase==="recruit")endTurn(next);else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");return next;
+  }finally{slabPurchaseObservers.delete(next);}
+}
+
 export function advanceHeadlessGameWithGeopriestessDiagnostics(state:GameState,observe:(row:AiGeopriestessGemReceipt)=>void):GameState{
   assertHeadlessInvariant(state,"input");const next=cloneState(state);
   geopriestessObservers.set(next,observe);

@@ -94,6 +94,7 @@ export function minionActivationEffectLabel(ability: ActivationAbility): string 
     case "destroyUndeadForGold": return "消灭所选另一个亡灵以获得铸币";
     case "stealHighestAttackMinions": return "偷取酒馆攻击力最高的随从（普通1张、金色2张）";
     case "improveHeldTavernSpell": return "强化所选手牌酒馆法术（普通+3/+3，金色+6/+6）";
+    case "armSlabPurchase": return "本回合购买的下一个随从+30/+30，再乘2（金色乘3）";
     case "discardHeldCardForBloodGems": return "弃掉所选手牌，获取3张鲜血宝石（金色6张，受手牌容量限制）";
   }
 }

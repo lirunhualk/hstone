@@ -9724,6 +9724,11 @@ export default function GameClient() {
               </span>
               <span>{human.board.length} / 7</span>
             </div>
+            {game.phase==="recruit" && human.slabPurchaseBuffs?.round===game.round && (
+              <div className="minion-activate-row" role="status" data-testid="slab-purchase-pending">
+                石器时代顽石：下一次购买随从 {human.slabPurchaseBuffs.multipliers.map(n=>`+30/+30 后 ×${n}`).join("，")}（本回合有效）
+              </div>
+            )}
             {game.phase==="recruit" && human.board.some(minion=>getMinionActivationQuote(game,human.id,minion.instanceId)!==null) && (
               <div className="minion-activate-row" aria-label="随从发动能力">
                 {human.board.flatMap((minion,index)=>{

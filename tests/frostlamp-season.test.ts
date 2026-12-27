@@ -1,3 +1,4 @@
+import {S15_V167_ROSTER_VERSION} from "../lib/game/s15-rotation-v167.ts";
 import {S15_V166_ROSTER_VERSION,S15_VOIDTOUCHED_GEOPRIESTESS_ID} from "../lib/game/s15-rotation-v166.ts";
 import {S15_V165_ROSTER_VERSION,S15_GENERATED_SURPRISE_ID} from "../lib/game/s15-rotation-v165.ts";
 import {S15_V164_ROSTER_VERSION,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_KEYWORD_GAINS_COUNTER,COOKFIRE_REWARD_ID} from "../lib/game/s15-rotation-v164.ts";
@@ -649,7 +650,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V166_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V167_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12115,4 +12116,117 @@ test("v166 Temple timing observer records actual keyword grants and exact synchr
   assert.equal(a.purchasesBefore,0);assert.equal(row.purchases.length,0);assert.ok(row.afterEndTurn.board.some(c=>c.instanceId===a.beforePayoffs[0].id));
   const mutated=advanceHeadlessGameWithTempleAcquisitionTimingDiagnostics(s,r=>{r.activations.length=0;r.afterEndTurn.board.length=0;});
   assert.deepEqual(mutated,next);
+});
+
+const SLAB167="s15-BG34_950",SLAB_OLD="BG34_950";
+function slab167Lobby(version:PlayableRosterVersion=S15_V167_ROSTER_VERSION){
+  let s=createLobbyGame(55,undefined,FROSTLAMP_SEASON_ID,version);
+  assert.equal(s.systemEventId,"system-event-norgannon");assert.ok(s.activeTribes.includes("elemental"));
+  const offer=s.pendingInteraction;assert.ok(offer?.kind==="heroChoice");
+  s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:offer.interactionId,optionInstanceId:offer.optionIds[0]});
+  const p=s.players[0];p.heroPowerId=null;p.trinketIds=[];p.spellShop=null;p.additionalSpellShop=[];
+  return s;
+}
+function slab167Fixture(copies=1){
+  let s=refreshOnly(slab167Lobby(),SLAB167,copies,7);
+  assert.equal(s.players[0].shop.length,copies);
+  for(let i=0;i<copies;i++)s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});
+  s=playMinion(s,SLAB167);s.round=9;s.players[0].gold=10;
+  s.players[0].hand=[];s.players[0].heroPowerId=null;s.players[0].spellShop=null;s.players[0].additionalSpellShop=[];
+  return s;
+}
+const armSlab167=(s:GameState)=>gameReducer(s,{type:"ACTIVATE_MINION",sourceInstanceId:s.players[0].board.find(c=>c.definitionId===SLAB167)!.instanceId});
+test("v167 replaces only the Tier 7 Slab identity, retains exact prior saved rules and excludes ordinary stock",()=>{
+  const d=getMinionDefinition(SLAB167);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.tier,d.attack,d.health,d.collectible,d.activate],["BG34_950","BG34_950_G",7,10,10,false,{kind:"armSlabPurchase",cost:0}]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(55,undefined,season,S15_V166_ROSTER_VERSION),now=createGame(55,undefined,season,S15_V167_ROSTER_VERSION);
+    assert.equal(old.pool[SLAB_OLD],0);assert.equal(now.pool[SLAB167],0);assert.equal(now.pool[SLAB_OLD],undefined);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[SLAB167]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[SLAB_OLD]);
+    assert.deepEqual(now.spellPool,old.spellPool);restoreSave(old);restoreSave(now);
+    const bad=structuredClone(now);bad.pool[SLAB167]=1;assert.equal(normalizePersistedGameState(bad),null);
+  }
+  assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V167_ROSTER_VERSION).map(d=>d.id),tierSevenDefinitionsForRosterVersion(S15_V166_ROSTER_VERSION).map(d=>d.id===SLAB_OLD?SLAB167:d.id));
+  assert.equal(slab167Lobby().pool[SLAB167],5);assert.equal(slab167Lobby(S15_V166_ROSTER_VERSION).pool[SLAB_OLD],5);
+  assert.equal(refreshOnly(slab167Lobby(),SLAB167,1,6).players[0].shop.length,0);
+});
+test("v167 normal and Golden Slab require manual activation, add thirty then multiply the exact next purchase",()=>{
+  for(const copies of [1,3]){
+    let s=slab167Fixture(copies);
+    const p=s.players[0],source=p.board.find(c=>c.definitionId===SLAB167)!;
+    assert.equal(source.golden,copies===3);
+    s=refreshOnly(s,"BG35_801",1,7);const first=s.players[0].shop[0];assert.ok(first);
+    s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});
+    const unarmed=s.players[0].hand.find(c=>c.instanceId===first.instanceId);assert.ok(unarmed?.kind==="minion");assert.equal(unarmed.attack,first.attack);
+    s.players[0].hand=[];
+    s=refreshOnly(s,"BG35_801",1,7);const target=s.players[0].shop[0];const before=s.players[0].gold;
+    s=armSlab167(s);assert.equal(s.players[0].gold,before);
+    const multiplier=copies===3?3:2;
+    assert.deepEqual(s.players[0].slabPurchaseBuffs,{round:s.round,multipliers:[multiplier]});
+    assert.ok(getMinionActivationQuote(s,s.players[0].id,source.instanceId)?.usedThisTurn);
+    assert.equal(armSlab167(s),s);s=restoreSave(s);
+    const view=createAiTrainingObservation(s,0);assert.deepEqual(view.own.slabPurchaseBuffs,s.players[0].slabPurchaseBuffs);assert.equal(Reflect.set(view.own.slabPurchaseBuffs!.multipliers,"length",0),false);assert.equal(s.players[0].slabPurchaseBuffs!.multipliers.length,1);
+    assert.equal(Object.hasOwn(createAiTrainingObservation(s,1).own,"slabPurchaseBuffs"),false);
+    const bad=structuredClone(s);bad.players[0].slabPurchaseBuffs!.multipliers=[4 as 2];assert.equal(normalizePersistedGameState(bad),null);
+    s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});
+    const bought=s.players[0].hand.find(c=>c.instanceId===target.instanceId);assert.ok(bought?.kind==="minion");
+    assert.deepEqual([bought.attack,bought.health],[(target.attack+30)*multiplier,(target.health+30)*multiplier]);
+    assert.equal(s.players[0].slabPurchaseBuffs,undefined);restoreSave(s);
+  }
+});
+test("v167 player-bound enchant survives source sale, failed purchase and actual spell purchase, then expires on real turn end",()=>{
+  let s=slab167Fixture();s=refreshOnly(s,"BG35_801",1,7);s=armSlab167(s);
+  const source=s.players[0].board.find(c=>c.definitionId===SLAB167)!;
+  const target=s.players[0].shop[0];s=gameReducer(s,{type:"SELL_MINION",boardIndex:s.players[0].board.findIndex(c=>c.instanceId===source.instanceId)});
+  assert.ok(!s.players[0].board.some(c=>c.instanceId===source.instanceId));assert.ok(s.players[0].slabPurchaseBuffs);
+  s.players[0].gold=0;assert.equal(gameReducer(s,{type:"BUY_MINION",shopIndex:0}),s);s.players[0].gold=10;
+  const spell=bankerSpell(s,"tavern-spell-might-of-stormwind");s=gameReducer(s,{type:"BUY_TAVERN_SPELL",spellInstanceId:spell});
+  assert.ok(s.players[0].hand.some(c=>c.instanceId===spell));assert.ok(s.players[0].slabPurchaseBuffs);
+  s=restoreSave(s);s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});
+  const card=s.players[0].hand.find(c=>c.instanceId===target.instanceId);assert.ok(card?.kind==="minion");assert.deepEqual([card.attack,card.health],[(target.attack+30)*2,(target.health+30)*2]);
+  s=slab167Fixture();s=armSlab167(s);
+  // Keep the board alive and avoid any end-of-turn card effect altering this proof.
+  s.players[0].health=1000;s=gameReducer(s,{type:"END_TURN"});assert.equal(s.players[0].slabPurchaseBuffs,undefined);
+  if(s.phase==="combat"){s=gameReducer(s,{type:"CONTINUE"});assert.equal(s.players[0].slabPurchaseBuffs,undefined);}
+});
+test("v167 native AI activates and buys the same real offer with inflated settled stats",async()=>{
+  const {advanceHeadlessGameWithSlabDiagnostics}=await import("../lib/game/engine.ts");
+  for(let seat=1;seat<8;seat++){
+    let s=slab167Fixture();s=refreshOnly(s,"BG35_801",1,7);const h=s.players[0],b=s.players[seat],offer=h.shop[0];assert.ok(offer);
+    Object.assign(b,{board:h.board,hand:[],shop:[offer],gold:3,tavernTier:7,heroPowerId:null,trinketIds:[],spellShop:null,additionalSpellShop:[],freeRefreshes:0});
+    Object.assign(h,{board:[],hand:[],shop:[],gold:0,spellShop:null,additionalSpellShop:[],freeRefreshes:0});
+    for(const other of s.players)if(other!==h&&other!==b)Object.assign(other,{alive:false,health:0,board:[],hand:[],shop:[],gold:0});
+    for(const p of s.players)p.isHuman=false;
+    const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+    const r=advanceHeadlessGameWithRecruitFlowDiagnostics(s,row=>rows.push(row));
+    assert.deepEqual(r,advanceHeadlessGame(s));
+    const row=rows.find(x=>x.seat===b.id)!;assert.ok(row);
+    assert.equal(row.activations?.filter(x=>x.sourceDefinitionId===SLAB167).length,1);
+    assert.equal(row.purchases.filter(x=>x.instanceId===offer.instanceId).length,1);
+    const receipts:import("../lib/game/engine.ts").AiSlabPurchaseReceipt[]=[];
+    const observed=advanceHeadlessGameWithSlabDiagnostics(s,x=>receipts.push(x));
+    assert.deepEqual(observed,r);assert.equal(receipts.length,1);assert.deepEqual(receipts[0].multipliers,[2]);assert.equal(receipts[0].instanceId,offer.instanceId);
+    assert.deepEqual([receipts[0].afterAttack,receipts[0].afterHealth],[(offer.attack+30)*2,(offer.health+30)*2]);
+    const actual=r.players[seat].board.find(c=>c.instanceId===offer.instanceId);assert.ok(actual);
+    assert.deepEqual([actual.attack,actual.health],[(offer.attack+30)*2,(offer.health+30)*2]);
+    assert.equal(r.players[seat].slabPurchaseBuffs,undefined);
+  }
+});
+test("v167 separate activations settle sequentially before true triple, with current local Elemental grant bonus",()=>{
+  let s=slab167Fixture(3);
+  s=refreshOnly(s,SLAB167,1,7);s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});s=playMinion(s,SLAB167);
+  const [golden,ordinary]=s.players[0].board;assert.ok(golden.golden&&!ordinary.golden);
+  s=gameReducer(s,{type:"ACTIVATE_MINION",sourceInstanceId:ordinary.instanceId});
+  s=gameReducer(s,{type:"ACTIVATE_MINION",sourceInstanceId:golden.instanceId});
+  assert.deepEqual(s.players[0].slabPurchaseBuffs?.multipliers,[2,3]);s=restoreSave(s);
+  s.players[0].elementalGrantAttackBonus=2;s.players[0].elementalGrantHealthBonus=3;
+  s=refreshOnly(s,"BG35_801",3,7);
+  const target=s.players[0].shop[0],a=target.attack,h=target.health;
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});
+  for(let i=0;i<2;i++)s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});
+  const bought=s.players[0].hand.find(c=>c.definitionId==="BG35_801"&&c.kind==="minion"&&c.golden);
+  assert.ok(bought?.kind==="minion");
+  assert.deepEqual([bought.attack,bought.health],[((a+32)*2+32)*3+a,((h+33)*2+33)*3+h]);
+  assert.equal(s.players[0].slabPurchaseBuffs,undefined);restoreSave(s);
 });

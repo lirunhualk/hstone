@@ -1,0 +1,185 @@
+{
+  "spec": {
+    "blockStart": 103180001,
+    "blockSize": 2000,
+    "salt": "r182-v167-slab-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103183001,
+    "seeds": 8
+  },
+  "unconditionalCount": 16,
+  "targetedCount": 12,
+  "playedGames": 0,
+  "schedule": [
+    {
+      "seed": 103180501,
+      "stratum": "unconditional",
+      "event": "system-event-money-match",
+      "elemental": false
+    },
+    {
+      "seed": 103181179,
+      "stratum": "unconditional",
+      "event": "system-event-golden-arrow",
+      "elemental": false
+    },
+    {
+      "seed": 103181541,
+      "stratum": "unconditional",
+      "event": "system-event-perfected-alchemy",
+      "elemental": true
+    },
+    {
+      "seed": 103180524,
+      "stratum": "unconditional",
+      "event": "system-event-plane-alignment",
+      "elemental": false
+    },
+    {
+      "seed": 103180052,
+      "stratum": "unconditional",
+      "event": "system-event-money-match",
+      "elemental": true
+    },
+    {
+      "seed": 103181327,
+      "stratum": "unconditional",
+      "event": "system-event-titan-grip",
+      "elemental": true
+    },
+    {
+      "seed": 103180775,
+      "stratum": "unconditional",
+      "event": "system-event-sindorei-mirror",
+      "elemental": false
+    },
+    {
+      "seed": 103181262,
+      "stratum": "unconditional",
+      "event": "system-event-mimiron-clockwork",
+      "elemental": false
+    },
+    {
+      "seed": 103180864,
+      "stratum": "unconditional",
+      "event": "system-event-golden-arrow",
+      "elemental": false
+    },
+    {
+      "seed": 103180532,
+      "stratum": "unconditional",
+      "event": "system-event-gold-carryover",
+      "elemental": false
+    },
+    {
+      "seed": 103181135,
+      "stratum": "unconditional",
+      "event": "system-event-perfected-alchemy",
+      "elemental": false
+    },
+    {
+      "seed": 103181709,
+      "stratum": "unconditional",
+      "event": "system-event-refund-trick",
+      "elemental": true
+    },
+    {
+      "seed": 103180320,
+      "stratum": "unconditional",
+      "event": "system-event-plane-alignment",
+      "elemental": false
+    },
+    {
+      "seed": 103181268,
+      "stratum": "unconditional",
+      "event": "system-event-false-idols",
+      "elemental": false
+    },
+    {
+      "seed": 103181636,
+      "stratum": "unconditional",
+      "event": "system-event-titan-grip",
+      "elemental": false
+    },
+    {
+      "seed": 103180611,
+      "stratum": "unconditional",
+      "event": "system-event-treasure-seeker",
+      "elemental": false
+    },
+    {
+      "seed": 103181504,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103180241,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103181483,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103181510,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103181452,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103181549,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103181925,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103180265,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103180001,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103180205,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103180082,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    },
+    {
+      "seed": 103181837,
+      "stratum": "norgannon-elemental",
+      "event": "system-event-norgannon",
+      "elemental": true
+    }
+  ]
+}

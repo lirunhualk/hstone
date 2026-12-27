@@ -1,0 +1,128 @@
+{
+  "build": 260747,
+  "patch": "37.2.2",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": {
+        "BG34_950": {
+          "id": "BG34_950",
+          "dbfId": 126959,
+          "name": "Stone Age Slab",
+          "text": "[x]<b>Activate (0):</b> Give the next\nminion you buy this turn\n+30/+30 and double\nits stats.",
+          "attack": 10,
+          "health": 10,
+          "techLevel": 7,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "battlegroundsPremiumDbfId": 126960,
+          "isBattlegroundsPoolMinion": true
+        },
+        "BG34_950_G": {
+          "id": "BG34_950_G",
+          "dbfId": 126960,
+          "name": "Stone Age Slab",
+          "text": "[x]<b>Activate (0):</b> Give the next\nminion you buy this turn\n+30/+30 and triple\nits stats.",
+          "attack": 20,
+          "health": 20,
+          "techLevel": 7,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "battlegroundsNormalDbfId": 126959
+        },
+        "BG34_950e": {
+          "id": "BG34_950e",
+          "dbfId": 126961,
+          "name": "Slab-grown",
+          "text": "Stats set to 0/0.",
+          "type": "ENCHANTMENT"
+        },
+        "BG34_950e2": {
+          "id": "BG34_950e2",
+          "dbfId": 130461,
+          "name": "Stony",
+          "text": "+0/+0.",
+          "type": "ENCHANTMENT"
+        },
+        "BG34_950pe": {
+          "id": "BG34_950pe",
+          "dbfId": 136723,
+          "name": "Stone Age Slab Player Ench [DNT]",
+          "text": "Give the next minion you buy +",
+          "type": "ENCHANTMENT"
+        }
+      }
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": {
+        "BG34_950": {
+          "id": "BG34_950",
+          "dbfId": 126959,
+          "name": "石器时代顽石",
+          "text": "<b>发动（0）：</b>使你在本回合中购买的下一个随从获得+30/+30并使其属性值翻倍。",
+          "attack": 10,
+          "health": 10,
+          "techLevel": 7,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "battlegroundsPremiumDbfId": 126960,
+          "isBattlegroundsPoolMinion": true
+        },
+        "BG34_950_G": {
+          "id": "BG34_950_G",
+          "dbfId": 126960,
+          "name": "石器时代顽石",
+          "text": "<b>发动（0）：</b>使你在本回合中购买的下一个随从获得+30/+30并使其属性值变为三倍。",
+          "attack": 20,
+          "health": 20,
+          "techLevel": 7,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "type": "MINION",
+          "battlegroundsNormalDbfId": 126959
+        },
+        "BG34_950e": {
+          "id": "BG34_950e",
+          "dbfId": 126961,
+          "name": "顽石时代",
+          "text": "属性值变为0/0。",
+          "type": "ENCHANTMENT"
+        },
+        "BG34_950e2": {
+          "id": "BG34_950e2",
+          "dbfId": 130461,
+          "name": "顽石",
+          "text": "+0/+0。",
+          "type": "ENCHANTMENT"
+        },
+        "BG34_950pe": {
+          "id": "BG34_950pe",
+          "dbfId": 136723,
+          "name": "Stone Age Slab Player Ench [DNT]",
+          "text": "使你购买的下一个随从获得+",
+          "type": "ENCHANTMENT"
+        }
+      }
+    }
+  },
+  "notes": [
+    "Normal and golden fixed English and Chinese card text agree: free manual Activate, next minion bought this turn +30/+30 then 2x/3x respectively.",
+    "Fixed data contains a Slab player enchant ID; this supports player-bound lifetime, but not server implementation details of stacking.",
+    "Fixed-card XML endpoint attempted twice, HTTP503; no XML evidence claimed. Public Bilibili title BV1gZkxzmEEx inaccessible for decision timestamps; no policy labels."
+  ]
+}

@@ -3208,6 +3208,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103172000,
       retirementReason: "fixed-unconditional-native-temple-target-capacity-observational-audit",
     }),
+    Object.freeze({
+      id: "frostlamp-v167-103180001-slab-release-smoke",
+      disposition: "consumed",
+      startSeed: 103180001,
+      endSeed: 103182000,
+      retirementReason: "slab-release-initial-only-norgannon-elemental-stratum-and-unconditional-smoke",
+    }),
+    Object.freeze({
+      id: "frostlamp-v166-103183001-slab-release-compatibility",
+      disposition: "consumed",
+      startSeed: 103183001,
+      endSeed: 103183008,
+      retirementReason: "frozen-v166-parent-compatibility-for-v167",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

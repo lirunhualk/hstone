@@ -1,0 +1,43 @@
+{
+  "protocol": "v167-slab-card-smoke-v1",
+  "baselineCommit": "b5b066e6da6a2ab73eac803c4a51ddd3842d7209",
+  "spec": {
+    "blockStart": 103180001,
+    "blockSize": 2000,
+    "salt": "r182-v167-slab-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103183001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "manifestSha256": "b7d267314805d65fac022b5d792083ff9b1a23ee345be3b0f14048ac9a231c6e",
+  "poolHash": "10bd87db1baf168b2abd6bcbaedc048062149cfd4203bec86adb0fd78780db98",
+  "baselinePoolHash": "4ddba5838e6b010517f6e492287525799d90173629a87334fac1f20d8563fe66",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "64f846effb60c94df71d00fbfa7d52dbd74731cfa4463adf9f1195ee4e17c2b9",
+    "lib/game/content.ts": "a207a913fbd6ba14936b8ce39ccadb5376a776da8786da807aec327ecd12ce94",
+    "lib/game/types.ts": "57eb4ae3baa953e35681d5ed3c5ac96c94551af17f2d722ca7d29d8766f1c8e1",
+    "lib/game/save.ts": "47256bcf754aebd891cd9b66d24bf549a561ebcecae559d9edfe962a2aa48bb3",
+    "lib/game/ai-composition.ts": "859fb07adf7bd5c281fa8ef4a6ade2e87b01cf5b631eedb14f07c21ba9175611",
+    "lib/game/ai-training.ts": "96383ffb6b05c5b8b06d18d19bb7fbdc298802d53cff0b88fc46cc5f4befc704",
+    "lib/game/s15-rotation-v166.ts": "0daeb0750ddcfe37758786a77d27aaf1700a13e4a3001d673b369607659c7e36",
+    "lib/game/s15-rotation-v167.ts": "a7d649350442a13ce6a6f42f977e6436d3b80642fe160fdba14de02f6b0c3c56",
+    "lib/game/minion-presentation.ts": "a6f5aaac38ba84631cde29056ca4d81e236c98e572e2742eac11f15b321d9e47",
+    "scripts/smoke-s15-v167.ts": "d9e43e544f971da63ccf99ed17d28306b8857276da7568421400479b52fcfca5",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "7276dbf1fd63209a3687edf6a6dcb086e8346039590d94b586e2dd2d68f455da",
+    "lib/game/content.ts": "935974c12aba1b4c72d396b0fd70630525120546690c83009d4210081700c6ea",
+    "lib/game/types.ts": "41b501e773e998990d99a8b21f9e7156cdddbd3eb7cb7eef872a117779e889c2",
+    "lib/game/save.ts": "65b20bdf71ebc75533b9550961f42672f361fae4a7e42097d143e07e4e4a2e31",
+    "lib/game/ai-composition.ts": "859fb07adf7bd5c281fa8ef4a6ade2e87b01cf5b631eedb14f07c21ba9175611",
+    "lib/game/ai-training.ts": "3ce46a18e4da6b4b7b6ca2b11907a546d58c4e22c61ed616faaf81535bfc7bef",
+    "lib/game/s15-rotation-v166.ts": "4eccb76c9a77b341f83878bac9508a593323a0f63ff9f454e3b997a95427dcc6",
+    "lib/game/minion-presentation.ts": "99991602829a96480d9712fbf14803dce80c8d2a3142a73face8e6032499c355",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  },
+  "scope": "16 unconditional hashed games, next 12 from fixed hash order satisfying native Norgannon and Elemental initial-only; no performance selection, no policy comparison. Eight independent v166 parent parity games. Three state-exact paths with raw purchase receipts and all saves."
+}

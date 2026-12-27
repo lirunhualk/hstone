@@ -1,0 +1,39 @@
+{
+  "chromium": "158.0.8127.0",
+  "result": [
+    {
+      "golden": false,
+      "viewport": [
+        1368,
+        912
+      ],
+      "actualPointer": true,
+      "pendingVisible": true,
+      "reloadEqual": true,
+      "purchaseEqual": true,
+      "stats": [
+        64,
+        66
+      ],
+      "pageErrors": [],
+      "art": "mocked external art; no art change"
+    },
+    {
+      "golden": true,
+      "viewport": [
+        1024,
+        768
+      ],
+      "actualPointer": true,
+      "pendingVisible": true,
+      "reloadEqual": true,
+      "purchaseEqual": true,
+      "stats": [
+        96,
+        99
+      ],
+      "pageErrors": [],
+      "art": "mocked external art; no art change"
+    }
+  ]
+}

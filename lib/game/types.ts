@@ -1337,7 +1337,8 @@ export interface MinionDefinition {
     | { kind:"destroyUndeadForGold"; cost:0; refreshAfterPlayedTribe?:never }
     | { kind:"stealHighestAttackMinions"; cost:2; refreshAfterPlayedTribe?:never }
     | { kind:"improveHeldTavernSpell"; cost:0; refreshAfterPlayedTribe?:never }
-    | { kind:"discardHeldCardForBloodGems"; cost:0; refreshAfterPlayedTribe?:never };
+    | { kind:"discardHeldCardForBloodGems"; cost:0; refreshAfterPlayedTribe?:never }
+    | { kind:"armSlabPurchase"; cost:0; refreshAfterPlayedTribe?:never };
   battlecry?: readonly MinionEffect[];
   interactiveBattlecry?: InteractiveBattlecry;
   deathrattle?: readonly MinionEffect[];
@@ -2124,6 +2125,8 @@ export interface PlayerState {
   nextTavernSpellDiscount: number;
   /** Each charge reduces one future Gold-priced Battlecry minion purchase by one. Absent in older saves. */
   nextBattlecryMinionDiscounts?: number;
+  /** Player-bound Slab activation charges for the next actual minion purchase, this Recruit only. */
+  slabPurchaseBuffs?: {round:number;multipliers:Array<2|3>};
   /** Additive Big Brann Play uses for the current turn, including the following combat. */
   extraBattlecriesThisTurn?: number;
   tavernSpellsCastThisTurn: number;

@@ -1,0 +1,49 @@
+{
+  "protocol": "v167-slab-card-smoke-v1",
+  "spec": {
+    "blockStart": 103180001,
+    "blockSize": 2000,
+    "salt": "r182-v167-slab-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103183001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v167",
+    "poolHash": "10bd87db1baf168b2abd6bcbaedc048062149cfd4203bec86adb0fd78780db98",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v166",
+    "poolHash": "4ddba5838e6b010517f6e492287525799d90173629a87334fac1f20d8563fe66",
+    "initialHealth": 40
+  },
+  "completed": 28,
+  "phases": 1052,
+  "targetedGames": 12,
+  "elementalGames": 16,
+  "seenEntityPhases": 48,
+  "seenGames": 6,
+  "purchases": 0,
+  "activations": 12,
+  "verifiedSaves": 1052,
+  "purchaseSettlements": 12,
+  "goldenSettlements": 0,
+  "lateSettlements": 12,
+  "settlementGames": 3,
+  "settlementSeats": [
+    "player-0",
+    "player-2",
+    "player-3"
+  ],
+  "legacyCompleted": 8,
+  "legacyPhases": 284,
+  "journalSha256": "0a5cf95167922dfc71eb3082d1688d0a31b9b84fe1ddf318564b9ed24a1f751b",
+  "promotion": false
+}

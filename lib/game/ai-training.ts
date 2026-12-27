@@ -313,6 +313,7 @@ export interface AiTrainingRecruitObservation {
   upgradeDiscount: number;
   nextTavernSpellDiscount: number;
   nextBattlecryMinionDiscounts?: number;
+  slabPurchaseBuffs?: {round:number;multipliers:Array<2|3>};
   extraBattlecriesThisTurn?: number;
   tavernSpellsCastThisTurn: number;
   tavernSpellsCast: number;
@@ -955,6 +956,7 @@ function observeRecruitState(
     upgradeDiscount: player.upgradeDiscount,
     nextTavernSpellDiscount: player.nextTavernSpellDiscount,
     ...(player.nextBattlecryMinionDiscounts === undefined ? {} : { nextBattlecryMinionDiscounts: player.nextBattlecryMinionDiscounts }),
+    ...(player.slabPurchaseBuffs===undefined?{}:{slabPurchaseBuffs:{round:player.slabPurchaseBuffs.round,multipliers:[...player.slabPurchaseBuffs.multipliers]}}),
     ...(player.extraBattlecriesThisTurn === undefined ? {} : { extraBattlecriesThisTurn: player.extraBattlecriesThisTurn }),
     tavernSpellsCastThisTurn: player.tavernSpellsCastThisTurn,
     tavernSpellsCast: player.tavernSpellsCast,
