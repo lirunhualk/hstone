@@ -1,3 +1,4 @@
+import {S15_RAVAGER_ID} from "../lib/game/s15-rotation-v168.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -570,6 +571,102 @@ test("lethal Obsidian Ravager Rally damage resolves deaths before the ordinary s
     assert.deepEqual(
       new Set(firstPulseDamage.map((event) => event.targetInstanceId)),
       new Set([primary.instanceId, ...adjacentRallyTargetIds]),
+    );
+  }
+});
+
+test("v168 Obsidian Ravager damages the target and exactly the printed adjacent minions", () => {
+  const scenarios = [
+    { golden: false, expectedDamage: 11, expectedAdjacent: 1 },
+    { golden: true, expectedDamage: 22, expectedAdjacent: 2 },
+  ] as const;
+
+  for (const [index, scenario] of scenarios.entries()) {
+    let state = createGame(0x7410 + index);
+    const source = scenario.golden
+      ? goldenMinion(S15_RAVAGER_ID, `obsidian-source-${index}`)
+      : definitionMinion(S15_RAVAGER_ID, `obsidian-source-${index}`);
+    const fillers = Array.from({ length: 3 }, (_, fillerIndex) =>
+      definitionMinion(
+        "defender-of-argus",
+        `obsidian-filler-${index}-${fillerIndex}`,
+        { attack: 0, health: 100, taunt: false },
+      ),
+    );
+    const left = definitionMinion(
+      "defender-of-argus",
+      `obsidian-left-${index}`,
+      { attack: 0, health: 100, taunt: false },
+    );
+    const primary = definitionMinion(
+      "defender-of-argus",
+      `obsidian-primary-${index}`,
+      { attack: 1_000, health: 100, taunt: true },
+    );
+    const right = definitionMinion(
+      "defender-of-argus",
+      `obsidian-right-${index}`,
+      { attack: 0, health: 100, taunt: false },
+    );
+    isolateCombat(state, [source, ...fillers], [left, primary, right]);
+
+    state = gameReducer(state, { type: "END_TURN" });
+    const battle = state.lastBattle;
+    assert.ok(battle);
+    const damageEvents = battle.events.filter(
+      (event) =>
+        event.type === "damage" &&
+        event.actorInstanceId === source.instanceId,
+    );
+    assert.equal(damageEvents.length, 2 + scenario.expectedAdjacent);
+    assert.ok(damageEvents.every(isCombatPlaybackEvent));
+    assert.ok(
+      damageEvents.every(
+        (event) => event.amount === scenario.expectedDamage,
+      ),
+    );
+    assert.equal(
+      damageEvents.filter(
+        (event) => event.targetInstanceId === primary.instanceId,
+      ).length,
+      2,
+    );
+    assert.equal(
+      damageEvents.filter(
+        (event) =>
+          event.targetInstanceId === left.instanceId ||
+          event.targetInstanceId === right.instanceId,
+      ).length,
+      scenario.expectedAdjacent,
+    );
+    assert.equal(
+      new Set(
+        damageEvents
+          .filter(
+            (event) =>
+              event.targetInstanceId === left.instanceId ||
+              event.targetInstanceId === right.instanceId,
+          )
+          .map((event) => event.targetInstanceId),
+      ).size,
+      scenario.expectedAdjacent,
+    );
+
+    const rallyTriggers = battle.events.filter(
+      (event) =>
+        event.type === "trigger" &&
+        event.actorInstanceId === source.instanceId &&
+        event.message.includes("进击将对"),
+    );
+    assert.equal(rallyTriggers.length, 1 + scenario.expectedAdjacent);
+    assert.ok(rallyTriggers.every(isCombatPlaybackEvent));
+    assert.equal(
+      battle.events.some(
+        (event) =>
+          event.type === "buff" &&
+          event.actorInstanceId === source.instanceId,
+      ),
+      false,
     );
   }
 });

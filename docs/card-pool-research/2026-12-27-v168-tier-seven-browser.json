@@ -1,0 +1,37 @@
+{
+  "chromium": "158.0.8127.0",
+  "result": [
+    {
+      "golden": false,
+      "viewport": [
+        1368,
+        912
+      ],
+      "actualPointer": true,
+      "bonus": 12,
+      "reloadEqual": true,
+      "stats": [
+        14,
+        15
+      ],
+      "pageErrors": [],
+      "art": "mocked external art; no art change"
+    },
+    {
+      "golden": true,
+      "viewport": [
+        1024,
+        768
+      ],
+      "actualPointer": true,
+      "bonus": 24,
+      "reloadEqual": true,
+      "stats": [
+        26,
+        27
+      ],
+      "pageErrors": [],
+      "art": "mocked external art; no art change"
+    }
+  ]
+}

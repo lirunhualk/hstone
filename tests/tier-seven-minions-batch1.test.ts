@@ -1,3 +1,4 @@
+import {S15_CHAMPION_ID} from "../lib/game/s15-rotation-v168.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -366,6 +367,122 @@ test("Champion of Sargeras Deathrattle scales for Golden and Titus", () => {
           taunt: true,
         })
       : definitionMinion("BG27_016", `sargeras-death-${index}`, {
+          attack: 0,
+          health: 1,
+          taunt: true,
+        });
+    const humanBoard = [source];
+    if (scenario.titus) {
+      humanBoard.push(
+        definitionMinion("BG25_354", `sargeras-titus-${index}`, {
+          attack: 1_000,
+          health: 1_000,
+        }),
+      );
+    }
+    isolateCombat(state, humanBoard, [enemyWall(`sargeras-wall-${index}`)]);
+    humanPlayer(state).shop = [shopTarget];
+
+    state = gameReducer(state, { type: "END_TURN" });
+    const nextPlayer = humanPlayer(state);
+    assert.deepEqual(
+      [
+        nextPlayer.tavernMinionAttackBonus,
+        nextPlayer.tavernMinionHealthBonus,
+        nextPlayer.shop[0].attack,
+        nextPlayer.shop[0].health,
+      ],
+      [
+        scenario.expectedGain,
+        scenario.expectedGain,
+        shopBefore[0] + scenario.expectedGain,
+        shopBefore[1] + scenario.expectedGain,
+      ],
+    );
+  }
+});
+
+test("v168 Champion Battlecry buffs current and refreshed Tavern pages", () => {
+  for (const [index, golden] of [false, true].entries()) {
+    let state = createGame(0x7110 + index);
+    let player = humanPlayer(state);
+    player.gold = 10;
+    const shopDefinition = getMinionDefinition("BG35_801");
+    player.shop = [
+      definitionMinion("BG35_801", `sargeras-shop-${index}`),
+    ];
+    player.spellShop = null;
+    player.additionalSpellShop = [];
+    const source = golden
+      ? goldenMinion(S15_CHAMPION_ID, `sargeras-source-${index}`)
+      : definitionMinion(S15_CHAMPION_ID, `sargeras-source-${index}`);
+    player.hand = [source];
+
+    state = gameReducer(state, {
+      type: "PLAY_HAND_CARD",
+      cardInstanceId: source.instanceId,
+    });
+    player = humanPlayer(state);
+    const expectedBonus = golden ? 24 : 12;
+    assert.deepEqual(
+      [
+        player.tavernMinionAttackBonus,
+        player.tavernMinionHealthBonus,
+        player.shop[0].attack,
+        player.shop[0].health,
+      ],
+      [
+        expectedBonus,
+        expectedBonus,
+        shopDefinition.attack + expectedBonus,
+        shopDefinition.health + expectedBonus,
+      ],
+    );
+
+    player.shop = [];
+    player.spellShop = null;
+    player.additionalSpellShop = [];
+    for (const definitionId of Object.keys(state.pool)) {
+      state.pool[definitionId] = 0;
+    }
+    state.pool.BG35_801 = 20;
+    state = gameReducer(state, { type: "REFRESH_SHOP" });
+    player = humanPlayer(state);
+    assert.ok(player.shop.length > 0);
+    assert.ok(
+      player.shop.every(
+        (minion) =>
+          minion.definitionId === "BG35_801" &&
+          minion.attack === shopDefinition.attack + expectedBonus &&
+          minion.health === shopDefinition.health + expectedBonus,
+      ),
+    );
+  }
+});
+
+
+test("v168 Champion Deathrattle scales for Golden and Titus", () => {
+  const scenarios = [
+    { golden: false, titus: false, expectedGain: 12 },
+    { golden: true, titus: false, expectedGain: 24 },
+    { golden: false, titus: true, expectedGain: 24 },
+    { golden: true, titus: true, expectedGain: 48 },
+  ] as const;
+
+  for (const [index, scenario] of scenarios.entries()) {
+    let state = createGame(0x7130 + index);
+    const shopTarget = definitionMinion(
+      "BG35_801",
+      `sargeras-death-shop-${index}`,
+    );
+    const shopBefore = [shopTarget.attack, shopTarget.health];
+    const source = scenario.golden
+      ? goldenMinion(S15_CHAMPION_ID, `sargeras-death-${index}`, {
+          attack: 0,
+          health: 1,
+          taunt: true,
+        })
+      : definitionMinion(S15_CHAMPION_ID, `sargeras-death-${index}`, {
           attack: 0,
           health: 1,
           taunt: true,

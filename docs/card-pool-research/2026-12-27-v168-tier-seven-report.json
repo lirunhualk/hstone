@@ -1,0 +1,66 @@
+{
+  "protocol": "v168-tier-seven-release-smoke-v1",
+  "spec": {
+    "blockStart": 103200001,
+    "blockSize": 2000,
+    "salt": "r184-v168-tier-seven-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103203001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v168",
+    "poolHash": "be3d0d545000c3775ad00b4164c18cf113d33742cca12c68b228e5ca2c9eeeba",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v167",
+    "poolHash": "10bd87db1baf168b2abd6bcbaedc048062149cfd4203bec86adb0fd78780db98",
+    "initialHealth": 40
+  },
+  "completed": 28,
+  "phases": 1056,
+  "verifiedSaves": 1056,
+  "purchases": 4,
+  "seenGames": 10,
+  "byCard": [
+    {
+      "id": "s15-BG27_016",
+      "entityPhases": 121,
+      "lateEntityPhases": 116,
+      "boardEntityPhases": 34,
+      "goldenEntityPhases": 0,
+      "seats": [
+        "player-1",
+        "player-2",
+        "player-3",
+        "player-4",
+        "player-5",
+        "player-7"
+      ]
+    },
+    {
+      "id": "s15-BG27_017",
+      "entityPhases": 11,
+      "lateEntityPhases": 11,
+      "boardEntityPhases": 0,
+      "goldenEntityPhases": 0,
+      "seats": [
+        "player-1",
+        "player-2",
+        "player-3",
+        "player-7"
+      ]
+    }
+  ],
+  "legacyCompleted": 8,
+  "legacyPhases": 286,
+  "journalSha256": "8929279854cac21f0df212d8bafc76399e6bfec5bc20f3017291c083c871ecc6",
+  "promotion": false
+}

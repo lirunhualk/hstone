@@ -1,0 +1,213 @@
+{
+  "spec": {
+    "blockStart": 103200001,
+    "blockSize": 2000,
+    "salt": "r184-v168-tier-seven-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103203001,
+    "seeds": 8
+  },
+  "unconditionalCount": 16,
+  "targetedCount": 12,
+  "playedGames": 0,
+  "schedule": [
+    {
+      "seed": 103200723,
+      "stratum": "unconditional",
+      "event": "system-event-plane-alignment",
+      "demon": true,
+      "dragon": true
+    },
+    {
+      "seed": 103201119,
+      "stratum": "unconditional",
+      "event": "system-event-light-the-way",
+      "demon": false,
+      "dragon": true
+    },
+    {
+      "seed": 103201757,
+      "stratum": "unconditional",
+      "event": "system-event-false-idols",
+      "demon": true,
+      "dragon": true
+    },
+    {
+      "seed": 103201473,
+      "stratum": "unconditional",
+      "event": "system-event-golden-arrow",
+      "demon": true,
+      "dragon": true
+    },
+    {
+      "seed": 103200031,
+      "stratum": "unconditional",
+      "event": "system-event-sindorei-mirror",
+      "demon": true,
+      "dragon": false
+    },
+    {
+      "seed": 103200534,
+      "stratum": "unconditional",
+      "event": "system-event-refund-trick",
+      "demon": true,
+      "dragon": false
+    },
+    {
+      "seed": 103200125,
+      "stratum": "unconditional",
+      "event": "system-event-gold-carryover",
+      "demon": false,
+      "dragon": false
+    },
+    {
+      "seed": 103201694,
+      "stratum": "unconditional",
+      "event": "system-event-match-fixing",
+      "demon": true,
+      "dragon": false
+    },
+    {
+      "seed": 103201872,
+      "stratum": "unconditional",
+      "event": "system-event-treasure-seeker",
+      "demon": true,
+      "dragon": true
+    },
+    {
+      "seed": 103201088,
+      "stratum": "unconditional",
+      "event": "system-event-norgannon",
+      "demon": false,
+      "dragon": true
+    },
+    {
+      "seed": 103200903,
+      "stratum": "unconditional",
+      "event": "system-event-false-idols",
+      "demon": true,
+      "dragon": false
+    },
+    {
+      "seed": 103201541,
+      "stratum": "unconditional",
+      "event": "system-event-light-the-way",
+      "demon": true,
+      "dragon": true
+    },
+    {
+      "seed": 103200795,
+      "stratum": "unconditional",
+      "event": "system-event-money-match",
+      "demon": true,
+      "dragon": true
+    },
+    {
+      "seed": 103200336,
+      "stratum": "unconditional",
+      "event": "system-event-refund-trick",
+      "demon": false,
+      "dragon": false
+    },
+    {
+      "seed": 103200621,
+      "stratum": "unconditional",
+      "event": "system-event-titan-grip",
+      "demon": true,
+      "dragon": false
+    },
+    {
+      "seed": 103200477,
+      "stratum": "unconditional",
+      "event": "system-event-sandglass",
+      "demon": false,
+      "dragon": true
+    },
+    {
+      "seed": 103200386,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": true,
+      "dragon": false
+    },
+    {
+      "seed": 103200700,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": false,
+      "dragon": true
+    },
+    {
+      "seed": 103201163,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": true,
+      "dragon": false
+    },
+    {
+      "seed": 103200484,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": false,
+      "dragon": true
+    },
+    {
+      "seed": 103200991,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": true,
+      "dragon": true
+    },
+    {
+      "seed": 103201585,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": true,
+      "dragon": false
+    },
+    {
+      "seed": 103201678,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": true,
+      "dragon": false
+    },
+    {
+      "seed": 103201307,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": true,
+      "dragon": true
+    },
+    {
+      "seed": 103200449,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": true,
+      "dragon": true
+    },
+    {
+      "seed": 103201849,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": true,
+      "dragon": false
+    },
+    {
+      "seed": 103200594,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": true,
+      "dragon": true
+    },
+    {
+      "seed": 103201652,
+      "stratum": "norgannon-demon-or-dragon",
+      "event": "system-event-norgannon",
+      "demon": true,
+      "dragon": true
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "patch": "37.2.2",
+  "build": 260747,
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG27_016",
+          "dbfId": 103698,
+          "name": "Champion of Sargeras",
+          "techLevel": 7,
+          "race": "DEMON",
+          "attack": 12,
+          "health": 12,
+          "isBattlegroundsPoolMinion": true,
+          "battlegroundsPremiumDbfId": 103699,
+          "battlegroundsNormalDbfId": null,
+          "mechanics": [
+            "BATTLECRY",
+            "DEATHRATTLE"
+          ],
+          "text": "[x]<b>Battlecry and Deathrattle:</b>\nGive minions in the Tavern\n+12/+12 this game."
+        },
+        {
+          "id": "BG27_016_G",
+          "dbfId": 103699,
+          "name": "Champion of Sargeras",
+          "techLevel": 7,
+          "race": "DEMON",
+          "attack": 24,
+          "health": 24,
+          "isBattlegroundsPoolMinion": null,
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsNormalDbfId": 103698,
+          "mechanics": [
+            "BATTLECRY",
+            "DEATHRATTLE"
+          ],
+          "text": "[x]<b>Battlecry and Deathrattle:</b>\nGive minions in the Tavern\n+24/+24 this game."
+        },
+        {
+          "id": "BG27_017",
+          "dbfId": 103700,
+          "name": "Obsidian Ravager",
+          "techLevel": 7,
+          "race": "DRAGON",
+          "attack": 11,
+          "health": 11,
+          "isBattlegroundsPoolMinion": true,
+          "battlegroundsPremiumDbfId": 103701,
+          "battlegroundsNormalDbfId": null,
+          "mechanics": [
+            "BACON_RALLY"
+          ],
+          "text": "[x]<b>Rally:</b> Deal damage equal\nto this minion's Attack to\nthe target and an adjacent\nminion."
+        },
+        {
+          "id": "BG27_017_G",
+          "dbfId": 103701,
+          "name": "Obsidian Ravager",
+          "techLevel": 7,
+          "race": "DRAGON",
+          "attack": 22,
+          "health": 22,
+          "isBattlegroundsPoolMinion": null,
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsNormalDbfId": 103700,
+          "mechanics": [
+            "BACON_RALLY"
+          ],
+          "text": "[x]<b>Rally:</b> Deal damage equal\nto this minion's Attack to\nthe target and its\nneighbors."
+        }
+      ]
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG27_016",
+          "dbfId": 103698,
+          "name": "萨格拉斯的勇士",
+          "techLevel": 7,
+          "race": "DEMON",
+          "attack": 12,
+          "health": 12,
+          "isBattlegroundsPoolMinion": true,
+          "battlegroundsPremiumDbfId": 103699,
+          "battlegroundsNormalDbfId": null,
+          "mechanics": [
+            "BATTLECRY",
+            "DEATHRATTLE"
+          ],
+          "text": "<b>战吼，亡语：</b>使酒馆中的随从在本局对战中获得+12/+12。"
+        },
+        {
+          "id": "BG27_016_G",
+          "dbfId": 103699,
+          "name": "萨格拉斯的勇士",
+          "techLevel": 7,
+          "race": "DEMON",
+          "attack": 24,
+          "health": 24,
+          "isBattlegroundsPoolMinion": null,
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsNormalDbfId": 103698,
+          "mechanics": [
+            "BATTLECRY",
+            "DEATHRATTLE"
+          ],
+          "text": "<b>战吼，亡语：</b>使酒馆中的随从在本局对战中获得+24/+24。"
+        },
+        {
+          "id": "BG27_017",
+          "dbfId": 103700,
+          "name": "黑曜石掠夺者",
+          "techLevel": 7,
+          "race": "DRAGON",
+          "attack": 11,
+          "health": 11,
+          "isBattlegroundsPoolMinion": true,
+          "battlegroundsPremiumDbfId": 103701,
+          "battlegroundsNormalDbfId": null,
+          "mechanics": [
+            "BACON_RALLY"
+          ],
+          "text": "<b>进击：</b>对目标及一个相邻的随从造成等同于本随从攻击力的伤害。"
+        },
+        {
+          "id": "BG27_017_G",
+          "dbfId": 103701,
+          "name": "黑曜石掠夺者",
+          "techLevel": 7,
+          "race": "DRAGON",
+          "attack": 22,
+          "health": 22,
+          "isBattlegroundsPoolMinion": null,
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsNormalDbfId": 103700,
+          "mechanics": [
+            "BACON_RALLY"
+          ],
+          "text": "<b>进击：</b>对目标及相邻的随从造成等同于本随从攻击力的伤害。"
+        }
+      ]
+    }
+  }
+}

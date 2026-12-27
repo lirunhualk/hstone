@@ -1,3 +1,4 @@
+import {S15_V168_ROSTER_VERSION,S15_CHAMPION_ID,S15_RAVAGER_ID} from "../lib/game/s15-rotation-v168.ts";
 import {S15_V167_ROSTER_VERSION} from "../lib/game/s15-rotation-v167.ts";
 import {S15_V166_ROSTER_VERSION,S15_VOIDTOUCHED_GEOPRIESTESS_ID} from "../lib/game/s15-rotation-v166.ts";
 import {S15_V165_ROSTER_VERSION,S15_GENERATED_SURPRISE_ID} from "../lib/game/s15-rotation-v165.ts";
@@ -650,7 +651,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V167_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V168_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12282,4 +12283,37 @@ test("v167 Slab fate observer keeps actual blocked full-board held choices separ
   const row=rows.find(r=>r.seat===b.id)!;assert.ok(row);
   assert.ok(row.handWindows.some(w=>w.id===slab.instanceId&&w.eligible&&w.boardSize===7&&w.native===null&&w.options.length>0&&w.options.every(o=>o.gain<w.margin)));
   assert.ok(row.afterEnd.hand.some(c=>c.id===slab.instanceId));assert.equal(row.slabSales.length,0);
+});
+
+test("v168 Tier 7 prints replace the exact old identities, keep prior saves and native shared pool access",()=>{
+  const ids=[S15_CHAMPION_ID,S15_RAVAGER_ID], retired=["BG27_016","BG27_017"];
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(55,undefined,season,S15_V167_ROSTER_VERSION),now=createGame(55,undefined,season,S15_V168_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),ids);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),retired);
+    assert.deepEqual(now.spellPool,old.spellPool);restoreSave(old);restoreSave(now);
+    for(const id of ids){
+      assert.equal(now.pool[id],0);
+      const bad=structuredClone(now);bad.pool[id]=1;assert.equal(normalizePersistedGameState(bad),null);
+      const badOld=structuredClone(old);badOld.pool[id]=0;assert.equal(normalizePersistedGameState(badOld),null);
+    }
+  }
+  assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V168_ROSTER_VERSION).map(d=>d.id),tierSevenDefinitionsForRosterVersion(S15_V167_ROSTER_VERSION).map(d=>d.id===retired[0]?ids[0]:d.id===retired[1]?ids[1]:d.id));
+  const cases=[{id:ids[0],tribe:"demon",stats:[12,12]}, {id:ids[1],tribe:"dragon",stats:[11,11]}] as const;
+  for(const {id,tribe,stats} of cases){
+    const lobby=Array.from({length:150},(_,i)=>createLobbyGame(i+1,undefined,FROSTLAMP_SEASON_ID,S15_V168_ROSTER_VERSION)).find(s=>s.systemEventId==="system-event-norgannon"&&s.activeTribes.includes(tribe));
+    assert.ok(lobby);const offer=lobby.pendingInteraction;assert.ok(offer?.kind==="heroChoice");
+    let state=gameReducer(lobby,{type:"RESOLVE_INTERACTION",interactionId:offer.interactionId,optionInstanceId:offer.optionIds[0]});
+    assert.equal(state.pool[id],5);
+    state.players[0].heroPowerId=null;state.players[0].heroPowerCounters={};state.players[0].trinketIds=[];
+    assert.equal(refreshOnly(structuredClone(state),id,1,6).players[0].shop.length,0);
+    state=refreshOnly(state,id,3,7);
+    assert.equal(state.players[0].shop.length,3);
+    assert.deepEqual([state.players[0].shop[0].attack,state.players[0].shop[0].health],stats);
+    for(let i=0;i<3;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+    const golden=state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===id);assert.ok(golden?.kind==="minion"&&golden.golden);
+    assert.deepEqual([golden.attack,golden.health],stats.map(x=>x*2));
+    state.round=9;state.players[0].gold=10;state.players[0].spellShop=null;state.players[0].additionalSpellShop=[];
+    restoreSave(state);
+  }
 });

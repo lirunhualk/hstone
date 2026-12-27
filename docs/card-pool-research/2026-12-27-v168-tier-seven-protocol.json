@@ -1,0 +1,41 @@
+{
+  "protocol": "v168-tier-seven-release-smoke-v1",
+  "baselineCommit": "dd6730b89e19d07159cddd85600abb35696ff4da",
+  "spec": {
+    "blockStart": 103200001,
+    "blockSize": 2000,
+    "salt": "r184-v168-tier-seven-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103203001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "manifestSha256": "3e6b9effe0bcdd5e2b94e52d3d56de8b4662c20e178c9470247197bda427656f",
+  "poolHash": "be3d0d545000c3775ad00b4164c18cf113d33742cca12c68b228e5ca2c9eeeba",
+  "baselinePoolHash": "10bd87db1baf168b2abd6bcbaedc048062149cfd4203bec86adb0fd78780db98",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "6ea5d4d37929f0469de90a98fd863e76c78409cabd61074b0070b14299526dba",
+    "lib/game/content.ts": "54ef658a479f3c8667885cb60f9c4f395d23b308add762d2b67ab278f671575e",
+    "lib/game/types.ts": "57eb4ae3baa953e35681d5ed3c5ac96c94551af17f2d722ca7d29d8766f1c8e1",
+    "lib/game/save.ts": "062541d168204f11a8dbc216d1c56385f0bac8b246e64e9fd3e03f19d6e976a7",
+    "lib/game/s15-rotation-v167.ts": "e04b89f4193c7dac2b61e94de5c56864772bfc1f8b426e6267f984e4fdc76dd6",
+    "lib/game/ai-composition.ts": "859fb07adf7bd5c281fa8ef4a6ade2e87b01cf5b631eedb14f07c21ba9175611",
+    "lib/game/ai-training.ts": "96383ffb6b05c5b8b06d18d19bb7fbdc298802d53cff0b88fc46cc5f4befc704",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "lib/game/s15-rotation-v168.ts": "76f553e222f52194536a2e8eccc1c661693c40dad668fa7d27500371f0cfcdb0",
+    "scripts/smoke-s15-v168.ts": "d2e5ab7cf74bf0aa46b511be28131bc34c694045f1e46da1a481e4bbf10dccb9"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "6ea5d4d37929f0469de90a98fd863e76c78409cabd61074b0070b14299526dba",
+    "lib/game/content.ts": "a207a913fbd6ba14936b8ce39ccadb5376a776da8786da807aec327ecd12ce94",
+    "lib/game/types.ts": "57eb4ae3baa953e35681d5ed3c5ac96c94551af17f2d722ca7d29d8766f1c8e1",
+    "lib/game/save.ts": "47256bcf754aebd891cd9b66d24bf549a561ebcecae559d9edfe962a2aa48bb3",
+    "lib/game/s15-rotation-v167.ts": "a7d649350442a13ce6a6f42f977e6436d3b80642fe160fdba14de02f6b0c3c56",
+    "lib/game/ai-composition.ts": "859fb07adf7bd5c281fa8ef4a6ade2e87b01cf5b631eedb14f07c21ba9175611",
+    "lib/game/ai-training.ts": "96383ffb6b05c5b8b06d18d19bb7fbdc298802d53cff0b88fc46cc5f4befc704",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  },
+  "scope": "16 unconditional hash-ordered games and next 12 initial Norgannon with Demon or Dragon; 8 fresh old-v167 parity games; no policy promotion"
+}
