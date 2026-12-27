@@ -1,0 +1,167 @@
+{
+  "forms": [
+    {
+      "golden": false,
+      "sourceStats": [
+        21,
+        50
+      ],
+      "partner": "BG30_125",
+      "partnerGolden": true,
+      "actualReceipts": [
+        [
+          42,
+          100
+        ],
+        [
+          42,
+          100
+        ],
+        [
+          42,
+          100
+        ]
+      ],
+      "scores": [
+        {
+          "seat": "player-1",
+          "profile": "balanced",
+          "ownedWithoutPartner": 71.8,
+          "ownedWithPartner": 71.8,
+          "heldWithoutPartner": 71,
+          "heldWithPartner": 71
+        },
+        {
+          "seat": "player-2",
+          "profile": "magnetic",
+          "ownedWithoutPartner": 70.73,
+          "ownedWithPartner": 70.73,
+          "heldWithoutPartner": 69.58,
+          "heldWithPartner": 69.58
+        },
+        {
+          "seat": "player-3",
+          "profile": "tempo",
+          "ownedWithoutPartner": 77.58000000000001,
+          "ownedWithPartner": 77.58000000000001,
+          "heldWithoutPartner": 76.68,
+          "heldWithPartner": 76.68
+        },
+        {
+          "seat": "player-4",
+          "profile": "triple",
+          "ownedWithoutPartner": 68.65,
+          "ownedWithPartner": 68.65,
+          "heldWithoutPartner": 67.45,
+          "heldWithPartner": 67.45
+        },
+        {
+          "seat": "player-5",
+          "profile": "powerLevel",
+          "ownedWithoutPartner": 77.64999999999999,
+          "ownedWithPartner": 77.64999999999999,
+          "heldWithoutPartner": 76.6,
+          "heldWithPartner": 76.6
+        },
+        {
+          "seat": "player-6",
+          "profile": "economy",
+          "ownedWithoutPartner": 71.28,
+          "ownedWithPartner": 71.28,
+          "heldWithoutPartner": 70.28,
+          "heldWithPartner": 70.28
+        },
+        {
+          "seat": "player-7",
+          "profile": "deathrattle",
+          "ownedWithoutPartner": 73.365,
+          "ownedWithPartner": 73.365,
+          "heldWithoutPartner": 71.345,
+          "heldWithPartner": 71.345
+        }
+      ]
+    },
+    {
+      "golden": true,
+      "sourceStats": [
+        21,
+        50
+      ],
+      "partner": "BG30_125",
+      "partnerGolden": true,
+      "actualReceipts": [
+        [
+          63,
+          150
+        ],
+        [
+          63,
+          150
+        ],
+        [
+          63,
+          150
+        ]
+      ],
+      "scores": [
+        {
+          "seat": "player-1",
+          "profile": "balanced",
+          "ownedWithoutPartner": 71.8,
+          "ownedWithPartner": 71.8,
+          "heldWithoutPartner": 71,
+          "heldWithPartner": 71
+        },
+        {
+          "seat": "player-2",
+          "profile": "magnetic",
+          "ownedWithoutPartner": 70.73,
+          "ownedWithPartner": 70.73,
+          "heldWithoutPartner": 69.58,
+          "heldWithPartner": 69.58
+        },
+        {
+          "seat": "player-3",
+          "profile": "tempo",
+          "ownedWithoutPartner": 77.58000000000001,
+          "ownedWithPartner": 77.58000000000001,
+          "heldWithoutPartner": 76.68,
+          "heldWithPartner": 76.68
+        },
+        {
+          "seat": "player-4",
+          "profile": "triple",
+          "ownedWithoutPartner": 68.65,
+          "ownedWithPartner": 68.65,
+          "heldWithoutPartner": 67.45,
+          "heldWithPartner": 67.45
+        },
+        {
+          "seat": "player-5",
+          "profile": "powerLevel",
+          "ownedWithoutPartner": 77.64999999999999,
+          "ownedWithPartner": 77.64999999999999,
+          "heldWithoutPartner": 76.6,
+          "heldWithPartner": 76.6
+        },
+        {
+          "seat": "player-6",
+          "profile": "economy",
+          "ownedWithoutPartner": 71.28,
+          "ownedWithPartner": 71.28,
+          "heldWithoutPartner": 70.28,
+          "heldWithPartner": 70.28
+        },
+        {
+          "seat": "player-7",
+          "profile": "deathrattle",
+          "ownedWithoutPartner": 73.365,
+          "ownedWithPartner": 73.365,
+          "heldWithoutPartner": 71.345,
+          "heldWithPartner": 71.345
+        }
+      ]
+    }
+  ],
+  "scope": "Native score on matched visible board vs fixed actual combat receipt. No causal rank or natural frequency claim."
+}

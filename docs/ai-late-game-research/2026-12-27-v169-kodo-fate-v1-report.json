@@ -1,0 +1,100 @@
+{
+  "spec": {
+    "blockStart": 103230001,
+    "blockSize": 2000,
+    "salt": "r186-v169-kodo-fate-v1",
+    "candidateCount": 2000
+  },
+  "counts": {
+    "unconditional": 24,
+    "targeted": 40,
+    "maxPhases": 80,
+    "lateRound": 9,
+    "minGames": 12,
+    "minProfiles": 4
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v169",
+    "poolHash": "1c40949be0dd5ea495a6d865e680a51e0647f1c8c8082d450cbe6b589bce6d8a",
+    "initialHealth": 40
+  },
+  "protocolSha256": "e417c0ebdb401923a5791d8169ee13777b6eafc25835a5026a87bede7574b5be",
+  "manifestSha256": "5fe3f7cc48eff523191ef1c218eaad3d169e362166167d9e2732d048223bc188",
+  "journalSha256": "64d67f835f186417a0fb08abc40e6d369bc3f358718727848f451ebee3f0189f",
+  "summary": {
+    "games": 64,
+    "phases": 2430,
+    "allSides": 3193,
+    "seenGames": 31,
+    "sides": 118,
+    "lateSides": 118,
+    "goldenSides": 0,
+    "zeroPulseSides": 51,
+    "fullCapSources": 26,
+    "receipts": 142,
+    "attack": 15268,
+    "health": 19504,
+    "receiptGames": 17,
+    "receiptProfiles": 7,
+    "nativePurchases": 11,
+    "nativeSales": 13,
+    "strictSaleScreen": 1,
+    "saleGames": 1,
+    "saleProfiles": 1,
+    "exposureGate": false,
+    "perProfile": {
+      "powerLevel": {
+        "sides": 22,
+        "receipts": 17,
+        "purchases": 1,
+        "sales": 5,
+        "strictSales": 0
+      },
+      "balanced": {
+        "sides": 24,
+        "receipts": 26,
+        "purchases": 4,
+        "sales": 2,
+        "strictSales": 0
+      },
+      "deathrattle": {
+        "sides": 15,
+        "receipts": 16,
+        "purchases": 2,
+        "sales": 1,
+        "strictSales": 0
+      },
+      "economy": {
+        "sides": 14,
+        "receipts": 16,
+        "purchases": 1,
+        "sales": 1,
+        "strictSales": 0
+      },
+      "magnetic": {
+        "sides": 22,
+        "receipts": 29,
+        "purchases": 3,
+        "sales": 1,
+        "strictSales": 0
+      },
+      "triple": {
+        "sides": 17,
+        "receipts": 35,
+        "purchases": 0,
+        "sales": 2,
+        "strictSales": 0
+      },
+      "tempo": {
+        "sides": 4,
+        "receipts": 3,
+        "purchases": 0,
+        "sales": 1,
+        "strictSales": 1
+      }
+    },
+    "promotion": false
+  }
+}

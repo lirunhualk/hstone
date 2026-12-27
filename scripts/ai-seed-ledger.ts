@@ -3271,6 +3271,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103223008,
       retirementReason: "frozen-v168-parent-parity-for-v169",
     }),
+    Object.freeze({
+      id: "frostlamp-v169-103230001-kodo-fate-v1",
+      disposition: "consumed",
+      startSeed: 103230001,
+      endSeed: 103232000,
+      retirementReason: "fixed-initial-only-kodo-combat-receipt-and-sale-observational-audit",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

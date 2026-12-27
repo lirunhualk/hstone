@@ -1,0 +1,14 @@
+{
+  "protocol": "r186-v169-kodo-fate-v1",
+  "parent": "0826e39c69ab740fd30007f181ead64a8b73b35b",
+  "manifestSha256": "5fe3f7cc48eff523191ef1c218eaad3d169e362166167d9e2732d048223bc188",
+  "poolHash": "1c40949be0dd5ea495a6d865e680a51e0647f1c8c8082d450cbe6b589bce6d8a",
+  "files": {
+    "scripts/diagnose-ai-kodo-fate-v1.ts": "d9465ced9d421ad4f7780e43dbc028abb464c31a8c03752395da5021a56b32c4",
+    "lib/game/engine.ts": "4239140928f8dc31f0125ab1974087644bd170555e364aa21d9488a9e1b406c7",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "e01b294b32240e35c02ee8ab1a18e83b1d587d58c7d134819c1b0b592e6147ef",
+    "lib/game/s15-rotation-v169.ts": "c232ffbccfb74478d3dc0ec8a41bc77ee1b77988f0361e5d89670bc0758f4da5"
+  },
+  "scope": "24 unconditional plus 40 initial-only Norgannon/Beast; native phase parity. R9+ real formal non-ghost sides; exact observed purchases, sales, per-source capped actual combat receipt; conservative sale screen, not causal. No policy intervention or promotion; gate 12 independent games across 4 profiles before a separate candidate."
+}
