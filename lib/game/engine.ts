@@ -1,4 +1,4 @@
-import {S15_DESERT_DUELIST_ID} from "./s15-rotation-v163.ts";
+import {S15_V163_ROSTER_VERSION,S15_DESERT_DUELIST_ID} from "./s15-rotation-v163.ts";
 import {hasV162Rules,S15_DRIFTAWAY_DJINNI_ID} from "./s15-rotation-v162.ts";
 import {hasV161Rules,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
 import {addWinnersBread,pendingWinnersBread,takeWinnersBread,winnersBreadRound} from "./winners-bread.ts";
@@ -20566,6 +20566,9 @@ function castTavernSpell(
     observed.spentAtCast=player.goldSpentThisTurn;
     observed.usedAtCast=tracker.freeRefreshesUsed;
   }
+  for(const row of aiMarginalSpellDevelopment.get(state)?.rows??[]){
+    if(row.seat===player.id&&row.round===state.round&&row.spellId===card.instanceId)row.spellCast=true;
+  }
   return true;
 }
 
@@ -28818,6 +28821,69 @@ function observeAiSquirkyShopWindow(state:GameState,player:PlayerState,actions:n
     })});
 }
 
+/** Research-only R9+ full-board final-budget tradeoff. The native shop
+ * selector ranks replacements by net formation gain, but its spell comparison
+ * uses gross minion score. Compare conservative permanent warband spell value
+ * against the same certified replacement, including its visible sale refund.
+ * No new targeting, stochastic forecast, hidden pool data, or live override. */
+export interface AiMarginalSpellReceipt {
+  seat:PlayerId;profile:string;round:number;tier:number;gold:number;
+  minionId:string;minionDefinitionId:string;soldId:string;spellId:string;spellDefinitionId:string;
+  minionCost:number;spellCost:number;refund:number;grossEfficiency:number;
+  marginalEfficiency:number;spellEfficiency:number;printedStats:number;
+  purchased:"minion"|"spell";spellCast:boolean;minionRetained:boolean;
+}
+const aiMarginalSpellDevelopment=new WeakMap<GameState,{seat:PlayerId|null;enabled:boolean;rows:AiMarginalSpellReceipt[]}>();
+function marginalSpellPrintedStats(player:PlayerState,spell:TavernSpellInstance):number {
+  const definition=getTavernSpellDefinition(spell.definitionId);
+  if(tavernSpellNeedsTarget(definition)||isSystemTavernSpellDefinitionId(definition.id))return 0;
+  const board=player.board;
+  const pulses=tavernSpellWarbandBuffPulses(definition.effect);
+  if(pulses)return pulses.reduce((sum,p)=>sum+(p.attack+p.health)*
+    (p.tribe?board.filter(c=>minionHasTribe(c,p.tribe!)).length:board.length),0);
+  switch(definition.effect){
+    case "mightOfStormwind":return Math.min(4,board.length)*3;
+    case "misplacedTeaSet":return selectDistinctMinionsByTribe(undefined,board,false).length*(definition.id===S15_MISPLACED_TEA_SET_ID?6:4);
+    case "sanctify":return board.filter(c=>c.divineShield).length*6;
+    case "waveOfGold":return 5*(board.length+board.filter(c=>c.golden).length);
+    case "azeriteEmpowerment":return 8*board.length;
+    default:return 0;
+  }
+}
+function findAiMarginalSpellAlternative(state:GameState,player:PlayerState,minion:BoardMinionInstance|undefined,
+  quote:MinionPurchaseQuote|null,spell:TavernSpellInstance|null,spellQuote:TavernSpellPurchaseQuote|null,
+  spellScore:number,grossEfficiency:number,excludedId:string|null):Omit<AiMarginalSpellReceipt,"purchased"|"spellCast"|"minionRetained">|null{
+  if(state.contentVersion!==S15_V163_ROSTER_VERSION||state.round<9||player.tavernTier<4||
+    player.board.length!==MAX_BOARD_SIZE||player.board.some(c=>c.health<=0)||!minion||!spell||
+    player.hand.length>=MAX_HAND_SIZE||!quote?.affordable||!spellQuote?.affordable||
+    quote.currency!=="gold"||spellQuote.currency!=="gold"||quote.cost<=0||spellQuote.cost<=0||
+    excludedId!==null||tripleProgressForCandidate(player,minion)!==0||
+    player.shop.some((c,i)=>canAiPurchaseMinion(state,player,i)&&
+      (tripleProgressForCandidate(player,c)>=2||player.board.some(b=>canMagnetize(c,b)))))return null;
+  const definition=getTavernSpellDefinition(spell.definitionId);
+  if(!aiDreamSpellSafe(player,definition)||!canAiPurchaseTavernSpell(state,player,spell)||
+    spellScore<Math.max(1.5,spellQuote.cost*1.7))return null;
+  const plan=aiReplacementPlan(player,minion);
+  if(!plan||projectedAiMinionPlayDamage(state,player,minion).rawDamage>0)return null;
+  const sold=player.board[plan.boardIndex];
+  const refund=state.lobbySystemsEnabled&&state.systemEventId&&getSystemEventDefinition(state.systemEventId).effect==="refundTrick"?
+    0:getMinionSellValue(state,player.id,sold);
+  // Quotes are current, not predictions of triggered refunds or future rolls.
+  if(player.gold+refund>=quote.cost+spellQuote.cost)return null;
+  const printedStats=marginalSpellPrintedStats(player,spell);
+  if(printedStats<=0)return null;
+  const profile=getAiStrategyProfile(player.id);
+  const marginalEfficiency=(plan.gain+cheapGoldPurchaseValue(player,quote))/Math.max(1,quote.cost-refund);
+  // Do not over-credit the spell's heuristic or uncertain synergy. Only the
+  // printed permanent stats, not future copies, trigger effects, or forecasts.
+  const spellEfficiency=Math.min(spellScore,printedStats*profile.statWeight)/spellQuote.cost;
+  if(spellEfficiency<1.15*marginalEfficiency)return null;
+  return {seat:player.id,profile:profile.id,round:state.round,tier:player.tavernTier,gold:player.gold,
+    minionId:minion.instanceId,minionDefinitionId:minion.definitionId,soldId:sold.instanceId,
+    spellId:spell.instanceId,spellDefinitionId:spell.definitionId,minionCost:quote.cost,spellCost:spellQuote.cost,refund,
+    grossEfficiency,marginalEfficiency,spellEfficiency,printedStats};
+}
+
 function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver,observeConversion?:AiRefreshConversionObserver,observeBundle?:AiVisibleTripleBundleObserver,observeTwoReplacement?:AiTwoReplacementObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
@@ -29068,6 +29134,15 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
         minionPurchaseQuote === null ||
         (!minionCompletesTriple &&
           spellEfficiency >= minionEfficiency * 0.85));
+    const marginalDevelopment=aiMarginalSpellDevelopment.get(state);
+    const marginalAlternative=marginalDevelopment&&player.id!=="player-0"&&
+      (marginalDevelopment.seat===null||marginalDevelopment.seat===player.id)&&!preferSpell?
+      findAiMarginalSpellAlternative(state,player,bestMinionOffer,minionPurchaseQuote,spellOffer,spellPurchaseQuote,
+        spellScore,minionEfficiency,galakrondChainTargetInstanceId):null;
+    if(marginalAlternative&&marginalDevelopment?.enabled&&buyTrackedSpell(marginalAlternative.spellId)){
+      marginalDevelopment.rows.push({...marginalAlternative,purchased:"spell",spellCast:false,minionRetained:false});
+      actions+=1;continue;
+    }
     if (
       spellOffer &&
       player.hand.length < MAX_HAND_SIZE &&
@@ -29147,6 +29222,8 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
           aiReplacementPlan(player, certifiedOffer) !== null &&
           buyTracked(shopIndex)
         ) {
+          if(marginalAlternative&&marginalDevelopment)
+            marginalDevelopment.rows.push({...marginalAlternative,purchased:"minion",spellCast:false,minionRetained:false});
           // Secure the offer that passed the margin before selling anything.
           // Sell triggers can fill the hand or otherwise mutate recruit state;
           // playAiHand can now replace safely without a partial sell-and-buy.
@@ -45242,6 +45319,30 @@ export function advanceHeadlessGameWithMultiStrikeOrderDevelopment(
   }else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
+}
+
+/** One candidate seat, or a disabled observation of all seven formal seats.
+ * The scoped development receipt never enters save state or the live path. */
+export function advanceHeadlessGameWithMarginalSpellDevelopment(
+  state:GameState,seat:PlayerId|null,enabled:boolean,observe:(row:AiMarginalSpellReceipt)=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if((enabled&&seat===null)||seat==="player-0"||(seat!==null&&!next.players.some(p=>p.id===seat)))
+    throw Error("invalid marginal spell development seat");
+  const rows:AiMarginalSpellReceipt[]=[];
+  aiMarginalSpellDevelopment.set(next,{seat,enabled,rows});
+  try{
+    if(next.phase==="recruit")endTurn(next,(current,player)=>{
+      runAiRecruit(current,player);
+      finishPlayerRecruit(current,player);
+      for(const row of rows)if(row.seat===player.id)row.minionRetained=player.board.some(c=>c.instanceId===row.minionId);
+    });
+    else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");
+    for(const row of rows)observe(Object.freeze({...row}));
+    return next;
+  }finally{aiMarginalSpellDevelopment.delete(next);}
 }
 
 /** Observe a real completed recruit, without revealing hidden information to a policy. */

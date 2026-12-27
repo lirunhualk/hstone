@@ -1,0 +1,28 @@
+{
+  "baseCommit": "da51132d55e087e43376b19151fdb680f02df117",
+  "protocol": {
+    "startSeed": 103100001,
+    "seeds": 16,
+    "maxPhases": 80,
+    "roster": "battlegrounds-36.0.3-247416-s15-mix-v163",
+    "scope": "seven separate one-seat interventions; player-0 never treated",
+    "minChangedGames": 12,
+    "minChangedProfiles": 4
+  },
+  "source": {
+    "game": "8e9ed0e9534e478474231f7bc136136702bcc224143cae4079c9e9a5682c8e91",
+    "benchmark": "0dafc55b8ceed03e317b0f1e1111cab194f2aee31b9d750eab9d21d1f1d2a40e",
+    "engine": "f7f5914b0e17326182ffb5fe830fa053b9ce22e9cc0a612754cf73d7dac9d008",
+    "setup": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "rank": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "tests": "84579c991d3f3706edd4a96780d7d783cbaf1c2faf4c7e4ecc1c909513978282"
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v163",
+    "poolHash": "64cff6659c5cd6e931e8088f3686d8cf7f30d51d0c48dd90a977cdf189e81acb",
+    "initialHealth": 40
+  },
+  "hypothesis": "When Gold plus immediate native sale refund cannot fund both a legal paid unpaired replacement and a legal printed permanent non-targeted warband stat spell, compare capped printed spell stat utility per Gold to the existing native net formation gain per cost net of sale refund, requiring 15% advantage. Preserve native choice if already prefers spell, any payable triple/magnetic, open slots, unsafe health, protected chain or early turns. Development only. No retuning on this interval. At least 12 changed seeds and 4 profiles plus favorable rank before any independent 100+ seed gate."
+}

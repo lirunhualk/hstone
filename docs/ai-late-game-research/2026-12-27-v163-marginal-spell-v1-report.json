@@ -1,0 +1,404 @@
+{
+  "protocolSha256": "3bb76f80ae57d9764242bdbbbdb3efafaea2d2d06c0a8fe25104e86b30d3a735",
+  "rawSha256": "e385036143248fa763c214659dde48b8d43784231429edd6c51f9dd4f7b711a3",
+  "gzipSha256": "a1b8210fa0ee2b5b648d6ac4e09873c56b29c1563c4783d84c5c894687701a05",
+  "summary": {
+    "policy": "late-game-v6-slot-tier",
+    "protocol": {
+      "startSeed": 103100001,
+      "seeds": 16,
+      "maxPhases": 80,
+      "roster": "battlegrounds-36.0.3-247416-s15-mix-v163",
+      "scope": "seven separate one-seat interventions; player-0 never treated",
+      "minChangedGames": 12,
+      "minChangedProfiles": 4
+    },
+    "pool": {
+      "mode": "frostlamp",
+      "season": "frostlamp-v2",
+      "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v163",
+      "poolHash": "64cff6659c5cd6e931e8088f3686d8cf7f30d51d0c48dd90a977cdf189e81acb",
+      "initialHealth": 40
+    },
+    "baselineGames": 16,
+    "baselinePhaseParity": 568,
+    "baselineReplacementPurchases": 0,
+    "baselineReplacementRetained": 0,
+    "candidateSpellPurchases": 0,
+    "actualSpellCasts": 0,
+    "changedGames": 0,
+    "changedProfiles": [],
+    "bySeat": {
+      "player-1": {
+        "profile": "balanced",
+        "baselinePurchases": 0,
+        "baselineRetained": 0,
+        "candidatePurchases": 0,
+        "actualSpellCasts": 0
+      },
+      "player-2": {
+        "profile": "magnetic",
+        "baselinePurchases": 0,
+        "baselineRetained": 0,
+        "candidatePurchases": 0,
+        "actualSpellCasts": 0
+      },
+      "player-3": {
+        "profile": "tempo",
+        "baselinePurchases": 0,
+        "baselineRetained": 0,
+        "candidatePurchases": 0,
+        "actualSpellCasts": 0
+      },
+      "player-4": {
+        "profile": "triple",
+        "baselinePurchases": 0,
+        "baselineRetained": 0,
+        "candidatePurchases": 0,
+        "actualSpellCasts": 0
+      },
+      "player-5": {
+        "profile": "powerLevel",
+        "baselinePurchases": 0,
+        "baselineRetained": 0,
+        "candidatePurchases": 0,
+        "actualSpellCasts": 0
+      },
+      "player-6": {
+        "profile": "economy",
+        "baselinePurchases": 0,
+        "baselineRetained": 0,
+        "candidatePurchases": 0,
+        "actualSpellCasts": 0
+      },
+      "player-7": {
+        "profile": "deathrattle",
+        "baselinePurchases": 0,
+        "baselineRetained": 0,
+        "candidatePurchases": 0,
+        "actualSpellCasts": 0
+      }
+    },
+    "gates": {
+      "protocol": "competition-rank-slot-bounds-v1",
+      "method": "seven-same-seat-substitutions",
+      "games": {
+        "finished": 128,
+        "truncated": 0,
+        "tiedFinished": 88,
+        "top4CutoffTies": 32,
+        "actualChanges": 0
+      },
+      "validSeeds": 16,
+      "unresolvedSeeds": 0,
+      "metrics": {
+        "rank": {
+          "seeds": 16,
+          "lower": 0,
+          "midrank": 0,
+          "upper": 0,
+          "approximateSampling95": [
+            0,
+            0
+          ]
+        },
+        "top4": {
+          "seeds": 16,
+          "lower": 0,
+          "midrank": 0,
+          "upper": 0,
+          "approximateSampling95": [
+            0,
+            0
+          ]
+        },
+        "win": {
+          "seeds": 16,
+          "lower": 0,
+          "midrank": 0,
+          "upper": 0,
+          "approximateSampling95": [
+            0,
+            0
+          ]
+        }
+      },
+      "bySeat": {
+        "1": {
+          "validSeeds": 16,
+          "unresolvedSeeds": 0,
+          "metrics": {
+            "rank": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "top4": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "win": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            }
+          },
+          "actualChanges": 0
+        },
+        "2": {
+          "validSeeds": 16,
+          "unresolvedSeeds": 0,
+          "metrics": {
+            "rank": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "top4": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "win": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            }
+          },
+          "actualChanges": 0
+        },
+        "3": {
+          "validSeeds": 16,
+          "unresolvedSeeds": 0,
+          "metrics": {
+            "rank": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "top4": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "win": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            }
+          },
+          "actualChanges": 0
+        },
+        "4": {
+          "validSeeds": 16,
+          "unresolvedSeeds": 0,
+          "metrics": {
+            "rank": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "top4": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "win": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            }
+          },
+          "actualChanges": 0
+        },
+        "5": {
+          "validSeeds": 16,
+          "unresolvedSeeds": 0,
+          "metrics": {
+            "rank": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "top4": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "win": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            }
+          },
+          "actualChanges": 0
+        },
+        "6": {
+          "validSeeds": 16,
+          "unresolvedSeeds": 0,
+          "metrics": {
+            "rank": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "top4": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "win": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            }
+          },
+          "actualChanges": 0
+        },
+        "7": {
+          "validSeeds": 16,
+          "unresolvedSeeds": 0,
+          "metrics": {
+            "rank": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "top4": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            },
+            "win": {
+              "seeds": 16,
+              "lower": 0,
+              "midrank": 0,
+              "upper": 0,
+              "approximateSampling95": [
+                0,
+                0
+              ]
+            }
+          },
+          "actualChanges": 0
+        }
+      },
+      "mathematicalGatePass": false,
+      "reasons": [
+        "fewer-than-100-independent-seeds",
+        "conservative-rank-gate",
+        "unexposed-seat-1",
+        "unexposed-seat-2",
+        "unexposed-seat-3",
+        "unexposed-seat-4",
+        "unexposed-seat-5",
+        "unexposed-seat-6",
+        "unexposed-seat-7"
+      ],
+      "liveApproval": false
+    },
+    "exposureGate": false,
+    "promotion": false
+  }
+}
