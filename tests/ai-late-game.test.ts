@@ -2168,3 +2168,45 @@ test("offline marginal spell compares actual full-board purchases and preserves 
   }
   assert.throws(()=>advanceHeadlessGameWithMarginalSpellDevelopment(state,"player-0",true,()=>{}),/invalid/);
 });
+
+test("offline marginal replacement acts only at native refresh/budget boundary and settles physical purchase",async()=>{
+  const {advanceHeadlessGameWithMarginalReplacementDevelopment}=await import("../lib/game/engine.ts");
+  const {S15_V165_ROSTER_VERSION}=await import("../lib/game/s15-rotation-v165.ts");
+  const fixture=()=>{
+    const {state,player}=lateRecruit(0x179001,S15_V165_ROSTER_VERSION);
+    for(const p of state.players)p.isHuman=false;
+    player.heroPowerId=null;player.trinketIds=[];player.gold=3;
+    player.board=plainBodies(7,32);
+    player.shop=[minion("BG25_013","marginal-positive",{attack:33,health:32})];
+    return {state,player};
+  };
+  const {state}=fixture(),original=JSON.stringify(state);
+  const baseline:import("../lib/game/engine.ts").AiMarginalReplacementReceipt[]=[],candidate:typeof baseline=[];
+  const base=advanceHeadlessGameWithMarginalReplacementDevelopment(state,null,false,r=>baseline.push(r));
+  assert.deepEqual(base,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),original);
+  const changed=advanceHeadlessGameWithMarginalReplacementDevelopment(state,"player-1",true,r=>candidate.push(r));
+  assert.equal(baseline.length,1,JSON.stringify(baseline));assert.equal(candidate.length,1,JSON.stringify(candidate));
+  assert.equal(baseline[0].nativeAction,"budget-stop");assert.equal(baseline[0].purchased,false);
+  assert.equal(candidate[0].purchased,true);assert.equal(candidate[0].deployed,true);assert.equal(candidate[0].plannedSaleRemoved,true);
+  assert.ok(candidate[0].gain>0&&candidate[0].gain<candidate[0].margin&&candidate[0].growthLoss<=1e-6&&candidate[0].statsDelta>0);
+  assert.ok(playerById(changed).board.some(c=>c.instanceId==="marginal-positive"));
+  assert.ok(!playerById(base).board.some(c=>c.instanceId==="marginal-positive"));
+  assert.equal(playerById(changed).board.length,7);
+  for(const kind of ["early","negative","pair","open-slot","other-rank","golden","spell"]){
+    const {state:s,player}=fixture();
+    if(kind==="early")s.round=8;
+    if(kind==="negative")player.shop[0].attack=1;
+    if(kind==="pair")player.board[0]=minion("BG25_013","already-owned",{attack:32,health:32});
+    if(kind==="open-slot")player.board.pop();
+    if(kind==="other-rank")player.shop.push(minion("BG26_148","actual-rank",{attack:100,health:100}));
+    if(kind==="golden")player.shop[0].golden=true;
+    if(kind==="spell"){
+      const d=getTavernSpellDefinition("tavern-spell-queens-command");
+      player.spellShop={kind:"tavernSpell",instanceId:"native-spell",definitionId:d.id,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target};
+    }
+    const rows:typeof baseline=[];
+    assert.deepEqual(advanceHeadlessGameWithMarginalReplacementDevelopment(s,"player-1",true,r=>rows.push(r)),advanceHeadlessGame(s),kind);
+    assert.deepEqual(rows,[],kind);
+  }
+  assert.throws(()=>advanceHeadlessGameWithMarginalReplacementDevelopment(state,"player-0",true,()=>{}),/invalid/);
+});

@@ -3173,6 +3173,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103132000,
       retirementReason: "frozen-balanced-initialization-envelope-and-observational-shop-funnel-not-promoted",
     }),
+    Object.freeze({
+      id: "frostlamp-v165-103140001-marginal-replacement-balanced-envelope-consumed",
+      disposition: "consumed",
+      startSeed: 103140001,
+      endSeed: 103142000,
+      retirementReason: "frozen-balanced-initialization-envelope-and-single-seat-development-no-live-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

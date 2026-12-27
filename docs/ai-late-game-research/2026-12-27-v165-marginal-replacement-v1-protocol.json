@@ -1,0 +1,33 @@
+{
+  "baseCommit": "e89da307ff12040adcc7dcc38a2f4f2446d27cf8",
+  "protocol": {
+    "blockStart": 103140001,
+    "blockSize": 2000,
+    "salt": "r179-v165-marginal-replacement-v1",
+    "candidateCount": 256,
+    "selectCount": 24,
+    "maxPhases": 80,
+    "roster": "battlegrounds-36.0.3-247416-s15-mix-v165",
+    "scope": "seven separate one-seat interventions; player-0 never treated",
+    "minChangedGames": 12,
+    "minChangedProfiles": 7
+  },
+  "source": {
+    "game": "2fa5fff1d2d02b6295f8ae1f6e87f372b81e44c9937797dc76b459d0dd5cf036",
+    "benchmark": "aef1ee8e82654d53a9ffe5b873fb5a8bfb5188b35a8116d535729704522c7ddf",
+    "engine": "4d03e0b6a660dc6bf7c30f864ce642950a6a68d520898ec2e6a2434defc46743",
+    "setup": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "rank": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "tests": "8a9d4164cbce13fe0434fd2a06a723c2ad47f5598db40c36f466f9f48800bd3c"
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v165",
+    "poolHash": "bc8803a068792b65b903ed28d64f7cae0d184dfeea4a1688b612026d95e15ae9",
+    "initialHealth": 40
+  },
+  "manifestSha256": "eaac8756a3079b58ed5234539e3afdc7d391d3802607d4d2c7063d76088d5032",
+  "parentEngineSha256": "25a0f1f4c75fe330878e21139227ff76612d14e1139556ace6e9605439c6ec9e",
+  "hypothesis": "R9+ tavern 4+ full board, positive actual acquisition stats and best native formation gain below its existing margin, retain growth, no existing pair/golden/attachment, no competing native rank/spell/activation or protected shop, raw self-damage zero. Intercept only actual paid Gold refresh or final native budget stop with Gold at most quote plus one. Native buy and hand play, no live override. Max net gain only; no tuning on data. Development gate 12 changed games/all seven profiles, complete physical deployment and sale, favorable rank before independent 100+ seed gate."
+}

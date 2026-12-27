@@ -29037,6 +29037,44 @@ function findAiMarginalSpellAlternative(state:GameState,player:PlayerState,minio
     grossEfficiency,marginalEfficiency,spellEfficiency,printedStats};
 }
 
+/** Research-only marginal ordinary replacement at the actual native
+ * refresh/budget boundary. No global margin change and no live caller. */
+export interface AiMarginalReplacementReceipt {
+  seat:PlayerId;profile:string;round:number;tier:number;gold:number;
+  offerId:string;definitionId:string;soldId:string;cost:number;refund:number;
+  gain:number;margin:number;growthLoss:number;statsDelta:number;
+  nativeAction:"paid-refresh"|"budget-stop";purchased:boolean;deployed:boolean;
+  plannedSaleRemoved:boolean;retained:boolean;
+}
+const aiMarginalReplacementDevelopment=new WeakMap<GameState,{seat:PlayerId|null;enabled:boolean;rows:AiMarginalReplacementReceipt[]}>();
+function findAiMarginalReplacement(state:GameState,player:PlayerState,
+  excludedId:string|null,nativeAction:AiMarginalReplacementReceipt["nativeAction"]):Omit<AiMarginalReplacementReceipt,"purchased"|"deployed"|"plannedSaleRemoved"|"retained">|null{
+  if(!hasV165Rules(state.contentVersion)||state.round<9||player.tavernTier<4||
+    player.board.length!==MAX_BOARD_SIZE||player.board.some(c=>c.health<=0)||
+    player.hand.length>=MAX_HAND_SIZE||excludedId!==null||
+    bestPurchasableShopIndex(state,player,excludedId)>=0||
+    tavernSpellShopOffers(player).some(c=>canAiPurchaseTavernSpell(state,player,c))||
+    aiMinionActivationPlan(state,player))return null;
+  const profile=getAiStrategyProfile(player.id),margin=profile.replacementMargin;
+  let best:Omit<AiMarginalReplacementReceipt,"purchased"|"deployed"|"plannedSaleRemoved"|"retained">|null=null;
+  for(const [index,offer] of player.shop.entries()){
+    const quote=getMinionPurchaseQuote(state,player.id,index);
+    if(!canAiPurchaseMinion(state,player,index)||!quote?.affordable||quote.currency!=="gold"||quote.cost<=0||
+      offer.golden||tripleProgressForCandidate(player,offer)!==0||player.board.some(c=>canMagnetize(offer,c))||
+      !canAiSafelyPlayMinion(state,player,offer)||projectedAiMinionPlayDamage(state,player,offer).rawDamage!==0||
+      (nativeAction==="budget-stop"&&player.gold>quote.cost+1))continue;
+    let plan:ReturnType<typeof aiReplacementOptions>[number]|undefined;
+    for(const option of aiReplacementOptions(player,offer))if(!plan||option.gain>plan.gain)plan=option;
+    if(!plan||!Number.isFinite(plan.gain)||plan.gain<=0||plan.gain>=margin||plan.growthLoss>1e-6)continue;
+    const sold=player.board[plan.boardIndex],statsDelta=flowStats(aiAcquisitionView(player,offer))-flowStats(sold);
+    if(statsDelta<=0)continue;
+    if(!best||plan.gain>best.gain)best={seat:player.id,profile:profile.id,round:state.round,tier:player.tavernTier,
+      gold:player.gold,offerId:offer.instanceId,definitionId:offer.definitionId,soldId:sold.instanceId,cost:quote.cost,
+      refund:getMinionSellValue(state,player.id,sold),gain:plan.gain,margin,growthLoss:plan.growthLoss,statsDelta,nativeAction};
+  }
+  return best;
+}
+
 function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver,observeConversion?:AiRefreshConversionObserver,observeBundle?:AiVisibleTripleBundleObserver,observeTwoReplacement?:AiTwoReplacementObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
@@ -29531,6 +29569,28 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
       galakrondChainTargetInstanceId !== null &&
       player.shop.some((minion) => minion.instanceId === galakrondChainTargetInstanceId);
     if (protectedOffer) shouldRefresh = false;
+    // Only intercept a real paid refresh or the actual budget-stop branch,
+    // after normal purchases, hero powers and capital-sale decisions.
+    const replacementDevelopment=aiMarginalReplacementDevelopment.get(state);
+    if(replacementDevelopment&&player.id!=="player-0"&&
+      (replacementDevelopment.seat===null||replacementDevelopment.seat===player.id)&&
+      !protectedOffer&&refreshes<refreshLimit&&canRefresh&&refreshQuote?.currency==="gold"&&refreshCost>0){
+      const candidate=findAiMarginalReplacement(state,player,galakrondChainTargetInstanceId,shouldRefresh?"paid-refresh":"budget-stop");
+      if(candidate){
+        const row:AiMarginalReplacementReceipt={...candidate,purchased:false,deployed:false,plannedSaleRemoved:false,retained:false};
+        replacementDevelopment.rows.push(row);
+        if(replacementDevelopment.enabled){
+          const index=player.shop.findIndex(c=>c.instanceId===candidate.offerId);
+          if(index<0||!buyTracked(index))throw Error("marginal replacement native purchase failed");
+          row.purchased=true;actions++;
+          playAiHand(state,player,observeSpellcraft,observeBlessing,observeAssembler,observeGrowth,observeReplacement);
+          row.deployed=player.board.some(c=>c.instanceId===row.offerId&&c.definitionId===row.definitionId);
+          row.plannedSaleRemoved=!player.board.some(c=>c.instanceId===row.soldId);
+          if(stopForDeath())return;
+          continue;
+        }
+      }
+    }
     if (shouldRefresh) {
       if(tracked){
         const prior=[...tracked].map(([id,pulse])=>({id,pulse,row:describeRefreshConversion(state,player,id,pulse,"refreshed-away")}));
@@ -45500,6 +45560,29 @@ export function advanceHeadlessGameWithMarginalSpellDevelopment(
     for(const row of rows)observe(Object.freeze({...row}));
     return next;
   }finally{aiMarginalSpellDevelopment.delete(next);}
+}
+
+/** Isolated single-seat development arm. Disabled observes native decisions
+ * for all seven seats. Receipts are detached and never enter the save. */
+export function advanceHeadlessGameWithMarginalReplacementDevelopment(
+  state:GameState,seat:PlayerId|null,enabled:boolean,observe:(row:AiMarginalReplacementReceipt)=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if((enabled&&seat===null)||seat==="player-0"||(seat!==null&&!next.players.some(p=>p.id===seat)))
+    throw Error("invalid marginal replacement development seat");
+  const rows:AiMarginalReplacementReceipt[]=[];
+  aiMarginalReplacementDevelopment.set(next,{seat,enabled,rows});
+  try{
+    if(next.phase==="recruit")endTurn(next,(current,player)=>{
+      runAiRecruit(current,player);finishPlayerRecruit(current,player);
+      for(const row of rows)if(row.seat===player.id)row.retained=player.board.some(c=>c.instanceId===row.offerId&&c.definitionId===row.definitionId);
+    });
+    else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");
+    for(const row of rows)observe(Object.freeze({...row}));
+    return next;
+  }finally{aiMarginalReplacementDevelopment.delete(next);}
 }
 
 /** Observe a real completed recruit, without revealing hidden information to a policy. */
