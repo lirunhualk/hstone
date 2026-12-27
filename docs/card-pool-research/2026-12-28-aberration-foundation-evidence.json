@@ -1,0 +1,971 @@
+{
+  "build": 260747,
+  "source": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba"
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+    }
+  },
+  "official": [
+    "https://hearthstone.blizzard.com/en-us/news/24302091",
+    "https://hearthstone.blizzard.com/en-us/news/24303864/3663-patch-notes",
+    "https://hearthstone.blizzard.com/en-us/news/24316976/",
+    "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes"
+  ],
+  "ordinary": [
+    {
+      "normal": {
+        "id": "BG36_098",
+        "dbfId": 131694,
+        "nameEN": "Zoatroid",
+        "nameZH": "虚悯者",
+        "tier": 1,
+        "attack": 3,
+        "health": 2,
+        "textEN": "When you sell this, get a 1/1 Tentacle.",
+        "textZH": "当你出售本随从时，获取一张1/1的触手。",
+        "mechanics": [],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_098_G",
+        "dbfId": 131695,
+        "nameEN": "Zoatroid",
+        "nameZH": "虚悯者",
+        "tier": 1,
+        "attack": 6,
+        "health": 4,
+        "textEN": "When you sell this, get two 1/1 Tentacles.",
+        "textZH": "当你出售本随从时，获取两张1/1的触手。",
+        "mechanics": [],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_110",
+        "dbfId": 131718,
+        "nameEN": "Joyous",
+        "nameZH": "欢悦",
+        "tier": 1,
+        "attack": 2,
+        "health": 3,
+        "textEN": "<b>Battlecry:</b> Give your\n<b>Deity</b> +2/+1.",
+        "textZH": "<b>战吼：</b>使你的<b>神明</b>获得+2/+1。",
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_110_G",
+        "dbfId": 131719,
+        "nameEN": "Joyous",
+        "nameZH": "欢悦",
+        "tier": 1,
+        "attack": 4,
+        "health": 6,
+        "textEN": "<b>Battlecry:</b> Give your\n<b>Deity</b> +4/+2.",
+        "textZH": "<b>战吼：</b>使你的<b>神明</b>获得+4/+2。",
+        "mechanics": [
+          "BATTLECRY"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_099",
+        "dbfId": 131696,
+        "nameEN": "Brain Rotter",
+        "nameZH": "蚀脑怪",
+        "tier": 2,
+        "attack": 3,
+        "health": 4,
+        "textEN": "<b>Activate (0):</b> Discard a card to give your <b>Deity</b> +2/+2.",
+        "textZH": "<b>发动（0）：</b>弃掉一张牌以使你的<b>神明</b>获得+2/+2。",
+        "mechanics": [],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_099_G",
+        "dbfId": 131697,
+        "nameEN": "Brain Rotter",
+        "nameZH": "蚀脑怪",
+        "tier": 2,
+        "attack": 6,
+        "health": 8,
+        "textEN": "<b>Activate (0):</b> Discard a card to give your <b>Deity</b> +4/+4.",
+        "textZH": "<b>发动（0）：</b>弃掉一张牌以使你的<b>神明</b>获得+4/+4。",
+        "mechanics": [],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_100",
+        "dbfId": 131698,
+        "nameEN": "Wandering Willbreaker",
+        "nameZH": "游荡摧心怪",
+        "tier": 2,
+        "attack": 1,
+        "health": 3,
+        "textEN": "When you sell this, get 2 random Tavern spells. When you cast one, discard the other.",
+        "textZH": "当你出售本随从时，随机获取2张酒馆法术牌。当你施放其中一张时，弃掉另一张。",
+        "mechanics": [],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_100_G",
+        "dbfId": 131699,
+        "nameEN": "Wandering Willbreaker",
+        "nameZH": "游荡摧心怪",
+        "tier": 2,
+        "attack": 2,
+        "health": 6,
+        "textEN": "When you sell this, get 4 random Tavern spells. When you cast two, discard the others.",
+        "textZH": "当你出售本随从时，随机获取4张酒馆法术牌。当你施放其中两张时，弃掉另两张。",
+        "mechanics": [],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_116",
+        "dbfId": 133104,
+        "nameEN": "Underrot Spawn",
+        "nameZH": "孢林卵怪",
+        "tier": 2,
+        "attack": 2,
+        "health": 1,
+        "textEN": "[x]<b>Deathrattle:</b> Summon a\n1/1 Tentacle. Give your\nminions +1 Attack.",
+        "textZH": "<b>亡语：</b>召唤一个1/1的触手。使你的随从获得+1攻击力。",
+        "mechanics": [
+          "DEATHRATTLE"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_116_G",
+        "dbfId": 133105,
+        "nameEN": "Underrot Spawn",
+        "nameZH": "孢林卵怪",
+        "tier": 2,
+        "attack": 4,
+        "health": 2,
+        "textEN": "[x]<b>Deathrattle:</b> Summon two\n1/1 Tentacles. Give your\nminions +2 Attack.",
+        "textZH": "<b>亡语：</b>召唤两个1/1的触手。使你的随从获得+2攻击力。",
+        "mechanics": [
+          "DEATHRATTLE"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_113",
+        "dbfId": 133098,
+        "nameEN": "Drifting Sacrifice",
+        "nameZH": "飘荡祭品",
+        "tier": 3,
+        "attack": 2,
+        "health": 1,
+        "textEN": "[x]<b>Taunt</b>, <b>Reborn</b>\n<b>Deathrattle:</b> Give your\n<b>Deity</b> +2/+1.",
+        "textZH": "<b>嘲讽</b>。<b>复生</b>。<b>亡语：</b>使你的<b>神明</b>获得+2/+1。",
+        "mechanics": [
+          "DEATHRATTLE",
+          "REBORN",
+          "TAUNT"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_113_G",
+        "dbfId": 133099,
+        "nameEN": "Drifting Sacrifice",
+        "nameZH": "飘荡祭品",
+        "tier": 3,
+        "attack": 4,
+        "health": 2,
+        "textEN": "[x]<b>Taunt</b>, <b>Reborn</b>\n<b>Deathrattle:</b> Give your\n<b>Deity</b> +4/+2.",
+        "textZH": "<b>嘲讽</b>。<b>复生</b>。<b>亡语：</b>使你的<b>神明</b>获得+4/+2。",
+        "mechanics": [
+          "DEATHRATTLE",
+          "REBORN",
+          "TAUNT"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_311",
+        "dbfId": 132213,
+        "nameEN": "Abyssal Envoy",
+        "nameZH": "深渊使者",
+        "tier": 3,
+        "attack": 2,
+        "health": 2,
+        "textEN": "[x]<b>Activate (0):</b> Discard a\ncard to get a random\nTavern spell.",
+        "textZH": "<b>发动（0）：</b>弃一张牌以随机获取一张酒馆法术牌。",
+        "mechanics": [],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_311_G",
+        "dbfId": 132214,
+        "nameEN": "Abyssal Envoy",
+        "nameZH": "深渊使者",
+        "tier": 3,
+        "attack": 4,
+        "health": 4,
+        "textEN": "[x]<b>Activate (0):</b> Discard a\ncard to get 2 random\nTavern spells.",
+        "textZH": "<b>发动（0）：</b>弃一张牌以随机获取2张酒馆法术牌。",
+        "mechanics": [],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG37_050",
+        "dbfId": 134611,
+        "nameEN": "Erupting Eyestalk",
+        "nameZH": "迸裂眼柄",
+        "tier": 3,
+        "attack": 1,
+        "health": 6,
+        "textEN": "Whenever you summon an Aberration, give this and your <b>Deity</b> +2/+1.",
+        "textZH": "每当你召唤一个畸变怪，使本随从和你的<b>神明</b>获得+2/+1。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG37_050_G",
+        "dbfId": 134612,
+        "nameEN": "Erupting Eyestalk",
+        "nameZH": "迸裂眼柄",
+        "tier": 3,
+        "attack": 2,
+        "health": 12,
+        "textEN": "Whenever you summon an Aberration, give this and your <b>Deity</b> +4/+2.",
+        "textZH": "每当你召唤一个畸变怪，使本随从和你的<b>神明</b>获得+4/+2。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG37_512",
+        "dbfId": 135981,
+        "nameEN": "Faceless Necromancer",
+        "nameZH": "无面通灵师",
+        "tier": 3,
+        "attack": 5,
+        "health": 1,
+        "textEN": "[x]<b>Reborn</b>\n<b>Activate (0):</b> Discard a card to\ngive your left-most Aberration\n<b>Reborn</b> until next turn.",
+        "textZH": "<b>复生</b>。<b>发动（0）：</b>弃掉一张牌，使你最左边的畸变怪获得直到下回合的<b>复生</b>。",
+        "mechanics": [
+          "REBORN"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG37_512_G",
+        "dbfId": 135982,
+        "nameEN": "Faceless Necromancer",
+        "nameZH": "无面通灵师",
+        "tier": 3,
+        "attack": 10,
+        "health": 2,
+        "textEN": "[x]<b>Reborn</b>. <b>Activate (0):</b>\nDiscard a card to give your\n2 left-most Aberrations\n  <b>Reborn</b> until next turn.",
+        "textZH": "<b>复生</b>。<b>发动（0）：</b>弃掉一张牌，使你最左边的2个畸变怪获得直到下回合的<b>复生</b>。",
+        "mechanics": [
+          "REBORN"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_106",
+        "dbfId": 131710,
+        "nameEN": "Cutthroat K'Thir",
+        "nameZH": "克熙尔割喉者",
+        "tier": 4,
+        "attack": 4,
+        "health": 4,
+        "textEN": "Whenever you discard a card, give this and your <b>Deity</b> +4/+4.",
+        "textZH": "每当你弃掉一张牌，使本随从和你的<b>神明</b>获得+4/+4。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_106_G",
+        "dbfId": 131711,
+        "nameEN": "Cutthroat K'Thir",
+        "nameZH": "克熙尔割喉者",
+        "tier": 4,
+        "attack": 8,
+        "health": 8,
+        "textEN": "Whenever you discard a card, give this and your <b>Deity</b> +8/+8.",
+        "textZH": "每当你弃掉一张牌，使本随从和你的<b>神明</b>获得+8/+8。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_308",
+        "dbfId": 132182,
+        "nameEN": "Faceless Operative",
+        "nameZH": "无面行动者",
+        "tier": 4,
+        "attack": 4,
+        "health": 2,
+        "textEN": "[x]When you sell this, get 2\nrandom Aberrations.\nWhen you play one,\ndiscard the other.",
+        "textZH": "当你出售本随从时，随机获取2张畸变怪。当你使用其中一张时，弃掉另一张。",
+        "mechanics": [],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_308_G",
+        "dbfId": 132184,
+        "nameEN": "Faceless Operative",
+        "nameZH": "无面行动者",
+        "tier": 4,
+        "attack": 8,
+        "health": 4,
+        "textEN": "[x]When you sell this, get 4\nrandom Aberrations.\nWhen you play two,\ndiscard the others.",
+        "textZH": "当你出售本随从时，随机获取4张畸变怪。当你使用其中两张时，弃掉另两张。",
+        "mechanics": [],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_312",
+        "dbfId": 132215,
+        "nameEN": "Mindbending Recruiter",
+        "nameZH": "摧心招募者",
+        "tier": 4,
+        "attack": 6,
+        "health": 2,
+        "textEN": "<b>Activate (0):</b> Discard a\ncard to get a random\nAberration.",
+        "textZH": "<b>发动（0）：</b>弃一张牌以随机获取一张畸变怪。",
+        "mechanics": [],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_312_G",
+        "dbfId": 132216,
+        "nameEN": "Mindbending Recruiter",
+        "nameZH": "摧心招募者",
+        "tier": 4,
+        "attack": 12,
+        "health": 4,
+        "textEN": "<b>Activate (0):</b> Discard a\ncard to get 2 random\nAberrations.",
+        "textZH": "<b>发动（0）：</b>弃一张牌以随机获取2张畸变怪。",
+        "mechanics": [],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG37_051",
+        "dbfId": 134613,
+        "nameEN": "Underrot Infestor",
+        "nameZH": "孢林感染者",
+        "tier": 4,
+        "attack": 6,
+        "health": 4,
+        "textEN": "[x]<b>Deathrattle:</b> Summon two\n1/1 Tentacles. Give them\nthis minion's Attack.",
+        "textZH": "<b>亡语：</b>召唤两个1/1的触手，并使其获得本随从的攻击力。",
+        "mechanics": [
+          "DEATHRATTLE"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG37_051_G",
+        "dbfId": 134614,
+        "nameEN": "Underrot Infestor",
+        "nameZH": "孢林感染者",
+        "tier": 4,
+        "attack": 12,
+        "health": 8,
+        "textEN": "[x]<b>Deathrattle:</b> Summon four\n1/1 Tentacles. Give them\nthis minion's Attack.",
+        "textZH": "<b>亡语：</b>召唤四个1/1的触手，并使其获得本随从的攻击力。",
+        "mechanics": [
+          "DEATHRATTLE"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG37_054",
+        "dbfId": 134619,
+        "nameEN": "Vindictive Preacher",
+        "nameZH": "复仇的布道者",
+        "tier": 4,
+        "attack": 2,
+        "health": 7,
+        "textEN": "<b>Avenge (3):</b> Give your <b>Deity</b> +7/+7.",
+        "textZH": "<b>复仇（3）：</b>使你的<b>神明</b>获得+7/+7。",
+        "mechanics": [
+          "AVENGE"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG37_054_G",
+        "dbfId": 134620,
+        "nameEN": "Vindictive Preacher",
+        "nameZH": "复仇的布道者",
+        "tier": 4,
+        "attack": 4,
+        "health": 14,
+        "textEN": "<b>Avenge (3):</b> Give your <b>Deity</b> +14/+14.",
+        "textZH": "<b>复仇（3）：</b>使你的<b>神明</b>获得+14/+14。",
+        "mechanics": [
+          "AVENGE"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG37_521",
+        "dbfId": 136344,
+        "nameEN": "Sickly Ooze",
+        "nameZH": "粘稠软泥怪",
+        "tier": 4,
+        "attack": 4,
+        "health": 6,
+        "textEN": "<b>Rally:</b> Get a Growing Ooze.",
+        "textZH": "<b>进击：</b>获取一张成长软泥怪。",
+        "mechanics": [
+          "BACON_RALLY"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG37_521_G",
+        "dbfId": 136345,
+        "nameEN": "Sickly Ooze",
+        "nameZH": "粘稠软泥怪",
+        "tier": 4,
+        "attack": 8,
+        "health": 12,
+        "textEN": "<b>Rally:</b> Get 2 Growing Oozes.",
+        "textZH": "<b>进击：</b>获取2张成长软泥怪。",
+        "mechanics": [
+          "BACON_RALLY"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_097",
+        "dbfId": 131692,
+        "nameEN": "Mindbender Ghur'sha",
+        "nameZH": "蛊心魔古厄夏",
+        "tier": 5,
+        "attack": 3,
+        "health": 9,
+        "textEN": "Whenever you discard a card, give your other minions +4/+4.",
+        "textZH": "每当你弃掉一张牌，使你的其他随从获得+4/+4。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_097_G",
+        "dbfId": 131693,
+        "nameEN": "Mindbender Ghur'sha",
+        "nameZH": "蛊心魔古厄夏",
+        "tier": 5,
+        "attack": 6,
+        "health": 18,
+        "textEN": "Whenever you discard a card, give your other minions +8/+8.",
+        "textZH": "每当你弃掉一张牌，使你的其他随从获得+8/+8。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG37_049",
+        "dbfId": 134609,
+        "nameEN": "Tainted Tormentor",
+        "nameZH": "污秽拷问者",
+        "tier": 5,
+        "attack": 4,
+        "health": 9,
+        "textEN": "[x]Whenever you summon an\nAberration, give it +3 Attack.\n<i>(Improved by each card you've\ndiscarded this game!)</i>",
+        "textZH": "每当你召唤一个畸变怪，使其获得+3攻击力。<i>（在本局对战中你每弃掉一张牌都会提升！）</i>",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG37_049_G",
+        "dbfId": 134610,
+        "nameEN": "Tainted Tormentor",
+        "nameZH": "污秽拷问者",
+        "tier": 5,
+        "attack": 8,
+        "health": 18,
+        "textEN": "[x]Whenever you summon an\nAberration, give it +6 Attack.\n<i>(Improved by each card you've\ndiscarded this game!)</i>",
+        "textZH": "每当你召唤一个畸变怪，使其获得+6攻击力。<i>（在本局对战中你每弃掉一张牌都会提升！）</i>",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG37_052",
+        "dbfId": 134615,
+        "nameEN": "Shambling Shadowfiend",
+        "nameZH": "蹒跚的暗影魔",
+        "tier": 5,
+        "attack": 4,
+        "health": 8,
+        "textEN": "[x]<b>Activate (0):</b> Discard a card\nand its neighbors. Gain 1\nGold for each discarded.",
+        "textZH": "<b>发动（0）：</b>弃一张牌以及相邻的牌。每弃掉一张，获得1枚铸币。",
+        "mechanics": [],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG37_052_G",
+        "dbfId": 134616,
+        "nameEN": "Shambling Shadowfiend",
+        "nameZH": "蹒跚的暗影魔",
+        "tier": 5,
+        "attack": 8,
+        "health": 16,
+        "textEN": "[x]<b>Activate (0):</b> Discard a card\nand its neighbors. Gain 2\nGold for each discarded.",
+        "textZH": "<b>发动（0）：</b>弃一张牌以及相邻的牌。每弃掉一张，获得2枚铸币。",
+        "mechanics": [],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG37_514",
+        "dbfId": 135985,
+        "nameEN": "Ominous Ooze",
+        "nameZH": "噩兆软泥怪",
+        "tier": 5,
+        "attack": 5,
+        "health": 3,
+        "textEN": "<b>Battlecry and Deathrattle:</b> Get a Growing Ooze.",
+        "textZH": "<b>战吼，亡语：</b>获取一张成长软泥怪。",
+        "mechanics": [
+          "BATTLECRY",
+          "DEATHRATTLE"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG37_514_G",
+        "dbfId": 135986,
+        "nameEN": "Ominous Ooze",
+        "nameZH": "噩兆软泥怪",
+        "tier": 5,
+        "attack": 10,
+        "health": 6,
+        "textEN": "<b>Battlecry and Deathrattle:</b> Get 2 Growing Oozes.",
+        "textZH": "<b>战吼，亡语：</b>获取2张成长软泥怪。",
+        "mechanics": [
+          "BATTLECRY",
+          "DEATHRATTLE"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BGFYM_005",
+        "dbfId": 130620,
+        "nameEN": "Harbinger Aph'lass",
+        "nameZH": "预言者阿菲拉斯",
+        "tier": 5,
+        "attack": 3,
+        "health": 6,
+        "textEN": "Whenever you discard a card, give your <b>Deity</b> +1/+1 and improve this.",
+        "textZH": "每当你弃掉一张牌，使你的<b>神明</b>获得+1/+1并提升此效果。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BGFYM_005_G",
+        "dbfId": 130621,
+        "nameEN": "Harbinger Aph'lass",
+        "nameZH": "预言者阿菲拉斯",
+        "tier": 5,
+        "attack": 6,
+        "health": 12,
+        "textEN": "Whenever you discard a card, give your <b>Deity</b> +2/+2 and improve this.",
+        "textZH": "每当你弃掉一张牌，使你的<b>神明</b>获得+2/+2并提升此效果。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG36_109",
+        "dbfId": 131716,
+        "nameEN": "The Shadow of Doubt",
+        "nameZH": "疑之影",
+        "tier": 6,
+        "attack": 10,
+        "health": 10,
+        "textEN": "Whenever a card is added to your hand, give your <b>Deity</b> +5/+5.",
+        "textZH": "每当一张牌被置入你的手牌，使你的<b>神明</b>获得+5/+5。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_109_G",
+        "dbfId": 131717,
+        "nameEN": "The Shadow of Doubt",
+        "nameZH": "疑之影",
+        "tier": 6,
+        "attack": 20,
+        "health": 20,
+        "textEN": "Whenever a card is added to your hand, give your <b>Deity</b> +10/+10.",
+        "textZH": "每当一张牌被置入你的手牌，使你的<b>神明</b>获得+10/+10。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BG37_510",
+        "dbfId": 135977,
+        "nameEN": "Merciless Warden",
+        "nameZH": "无情的看守",
+        "tier": 6,
+        "attack": 5,
+        "health": 11,
+        "textEN": "[x]<b>Avenge (4):</b> Deal damage\nequal to this minion's\nAttack to the highest-Health\nenemy minion.",
+        "textZH": "<b>复仇（4）：</b>对生命值最高的敌方随从造成等同于本随从攻击力的伤害。",
+        "mechanics": [
+          "AVENGE"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG37_510_G",
+        "dbfId": 135978,
+        "nameEN": "Merciless Warden",
+        "nameZH": "无情的看守",
+        "tier": 6,
+        "attack": 10,
+        "health": 22,
+        "textEN": "[x]<b>Avenge (4):</b> Deal damage\nequal to this minion's\nAttack to the highest-Health\n   enemy minion, twice.",
+        "textZH": "<b>复仇（4）：</b>对生命值最高的敌方随从造成等同于本随从攻击力的伤害，触发两次。",
+        "mechanics": [
+          "AVENGE"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    }
+  ],
+  "tier7": [
+    {
+      "normal": {
+        "id": "BG36_111",
+        "dbfId": 131720,
+        "nameEN": "Sha of Fear",
+        "nameZH": "惧之煞",
+        "tier": 7,
+        "attack": 10,
+        "health": 13,
+        "textEN": "Whenever you cast a Tavern spell, give your minions and <b>Deity</b> +3/+3.",
+        "textZH": "每当你施放一个酒馆法术，使你的随从和<b>神明</b>获得+3/+3。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BG36_111_G",
+        "dbfId": 131721,
+        "nameEN": "Sha of Fear",
+        "nameZH": "惧之煞",
+        "tier": 7,
+        "attack": 20,
+        "health": 26,
+        "textEN": "Whenever you cast a Tavern spell, give your minions and <b>Deity</b> +6/+6.",
+        "textZH": "每当你施放一个酒馆法术，使你的随从和<b>神明</b>获得+6/+6。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    }
+  ],
+  "duosOnly": [
+    {
+      "normal": {
+        "id": "BGDUO_700",
+        "dbfId": 134693,
+        "nameEN": "Voidpriest Cloner",
+        "nameZH": "虚空祭神复制师",
+        "tier": 3,
+        "attack": 5,
+        "health": 6,
+        "textEN": "[x]After you discard a non-\n<b><b>Timewarp</b>ed</b> card,\n<b>Pass</b> a plain copy of it.\n<i>(Once per turn.)</i>",
+        "textZH": "在你弃掉一张非<b><b>时空扭曲</b></b>牌后，<b>传递</b>一张该牌的原始版复制。<i>（每回合一次。）</i>",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": true
+      },
+      "golden": {
+        "id": "BGDUO_700_G",
+        "dbfId": 134694,
+        "nameEN": "Voidpriest Cloner",
+        "nameZH": "虚空祭神复制者",
+        "tier": 3,
+        "attack": 10,
+        "health": 12,
+        "textEN": "[x]After you discard a non-\n<b><b>Timewarp</b>ed</b> card,\n<b>Pass</b> a plain copy of it.\n<i>(Twice per turn.)</i>",
+        "textZH": "在你弃掉一张非<b><b>时空扭曲</b></b>牌后，<b>传递</b>一张该牌的原始版复制。<i>（每回合两次。）</i>",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "normal": {
+        "id": "BGDUO_701",
+        "dbfId": 134695,
+        "nameEN": "C'Thrax Wrecker",
+        "nameZH": "克拉西斯破坏者",
+        "tier": 5,
+        "attack": 8,
+        "health": 8,
+        "textEN": "<b>Battlecry, Deathrattle, and Rally:</b> Give your team's <b>Deities</b> +4/+4.",
+        "textZH": "<b>战吼，亡语，进击：</b>使你的队伍的<b>神明</b>获得+4/+4。",
+        "mechanics": [
+          "BATTLECRY",
+          "BACON_RALLY",
+          "DEATHRATTLE"
+        ],
+        "ordinaryPool": true,
+        "duosOnly": true
+      },
+      "golden": {
+        "id": "BGDUO_701_G",
+        "dbfId": 134696,
+        "nameEN": "C'Thrax Wrecker",
+        "nameZH": "克拉西斯破坏者",
+        "tier": 5,
+        "attack": 16,
+        "health": 16,
+        "textEN": "<b>Battlecry, Deathrattle, and Rally:</b> Give your team's <b>Deities</b> +8/+8.",
+        "textZH": "<b>战吼，亡语，进击：</b>使你的队伍的<b>神明</b>获得+8/+8。",
+        "mechanics": [
+          "BATTLECRY",
+          "BACON_RALLY",
+          "DEATHRATTLE"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    }
+  ],
+  "deities": [
+    {
+      "key": "cthun",
+      "threshold": 4,
+      "normal": {
+        "id": "BGFYM_000",
+        "dbfId": 130610,
+        "nameEN": "C'Thun",
+        "nameZH": "克苏恩",
+        "tier": 1,
+        "attack": 1,
+        "health": 1,
+        "textEN": "<b><b>Deity</b> (4).</b> After this awakens, give this minion's stats split amongst your other minions.",
+        "textZH": "<b><b>神明</b>（4）</b>。在本随从被唤醒后，使你的其他随从获得属性值，获得的总量为本随从的属性值。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BGFYM_000_G",
+        "dbfId": 134633,
+        "nameEN": "C'Thun",
+        "nameZH": "克苏恩",
+        "tier": 1,
+        "attack": 2,
+        "health": 2,
+        "textEN": "<b><b>Deity</b> (4)</b>. After this awakens, give double this minion's stats split amongst your other minions.",
+        "textZH": "<b><b>神明</b>（4）</b>。在本随从被唤醒后，使你的其他随从获得属性值，获得的总量为本随从的双倍属性值。",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "key": "yshaarj",
+      "threshold": 4,
+      "normal": {
+        "id": "BGFYM_011",
+        "dbfId": 132532,
+        "nameEN": "Y'Shaarj",
+        "nameZH": "亚煞极",
+        "tier": 1,
+        "attack": 1,
+        "health": 1,
+        "textEN": "[x]<b><b><b>Deity</b> (4)</b>.</b> <b>Deathrattle:</b> Summon\nyour first 2 Aberrations that\ndied this combat with their\nmax stats <i>(except <b>Deities</b>)</i>.",
+        "textZH": "<b><b><b>神明</b>（4）</b>。</b><b>亡语：</b>召唤你在本场战斗中死亡的前2个畸变怪，且其具有其最大属性值<i>（<b>神明</b>除外）</i>。",
+        "mechanics": [
+          "DEATHRATTLE"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BGFYM_011_G",
+        "dbfId": 134634,
+        "nameEN": "Y'Shaarj",
+        "nameZH": "亚煞极",
+        "tier": 1,
+        "attack": 2,
+        "health": 2,
+        "textEN": "[x]<b><b><b>Deity</b> (4)</b>.</b> <b>Deathrattle:</b> Summon\nyour first 4 Aberrations that\ndied this combat with their\nmax stats <i>(except <b>Deities</b>)</i>.",
+        "textZH": "<b><b><b>神明</b>（4）</b>。</b><b>亡语：</b>召唤你在本场战斗中死亡的前4个畸变怪，且其具有其最大属性值<i>（<b>神明</b>除外）</i>。",
+        "mechanics": [
+          "DEATHRATTLE"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    },
+    {
+      "key": "nzoth",
+      "threshold": 3,
+      "normal": {
+        "id": "BGFYM_009",
+        "dbfId": 132510,
+        "nameEN": "N'Zoth",
+        "nameZH": "恩佐斯",
+        "tier": 1,
+        "attack": 1,
+        "health": 1,
+        "textEN": "[x]<b><b>Deity</b> (3)</b>, <b>Taunt</b>. <b>Deathrattle:</b>\nReturn to sleep. Reawakens\nafter 3 friendly Aberrations\ndie <i>(except <b>Deities</b>)</i>.",
+        "textZH": "<b><b>神明</b>（3）</b>。<b>嘲讽</b>。<b>亡语：</b>再次沉睡。在3个友方畸变怪<i>（<b>神明</b>除外）</i>死亡后，再次唤醒。",
+        "mechanics": [
+          "DEATHRATTLE",
+          "TAUNT",
+          "InvisibleDeathrattle"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      },
+      "golden": {
+        "id": "BGFYM_009_G",
+        "dbfId": 135991,
+        "nameEN": "N'Zoth",
+        "nameZH": "恩佐斯",
+        "tier": 1,
+        "attack": 2,
+        "health": 2,
+        "textEN": "[x]<b><b>Deity</b> (3)</b>, <b>Taunt</b>. <b>Deathrattle:</b>\nReturn to sleep. Reawakens\nafter 3 friendly Aberrations\ndie <i>(except <b>Deities</b>)</i>.",
+        "textZH": "<b><b>神明</b>（3）</b>。<b>嘲讽</b>。<b>亡语：</b>再次沉睡。在3个友方畸变怪<i>（<b>神明</b>除外）</i>死亡后，再次唤醒。",
+        "mechanics": [
+          "DEATHRATTLE",
+          "TAUNT",
+          "InvisibleDeathrattle"
+        ],
+        "ordinaryPool": false,
+        "duosOnly": false
+      }
+    }
+  ]
+}
