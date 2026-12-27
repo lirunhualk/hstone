@@ -889,3 +889,27 @@ test("v164 Cookfire actual combat partial gain persists, overflow completes with
   assert.equal(ghost.board.find(c=>c.instanceId===ghostCook.instanceId)?.effectCounters![COOKFIRE_KEYWORD_GAINS_COUNTER],7);
   assert.equal(ghost.hand.length,0);
 });
+
+test("v166 Geopriestess combat actual individual gems, excludes watcher, owner isolation and Tarecgosa retention",async()=>{
+  const {S15_V166_ROSTER_VERSION,S15_VOIDTOUCHED_GEOPRIESTESS_ID}=await import("../lib/game/s15-rotation-v166.ts");
+  for(const golden of [false,true]){
+    const priest=(golden?goldenMinion:definitionMinion)(S15_VOIDTOUCHED_GEOPRIESTESS_ID,"native-priest",{health:200});
+    const target=stage4Survivor("native-priest-target",4,{tribes:["dragon","murloc"]});
+    const aura=definitionMinion("murloc-warleader","native-priest-aura",{health:100});
+    const tari=definitionMinion("BG21_015","native-priest-tari",{health:100});
+    const enemy=definitionMinion(S15_VOIDTOUCHED_GEOPRIESTESS_ID,"enemy-priest",{health:100});
+    const {battle,state,rows,humanId,enemyId}=stage4Combat(0xfa104,[aura,target,tari,priest],[stage4Wall(),enemy],(_s,p)=>{p.bloodGemAttack=2;p.bloodGemHealth=3;},S15_V166_ROSTER_VERSION);
+    assert.equal(rows.filter(r=>r.origin==="combat-initial-aura-threshold"&&r.targetId===target.instanceId).length,1);
+    const gems=battle.events.filter(e=>e.actorInstanceId===priest.instanceId&&e.type==="buff"&&e.message.includes("使用了一张鲜血宝石"));
+    const n=golden?4:2;
+    assert.equal(gems.length,3*n);assert.ok(gems.every(e=>e.actorPlayerId===humanId&&e.targetPlayerId===humanId&&e.targetInstanceId!==priest.instanceId&&e.attackDelta===2&&e.healthDelta===3));
+    for(const c of [aura,target,tari]){
+      const applied=gems.filter(e=>e.targetInstanceId===c.instanceId);assert.equal(applied.length,n);assert.equal(applied.at(-1)?.minion?.bloodGemAttack,c.bloodGemAttack+2*n);
+    }
+    const retained=state.players.find(p=>p.id===humanId)!.board.find(c=>c.instanceId===tari.instanceId)!;
+    assert.deepEqual([retained.attack-tari.attack,retained.health-tari.health,retained.bloodGemAttack-tari.bloodGemAttack,retained.bloodGemHealth-tari.bloodGemHealth],[2*n,3*n,2*n,3*n]);
+    const after=state.players.find(p=>p.id===humanId)!.board.find(c=>c.instanceId===priest.instanceId)!;
+    assert.deepEqual([after.attack,after.health],[priest.attack,priest.health]);
+    assert.ok(!battle.events.some(e=>e.actorPlayerId===enemyId&&e.actorInstanceId===enemy.instanceId&&e.message.includes("使用了一张鲜血宝石")));
+  }
+});

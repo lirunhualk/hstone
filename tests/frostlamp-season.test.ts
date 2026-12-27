@@ -1,3 +1,4 @@
+import {S15_V166_ROSTER_VERSION,S15_VOIDTOUCHED_GEOPRIESTESS_ID} from "../lib/game/s15-rotation-v166.ts";
 import {S15_V165_ROSTER_VERSION,S15_GENERATED_SURPRISE_ID} from "../lib/game/s15-rotation-v165.ts";
 import {S15_V164_ROSTER_VERSION,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_KEYWORD_GAINS_COUNTER,COOKFIRE_REWARD_ID} from "../lib/game/s15-rotation-v164.ts";
 import {S15_V163_ROSTER_VERSION,S15_DESERT_DUELIST_ID} from "../lib/game/s15-rotation-v163.ts";
@@ -648,7 +649,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V165_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V166_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12009,4 +12010,87 @@ test("v165 ordinary sixth-tier discover does not use Surprise even with fabricat
   s=gameReducer(s,{type:"PLAY_HAND_CARD",cardInstanceId:reward.instanceId});
   const pending=s.pendingInteraction;assert.ok(pending?.kind==="discover");
   assert.deepEqual(pending.options.map(c=>c.definitionId),[S15_DESERT_DUELIST_ID]);
+});
+
+test("v166 Geopriestess is the only new ordinary pool key, normal/golden print and old version isolation",()=>{
+  const d=getMinionDefinition(S15_VOIDTOUCHED_GEOPRIESTESS_ID);
+  assert.deepEqual([d.cardId,d.goldenCardId,d.name,d.tier,d.tribe,d.attack,d.health,d.afterFriendlyGainsBonusKeywordBloodGems],
+    ["BG37_034","BG37_034_G","虚触大地祭司",5,"quilboar",6,7,{count:2}]);
+  assert.match(d.goldenDescription!,/各使用4张/);
+  const seed=eligibleRotationState(S15_VOIDTOUCHED_GEOPRIESTESS_ID,S15_V166_ROSTER_VERSION).seed;
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(seed,undefined,season,S15_V165_ROSTER_VERSION),now=createGame(seed,undefined,season,S15_V166_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[S15_VOIDTOUCHED_GEOPRIESTESS_ID]);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[]);
+    assert.deepEqual(now.spellPool,old.spellPool);assert.equal(now.pool[S15_VOIDTOUCHED_GEOPRIESTESS_ID]>0,now.activeTribes.includes("quilboar"));
+    assert.ok(!Object.hasOwn(now.pool,S15_GENERATED_SURPRISE_ID));restoreSave(old);restoreSave(now);
+    old.pool[S15_VOIDTOUCHED_GEOPRIESTESS_ID]=0;assert.equal(normalizePersistedGameState(old),null);
+    delete now.pool[S15_VOIDTOUCHED_GEOPRIESTESS_ID];assert.equal(normalizePersistedGameState(now),null);
+  }
+});
+function geopriestessFixture(copies=1):GameState{
+  let s=eligibleRotationState(S15_VOIDTOUCHED_GEOPRIESTESS_ID,S15_V166_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_VOIDTOUCHED_GEOPRIESTESS_ID,copies);s=engineerAdd(s,S15_TEMPLE_KEEPER_ID);s=engineerAdd(s,"BG35_801");
+  s.round=9;s.players[0].bloodGemAttack=2;s.players[0].bloodGemHealth=3;
+  for(const c of s.players[0].board)if(c.definitionId!==S15_TEMPLE_KEEPER_ID)for(const [k,marker] of V117_KEYWORDS){c[k]=false;delete c[marker];}
+  return restoreSave(s);
+}
+test("v166 actual normal/golden Geopriestess casts 2/4 real gems per fresh keyword, excludes self but includes recipient regardless of tribe",()=>{
+  for(const copies of [1,3])for(const selfTarget of [false,true]){
+    let s=geopriestessFixture(copies);s=buyCopies(s,"BG35_801");
+    const p=s.players[0],priest=p.board.find(c=>c.definitionId===S15_VOIDTOUCHED_GEOPRIESTESS_ID)!,target=selfTarget?priest:templeTarget(s),before=JSON.stringify(s);
+    const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+    const action={type:"ACTIVATE_MINION" as const,sourceInstanceId:templeSource(s).instanceId,targetInstanceId:target.instanceId};
+    const result=gameTransitionWithBonusKeywordGainDiagnostics(s,action,r=>rows.push(r));
+    assert.ok(result.accepted);assert.deepEqual(result.state,gameReducer(s,action));assert.equal(JSON.stringify(s),before);
+    assert.equal(rows.filter(r=>r.origin==="temple").length,2);
+    const n=copies===3?8:4;
+    for(const c of p.board){const x=result.state.players[0].board.find(b=>b.instanceId===c.instanceId)!;const k=c===priest?0:n;
+      assert.deepEqual([x.attack-c.attack,x.health-c.health,x.bloodGemAttack-c.bloodGemAttack,x.bloodGemHealth-c.bloodGemHealth],[2*k,3*k,2*k,3*k]);}
+    assert.deepEqual(result.state.players[0].hand,p.hand);assert.deepEqual(result.state.players[1].board,s.players[1].board);
+    s=restoreSave(result.state);assert.equal(gameReducer(s,action),s);
+  }
+});
+test("v166 actual Gem-triggered Pufferfisher fresh Venomous is queued once; no duplicate on subsequent gems",()=>{
+  let s=geopriestessFixture();s=engineerAdd(s,"BG25_039");
+  const p=s.players[0],target=templeTarget(s),puffer=p.board.find(c=>c.definitionId==="BG25_039")!,priest=p.board.find(c=>c.definitionId===S15_VOIDTOUCHED_GEOPRIESTESS_ID)!;
+  for(const [k,marker] of V117_KEYWORDS){target[k]=k!=="resilient";delete target[marker];}
+  puffer.venomous=false;delete puffer.temporaryVenomous;
+  const before=p.board.map(c=>({id:c.instanceId,a:c.bloodGemAttack,h:c.bloodGemHealth}));
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const action={type:"ACTIVATE_MINION" as const,sourceInstanceId:templeSource(s).instanceId,targetInstanceId:target.instanceId};
+  const result=gameTransitionWithBonusKeywordGainDiagnostics(s,action,r=>rows.push(r));
+  assert.deepEqual(result.state,gameReducer(s,action));assert.equal(rows.filter(r=>r.targetId===target.instanceId&&r.origin==="temple").length,1);
+  assert.equal(rows.filter(r=>r.targetId===puffer.instanceId&&r.keyword==="venomous").length,1);
+  for(const row of before){const c=result.state.players[0].board.find(x=>x.instanceId===row.id)!;const k=row.id===priest.instanceId?0:4;
+    assert.deepEqual([c.bloodGemAttack-row.a,c.bloodGemHealth-row.h],[2*k,3*k]);}
+  assert.ok(result.state.players[0].board.find(c=>c.instanceId===puffer.instanceId)?.venomous);restoreSave(result.state);
+});
+test("v166 seven AI seats legally activate Temple with Geopriestess for actual other-body gem growth",()=>{
+  for(let seat=1;seat<=7;seat++){
+    let s=geopriestessFixture();s.players[0].gold=0;s.players[0].freeRefreshes=0;s=bankerAllBots(s);
+    if(seat!==1){const previous=s.players[1],actual=s.players[seat];
+      Object.assign(actual,{alive:true,health:40,armor:0,board:previous.board,hand:previous.hand,shop:previous.shop,spellShop:previous.spellShop,
+        additionalSpellShop:previous.additionalSpellShop,gold:0,tavernTier:6,heroPowerId:null,trinketIds:[],freeRefreshes:0,bloodGemAttack:2,bloodGemHealth:3});
+      Object.assign(previous,{alive:false,health:0,board:[],hand:[],shop:[],spellShop:null,additionalSpellShop:[]});}
+    s.players[seat].bloodGemAttack=2;s.players[seat].bloodGemHealth=3;
+    const rows:import("../lib/game/engine.ts").AiRecruitFlowRow[]=[];
+    const result=advanceHeadlessGameWithRecruitFlowDiagnostics(s,r=>rows.push(r));assert.deepEqual(result,advanceHeadlessGame(s));
+    const actual=rows.find(r=>r.seat==="player-"+seat)!;assert.ok(actual.activations?.some(r=>r.sourceDefinitionId===S15_TEMPLE_KEEPER_ID&&r.goldCost===0));
+    for(const c of actual.before.board.filter(c=>c.definitionId!==S15_VOIDTOUCHED_GEOPRIESTESS_ID)){
+      const x=actual.afterActions.board.find(b=>b.instanceId===c.instanceId);assert.ok(x&&x.stats>=c.stats+20,actual.profile);}
+  }
+});
+
+test("v166 two distinct physical Geopriestesses observe the same event independently, each excludes only itself",()=>{
+  let s=geopriestessFixture();s=engineerAdd(s,S15_VOIDTOUCHED_GEOPRIESTESS_ID);
+  const p=s.players[0],target=templeTarget(s);
+  for(const [k,marker] of V117_KEYWORDS){target[k]=k!=="resilient";delete target[marker];}
+  const before=p.board.map(c=>({id:c.instanceId,isPriest:c.definitionId===S15_VOIDTOUCHED_GEOPRIESTESS_ID,a:c.bloodGemAttack,h:c.bloodGemHealth}));
+  const action={type:"ACTIVATE_MINION" as const,sourceInstanceId:templeSource(s).instanceId,targetInstanceId:target.instanceId};
+  const next=gameReducer(s,action);assert.notEqual(next,s);
+  for(const c of before){const after=next.players[0].board.find(x=>x.instanceId===c.id)!;const count=c.isPriest?2:4;
+    assert.deepEqual([after.bloodGemAttack-c.a,after.bloodGemHealth-c.h],[count*2,count*3]);}
+  restoreSave(next);
 });

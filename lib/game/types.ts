@@ -1400,6 +1400,7 @@ export interface MinionDefinition {
   /** Native fresh Bonus Keyword gain: default self or all living friendlies
    * per pulse. Golden repeats the effect twice as independent stat packets. */
   afterFriendlyGainsBonusKeyword?: { attack: number; health: number; target?: "allFriendly" };
+  afterFriendlyGainsBonusKeywordBloodGems?: { count: number };
 
   /** Fires once after each Battlecry pulse actually finishes resolving. */
   afterBattlecryTriggered?: BattlecryTriggeredTrigger;

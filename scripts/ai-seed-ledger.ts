@@ -3180,6 +3180,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103142000,
       retirementReason: "frozen-balanced-initialization-envelope-and-single-seat-development-no-live-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v166-103150001-geopriestess-balanced-envelope-consumed",
+      disposition: "consumed",
+      startSeed: 103150001,
+      endSeed: 103152000,
+      retirementReason: "frozen-balanced-new-card-three-path-native-parity",
+    }),
+    Object.freeze({
+      id: "frostlamp-v165-103153001-geopriestess-legacy-parity-consumed",
+      disposition: "consumed",
+      startSeed: 103153001,
+      endSeed: 103153008,
+      retirementReason: "frozen-v165-compatibility-for-v166",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

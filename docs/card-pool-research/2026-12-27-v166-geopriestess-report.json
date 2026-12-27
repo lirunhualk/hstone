@@ -1,0 +1,50 @@
+{
+  "protocol": "v166-native-geopriestess-smoke",
+  "spec": {
+    "blockStart": 103150001,
+    "blockSize": 2000,
+    "salt": "r180-v166-geopriestess-v1",
+    "candidateCount": 256,
+    "selectCount": 32
+  },
+  "compatRange": {
+    "startSeed": 103153001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v166",
+    "poolHash": "4ddba5838e6b010517f6e492287525799d90173629a87334fac1f20d8563fe66",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v165",
+    "poolHash": "bc8803a068792b65b903ed28d64f7cae0d184dfeea4a1688b612026d95e15ae9",
+    "initialHealth": 40
+  },
+  "completed": 32,
+  "phases": 1122,
+  "eligibleGames": 16,
+  "seenEntityPhases": 50,
+  "seenGames": 13,
+  "purchases": 3,
+  "verifiedSaves": 642,
+  "gemPulses": 120,
+  "recruitGems": 120,
+  "combatGems": 0,
+  "goldenGems": 0,
+  "ghostGems": 0,
+  "lateGems": 120,
+  "gemGames": 2,
+  "gemSeats": [
+    "player-1",
+    "player-2"
+  ],
+  "legacyCompleted": 8,
+  "legacyPhases": 264,
+  "journalSha256": "7a3f541ff13025687c1579340fd58e7eb103a644a9edaabcc1a91100da10d0da",
+  "promotion": false
+}

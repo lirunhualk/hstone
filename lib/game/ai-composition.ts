@@ -189,7 +189,7 @@ export function aiCompositionValue(
   let growth = 0;
   // Actual living keyword sources, never a future shop roll. Bound a single
   // recruit turn and credit only a recipient with at least one missing keyword.
-  const keywordGrowers=sources.filter(({source,definition})=>source.health>0&&definition.afterFriendlyGainsBonusKeyword);
+  const keywordGrowers=sources.filter(({source,definition})=>source.health>0&&(definition.afterFriendlyGainsBonusKeyword||definition.afterFriendlyGainsBonusKeywordBloodGems));
   if(keywordGrowers.length){
     let opportunities=0;
     for(const {source,definition,scale} of sources){
@@ -206,8 +206,10 @@ export function aiCompositionValue(
     // One source's projected target could overlap another's, or an activation
     // may already have been used. Discount this forward-looking slot value.
     growth+=Math.min(3,opportunities)*0.65*keywordGrowers.reduce((sum,{definition,scale})=>{
-      const e=definition.afterFriendlyGainsBonusKeyword!;
-      return sum+(e.attack+e.health)*scale*(e.target==="allFriendly"?board.filter(c=>c.health>0).length:1);
+      const e=definition.afterFriendlyGainsBonusKeyword;
+      if(e)return sum+(e.attack+e.health)*scale*(e.target==="allFriendly"?board.filter(c=>c.health>0).length:1);
+      const gems=definition.afterFriendlyGainsBonusKeywordBloodGems;
+      return sum+(gems?Math.min(84,gems.count*scale*gemStats*Math.max(0,board.filter(c=>c.health>0).length-1)):0);
     },0);
   }
   const spellSources = sources.filter(({ definition }) =>

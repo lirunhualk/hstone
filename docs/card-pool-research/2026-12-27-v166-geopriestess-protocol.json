@@ -1,0 +1,37 @@
+{
+  "protocol": "v166-native-geopriestess-smoke",
+  "baselineCommit": "e315279c3bcb39b582599dc553ef0daf38125336",
+  "spec": {
+    "blockStart": 103150001,
+    "blockSize": 2000,
+    "salt": "r180-v166-geopriestess-v1",
+    "candidateCount": 256,
+    "selectCount": 32
+  },
+  "compatRange": {
+    "startSeed": 103153001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "manifestSha256": "79f923bc75548abb65ce05bb1aa82095ac284cb5a3002c8f114d13eb41f0f57f",
+  "poolHash": "4ddba5838e6b010517f6e492287525799d90173629a87334fac1f20d8563fe66",
+  "baselinePoolHash": "bc8803a068792b65b903ed28d64f7cae0d184dfeea4a1688b612026d95e15ae9",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "935974c12aba1b4c72d396b0fd70630525120546690c83009d4210081700c6ea",
+    "lib/game/engine.ts": "2513efb44974451505aa4646209b213b1435083ea0128a21463be8df71b3e893",
+    "lib/game/ai-composition.ts": "859fb07adf7bd5c281fa8ef4a6ade2e87b01cf5b631eedb14f07c21ba9175611",
+    "lib/game/types.ts": "41b501e773e998990d99a8b21f9e7156cdddbd3eb7cb7eef872a117779e889c2",
+    "lib/game/save.ts": "65b20bdf71ebc75533b9550961f42672f361fae4a7e42097d143e07e4e4a2e31",
+    "lib/game/s15-rotation-v165.ts": "c96a0124d832df6324e5a427b5004f31128dd75dfe1f06e57b215a20dd6bf1a6",
+    "lib/game/s15-rotation-v166.ts": "4eccb76c9a77b341f83878bac9508a593323a0f63ff9f454e3b997a95427dcc6",
+    "scripts/smoke-s15-v166.ts": "0a0e3a6a973eb2bd09c6bd86d9e84f0312857ccf311ecb8215518a2cc162112d"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "a431465154db3fab91b004e92a041ab2f2215063c58d406d95d650cf7f6aaf3e",
+    "lib/game/engine.ts": "4d03e0b6a660dc6bf7c30f864ce642950a6a68d520898ec2e6a2434defc46743",
+    "lib/game/ai-composition.ts": "13043459557e83fab764eb9cb4270b75fe1dd640e6a28e8926412c865aac7594",
+    "lib/game/types.ts": "46a3a7a159a7ddec0ab40c4afb070ebf399ea1a85c9aa30307a2f75d580070da",
+    "lib/game/save.ts": "65b20bdf71ebc75533b9550961f42672f361fae4a7e42097d143e07e4e4a2e31",
+    "lib/game/s15-rotation-v165.ts": "f76abab4870882cbae637945c354b2797c5cd7055d24f687148aa49cacab50ce"
+  }
+}

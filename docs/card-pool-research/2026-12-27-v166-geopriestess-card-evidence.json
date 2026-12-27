@@ -1,0 +1,143 @@
+{
+  "build": 260747,
+  "patch": "37.2.2",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": {
+        "BG37_034": {
+          "id": "BG37_034",
+          "dbfId": 134579,
+          "name": "Voidtouched Geopriestess",
+          "text": "[x]Whenever a friendly minion\ngains a <b>Bonus Keyword</b>, this\nplays 2 <b>Blood Gems</b> on\nyour other minions.",
+          "attack": 6,
+          "health": 7,
+          "techLevel": 5,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 134580
+        },
+        "BG37_034_G": {
+          "id": "BG37_034_G",
+          "dbfId": 134580,
+          "name": "Voidtouched Geopriestess",
+          "text": "[x]Whenever a friendly minion\ngains a <b>Bonus Keyword</b>, this\nplays 4 <b>Blood Gems</b> on\nyour other minions.",
+          "attack": 12,
+          "health": 14,
+          "techLevel": 5,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsNormalDbfId": 134579
+        }
+      }
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": {
+        "BG37_034": {
+          "id": "BG37_034",
+          "dbfId": 134579,
+          "name": "虚触大地祭司",
+          "text": "每当一个友方随从获得一个<b>额外关键词</b>，本随从对你的其他随从各使用2张<b>鲜血宝石</b>。",
+          "attack": 6,
+          "health": 7,
+          "techLevel": 5,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 134580
+        },
+        "BG37_034_G": {
+          "id": "BG37_034_G",
+          "dbfId": 134580,
+          "name": "虚触大地祭司",
+          "text": "每当一个友方随从获得一个<b>额外关键词</b>，本随从对你的其他随从各使用4张<b>鲜血宝石</b>。",
+          "attack": 12,
+          "health": 14,
+          "techLevel": 5,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "type": "MINION",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsNormalDbfId": 134579
+        }
+      }
+    },
+    "xml": {
+      "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+      "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+      "cards": {
+        "BG37_034": {
+          "attributes": {
+            "CardID": "BG37_034",
+            "CardTextBuilderType": "28",
+            "ID": "134579",
+            "version": "2"
+          },
+          "tags": {
+            "HEALTH": "7",
+            "ATK": "6",
+            "CARDRACE": "43",
+            "TECH_LEVEL": "5",
+            "IS_BACON_POOL_MINION": "1"
+          }
+        },
+        "BG37_034_G": {
+          "attributes": {
+            "CardID": "BG37_034_G",
+            "CardTextBuilderType": "28",
+            "ID": "134580",
+            "version": "2"
+          },
+          "tags": {
+            "HEALTH": "14",
+            "ATK": "12",
+            "CARDRACE": "43",
+            "TECH_LEVEL": "5"
+          }
+        }
+      }
+    }
+  },
+  "art": {
+    "512-BG37_034_G.webp": {
+      "url": "https://art.hearthstonejson.com/v1/512x/BG37_034_G.webp",
+      "sha256": "b10f58a69626701e4c4c3dfd2df06ad12708bc66f5956b37b2cc329219155bf8"
+    },
+    "512-BG37_034.webp": {
+      "url": "https://art.hearthstonejson.com/v1/512x/BG37_034.webp",
+      "sha256": "b10f58a69626701e4c4c3dfd2df06ad12708bc66f5956b37b2cc329219155bf8"
+    },
+    "256-BG37_034_G.webp": {
+      "url": "https://art.hearthstonejson.com/v1/256x/BG37_034_G.webp",
+      "sha256": "2c87fff8043c5c9d8dd032dca2cd44b24a532fbd79f6608ec438a6bd5e587d74"
+    },
+    "256-BG37_034.webp": {
+      "url": "https://art.hearthstonejson.com/v1/256x/BG37_034.webp",
+      "sha256": "2c87fff8043c5c9d8dd032dca2cd44b24a532fbd79f6608ec438a6bd5e587d74"
+    }
+  }
+}

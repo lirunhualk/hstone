@@ -1,4 +1,5 @@
-import {hasV165Rules,S15_GENERATED_SURPRISE_ID} from "./s15-rotation-v165.ts";
+import {hasV166Rules,S15_VOIDTOUCHED_GEOPRIESTESS_ID} from "./s15-rotation-v166.ts";
+import {hasV165Rules,S15_V165_ROSTER_VERSION,S15_GENERATED_SURPRISE_ID} from "./s15-rotation-v165.ts";
 import {hasV164Rules,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_KEYWORD_GAINS_COUNTER,cookfireMissionDescription} from "./s15-rotation-v164.ts";
 import {S15_V163_ROSTER_VERSION,S15_DESERT_DUELIST_ID} from "./s15-rotation-v163.ts";
 import {hasV162Rules,S15_DRIFTAWAY_DJINNI_ID} from "./s15-rotation-v162.ts";
@@ -6624,12 +6625,18 @@ function observeRecruitBonusKeywordGain(player:PlayerState|undefined,target:Mini
  * pulses of the current event. A removed watcher cannot receive a later pulse.
  * Nothing is persisted outside the normal cloned PlayerState.
  */
+export interface AiGeopriestessGemReceipt {
+  seat:PlayerId;round:number;phase:"recruit"|"combat";sourceId:string;targetId:string;targetDefinitionId:string;
+  golden:boolean;index:number;count:number;printedAttack:number;printedHealth:number;gemAttackDelta:number;gemHealthDelta:number;ghost:boolean;
+}
+const geopriestessObservers=new WeakMap<GameState,(row:AiGeopriestessGemReceipt)=>void>();
 type RecruitBonusKeywordGrowthPulse = {
   watcher: BoardMinionInstance;
   attack: number;
   health: number;
   allFriendly: boolean;
   mission?:true;
+  bloodGems?:number;
 };
 const pendingRecruitBonusKeywordGrowth = new WeakMap<PlayerState, RecruitBonusKeywordGrowthPulse[]>();
 
@@ -6648,7 +6655,10 @@ function dispatchRecruitBonusKeywordGrowth(
     if(watcher.definitionId===S15_CRAFTY_COOKFIRE_ID&&effectCounter(watcher,MISSION_COMPLETED_COUNTER,0)!==1)
       pulses.push({watcher,attack:0,health:0,allFriendly:false,mission:true});
     for (const component of minionEffectSources(watcher)) {
-      const trigger = getMinionDefinition(component.definitionId).afterFriendlyGainsBonusKeyword;
+      const definition=getMinionDefinition(component.definitionId);
+      const gems=definition.afterFriendlyGainsBonusKeywordBloodGems;
+      if(gems)pulses.push({watcher,attack:0,health:0,allFriendly:false,bloodGems:gems.count*(component.golden?2:1)});
+      const trigger = definition.afterFriendlyGainsBonusKeyword;
       if (!trigger) continue;
       for (let i = 0; i < (component.golden ? 2 : 1); i++) {
         pulses.push({ watcher, attack: trigger.attack, health: trigger.health, allFriendly: trigger.target==="allFriendly" });
@@ -6665,7 +6675,7 @@ function dispatchRecruitBonusKeywordGrowth(
   try {
     // Nested grants append to this queue rather than interrupting an event.
     for (let i = 0; i < pulses.length; i++) {
-      const { watcher, attack, health, allFriendly, mission } = pulses[i];
+      const { watcher, attack, health, allFriendly, mission, bloodGems } = pulses[i];
       if (watcher.health > 0 && player.board.includes(watcher)) {
         if(mission){
           const state=recruitKeywordRewardOwners.get(player);
@@ -6675,6 +6685,24 @@ function dispatchRecruitBonusKeywordGrowth(
           if(reward&&effectCounter(watcher,MISSION_COMPLETED_COUNTER,0)===1){
             const count=reward.count*(watcher.golden?2:1);
             for(let j=0;j<count;j++)addGeneratedMinionCopyToHand(state,player,reward.definitionId);
+          }
+          continue;
+        }
+        if(bloodGems){
+          const state=recruitKeywordRewardOwners.get(player);
+          if(!state||!state.players.includes(player)||!hasV166Rules(state.contentVersion))
+            throw Error("missing native Geopriestess recruit owner");
+          // Other means other than the watcher, including the keyword recipient
+          // if it is another body. Snapshot the physical living recipients.
+          const targets=player.board.filter(c=>c!==watcher&&c.health>0);
+          for(const recipient of targets)for(let j=0;j<bloodGems;j++){
+            if(recipient.health<=0||!player.board.includes(recipient))break;
+            const observe=geopriestessObservers.get(state);
+            const a=recipient.bloodGemAttack,h=recipient.bloodGemHealth,printedAttack=player.bloodGemAttack,printedHealth=player.bloodGemHealth;
+            applyRecruitBloodGemPulse(state,player,recipient);
+            observe?.({seat:player.id,round:state.round,phase:"recruit",sourceId:watcher.instanceId,targetId:recipient.instanceId,
+              targetDefinitionId:recipient.definitionId,golden:watcher.golden,index:j,count:bloodGems,printedAttack,printedHealth,
+              gemAttackDelta:recipient.bloodGemAttack-a,gemHealthDelta:recipient.bloodGemHealth-h,ghost:false});
           }
           continue;
         }
@@ -6744,6 +6772,7 @@ type CombatBonusKeywordGrowthPulse = {
   health: number;
   allFriendly: boolean;
   mission?:true;
+  bloodGems?:number;
 };
 const COMBAT_KEYWORD_GROWTH = new WeakMap<BattleEvent[], CombatBonusKeywordGrowthPulse[]>();
 const COMBAT_KEYWORD_GROWTH_CAUSES = new WeakMap<Omit<BattleEvent, "index">, CombatBonusKeywordGrowthPulse[]>();
@@ -6763,7 +6792,10 @@ function captureCombatKeywordGrowth(context: CombatContext, ownerId: PlayerId,
       pulses.push({context,ownerId,watcher,component:{sourceInstanceId:watcher.instanceId,definitionId:watcher.definitionId,golden:watcher.golden},
         attack:0,health:0,allFriendly:false,mission:true});
     for (const component of minionEffectSources(watcher)) {
-      const trigger = getMinionDefinition(component.definitionId).afterFriendlyGainsBonusKeyword;
+      const definition=getMinionDefinition(component.definitionId);
+      const gems=definition.afterFriendlyGainsBonusKeywordBloodGems;
+      if(gems&&hasV166Rules(context.state.contentVersion))pulses.push({context,ownerId,watcher,component,attack:0,health:0,allFriendly:false,bloodGems:gems.count*(component.golden?2:1)});
+      const trigger = definition.afterFriendlyGainsBonusKeyword;
       if (!trigger) continue;
       for (let i = 0; i < (component.golden ? 2 : 1); i++)
         pulses.push({ context, ownerId, watcher, component, attack: trigger.attack, health: trigger.health, allFriendly: trigger.target==="allFriendly" });
@@ -6828,7 +6860,7 @@ function drainCombatKeywordGrowth(events: BattleEvent[]): void {
   try {
     // Appended nested gains wait behind previously captured pulses.
     for (let i = 0; i < queue.length; i++) {
-      const { context, ownerId, watcher, component, attack, health, allFriendly, mission } = queue[i];
+      const { context, ownerId, watcher, component, attack, health, allFriendly, mission, bloodGems } = queue[i];
       const outstanding = (COMBAT_KEYWORD_GROWTH_OUTSTANDING.get(events) ?? 0) - 1;
       if (outstanding < 0) throw Error("combat keyword growth pulse accounting underflow");
       if (outstanding === 0) COMBAT_KEYWORD_GROWTH_OUTSTANDING.delete(events);
@@ -6850,6 +6882,19 @@ function drainCombatKeywordGrowth(events: BattleEvent[]): void {
           message:`${rallySourceLabel(component)}因友方获得额外关键词，使命进度${progress}/${reward.gains}。`});
         if(progress===reward.gains&&owner)resolveCombatGainRandomGeneratedMinion(context,ownerId,watcher,component,
           {kind:"gainRandomGeneratedMinion",definitionIds:[reward.definitionId],count:reward.count,goldenMode:reward.goldenMode},false,true);
+        continue;
+      }
+      if(bloodGems){
+        const targets=context.boards[ownerId].filter(c=>c!==watcher&&c.health>0&&c.kind==="minion");
+        for(const recipient of targets)for(let j=0;j<bloodGems;j++){
+          if(recipient.health<=0||!context.boards[ownerId].includes(recipient))break;
+          const observe=geopriestessObservers.get(context.state),owner=findPlayer(context.state,ownerId);
+          const a=recipient.bloodGemAttack,h=recipient.bloodGemHealth,printedAttack=owner?.bloodGemAttack??0,printedHealth=owner?.bloodGemHealth??0;
+          applyCombatBloodGemPulse(context,ownerId,recipient,{actorInstanceId:watcher.instanceId,sourceLabel:rallySourceLabel(component),applicationIndex:j,applicationCount:bloodGems});
+          if(owner)observe?.({seat:ownerId,round:context.state.round,phase:"combat",sourceId:watcher.instanceId,targetId:recipient.instanceId,
+            targetDefinitionId:recipient.definitionId,golden:component.golden,index:j,count:bloodGems,printedAttack,printedHealth,
+            gemAttackDelta:recipient.bloodGemAttack-a,gemHealthDelta:recipient.bloodGemHealth-h,ghost:!persistentCombatOwner(context,ownerId)});
+        }
         continue;
       }
       const targets=allFriendly?context.boards[ownerId].filter(c=>c.health>0):[watcher];
@@ -12214,7 +12259,9 @@ function aiTempleKeywordValue(player:PlayerState,target:BoardMinionInstance,coun
     .reduce((sum,c)=>sum+Math.min(4,4/Math.max(1,8-effectCounter(c,COOKFIRE_KEYWORD_GAINS_COUNTER,0)))*(c.golden?2:1),0);
   const duelists=player.board.filter(c=>c.health>0&&c.definitionId===S15_DESERT_DUELIST_ID)
     .reduce((sum,c)=>sum+12*living*(c.golden?2:1),0);
-  return Math.min(count,missing.length)*(missing.reduce((sum,k)=>sum+values[k],0)/missing.length+Math.min(14,growerValue)+Math.min(84,duelists)+Math.min(8,cookfires));
+  const priests=player.board.filter(c=>c.health>0&&c.definitionId===S15_VOIDTOUCHED_GEOPRIESTESS_ID)
+    .reduce((sum,c)=>sum+2*(c.golden?2:1)*Math.max(0,living-1)*(player.bloodGemAttack+player.bloodGemHealth),0);
+  return Math.min(count,missing.length)*(missing.reduce((sum,k)=>sum+values[k],0)/missing.length+Math.min(14,growerValue)+Math.min(84,duelists)+Math.min(8,cookfires)+Math.min(84,priests));
 }
 
 /** Conservative visible, payable plan: one minion and one spell at most,
@@ -26557,7 +26604,7 @@ function recurringRecruitGrowthSource(source:BoardMinionInstance):boolean{
     const d=getMinionDefinition(component.definitionId);
     return Boolean(d.endOfTurn||d.afterCardPlayed||d.afterCardAddedToHand||d.afterTavernSpellCast?.length||
       d.afterFriendlyPlayed||d.afterFriendlySummoned&&!d.afterFriendlySummoned.combatOnly||d.selfGrowthOnFriendlySummon||d.activate?.kind==="castUnholyRitual"||
-      d.extraBattlecries||d.extraEndOfTurnTriggers||d.afterTribeTargetSpellBuff);
+      d.extraBattlecries||d.extraEndOfTurnTriggers||d.afterTribeTargetSpellBuff||d.afterFriendlyGainsBonusKeywordBloodGems);
   });
 }
 function growthReplacementAlternative(player:PlayerState,options:readonly {boardIndex:number;gain:number;growthLoss:number}[],chosen:{boardIndex:number;gain:number;growthLoss:number}){
@@ -27216,7 +27263,7 @@ function arrangeAiBoard(
         undefined,
     );
   const isSupport = (minion: BoardMinionInstance) =>
-    minion.definitionId===S15_PROTOTYPE_BUILDER_ID || minion.definitionId===S15_DESERT_DUELIST_ID ||
+    minion.definitionId===S15_PROTOTYPE_BUILDER_ID || minion.definitionId===S15_DESERT_DUELIST_ID || minion.definitionId===S15_VOIDTOUCHED_GEOPRIESTESS_ID ||
     (minion.definitionId===S15_CRAFTY_COOKFIRE_ID&&effectCounter(minion,MISSION_COMPLETED_COUNTER,0)!==1) ||
     Boolean(pendingSurvivalMission(minion)) ||
     (minion.definitionId === S15_CRYPT_CRAWLER_ID && effectCounter(minion, MISSION_COMPLETED_COUNTER, 0) !== 1) ||
@@ -29049,7 +29096,7 @@ export interface AiMarginalReplacementReceipt {
 const aiMarginalReplacementDevelopment=new WeakMap<GameState,{seat:PlayerId|null;enabled:boolean;rows:AiMarginalReplacementReceipt[]}>();
 function findAiMarginalReplacement(state:GameState,player:PlayerState,
   excludedId:string|null,nativeAction:AiMarginalReplacementReceipt["nativeAction"]):Omit<AiMarginalReplacementReceipt,"purchased"|"deployed"|"plannedSaleRemoved"|"retained">|null{
-  if(!hasV165Rules(state.contentVersion)||state.round<9||player.tavernTier<4||
+  if(state.contentVersion!==S15_V165_ROSTER_VERSION||state.round<9||player.tavernTier<4||
     player.board.length!==MAX_BOARD_SIZE||player.board.some(c=>c.health<=0)||
     player.hand.length>=MAX_HAND_SIZE||excludedId!==null||
     bestPurchasableShopIndex(state,player,excludedId)>=0||
@@ -45937,6 +45984,17 @@ export function advanceHeadlessGameWithBonusKeywordGainDiagnostics(state:GameSta
     else if(next.phase==="combat")beginNextRecruit(next);
     assertHeadlessInvariant(next,"output");return next;
   }finally{activeBonusKeywordObservation=null;}
+}
+
+/** Exact native headless settlement with read-only, same-state Gem receipts. */
+export function advanceHeadlessGameWithGeopriestessDiagnostics(state:GameState,observe:(row:AiGeopriestessGemReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  geopriestessObservers.set(next,observe);
+  try{
+    if(next.phase==="recruit")endTurn(next,(current,player)=>{runAiRecruit(current,player);finishPlayerRecruit(current,player);});
+    else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");return next;
+  }finally{geopriestessObservers.delete(next);}
 }
 
 /** One real headless phase, with no observer feedback into decisions. */
