@@ -1,6 +1,7 @@
 import { S15_UNHOLY_RITUAL_DEATHRATTLE_ID } from "./s15-rotation-v95.ts";
 import type { MinionDefinition, MinionInstance } from "./types";
 import type { MinionActivationQuote } from "./engine.ts";
+import { pendingWinnersBread } from "./winners-bread.ts";
 import { recurringGrowthDescription, recurringGrowthStats } from "./recurring-growth.ts";
 
 export type MinionKeywordVisualKind =
@@ -63,9 +64,11 @@ export function activeMinionKeywordVisuals(
 }
 
 /** Show each permanent spell-granted Deathrattle without overwriting dynamic printed text. */
-export function minionDescriptionWithRitual(unit:Pick<MinionInstance,"description"|"learnedDeathrattles">):string{
+export function minionDescriptionWithRitual(unit:Pick<MinionInstance,"description"|"learnedDeathrattles"|"effectCounters">):string{
   const count=(unit.learnedDeathrattles??[]).filter(r=>r.definitionId===S15_UNHOLY_RITUAL_DEATHRATTLE_ID).reduce((sum,r)=>sum+(r.count??1),0);
-  return count? `${unit.description} 额外亡语：召唤一个1/1的骷髅（${count}次）。`:unit.description;
+  const printed=count? `${unit.description} 额外亡语：召唤一个1/1的骷髅（${count}次）。`:unit.description;
+  const bread=pendingWinnersBread(unit);
+  return bread.attack||bread.health?printed+` 【附魔】若赢得下一场战斗，下回合开始时获得+${bread.attack}/+${bread.health}。`:printed;
 }
 
 /** The quote is the authoritative live rule; presentation must not infer readiness

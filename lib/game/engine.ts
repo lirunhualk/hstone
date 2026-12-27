@@ -1,3 +1,5 @@
+import {hasV161Rules,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
+import {addWinnersBread,pendingWinnersBread,takeWinnersBread,winnersBreadRound} from "./winners-bread.ts";
 import {hasV159Rules,S15_CORRUPTED_COIN_ID} from "./s15-rotation-v159.ts";
 import {hasV158Rules,S15_MANGLED_BANDIT_ID} from "./s15-rotation-v158.ts";
 import {hasV157Rules,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "./s15-rotation-v157.ts";
@@ -929,6 +931,7 @@ function cloneMinionAsGeneratedCopy(
   const copy = cloneMinion(source);
   copy.instanceId = `minion-${state.nextInstanceId}`;
   state.nextInstanceId += 1;
+  if(winnersBreadRound(copy)&&winnersBreadRound(copy)!==state.round)takeWinnersBread(copy);
   if(copy.effectCounters){delete copy.effectCounters[S15_ACTIVATION_USED_ROUND_COUNTER];delete copy.effectCounters[OSSIFIER_CASTS_COUNTER];}
   if(copy.definitionId===S15_OSSIFIER_ID)refreshDynamicMinionDescription(copy);
   copy.poolCopies = 0;
@@ -6164,6 +6167,7 @@ function addCardToHand(
     delete card.shopGoldPriceReduction;
   }
   if (card.kind === "minion") {
+    if(winnersBreadRound(card)&&winnersBreadRound(card)!==state.round)takeWinnersBread(card);
     if (card.effectCounters) {
       delete card.effectCounters[DARKMOON_EXTRA_TAVERN_SLOT_BUFF_COUNTER];
     }
@@ -14251,7 +14255,11 @@ function resolveTriples(
       player.magnetizationsThisGame ?? 0,
       player.heroDamageTakenThisGame ?? 0,
     );
-      for(const source of consumed) addRecurringGrowth(golden,recurringGrowthStats(source));
+      for(const source of consumed){
+        addRecurringGrowth(golden,recurringGrowthStats(source));
+        const pending=pendingWinnersBread(source);
+        if(winnersBreadRound(source)===state.round)addWinnersBread(golden,pending.attack,pending.health,state.round);
+      }
       refreshDynamicMinionDescription(golden);
       const writebackTargets =
         combatContext?.retentionWritebackTargets[player.id];
@@ -14801,6 +14809,7 @@ function buyTavernSpell(
     }
   }
   if(paidMinionResource)minionTracker?.paidSpells.set(spell.instanceId,paidMinionResource);
+  if(spell.definitionId===S15_WINNERS_BREAD_ID)aiWinnersBreadObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,spellId:spell.instanceId,currency,cost});
   if(observed)tracker?.purchases.set(spell.instanceId,observed);
   if (!player.isHuman) flushPendingArtisanDiscoveries(state, player);
   return true;
@@ -16162,6 +16171,8 @@ function applyMagneticSourceToHost(
   elementalGrantBonus: { attack: number; health: number },
 ): void {
   addRecurringGrowth(target,recurringGrowthStats(source));
+  const bread=pendingWinnersBread(source);
+  addWinnersBread(target,bread.attack,bread.health,winnersBreadRound(source));
   const attackGain = source.attack + elementalGrantBonus.attack;
   const healthGain = source.health + elementalGrantBonus.health;
   target.attack += attackGain;
@@ -19146,6 +19157,12 @@ function naturalBlessingMatches(target:BoardMinionInstance,minion:BoardMinionIns
     : targetTribes.some(tribe=>minionHasTribe(minion,tribe));
 }
 
+/** Actual Winner's Bread receipts, scoped to an independent offline game. */
+export type AiWinnersBreadReceipt =
+  | {kind:"purchase";seat:PlayerId;round:number;spellId:string;currency:"gold"|"health";cost:number}
+  | {kind:"cast";seat:PlayerId;round:number;spellId:string;targetId:string;zone:"board"|"shop";attackDelta:number;healthDelta:number;pendingAttackDelta:number;pendingHealthDelta:number;bonusAttack:number;bonusHealth:number}
+  | {kind:"settle";seat:PlayerId;round:number;targetId:string;zone:"board"|"shop"|"hand";result:BattleResult|"absent";eligible:boolean;attack:number;health:number;attackDelta:number;healthDelta:number};
+const aiWinnersBreadObservers=new WeakMap<GameState,(r:AiWinnersBreadReceipt)=>void>();
 function addSquirkyStatBonus(bonus:CombatStatBuff,extra:number):CombatStatBuff {
   return extra?{attack:bonus.attack+extra,health:bonus.health+extra}:bonus;
 }
@@ -19195,6 +19212,21 @@ function applyTavernSpellEffect(
       }
       break;
     }
+    case "winnersBread":
+      if(target){
+        const observer=aiWinnersBreadObservers.get(state);
+        const before=observer?{attack:target.attack,health:target.health,...{pending:pendingWinnersBread(target)}}:undefined;
+        spellBuff(player,[target],2,3,1,bonusAtCast);
+        addWinnersBread(target,4+bonusAtCast.attack,6+bonusAtCast.health,state.round);
+        if(observer&&before){
+          const after=pendingWinnersBread(target);
+          observer({kind:"cast",seat:player.id,round:state.round,spellId:spell.instanceId,targetId:target.instanceId,
+            zone:player.board.includes(target)?"board":"shop",attackDelta:target.attack-before.attack,healthDelta:target.health-before.health,
+            pendingAttackDelta:after.attack-before.pending.attack,pendingHealthDelta:after.health-before.pending.health,
+            bonusAttack:bonusAtCast.attack,bonusHealth:bonusAtCast.health});
+        }
+      }
+      break;
     case "echoingRoar":
       if(target)addRecurringGrowth(target,{attack:3+bonusAtCast.attack,health:3+bonusAtCast.health});
       break;
@@ -24817,7 +24849,7 @@ function resolvePendingInteraction(
 function missionDirectTavernAttack(effect: TavernSpellEffect): number {
   switch(effect) {
     case "pointyArrow": case "repairJob": return 4;
-    case "tavernDishBanana": case "frostlampKindling": return 2;
+    case "tavernDishBanana": case "frostlampKindling": case "winnersBread": return 2;
     case "seafoodStew": return 1;
     case "invocationEarth": return 3;
     case "invocationWater": return 6;
@@ -25129,6 +25161,7 @@ function tavernConversionPrintedFloor(player:PlayerState,effect:TavernSpellEffec
     case "pointyArrow":return 4;
     case "tavernDishBanana":case "frostlampKindling":return 4;
     case "repairJob":return 12;
+    case "winnersBread":return 5;
     case "seafoodStew":return 2*(1+countS15DistinctBonusKeywords(player.board));
     case "invocationEarth":return 6;
     case "invocationWater":return 12;
@@ -25384,7 +25417,8 @@ function playBestAiTavernSpell(
           : undefined;
       const ritualTarget=definition.effect==="unholyRitual"?[...targets].sort((a,b)=>
         Number(b.taunt)-Number(a.taunt)||a.health-b.health||a.attack-b.attack||a.instanceId.localeCompare(b.instanceId))[0]:undefined;
-      const repairTarget=(definition.effect==="repairJob"||definition.effect==="seafoodStew")&&player.board.length>0?bestMinionByScore(player,player.board):undefined;
+      const repairTarget=(definition.effect==="repairJob"||definition.effect==="seafoodStew"||definition.effect==="winnersBread")&&player.board.length>0?bestMinionByScore(player,player.board):undefined;
+      if(definition.effect==="winnersBread"&&!repairTarget)continue;
       const invocation=definition.effect==="invocationEarth"||definition.effect==="invocationWater"||definition.effect==="invocationFire"||definition.effect==="invocationAir";
       // Only the new spells: avoid spending a held stat spell on an unowned
       // shop offer. Water gets a genuine extra keyword on a current ally.
@@ -26473,6 +26507,12 @@ function baseTavernSpellAiScore(
   if(spell.definitionId===S15_PERFECT_VISION_ID)return bestNewPerfectVisionTarget(player,spell.squirkyStatBonus??0)?10:0;
   if(spell.definitionId===S15_NATURAL_BLESSING_ID)return targetCount>0?8:0;
   switch (effect) {
+    case "winnersBread": {
+      // Value only the certain immediate buff. The delayed buff requires a
+      // real win; do not inspect hidden opponent boards or assume victory.
+      const b=recruitTavernSpellBuffBonus(player);
+      return boardSize>0?5+b.attack+b.health:0;
+    }
     case "echoingRoar": {
       const b=recruitTavernSpellBuffBonus(player);
       return targetCount>0?6+b.attack+b.health:0;
@@ -43865,6 +43905,27 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
     player.tavernMinionAttackBonusThisTurn = 0;
     player.tavernMinionHealthBonusThisTurn = 0;
   }
+  // The previous combat has settled; apply a conditional spell exactly once
+  // before any new-turn gifts, shop refresh, or deferred triple. Ghost B is
+  // never a real participant, even if its ID appears in another pairing.
+  if(hasV161Rules(state.contentVersion))for(const player of state.players){
+    const battle=state.lastRoundBattles.find(b=>b.round===state.round-1&&
+      (b.playerAId===player.id||(!b.isGhost&&b.playerBId===player.id)));
+    for(const card of ownedMinionCards(player)){
+      const grantRound=winnersBreadRound(card);
+      const pending=takeWinnersBread(card);
+      if(!pending.attack&&!pending.health)continue;
+      const eligible=player.alive&&grantRound===state.round-1&&battle?.winnerId===player.id;
+      const beforeAttack=card.attack,beforeHealth=card.health;
+      if(eligible)buffMinions([card],pending.attack,pending.health,[...player.board,...player.shop],player);
+      aiWinnersBreadObservers.get(state)?.({
+        kind:"settle",seat:player.id,round:state.round,targetId:card.instanceId,
+        zone:player.board.includes(card)?"board":player.shop.includes(card)?"shop":"hand",
+        result:battle?resultForPlayer(battle.winnerId,player.id):"absent",eligible,
+        attack:pending.attack,health:pending.health,attackDelta:card.attack-beforeAttack,healthDelta:card.health-beforeHealth,
+      });
+    }
+  }
   state.deferredTriplePlayerIds = [];
   for (const player of alivePlayers) {
     resolveTriples(state, player);
@@ -44797,6 +44858,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   assertHeadlessInvariant(next, "output");
   return next;
 }
+export function advanceHeadlessGameWithWinnersBreadDiagnostics(state:GameState,observe:(r:AiWinnersBreadReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);aiWinnersBreadObservers.set(next,observe);
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
+  finally{aiWinnersBreadObservers.delete(next);}
+}
+
 /** One physical-seat opt-in, offline only. No override state is persisted. */
 export function advanceHeadlessGameWithDiscoverRouteDevelopment(
   state:GameState,seat:PlayerId,enabled:boolean,observe:(row:AiDiscoverRouteDevelopmentRow)=>void,

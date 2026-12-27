@@ -1,4 +1,6 @@
 import {hasV158Rules,S15_MANGLED_BANDIT_ID} from "./s15-rotation-v158.ts";
+import {hasV161Rules,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
+import {WINNERS_BREAD_ATTACK_COUNTER,WINNERS_BREAD_HEALTH_COUNTER,WINNERS_BREAD_ROUND_COUNTER} from "./winners-bread.ts";
 import {hasV157Rules,squirkyCanImproveSpell,S15_SQUIRKY_ID} from "./s15-rotation-v157.ts";
 import { hasV156Rules } from "./s15-rotation-v156.ts";
 import { hasV152Rules, S15_PATRON_GATHERER_ID } from "./s15-rotation-v152.ts";
@@ -2751,20 +2753,21 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   // observation wire kind, but the source is not a taught-spell minion.
   const pending=value.pendingInteraction;
   const validSquirkyBonus=(n:unknown):boolean=>typeof n==="number"&&Number.isSafeInteger(n)&&n>0&&n%3===0;
-  const invalidSquirkyCard=(card:unknown,hand:boolean):boolean=> {
+  const invalidVersionedSpellCard=(card:unknown,hand:boolean):boolean=> {
     if(!isRecord(card))return false;
+    if(card.definitionId===S15_WINNERS_BREAD_ID&&!hasV161Rules(value.contentVersion))return true;
     if(card.squirkyStatBonus!==undefined){
       if(!hand||!hasV157Rules(value.contentVersion)||card.kind!=="tavernSpell"||
         typeof card.definitionId!=="string"||!validSquirkyBonus(card.squirkyStatBonus))return true;
       try { if(!squirkyCanImproveSpell(getTavernSpellDefinition(card.definitionId)))return true; }catch{return true;}
     }
-    return Array.isArray(card.attachments)&&card.attachments.some(c=>invalidSquirkyCard(c,false));
+    return Array.isArray(card.attachments)&&card.attachments.some(c=>invalidVersionedSpellCard(c,false));
   };
   if(Array.isArray(value.players)&&value.players.some(player=>isRecord(player)&&(
-    invalidSquirkyCard(player.spellShop,false)||["shop","additionalSpellShop","board","hand","ghostHand"].some(field=>
-      Array.isArray(player[field])&&player[field].some(card=>invalidSquirkyCard(card,field==="hand"))))))return false;
+    invalidVersionedSpellCard(player.spellShop,false)||["shop","additionalSpellShop","board","hand","ghostHand"].some(field=>
+      Array.isArray(player[field])&&player[field].some(card=>invalidVersionedSpellCard(card,field==="hand"))))))return false;
   if(isRecord(pending)){
-    if(Array.isArray(pending.options)&&pending.options.some(c=>invalidSquirkyCard(c,false)))return false;
+    if(Array.isArray(pending.options)&&pending.options.some(c=>invalidVersionedSpellCard(c,false)))return false;
     if(pending.squirkyStatBonus!==undefined&&(!hasV157Rules(value.contentVersion)||pending.kind!=="tavernSpellChoice"||
       pending.definitionId!=="tavern-spell-time-management"||!validSquirkyBonus(pending.squirkyStatBonus)))return false;
   }
@@ -2893,6 +2896,11 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
        !Number.isSafeInteger(card.effectCounters[S15_ACTIVATION_USED_ROUND_COUNTER])||
        Number(card.effectCounters[S15_ACTIVATION_USED_ROUND_COUNTER])<1||
        Number(card.effectCounters[S15_ACTIVATION_USED_ROUND_COUNTER])>Number(value.round))) ||
+    (isRecord(card.effectCounters) &&
+      (card.effectCounters[WINNERS_BREAD_ATTACK_COUNTER]!==undefined||card.effectCounters[WINNERS_BREAD_HEALTH_COUNTER]!==undefined||card.effectCounters[WINNERS_BREAD_ROUND_COUNTER]!==undefined)&&
+      (!hasV161Rules(value.contentVersion)||card.kind!=="minion"||
+       ![card.effectCounters[WINNERS_BREAD_ATTACK_COUNTER],card.effectCounters[WINNERS_BREAD_HEALTH_COUNTER],card.effectCounters[WINNERS_BREAD_ROUND_COUNTER]].every(v=>typeof v==="number"&&Number.isSafeInteger(v)&&v>0)||
+       Number(card.effectCounters[WINNERS_BREAD_ROUND_COUNTER])>Number(value.round))) ||
     (isRecord(card.effectCounters) &&
       (card.effectCounters[RECURRING_GROWTH_ATTACK_COUNTER] !== undefined || card.effectCounters[RECURRING_GROWTH_HEALTH_COUNTER] !== undefined) &&
       ((value.contentVersion !== S15_V133_ROSTER_VERSION && (value.contentVersion !== S15_V134_ROSTER_VERSION && (value.contentVersion !== S15_V135_ROSTER_VERSION && (value.contentVersion !== S15_V136_ROSTER_VERSION && (value.contentVersion !== S15_V137_ROSTER_VERSION && (value.contentVersion !== S15_V138_ROSTER_VERSION && (value.contentVersion !== S15_V139_ROSTER_VERSION && (value.contentVersion !== S15_V140_ROSTER_VERSION && (value.contentVersion !== S15_V141_ROSTER_VERSION && (value.contentVersion !== S15_V142_ROSTER_VERSION && !hasV143Rules(value.contentVersion))))))))))) || card.kind !== "minion" ||

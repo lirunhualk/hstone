@@ -3075,6 +3075,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103040032,
       retirementReason: "frozen-native-destroy-buy-play-same-offer-bundle-diagnostic",
     }),
+    Object.freeze({
+      id: "frostlamp-v161-103050001-winners-bread-smoke-consumed",
+      disposition: "consumed",
+      startSeed: 103050001,
+      endSeed: 103050032,
+      retirementReason: "frozen-native-winners-bread-physical-cast-and-battle-result-settlement-smoke",
+    }),
+    Object.freeze({
+      id: "frostlamp-v160-103051001-winners-bread-legacy-parity-consumed",
+      disposition: "consumed",
+      startSeed: 103051001,
+      endSeed: 103051008,
+      retirementReason: "frozen-legacy-v160-whole-state-compatibility-parity",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

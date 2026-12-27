@@ -63,7 +63,7 @@ else if(a[0]==="--verify"){
   const games=raw.toString().trim().split("\n").map(l=>JSON.parse(l) as Game);check(digest(summarize(games))===digest(r.summary),"summary");console.log("verified without rerun");
 }else{
   check(a.length===4,"protocol journal archive result");
-  const protocol=JSON.parse(readFileSync(a[0],"utf8"));check(LIVE_ROSTER_VERSION===P.rosterVersion&&digest(protocol.protocol)===digest(P)&&digest(protocol.files)===digest(files())&&digest(protocol.pool)===digest(aiLateGamePoolIdentity("frostlamp",P.rosterVersion)),"frozen drift");
+  const protocol=JSON.parse(readFileSync(a[0],"utf8"));check(String(LIVE_ROSTER_VERSION)===P.rosterVersion&&digest(protocol.protocol)===digest(P)&&digest(protocol.files)===digest(files())&&digest(protocol.pool)===digest(aiLateGamePoolIdentity("frostlamp",P.rosterVersion)),"frozen drift");
   assertAiBenchmarkSeedAccess({startSeed:P.startSeed,seeds:P.seeds});writeFileSync(a[1],"",{flag:"wx"});const games:Game[]=[];
   for(let seed=P.startSeed;seed<P.startSeed+P.seeds;seed++){
     let state=createAiLateGameBenchmarkGame("frostlamp",seed,P.rosterVersion),phases=0,formalTurns=0,lateTurns=0;

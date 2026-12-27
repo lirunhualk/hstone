@@ -1734,6 +1734,7 @@ export interface SpellcraftSpellInstance {
 }
 
 export type TavernSpellEffect =
+  | "winnersBread"
   | "echoingRoar"
   | "dragonstorm"
   | "discoverTierOne"

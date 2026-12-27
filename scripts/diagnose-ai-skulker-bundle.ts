@@ -69,7 +69,7 @@ else if(a[0]==="--verify"){
   const games=raw.toString().trim().split("\n").map(l=>JSON.parse(l) as Game);check(digest(summarize(games))===digest(r.summary),"summary");console.log("verified without rerun");
 }else{
   check(a.length===4,"protocol journal archive result");
-  const proto=JSON.parse(readFileSync(a[0],"utf8"));check(LIVE_ROSTER_VERSION===P.rosterVersion&&digest(proto.protocol)===digest(P)&&digest(proto.files)===digest(files())&&digest(proto.pool)===digest(aiLateGamePoolIdentity("frostlamp",P.rosterVersion)),"frozen drift");
+  const proto=JSON.parse(readFileSync(a[0],"utf8"));check(String(LIVE_ROSTER_VERSION)===P.rosterVersion&&digest(proto.protocol)===digest(P)&&digest(proto.files)===digest(files())&&digest(proto.pool)===digest(aiLateGamePoolIdentity("frostlamp",P.rosterVersion)),"frozen drift");
   assertAiBenchmarkSeedAccess({startSeed:P.startSeed,seeds:P.seeds});
   writeFileSync(a[1],"",{flag:"wx"});const games:Game[]=[];
   for(let seed=P.startSeed;seed<P.startSeed+P.seeds;seed++){

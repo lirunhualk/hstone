@@ -1,0 +1,41 @@
+{
+  "protocol": "s15-v161-winners-bread-smoke-v1",
+  "baselineCommit": "13b1bd08c9ab97fe9de63b03a0e87632a2d765d8",
+  "range": {
+    "startSeed": 103050001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103051001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "poolHash": "b525e79a26891a61d8c0fd1c665dd8652d0d8e97461442c7518c600fb851c4f3",
+  "baselinePoolHash": "1d382d08c7efe916415339ea4ca7e571a85332bd73682299a3e2f646798ed6e1",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "f4d04b01a55ccb05c7bb4c2dbf044fbf299910922647c990ae0d1dad80ba9561",
+    "lib/game/engine.ts": "d3317b734e517757a7129aa96b26780b77b7a0a787233f71c035de3a73d51fa8",
+    "lib/game/tavern-spells.ts": "a103fb6ac31e591b80adebf79ada8ba0d81c6c0950d077d793b2fc057fa78586",
+    "lib/game/types.ts": "21b30a6ade25a53f7e9182183969c325e4268609dd12fab80b5978e39b2a4068",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/save.ts": "94953569b12053b69716ad70a638ea2a6eb30ffe0491a6fa98ac388c6de63806",
+    "lib/game/s15-rotation-v157.ts": "b6ca0b62fab9925b2097e3c8b8bcb04e4cc0676a0417747c44c787f2ea4fa1ab",
+    "lib/game/s15-rotation-v160.ts": "503564f70a88f745f9d1ff69bb7da80abde8fbe84001b65b7510b265e8b76184",
+    "lib/game/s15-rotation-v161.ts": "270b31f9013b0436eeb6f779b8962f34456a34bc367dae3770411bdc388c40a3",
+    "lib/game/winners-bread.ts": "eca455d7cf51b9074f38eed97b45f6f245a30ccdb809b0c236075390c13f26b2",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/smoke-s15-v161.ts": "69f56fff09946cfe03a78e9c7d12157193b1419e74ef56a443704f13c44508fd"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "50607719a0e45f0ffaa4f09370f2b63b1ebe2c41710a39f501d9577e02343d6a",
+    "lib/game/engine.ts": "83246faf64a9ad7ea2a8204dc30c3e995c4c0b968a9666dd19b5db0fcbe15c05",
+    "lib/game/tavern-spells.ts": "3e1e1ded61e54d7e86d88ced47b412acba20025fb123f2c1da59e241e3903e63",
+    "lib/game/types.ts": "b51e9725bdf4473e6d3ce084247e2bad4aa22adf9ad3cd333821f364edf92cec",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/save.ts": "d052c68b96ad577c7c6c5c03251c9d27210f6e5e991107262e63ec6344e2a679",
+    "lib/game/s15-rotation-v157.ts": "aa8126da9df39ce422d40df0e1dd76145952951413925fceeb67698211e7183b",
+    "lib/game/s15-rotation-v160.ts": "c3bed3f3c9548805e2441b6fe1addae574d8ea2170dc200468c4583a0d1755e5",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  },
+  "gate": "32 natural independent games, exact observed/native full-state parity at each phase; all actual receipt phases save-normalize. Immediate and deferred amounts checked, expiry on non-win. Exclude player-0 from exposure gate; at least one actual paid physical cast, win reward, and non-win expiry. 8 independent v160 old games exact phase/hash parity against deployment. Any failure consumes entire frozen range; no strength comparison or promotion."
+}

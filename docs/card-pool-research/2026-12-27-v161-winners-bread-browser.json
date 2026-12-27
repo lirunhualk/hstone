@@ -1,0 +1,128 @@
+[
+  {
+    "zone": "board",
+    "viewport": [
+      1368,
+      912
+    ],
+    "touch": false,
+    "initial": [
+      2,
+      3
+    ],
+    "winStart": [
+      4,
+      6
+    ],
+    "legalTargets": 2,
+    "pendingAndSettledReload": true,
+    "fullPlayerParity": true,
+    "continueInput": "pointer",
+    "pageErrors": []
+  },
+  {
+    "zone": "board",
+    "viewport": [
+      1024,
+      768
+    ],
+    "touch": false,
+    "initial": [
+      2,
+      3
+    ],
+    "winStart": [
+      4,
+      6
+    ],
+    "legalTargets": 2,
+    "pendingAndSettledReload": true,
+    "fullPlayerParity": true,
+    "continueInput": "keyboard",
+    "pageErrors": []
+  },
+  {
+    "zone": "board",
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "initial": [
+      2,
+      3
+    ],
+    "winStart": [
+      4,
+      6
+    ],
+    "legalTargets": 2,
+    "pendingAndSettledReload": true,
+    "fullPlayerParity": true,
+    "continueInput": "pointer",
+    "pageErrors": []
+  },
+  {
+    "zone": "shop",
+    "viewport": [
+      1368,
+      912
+    ],
+    "touch": false,
+    "initial": [
+      2,
+      3
+    ],
+    "winStart": [
+      4,
+      6
+    ],
+    "legalTargets": 2,
+    "pendingAndSettledReload": true,
+    "fullPlayerParity": true,
+    "continueInput": "pointer",
+    "pageErrors": []
+  },
+  {
+    "zone": "shop",
+    "viewport": [
+      1024,
+      768
+    ],
+    "touch": false,
+    "initial": [
+      2,
+      3
+    ],
+    "winStart": [
+      4,
+      6
+    ],
+    "legalTargets": 2,
+    "pendingAndSettledReload": true,
+    "fullPlayerParity": true,
+    "continueInput": "keyboard",
+    "pageErrors": []
+  },
+  {
+    "zone": "shop",
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "initial": [
+      2,
+      3
+    ],
+    "winStart": [
+      4,
+      6
+    ],
+    "legalTargets": 2,
+    "pendingAndSettledReload": true,
+    "fullPlayerParity": true,
+    "continueInput": "pointer",
+    "pageErrors": []
+  }
+]

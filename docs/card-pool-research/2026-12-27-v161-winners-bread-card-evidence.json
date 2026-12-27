@@ -1,0 +1,143 @@
+{
+  "clientBuild": 260747,
+  "sources": {
+    "enUS": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+    "zhCN": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+    "xml": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "officialPrint": "https://us.forums.blizzard.com/en/hearthstone/t/battlegrounds-season-14-spell-updates/163891",
+    "officialTavernTargetFix": "https://hearthstone.blizzard.com/en-us/news/24293283/364-patch-notes",
+    "currentPatch": "https://hearthstone.blizzard.com/en-us/news/24323167"
+  },
+  "sha256": {
+    "enUS": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "zhCN": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "xml": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc"
+  },
+  "frozenClientPrints": {
+    "enUS": [
+      {
+        "cardClass": "NEUTRAL",
+        "cost": 2,
+        "dbfId": 133369,
+        "id": "BG36_883",
+        "isBattlegroundsPoolSpell": true,
+        "name": "Winner's Bread",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "targetingArrowText": "Give +{0}/+{1}.",
+        "techLevel": 2,
+        "text": "[x]Give a minion +2/+3.\nIf you win your next combat,\ngive it another +4/+6 at\nthe start of your next turn.",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "dbfId": 133370,
+        "id": "BG36_883e",
+        "name": "Bringing it Home",
+        "set": "BATTLEGROUNDS",
+        "text": "Will gain +0/+0 if you win next combat.",
+        "type": "ENCHANTMENT"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "dbfId": 134156,
+        "id": "BG36_883e2",
+        "name": "Easy Win",
+        "set": "BATTLEGROUNDS",
+        "text": "+0/+0.",
+        "type": "ENCHANTMENT"
+      }
+    ],
+    "zhCN": [
+      {
+        "cardClass": "NEUTRAL",
+        "cost": 2,
+        "dbfId": 133369,
+        "id": "BG36_883",
+        "isBattlegroundsPoolSpell": true,
+        "name": "赢家的面包",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "targetingArrowText": "获得+{0}/+{1}。",
+        "techLevel": 2,
+        "text": "使一个随从获得+2/+3。如果你赢得了下一场战斗，在你的下个回合开始时再使其获得+4/+6。",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "dbfId": 133370,
+        "id": "BG36_883e",
+        "name": "赢回家中",
+        "set": "BATTLEGROUNDS",
+        "text": "如果你赢得了下一场战斗，获得+0/+0。",
+        "type": "ENCHANTMENT"
+      },
+      {
+        "cardClass": "NEUTRAL",
+        "dbfId": 134156,
+        "id": "BG36_883e2",
+        "name": "轻松取胜",
+        "set": "BATTLEGROUNDS",
+        "text": "+0/+0。",
+        "type": "ENCHANTMENT"
+      }
+    ]
+  },
+  "frozenClientXmlTags": {
+    "BG36_883": {
+      "dbfId": "133369",
+      "tags": {
+        "2": "2",
+        "3": "3",
+        "48": "2",
+        "183": "1453",
+        "199": "12",
+        "202": "42",
+        "1440": "2",
+        "1635": "9",
+        "1724": "1",
+        "2889": "4",
+        "2919": "6",
+        "3081": "1",
+        "4254": "1",
+        "4290": "1"
+      },
+      "text": {
+        "enUS": "[x]Give a minion +{0}/+{1}.\nIf you win your next combat,\ngive it another +{2}/+{3} at\nthe start of your next turn.",
+        "zhCN": "使一个随从获得+{0}/+{1}。如果你赢得了下一场战斗，在你的下个回合开始时再使其获得+{2}/+{3}。"
+      }
+    },
+    "BG36_883e": {
+      "dbfId": "133370",
+      "tags": {
+        "183": "1453",
+        "199": "12",
+        "202": "6"
+      },
+      "text": {
+        "enUS": "Will gain +{0}/+{1} if you win next combat.",
+        "zhCN": "如果你赢得了下一场战斗，获得+{0}/+{1}。"
+      }
+    },
+    "BG36_883e2": {
+      "dbfId": "134156",
+      "tags": {
+        "183": "1453",
+        "199": "12",
+        "202": "6"
+      },
+      "text": {
+        "enUS": "+{0}/+{1}.",
+        "zhCN": "+{0}/+{1}。"
+      }
+    }
+  },
+  "art": {
+    "url": "https://art.hearthstonejson.com/v1/512x/BG36_883.webp",
+    "httpStatus": 200,
+    "mimeType": "image/webp",
+    "bytes": 30050,
+    "sha256": "0a931f0c9db767c2146ebefb0bc24dbb859b53824fadfaf0b1081915eba4532e"
+  },
+  "limits": "Fixed client build flags ordinary Tavern selection and confirms two printed stat amounts and pending enchantment; official 36.4 notes confirm Tavern target reward. Runtime spell-power/enchantment-copy behavior uses existing local generic stat-pulse and physical-enchantment contracts; no official combat replay or exact dynamic server implementation is claimed."
+}

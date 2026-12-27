@@ -1,0 +1,41 @@
+import assert from "node:assert/strict";
+import {createGame,gameReducer,getLegalTavernSpellTargetIds} from "../lib/game/engine.ts";
+import {normalizePersistedGameState} from "../lib/game/save.ts";
+import {ACTIVE_GAME_SAVE_KEY} from "../lib/game/client-save-storage.ts";
+import {S15_V161_ROSTER_VERSION,S15_WINNERS_BREAD_ID} from "../lib/game/s15-rotation-v161.ts";
+const targetZone=process.argv.includes("--shop")?"shop":"board";
+let state=createGame(123,undefined,"frostlamp-v2",S15_V161_ROSTER_VERSION);
+state.lobbySystemsEnabled=false;state.systemEventId=null;
+function refresh(minions,spells){
+ const p=state.players[0];p.heroPowerId=null;p.trinketIds=[];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.gold=30;p.tavernTier=6;
+ for(const k of Object.keys(state.pool))state.pool[k]=0;
+ for(const k of Object.keys(state.spellPool))state.spellPool[k]=0;
+ if(minions)state.pool.BG_LOE_077=minions;
+ if(spells)state.spellPool[S15_WINNERS_BREAD_ID]=spells;
+ state=gameReducer(state,{type:"REFRESH_SHOP"});
+}
+refresh(1,1);
+state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+let source=state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId==="BG_LOE_077");
+assert.ok(source);
+state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:source.instanceId});
+state=gameReducer(state,{type:"BUY_TAVERN_SPELL",spellInstanceId:state.players[0].spellShop.instanceId});
+refresh(1,0);
+const p=state.players[0],enemy=state.players[1],unit=p.board[0],offer=p.shop[0];
+assert.ok(offer);
+state.round=8;
+p.gold=0;p.health=40;p.armor=0;unit.attack=100;unit.health=100;
+enemy.board=[{...structuredClone(unit),instanceId:"bread-browser-enemy",poolCopies:0,attack:1,health:1}];
+enemy.heroPowerId=null;enemy.trinketIds=[];enemy.health=40;enemy.armor=0;enemy.gold=0;enemy.shop=[];enemy.hand=[];enemy.spellShop=null;enemy.additionalSpellShop=[];
+for(const loser of state.players.slice(2)){loser.alive=false;loser.health=0;loser.gold=0;loser.shop=[];loser.board=[];loser.hand=[];}
+if(targetZone==="shop")state=gameReducer(state,{type:"TOGGLE_FREEZE"});
+state=normalizePersistedGameState(JSON.parse(JSON.stringify(state)));assert.ok(state);
+const spell=state.players[0].hand.find(c=>c.definitionId===S15_WINNERS_BREAD_ID),target=targetZone==="shop"?offer:unit;
+assert.ok(spell);
+const ids=getLegalTavernSpellTargetIds(state,p.id,spell);
+assert.deepEqual(new Set(ids),new Set([unit.instanceId,offer.instanceId]));
+const cast=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target.instanceId});
+const combat=gameReducer(cast,{type:"END_TURN"});assert.equal(combat.lastBattle?.resultForHuman,"win");
+const next=gameReducer(combat,{type:"CONTINUE"});assert.ok(next.players[0][targetZone].some(c=>c.instanceId===target.instanceId));
+const restored=normalizePersistedGameState(JSON.parse(JSON.stringify(next)));assert.ok(restored);
+console.log(JSON.stringify({key:ACTIVE_GAME_SAVE_KEY,game:state,source:spell.instanceId,target:target.instanceId,zone:targetZone,legal:ids,afterCast:cast.players[0],afterNext:next.players[0],afterReload:restored.players[0]}));

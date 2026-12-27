@@ -1,0 +1,283 @@
+{
+  "protocol": "s15-v161-winners-bread-smoke-v1",
+  "range": {
+    "startSeed": 103050001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103051001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v161",
+    "poolHash": "b525e79a26891a61d8c0fd1c665dd8652d0d8e97461442c7518c600fb851c4f3",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v160",
+    "poolHash": "1d382d08c7efe916415339ea4ca7e571a85332bd73682299a3e2f646798ed6e1",
+    "initialHealth": 40
+  },
+  "completed": 32,
+  "phases": 1152,
+  "verifiedSaves": 182,
+  "purchases": 94,
+  "casts": 94,
+  "paidCasts": 94,
+  "settlements": 91,
+  "winningSettlements": 45,
+  "expiredSettlements": 46,
+  "lateCasts": 44,
+  "lateWins": 23,
+  "profiles": [
+    "balanced",
+    "deathrattle",
+    "economy",
+    "magnetic",
+    "powerLevel",
+    "tempo",
+    "triple"
+  ],
+  "games": [
+    {
+      "seed": 103050001,
+      "steps": 32,
+      "sha256": "f0327431be34308ed1604d61bf18ef96fa92420afe9b6deb632ea1feeddbc997",
+      "receiptCount": 6
+    },
+    {
+      "seed": 103050002,
+      "steps": 34,
+      "sha256": "01b24c1b1afb133d24ac563624c97b85d8e21a2113fdf67071f979dd4fab4734",
+      "receiptCount": 11
+    },
+    {
+      "seed": 103050003,
+      "steps": 30,
+      "sha256": "1c940197fc05890cdecaa6ac3d6e6d8c0586f81eb8b0937b5349996f0ff72a64",
+      "receiptCount": 12
+    },
+    {
+      "seed": 103050004,
+      "steps": 34,
+      "sha256": "e0ffd65ad738d845ba03dd4ab45c42aaa0b1e87ff72a1c160644ab747d6b7ad8",
+      "receiptCount": 15
+    },
+    {
+      "seed": 103050005,
+      "steps": 36,
+      "sha256": "3793cef5ef2c8d400fd35da0d8e2b2eaf0bc8cc94e8583b7b8ef5077fed96387",
+      "receiptCount": 9
+    },
+    {
+      "seed": 103050006,
+      "steps": 34,
+      "sha256": "d395572fc02df1cf4fffe5e4489c6b7257e226976267e1e54fbc9089658a21e7",
+      "receiptCount": 11
+    },
+    {
+      "seed": 103050007,
+      "steps": 36,
+      "sha256": "c77b212d2de22f73c5532a1951e652577c4154ed180728d26c07bc6659d709e2",
+      "receiptCount": 3
+    },
+    {
+      "seed": 103050008,
+      "steps": 42,
+      "sha256": "e071909900826fb689407873a8e1defb389159d63c2c748a4021224289dc89ca",
+      "receiptCount": 9
+    },
+    {
+      "seed": 103050009,
+      "steps": 42,
+      "sha256": "c3d930a4189ba983b94fda2efff0ea2c96b6964ef28f65ed5a0549c9b2e6a984",
+      "receiptCount": 6
+    },
+    {
+      "seed": 103050010,
+      "steps": 36,
+      "sha256": "f2ad098f1f448dc204c90654607b4e05ce71b18a36cde677efed54476cdb8b15",
+      "receiptCount": 9
+    },
+    {
+      "seed": 103050011,
+      "steps": 32,
+      "sha256": "9862661981c2823927e5f02b5a4dd40e9c75fa57dface9cf3a94b7f4a43de326",
+      "receiptCount": 12
+    },
+    {
+      "seed": 103050012,
+      "steps": 34,
+      "sha256": "4bd4b3b60c64102688fa9b3ca110f63596c6b399077478397229260727baf2ea",
+      "receiptCount": 15
+    },
+    {
+      "seed": 103050013,
+      "steps": 36,
+      "sha256": "2aaea9e9e041fce69e0de7449df8842940f33a6532140b4d579af36710efd1c7",
+      "receiptCount": 6
+    },
+    {
+      "seed": 103050014,
+      "steps": 36,
+      "sha256": "274862908e059de93f90a81b023326b934e89731f7510b9a0e219d0d90c2faeb",
+      "receiptCount": 9
+    },
+    {
+      "seed": 103050015,
+      "steps": 34,
+      "sha256": "db4d36465279a0f150e857b49a0e736aa72221f3fbaa2a22b05bb14b732431af",
+      "receiptCount": 6
+    },
+    {
+      "seed": 103050016,
+      "steps": 36,
+      "sha256": "fbd326c6dc539e08cf2ced2f8e610f0951297946e39d9e565ca02616c72f3978",
+      "receiptCount": 6
+    },
+    {
+      "seed": 103050017,
+      "steps": 42,
+      "sha256": "d513c9ee5ff3ca542c4934f57fa2db888e458de5b3ccf955503df4de41e6c895",
+      "receiptCount": 14
+    },
+    {
+      "seed": 103050018,
+      "steps": 40,
+      "sha256": "3ef249fa82561d33f91cda590cbe9a17fb5c9c9551efd832fd045990db818604",
+      "receiptCount": 9
+    },
+    {
+      "seed": 103050019,
+      "steps": 32,
+      "sha256": "9add29d3a3032adc8f615acc8fe5cd75608859a01360e1b1ff63f15131d23b88",
+      "receiptCount": 15
+    },
+    {
+      "seed": 103050020,
+      "steps": 36,
+      "sha256": "f5101794bc110354c71d7a44b5668150c91d1e5501eec759af1ec9e5e140263a",
+      "receiptCount": 12
+    },
+    {
+      "seed": 103050021,
+      "steps": 34,
+      "sha256": "6a08c510c570303af9bfe4050db94c0bf8b365653092c0e4172a0d14c883698d",
+      "receiptCount": 9
+    },
+    {
+      "seed": 103050022,
+      "steps": 34,
+      "sha256": "a2be284d022979d10cf3deb2c95241f930518c82e318cd00eb9003321a14be98",
+      "receiptCount": 6
+    },
+    {
+      "seed": 103050023,
+      "steps": 46,
+      "sha256": "fb1fcae063bbe2d19d51cb4b35711c8904b08b0afdb535cab9cbb02f7b423518",
+      "receiptCount": 9
+    },
+    {
+      "seed": 103050024,
+      "steps": 32,
+      "sha256": "84a807def8f16865078615e8d26fd74af98a36c0af2dadf0cc813989c741e99e",
+      "receiptCount": 6
+    },
+    {
+      "seed": 103050025,
+      "steps": 42,
+      "sha256": "961a76077b0477229b1c0693b1770027c5aaf6bfabe5c6d9a729b72a7ac8bacf",
+      "receiptCount": 15
+    },
+    {
+      "seed": 103050026,
+      "steps": 42,
+      "sha256": "63c7ae3765fe6164f528ffaa1078735a94ca37f0cbf88fe076c33a33d8656d22",
+      "receiptCount": 3
+    },
+    {
+      "seed": 103050027,
+      "steps": 34,
+      "sha256": "c3ae536d877e00bf0a08018a5ea27fd44073c72efebcebf5244b159358cc6f03",
+      "receiptCount": 12
+    },
+    {
+      "seed": 103050028,
+      "steps": 38,
+      "sha256": "d54566f6f1e7afda15f19dd99d364f78db4f1a2ce8bc6dd703bd4d01452ec075",
+      "receiptCount": 3
+    },
+    {
+      "seed": 103050029,
+      "steps": 36,
+      "sha256": "0408b4ffab8d81174f9f423456f572feb4b6aa0bcb06e7dc7179bdb8d9c05e50",
+      "receiptCount": 9
+    },
+    {
+      "seed": 103050030,
+      "steps": 32,
+      "sha256": "45ad0a15b5d17420c6e75a334dcd47d5b5b752ec08df1e4f7fd0b27e8d4f6d22",
+      "receiptCount": 12
+    },
+    {
+      "seed": 103050031,
+      "steps": 32,
+      "sha256": "5b43dbaa573297c5d1354d6243ede924820c1fdeae355e685a08485b86292735",
+      "receiptCount": 9
+    },
+    {
+      "seed": 103050032,
+      "steps": 36,
+      "sha256": "00b183715b461d4110ff7faeaed3a5b8fa21a7f73b27c862fd3c2cf77aab6947",
+      "receiptCount": 18
+    }
+  ],
+  "compatibility": [
+    {
+      "seed": 103051001,
+      "steps": 32,
+      "sha256": "d24e87f7ddd5488ee38c3cffe7a31e1dcf339d57f36fcc0881e17f9230a809d0"
+    },
+    {
+      "seed": 103051002,
+      "steps": 46,
+      "sha256": "b85effe042f9d34c6f340cfc3bf3ffb98679c02975c4adb531d6f8043d56fa73"
+    },
+    {
+      "seed": 103051003,
+      "steps": 34,
+      "sha256": "3e00c73a7cb2cf54f3df61fa1dfc0fb932ade80548b4855c3cc51e0f1f98a7b5"
+    },
+    {
+      "seed": 103051004,
+      "steps": 36,
+      "sha256": "b8e7b825f322adee66c353d6b25adc71545d73a2dd7c0795e0ba1ce78fd53b35"
+    },
+    {
+      "seed": 103051005,
+      "steps": 46,
+      "sha256": "b85dd847b362a6ec876d15cc41a884abe468f4ec231ad0099841d3297041ad79"
+    },
+    {
+      "seed": 103051006,
+      "steps": 38,
+      "sha256": "785619e156d2152bbcbdabc28dbe817fb57707a5c6560b6d185feee0e72538d9"
+    },
+    {
+      "seed": 103051007,
+      "steps": 36,
+      "sha256": "ff79d64eac61895fffabd920740db1f6946f734516641acf68d009b5117e9b32"
+    },
+    {
+      "seed": 103051008,
+      "steps": 38,
+      "sha256": "034567380f5ccd4bcd68c9fbe1585e64eba1ef53dabd93602b0d86e5666f2354"
+    }
+  ],
+  "legacyExactPhases": 306,
+  "rawSha256": "e4d11875e0cc62122fae1029ac9b8fba6bb90b18676b305d245d9fabaa333bb8"
+}

@@ -1,3 +1,7 @@
+import {S15_V161_ROSTER_VERSION,S15_WINNERS_BREAD_ID} from "../lib/game/s15-rotation-v161.ts";
+import {pendingWinnersBread,WINNERS_BREAD_ATTACK_COUNTER,WINNERS_BREAD_HEALTH_COUNTER,WINNERS_BREAD_ROUND_COUNTER} from "../lib/game/winners-bread.ts";
+import {minionDetailRules as breadDetailRules} from "../lib/game/minion-presentation.ts";
+import {getLegalTavernSpellTargetIds as breadLegalTargets} from "../lib/game/engine.ts";
 import {S15_V160_ROSTER_VERSION,S15_V160_RETIRED_MINION_IDS} from "../lib/game/s15-rotation-v160.ts";
 import {advanceHeadlessGameWithCoinDiscardDiagnostics,type AiCoinDiscardSeatRound} from "../lib/game/engine.ts";
 import {S15_CORRUPTED_COIN_ID,S15_V159_ROSTER_VERSION} from "../lib/game/s15-rotation-v159.ts";
@@ -640,7 +644,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V160_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V161_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -11311,4 +11315,183 @@ test("Skulker bundle diagnostic buys and plays the same newly affordable physica
   assert.equal(b.final.gold,1);assert.ok(b.final.attackDelta>=50&&b.final.healthDelta>=50);
   assert.ok(row.afterActions.board.some(c=>c.instanceId===victim));
   assert.ok(!row.afterActions.board.some(c=>c.instanceId===offerId));
+});
+
+function breadFixture():GameState{
+  let s=createGame(123,undefined,FROSTLAMP_SEASON_ID,S15_V161_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,"BG_LOE_077");
+  const p=s.players[0],enemy=s.players[1],source=p.board[0];
+  enemy.board=[{...structuredClone(source),instanceId:"bread-enemy",poolCopies:0}];
+  source.attack=100;source.health=100;
+  prepareTravelFight(s,1,1);
+  return s;
+}
+function breadCast(s:GameState,id:string):GameState{
+  const held=firstHeldSpell(s,S15_WINNERS_BREAD_ID);
+  return squirkyCast(s,held.instanceId,id);
+}
+function breadAfterFight(s:GameState,result:"win"|"tie"|"loss"):GameState{
+  const combat=gameReducer(s,{type:"END_TURN"});
+  assert.equal(combat.phase,"combat");assert.equal(combat.lastBattle?.resultForHuman,result);
+  return restoreSave(gameReducer(restoreSave(combat),{type:"CONTINUE"}));
+}
+test("v161 Winner's Bread alone enters both ordinary spell pools; old v160 remains isolated",()=>{
+  const def=getTavernSpellDefinition(S15_WINNERS_BREAD_ID);
+  assert.deepEqual([def.cardId,def.name,def.tier,def.cost,def.effect,def.target],["BG36_883","赢家的面包",2,2,"winnersBread","anyMinion"]);
+  assert.ok(squirkyCanImproveSpell(def));
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V160_ROSTER_VERSION),now=createGame(123,undefined,season,S15_V161_ROSTER_VERSION);
+    assert.deepEqual(old.pool,now.pool);assert.deepEqual(Object.keys(now.spellPool).filter(k=>!Object.hasOwn(old.spellPool,k)),[S15_WINNERS_BREAD_ID]);
+    assert.ok(now.spellPool[S15_WINNERS_BREAD_ID]>0);
+    restoreSave(old);restoreSave(now);
+    old.spellPool[S15_WINNERS_BREAD_ID]=0;assert.equal(normalizePersistedGameState(old),null);
+    delete now.spellPool[S15_WINNERS_BREAD_ID];assert.equal(normalizePersistedGameState(now),null);
+  }
+});
+test("v161 Winner's Bread two real casts stack, survive save, and pay only on next recruit win",()=>{
+  let s=breadFixture();
+  s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);
+  const p=s.players[0],target=p.board[0],id=target.instanceId,castCount=p.tavernSpellsCastThisTurn;
+  const first=firstHeldSpell(s,S15_WINNERS_BREAD_ID);
+  assert.ok(breadLegalTargets(s,p.id,first).includes(id));
+  assert.equal(breadCast(s,s.players[1].board[0].instanceId),s);
+  s=breadCast(s,id);s=breadCast(s,id);
+  assert.deepEqual([s.players[0].board[0].attack,s.players[0].board[0].health],[104,106]);
+  assert.equal(s.players[0].tavernSpellsCastThisTurn,castCount+2);
+  assert.deepEqual(pendingWinnersBread(s.players[0].board[0]),{attack:8,health:12});
+  assert.match(breadDetailRules(s.players[0].board[0]).description,/下回合开始时获得\+8\/\+12/);
+  s=restoreSave(s);
+  const combat=gameReducer(s,{type:"END_TURN"});
+  assert.equal(combat.lastBattle?.resultForHuman,"win");
+  assert.deepEqual([combat.players[0].board[0].attack,combat.players[0].board[0].health],[104,106]);
+  s=restoreSave(gameReducer(restoreSave(combat),{type:"CONTINUE"}));
+  assert.deepEqual([s.players[0].board[0].attack,s.players[0].board[0].health],[112,118]);
+  assert.deepEqual(pendingWinnersBread(s.players[0].board[0]),{attack:0,health:0});
+  assert.doesNotMatch(breadDetailRules(s.players[0].board[0]).description,/下回合开始时获得/);
+  s.players[1].board[0].attack=1;s.players[1].board[0].health=1; s.players[1].gold=0;
+  s=breadAfterFight(s,"win");
+  assert.deepEqual([s.players[0].board[0].attack,s.players[0].board[0].health],[112,118]);
+});
+test("v161 Winner's Bread does not pay on loss or tie, and never rolls the lost reward forward",()=>{
+  for(const result of ["loss","tie"] as const){
+    let s=breadFixture();s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);s=breadCast(s,s.players[0].board[0].instanceId);
+    const target=s.players[0].board[0],enemy=s.players[1].board[0];
+    if(result==="loss"){enemy.attack=200;enemy.health=200;}else{target.attack=target.health=10;enemy.attack=enemy.health=10;}
+    const stats=[target.attack,target.health];
+    s=breadAfterFight(s,result);assert.deepEqual([s.players[0].board[0].attack,s.players[0].board[0].health],stats);
+    assert.deepEqual(pendingWinnersBread(s.players[0].board[0]),{attack:0,health:0});
+  }
+});
+test("v161 Winner's Bread follows the actual frozen Tavern card, not its name or a new offer",()=>{
+  for(const frozen of [true,false]){
+    let s=breadFixture();s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);
+    s=refreshOnly(s,"BG_LOE_077",2,6);
+    const p=s.players[0],target=p.shop[0],untouched=p.shop[1],stats=[target.attack,target.health],other=[untouched.attack,untouched.health];
+    const targetId=target.instanceId,otherId=untouched.instanceId;
+    s=breadCast(s,targetId);assert.deepEqual(pendingWinnersBread(s.players[0].shop[0]),{attack:4,health:6});
+    if(frozen)s=gameReducer(s,{type:"TOGGLE_FREEZE"});
+    s=breadAfterFight(s,"win");
+    const card=s.players[0].shop.find(c=>c.instanceId===targetId);
+    if(frozen){
+      assert.ok(card);assert.deepEqual([card.attack,card.health],[stats[0]+6,stats[1]+9]);
+      const unbuffed=s.players[0].shop.find(c=>c.instanceId===otherId)!;assert.deepEqual([unbuffed.attack,unbuffed.health],other);
+    }else{assert.equal(card,undefined);}
+    assert.ok(s.players[0].shop.every(c=>pendingWinnersBread(c).attack===0));
+  }
+});
+test("v161 Winner's Bread pending enchantment follows purchased Tavern instance through true triple, once",()=>{
+  let s=breadFixture();s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);
+  s=refreshOnly(s,"BG_LOE_077",2,6);
+  const target=s.players[0].shop[0];
+  s=breadCast(s,target.instanceId);
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});
+  const held=s.players[0].hand.find(c=>c.instanceId===target.instanceId);assert.ok(held?.kind==="minion");
+  assert.deepEqual(pendingWinnersBread(held),{attack:4,health:6});
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});
+  const golden=s.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId==="BG_LOE_077"&&c.golden)!;
+  assert.ok(golden?.kind==="minion");assert.deepEqual(pendingWinnersBread(golden),{attack:4,health:6});
+  s=playMinion(s,"BG_LOE_077");
+  const before=s.players[0].board[0];assert.ok(before.golden);
+  s=breadAfterFight(s,"win");
+  assert.deepEqual([s.players[0].board[0].attack,s.players[0].board[0].health],[before.attack+4,before.health+6]);
+  assert.deepEqual(pendingWinnersBread(s.players[0].board[0]),{attack:0,health:0});
+});
+test("v161 Winner's Bread rejects legacy, incomplete, non-positive and noninteger pending spell markers",()=>{
+  let s=breadFixture();s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);s=breadCast(s,s.players[0].board[0].instanceId);
+  for(const value of [undefined,0,-1,1.5,"4"]){
+    const forged=structuredClone(s);
+    (forged.players[0].board[0].effectCounters as Record<string,unknown>)[WINNERS_BREAD_ATTACK_COUNTER]=value;
+    assert.equal(normalizePersistedGameState(forged),null);
+  }
+  const old=structuredClone(s);old.contentVersion=S15_V160_ROSTER_VERSION;delete old.spellPool[S15_WINNERS_BREAD_ID];
+  assert.equal(normalizePersistedGameState(old),null);
+  const missing=structuredClone(s);delete missing.players[0].board[0].effectCounters?.[WINNERS_BREAD_HEALTH_COUNTER];
+  assert.equal(normalizePersistedGameState(missing),null);
+});
+test("v161 Winner's Bread delayed stat pulse is fixed at actual cast, including held Squirky and spell bonus",()=>{
+  let s=eligibleRotationState(S15_SQUIRKY_ID,S15_V161_ROSTER_VERSION);
+  const p=s.players[0];p.heroPowerId=null;p.trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_SQUIRKY_ID);s=engineerAdd(s,"BG_LOE_077");s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);
+  const source=s.players[0].board.find(c=>c.definitionId==="BG_LOE_077")!;
+  const enemy=s.players[1];enemy.board=[{...structuredClone(source),instanceId:"bread-bonus-enemy",poolCopies:0}];
+  source.attack=100;source.health=100;prepareTravelFight(s,1,1);
+  s.players[0].tavernSpellAttackBonus=1;s.players[0].tavernSpellHealthBonus=2;
+  s=activateSquirky(s,firstHeldSpell(s,S15_WINNERS_BREAD_ID).instanceId);
+  assert.equal(firstHeldSpell(s,S15_WINNERS_BREAD_ID).squirkyStatBonus,3);
+  s=breadCast(s,source.instanceId);
+  const target=s.players[0].board.find(c=>c.instanceId===source.instanceId)!;
+  assert.deepEqual([target.attack,target.health],[106,108]);
+  assert.deepEqual(pendingWinnersBread(target),{attack:8,health:11});
+  s.players[0].tavernSpellAttackBonus=20;s.players[0].tavernSpellHealthBonus=20;
+  s=breadAfterFight(s,"win");
+  const after=s.players[0].board.find(c=>c.instanceId===source.instanceId)!;
+  assert.deepEqual([after.attack,after.health],[114,119]);
+});
+test("v161 Winner's Bread transfers an unsettled actual Magnetic offer to the host only once",()=>{
+  let s=eligibleRotationState(S15_AUTO_ASSEMBLER_ID,S15_V161_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  s=engineerAdd(s,S15_AUTOMATON_ID);s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);
+  const host=s.players[0].board[0];
+  s.players[1].board=[{...structuredClone(host),instanceId:"bread-magnetic-enemy",poolCopies:0}];
+  host.attack=100;host.health=100;prepareTravelFight(s,1,1);
+  s=refreshOnly(s,S15_AUTO_ASSEMBLER_ID,1,6);
+  const offer=s.players[0].shop[0];assert.equal(offer.definitionId,S15_AUTO_ASSEMBLER_ID);
+  s=breadCast(s,offer.instanceId);
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});
+  s=gameReducer(s,{type:"MAGNETIZE_MINION",cardInstanceId:offer.instanceId,targetInstanceId:host.instanceId});
+  assert.deepEqual(pendingWinnersBread(s.players[0].board[0]),{attack:4,health:6});
+  assert.equal(s.players[0].board[0].attachments.length,1);
+  s=breadAfterFight(s,"win");assert.deepEqual(pendingWinnersBread(s.players[0].board[0]),{attack:0,health:0});
+  assert.equal(s.players[0].board[0].attachments.length,1);
+});
+test("v161 Winner's Bread stale snapshot enchantment cannot transfer to a later battle",()=>{
+  let s=breadFixture();s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);s=breadCast(s,s.players[0].board[0].instanceId);
+  const c=s.players[0].board[0];c.effectCounters![WINNERS_BREAD_ROUND_COUNTER]=s.round-1;
+  const stats=[c.attack,c.health];s=breadAfterFight(s,"win");
+  assert.deepEqual([s.players[0].board[0].attack,s.players[0].board[0].health],stats);
+  assert.deepEqual(pendingWinnersBread(s.players[0].board[0]),{attack:0,health:0});
+});
+test("v161 Winner's Bread triggers on a winning warband even when its recipient dies in combat",()=>{
+  let s=breadFixture();s=engineerAdd(s,"BG_LOE_077");s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);
+  const p=s.players[0],target=p.board[0],other=p.board[1],enemy=s.players[1].board[0];
+  target.attack=1;target.health=1;target.taunt=true;other.attack=100;other.health=100;
+  enemy.attack=10;enemy.health=10;
+  s=breadCast(s,target.instanceId);
+  const combat=gameReducer(s,{type:"END_TURN"});
+  assert.equal(combat.lastBattle?.resultForHuman,"win");
+  assert.ok(combat.lastBattle!.events.some(e=>e.type==="death"&&e.targetInstanceId===target.instanceId)
+    || !combat.lastBattle!.finalBoards[p.id].some(c=>c.instanceId===target.instanceId&&c.health>0));
+  const current=gameReducer(combat,{type:"CONTINUE"}),after=current.players[0].board.find(c=>c.instanceId===target.instanceId)!;
+  assert.deepEqual([after.attack,after.health],[7,10]);
+  assert.deepEqual(pendingWinnersBread(after),{attack:0,health:0});
+});
+test("v161 Winner's Bread sold physical recipient never buffs a replacement with the same definition",()=>{
+  let s=breadFixture();s=engineerAdd(s,"BG_LOE_077");s=buyMissionSpell(s,S15_WINNERS_BREAD_ID);
+  const p=s.players[0],target=p.board[0],other=p.board[1];other.attack=100;other.health=100;
+  s=breadCast(s,target.instanceId);s=gameReducer(s,{type:"SELL_MINION",boardIndex:0});
+  assert.equal(s.players[0].board.length,1);assert.equal(s.players[0].board[0].instanceId,other.instanceId);
+  s=breadAfterFight(s,"win");
+  assert.deepEqual([s.players[0].board[0].attack,s.players[0].board[0].health],[100,100]);
+  assert.deepEqual(pendingWinnersBread(s.players[0].board[0]),{attack:0,health:0});
 });
