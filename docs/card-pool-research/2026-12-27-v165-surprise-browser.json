@@ -1,0 +1,64 @@
+{
+  "chromium": "156.0.8078.159",
+  "result": [
+    {
+      "golden": false,
+      "viewport": [
+        1368,
+        912
+      ],
+      "realPointer": true,
+      "actualRewards": 1,
+      "fullNativeStateEqual": true,
+      "reloadEqual": true,
+      "completeDescriptionVisible": true,
+      "v165GeneratedSale": true,
+      "actualArtServed": [
+        [
+          "256",
+          "BG26_175"
+        ],
+        [
+          "256",
+          "BG37_886"
+        ]
+      ],
+      "pageErrors": []
+    },
+    {
+      "golden": true,
+      "viewport": [
+        1024,
+        768
+      ],
+      "realPointer": true,
+      "actualRewards": 2,
+      "fullNativeStateEqual": true,
+      "reloadEqual": true,
+      "completeDescriptionVisible": true,
+      "v165GeneratedSale": true,
+      "actualArtServed": [
+        [
+          "256",
+          "BG26_175"
+        ],
+        [
+          "256",
+          "BG37_886_G"
+        ]
+      ],
+      "pageErrors": []
+    }
+  ],
+  "artSha256": {
+    "256-BG26_175.webp": "87134807e4240ff7dc58660a17c0feb513984da3be769ec10fb3b0b94d71cdb1",
+    "256-BG26_175_G.webp": "87134807e4240ff7dc58660a17c0feb513984da3be769ec10fb3b0b94d71cdb1",
+    "256-BG37_886.webp": "61dda46a6f161946d5f5e1e1531adcc15bc3accae4b858d8682789ddba4d11fb",
+    "256-BG37_886_G.webp": "61dda46a6f161946d5f5e1e1531adcc15bc3accae4b858d8682789ddba4d11fb",
+    "512-BG26_175.webp": "a5d1c46d0c3a58a712fcee8b029ee17d9782acdc08b1a0ffa5f57c9eeb9f3af3",
+    "512-BG26_175_G.webp": "a5d1c46d0c3a58a712fcee8b029ee17d9782acdc08b1a0ffa5f57c9eeb9f3af3",
+    "512-BG37_886.webp": "a2e28157070d8f69a49540cad4d421a7acbdc6271dbb081f4d8e28211a5b98ed",
+    "512-BG37_886_G.webp": "a2e28157070d8f69a49540cad4d421a7acbdc6271dbb081f4d8e28211a5b98ed"
+  },
+  "scope": "Real pointer activation, reload, play then sale for ordinary and golden Cookfire generated reward; no returned shared stock; full native reducer equality. Other card art stubbed."
+}

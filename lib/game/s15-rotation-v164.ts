@@ -1,3 +1,4 @@
+import {hasV165Rules} from "./s15-rotation-v165.ts";
 import type { MinionDefinition } from "./types.ts";
 
 /** Build 260747 ordinary/golden both require eight real friendly keyword gains. */
@@ -5,7 +6,7 @@ export const S15_V164_ROSTER_VERSION="battlegrounds-36.0.3-247416-s15-mix-v164";
 export const S15_CRAFTY_COOKFIRE_ID="s15-BG37_886";
 export const COOKFIRE_KEYWORD_GAINS_COUNTER="cookfireKeywordGains";
 export const COOKFIRE_REWARD_ID="BG26_175";
-export function hasV164Rules(version:unknown):boolean{return version===S15_V164_ROSTER_VERSION;}
+export function hasV164Rules(version:unknown):boolean{return version===S15_V164_ROSTER_VERSION||hasV165Rules(version);}
 export function cookfireMissionDescription(printed:string,progress:number):string{
   return printed.replace(/（还剩\d+次！）/u,progress===8?"（使命已完成。）":`（还剩${8-progress}次！）`);
 }

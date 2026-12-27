@@ -4,10 +4,12 @@ import {normalizePersistedGameState} from "../lib/game/save.ts";
 import {ACTIVE_GAME_SAVE_KEY} from "../lib/game/client-save-storage.ts";
 import {S15_V164_ROSTER_VERSION,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_KEYWORD_GAINS_COUNTER,COOKFIRE_REWARD_ID} from "../lib/game/s15-rotation-v164.ts";
 import {S15_TEMPLE_KEEPER_ID} from "../lib/game/s15-rotation-v138.ts";
+import {S15_V165_ROSTER_VERSION} from "../lib/game/s15-rotation-v165.ts";
 const golden=process.argv.includes("--golden");
+const v165=process.argv.includes("--v165");
 let state;
 for(let seed=1;seed<200;seed++){
-  const s=createGame(seed,undefined,"frostlamp-v2",S15_V164_ROSTER_VERSION);
+  const s=createGame(seed,undefined,"frostlamp-v2",v165?S15_V165_ROSTER_VERSION:S15_V164_ROSTER_VERSION);
   if(s.pool[S15_CRAFTY_COOKFIRE_ID]>0){state=s;break;}
 }
 assert.ok(state);state.lobbySystemsEnabled=false;state.systemEventId=null;
@@ -36,4 +38,13 @@ const restored=normalizePersistedGameState(JSON.parse(JSON.stringify(next)));ass
 const owned=next.players[0].board.find(c=>c.instanceId===cook.instanceId),rewards=next.players[0].hand.filter(c=>c.definitionId===COOKFIRE_REWARD_ID);
 assert.equal(owned.effectCounters[COOKFIRE_KEYWORD_GAINS_COUNTER],8);assert.equal(owned.effectCounters.missionCompleted,1);
 assert.equal(rewards.length,golden?2:1);
-console.log(JSON.stringify({key:ACTIVE_GAME_SAVE_KEY,game:state,next,restored,golden,source:source.instanceId,target:target.instanceId,cook:cook.instanceId,cardName:cook.name,rewards:rewards.map(c=>c.instanceId)}));
+let played=null,sold=null;
+if(v165){
+  assert.ok(!Object.hasOwn(next.pool,COOKFIRE_REWARD_ID));
+  played=gameReducer(restored,{type:"PLAY_HAND_CARD",cardInstanceId:rewards[0].instanceId});
+  sold=gameReducer(played,{type:"SELL_MINION",boardIndex:played.players[0].board.findIndex(c=>c.instanceId===rewards[0].instanceId)});
+  assert.ok(played.players[0].board.some(c=>c.instanceId===rewards[0].instanceId));
+  assert.ok(!Object.hasOwn(sold.pool,COOKFIRE_REWARD_ID));
+}
+
+console.log(JSON.stringify({key:ACTIVE_GAME_SAVE_KEY,game:state,next,restored,golden,v165,played,sold,source:source.instanceId,target:target.instanceId,cook:cook.instanceId,cardName:cook.name,rewards:rewards.map(c=>c.instanceId)}));

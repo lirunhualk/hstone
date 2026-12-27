@@ -584,3 +584,12 @@ test(`${version} Rewinder Portrait grants the new print and doubles its printed 
   assert.equal(humanPlayer(next).health,player.health);
 });
 }
+
+test("v165 existing Surprise portrait explicitly generates a zero-stock native wildcard",()=>{
+  const s=createGame(123,undefined,undefined,"battlegrounds-36.0.3-247416-s15-mix-v165");
+  const p=humanPlayer(s);p.board=[];p.hand=[];p.trinketIds=[];p.trinketCounters={};
+  const next=acquireTrinketByCardId(s,"BG30_MagicItem_555");
+  const card=humanPlayer(next).hand.find(c=>c.definitionId==="BG26_175");
+  assert.ok(card?.kind==="minion");assert.equal(card.poolCopies,0);assert.equal(card.divineShield,true);
+  assert.ok(!Object.hasOwn(next.pool,"BG26_175"));
+});

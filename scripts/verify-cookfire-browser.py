@@ -27,9 +27,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return super().translate_path(path)
     def log_message(self,*_args):pass
 
-def fixture(golden):
+def fixture(golden,v165=False):
     cmd=["node","--experimental-strip-types","scripts/cookfire-browser-fixture.mjs"]
     if golden:cmd.append("--golden")
+    if v165:cmd.append("--v165")
     return json.loads(subprocess.check_output(cmd,cwd=PROJECT,text=True))
 
 def verify(browser,address,model,viewport,art_dir):
@@ -74,14 +75,29 @@ def verify(browser,address,model,viewport,art_dir):
     expect(page.get_by_text("使命已完成。",exact=False).first).to_be_visible(timeout=10000)
     page.wait_for_function("""()=> [...document.querySelectorAll('img')].some(im=>im.complete&&im.naturalWidth>20&&/BG37_886/.test(im.src))""")
     page.wait_for_function("""()=> [...document.querySelectorAll('img')].some(im=>im.complete&&im.naturalWidth>20&&/BG26_175/.test(im.src))""")
+    if model.get("v165"):
+        assert "BG26_175" not in saved()["pool"]
+        rid=model["rewards"][0]
+        card=page.locator('[data-unit-instance-id="'+rid+'"][data-testid^="hand-card-"]')
+        card.click()
+        page.get_by_test_id("play-selected").click()
+        board_card=page.locator('[data-unit-instance-id="'+rid+'"]').first
+        expect(board_card).to_be_visible(timeout=10000)
+        page.wait_for_function("(arg)=>JSON.parse(localStorage.getItem(arg.key)).players[0].board.some(c=>c.instanceId===arg.id)",arg={"key":model["key"],"id":rid})
+        assert saved()==model["played"]
+        board_card.click()
+        page.get_by_test_id("sell-selected").click()
+        page.wait_for_function("(arg)=>!JSON.parse(localStorage.getItem(arg.key)).players[0].board.some(c=>c.instanceId===arg.id)",arg={"key":model["key"],"id":rid})
+        assert saved()==model["sold"] and "BG26_175" not in saved()["pool"]
     assert not errors,errors
     out={"golden":model["golden"],"viewport":viewport,"realPointer":True,"actualRewards":len(model["rewards"]),
-         "fullNativeStateEqual":True,"reloadEqual":True,"completeDescriptionVisible":True,"actualArtServed":[list(x) for x in sorted(served)],"pageErrors":errors}
+         "fullNativeStateEqual":True,"reloadEqual":True,"completeDescriptionVisible":True,"v165GeneratedSale":bool(model.get("v165")),"actualArtServed":[list(x) for x in sorted(served)],"pageErrors":errors}
     context.close()
     return out
 if __name__=="__main__":
     p=argparse.ArgumentParser()
     p.add_argument("--chromium",required=True);p.add_argument("--art-dir",required=True,type=Path);p.add_argument("--base-path",default="")
+    p.add_argument("--v165",action="store_true")
     args=p.parse_args()
     handler=functools.partial(Handler,directory=str(PROJECT/"out"),base_path=args.base_path)
     server=http.server.ThreadingHTTPServer(("127.0.0.1",0),handler);threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -89,6 +105,6 @@ if __name__=="__main__":
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(executable_path=args.chromium,headless=True,args=["--no-sandbox","--disable-dev-shm-usage"])
-            print(json.dumps({"chromium":browser.version,"result":[verify(browser,address,fixture(golden),vp,args.art_dir) for golden,vp in [(False,(1368,912)),(True,(1024,768))]]},ensure_ascii=False,indent=2))
+            print(json.dumps({"chromium":browser.version,"result":[verify(browser,address,fixture(golden,args.v165),vp,args.art_dir) for golden,vp in [(False,(1368,912)),(True,(1024,768))]]},ensure_ascii=False,indent=2))
             browser.close()
     finally:server.shutdown()

@@ -1,0 +1,36 @@
+{
+  "protocol": "surprise-v165-generated-only-32-plus-8-v1",
+  "baseCommit": "f96e370c5fc1096298b2eaa032027881cf575d58",
+  "range": {
+    "startSeed": 103120001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103121001,
+    "seeds": 8
+  },
+  "maxPhases": 80,
+  "poolHash": "bc8803a068792b65b903ed28d64f7cae0d184dfeea4a1688b612026d95e15ae9",
+  "baselinePoolHash": "a8d38206ba83f8f94dcdbbbe5f5940548ff86c245f8782d044009aedeb760d61",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "e5eab1bd6204ac9565c99999675acabdd88cf1d665828d5540cb8c609303ca87",
+    "lib/game/content.ts": "a431465154db3fab91b004e92a041ab2f2215063c58d406d95d650cf7f6aaf3e",
+    "lib/game/save.ts": "65b20bdf71ebc75533b9550961f42672f361fae4a7e42097d143e07e4e4a2e31",
+    "lib/game/types.ts": "46a3a7a159a7ddec0ab40c4afb070ebf399ea1a85c9aa30307a2f75d580070da",
+    "lib/game/s15-rotation-v164.ts": "251538523014d4361950c9b7b8b27f13fb25321a82abd6e5ed69e180c04d725f",
+    "lib/game/s15-rotation-v163.ts": "da016e718fdcc2e5646058b3d62084de9e3e38e1370b76d6e31be0279562bbce",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "lib/game/s15-rotation-v165.ts": "f76abab4870882cbae637945c354b2797c5cd7055d24f687148aa49cacab50ce",
+    "scripts/smoke-s15-v165.ts": "c7381d6e7c24dfb07fa64f40251b680141bec95c5fc41a25ece58dcb3543c25b"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "127909906877c3de28f4f493eab5e7cbff348db2b5d051b5606fc424c4e2644e",
+    "lib/game/content.ts": "1aa63c19343bf2d883f70f2de0f1ec74fee76a914b8d1bb8351d2c8f05ba2c6a",
+    "lib/game/save.ts": "3edcb8ce935ffd52c5de512f7d5cde757c9a9ba6687a5926beffdb7e4663dab1",
+    "lib/game/types.ts": "46a3a7a159a7ddec0ab40c4afb070ebf399ea1a85c9aa30307a2f75d580070da",
+    "lib/game/s15-rotation-v164.ts": "5a6b2c08297eebefbd0461eccb09ba4c77502fe7dce44ce28bf77653fd694c51",
+    "lib/game/s15-rotation-v163.ts": "da016e718fdcc2e5646058b3d62084de9e3e38e1370b76d6e31be0279562bbce",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  },
+  "gate": "all complete; every native/diagnostic phase equal; no Surprise shared key or positive ownership; save normalization; exact old v164 trajectory; no AI rank claim"
+}

@@ -1,3 +1,4 @@
+import {hasV165Rules,S15_GENERATED_SURPRISE_ID} from "./s15-rotation-v165.ts";
 import {hasV164Rules,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_KEYWORD_GAINS_COUNTER,cookfireMissionDescription} from "./s15-rotation-v164.ts";
 import {hasV158Rules,S15_MANGLED_BANDIT_ID} from "./s15-rotation-v158.ts";
 import {hasV161Rules,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
@@ -2718,6 +2719,23 @@ function repairTimewarpMetadata(value: Record<string, unknown>): boolean {
   return true;
 }
 
+function hasGeneratedSurprisePoolOwnership(value:unknown):boolean{
+  const pending:unknown[]=[value];
+  while(pending.length){
+    const row=pending.pop();
+    if(Array.isArray(row)){pending.push(...row);continue;}
+    if(!isRecord(row))continue;
+    const ownership=row.poolCopiesByDefinitionId;
+    if(isRecord(ownership)&&Object.hasOwn(ownership,S15_GENERATED_SURPRISE_ID)&&
+       ownership[S15_GENERATED_SURPRISE_ID]!==0)return true;
+    if(row.definitionId===S15_GENERATED_SURPRISE_ID&&
+       ((typeof row.poolCopies==="number"&&row.poolCopies>0&&!isRecord(ownership))||
+        (typeof row.poolCopiesOnPurchase==="number"&&row.poolCopiesOnPurchase>0)))return true;
+    pending.push(...Object.values(row));
+  }
+  return false;
+}
+
 function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const pool = value.pool;
   const rotation = isS15RotationRosterVersion(value.contentVersion);
@@ -2732,6 +2750,11 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   if(Array.isArray(value.players)&&value.players.some(who=>isRecord(who)&&
     [who.spellShop,...(Array.isArray(who.additionalSpellShop)?who.additionalSpellShop:[])]
       .some(offer=>isRecord(offer)&&generatedOnly(offer.definitionId))))return false;
+  // Generated Surprise may be held, played, copied by an explicit source,
+  // tripled or seen in a ghost/battle snapshot. It may never own shared stock.
+  // A mixed triple can own stock of its other Elementals; inspect the map
+  // rather than assuming every copy belongs to the resulting definition.
+  if(hasV165Rules(value.contentVersion)&&hasGeneratedSurprisePoolOwnership(value))return false;
   const poolExcluded = new Set(eligibility.poolExcluded);
   if (isRecord(pool) && Object.keys(pool).some((id) => poolExcluded.has(id))) return false;
   if ((value.contentVersion === S15_V130_ROSTER_VERSION || (value.contentVersion === S15_V131_ROSTER_VERSION || (value.contentVersion === S15_V132_ROSTER_VERSION || (value.contentVersion === S15_V133_ROSTER_VERSION || (value.contentVersion === S15_V134_ROSTER_VERSION || (value.contentVersion === S15_V135_ROSTER_VERSION || (value.contentVersion === S15_V136_ROSTER_VERSION || (value.contentVersion === S15_V137_ROSTER_VERSION || (value.contentVersion === S15_V138_ROSTER_VERSION || (value.contentVersion === S15_V139_ROSTER_VERSION || (value.contentVersion === S15_V140_ROSTER_VERSION || (value.contentVersion === S15_V141_ROSTER_VERSION || (value.contentVersion === S15_V142_ROSTER_VERSION || hasV143Rules(value.contentVersion)))))))))))))) && isRecord(pool) &&

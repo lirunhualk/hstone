@@ -5589,3 +5589,24 @@ test("compound printed buff preserves both taunt and crossed shield even when th
     assert.deepEqual([body.attack,body.health,body.taunt,body.divineShield],[12,17,true,true]);
   }finally{if(prior)definition.afterFriendlyGainsBonusKeyword=prior;else delete definition.afterFriendlyGainsBonusKeyword;}
 });
+
+test("v165 explicit Wisdomball Surprise copy cannot create a shared-pool copy on purchase or sale",()=>{
+  const id="BG26_175";
+  let state=gameWithHelpfulRefresh("warbandCopies",(s,p)=>{
+    const template=p.shop[0];assert.ok(template);
+    p.heroPowerId=null;p.trinketIds=[];
+    p.board=[definitionMinion(template,id,"generated-source",{poolCopies:0})];
+    assert.ok(!Object.hasOwn(s.pool,id));
+  },"battlegrounds-36.0.3-247416-s15-mix-v165");
+  const p=humanPlayer(state);
+  assert.equal(p.shop[0].definitionId,id);
+  assert.equal(p.shop[0].poolCopies,0);
+  assert.equal(p.shop[0].poolCopiesOnPurchase,undefined);
+  p.gold=3;
+  state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  const copy=humanPlayer(state).hand.find(c=>c.kind==="minion"&&c.definitionId===id);
+  assert.ok(copy?.kind==="minion");assert.equal(copy.poolCopies,0);
+  state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:copy.instanceId});
+  state=gameReducer(state,{type:"SELL_MINION",boardIndex:humanPlayer(state).board.findIndex(c=>c.instanceId===copy.instanceId)});
+  assert.ok(!Object.hasOwn(state.pool,id));
+});

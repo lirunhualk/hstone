@@ -1,3 +1,4 @@
+import {S15_V165_ROSTER_VERSION,S15_GENERATED_SURPRISE_ID} from "../lib/game/s15-rotation-v165.ts";
 import {S15_V164_ROSTER_VERSION,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_KEYWORD_GAINS_COUNTER,COOKFIRE_REWARD_ID} from "../lib/game/s15-rotation-v164.ts";
 import {S15_V163_ROSTER_VERSION,S15_DESERT_DUELIST_ID} from "../lib/game/s15-rotation-v163.ts";
 import {S15_V162_ROSTER_VERSION,S15_DRIFTAWAY_DJINNI_ID} from "../lib/game/s15-rotation-v162.ts";
@@ -647,7 +648,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V164_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V165_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -11773,8 +11774,8 @@ test("v164 Crafty Cookfire exact ordinary/golden print and isolated active pool"
     delete now.pool[S15_CRAFTY_COOKFIRE_ID];assert.equal(normalizePersistedGameState(now),null);
   }
 });
-function cookfireFixture(copies=1,progress=0):GameState{
-  let s=eligibleRotationState(S15_CRAFTY_COOKFIRE_ID,S15_V164_ROSTER_VERSION);
+function cookfireFixture(copies=1,progress=0,version:PlayableRosterVersion=S15_V164_ROSTER_VERSION):GameState{
+  let s=eligibleRotationState(S15_CRAFTY_COOKFIRE_ID,version);
   const p=s.players[0];p.heroPowerId=null;p.trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
   s=engineerAdd(s,S15_CRAFTY_COOKFIRE_ID,copies);s=engineerAdd(s,S15_TEMPLE_KEEPER_ID);
   s=engineerAdd(s,"BG35_801");s.round=9;
@@ -11917,4 +11918,95 @@ test("v164 seven AI profiles legally use Temple to complete a Cookfire and recei
     assert.equal(cook?.effectCounters!.missionCompleted,1,flow.profile);
     assert.ok([...own.board,...own.hand].some(c=>c.definitionId===COOKFIRE_REWARD_ID),flow.profile);
   }
+});
+
+test("v165 Surprise is the sole removed ordinary pool entry across modes; old stock remains",()=>{
+  const id=S15_GENERATED_SURPRISE_ID,print=getMinionDefinition(id);
+  assert.deepEqual([print.cardId,print.goldenCardId,print.tier,print.attack,print.health,print.divineShield,print.tripleWildcardFor],
+    [id,"BG26_175_G",6,8,8,true,"elemental"]);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(123,undefined,season,S15_V164_ROSTER_VERSION);
+    const now=createGame(123,undefined,season,S15_V165_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)),[id]);
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[]);
+    assert.deepEqual(Object.entries(old.pool).filter(([k])=>k!==id),Object.entries(now.pool));
+    assert.deepEqual(old.players.map(p=>p.shop),now.players.map(p=>p.shop));
+    restoreSave(old);restoreSave(now);
+    for(const copies of [0,1]){
+      const bad=structuredClone(now);bad.pool[id]=copies;assert.equal(normalizePersistedGameState(bad),null);
+    }
+    // Even a poisoned in-memory stock entry cannot expose the retired print in
+    // the ordinary shared-pool draw. Old-mode refresh still draws it normally.
+    const fresh=refreshOnly(now,id,3,6);assert.equal(fresh.players[0].shop.length,0);
+    old.activeTribes=["elemental","beast","mech","dragon","demon"];
+    const legacy=buyCopies(old,id);const held=legacy.players[0].hand.find(c=>c.definitionId===id);assert.ok(held?.kind==="minion");assert.equal(held.poolCopies,1);
+    const played=playMinion(legacy,id),sold=gameReducer(played,{type:"SELL_MINION",boardIndex:0});
+    assert.equal(sold.pool[id],1);restoreSave(sold);
+  }
+});
+
+test("v165 generated Cookfire rewards remain native and never create stock upon sale",()=>{
+  for(const copies of [1,3]){
+    let s=cookfireFixture(copies,6,S15_V165_ROSTER_VERSION);
+    s=templeActivate(s,s.players[0].board.find(c=>c.definitionId==="BG35_801")!.instanceId);
+    const cards=s.players[0].hand.filter(c=>c.definitionId===S15_GENERATED_SURPRISE_ID);
+    assert.equal(cards.length,copies===3?2:1);
+    assert.ok(cards.every(c=>c.kind==="minion"&&c.poolCopies===0&&c.divineShield));
+    s=restoreSave(s);
+    for(const card of cards){
+      s=gameReducer(s,{type:"PLAY_HAND_CARD",cardInstanceId:card.instanceId});
+      s=gameReducer(s,{type:"SELL_MINION",boardIndex:s.players[0].board.findIndex(c=>c.instanceId===card.instanceId)});
+      assert.ok(!Object.hasOwn(s.pool,S15_GENERATED_SURPRISE_ID));
+      s=restoreSave(s);
+    }
+  }
+});
+
+test("v165 genuine Surprise wildcard triple returns only the two physical Elemental stocks",()=>{
+  let s=cookfireFixture(1,7,S15_V165_ROSTER_VERSION);
+  s=engineerAdd(s,S15_DRIFTAWAY_DJINNI_ID);s=buyCopies(s,S15_DRIFTAWAY_DJINNI_ID);
+  const t=s.players[0].board.find(c=>c.definitionId==="BG35_801")!;
+  for(const [key,marker] of V117_KEYWORDS){t[key]=key!=="resilient";delete t[marker];}
+  s=templeActivate(s,t.instanceId);
+  const gold=s.players[0].hand.find(c=>c.definitionId===S15_DRIFTAWAY_DJINNI_ID&&c.kind==="minion"&&c.golden);
+  assert.ok(gold?.kind==="minion");assert.equal(gold.poolCopies,2);
+  assert.ok(!Object.hasOwn(s.pool,S15_GENERATED_SURPRISE_ID));
+  const bad=structuredClone(s);const badGold=bad.players[0].hand.find(c=>c.instanceId===gold.instanceId)!;
+  assert.ok(badGold.kind==="minion");badGold.poolCopiesByDefinitionId={[S15_GENERATED_SURPRISE_ID]:1,[S15_DRIFTAWAY_DJINNI_ID]:1};
+  assert.equal(normalizePersistedGameState(bad),null);
+  s=restoreSave(s);s=playMinion(s,S15_DRIFTAWAY_DJINNI_ID);
+  s=gameReducer(s,{type:"SELL_MINION",boardIndex:s.players[0].board.findIndex(c=>c.instanceId===gold.instanceId)});
+  assert.equal(s.pool[S15_DRIFTAWAY_DJINNI_ID],2);
+  assert.ok(!Object.hasOwn(s.pool,S15_GENERATED_SURPRISE_ID));restoreSave(s);
+});
+
+test("v165 rejects fabricated shared ownership in generated hand, board or ghost snapshot",()=>{
+  let s=cookfireFixture(1,6,S15_V165_ROSTER_VERSION);
+  s=templeActivate(s,s.players[0].board.find(c=>c.definitionId==="BG35_801")!.instanceId);
+  const reward=s.players[0].hand.find(c=>c.definitionId===S15_GENERATED_SURPRISE_ID)!;
+  assert.ok(reward.kind==="minion");
+  for(const field of ["hand","board","ghostHand"] as const){
+    const bad=structuredClone(s);const p=bad.players[0];p.hand=p.hand.filter(c=>c.instanceId!==reward.instanceId);
+    p[field].push({...reward,poolCopies:1});assert.equal(normalizePersistedGameState(bad),null);
+  }
+  const bad=structuredClone(s);const card=bad.players[0].hand.find(c=>c.instanceId===reward.instanceId)!;
+  assert.ok(card.kind==="minion");card.poolCopiesOnPurchase=1;
+  assert.equal(normalizePersistedGameState(bad),null);
+});
+
+test("v165 ordinary sixth-tier discover does not use Surprise even with fabricated stock",()=>{
+  let s=eligibleRotationState(S15_CRAFTY_COOKFIRE_ID,S15_V165_ROSTER_VERSION);
+  s.players[0].heroPowerId=null;s.players[0].trinketIds=[];s.lobbySystemsEnabled=false;s.systemEventId=null;
+  // Earn a native tier-6 reward with a legal tier-5 triple.
+  s=refreshOnly(s,S15_CRAFTY_COOKFIRE_ID,3,5);
+  for(let i=0;i<3;i++)s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});
+  s=playMinion(s,S15_CRAFTY_COOKFIRE_ID);
+  const reward=s.players[0].hand.find(c=>c.kind==="tripleReward")!;
+  assert.equal(reward.tier,6);
+  for(const k of Object.keys(s.pool))s.pool[k]=0;
+  // Deliberate hostile in-memory stock: roster membership still blocks discovery.
+  s.pool[S15_GENERATED_SURPRISE_ID]=3;s.pool[S15_DESERT_DUELIST_ID]=2;
+  s=gameReducer(s,{type:"PLAY_HAND_CARD",cardInstanceId:reward.instanceId});
+  const pending=s.pendingInteraction;assert.ok(pending?.kind==="discover");
+  assert.deepEqual(pending.options.map(c=>c.definitionId),[S15_DESERT_DUELIST_ID]);
 });

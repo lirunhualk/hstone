@@ -1,3 +1,4 @@
+import {hasV165Rules,S15_GENERATED_SURPRISE_ID} from "./s15-rotation-v165.ts";
 import {hasV164Rules,S15_CRAFTY_COOKFIRE_ID,COOKFIRE_KEYWORD_GAINS_COUNTER,cookfireMissionDescription} from "./s15-rotation-v164.ts";
 import {S15_V163_ROSTER_VERSION,S15_DESERT_DUELIST_ID} from "./s15-rotation-v163.ts";
 import {hasV162Rules,S15_DRIFTAWAY_DJINNI_ID} from "./s15-rotation-v162.ts";
@@ -19024,7 +19025,8 @@ function drawOrGenerateSpecificWisdomballCopy(
     return pooled;
   }
   const generated = createMinionInstance(state, definitionId, 0);
-  if (definition.collectible !== false &&
+  if (!(hasV165Rules(state.contentVersion)&&definitionId===S15_GENERATED_SURPRISE_ID) &&
+      definition.collectible !== false &&
       ((state.contentVersion !== S15_V108_ROSTER_VERSION && (state.contentVersion !== S15_V109_ROSTER_VERSION && (state.contentVersion !== S15_V110_ROSTER_VERSION && (state.contentVersion !== S15_V111_ROSTER_VERSION && (state.contentVersion !== S15_V112_ROSTER_VERSION && (state.contentVersion !== S15_V113_ROSTER_VERSION && (state.contentVersion !== S15_V114_ROSTER_VERSION && (state.contentVersion !== S15_V115_ROSTER_VERSION && (state.contentVersion !== S15_V116_ROSTER_VERSION && (state.contentVersion !== S15_V117_ROSTER_VERSION && (state.contentVersion !== S15_V118_ROSTER_VERSION && (state.contentVersion !== S15_V119_ROSTER_VERSION && (state.contentVersion !== S15_V120_ROSTER_VERSION && (state.contentVersion !== S15_V121_ROSTER_VERSION && (state.contentVersion !== S15_V122_ROSTER_VERSION && (state.contentVersion !== S15_V123_ROSTER_VERSION && (state.contentVersion !== S15_V124_ROSTER_VERSION && (state.contentVersion !== S15_V125_ROSTER_VERSION && (state.contentVersion !== S15_V126_ROSTER_VERSION && (state.contentVersion !== S15_V127_ROSTER_VERSION && (state.contentVersion !== S15_V128_ROSTER_VERSION && (state.contentVersion !== S15_V129_ROSTER_VERSION && (state.contentVersion !== S15_V130_ROSTER_VERSION && (state.contentVersion !== S15_V131_ROSTER_VERSION && (state.contentVersion !== S15_V132_ROSTER_VERSION && (state.contentVersion !== S15_V133_ROSTER_VERSION && (state.contentVersion !== S15_V134_ROSTER_VERSION && (state.contentVersion !== S15_V135_ROSTER_VERSION && (state.contentVersion !== S15_V136_ROSTER_VERSION && (state.contentVersion !== S15_V137_ROSTER_VERSION && (state.contentVersion !== S15_V138_ROSTER_VERSION && (state.contentVersion !== S15_V139_ROSTER_VERSION && (state.contentVersion !== S15_V140_ROSTER_VERSION && (state.contentVersion !== S15_V141_ROSTER_VERSION && (state.contentVersion !== S15_V142_ROSTER_VERSION && !hasV143Rules(state.contentVersion)))))))))))))))))))))))))))))))))))) || !S15_CHROMADRAKE_IDS.includes(definitionId))) {
     generated.poolCopiesOnPurchase = 1;
   }

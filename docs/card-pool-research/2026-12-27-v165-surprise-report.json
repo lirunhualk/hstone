@@ -1,0 +1,39 @@
+{
+  "protocol": "surprise-v165-generated-only-32-plus-8-v1",
+  "range": {
+    "startSeed": 103120001,
+    "seeds": 32
+  },
+  "compatRange": {
+    "startSeed": 103121001,
+    "seeds": 8
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v165",
+    "poolHash": "bc8803a068792b65b903ed28d64f7cae0d184dfeea4a1688b612026d95e15ae9",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v164",
+    "poolHash": "a8d38206ba83f8f94dcdbbbe5f5940548ff86c245f8782d044009aedeb760d61",
+    "initialHealth": 40
+  },
+  "completed": 32,
+  "phases": 1144,
+  "eligibleGames": 3,
+  "generatedSurpriseEntityPhases": 14,
+  "generatedSurpriseGames": 1,
+  "cookfirePurchases": 1,
+  "verifiedSaves": 579,
+  "legacyCompleted": 8,
+  "legacyPhases": 274,
+  "legacyStockOwnedPhases": 0,
+  "journalSha256": "c7333c5bc6518246fd92949518b852b7929743424baa4c54411b40a879c3e20c",
+  "promotion": false,
+  "gzipSha256": "b4e8e7ce5f4085b03ccb61e659ac7c4e83080b884c629291b09d69bc292aaa64",
+  "verification": "Decompressed raw journal independently recalculated phase counts, seed boundaries, exposure and save counts; no rerun."
+}
