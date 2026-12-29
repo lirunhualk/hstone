@@ -1,0 +1,23 @@
+{
+  "effectiveAt": "37.2 Season 15",
+  "source": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "section": "Hero Lobby Changes",
+  "verifiedAgainst": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "changes": [
+    {
+      "heroId": "hero-sindragosa",
+      "cardId": "TB_BaconShop_HERO_27",
+      "name": "辛达苟萨",
+      "englishName": "Sindragosa",
+      "rule": "exclude Hero offers and initial AI Hero assignments in Pirate lobbies"
+    },
+    {
+      "heroId": "hero-millhouse-manastorm",
+      "cardId": "TB_BaconShop_HERO_49",
+      "name": "米尔豪斯·法力风暴",
+      "englishName": "Millhouse Manastorm",
+      "rule": "exclude Hero offers and initial AI Hero assignments in Pirate lobbies"
+    }
+  ],
+  "scope": "37.2.2 includes no revocation of these two lobby exclusions. This does not infer a ban on obtaining individual Hero Powers via an unrelated effect. Existing legacy Heroes, Armor, Hero Power behavior, tribe restrictions and card pools remain unchanged."
+}

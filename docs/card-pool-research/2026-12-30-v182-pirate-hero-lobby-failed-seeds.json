@@ -1,0 +1,1902 @@
+{
+  "spec": {
+    "blockStart": 103470001,
+    "blockSize": 2000,
+    "salt": "r208-v182-pirate-hero-lobby-v1",
+    "candidateCount": 2000
+  },
+  "initialCount": 96,
+  "unconditionalCount": 4,
+  "targetedPirateCount": 4,
+  "targetedOtherCount": 4,
+  "initial": [
+    {
+      "seed": 103470102,
+      "pirate": false,
+      "oldOptions": [
+        "hero-tb-15",
+        "hero-alakir",
+        "hero-tb-38",
+        "hero-tb-59"
+      ],
+      "oldAi": [
+        "hero-trade-prince-gallywix",
+        "hero-kaelthas-sunstrider",
+        "hero-millhouse-manastorm",
+        "hero-rakanishu",
+        "hero-bg20-100",
+        "hero-bartendotron",
+        "hero-sindragosa"
+      ]
+    },
+    {
+      "seed": 103470721,
+      "pirate": false,
+      "oldOptions": [
+        "hero-tb-15",
+        "hero-tb-42",
+        "hero-bg23-304",
+        "hero-tb-56"
+      ],
+      "oldAi": [
+        "hero-tb-33",
+        "hero-greybough",
+        "hero-nozdormu",
+        "hero-bartendotron",
+        "hero-tb-38",
+        "hero-bg20-100",
+        "hero-sindragosa"
+      ]
+    },
+    {
+      "seed": 103470900,
+      "pirate": true,
+      "oldOptions": [
+        "hero-millhouse-manastorm",
+        "hero-capn-hoggarr",
+        "hero-tb-59",
+        "hero-forest-warden-omu"
+      ],
+      "oldAi": [
+        "hero-tb-56",
+        "hero-nozdormu",
+        "hero-bg33-001",
+        "hero-tb-15",
+        "hero-sindragosa",
+        "hero-tb-38",
+        "hero-deathwing"
+      ]
+    },
+    {
+      "seed": 103471945,
+      "pirate": true,
+      "oldOptions": [
+        "hero-taethelan-bloodwatcher",
+        "hero-bg20-100",
+        "hero-ysera",
+        "hero-sindragosa"
+      ],
+      "oldAi": [
+        "hero-kaelthas-sunstrider",
+        "hero-greybough",
+        "hero-bg20-102",
+        "hero-bg34-001",
+        "hero-tb-38",
+        "hero-tb-42",
+        "hero-forest-warden-omu"
+      ]
+    },
+    {
+      "seed": 103471009,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-56",
+        "hero-tb-17",
+        "hero-kaelthas-sunstrider",
+        "hero-bg23-304"
+      ],
+      "oldAi": [
+        "hero-alakir",
+        "hero-bg20-103",
+        "hero-bg33-001",
+        "hero-chenvaala",
+        "hero-deathwing",
+        "hero-patchwerk",
+        "hero-ysera"
+      ]
+    },
+    {
+      "seed": 103471959,
+      "pirate": false,
+      "oldOptions": [
+        "hero-sindragosa",
+        "hero-alakir",
+        "hero-tb-17",
+        "hero-bg23-304"
+      ],
+      "oldAi": [
+        "hero-greybough",
+        "hero-bartendotron",
+        "hero-bg20-102",
+        "hero-ysera",
+        "hero-tb-15",
+        "hero-tb-02",
+        "hero-millhouse-manastorm"
+      ]
+    },
+    {
+      "seed": 103471167,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-02",
+        "hero-tb-59",
+        "hero-bg20-102",
+        "hero-greybough"
+      ],
+      "oldAi": [
+        "hero-bg20-103",
+        "hero-tb-42",
+        "hero-capn-hoggarr",
+        "hero-tb-33",
+        "hero-bg23-304",
+        "hero-forest-warden-omu",
+        "hero-alakir"
+      ]
+    },
+    {
+      "seed": 103470658,
+      "pirate": false,
+      "oldOptions": [
+        "hero-trade-prince-gallywix",
+        "hero-greybough",
+        "hero-tb-42",
+        "hero-tb-38"
+      ],
+      "oldAi": [
+        "hero-bg23-304",
+        "hero-tb-15",
+        "hero-bg33-001",
+        "hero-deathwing",
+        "hero-bg20-102",
+        "hero-patchwerk",
+        "hero-rakanishu"
+      ]
+    },
+    {
+      "seed": 103471294,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-38",
+        "hero-bg20-102",
+        "hero-ysera",
+        "hero-bartendotron"
+      ],
+      "oldAi": [
+        "hero-trade-prince-gallywix",
+        "hero-tb-56",
+        "hero-nozdormu",
+        "hero-kaelthas-sunstrider",
+        "hero-bg34-001",
+        "hero-tb-33",
+        "hero-bg23-304"
+      ]
+    },
+    {
+      "seed": 103470937,
+      "pirate": true,
+      "oldOptions": [
+        "hero-kaelthas-sunstrider",
+        "hero-nozdormu",
+        "hero-bg20-100",
+        "hero-bg33-001"
+      ],
+      "oldAi": [
+        "hero-tb-42",
+        "hero-capn-hoggarr",
+        "hero-tb-59",
+        "hero-forest-warden-omu",
+        "hero-tb-02",
+        "hero-bg34-001",
+        "hero-deathwing"
+      ]
+    },
+    {
+      "seed": 103471355,
+      "pirate": true,
+      "oldOptions": [
+        "hero-capn-hoggarr",
+        "hero-nozdormu",
+        "hero-kaelthas-sunstrider",
+        "hero-alakir"
+      ],
+      "oldAi": [
+        "hero-tb-42",
+        "hero-bg34-001",
+        "hero-forest-warden-omu",
+        "hero-tb-33",
+        "hero-tb-59",
+        "hero-patchwerk",
+        "hero-bartendotron"
+      ]
+    },
+    {
+      "seed": 103471377,
+      "pirate": true,
+      "oldOptions": [
+        "hero-trade-prince-gallywix",
+        "hero-tb-17",
+        "hero-tb-33",
+        "hero-capn-hoggarr"
+      ],
+      "oldAi": [
+        "hero-millhouse-manastorm",
+        "hero-patchwerk",
+        "hero-bg20-100",
+        "hero-tb-42",
+        "hero-taethelan-bloodwatcher",
+        "hero-bg33-001",
+        "hero-deathwing"
+      ]
+    },
+    {
+      "seed": 103471455,
+      "pirate": false,
+      "oldOptions": [
+        "hero-patchwerk",
+        "hero-bg20-102",
+        "hero-tb-17",
+        "hero-trade-prince-gallywix"
+      ],
+      "oldAi": [
+        "hero-millhouse-manastorm",
+        "hero-bg33-001",
+        "hero-forest-warden-omu",
+        "hero-tb-42",
+        "hero-alakir",
+        "hero-bartendotron",
+        "hero-nozdormu"
+      ]
+    },
+    {
+      "seed": 103471320,
+      "pirate": false,
+      "oldOptions": [
+        "hero-sindragosa",
+        "hero-bg34-001",
+        "hero-forest-warden-omu",
+        "hero-tb-38"
+      ],
+      "oldAi": [
+        "hero-nozdormu",
+        "hero-tb-02",
+        "hero-rakanishu",
+        "hero-bg23-304",
+        "hero-greybough",
+        "hero-tb-59",
+        "hero-millhouse-manastorm"
+      ]
+    },
+    {
+      "seed": 103470988,
+      "pirate": false,
+      "oldOptions": [
+        "hero-tb-15",
+        "hero-tb-38",
+        "hero-greybough",
+        "hero-sindragosa"
+      ],
+      "oldAi": [
+        "hero-alakir",
+        "hero-millhouse-manastorm",
+        "hero-forest-warden-omu",
+        "hero-taethelan-bloodwatcher",
+        "hero-bg20-100",
+        "hero-tb-59",
+        "hero-kaelthas-sunstrider"
+      ]
+    },
+    {
+      "seed": 103470516,
+      "pirate": true,
+      "oldOptions": [
+        "hero-trade-prince-gallywix",
+        "hero-chenvaala",
+        "hero-tb-33",
+        "hero-ysera"
+      ],
+      "oldAi": [
+        "hero-tb-38",
+        "hero-bg20-100",
+        "hero-bg23-304",
+        "hero-kaelthas-sunstrider",
+        "hero-nozdormu",
+        "hero-millhouse-manastorm",
+        "hero-bartendotron"
+      ]
+    },
+    {
+      "seed": 103471298,
+      "pirate": false,
+      "oldOptions": [
+        "hero-sindragosa",
+        "hero-bg34-001",
+        "hero-bg20-100",
+        "hero-greybough"
+      ],
+      "oldAi": [
+        "hero-bg20-102",
+        "hero-rakanishu",
+        "hero-bg33-001",
+        "hero-bartendotron",
+        "hero-tb-33",
+        "hero-deathwing",
+        "hero-tb-59"
+      ]
+    },
+    {
+      "seed": 103470565,
+      "pirate": true,
+      "oldOptions": [
+        "hero-patchwerk",
+        "hero-bg23-304",
+        "hero-bg33-001",
+        "hero-tb-59"
+      ],
+      "oldAi": [
+        "hero-tb-33",
+        "hero-alakir",
+        "hero-tb-42",
+        "hero-capn-hoggarr",
+        "hero-millhouse-manastorm",
+        "hero-forest-warden-omu",
+        "hero-greybough"
+      ]
+    },
+    {
+      "seed": 103471770,
+      "pirate": false,
+      "oldOptions": [
+        "hero-rakanishu",
+        "hero-alakir",
+        "hero-tb-38",
+        "hero-bg34-001"
+      ],
+      "oldAi": [
+        "hero-bartendotron",
+        "hero-sindragosa",
+        "hero-tb-17",
+        "hero-millhouse-manastorm",
+        "hero-bg20-102",
+        "hero-trade-prince-gallywix",
+        "hero-tb-56"
+      ]
+    },
+    {
+      "seed": 103470112,
+      "pirate": false,
+      "oldOptions": [
+        "hero-chenvaala",
+        "hero-ysera",
+        "hero-trade-prince-gallywix",
+        "hero-bartendotron"
+      ],
+      "oldAi": [
+        "hero-bg33-001",
+        "hero-millhouse-manastorm",
+        "hero-tb-17",
+        "hero-kaelthas-sunstrider",
+        "hero-bg23-304",
+        "hero-tb-38",
+        "hero-bg20-102"
+      ]
+    },
+    {
+      "seed": 103470740,
+      "pirate": true,
+      "oldOptions": [
+        "hero-ysera",
+        "hero-bartendotron",
+        "hero-bg23-304",
+        "hero-alakir"
+      ],
+      "oldAi": [
+        "hero-tb-15",
+        "hero-taethelan-bloodwatcher",
+        "hero-bg33-001",
+        "hero-forest-warden-omu",
+        "hero-tb-38",
+        "hero-trade-prince-gallywix",
+        "hero-tb-59"
+      ]
+    },
+    {
+      "seed": 103470099,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-33",
+        "hero-trade-prince-gallywix",
+        "hero-bg20-102",
+        "hero-chenvaala"
+      ],
+      "oldAi": [
+        "hero-tb-17",
+        "hero-tb-42",
+        "hero-alakir",
+        "hero-forest-warden-omu",
+        "hero-tb-15",
+        "hero-nozdormu",
+        "hero-kaelthas-sunstrider"
+      ]
+    },
+    {
+      "seed": 103470075,
+      "pirate": true,
+      "oldOptions": [
+        "hero-trade-prince-gallywix",
+        "hero-tb-56",
+        "hero-tb-38",
+        "hero-bg34-001"
+      ],
+      "oldAi": [
+        "hero-sindragosa",
+        "hero-bg23-304",
+        "hero-bg20-100",
+        "hero-alakir",
+        "hero-tb-59",
+        "hero-bartendotron",
+        "hero-ysera"
+      ]
+    },
+    {
+      "seed": 103470383,
+      "pirate": true,
+      "oldOptions": [
+        "hero-taethelan-bloodwatcher",
+        "hero-trade-prince-gallywix",
+        "hero-bg34-001",
+        "hero-capn-hoggarr"
+      ],
+      "oldAi": [
+        "hero-tb-38",
+        "hero-sindragosa",
+        "hero-patchwerk",
+        "hero-tb-33",
+        "hero-rakanishu",
+        "hero-bg23-304",
+        "hero-bg33-001"
+      ]
+    },
+    {
+      "seed": 103470584,
+      "pirate": true,
+      "oldOptions": [
+        "hero-forest-warden-omu",
+        "hero-taethelan-bloodwatcher",
+        "hero-nozdormu",
+        "hero-tb-56"
+      ],
+      "oldAi": [
+        "hero-greybough",
+        "hero-ysera",
+        "hero-sindragosa",
+        "hero-bg20-100",
+        "hero-tb-15",
+        "hero-rakanishu",
+        "hero-tb-42"
+      ]
+    },
+    {
+      "seed": 103470865,
+      "pirate": true,
+      "oldOptions": [
+        "hero-capn-hoggarr",
+        "hero-sindragosa",
+        "hero-trade-prince-gallywix",
+        "hero-alakir"
+      ],
+      "oldAi": [
+        "hero-nozdormu",
+        "hero-rakanishu",
+        "hero-tb-42",
+        "hero-bg34-001",
+        "hero-taethelan-bloodwatcher",
+        "hero-bg20-100",
+        "hero-bg23-304"
+      ]
+    },
+    {
+      "seed": 103471466,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-33",
+        "hero-millhouse-manastorm",
+        "hero-kaelthas-sunstrider",
+        "hero-bartendotron"
+      ],
+      "oldAi": [
+        "hero-patchwerk",
+        "hero-tb-15",
+        "hero-capn-hoggarr",
+        "hero-ysera",
+        "hero-deathwing",
+        "hero-bg34-001",
+        "hero-bg20-102"
+      ]
+    },
+    {
+      "seed": 103470393,
+      "pirate": true,
+      "oldOptions": [
+        "hero-bg34-001",
+        "hero-nozdormu",
+        "hero-bg23-304",
+        "hero-chenvaala"
+      ],
+      "oldAi": [
+        "hero-patchwerk",
+        "hero-kaelthas-sunstrider",
+        "hero-bg20-102",
+        "hero-rakanishu",
+        "hero-forest-warden-omu",
+        "hero-tb-02",
+        "hero-tb-42"
+      ]
+    },
+    {
+      "seed": 103470794,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-15",
+        "hero-bg20-102",
+        "hero-bartendotron",
+        "hero-patchwerk"
+      ],
+      "oldAi": [
+        "hero-bg20-100",
+        "hero-forest-warden-omu",
+        "hero-bg34-001",
+        "hero-nozdormu",
+        "hero-capn-hoggarr",
+        "hero-tb-33",
+        "hero-trade-prince-gallywix"
+      ]
+    },
+    {
+      "seed": 103471745,
+      "pirate": true,
+      "oldOptions": [
+        "hero-deathwing",
+        "hero-trade-prince-gallywix",
+        "hero-tb-38",
+        "hero-sindragosa"
+      ],
+      "oldAi": [
+        "hero-bg23-304",
+        "hero-alakir",
+        "hero-capn-hoggarr",
+        "hero-patchwerk",
+        "hero-tb-42",
+        "hero-tb-02",
+        "hero-greybough"
+      ]
+    },
+    {
+      "seed": 103470710,
+      "pirate": true,
+      "oldOptions": [
+        "hero-taethelan-bloodwatcher",
+        "hero-bg20-103",
+        "hero-bg20-100",
+        "hero-patchwerk"
+      ],
+      "oldAi": [
+        "hero-tb-42",
+        "hero-kaelthas-sunstrider",
+        "hero-greybough",
+        "hero-bg33-001",
+        "hero-tb-02",
+        "hero-forest-warden-omu",
+        "hero-bg34-001"
+      ]
+    },
+    {
+      "seed": 103470264,
+      "pirate": false,
+      "oldOptions": [
+        "hero-deathwing",
+        "hero-bg33-001",
+        "hero-bg20-103",
+        "hero-millhouse-manastorm"
+      ],
+      "oldAi": [
+        "hero-tb-17",
+        "hero-sindragosa",
+        "hero-greybough",
+        "hero-bg20-102",
+        "hero-chenvaala",
+        "hero-bg20-100",
+        "hero-tb-15"
+      ]
+    },
+    {
+      "seed": 103471735,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-02",
+        "hero-tb-33",
+        "hero-alakir",
+        "hero-millhouse-manastorm"
+      ],
+      "oldAi": [
+        "hero-tb-42",
+        "hero-bg20-102",
+        "hero-deathwing",
+        "hero-bg20-100",
+        "hero-ysera",
+        "hero-forest-warden-omu",
+        "hero-patchwerk"
+      ]
+    },
+    {
+      "seed": 103471590,
+      "pirate": false,
+      "oldOptions": [
+        "hero-bg20-103",
+        "hero-tb-33",
+        "hero-tb-59",
+        "hero-rakanishu"
+      ],
+      "oldAi": [
+        "hero-alakir",
+        "hero-nozdormu",
+        "hero-greybough",
+        "hero-trade-prince-gallywix",
+        "hero-bg23-304",
+        "hero-tb-42",
+        "hero-bg33-001"
+      ]
+    },
+    {
+      "seed": 103471999,
+      "pirate": false,
+      "oldOptions": [
+        "hero-bg23-304",
+        "hero-millhouse-manastorm",
+        "hero-forest-warden-omu",
+        "hero-patchwerk"
+      ],
+      "oldAi": [
+        "hero-tb-02",
+        "hero-rakanishu",
+        "hero-bg20-103",
+        "hero-taethelan-bloodwatcher",
+        "hero-trade-prince-gallywix",
+        "hero-nozdormu",
+        "hero-bg20-100"
+      ]
+    },
+    {
+      "seed": 103471792,
+      "pirate": false,
+      "oldOptions": [
+        "hero-ysera",
+        "hero-kaelthas-sunstrider",
+        "hero-deathwing",
+        "hero-taethelan-bloodwatcher"
+      ],
+      "oldAi": [
+        "hero-bg34-001",
+        "hero-forest-warden-omu",
+        "hero-tb-15",
+        "hero-tb-56",
+        "hero-bg20-100",
+        "hero-millhouse-manastorm",
+        "hero-nozdormu"
+      ]
+    },
+    {
+      "seed": 103470168,
+      "pirate": false,
+      "oldOptions": [
+        "hero-tb-33",
+        "hero-chenvaala",
+        "hero-greybough",
+        "hero-tb-17"
+      ],
+      "oldAi": [
+        "hero-tb-15",
+        "hero-forest-warden-omu",
+        "hero-taethelan-bloodwatcher",
+        "hero-bartendotron",
+        "hero-rakanishu",
+        "hero-tb-38",
+        "hero-patchwerk"
+      ]
+    },
+    {
+      "seed": 103471103,
+      "pirate": false,
+      "oldOptions": [
+        "hero-tb-42",
+        "hero-tb-59",
+        "hero-millhouse-manastorm",
+        "hero-bg33-001"
+      ],
+      "oldAi": [
+        "hero-kaelthas-sunstrider",
+        "hero-bg20-103",
+        "hero-tb-33",
+        "hero-greybough",
+        "hero-alakir",
+        "hero-bg20-102",
+        "hero-bg20-100"
+      ]
+    },
+    {
+      "seed": 103471282,
+      "pirate": true,
+      "oldOptions": [
+        "hero-rakanishu",
+        "hero-tb-42",
+        "hero-trade-prince-gallywix",
+        "hero-tb-56"
+      ],
+      "oldAi": [
+        "hero-bg20-100",
+        "hero-patchwerk",
+        "hero-tb-33",
+        "hero-bg34-001",
+        "hero-millhouse-manastorm",
+        "hero-bg20-102",
+        "hero-tb-02"
+      ]
+    },
+    {
+      "seed": 103470054,
+      "pirate": false,
+      "oldOptions": [
+        "hero-sindragosa",
+        "hero-bg23-304",
+        "hero-tb-56",
+        "hero-tb-42"
+      ],
+      "oldAi": [
+        "hero-bg34-001",
+        "hero-bg20-100",
+        "hero-kaelthas-sunstrider",
+        "hero-taethelan-bloodwatcher",
+        "hero-nozdormu",
+        "hero-trade-prince-gallywix",
+        "hero-tb-33"
+      ]
+    },
+    {
+      "seed": 103470677,
+      "pirate": false,
+      "oldOptions": [
+        "hero-millhouse-manastorm",
+        "hero-bg20-102",
+        "hero-bg33-001",
+        "hero-tb-38"
+      ],
+      "oldAi": [
+        "hero-alakir",
+        "hero-forest-warden-omu",
+        "hero-bg23-304",
+        "hero-sindragosa",
+        "hero-rakanishu",
+        "hero-tb-59",
+        "hero-taethelan-bloodwatcher"
+      ]
+    },
+    {
+      "seed": 103471871,
+      "pirate": true,
+      "oldOptions": [
+        "hero-bg23-304",
+        "hero-rakanishu",
+        "hero-capn-hoggarr",
+        "hero-tb-33"
+      ],
+      "oldAi": [
+        "hero-sindragosa",
+        "hero-tb-17",
+        "hero-millhouse-manastorm",
+        "hero-bg20-100",
+        "hero-bg34-001",
+        "hero-bg33-001",
+        "hero-bg20-102"
+      ]
+    },
+    {
+      "seed": 103471072,
+      "pirate": false,
+      "oldOptions": [
+        "hero-patchwerk",
+        "hero-forest-warden-omu",
+        "hero-tb-15",
+        "hero-bg20-103"
+      ],
+      "oldAi": [
+        "hero-tb-42",
+        "hero-deathwing",
+        "hero-chenvaala",
+        "hero-bg33-001",
+        "hero-bg23-304",
+        "hero-bg20-100",
+        "hero-nozdormu"
+      ]
+    },
+    {
+      "seed": 103470380,
+      "pirate": true,
+      "oldOptions": [
+        "hero-bartendotron",
+        "hero-deathwing",
+        "hero-kaelthas-sunstrider",
+        "hero-rakanishu"
+      ],
+      "oldAi": [
+        "hero-chenvaala",
+        "hero-tb-15",
+        "hero-bg20-102",
+        "hero-tb-38",
+        "hero-taethelan-bloodwatcher",
+        "hero-nozdormu",
+        "hero-bg33-001"
+      ]
+    },
+    {
+      "seed": 103470003,
+      "pirate": false,
+      "oldOptions": [
+        "hero-sindragosa",
+        "hero-greybough",
+        "hero-bg33-001",
+        "hero-tb-59"
+      ],
+      "oldAi": [
+        "hero-tb-38",
+        "hero-bg20-100",
+        "hero-bartendotron",
+        "hero-tb-33",
+        "hero-patchwerk",
+        "hero-millhouse-manastorm",
+        "hero-alakir"
+      ]
+    },
+    {
+      "seed": 103471942,
+      "pirate": true,
+      "oldOptions": [
+        "hero-bg23-304",
+        "hero-tb-59",
+        "hero-bg34-001",
+        "hero-taethelan-bloodwatcher"
+      ],
+      "oldAi": [
+        "hero-capn-hoggarr",
+        "hero-tb-38",
+        "hero-patchwerk",
+        "hero-millhouse-manastorm",
+        "hero-greybough",
+        "hero-sindragosa",
+        "hero-bartendotron"
+      ]
+    },
+    {
+      "seed": 103471694,
+      "pirate": true,
+      "oldOptions": [
+        "hero-chenvaala",
+        "hero-ysera",
+        "hero-bg20-102",
+        "hero-tb-56"
+      ],
+      "oldAi": [
+        "hero-tb-17",
+        "hero-millhouse-manastorm",
+        "hero-tb-42",
+        "hero-greybough",
+        "hero-bg20-103",
+        "hero-deathwing",
+        "hero-capn-hoggarr"
+      ]
+    },
+    {
+      "seed": 103471558,
+      "pirate": false,
+      "oldOptions": [
+        "hero-trade-prince-gallywix",
+        "hero-millhouse-manastorm",
+        "hero-tb-38",
+        "hero-forest-warden-omu"
+      ],
+      "oldAi": [
+        "hero-tb-33",
+        "hero-tb-56",
+        "hero-alakir",
+        "hero-tb-59",
+        "hero-tb-02",
+        "hero-tb-42",
+        "hero-sindragosa"
+      ]
+    },
+    {
+      "seed": 103471626,
+      "pirate": true,
+      "oldOptions": [
+        "hero-millhouse-manastorm",
+        "hero-deathwing",
+        "hero-tb-38",
+        "hero-alakir"
+      ],
+      "oldAi": [
+        "hero-bg34-001",
+        "hero-tb-02",
+        "hero-sindragosa",
+        "hero-nozdormu",
+        "hero-tb-15",
+        "hero-kaelthas-sunstrider",
+        "hero-bg20-100"
+      ]
+    },
+    {
+      "seed": 103471500,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-38",
+        "hero-capn-hoggarr",
+        "hero-kaelthas-sunstrider",
+        "hero-tb-15"
+      ],
+      "oldAi": [
+        "hero-rakanishu",
+        "hero-taethelan-bloodwatcher",
+        "hero-nozdormu",
+        "hero-chenvaala",
+        "hero-bg20-100",
+        "hero-deathwing",
+        "hero-greybough"
+      ]
+    },
+    {
+      "seed": 103471098,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-17",
+        "hero-tb-02",
+        "hero-bg34-001",
+        "hero-deathwing"
+      ],
+      "oldAi": [
+        "hero-sindragosa",
+        "hero-patchwerk",
+        "hero-taethelan-bloodwatcher",
+        "hero-bartendotron",
+        "hero-nozdormu",
+        "hero-bg20-103",
+        "hero-tb-15"
+      ]
+    },
+    {
+      "seed": 103471624,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-02",
+        "hero-tb-17",
+        "hero-trade-prince-gallywix",
+        "hero-bg33-001"
+      ],
+      "oldAi": [
+        "hero-nozdormu",
+        "hero-tb-15",
+        "hero-alakir",
+        "hero-tb-56",
+        "hero-tb-42",
+        "hero-bg23-304",
+        "hero-deathwing"
+      ]
+    },
+    {
+      "seed": 103471271,
+      "pirate": true,
+      "oldOptions": [
+        "hero-kaelthas-sunstrider",
+        "hero-nozdormu",
+        "hero-tb-02",
+        "hero-deathwing"
+      ],
+      "oldAi": [
+        "hero-capn-hoggarr",
+        "hero-taethelan-bloodwatcher",
+        "hero-trade-prince-gallywix",
+        "hero-bg20-103",
+        "hero-forest-warden-omu",
+        "hero-bg23-304",
+        "hero-greybough"
+      ]
+    },
+    {
+      "seed": 103470221,
+      "pirate": true,
+      "oldOptions": [
+        "hero-bg34-001",
+        "hero-capn-hoggarr",
+        "hero-millhouse-manastorm",
+        "hero-tb-02"
+      ],
+      "oldAi": [
+        "hero-bg23-304",
+        "hero-bg20-102",
+        "hero-tb-33",
+        "hero-trade-prince-gallywix",
+        "hero-nozdormu",
+        "hero-bartendotron",
+        "hero-alakir"
+      ]
+    },
+    {
+      "seed": 103471037,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-17",
+        "hero-bg23-304",
+        "hero-tb-42",
+        "hero-ysera"
+      ],
+      "oldAi": [
+        "hero-bg33-001",
+        "hero-millhouse-manastorm",
+        "hero-tb-38",
+        "hero-rakanishu",
+        "hero-capn-hoggarr",
+        "hero-kaelthas-sunstrider",
+        "hero-nozdormu"
+      ]
+    },
+    {
+      "seed": 103471151,
+      "pirate": true,
+      "oldOptions": [
+        "hero-patchwerk",
+        "hero-millhouse-manastorm",
+        "hero-tb-42",
+        "hero-bg33-001"
+      ],
+      "oldAi": [
+        "hero-forest-warden-omu",
+        "hero-tb-02",
+        "hero-bg20-100",
+        "hero-tb-38",
+        "hero-rakanishu",
+        "hero-bg34-001",
+        "hero-nozdormu"
+      ]
+    },
+    {
+      "seed": 103471152,
+      "pirate": true,
+      "oldOptions": [
+        "hero-taethelan-bloodwatcher",
+        "hero-bg33-001",
+        "hero-bg20-102",
+        "hero-millhouse-manastorm"
+      ],
+      "oldAi": [
+        "hero-tb-59",
+        "hero-forest-warden-omu",
+        "hero-tb-42",
+        "hero-bg20-100",
+        "hero-alakir",
+        "hero-patchwerk",
+        "hero-sindragosa"
+      ]
+    },
+    {
+      "seed": 103471737,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-59",
+        "hero-tb-38",
+        "hero-patchwerk",
+        "hero-bg20-100"
+      ],
+      "oldAi": [
+        "hero-tb-33",
+        "hero-tb-02",
+        "hero-taethelan-bloodwatcher",
+        "hero-capn-hoggarr",
+        "hero-bg33-001",
+        "hero-alakir",
+        "hero-ysera"
+      ]
+    },
+    {
+      "seed": 103471520,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-42",
+        "hero-chenvaala",
+        "hero-tb-59",
+        "hero-rakanishu"
+      ],
+      "oldAi": [
+        "hero-tb-33",
+        "hero-bg23-304",
+        "hero-nozdormu",
+        "hero-bg34-001",
+        "hero-bg20-102",
+        "hero-tb-02",
+        "hero-bg33-001"
+      ]
+    },
+    {
+      "seed": 103470071,
+      "pirate": false,
+      "oldOptions": [
+        "hero-trade-prince-gallywix",
+        "hero-tb-59",
+        "hero-tb-38",
+        "hero-tb-56"
+      ],
+      "oldAi": [
+        "hero-deathwing",
+        "hero-sindragosa",
+        "hero-bg20-100",
+        "hero-rakanishu",
+        "hero-bg20-102",
+        "hero-alakir",
+        "hero-tb-17"
+      ]
+    },
+    {
+      "seed": 103471304,
+      "pirate": false,
+      "oldOptions": [
+        "hero-tb-15",
+        "hero-tb-02",
+        "hero-bg20-103",
+        "hero-bartendotron"
+      ],
+      "oldAi": [
+        "hero-deathwing",
+        "hero-bg34-001",
+        "hero-patchwerk",
+        "hero-greybough",
+        "hero-trade-prince-gallywix",
+        "hero-rakanishu",
+        "hero-nozdormu"
+      ]
+    },
+    {
+      "seed": 103471232,
+      "pirate": false,
+      "oldOptions": [
+        "hero-chenvaala",
+        "hero-tb-33",
+        "hero-bg23-304",
+        "hero-millhouse-manastorm"
+      ],
+      "oldAi": [
+        "hero-rakanishu",
+        "hero-forest-warden-omu",
+        "hero-ysera",
+        "hero-bartendotron",
+        "hero-sindragosa",
+        "hero-trade-prince-gallywix",
+        "hero-kaelthas-sunstrider"
+      ]
+    },
+    {
+      "seed": 103470526,
+      "pirate": false,
+      "oldOptions": [
+        "hero-bg23-304",
+        "hero-bg20-102",
+        "hero-kaelthas-sunstrider",
+        "hero-tb-33"
+      ],
+      "oldAi": [
+        "hero-millhouse-manastorm",
+        "hero-sindragosa",
+        "hero-rakanishu",
+        "hero-bartendotron",
+        "hero-alakir",
+        "hero-tb-15",
+        "hero-deathwing"
+      ]
+    },
+    {
+      "seed": 103470497,
+      "pirate": true,
+      "oldOptions": [
+        "hero-rakanishu",
+        "hero-chenvaala",
+        "hero-capn-hoggarr",
+        "hero-tb-38"
+      ],
+      "oldAi": [
+        "hero-millhouse-manastorm",
+        "hero-alakir",
+        "hero-sindragosa",
+        "hero-bg20-100",
+        "hero-deathwing",
+        "hero-forest-warden-omu",
+        "hero-tb-42"
+      ]
+    },
+    {
+      "seed": 103471369,
+      "pirate": true,
+      "oldOptions": [
+        "hero-chenvaala",
+        "hero-nozdormu",
+        "hero-patchwerk",
+        "hero-tb-59"
+      ],
+      "oldAi": [
+        "hero-bartendotron",
+        "hero-kaelthas-sunstrider",
+        "hero-bg23-304",
+        "hero-tb-42",
+        "hero-deathwing",
+        "hero-bg33-001",
+        "hero-tb-02"
+      ]
+    },
+    {
+      "seed": 103471461,
+      "pirate": false,
+      "oldOptions": [
+        "hero-tb-59",
+        "hero-chenvaala",
+        "hero-tb-17",
+        "hero-nozdormu"
+      ],
+      "oldAi": [
+        "hero-bartendotron",
+        "hero-millhouse-manastorm",
+        "hero-tb-33",
+        "hero-trade-prince-gallywix",
+        "hero-tb-38",
+        "hero-greybough",
+        "hero-taethelan-bloodwatcher"
+      ]
+    },
+    {
+      "seed": 103470143,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-15",
+        "hero-bg20-100",
+        "hero-patchwerk",
+        "hero-rakanishu"
+      ],
+      "oldAi": [
+        "hero-bartendotron",
+        "hero-bg20-103",
+        "hero-tb-59",
+        "hero-deathwing",
+        "hero-bg33-001",
+        "hero-tb-02",
+        "hero-bg20-102"
+      ]
+    },
+    {
+      "seed": 103470765,
+      "pirate": true,
+      "oldOptions": [
+        "hero-bg20-100",
+        "hero-tb-59",
+        "hero-greybough",
+        "hero-tb-38"
+      ],
+      "oldAi": [
+        "hero-forest-warden-omu",
+        "hero-bg34-001",
+        "hero-bg33-001",
+        "hero-bg20-102",
+        "hero-bartendotron",
+        "hero-taethelan-bloodwatcher",
+        "hero-kaelthas-sunstrider"
+      ]
+    },
+    {
+      "seed": 103471239,
+      "pirate": false,
+      "oldOptions": [
+        "hero-bg23-304",
+        "hero-trade-prince-gallywix",
+        "hero-ysera",
+        "hero-taethelan-bloodwatcher"
+      ],
+      "oldAi": [
+        "hero-sindragosa",
+        "hero-bg33-001",
+        "hero-tb-59",
+        "hero-alakir",
+        "hero-bg20-102",
+        "hero-tb-15",
+        "hero-nozdormu"
+      ]
+    },
+    {
+      "seed": 103471196,
+      "pirate": true,
+      "oldOptions": [
+        "hero-taethelan-bloodwatcher",
+        "hero-tb-38",
+        "hero-tb-59",
+        "hero-bg20-100"
+      ],
+      "oldAi": [
+        "hero-rakanishu",
+        "hero-bg20-102",
+        "hero-patchwerk",
+        "hero-bg33-001",
+        "hero-kaelthas-sunstrider",
+        "hero-alakir",
+        "hero-tb-17"
+      ]
+    },
+    {
+      "seed": 103470763,
+      "pirate": true,
+      "oldOptions": [
+        "hero-chenvaala",
+        "hero-bg20-102",
+        "hero-deathwing",
+        "hero-tb-38"
+      ],
+      "oldAi": [
+        "hero-kaelthas-sunstrider",
+        "hero-tb-59",
+        "hero-bg20-100",
+        "hero-capn-hoggarr",
+        "hero-bg20-103",
+        "hero-taethelan-bloodwatcher",
+        "hero-nozdormu"
+      ]
+    },
+    {
+      "seed": 103471763,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-33",
+        "hero-rakanishu",
+        "hero-forest-warden-omu",
+        "hero-nozdormu"
+      ],
+      "oldAi": [
+        "hero-tb-15",
+        "hero-bg20-102",
+        "hero-bg34-001",
+        "hero-bg20-100",
+        "hero-bg20-103",
+        "hero-tb-02",
+        "hero-patchwerk"
+      ]
+    },
+    {
+      "seed": 103471393,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-38",
+        "hero-bg34-001",
+        "hero-capn-hoggarr",
+        "hero-tb-42"
+      ],
+      "oldAi": [
+        "hero-ysera",
+        "hero-tb-17",
+        "hero-tb-56",
+        "hero-trade-prince-gallywix",
+        "hero-patchwerk",
+        "hero-chenvaala",
+        "hero-tb-33"
+      ]
+    },
+    {
+      "seed": 103470580,
+      "pirate": false,
+      "oldOptions": [
+        "hero-nozdormu",
+        "hero-tb-59",
+        "hero-bg34-001",
+        "hero-patchwerk"
+      ],
+      "oldAi": [
+        "hero-kaelthas-sunstrider",
+        "hero-bartendotron",
+        "hero-tb-15",
+        "hero-tb-38",
+        "hero-trade-prince-gallywix",
+        "hero-bg23-304",
+        "hero-tb-17"
+      ]
+    },
+    {
+      "seed": 103471731,
+      "pirate": false,
+      "oldOptions": [
+        "hero-bartendotron",
+        "hero-sindragosa",
+        "hero-alakir",
+        "hero-bg34-001"
+      ],
+      "oldAi": [
+        "hero-bg23-304",
+        "hero-patchwerk",
+        "hero-millhouse-manastorm",
+        "hero-kaelthas-sunstrider",
+        "hero-tb-38",
+        "hero-bg20-102",
+        "hero-bg20-103"
+      ]
+    },
+    {
+      "seed": 103470767,
+      "pirate": true,
+      "oldOptions": [
+        "hero-nozdormu",
+        "hero-forest-warden-omu",
+        "hero-bg20-102",
+        "hero-bg20-100"
+      ],
+      "oldAi": [
+        "hero-greybough",
+        "hero-tb-02",
+        "hero-trade-prince-gallywix",
+        "hero-tb-33",
+        "hero-patchwerk",
+        "hero-bartendotron",
+        "hero-tb-15"
+      ]
+    },
+    {
+      "seed": 103471611,
+      "pirate": true,
+      "oldOptions": [
+        "hero-rakanishu",
+        "hero-taethelan-bloodwatcher",
+        "hero-forest-warden-omu",
+        "hero-trade-prince-gallywix"
+      ],
+      "oldAi": [
+        "hero-tb-59",
+        "hero-bg33-001",
+        "hero-kaelthas-sunstrider",
+        "hero-nozdormu",
+        "hero-tb-42",
+        "hero-tb-02",
+        "hero-millhouse-manastorm"
+      ]
+    },
+    {
+      "seed": 103470517,
+      "pirate": true,
+      "oldOptions": [
+        "hero-patchwerk",
+        "hero-greybough",
+        "hero-deathwing",
+        "hero-tb-38"
+      ],
+      "oldAi": [
+        "hero-tb-42",
+        "hero-tb-33",
+        "hero-forest-warden-omu",
+        "hero-tb-02",
+        "hero-nozdormu",
+        "hero-rakanishu",
+        "hero-bg20-100"
+      ]
+    },
+    {
+      "seed": 103470314,
+      "pirate": true,
+      "oldOptions": [
+        "hero-trade-prince-gallywix",
+        "hero-tb-33",
+        "hero-nozdormu",
+        "hero-bg20-102"
+      ],
+      "oldAi": [
+        "hero-bg23-304",
+        "hero-tb-38",
+        "hero-sindragosa",
+        "hero-millhouse-manastorm",
+        "hero-patchwerk",
+        "hero-bg34-001",
+        "hero-bg20-103"
+      ]
+    },
+    {
+      "seed": 103470673,
+      "pirate": true,
+      "oldOptions": [
+        "hero-greybough",
+        "hero-bg33-001",
+        "hero-bg23-304",
+        "hero-tb-38"
+      ],
+      "oldAi": [
+        "hero-alakir",
+        "hero-nozdormu",
+        "hero-forest-warden-omu",
+        "hero-taethelan-bloodwatcher",
+        "hero-tb-02",
+        "hero-deathwing",
+        "hero-bg34-001"
+      ]
+    },
+    {
+      "seed": 103470534,
+      "pirate": false,
+      "oldOptions": [
+        "hero-ysera",
+        "hero-tb-38",
+        "hero-tb-33",
+        "hero-patchwerk"
+      ],
+      "oldAi": [
+        "hero-bg20-100",
+        "hero-trade-prince-gallywix",
+        "hero-bg34-001",
+        "hero-bg20-102",
+        "hero-deathwing",
+        "hero-sindragosa",
+        "hero-tb-59"
+      ]
+    },
+    {
+      "seed": 103470605,
+      "pirate": false,
+      "oldOptions": [
+        "hero-tb-02",
+        "hero-millhouse-manastorm",
+        "hero-bg20-102",
+        "hero-ysera"
+      ],
+      "oldAi": [
+        "hero-tb-42",
+        "hero-kaelthas-sunstrider",
+        "hero-tb-56",
+        "hero-rakanishu",
+        "hero-bg34-001",
+        "hero-tb-59",
+        "hero-trade-prince-gallywix"
+      ]
+    },
+    {
+      "seed": 103471384,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-15",
+        "hero-trade-prince-gallywix",
+        "hero-tb-33",
+        "hero-bg33-001"
+      ],
+      "oldAi": [
+        "hero-tb-42",
+        "hero-capn-hoggarr",
+        "hero-chenvaala",
+        "hero-rakanishu",
+        "hero-tb-17",
+        "hero-forest-warden-omu",
+        "hero-millhouse-manastorm"
+      ]
+    },
+    {
+      "seed": 103471748,
+      "pirate": true,
+      "oldOptions": [
+        "hero-bg23-304",
+        "hero-tb-42",
+        "hero-trade-prince-gallywix",
+        "hero-millhouse-manastorm"
+      ],
+      "oldAi": [
+        "hero-bg33-001",
+        "hero-ysera",
+        "hero-tb-59",
+        "hero-bartendotron",
+        "hero-alakir",
+        "hero-tb-56",
+        "hero-taethelan-bloodwatcher"
+      ]
+    },
+    {
+      "seed": 103471060,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-38",
+        "hero-sindragosa",
+        "hero-tb-59",
+        "hero-bg20-102"
+      ],
+      "oldAi": [
+        "hero-bg34-001",
+        "hero-alakir",
+        "hero-capn-hoggarr",
+        "hero-trade-prince-gallywix",
+        "hero-tb-17",
+        "hero-forest-warden-omu",
+        "hero-greybough"
+      ]
+    },
+    {
+      "seed": 103470641,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-15",
+        "hero-millhouse-manastorm",
+        "hero-rakanishu",
+        "hero-bg20-100"
+      ],
+      "oldAi": [
+        "hero-sindragosa",
+        "hero-tb-33",
+        "hero-deathwing",
+        "hero-tb-17",
+        "hero-bg33-001",
+        "hero-nozdormu",
+        "hero-kaelthas-sunstrider"
+      ]
+    },
+    {
+      "seed": 103471554,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-42",
+        "hero-nozdormu",
+        "hero-bg20-102",
+        "hero-trade-prince-gallywix"
+      ],
+      "oldAi": [
+        "hero-bartendotron",
+        "hero-tb-02",
+        "hero-ysera",
+        "hero-alakir",
+        "hero-tb-59",
+        "hero-tb-56",
+        "hero-tb-38"
+      ]
+    },
+    {
+      "seed": 103471293,
+      "pirate": true,
+      "oldOptions": [
+        "hero-bg34-001",
+        "hero-tb-17",
+        "hero-sindragosa",
+        "hero-tb-15"
+      ],
+      "oldAi": [
+        "hero-kaelthas-sunstrider",
+        "hero-tb-59",
+        "hero-patchwerk",
+        "hero-tb-02",
+        "hero-trade-prince-gallywix",
+        "hero-bg20-100",
+        "hero-bartendotron"
+      ]
+    },
+    {
+      "seed": 103470508,
+      "pirate": true,
+      "oldOptions": [
+        "hero-bg23-304",
+        "hero-rakanishu",
+        "hero-bartendotron",
+        "hero-taethelan-bloodwatcher"
+      ],
+      "oldAi": [
+        "hero-capn-hoggarr",
+        "hero-nozdormu",
+        "hero-bg20-100",
+        "hero-ysera",
+        "hero-bg20-102",
+        "hero-greybough",
+        "hero-bg34-001"
+      ]
+    },
+    {
+      "seed": 103471095,
+      "pirate": false,
+      "oldOptions": [
+        "hero-nozdormu",
+        "hero-bg20-102",
+        "hero-sindragosa",
+        "hero-bg20-103"
+      ],
+      "oldAi": [
+        "hero-alakir",
+        "hero-forest-warden-omu",
+        "hero-bg20-100",
+        "hero-rakanishu",
+        "hero-tb-38",
+        "hero-kaelthas-sunstrider",
+        "hero-tb-02"
+      ]
+    },
+    {
+      "seed": 103470296,
+      "pirate": false,
+      "oldOptions": [
+        "hero-ysera",
+        "hero-bg20-100",
+        "hero-taethelan-bloodwatcher",
+        "hero-tb-38"
+      ],
+      "oldAi": [
+        "hero-bg34-001",
+        "hero-deathwing",
+        "hero-tb-15",
+        "hero-tb-56",
+        "hero-trade-prince-gallywix",
+        "hero-tb-17",
+        "hero-forest-warden-omu"
+      ]
+    },
+    {
+      "seed": 103471963,
+      "pirate": false,
+      "oldOptions": [
+        "hero-bg20-102",
+        "hero-alakir",
+        "hero-tb-15",
+        "hero-bartendotron"
+      ],
+      "oldAi": [
+        "hero-millhouse-manastorm",
+        "hero-bg34-001",
+        "hero-bg33-001",
+        "hero-tb-33",
+        "hero-tb-38",
+        "hero-bg23-304",
+        "hero-rakanishu"
+      ]
+    },
+    {
+      "seed": 103471556,
+      "pirate": true,
+      "oldOptions": [
+        "hero-tb-59",
+        "hero-rakanishu",
+        "hero-tb-56",
+        "hero-chenvaala"
+      ],
+      "oldAi": [
+        "hero-patchwerk",
+        "hero-sindragosa",
+        "hero-bg20-103",
+        "hero-alakir",
+        "hero-tb-38",
+        "hero-greybough",
+        "hero-millhouse-manastorm"
+      ]
+    },
+    {
+      "seed": 103470535,
+      "pirate": false,
+      "oldOptions": [
+        "hero-nozdormu",
+        "hero-tb-33",
+        "hero-alakir",
+        "hero-tb-02"
+      ],
+      "oldAi": [
+        "hero-bg33-001",
+        "hero-patchwerk",
+        "hero-taethelan-bloodwatcher",
+        "hero-tb-15",
+        "hero-bartendotron",
+        "hero-tb-42",
+        "hero-bg23-304"
+      ]
+    },
+    {
+      "seed": 103471478,
+      "pirate": false,
+      "oldOptions": [
+        "hero-tb-33",
+        "hero-alakir",
+        "hero-millhouse-manastorm",
+        "hero-patchwerk"
+      ],
+      "oldAi": [
+        "hero-ysera",
+        "hero-rakanishu",
+        "hero-tb-38",
+        "hero-kaelthas-sunstrider",
+        "hero-tb-56",
+        "hero-tb-59",
+        "hero-bg33-001"
+      ]
+    },
+    {
+      "seed": 103470978,
+      "pirate": false,
+      "oldOptions": [
+        "hero-tb-15",
+        "hero-bg23-304",
+        "hero-bg20-100",
+        "hero-patchwerk"
+      ],
+      "oldAi": [
+        "hero-taethelan-bloodwatcher",
+        "hero-tb-17",
+        "hero-tb-02",
+        "hero-alakir",
+        "hero-tb-59",
+        "hero-tb-38",
+        "hero-tb-33"
+      ]
+    }
+  ],
+  "schedule": [
+    {
+      "seed": 103470102,
+      "stratum": "unconditional",
+      "pirate": false
+    },
+    {
+      "seed": 103470721,
+      "stratum": "unconditional",
+      "pirate": false
+    },
+    {
+      "seed": 103470900,
+      "stratum": "unconditional",
+      "pirate": true
+    },
+    {
+      "seed": 103471945,
+      "stratum": "unconditional",
+      "pirate": true
+    },
+    {
+      "seed": 103471377,
+      "stratum": "pirate-prior-assigned",
+      "pirate": true
+    },
+    {
+      "seed": 103470516,
+      "stratum": "pirate-prior-assigned",
+      "pirate": true
+    },
+    {
+      "seed": 103470565,
+      "stratum": "pirate-prior-assigned",
+      "pirate": true
+    },
+    {
+      "seed": 103470075,
+      "stratum": "pirate-prior-assigned",
+      "pirate": true
+    },
+    {
+      "seed": 103471959,
+      "stratum": "nonpirate",
+      "pirate": false
+    },
+    {
+      "seed": 103470658,
+      "stratum": "nonpirate",
+      "pirate": false
+    },
+    {
+      "seed": 103471455,
+      "stratum": "nonpirate",
+      "pirate": false
+    },
+    {
+      "seed": 103471320,
+      "stratum": "nonpirate",
+      "pirate": false
+    }
+  ],
+  "playedGames": 0,
+  "maxPhases": 80
+}

@@ -1,3 +1,4 @@
+import {isV182HeroLobbyAvailable} from "./s15-rotation-v182.ts";
 import {hasV180Rules,S15_V180_GEM_CONFISCATION_ID,isV180GemConfiscationPrint} from "./s15-rotation-v180.ts";
 import {hasV179Rules,S15_V179_EASTERLY_WINDS_ID,S15_V179_WAVE_OF_GOLD_ID,isV179UpdatedSpell} from "./s15-rotation-v179.ts";
 import {S15_SCARLET_SURVIVOR_ID,hasV177Rules} from "./s15-rotation-v177.ts";
@@ -24947,7 +24948,8 @@ function resolvePendingInteraction(
   }
 
   if (pending.kind === "heroChoice") {
-    if (!pending.optionIds.includes(action.optionInstanceId)) {
+    if (!pending.optionIds.includes(action.optionInstanceId) ||
+      !isV182HeroLobbyAvailable(state.contentVersion, action.optionInstanceId, state.activeTribes)) {
       return state;
     }
     let definition;
@@ -48216,7 +48218,7 @@ export function createLobbyGame(
   state.systemEventId = events[0]?.id ?? null;
   enableTavernSpecialAvailability(state);
 
-  const heroDeal = heroesAvailableForTribes(state.activeTribes);
+  const heroDeal = heroesAvailableForTribes(state.activeTribes, state.contentVersion);
   shuffleInPlace(state, heroDeal);
   const aiPlayers = state.players.filter((player) => !player.isHuman);
   if (heroDeal.length < HERO_OFFER_SIZE + aiPlayers.length) {

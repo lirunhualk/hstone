@@ -1,0 +1,85 @@
+{
+  "origin": "http://localhost:3000/",
+  "pirateSeed": 103473774,
+  "otherSeed": 103474406,
+  "results": [
+    {
+      "viewport": {
+        "width": 1368,
+        "height": 900
+      },
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v181",
+      "oldPirateOffer": [
+        "hero-deathwing",
+        "hero-sindragosa",
+        "hero-alakir",
+        "hero-chenvaala"
+      ],
+      "oldPirateSindragosaSelectedAndReloaded": true,
+      "newVersion": "battlegrounds-36.0.3-247416-s15-mix-v182",
+      "newPirateOffer": [
+        "hero-bg34-001",
+        "hero-tb-59",
+        "hero-tb-02",
+        "hero-alakir"
+      ],
+      "newPirateAi": [
+        "hero-chenvaala",
+        "hero-tb-15",
+        "hero-tb-33",
+        "hero-tb-38",
+        "hero-taethelan-bloodwatcher",
+        "hero-capn-hoggarr",
+        "hero-tb-17"
+      ],
+      "newPirateSelectedAndReloaded": true,
+      "newNonPirateOffer": [
+        "hero-alakir",
+        "hero-tb-02",
+        "hero-bg34-001",
+        "hero-millhouse-manastorm"
+      ],
+      "newNonPirateMillhouseSelectedAndReloaded": true,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v181",
+      "oldPirateOffer": [
+        "hero-deathwing",
+        "hero-sindragosa",
+        "hero-alakir",
+        "hero-chenvaala"
+      ],
+      "oldPirateSindragosaSelectedAndReloaded": true,
+      "newVersion": "battlegrounds-36.0.3-247416-s15-mix-v182",
+      "newPirateOffer": [
+        "hero-bg34-001",
+        "hero-tb-59",
+        "hero-tb-02",
+        "hero-alakir"
+      ],
+      "newPirateAi": [
+        "hero-chenvaala",
+        "hero-tb-15",
+        "hero-tb-33",
+        "hero-tb-38",
+        "hero-taethelan-bloodwatcher",
+        "hero-capn-hoggarr",
+        "hero-tb-17"
+      ],
+      "newPirateSelectedAndReloaded": true,
+      "newNonPirateOffer": [
+        "hero-alakir",
+        "hero-tb-02",
+        "hero-bg34-001",
+        "hero-millhouse-manastorm"
+      ],
+      "newNonPirateMillhouseSelectedAndReloaded": true,
+      "errors": []
+    }
+  ]
+}

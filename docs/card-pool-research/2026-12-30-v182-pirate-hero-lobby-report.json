@@ -1,0 +1,59 @@
+{
+  "spec": {
+    "blockStart": 103473001,
+    "blockSize": 2000,
+    "salt": "r208-v182-pirate-hero-lobby-v2",
+    "candidateCount": 2000
+  },
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v181",
+    "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+    "initialHealth": 40
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v182",
+    "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+    "initialHealth": 40
+  },
+  "manifestSha256": "0392b355937df76b44e68ccc08a9aa050bfc2e2bfb8b5779e44c852772ebb748",
+  "rawSha256": "48baeb9fcc1be3495feb83af6cbd1293ea66d226dee81aa35b751d682cb07321",
+  "summary": {
+    "initialDeals": 96,
+    "initialPirateDeals": 59,
+    "oldPirateBannedOptions": 26,
+    "oldPirateBannedAi": 31,
+    "newPirateBannedOptions": 0,
+    "newPirateBannedAi": 0,
+    "nonPirateExact": 37,
+    "oldNonPirateBannedSlots": 27,
+    "newNonPirateBannedSlots": 27,
+    "oldPirateByHero": {
+      "hero-sindragosa": 25,
+      "hero-millhouse-manastorm": 32
+    },
+    "newPirateByHero": {},
+    "oldPirateByAiSeat": {
+      "1": 3,
+      "2": 2,
+      "3": 7,
+      "4": 6,
+      "6": 6,
+      "7": 7
+    },
+    "newPirateByAiSeat": {},
+    "gamePairs": 12,
+    "oldPhases": 428,
+    "newPhases": 440,
+    "oldParentParity": 428,
+    "newSaveChecks": 440,
+    "oldSaveChecks": 428,
+    "nonPiratePhaseParity": 220,
+    "oldPirateAssigned": 7,
+    "newPirateAssigned": 0,
+    "promotion": false
+  }
+}

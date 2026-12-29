@@ -1,3 +1,4 @@
+import {hasV182Rules,isV182HeroLobbyAvailable} from "./s15-rotation-v182.ts";
 import {S15_SCARLET_SURVIVOR_ID,hasV177Rules} from "./s15-rotation-v177.ts";
 import {hasV176Rules} from "./s15-rotation-v176.ts";
 import {hasV175Rules,VAULT_SYSTEM_EVENT_ID,VAULT_PENDING_ROUND_COUNTER} from "./s15-rotation-v175.ts";
@@ -614,6 +615,11 @@ function repairStaleLobbyInteraction(
     return true;
   }
   if (pending.kind === "heroChoice") {
+    if (hasV182Rules(value.contentVersion) && (
+      !Array.isArray(value.activeTribes) || !value.activeTribes.every(isTribe) ||
+      !Array.isArray(pending.optionIds) ||
+      !pending.optionIds.every(id => typeof id === "string" && isV182HeroLobbyAvailable(value.contentVersion, id, value.activeTribes as Tribe[]))
+    )) return false;
     if (
       !Array.isArray(pending.optionIds) ||
       pending.optionIds.length !== 4 ||

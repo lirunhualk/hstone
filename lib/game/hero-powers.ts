@@ -2,6 +2,8 @@
 // Total: 120 heroes, 120 hero powers
 // Based on HearthstoneJSON build 247416 (patch 36.0.3)
 
+import {isV182HeroLobbyAvailable} from "./s15-rotation-v182.ts";
+
 import type {
   HeroDefinition,
   HeroPowerDefinition,
@@ -2088,8 +2090,9 @@ function heroPowerIsAvailableForTribes(
 export function heroIsAvailableForTribes(
   definition: HeroDefinition,
   activeTribes: readonly Tribe[],
+  rosterVersion?: unknown,
 ): boolean {
-  return heroPowerIsAvailableForTribes(
+  return isV182HeroLobbyAvailable(rosterVersion, definition.id, activeTribes) && heroPowerIsAvailableForTribes(
     definition.heroPowerId,
     activeTribes,
   );
@@ -2097,12 +2100,13 @@ export function heroIsAvailableForTribes(
 
 export function heroesAvailableForTribes(
   activeTribes: readonly Tribe[],
+  rosterVersion?: unknown,
 ): HeroDefinition[] {
   return HERO_DEFINITIONS
     .filter(
       (d) =>
         heroPowerIsPlayable(d.heroPowerId) &&
-        heroIsAvailableForTribes(d as unknown as HeroDefinition, activeTribes),
+        heroIsAvailableForTribes(d as unknown as HeroDefinition, activeTribes, rosterVersion),
     )
     .map((d) => ({ ...(d as unknown as HeroDefinition), associatedTribes: undefined }));
 }

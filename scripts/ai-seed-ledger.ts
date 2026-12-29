@@ -3495,6 +3495,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103462000,
       retirementReason: "predeclared-independent-quilboar-retirement-native-new-legacy",
     }),
+    Object.freeze({
+      id: "frostlamp-v182-103470001-pirate-hero-lobby",
+      disposition: "consumed",
+      startSeed: 103470001,
+      endSeed: 103472000,
+      retirementReason: "launched-audit-initialization-failed-input-mutating-save-normalization-zero-games",
+    }),
+    Object.freeze({
+      id: "frostlamp-v182-103473001-pirate-hero-lobby",
+      disposition: "consumed",
+      startSeed: 103473001,
+      endSeed: 103475000,
+      retirementReason: "predeclared-independent-hero-lobby-rule-new-legacy",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

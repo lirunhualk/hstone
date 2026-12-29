@@ -1,0 +1,34 @@
+{
+  "frozenParent": "9b9196420bc5c9881911077b1f8838e6f10144cc",
+  "manifestSha256": "0392b355937df76b44e68ccc08a9aa050bfc2e2bfb8b5779e44c852772ebb748",
+  "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "a79ea990978a711fcd890ec3289ca47bbc0c710a9a4606443006e3730ca3d1b3",
+    "lib/game/engine.ts": "492360ee04b26ac250f976850fa6bead4e45c51606e1c9b080b19c10be629e95",
+    "lib/game/hero-powers.ts": "200c18267b1ab27ce541018b0acef03c9317636978688bcfecb115833363cd31",
+    "lib/game/save.ts": "c33fdadd6b8e1776e34b1c8ca249804bdfe581a937b3af856a3a38931b8768f6",
+    "lib/game/s15-rotation-v181.ts": "8e022e714a2fb4008261dbd52c223cb5b65567fb2075aea99660ff3cfe13c729",
+    "lib/game/s15-rotation-v182.ts": "6f358eaee2ed857e9a73c4d6961afb815d058578db8fb5025513b5659a870ae4",
+    "scripts/smoke-s15-v182-pirate-hero-lobby.ts": "6a859e1ea2d2c81f5f26df4200f94ed535354f5ca40a9de63fd7e448b9f8d0db",
+    "scripts/ai-seed-ledger.ts": "e0fec35b5244a99006f88be6b8b32d899c0cfaf24bd2d316eb35e637caeb4740"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "c3e1027f13858bba2d54ee50d2e15ae7a45d9a93f5a8da136a53a11641b7c84f",
+    "lib/game/engine.ts": "eed15397d70b5ab631e96b4f27d80de8300c901948a10ea7af1e5c562d940725",
+    "lib/game/hero-powers.ts": "9f32e1ab2602b45f8742e9140bc91a0346b1e2b804a6ac61b1296febcc5911b8",
+    "lib/game/save.ts": "ab74b13e27327270be6996e7574b65f814426f65993d183d5889cdc10967739e",
+    "lib/game/s15-rotation-v181.ts": "6614553cd208d5ea6215afe806825692925d359c1326286eccd8ba0f5a29848e",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "3edb04a4cbef3308f25cfe9eb6f8ae50b6443c286d250be99315e7a6daa8ef71"
+  },
+  "method": "96 predeclared initial deals, 12 pairs: 4 unconditional, 4 prior assigned banned Hero Pirate lobbies (initial only), 4 non-Pirate. 24 full games, compare old exact frozen parent, compare normalized version only in non-Pirate, verify 24 saves each phase. No win/strategy hypothesis.",
+  "failedPrerequisite": {
+    "seedBlock": [
+      103470001,
+      103472000
+    ],
+    "playedGames": 0,
+    "recordedInitialDeals": 0,
+    "cause": "Audit passed live GameState directly to normalizePersistedGameState, which mutates the input; non-Pirate exact comparison then failed before first journal row. Fixed only observer: pass JSON-cloned state to normalization. No production source changed. Entire first block consumed."
+  }
+}
