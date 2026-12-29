@@ -1,0 +1,36 @@
+name: R215 exact v186 validation
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: f6f63102e42f743979226c59fac8d4d1dd89a43d
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree and unchanged parent
+        run: |
+          test "$(git rev-parse HEAD)" = "f6f63102e42f743979226c59fac8d4d1dd89a43d"
+          test "$(git rev-parse HEAD^{tree})" = "05caa62b3a2ef0ad2698c4e7fc949228d9e69527"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build:pages
+      - name: Install pinned real-browser test dependencies
+        run: npm install --prefix /tmp/hstone-r215-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Real Chromium old gold frozen save and fresh v186
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r215-browser
+        run: node --experimental-strip-types scripts/verify-v186-demon-retirement-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
