@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {createGame,gameReducer,advanceHeadlessGameWithNeutralCoreSourceDiagnostics,type GameState,type AiNeutralCoreReceipt} from "../lib/game/engine.ts";
 import {normalizePersistedGameState} from "../lib/game/save.ts";
-import {type PlayableRosterVersion,LIVE_ROSTER_VERSION,getMinionDefinition,minionDefinitionsForSeason} from "../lib/game/content.ts";
+import {type PlayableRosterVersion,getMinionDefinition,minionDefinitionsForSeason} from "../lib/game/content.ts";
 import {FROSTLAMP_SEASON_ID,FROSTLAMP_V174_GUIDE_ID as GUIDE} from "../lib/game/frostlamp-season.ts";
 import {S15_V174_ROSTER_VERSION} from "../lib/game/s15-rotation-v174.ts";
 import {S15_V175_ROSTER_VERSION,VAULT_SYSTEM_EVENT_ID,VAULT_PENDING_ROUND_COUNTER} from "../lib/game/s15-rotation-v175.ts";
@@ -19,7 +19,6 @@ function continued(state:GameState){return gameReducer(state,{type:"CONTINUE"});
 function choose(state:GameState,id:string){assert.ok(state.pendingInteraction);return gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:state.pendingInteraction.interactionId,optionInstanceId:id});}
 const roundTrip=(state:GameState)=>normalizePersistedGameState(JSON.parse(JSON.stringify(state))) as GameState|null;
 test("v175 retains the v174 roster, legacy Vault grants directly; new actual golden options reserve and return one physical pool copy",()=>{
-  assert.equal(LIVE_ROSTER_VERSION,S15_V175_ROSTER_VERSION);
   assert.deepEqual(minionDefinitionsForSeason(FROSTLAMP_SEASON_ID,S15_V175_ROSTER_VERSION),minionDefinitionsForSeason(FROSTLAMP_SEASON_ID,S15_V174_ROSTER_VERSION));
   const old=continued(fixture(S15_V174_ROSTER_VERSION));assert.equal(old.pendingInteraction,null);assert.equal(old.players[0].hand.filter(c=>c.kind==="minion"&&ids.includes(c.definitionId)).length,1);
   const state=fixture(),before=JSON.stringify(state),next=continued(state);assert.equal(JSON.stringify(state),before);assert.equal(next.round,5);const p=next.pendingInteraction;assert.ok(p?.kind==="discover");assert.equal(p.sourceDefinitionId,VAULT_SYSTEM_EVENT_ID);assert.equal(p.filter.exactTier,5);assert.equal(p.filter.usesSharedPool,true);assert.equal(p.options.length,3);assert.equal(new Set(p.options.map(c=>c.definitionId)).size,3);

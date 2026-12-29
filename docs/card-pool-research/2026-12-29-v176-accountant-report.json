@@ -1,0 +1,55 @@
+{
+  "spec": {
+    "blockStart": 103400001,
+    "blockSize": 2000,
+    "salt": "r201-v176-accountant-new-old-v1",
+    "candidateCount": 2000
+  },
+  "oldPoolHash": "1e38340a4912040beaa8713c62f89807b4814fdb71c562ceef798f1a31d5a560",
+  "newPoolHash": "91063d0ef5f73f116a37205528387ad19ddb8817cd27a8541409ee65e83d6294",
+  "manifestSha256": "1bfd6daddd1f225a93d6653a7405594ef4d8d46c3941238461d3ed40b46ba875",
+  "journalSha256": "4e2e63a9b77d1e7d38d241b22725b57b50df7d793dab60f5bd46d41397225582",
+  "summary": [
+    {
+      "arm": "new",
+      "games": 12,
+      "phases": 240,
+      "oldParity": 0,
+      "receiptCount": 25,
+      "thresholds": 27,
+      "receiptsWithOtherNeutral": 25,
+      "receiptGames": 4,
+      "receiptProfiles": [
+        "magnetic",
+        "triple",
+        "balanced"
+      ],
+      "maxNeutral": 6,
+      "goldenReceipts": 0,
+      "printedEligibleStats": 272,
+      "actualBoardStats": 272,
+      "boardSeatTurns": 14,
+      "boardGames": 4,
+      "atLeastThreeNeutralBoardSeatTurns": 4
+    },
+    {
+      "arm": "old",
+      "games": 4,
+      "phases": 80,
+      "oldParity": 80,
+      "receiptCount": 0,
+      "thresholds": 0,
+      "receiptsWithOtherNeutral": 0,
+      "receiptGames": 0,
+      "receiptProfiles": [],
+      "maxNeutral": 0,
+      "goldenReceipts": 0,
+      "printedEligibleStats": 0,
+      "actualBoardStats": 0,
+      "boardSeatTurns": 0,
+      "boardGames": 0,
+      "atLeastThreeNeutralBoardSeatTurns": 0
+    }
+  ],
+  "promotion": false
+}

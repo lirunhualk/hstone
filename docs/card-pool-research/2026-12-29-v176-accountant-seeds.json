@@ -1,0 +1,76 @@
+{
+  "spec": {
+    "blockStart": 103400001,
+    "blockSize": 2000,
+    "salt": "r201-v176-accountant-new-old-v1",
+    "candidateCount": 2000
+  },
+  "schedule": [
+    {
+      "seed": 103400826,
+      "arm": "new"
+    },
+    {
+      "seed": 103400317,
+      "arm": "new"
+    },
+    {
+      "seed": 103401814,
+      "arm": "new"
+    },
+    {
+      "seed": 103400122,
+      "arm": "new"
+    },
+    {
+      "seed": 103401604,
+      "arm": "new"
+    },
+    {
+      "seed": 103400961,
+      "arm": "new"
+    },
+    {
+      "seed": 103400362,
+      "arm": "new"
+    },
+    {
+      "seed": 103400947,
+      "arm": "new"
+    },
+    {
+      "seed": 103400511,
+      "arm": "new"
+    },
+    {
+      "seed": 103400439,
+      "arm": "new"
+    },
+    {
+      "seed": 103401912,
+      "arm": "new"
+    },
+    {
+      "seed": 103401811,
+      "arm": "new"
+    },
+    {
+      "seed": 103400079,
+      "arm": "old"
+    },
+    {
+      "seed": 103400044,
+      "arm": "old"
+    },
+    {
+      "seed": 103401096,
+      "arm": "old"
+    },
+    {
+      "seed": 103400802,
+      "arm": "old"
+    }
+  ],
+  "throughRound": 10,
+  "allUnconditional": true
+}

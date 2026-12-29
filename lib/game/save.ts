@@ -1,3 +1,4 @@
+import {hasV176Rules} from "./s15-rotation-v176.ts";
 import {hasV175Rules,VAULT_SYSTEM_EVENT_ID,VAULT_PENDING_ROUND_COUNTER} from "./s15-rotation-v175.ts";
 import {hasV174Rules} from "./s15-rotation-v174.ts";
 import {hasV170Rules,isV170TrinketAvailable} from "./s15-rotation-v170.ts";
@@ -86,6 +87,7 @@ import {
 import {
   FROSTLAMP_EXPANSION_MINION_DEFINITIONS,
   FROSTLAMP_V174_ADDITIONS,
+  FROSTLAMP_V176_ACCOUNTANT_ID,FROSTLAMP_ACCOUNTANT_LEGACY_ID,FROSTLAMP_V176_MINION_DEFINITIONS,
   FROSTLAMP_V174_MINION_DEFINITIONS,
   FROSTLAMP_V174_REPLACED_IDS,
   FROSTLAMP_MINION_DEFINITIONS,
@@ -2789,7 +2791,8 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const spellEligibility=tavernSpellRotationEligibility(value.contentVersion);
   const excluded = new Set([...eligibility.excluded,...spellEligibility.excluded]);
   const newNeutralPrints=hasV174Rules(value.contentVersion)&&value.season===FROSTLAMP_SEASON_ID;
-  const unavailableNeutralIds=newNeutralPrints?FROSTLAMP_V174_REPLACED_IDS:FROSTLAMP_V174_ADDITIONS.map(d=>d.id);
+  const newAccountant=hasV176Rules(value.contentVersion)&&value.season===FROSTLAMP_SEASON_ID;
+  const unavailableNeutralIds=[...(newNeutralPrints?FROSTLAMP_V174_REPLACED_IDS:FROSTLAMP_V174_ADDITIONS.map(d=>d.id)),newAccountant?FROSTLAMP_ACCOUNTANT_LEGACY_ID:FROSTLAMP_V176_ACCOUNTANT_ID];
   for(const id of unavailableNeutralIds)excluded.add(id);
   if(isRecord(pool)&&unavailableNeutralIds.some(id=>Object.hasOwn(pool,id)))return false;
   // Generated-only current prints are never ordinary offers; historical
@@ -3108,7 +3111,7 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   if (!expanded && FROSTLAMP_EXPANSION_MINION_DEFINITIONS.some(({ id }) => Object.hasOwn(pool, id))) {
     return false;
   }
-  const definitions = expanded ? (newNeutralPrints?FROSTLAMP_V174_MINION_DEFINITIONS:FROSTLAMP_MINION_DEFINITIONS) : FROSTLAMP_V1_MINION_DEFINITIONS;
+  const definitions = expanded ? (newAccountant?FROSTLAMP_V176_MINION_DEFINITIONS:newNeutralPrints?FROSTLAMP_V174_MINION_DEFINITIONS:FROSTLAMP_MINION_DEFINITIONS) : FROSTLAMP_V1_MINION_DEFINITIONS;
   return definitions.every(({ id }) => {
     const copies = pool[id];
     return typeof copies === "number" && Number.isSafeInteger(copies) && copies >= 0;

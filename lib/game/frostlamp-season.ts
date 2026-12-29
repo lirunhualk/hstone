@@ -182,3 +182,19 @@ export function frostlampNeutralQuadraticGain(
 ):number {
   return Math.min(otherNeutralCount,countCap)**2*scale;
 }
+
+// New versioned print, preserving historical copies.
+export const FROSTLAMP_ACCOUNTANT_LEGACY_ID = "frostlamp-hearth-accountant";
+export const FROSTLAMP_V176_ACCOUNTANT_ID = "frostlamp-hearth-accountant-v176";
+const oldAccountant=FROSTLAMP_V1_MINION_DEFINITIONS.find(d=>d.id===FROSTLAMP_ACCOUNTANT_LEGACY_ID)!;
+export const FROSTLAMP_V176_ACCOUNTANT:MinionDefinition=Object.freeze({
+  ...oldAccountant,
+  id:FROSTLAMP_V176_ACCOUNTANT_ID,
+  description:"每当你花费5枚铸币，使你的中立随从获得+2/+2。（还剩5枚！）",
+  goldenDescription:"每当你花费5枚铸币，使你的中立随从获得+4/+4。（还剩5枚！）",
+  afterGoldSpent:{threshold:5,effects:[{kind:"buff" as const,target:"friendlyTribe" as const,tribe:"neutral" as const,attack:2,health:2}]},
+});
+export const FROSTLAMP_V176_MINION_DEFINITIONS=Object.freeze([
+  ...FROSTLAMP_V174_MINION_DEFINITIONS.filter(d=>d.id!==FROSTLAMP_ACCOUNTANT_LEGACY_ID),
+  FROSTLAMP_V176_ACCOUNTANT,
+]);

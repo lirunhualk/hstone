@@ -1,7 +1,7 @@
 import { countS15DistinctBonusKeywords, S15_RANDOM_BONUS_KEYWORDS } from "./s15-bonus-keywords.ts";
 import { getAiStrategyProfile } from "./ai.ts";
 import { getMinionDefinition, TRIBE_NAMES } from "./content.ts";
-import { FROSTLAMP_KINDLING_SPELL_ID, FROSTLAMP_V174_NAVIGATOR_ID, isFrostlampTypeless, frostlampNeutralQuadraticGain } from "./frostlamp-season.ts";
+import { FROSTLAMP_KINDLING_SPELL_ID, FROSTLAMP_V174_NAVIGATOR_ID, FROSTLAMP_V176_ACCOUNTANT_ID, isFrostlampTypeless, frostlampNeutralQuadraticGain } from "./frostlamp-season.ts";
 import { getTrinketDefinition } from "./lobby-systems.ts";
 import type {
   BloodGemBonusKeyword, BoardMinionInstance, MagneticAttachment,
@@ -243,6 +243,14 @@ export function aiCompositionValue(
         growth += targets * (effect.attack + effect.health) * scale * projectedCasts;
       }
     }
+  }
+  // Project at most two paid five-gold thresholds per turn, using only
+  // visible living true neutral recipients and current public economy.
+  for(const {source,definition,scale} of sources){
+    if(definition.id!==FROSTLAMP_V176_ACCOUNTANT_ID||source.health<=0)continue;
+    const paid=Math.max(player.gold,player.maxGold/2);
+    const triggers=Math.min(2,Math.floor((paid+counter(source,"goldSpendProgress"))/5));
+    growth+=board.filter(c=>c.health>0&&isFrostlampTypeless(c)).length*4*scale*triggers;
   }
   const resource = (count: number, value: number) => {
     const gained = Math.min(handSpace, count);

@@ -3439,6 +3439,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103392000,
       retirementReason: "predeclared-new-old-forced-vault-and-unconditional-R8-rule-smoke",
     }),
+    Object.freeze({
+      id: "frostlamp-v176-103400001-accountant-new-old-rule-smoke",
+      disposition: "consumed",
+      startSeed: 103400001,
+      endSeed: 103402000,
+      retirementReason: "predeclared-independent-new-old-unconditional-R10-rule-smoke",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

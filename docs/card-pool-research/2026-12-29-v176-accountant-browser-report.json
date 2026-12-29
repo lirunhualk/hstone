@@ -1,0 +1,47 @@
+{
+  "origin": "http://localhost:3000/",
+  "results": [
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v176",
+      "viewport": {
+        "width": 1368,
+        "height": 900
+      },
+      "touch": false,
+      "golden": false,
+      "realCardArt": true,
+      "actualPaidRefresh": true,
+      "exactPhysicalStats": true,
+      "saveRoundTrip": true,
+      "errors": []
+    },
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v176",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "golden": true,
+      "realCardArt": true,
+      "actualPaidRefresh": true,
+      "exactPhysicalStats": true,
+      "saveRoundTrip": true,
+      "errors": []
+    },
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v175",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "touch": false,
+      "golden": false,
+      "realCardArt": true,
+      "actualPaidRefresh": true,
+      "exactPhysicalStats": true,
+      "saveRoundTrip": true,
+      "errors": []
+    }
+  ]
+}

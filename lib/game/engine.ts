@@ -94,6 +94,7 @@ import {
   frostlampNeutralQuadraticGain,
   FROSTLAMP_V174_GUIDE_ID,
   FROSTLAMP_V174_NAVIGATOR_ID,
+  FROSTLAMP_V176_ACCOUNTANT_ID,FROSTLAMP_ACCOUNTANT_LEGACY_ID,
 } from "./frostlamp-season.ts";
 import { S15_SANCTIFY_ID } from "./s15-rotation-v61.ts";
 import { S15_NATURAL_BLESSING_ID, S15_PERFECT_VISION_ID } from "./s15-rotation-v62.ts";
@@ -9071,6 +9072,14 @@ export interface AiNeutralDraftRow {
 }
 type NeutralDraftTracker={player:PlayerState;decisionCount:number;windows:AiNeutralDraftWindow[];payouts:AiNeutralDraftPayout[];onRamp?:boolean};
 const aiNeutralDraftTrackers=new WeakMap<GameState,NeutralDraftTracker>();
+/** Native paid-threshold receipts, collected only by the offline bridge audit. */
+export interface AiAccountantReceipt {
+  seat:PlayerId;profile:string;round:number;sourceId:string;definitionId:string;golden:boolean;
+  paid:number;progressBefore:number;progressAfter:number;thresholds:number;
+  board:Array<{id:string;neutral:boolean;beforeAttack:number;beforeHealth:number;afterAttack:number;afterHealth:number}>;
+}
+const accountantReceipts=new WeakMap<GameState,AiAccountantReceipt[]>();
+
 const FROSTLAMP_CORE_IDS=new Set([FROSTLAMP_V174_GUIDE_ID,FROSTLAMP_V174_NAVIGATOR_ID]);
 /** Detached native acquisition evidence, never read by production scoring. */
 export interface AiNeutralCoreCardReceipt {
@@ -9300,6 +9309,10 @@ function spendGold(
     );
     refreshDynamicMinionDescription(source, player);
     const repetitionsPerTrigger = source.golden ? 2 : 1;
+    const receipts=accountantReceipts.get(state);
+    const observed=receipts&&triggerCount>0&&player.id!=="player-0"&&
+      [FROSTLAMP_V176_ACCOUNTANT_ID,FROSTLAMP_ACCOUNTANT_LEGACY_ID].includes(source.definitionId)
+      ?player.board.map(c=>({card:c,id:c.instanceId,neutral:c.health>0&&isFrostlampTypeless(c),beforeAttack:c.attack,beforeHealth:c.health})):null;
     for (
       let count = 0;
       count < triggerCount * repetitionsPerTrigger;
@@ -9313,6 +9326,9 @@ function spendGold(
         1,
       );
     }
+    if(observed&&receipts)receipts.push({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,sourceId:source.instanceId,definitionId:source.definitionId,golden:source.golden,
+      paid:amount,progressBefore:progress,progressAfter:total%trigger.threshold,thresholds:triggerCount,
+      board:observed.map(({card,...before})=>({...before,afterAttack:card.attack,afterHealth:card.health}))});
   }
   return true;
 }
@@ -46458,6 +46474,19 @@ export function advanceHeadlessGameWithNeutralDraftDiagnostics(state:GameState,o
 export function advanceHeadlessGameWithDreamAcquisitionDiagnostics(state:GameState,observe:(row:AiRecruitFlowRow)=>void,observeEarringCycle?:(row:AiEarringCycleReceipt)=>void):GameState {
   return advanceHeadlessGameWithRecruitFlowDiagnostics(state,observe,false,false,
     undefined,undefined,undefined,undefined,undefined,false,undefined,true,observeEarringCycle);
+}
+
+/** Offline-only real paid Accountant growth; no policy access to receipts. */
+export function advanceHeadlessGameWithAccountantDiagnostics(state:GameState,observe:(row:AiAccountantReceipt)=>void):GameState {
+  assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:AiAccountantReceipt[]=[];
+  accountantReceipts.set(next,rows);
+  try{
+    if(next.phase==="recruit")endTurn(next,(current,player)=>{runAiRecruit(current,player);finishPlayerRecruit(current,player);});
+    else if(next.phase==="combat")beginNextRecruit(next);
+    assertHeadlessInvariant(next,"output");
+  }finally{accountantReceipts.delete(next);}
+  for(const row of rows)observe(row);
+  return next;
 }
 
 /** Offline-only actual health quote/payment diagnostic. */
