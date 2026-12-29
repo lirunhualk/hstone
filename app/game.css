@@ -1052,7 +1052,10 @@
 }
 
 .hud-hero-power {
+  position: relative;
   display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) auto;
+  grid-template-rows: auto auto auto;
   min-width: 150px;
   max-width: 230px;
   min-height: 48px;
@@ -1068,6 +1071,12 @@
 }
 
 .hud-hero-power > small {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: #cfc8ff;
   font-size: 9px;
   font-weight: 850;
@@ -1076,6 +1085,9 @@
 }
 
 .hud-hero-power > strong {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  min-width: 0;
   overflow: hidden;
   color: #fff1c2;
   font-size: 12px;
@@ -1091,6 +1103,20 @@
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Both labels occupy the same bounded third row; the full description stays
+ * available in the accessible name on every viewport. */
+.hud-hero-power > .hero-power-description,
+.hud-hero-power > .hero-power-compact-progress {
+  grid-column: 2 / -1;
+  grid-row: 3;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.hud-hero-power > .hero-power-compact-progress {
+  display: none;
 }
 
 button.hud-hero-power {
@@ -1136,11 +1162,11 @@ button.hud-hero-power.is-unaffordable {
   opacity: 0.82;
 }
 
-.hero-power-cost-badge {
-  position: absolute;
-  z-index: 5;
-  right: 4px;
-  top: 4px;
+.hud-hero-power > .hero-power-cost-badge {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  pointer-events: none;
   display: inline-flex;
   min-width: 24px;
   min-height: 18px;
@@ -1162,11 +1188,11 @@ button.hud-hero-power.is-unaffordable .hero-power-cost-badge {
   background: rgb(148 28 28 / 88%);
 }
 
-.hero-power-used-label {
-  position: absolute;
-  z-index: 5;
-  right: 4px;
-  top: 4px;
+.hud-hero-power > .hero-power-used-label {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  pointer-events: none;
   display: inline-flex;
   min-width: 32px;
   min-height: 18px;
@@ -1183,12 +1209,17 @@ button.hud-hero-power.is-unaffordable .hero-power-cost-badge {
 }
 
 .hero-hud-portrait {
-  position: absolute;
-  left: -8px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  /* The max-content column follows the actual rendered portrait. It naturally
+   * collapses when no Hero is assigned or the compact media query hides it. */
+  position: relative;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: center;
+  justify-self: start;
+  margin-right: 4px;
+  width: 36px;
+  height: 36px;
+  pointer-events: none;
   border-radius: 50%;
   overflow: hidden;
   border: 2px solid rgb(155 140 255 / 50%);
@@ -1210,10 +1241,6 @@ button.hud-hero-power.is-unaffordable .hero-power-cost-badge {
   height: 100%;
   object-fit: cover;
   border-radius: 50%;
-}
-
-.hud-hero-power:has(.hero-hud-portrait) {
-  padding-left: 44px;
 }
 
 .hud-lobby-system {
@@ -12002,6 +12029,16 @@ button.battle-log-event[aria-current="step"] {
     min-height: 46px;
   }
 
+  .hud-hero-power {
+    padding-block: 2px;
+  }
+
+  .hud-hero-power > .hero-power-cost-badge,
+  .hud-hero-power > .hero-power-used-label {
+    min-height: 14px;
+    padding-block: 1px;
+  }
+
   .combat-start-intro {
     padding: 18px;
   }
@@ -12324,11 +12361,34 @@ button.battle-log-event[aria-current="step"] {
   .hud-hero-power {
     min-width: 94px;
     max-width: 118px;
-    padding-inline: 7px;
+    min-height: 44px;
+    padding: 3px 6px;
   }
 
-  .hud-hero-power > span {
+  .hud-hero-power > .hero-hud-portrait,
+  .hud-hero-power > .hero-power-description {
     display: none;
+  }
+
+  .hud-hero-power > small {
+    letter-spacing: 0;
+  }
+
+  .hud-hero-power > .hero-power-compact-progress {
+    display: block;
+    color: var(--text-soft);
+    font-size: 10px;
+    font-weight: 750;
+    line-height: 1.1;
+  }
+
+  .hud-hero-power > .hero-power-cost-badge,
+  .hud-hero-power > .hero-power-used-label {
+    min-height: 14px;
+    min-width: 20px;
+    padding: 1px 3px;
+    font-size: 9px;
+    line-height: 1;
   }
 
   .hud-actions .primary {

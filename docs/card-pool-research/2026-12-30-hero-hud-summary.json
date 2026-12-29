@@ -1,0 +1,54 @@
+{
+  "baselineRows": 17,
+  "compactBaselineHiddenRows": 12,
+  "detachedDesktopBadges": 4,
+  "detachedDesktopPortraits": 5,
+  "candidateRows": 28,
+  "distinctWidths": [
+    360,
+    390,
+    900,
+    901,
+    1024,
+    1100,
+    1101,
+    1368
+  ],
+  "feeVisible": 17,
+  "usedVisible": 4,
+  "compactProgressVisible": 21,
+  "containedPortraits": 7,
+  "matchedBaselineRows": 17,
+  "geometryMaxDriftCssPx": {
+    "board": 0,
+    "shop": 0,
+    "side": 0,
+    "hud": 0,
+    "end": 0
+  },
+  "activationModes": {
+    "mouse": 4,
+    "keyboard": 2,
+    "touch": 4
+  },
+  "railClickRows": 4,
+  "railEndTurnCombat": 4,
+  "pageErrors": 0,
+  "nativeRoster": "battlegrounds-36.0.3-247416-s15-mix-v183",
+  "nativeChanges": false,
+  "benchmarkSeedsConsumed": false,
+  "raw": {
+    "baseline": {
+      "sha256": "4305a8f621572a95f30f22ebfac63c6c11011d6711cd5f16fe4085e342a272e4",
+      "gzipSha256": "ad2744d4840de618a982f68a35a78d08bbd7662702154530bd100e48af73fe4b"
+    },
+    "candidate": {
+      "sha256": "387155103bf2404d4fd648cf9b04b08020d707fa711596c74390007ce234fc5d",
+      "gzipSha256": "e93c62cb4268572da439d87bd7847c74521223f4100881ec2d5abd9a4ae1498a"
+    },
+    "rails": {
+      "sha256": "ea2ffba6c2180df71e7a47534b5ce82b8a0a2d1512793d8b258adcbcded0b2fe",
+      "gzipSha256": "5e49074f02d9fab00be494d44527e738507027fe6f469e23bf58ce2488e8304e"
+    }
+  }
+}

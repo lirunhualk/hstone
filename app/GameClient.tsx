@@ -5599,6 +5599,18 @@ export default function GameClient() {
   const humanHeroPowerUsable = humanHeroPowerQuote?.usable ?? false;
   const humanHeroPowerTargetMode =
     humanHeroPowerQuote?.targetKind ?? null;
+  // The compact HUD has one short progress line. Keep the complete native
+  // description in the accessible name; never derive a second rules counter.
+  const humanHeroPowerCompactProgress =
+    humanHeroPowerUsedThisTurn
+      ? humanHeroPower?.effect === "oncePerGameGolden" ? "本局已使用" : "本轮已使用"
+      : humanHeroPowerProgress ??
+        (humanHeroPowerActive
+          ? humanHeroPowerCanActivate
+            ? !humanHeroPowerAffordable ? "金币不足" : humanHeroPowerUsable ? "可使用" : "条件不足"
+            : game.phase === "combat" ? "战斗中" : "暂不可用"
+          : humanHeroPower ? "被动技能" : game.lobbySystemsEnabled ? "待选英雄" : "旧存档");
+
   const [heroPowerTargeting, setHeroPowerTargeting] = useState(false);
   const heroPowerTargetValidIds = (() => {
     if (
@@ -9132,11 +9144,14 @@ export default function GameClient() {
             )}
             <small>{humanHero?.name ?? "英雄技能"}</small>
             <strong>{humanHeroPower?.name ?? "无"}</strong>
-            <span>
+            <span className="hero-power-description">
               {humanHeroPowerStatus ??
                 (game.lobbySystemsEnabled
                   ? "等待选择英雄"
                   : "旧存档沿用中立英雄")}
+            </span>
+            <span className="hero-power-compact-progress" aria-hidden="true">
+              {humanHeroPowerCompactProgress}
             </span>
             <span className="hero-power-cost-badge">
               {humanHeroPowerCost} 币
@@ -9172,11 +9187,14 @@ export default function GameClient() {
             )}
             <small>{humanHero?.name ?? "英雄技能"}</small>
             <strong>{humanHeroPower?.name ?? "无"}</strong>
-            <span>
+            <span className="hero-power-description">
               {humanHeroPowerStatus ??
                 (game.lobbySystemsEnabled
                   ? "等待选择英雄"
                   : "旧存档沿用中立英雄")}
+            </span>
+            <span className="hero-power-compact-progress" aria-hidden="true">
+              {humanHeroPowerCompactProgress}
             </span>
             {humanHeroPowerUsedThisTurn && (
               <span className="hero-power-used-label">已使用</span>
