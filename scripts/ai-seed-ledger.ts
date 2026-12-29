@@ -3404,6 +3404,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103342000,
       retirementReason: "predeclared-unconditional-neutral-drafting-and-native-payout-audit-no-choices",
     }),
+    Object.freeze({
+      id: "frostlamp-v174-103350001-neutral-onramp-natural-funnel",
+      disposition: "consumed",
+      startSeed: 103350001,
+      endSeed: 103352000,
+      retirementReason: "predeclared-unconditional-early-neutral-native-acquisition-audit-no-policy",
+    }),
+    Object.freeze({
+      id: "frostlamp-v174-103360001-neutral-onramp-recovery-supplement",
+      disposition: "consumed",
+      startSeed: 103360001,
+      endSeed: 103362000,
+      retirementReason: "predeclared-separate-R10-boundary-recovery-supplement-after-cloud-reset-no-policy",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

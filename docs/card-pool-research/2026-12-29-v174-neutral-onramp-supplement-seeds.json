@@ -1,0 +1,39 @@
+{
+  "spec": {
+    "blockStart": 103360001,
+    "blockSize": 2000,
+    "salt": "r198-v174-neutral-onramp-recovery-v1",
+    "candidateCount": 2000
+  },
+  "count": 25,
+  "schedule": [
+    103361237,
+    103360792,
+    103361822,
+    103361633,
+    103360757,
+    103360362,
+    103361295,
+    103361817,
+    103361923,
+    103360798,
+    103360299,
+    103360247,
+    103361632,
+    103360960,
+    103360448,
+    103361378,
+    103361273,
+    103360857,
+    103360706,
+    103360828,
+    103360308,
+    103360125,
+    103361617,
+    103360994,
+    103361409
+  ],
+  "playedGames": 0,
+  "stopAfterRecruitRound": 10,
+  "screen": "R4–10/no-core/two-typeless/health22/safe-simple-gold/custom-tier2–4/equal-cost/nonrecurring-typed-rival/same-or-better-acquired-stats/rank-gap<2/no-spell-triple-activation/same-nonneutral-sale-if-full/actual-rival-next/no-same-offer-buy/12games4profiles"
+}

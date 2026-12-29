@@ -9039,6 +9039,7 @@ export interface AiNeutralDraftOffer {
   currency:"gold"|"health"|null;affordable:boolean;canBuy:boolean;safe:boolean|null;rawDamage:number|null;
   copies:number;magnetic:boolean;protected:boolean;rankScore:number|null;
   replacement:{soldId:string;gain:number;growthLoss:number;statsDelta:number;certified:boolean}|null;
+  onRamp?:{tier:number;acquiredStats:number;recurring:boolean};
 }
 export interface AiNeutralDraftSpell {
   id:string;definitionId:string;cost:number|null;currency:"gold"|"health"|null;
@@ -9066,7 +9067,7 @@ export interface AiNeutralDraftRow {
   purchases:RecruitCardPurchase[];sales:AiRecruitFlowTracker["sales"];refreshes:AiRecruitFlowTracker["refreshes"];
   stop:AiRecruitStopDiagnostic;frozen:boolean;
 }
-type NeutralDraftTracker={player:PlayerState;decisionCount:number;windows:AiNeutralDraftWindow[];payouts:AiNeutralDraftPayout[]};
+type NeutralDraftTracker={player:PlayerState;decisionCount:number;windows:AiNeutralDraftWindow[];payouts:AiNeutralDraftPayout[];onRamp?:boolean};
 const aiNeutralDraftTrackers=new WeakMap<GameState,NeutralDraftTracker>();
 const FROSTLAMP_CORE_IDS=new Set([FROSTLAMP_V174_GUIDE_ID,FROSTLAMP_V174_NAVIGATOR_ID]);
 function neutralDraftSnapshot(player:PlayerState):AiNeutralDraftSnapshot {
@@ -29159,12 +29160,12 @@ function observeNeutralDraftDecision(state:GameState,player:PlayerState,actions:
   if(tracker?.player!==player||flow?.player!==player)return;
   tracker.decisionCount++;
   const core=player.board.some(c=>c.health>0&&FROSTLAMP_CORE_IDS.has(c.definitionId));
-  const relevant=player.shop.some(c=>FROSTLAMP_CORE_IDS.has(c.definitionId))||core;
+  const relevant=tracker.onRamp||player.shop.some(c=>FROSTLAMP_CORE_IDS.has(c.definitionId))||core;
   if(!relevant)return;
   const profile=getAiStrategyProfile(player.id);
   const finite=(v:number)=>Number.isFinite(v)?v:null;
   const offers=player.shop.flatMap((offer,index):AiNeutralDraftOffer[]=>{
-    if(!FROSTLAMP_CORE_IDS.has(offer.definitionId)&&!(core&&isFrostlampTypeless(offer)))return [];
+    if(!tracker.onRamp&&!FROSTLAMP_CORE_IDS.has(offer.definitionId)&&!(core&&isFrostlampTypeless(offer)))return [];
     const quote=getMinionPurchaseQuote(state,player.id,index),canBuy=canAiPurchaseMinion(state,player,index);
     const protectedOffer=offer.instanceId===protectedShopId,copies=tripleProgressForCandidate(player,offer);
     const magnetic=player.board.some(target=>canMagnetize(offer,target));
@@ -29187,8 +29188,14 @@ function observeNeutralDraftDecision(state:GameState,player:PlayerState,actions:
     }
     return [{id:offer.instanceId,definitionId:offer.definitionId,neutral:isFrostlampTypeless(offer),golden:offer.golden,
       cost:quote?.cost??null,currency:quote?.currency??null,affordable:quote?.affordable===true,canBuy,safe,
-      rawDamage,copies,magnetic,protected:protectedOffer,rankScore,replacement}];
+      rawDamage,copies,magnetic,protected:protectedOffer,rankScore,replacement,
+      ...(tracker.onRamp?{onRamp:{tier:offer.tier,acquiredStats:flowStats(aiAcquisitionView(player,offer)),recurring:flowRecurringSource(offer)}}:{})}];
   });
+  if(tracker.onRamp){
+    let selected:AiNeutralDraftOffer|undefined;
+    for(const o of offers)if(o.rankScore!==null&&(!selected||o.rankScore>selected.rankScore!))selected=o;
+    if((selected?.id??null)!==bestMinionId)throw Error("neutral on-ramp native rank mismatch");
+  }
   const navigators=player.board.filter(c=>c.health>0&&c.definitionId===FROSTLAMP_V174_NAVIGATOR_ID);
   const neutralCount=player.board.filter(c=>c.health>0&&isFrostlampTypeless(c)).length;
   const actualPrintedNavigatorStats=navigators.reduce((sum,c)=>sum+8*(c.golden?2:1)*neutralCount,0);
@@ -46335,15 +46342,15 @@ export function advanceHeadlessGameWithShopFunnelDiagnostics(state:GameState,obs
   return next;
 }
 
-/** Actual R6+ neutral drafting/settlement, with immutable-by-detachment
- * evidence only. Ordinary gameplay allocates no observer state. */
-export function advanceHeadlessGameWithNeutralDraftDiagnostics(state:GameState,observe:(row:AiNeutralDraftRow)=>void):GameState {
+/** Actual R6+ neutral drafting/settlement (default). Explicit on-ramp audit
+ * observes all R4–10 offers. Evidence is detached and production allocates no observer state. */
+export function advanceHeadlessGameWithNeutralDraftDiagnostics(state:GameState,observe:(row:AiNeutralDraftRow)=>void,onRamp=false):GameState {
   assertHeadlessInvariant(state,"input");const next=cloneState(state);
   const rows:AiNeutralDraftRow[]=[];
   if(next.phase==="recruit")endTurn(next,(current,player)=>{
-    if(current.round<6||player.id==="player-0"){runAiRecruit(current,player);finishPlayerRecruit(current,player);return;}
+    if((onRamp?(current.round<4||current.round>10):current.round<6)||player.id==="player-0"){runAiRecruit(current,player);finishPlayerRecruit(current,player);return;}
     const flow:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[]};
-    const tracker:NeutralDraftTracker={player,decisionCount:0,windows:[],payouts:[]};
+    const tracker:NeutralDraftTracker={player,decisionCount:0,windows:[],payouts:[],onRamp};
     const before=neutralDraftSnapshot(player);let stop:AiRecruitStopDiagnostic|undefined;
     aiRecruitFlowTrackers.set(current,flow);aiNeutralDraftTrackers.set(current,tracker);
     try{

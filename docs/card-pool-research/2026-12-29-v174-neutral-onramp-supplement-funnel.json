@@ -1,0 +1,145 @@
+{
+  "kind": "descriptive decomposition, no policy or candidate promotion",
+  "stages": {
+    "visibleCustom": {
+      "episodes": 381,
+      "games": 25,
+      "profiles": 7
+    },
+    "safeAffordableNoCopies": {
+      "episodes": 272,
+      "games": 25,
+      "profiles": 7
+    },
+    "twoNeutralsHealthyNoCore": {
+      "episodes": 39,
+      "games": 15,
+      "profiles": 7
+    },
+    "sameCostNonrecurringTypedRivalNoSpellActivationTriple": {
+      "episodes": 10,
+      "games": 5,
+      "profiles": 4
+    },
+    "closeNativeRankAndAcquiredStats": {
+      "episodes": 1,
+      "games": 1,
+      "profiles": 1
+    },
+    "openOrSameSafeNonneutralSale": {
+      "episodes": 1,
+      "games": 1,
+      "profiles": 1
+    },
+    "actualRivalNextPurchase": {
+      "episodes": 1,
+      "games": 1,
+      "profiles": 1
+    },
+    "actualRivalNoCandidatePurchase": {
+      "episodes": 0,
+      "games": 0,
+      "profiles": 0
+    }
+  },
+  "firstThreeCorelessByRound": {
+    "10": 1,
+    "4": 8,
+    "5": 2,
+    "6": 3,
+    "7": 4,
+    "8": 1,
+    "9": 1
+  },
+  "firstThreeCorelessCohort": {
+    "firstThreeCoreless": 20,
+    "observedR10": 20,
+    "stillThreeR10": 5,
+    "coreR10": 1,
+    "laterCoreThroughR10": 1,
+    "laterViableCoreThroughR10": 1
+  },
+  "adjacentObservedRecruitRounds": {
+    "4": {
+      "pairs": 175,
+      "threeCoreless": 8,
+      "nextAtLeastThree": 8
+    },
+    "5": {
+      "pairs": 175,
+      "threeCoreless": 10,
+      "nextAtLeastThree": 8
+    },
+    "6": {
+      "pairs": 175,
+      "threeCoreless": 11,
+      "nextAtLeastThree": 7
+    },
+    "7": {
+      "pairs": 174,
+      "threeCoreless": 11,
+      "nextAtLeastThree": 4,
+      "nextCore": 1
+    },
+    "8": {
+      "pairs": 174,
+      "threeCoreless": 4,
+      "nextAtLeastThree": 2
+    },
+    "9": {
+      "pairs": 168,
+      "threeCoreless": 3,
+      "nextAtLeastThree": 3
+    }
+  },
+  "neutralCountChange": {
+    "4/gained": 27,
+    "4/lost": 5,
+    "4/unchanged": 143,
+    "5/gained": 20,
+    "5/lost": 14,
+    "5/unchanged": 141,
+    "6/gained": 27,
+    "6/lost": 29,
+    "6/unchanged": 119,
+    "7/gained": 15,
+    "7/lost": 40,
+    "7/unchanged": 119,
+    "8/gained": 11,
+    "8/lost": 27,
+    "8/unchanged": 136,
+    "9/gained": 7,
+    "9/lost": 10,
+    "9/unchanged": 151
+  },
+  "newCoreAtFollowingRecruit": {
+    "8/priorFewerThanThree": 1,
+    "8/priorThree": 1
+  },
+  "corePhysicalEntriesToBoard": {
+    "otherOrUnattributedPhysicalAcquisition": 2
+  },
+  "corePhysicalEntriesExamples": [
+    {
+      "seed": 103361822,
+      "seat": "player-3",
+      "round": 8,
+      "id": "minion-633",
+      "definitionId": "frostlamp-lantern-guide-v174",
+      "source": "otherOrUnattributedPhysicalAcquisition",
+      "priorOtherNeutrals": 3,
+      "endNeutrals": 5
+    },
+    {
+      "seed": 103360828,
+      "seat": "player-5",
+      "round": 8,
+      "id": "minion-532",
+      "definitionId": "frostlamp-lantern-guide-v174",
+      "source": "otherOrUnattributedPhysicalAcquisition",
+      "priorOtherNeutrals": 1,
+      "endNeutrals": 1
+    }
+  ],
+  "promotion": false
+}
