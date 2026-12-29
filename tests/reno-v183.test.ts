@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {createGame,createLobbyGame,createHeadlessLobbyGame,advanceHeadlessGame,advanceHeadlessGameWithRenoGoldenDiagnostics,gameReducer,getHeroPowerActivationQuote,heroPowerHasAvailableUse,type GameState,type BoardMinionInstance,type AiRenoGoldenReceipt} from "../lib/game/engine.ts";
+import {createGame,createLobbyGame,createHeadlessLobbyGame,advanceHeadlessGame,advanceHeadlessGameWithRenoGoldenDiagnostics,advanceHeadlessGameWithRenoDecisionDiagnostics,gameReducer,getHeroPowerActivationQuote,heroPowerHasAvailableUse,type GameState,type BoardMinionInstance,type AiRenoGoldenReceipt,type AiRenoDecisionWindow} from "../lib/game/engine.ts";
 import {getHeroDefinition,getHeroPowerDefinition,heroPowerIsPlayable,heroPowerCanBeManuallyActivated,heroesAvailableForTribes,identityEligibleHeroPowers,getHeroPowerProgressText} from "../lib/game/hero-powers.ts";
 import {getMinionDefinition} from "../lib/game/content.ts";
 import {FROSTLAMP_SEASON_ID as F} from "../lib/game/frostlamp-season.ts";
@@ -82,9 +82,18 @@ test("real AI lobby holds healthy early use and settles a late one-shot on actua
  for(let i=0;i<180;i++){const x=createHeadlessLobbyGame(0x183100+Math.imul(i,0x9e3779b1)>>>0,undefined,F,NEW);if(x.players.some(p=>p.heroId===HERO)){s=x;break;}}
  assert.ok(s);const seat=s.players.find(p=>p.heroId===HERO)!;const target=fixture(s,"BG34_Giant_067","ai-reno-core");
  seat.board=[target];seat.hand=[];seat.shop=[];seat.spellShop=null;seat.additionalSpellShop=[];seat.gold=0;seat.health=40;seat.armor=10;
- const early=advanceHeadlessGameWithRenoGoldenDiagnostics(s,()=>assert.fail("healthy R1 must hold Hero Power"));
+ const earlyWindows:AiRenoDecisionWindow[]=[];
+ const early=advanceHeadlessGameWithRenoDecisionDiagnostics(s,w=>earlyWindows.push(w),()=>assert.fail("healthy R1 must hold Hero Power"));
+ assert.deepEqual(early,advanceHeadlessGame(s));assert.equal(earlyWindows.length,1);
+ assert.equal(earlyWindows[0].selectedId,null);
+ assert.ok(earlyWindows[0].options.some(o=>o.instanceId===target.instanceId&&o.legal&&!o.admitted));
+ assert.ok(Object.isFrozen(earlyWindows[0])&&Object.isFrozen(earlyWindows[0].board)&&Object.isFrozen(earlyWindows[0].options)&&earlyWindows[0].options.every(Object.isFrozen));
  assert.equal(early.players.find(p=>p.id===seat.id)?.heroPowerCounters.renoUsed,0);
- s.round=11;const rows:AiRenoGoldenReceipt[]=[];const a=advanceHeadlessGameWithRenoGoldenDiagnostics(s,row=>rows.push(row)),b=advanceHeadlessGame(s);assert.deepEqual(a,b);
+ s.round=11;const rows:AiRenoGoldenReceipt[]=[],windows:AiRenoDecisionWindow[]=[];
+ const a=advanceHeadlessGameWithRenoDecisionDiagnostics(s,w=>windows.push(w),row=>rows.push(row)),b=advanceHeadlessGame(s);assert.deepEqual(a,b);
+ const originalReceipts:AiRenoGoldenReceipt[]=[];assert.deepEqual(a,advanceHeadlessGameWithRenoGoldenDiagnostics(s,r=>originalReceipts.push(r)));assert.deepEqual(rows,originalReceipts);
+ assert.equal(windows.length,1);assert.equal(windows[0].playerId,seat.id);assert.equal(windows[0].selectedId,rows[0].before.instanceId);
+ const chosen=windows[0].options.find(o=>o.instanceId===windows[0].selectedId)!;assert.ok(chosen.legal&&chosen.admitted);assert.equal(chosen.projectedAttack,rows[0].after.attack);assert.equal(chosen.projectedHealth,rows[0].after.health);
  assert.equal(rows.length,1);const r=rows[0];assert.equal(r.playerId,seat.id);assert.equal(r.round,11);assert.equal(r.before.instanceId,r.after.instanceId);assert.equal(r.before.golden,false);assert.equal(r.after.golden,true);assert.equal(r.uses,1);assert.equal(r.goldSpentDelta,0);
  assert.equal(a.players.find(p=>p.id===seat.id)?.heroPowerCounters.renoUsed,1);assert.ok(restored(a));
 });

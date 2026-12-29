@@ -28472,6 +28472,20 @@ function renoGoldenSnapshot(minion:BoardMinionInstance):RenoGoldenSnapshot{
     timewarp:TIMEWARP_MINION_DEFINITIONS.some(d=>d.id===minion.definitionId)});
 }
 const renoGoldenObservers=new WeakMap<GameState,(row:AiRenoGoldenReceipt)=>void>();
+export interface AiRenoDecisionOption {
+  readonly instanceId:string;readonly definitionId:string;readonly tier:number;
+  readonly attack:number;readonly health:number;readonly projectedAttack:number;readonly projectedHealth:number;
+  readonly growth:number;readonly delta:number;readonly admitted:boolean;readonly legal:boolean;
+  readonly endTurnKind:string|null;readonly sameOwnedOrdinaryCopies:number;
+  readonly extraEndTurn:number;readonly extraDeathrattles:number;readonly extraBattlecries:number;readonly extraRallies:number;
+  readonly spellCastEffects:number;readonly rallyEffects:number;readonly deathrattleEffects:number;
+}
+export interface AiRenoDecisionWindow {
+  readonly playerId:PlayerId;readonly round:number;readonly tavernTier:number;readonly health:number;readonly armor:number;
+  readonly board:readonly RenoGoldenSnapshot[];readonly options:readonly AiRenoDecisionOption[];readonly selectedId:string|null;
+}
+const renoDecisionObservers=new WeakMap<GameState,(row:AiRenoDecisionWindow)=>void>();
+
 
 /** One-shot Hero-specific decision: inspect the settled owned board; do not use
  * opponent hidden state or change the formal shared AI v6 strategy. */
@@ -28487,11 +28501,28 @@ function selectAiRenoGoldenTarget(state:GameState, player:PlayerState):string|nu
     const baseDelta=Math.max(0,projected.attack-target.attack)+Math.max(0,projected.health-target.health);
     const delta=baseDelta+Math.max(0,growth);
     const durable=target.tier>=4||growth>=6;
-    return {target,growth,delta,durable};
-  }).filter(c=>c.delta>0 && (urgency||deadline||(state.round>=6&&c.durable&&c.growth>=4)||(state.round>=8&&c.target.tier>=4)));
-  candidates.sort((a,b)=>(b.delta-a.delta)||(b.target.tier-a.target.tier)||a.target.instanceId.localeCompare(b.target.instanceId));
-  for(const c of candidates) if(getHeroPowerActivationQuote(state,player.id,c.target.instanceId)?.usable) return c.target.instanceId;
-  return null;
+    return {target,projected,growth,delta,durable};
+  });
+  const admitted=(c:typeof candidates[number])=>c.delta>0 && (urgency||deadline||(state.round>=6&&c.durable&&c.growth>=4)||(state.round>=8&&c.target.tier>=4));
+  const eligible=candidates.filter(admitted);
+  eligible.sort((a,b)=>(b.delta-a.delta)||(b.target.tier-a.target.tier)||a.target.instanceId.localeCompare(b.target.instanceId));
+  const selected=eligible.find(c=>getHeroPowerActivationQuote(state,player.id,c.target.instanceId)?.usable)?.target.instanceId??null;
+  const observe=renoDecisionObservers.get(state);
+  if(observe){
+    const options=candidates.map(c=>{
+      const d=getMinionDefinition(c.target.definitionId);
+      return Object.freeze({instanceId:c.target.instanceId,definitionId:c.target.definitionId,tier:c.target.tier,
+        attack:c.target.attack,health:c.target.health,projectedAttack:c.projected.attack,projectedHealth:c.projected.health,
+        growth:c.growth,delta:c.delta,admitted:admitted(c),legal:!!getHeroPowerActivationQuote(state,player.id,c.target.instanceId)?.usable,
+        endTurnKind:d.endOfTurn?.kind??null,sameOwnedOrdinaryCopies:[...player.board,...player.hand].filter(m=>m.kind==="minion"&&!m.golden&&m.definitionId===c.target.definitionId).length,
+        extraEndTurn:d.extraEndOfTurnTriggers??0,extraDeathrattles:d.extraDeathrattles??0,extraBattlecries:d.extraBattlecries??0,extraRallies:d.extraRallies??0,
+        spellCastEffects:d.afterTavernSpellCast?.length??0,rallyEffects:d.rally?.length??0,deathrattleEffects:d.deathrattle?.length??0});
+    });
+    observe(Object.freeze({playerId:player.id,round:state.round,tavernTier:player.tavernTier,health:player.health,armor:player.armor,
+      board:Object.freeze(player.board.map(renoGoldenSnapshot)),options:Object.freeze(options),selectedId:selected}));
+  }
+  return selected;
+
 }
 
 function selectAiHeroPowerBoardTarget(
@@ -47665,6 +47696,19 @@ export function advanceHeadlessGameWithRenoGoldenDiagnostics(state:GameState,obs
   try {advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
   finally {renoGoldenObservers.delete(next);}
   for(const row of rows) observe(row);
+  return next;
+}
+
+/** Settled native Reno choice window. Observes legal alternatives without alternative simulations. */
+export function advanceHeadlessGameWithRenoDecisionDiagnostics(state:GameState,observe:(row:AiRenoDecisionWindow)=>void,observeReceipt:(row:AiRenoGoldenReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state),rows:AiRenoDecisionWindow[]=[],receipts:AiRenoGoldenReceipt[]=[];
+  renoDecisionObservers.set(next,row=>rows.push(row));
+  renoGoldenObservers.set(next,row=>receipts.push(row));
+  try {advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+  finally {renoDecisionObservers.delete(next);renoGoldenObservers.delete(next);}
+  for(const row of rows) observe(row);
+  for(const receipt of receipts) observeReceipt(receipt);
   return next;
 }
 

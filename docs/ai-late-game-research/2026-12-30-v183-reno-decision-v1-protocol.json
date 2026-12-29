@@ -1,0 +1,19 @@
+{
+  "parent": "c6b1890f222bff098ff54470d80f3471f95abf27",
+  "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+  "manifestSha256": "7a717b59ed717d3af91a9cc0dc5faacab1aba0a7067aba8a6cb82ac15e26de0c",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "23b30b0738e7108d619a95c0f9238fbee4a0f96bb62536c5657c524a8dd43193",
+    "lib/game/ai-composition.ts": "a443cec15e30216c0789c41b0b69119679fd3461504d3a239a1fd3ed55bfc304",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/ai-seed-ledger.ts": "7deaf2e92c6b970ea4c0cc7644af7979db58ad8da64bd7c092833140b688d420",
+    "scripts/audit-v183-reno-decision.ts": "b5aa3d493f91bd73a0720173d68924e078870283c2aac885309299f8ec59277d"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "f6e1c7c3dcba547b1cea0eaa61c933c2246b3222339e43d4802df9e83fb4c769",
+    "lib/game/ai-composition.ts": "a443cec15e30216c0789c41b0b69119679fd3461504d3a239a1fd3ed55bfc304",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/ai-seed-ledger.ts": "7deaf2e92c6b970ea4c0cc7644af7979db58ad8da64bd7c092833140b688d420"
+  },
+  "purpose": "same predeclared screen as aborted v1; 3 initial Reno opportunities each of seven AI seats; no alternative policy or OOS launched; require at least 3 distinct healthy visible windows across 2 seats with plausible same-pool decision candidate before design; native activation receipt with matched owner, round, physical entity and power timeline; final counter only checked if same power throughout. Future unit retention diagnostic not input. No claims from repeated alternatives within one window. No reuse of first envelope 103490001\u2013103492000."
+}

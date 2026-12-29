@@ -1,0 +1,43 @@
+{
+  "spec": {
+    "blockStart": 103493001,
+    "blockSize": 2000,
+    "candidateCount": 2000,
+    "salt": "r211-v183-reno-decision-v2"
+  },
+  "manifestSha256": "7a717b59ed717d3af91a9cc0dc5faacab1aba0a7067aba8a6cb82ac15e26de0c",
+  "rawSha256": "6b8a3ccbfa25575847837c8d6a32251873bd8ced4e97712fba6bd2c95a6a944c",
+  "summary": {
+    "games": 21,
+    "phases": 788,
+    "windows": 167,
+    "midLateWindows": 62,
+    "activations": 21,
+    "unspent": 0,
+    "lateActivations": 1,
+    "activationRounds": {
+      "7": 3,
+      "8": 17,
+      "10": 1
+    },
+    "powerSwitches": 4,
+    "chosenZeroGrowth": 16,
+    "chosenExistingPair": 2,
+    "chosenNotRetainedNextRecruit": 0,
+    "chosenNotRetainedSecondRecruit": 0,
+    "healthyZeroGrowthAlternatives": [],
+    "strictPairGrowthWindows": [],
+    "tierGateHigherDelta": [],
+    "omittedPrintedEndTurn": [],
+    "sevenSeatCounts": {
+      "player-5": 3,
+      "player-6": 3,
+      "player-3": 3,
+      "player-7": 3,
+      "player-1": 3,
+      "player-2": 3,
+      "player-4": 3
+    },
+    "promotion": false
+  }
+}

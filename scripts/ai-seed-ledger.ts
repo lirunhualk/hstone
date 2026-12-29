@@ -3516,6 +3516,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103482000,
       retirementReason: "predeclared-independent-native-reno-golden-receipts-new-legacy",
     }),
+    Object.freeze({
+      id: "frostlamp-v183-103490001-reno-window-aborted",
+      disposition: "consumed",
+      startSeed: 103490001,
+      endSeed: 103492000,
+      retirementReason: "launched-native-reno-choice-audit-three-complete-games-final-counter-assertion-abort-no-replay",
+    }),
+    Object.freeze({
+      id: "frostlamp-v183-103493001-reno-window-observation",
+      disposition: "consumed",
+      startSeed: 103493001,
+      endSeed: 103495000,
+      retirementReason: "predeclared-independent-seven-seat-native-reno-choice-observation-no-candidate-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

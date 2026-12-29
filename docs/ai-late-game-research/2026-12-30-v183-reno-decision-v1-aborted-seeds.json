@@ -1,0 +1,280 @@
+{
+  "spec": {
+    "blockStart": 103490001,
+    "blockSize": 2000,
+    "candidateCount": 2000,
+    "salt": "r211-v183-reno-decision-v1"
+  },
+  "targetedPerSeat": 3,
+  "maxPhases": 80,
+  "initializations": 166,
+  "seatCounts": {
+    "player-6": 3,
+    "player-3": 3,
+    "player-7": 3,
+    "player-2": 3,
+    "player-5": 3,
+    "player-4": 3,
+    "player-1": 3
+  },
+  "matches": [
+    {
+      "seed": 103491988,
+      "seat": "player-6",
+      "profile": "economy",
+      "tribes": [
+        "mech",
+        "dragon",
+        "pirate",
+        "elemental",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 103490460,
+      "seat": "player-3",
+      "profile": "tempo",
+      "tribes": [
+        "murloc",
+        "dragon",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103490190,
+      "seat": "player-7",
+      "profile": "deathrattle",
+      "tribes": [
+        "beast",
+        "mech",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103490516,
+      "seat": "player-6",
+      "profile": "economy",
+      "tribes": [
+        "beast",
+        "demon",
+        "elemental",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 103491434,
+      "seat": "player-6",
+      "profile": "economy",
+      "tribes": [
+        "beast",
+        "murloc",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 103491201,
+      "seat": "player-2",
+      "profile": "magnetic",
+      "tribes": [
+        "murloc",
+        "elemental",
+        "naga",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103490691,
+      "seat": "player-5",
+      "profile": "powerLevel",
+      "tribes": [
+        "mech",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 103491081,
+      "seat": "player-5",
+      "profile": "powerLevel",
+      "tribes": [
+        "murloc",
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 103490001,
+      "seat": "player-7",
+      "profile": "deathrattle",
+      "tribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103490443,
+      "seat": "player-2",
+      "profile": "magnetic",
+      "tribes": [
+        "murloc",
+        "pirate",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103490648,
+      "seat": "player-4",
+      "profile": "triple",
+      "tribes": [
+        "beast",
+        "mech",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103491591,
+      "seat": "player-5",
+      "profile": "powerLevel",
+      "tribes": [
+        "mech",
+        "demon",
+        "murloc",
+        "pirate",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 103490037,
+      "seat": "player-2",
+      "profile": "magnetic",
+      "tribes": [
+        "beast",
+        "demon",
+        "pirate",
+        "elemental",
+        "naga"
+      ]
+    },
+    {
+      "seed": 103491121,
+      "seat": "player-4",
+      "profile": "triple",
+      "tribes": [
+        "beast",
+        "mech",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103490098,
+      "seat": "player-7",
+      "profile": "deathrattle",
+      "tribes": [
+        "dragon",
+        "pirate",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103490977,
+      "seat": "player-3",
+      "profile": "tempo",
+      "tribes": [
+        "beast",
+        "dragon",
+        "elemental",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103491762,
+      "seat": "player-4",
+      "profile": "triple",
+      "tribes": [
+        "demon",
+        "dragon",
+        "pirate",
+        "naga",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103491185,
+      "seat": "player-1",
+      "profile": "balanced",
+      "tribes": [
+        "mech",
+        "murloc",
+        "elemental",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103491786,
+      "seat": "player-1",
+      "profile": "balanced",
+      "tribes": [
+        "mech",
+        "dragon",
+        "pirate",
+        "quilboar",
+        "undead"
+      ]
+    },
+    {
+      "seed": 103490266,
+      "seat": "player-1",
+      "profile": "balanced",
+      "tribes": [
+        "beast",
+        "dragon",
+        "pirate",
+        "naga",
+        "quilboar"
+      ]
+    },
+    {
+      "seed": 103490177,
+      "seat": "player-3",
+      "profile": "tempo",
+      "tribes": [
+        "beast",
+        "demon",
+        "murloc",
+        "dragon",
+        "pirate"
+      ]
+    }
+  ],
+  "playedGames": 0
+}
