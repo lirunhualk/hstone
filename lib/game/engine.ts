@@ -1,3 +1,4 @@
+import {S15_SCARLET_SURVIVOR_ID,hasV177Rules} from "./s15-rotation-v177.ts";
 import {hasV175Rules,VAULT_SYSTEM_EVENT_ID,VAULT_PENDING_ROUND_COUNTER} from "./s15-rotation-v175.ts";
 import {isV170TrinketAvailable} from "./s15-rotation-v170.ts";
 import {hasV167Rules,S15_STONE_AGE_SLAB_ID} from "./s15-rotation-v167.ts";
@@ -9364,9 +9365,11 @@ function pendingConditionalShieldThreshold(minion:MinionInstance):boolean{
 }
 
 function reconcileConditionalMinion(minion: MinionInstance): boolean {
-  const effect =
-    getMinionDefinition(minion.definitionId).conditionalKeyword;
+  const definition=getMinionDefinition(minion.definitionId);
+  const effect = definition.conditionalKeyword;
+  const permanentMission=definition.mission?.kind==="attackThresholdPermanentShield";
   const shouldTrigger =
+    (!permanentMission||minion.health>0)&&
     effect?.keyword === "divineShield" &&
     minion.attack >= effect.attackAtLeast &&
     effectCounter(
@@ -9383,6 +9386,7 @@ function reconcileConditionalMinion(minion: MinionInstance): boolean {
       CONDITIONAL_KEYWORD_TRIGGERED_COUNTER,
       1,
     );
+    if(permanentMission)setEffectCounter(minion,MISSION_COMPLETED_COUNTER,1);
     minion.divineShield = true;
     minion.temporaryDivineShield = false;
   }
@@ -14222,6 +14226,7 @@ function retainUnfinishedMissionProgress(
     case "dealDamageGetTierSeven": counter = LOTI_DAMAGE_COUNTER; break;
     case "dealDamageGetTavernSpell": counter = PARROT_DAMAGE_COUNTER; break;
     case "dealDamageGetGeneratedSpell": counter = GREYMIST_DAMAGE_COUNTER; break;
+    case "attackThresholdPermanentShield":
     case "endTurnAttackMaxGold":
     case "fillWarbandPermanentBuff":
     case "surviveCombatTripleReward": return; // Binary conditions; no partial counter.
@@ -43875,6 +43880,12 @@ function simulateBattle(
   }
   const boardA = cloneBoard(playerA.board);
   const boardB = cloneBoard(playerB.board);
+  // Keep the exact original combat object even after death/removal. Generated
+  // or reborn objects have different identities; ghosts cannot write back.
+  const scarletOriginals=hasV177Rules(state.contentVersion)?[
+    ...boardA.map(card=>({card,owner:playerA})),
+    ...(!isGhost?boardB.map(card=>({card,owner:playerB})):[]),
+  ].filter(({card})=>card.definitionId===S15_SCARLET_SURVIVOR_ID&&effectCounter(card,MISSION_COMPLETED_COUNTER,0)!==1):[];
   const events: BattleEvent[] = [];
   const astralAutomatonsSummoned = {
     [playerA.id]: playerA.astralAutomatonsSummoned,
@@ -44249,6 +44260,18 @@ function simulateBattle(
 
   if (COMBAT_KEYWORD_GROWTH_OUTSTANDING.get(events))
     throw Error("combat ended with unsettled native keyword growth");
+  for(const {card,owner} of scarletOriginals){
+    if(card.definitionId!==S15_SCARLET_SURVIVOR_ID||effectCounter(card,MISSION_COMPLETED_COUNTER,0)!==1)continue;
+    const persistent=owner.board.find(c=>c.instanceId===card.instanceId&&c.definitionId===S15_SCARLET_SURVIVOR_ID)??owner.hand.find((c):c is BoardMinionInstance=>c.kind==="minion"&&c.instanceId===card.instanceId&&c.definitionId===S15_SCARLET_SURVIVOR_ID);
+    if(!persistent||effectCounter(persistent,MISSION_COMPLETED_COUNTER,0)===1)continue;
+    setEffectCounter(persistent,CONDITIONAL_KEYWORD_TRIGGERED_COUNTER,1);
+    setEffectCounter(persistent,MISSION_COMPLETED_COUNTER,1);
+    persistent.divineShield=true;persistent.temporaryDivineShield=false;
+    refreshDynamicMinionDescription(persistent,owner);
+    pushBattleEvent(events,{type:"trigger",actorPlayerId:owner.id,targetPlayerId:owner.id,
+      actorInstanceId:card.instanceId,targetInstanceId:card.instanceId,retained:true,
+      message:`${persistent.name}完成使命，永久获得圣盾。`});
+  }
   playerA.nextCombatBeetles =
     context.pendingBeetles[playerA.id];
   if (!isGhost) {

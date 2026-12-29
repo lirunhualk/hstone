@@ -3453,6 +3453,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103412000,
       retirementReason: "predeclared-independent-native-bridge-R6-14-retention-and-replacement-screen",
     }),
+    Object.freeze({
+      id: "frostlamp-v177-103420001-scarlet-permanent-mission-smoke",
+      disposition: "consumed",
+      startSeed: 103420001,
+      endSeed: 103422000,
+      retirementReason: "predeclared-independent-new-old-unconditional-R10-scarlet-shield-mission",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

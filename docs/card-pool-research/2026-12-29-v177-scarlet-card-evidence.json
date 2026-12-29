@@ -1,0 +1,100 @@
+{
+  "patch": "37.2.2",
+  "build": 260747,
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "officialSeasonNotes": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG35_814",
+          "dbfId": 129749,
+          "name": "Scarlet Survivor",
+          "techLevel": 1,
+          "attack": 3,
+          "health": 3,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "text": "[x]<b>Mission:</b> Once this reaches\n6 Attack, gain <b>Divine\nShield</b> permanently.",
+          "mechanics": [
+            "BACON_MISSION",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 129750,
+          "battlegroundsNormalDbfId": null,
+          "isBattlegroundsPoolMinion": true
+        },
+        {
+          "id": "BG35_814_G",
+          "dbfId": 129750,
+          "name": "Scarlet Survivor",
+          "techLevel": 1,
+          "attack": 6,
+          "health": 6,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "text": "[x]<b>Mission:</b> Once this reaches\n6 Attack, gain <b>Divine\nShield</b> permanently.",
+          "mechanics": [
+            "BACON_MISSION",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsNormalDbfId": 129749,
+          "isBattlegroundsPoolMinion": null
+        }
+      ]
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG35_814",
+          "dbfId": 129749,
+          "name": "血色幸存飞龙",
+          "techLevel": 1,
+          "attack": 3,
+          "health": 3,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "text": "<b>使命：</b>一旦本随从的攻击力达到6点，永久获得<b>圣盾</b>。",
+          "mechanics": [
+            "BACON_MISSION",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": 129750,
+          "battlegroundsNormalDbfId": null,
+          "isBattlegroundsPoolMinion": true
+        },
+        {
+          "id": "BG35_814_G",
+          "dbfId": 129750,
+          "name": "血色幸存飞龙",
+          "techLevel": 1,
+          "attack": 6,
+          "health": 6,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "text": "<b>使命：</b>一旦本随从的攻击力达到6点，永久获得<b>圣盾</b>。",
+          "mechanics": [
+            "BACON_MISSION",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsNormalDbfId": 129749,
+          "isBattlegroundsPoolMinion": null
+        }
+      ]
+    }
+  }
+}

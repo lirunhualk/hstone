@@ -1,0 +1,92 @@
+{
+  "spec": {
+    "blockStart": 103420001,
+    "blockSize": 2000,
+    "salt": "r203-v177-scarlet-original-permanent-v1",
+    "candidateCount": 2000
+  },
+  "schedule": [
+    {
+      "seed": 103420013,
+      "arm": "new"
+    },
+    {
+      "seed": 103421628,
+      "arm": "new"
+    },
+    {
+      "seed": 103421001,
+      "arm": "new"
+    },
+    {
+      "seed": 103421201,
+      "arm": "new"
+    },
+    {
+      "seed": 103420696,
+      "arm": "new"
+    },
+    {
+      "seed": 103420988,
+      "arm": "new"
+    },
+    {
+      "seed": 103420192,
+      "arm": "new"
+    },
+    {
+      "seed": 103421233,
+      "arm": "new"
+    },
+    {
+      "seed": 103420126,
+      "arm": "new"
+    },
+    {
+      "seed": 103421967,
+      "arm": "new"
+    },
+    {
+      "seed": 103421261,
+      "arm": "new"
+    },
+    {
+      "seed": 103420865,
+      "arm": "new"
+    },
+    {
+      "seed": 103420229,
+      "arm": "new"
+    },
+    {
+      "seed": 103421328,
+      "arm": "new"
+    },
+    {
+      "seed": 103421258,
+      "arm": "new"
+    },
+    {
+      "seed": 103420515,
+      "arm": "new"
+    },
+    {
+      "seed": 103420879,
+      "arm": "old"
+    },
+    {
+      "seed": 103420228,
+      "arm": "old"
+    },
+    {
+      "seed": 103421460,
+      "arm": "old"
+    },
+    {
+      "seed": 103420194,
+      "arm": "old"
+    }
+  ],
+  "throughRound": 10,
+  "allUnconditional": true
+}

@@ -1313,6 +1313,7 @@ export interface MinionDefinition {
   stealth?: boolean;
   /** A Mission is one-time per owned minion; a natural Triple resets completion and retains unfinished progress from v144. */
   mission?:
+    | { kind:"attackThresholdPermanentShield"; minimumAttack:number }
     | { kind: "endTurnAttackMaxGold"; minimumAttack: number; amount: number; goldenMode: "doubleAmount" }
     | { kind: "friendlyKeywordGainsGetMinion"; gains:number; definitionId:string; count:number; goldenMode:"doubleCount" }
     | { kind: "fillWarbandPermanentBuff"; attack:number; health:number; goldenMode:"doubleAmount" }

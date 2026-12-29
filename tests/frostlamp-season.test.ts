@@ -1,4 +1,4 @@
-import {S15_V176_ROSTER_VERSION} from "../lib/game/s15-rotation-v176.ts";
+import {S15_V177_ROSTER_VERSION} from "../lib/game/s15-rotation-v177.ts";
 import {aiCompositionValue} from "../lib/game/ai-composition.ts";
 import {FROSTLAMP_V174_GUIDE_ID,FROSTLAMP_V174_NAVIGATOR_ID,isFrostlampTypeless,frostlampNeutralQuadraticGain} from "../lib/game/frostlamp-season.ts";
 import {S15_V174_ROSTER_VERSION} from "../lib/game/s15-rotation-v174.ts";
@@ -660,7 +660,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V176_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V177_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {

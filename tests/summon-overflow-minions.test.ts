@@ -1,3 +1,4 @@
+import {S15_V177_ROSTER_VERSION,S15_SCARLET_SURVIVOR_ID} from "../lib/game/s15-rotation-v177.ts";
 import {S15_V140_ROSTER_VERSION,S15_THUNDERING_ABOMINATION_ID} from "../lib/game/s15-rotation-v140.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -1004,6 +1005,33 @@ test("stage4 ghost Crasher threshold gain has no permanent writeback or duplicat
   assert.equal(gains.length,1);
   assert.deepEqual([gains[0].sourceId,gains[0].retentionMultiplier,gains[0].originalRecipient,gains[0].ghost],[watcher.instanceId,0,true,true]);
   assert.deepEqual(observed.state.players[3].board,before);
+});
+
+
+test("v177 ghost Scarlet Survivor may complete combat copy only without mutating real eliminated source",()=>{
+  const state=createGame(0xfa50,undefined,undefined,S15_V177_ROSTER_VERSION);
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  for(const player of state.players){
+    player.alive=false;player.health=0;player.gold=0;player.hand=[];player.ghostHand=[];player.board=[];player.shop=[];
+    player.spellShop=null;player.additionalSpellShop=[];player.heroPowerId=null;player.trinketIds=[];player.eliminatedRound=undefined;
+  }
+  for(const [index,player] of state.players.slice(0,3).entries()){
+    player.alive=true;player.health=1000;player.board=[minion("defender-of-argus","stage4-ghost-enemy-"+index,{attack:100,health:1000000,taunt:false})];
+  }
+  const ghost=state.players[3];ghost.eliminatedRound=0;
+  const source=minion("BG30_125","stage4-ghost-source",{attack:1,health:1});
+  const watcher=minion(S15_TOMB_RAIDER_ID,"stage4-ghost-crasher");
+  const dragon=minion(S15_SCARLET_SURVIVOR_ID,"stage4-ghost-dragon",{attack:3,health:100000,divineShield:false});
+  ghost.board=[source,watcher,dragon,...fillers(4,"stage4-ghost",100000)];
+  const before=structuredClone(ghost.board);
+  const rows:import("../lib/game/engine.ts").AiBonusKeywordGainReceipt[]=[];
+  const observed=gameTransitionWithBonusKeywordGainDiagnostics(state,{type:"END_TURN"},r=>rows.push(r));
+  assert.deepEqual(observed,gameTransition(state,{type:"END_TURN"}));
+  const gains=rows.filter(r=>r.origin==="combat-permanent-stat-threshold"&&r.targetId===dragon.instanceId);
+  assert.equal(gains.length,1);
+  assert.deepEqual([gains[0].sourceId,gains[0].retentionMultiplier,gains[0].originalRecipient,gains[0].ghost],[watcher.instanceId,0,true,true]);
+  assert.deepEqual(observed.state.players[3].board,before);
+  assert.ok(observed.state.lastRoundBattles.every(b=>!b.events.some(e=>e.actorInstanceId===dragon.instanceId&&e.message.includes("完成使命，永久获得圣盾"))));
 });
 
 

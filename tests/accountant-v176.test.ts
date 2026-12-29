@@ -4,7 +4,7 @@ import {createGame,gameReducer,advanceHeadlessGame,advanceHeadlessGameWithAccoun
 import {FROSTLAMP_SEASON_ID,FROSTLAMP_V176_ACCOUNTANT_ID as NEW,FROSTLAMP_ACCOUNTANT_LEGACY_ID as OLD,isFrostlampTypeless} from "../lib/game/frostlamp-season.ts";
 import {S15_V175_ROSTER_VERSION as V175} from "../lib/game/s15-rotation-v175.ts";
 import {S15_V176_ROSTER_VERSION as V176} from "../lib/game/s15-rotation-v176.ts";
-import {LIVE_ROSTER_VERSION,minionDefinitionsForSeason,getMinionDefinition,type PlayableRosterVersion} from "../lib/game/content.ts";
+import {minionDefinitionsForSeason,getMinionDefinition,type PlayableRosterVersion} from "../lib/game/content.ts";
 import {normalizePersistedGameState} from "../lib/game/save.ts";
 import {bridgeScreen,type BridgeRow} from "../scripts/diagnose-ai-neutral-bridge-v176.ts";
 import {aiCompositionValue} from "../lib/game/ai-composition.ts";
@@ -29,7 +29,6 @@ function spend(state:GameState,n:number):GameState{
 }
 const roundTrip=(state:GameState)=>normalizePersistedGameState(JSON.parse(JSON.stringify(state))) as GameState|null;
 test("v176 replaces only custom accountant, old v175 pool and native effect remain exact",()=>{
-  assert.equal(LIVE_ROSTER_VERSION,V176);
   const defs=(v:PlayableRosterVersion)=>minionDefinitionsForSeason(FROSTLAMP_SEASON_ID,v);
   assert.deepEqual(defs(V176).filter(d=>d.id!==NEW),defs(V175).filter(d=>d.id!==OLD));
   for(const v of [V175,V176] as const){

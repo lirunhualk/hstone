@@ -1,0 +1,53 @@
+{
+  "spec": {
+    "blockStart": 103420001,
+    "blockSize": 2000,
+    "salt": "r203-v177-scarlet-original-permanent-v1",
+    "candidateCount": 2000
+  },
+  "oldPoolHash": "91063d0ef5f73f116a37205528387ad19ddb8817cd27a8541409ee65e83d6294",
+  "newPoolHash": "0d7835bef7c231e33ea9e4ca2b0972b30bf27fb5308c97771910d23f2fe7e8e6",
+  "manifestSha256": "0f462678da98cfcca97227f88d4f9cfd70b2b1981c1b421591c60a91c71f0685",
+  "journalSha256": "900209198db82852a1359da2e2b2cd440a69c312a41b650d2123a068c7b8f00b",
+  "summary": [
+    {
+      "arm": "new",
+      "games": 16,
+      "phases": 320,
+      "oldParity": 0,
+      "observerParity": 320,
+      "dragonLobbies": 9,
+      "ownedPhysical": 42,
+      "boardPhysical": 41,
+      "completedPhysical": 30,
+      "goldenPhysical": 8,
+      "completeBelowSixPhysical": 4,
+      "ownedSnapshots": 509,
+      "receiptCount": 50,
+      "recruitReceipts": 21,
+      "combatReceipts": 29,
+      "settlements": 4,
+      "actualReceiptGames": 9
+    },
+    {
+      "arm": "old",
+      "games": 4,
+      "phases": 80,
+      "oldParity": 80,
+      "observerParity": 0,
+      "dragonLobbies": 3,
+      "ownedPhysical": 10,
+      "boardPhysical": 10,
+      "completedPhysical": 0,
+      "goldenPhysical": 0,
+      "completeBelowSixPhysical": 0,
+      "ownedSnapshots": 140,
+      "receiptCount": 12,
+      "recruitReceipts": 8,
+      "combatReceipts": 4,
+      "settlements": 0,
+      "actualReceiptGames": 3
+    }
+  ],
+  "promotion": false
+}
