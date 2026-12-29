@@ -1,3 +1,4 @@
+import {S15_V186_ROSTER_VERSION,S15_V186_RETIRED_MINION_IDS,isV186RetiredMinion} from "../lib/game/s15-rotation-v186.ts";
 import {S15_V185_ROSTER_VERSION} from "../lib/game/s15-rotation-v185.ts";
 import {S15_V181_ROSTER_VERSION,S15_V181_RETIRED_MINION_IDS,isV181RetiredMinion,S15_V181_RETIRED_TRINKET_CARD_ID,isV181TrinketAvailable} from "../lib/game/s15-rotation-v181.ts";
 import {S15_V180_ROSTER_VERSION,S15_V180_GEM_CONFISCATION_ID,S15_V180_GEM_CONFISCATION_OLD_ID} from "../lib/game/s15-rotation-v180.ts";
@@ -667,7 +668,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V185_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V186_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12984,4 +12985,58 @@ test("v181 keeps Pufferquil in legacy-compatible Naga pool and removes Felboar f
     if(checkedDemon&&checkedNaga)break;
   }
   assert.ok(checkedDemon&&checkedNaga);
+});
+
+
+test("v186 removes exactly five retired Demon minions in all new modes while preserving v185",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x18101,undefined,season,S15_V185_ROSTER_VERSION),now=createGame(0x18101,undefined,season,S15_V186_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)).sort(),[...S15_V186_RETIRED_MINION_IDS].sort());
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[]);
+    assert.deepEqual(old.spellPool,now.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V185_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V186_ROSTER_VERSION));
+    for(const id of S15_V186_RETIRED_MINION_IDS){assert.ok(getMinionDefinition(id));const forged=structuredClone(now);forged.pool[id]=0;assert.equal(normalizePersistedGameState(forged),null);}
+    assert.equal(now.pool.BG35_151,old.pool.BG35_151);
+    restoreSave(old);restoreSave(now);
+  }
+});
+test("v186 old ordinary, native triples and frozen offers restore; forged new retired identities rejected",()=>{
+  for(const id of S15_V186_RETIRED_MINION_IDS)for(const copies of [1,3]){
+    let old=Array.from({length:12},(_,i)=>createGame(0x18100+i*65537,undefined,FROSTLAMP_SEASON_ID,S15_V185_ROSTER_VERSION)).find(s=>s.pool[id]>0);
+    assert.ok(old);old.players[0].heroPowerId=null;old.players[0].trinketIds=[];old.lobbySystemsEnabled=false;old.systemEventId=null;
+    old=engineerAdd(old,id,copies);const owned=[...old.players[0].board,...old.players[0].hand].filter(c=>c.kind==="minion"&&c.definitionId===id);
+    assert.equal(owned.length,1);assert.equal(owned[0].kind==="minion"&&owned[0].golden,copies===3);
+    old=refreshOnly(old,id,1,6);old=gameReducer(old,{type:"TOGGLE_FREEZE"});
+    assert.ok(old.players[0].frozen&&old.players[0].shop.some(c=>c.definitionId===id));
+    restoreSave(old);
+    const forged=structuredClone(old);forged.contentVersion=S15_V186_ROSTER_VERSION;for(const retired of S15_V186_RETIRED_MINION_IDS)delete forged.pool[retired];
+    assert.equal(normalizePersistedGameState(forged),null);
+  }
+});
+test("v186 current Demon lobbies retain positive stock at every tier and no retired shop draws",()=>{
+  const n=Array.from({length:60},(_,i)=>createLobbyGame(1000003+i*7919,undefined,FROSTLAMP_SEASON_ID,S15_V186_ROSTER_VERSION)).find(s=>s.activeTribes.includes("demon")&&s.activeTribes.length===5);
+  assert.ok(n);const choice=n.pendingInteraction;assert.ok(choice?.kind==="heroChoice");let s=gameReducer(n,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:choice.optionIds[0]});
+  const positive=Object.entries(s.pool).filter(([id,count])=>count>0&&getMinionDefinition(id).tribes?.includes("demon"));for(let tier=1;tier<=6;tier++)assert.ok(positive.some(([id])=>getMinionDefinition(id).tier===tier),"empty Demon tier "+tier);
+  restoreSave(s);
+  s.players[0].tavernTier=6;
+  for(let i=0;i<30;i++){s.players[0].gold=10;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(s.players[0].shop.length>0&&!s.players[0].shop.some(c=>isV186RetiredMinion(c.definitionId)));}
+  restoreSave(s);
+});
+test("v186 retains both legal Defiler Portraits, their native grant and Fodder refresh chain",()=>{
+  for(const version of [S15_V185_ROSTER_VERSION,S15_V186_ROSTER_VERSION] as const)for(const [tier,id] of [["lesser","lesser-trinket-bg35-magicitem-151"],["greater","greater-trinket-bg35-magicitem-151t"]] as const){
+    let s=createGame(294916,undefined,FROSTLAMP_SEASON_ID,version);const p=s.players[0];s.round=tier==="lesser"?6:9;p.gold=30;
+    s.pendingInteraction={kind:"trinketChoice",interactionId:"v186-defiler",playerId:p.id,sourceInstanceId:"v186-defiler-source",trinketTier:tier,optionIds:[id]};
+    s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"v186-defiler",optionInstanceId:id});
+    assert.ok(s.players[0].trinketIds.includes(id));const acquired=s.players[0].hand.find(c=>c.definitionId==="BG35_151");assert.ok(acquired);
+    s=gameReducer(s,{type:"PLAY_HAND_CARD",cardInstanceId:acquired.instanceId});assert.ok(s.players[0].board.some(c=>c.definitionId==="BG35_151"));
+    const before=s.players[0].board.find(c=>c.definitionId==="BG35_151")!;
+    const stats=[before.attack,before.health];s.players[0].heroPowerId=null;s.lobbySystemsEnabled=false;s.systemEventId=null;
+    restoreSave(s);
+    s=gameReducer(s,{type:"END_TURN"});assert.equal(s.phase,"combat");assert.deepEqual(s.players[0].demonFodderRefreshQueue,[1,1,1]);restoreSave(s);
+    s=gameReducer(s,{type:"CONTINUE"});assert.equal(s.phase,"recruit");
+    const after=s.players[0].board.find(c=>c.instanceId===before.instanceId)!;
+    const bonus=tier==="lesser"?4:15;
+    assert.deepEqual([after.attack,after.health],[stats[0]+2+bonus,stats[1]+2+bonus]);
+    assert.deepEqual(s.players[0].demonFodderRefreshQueue,[1,1]);restoreSave(s);
+  }
 });

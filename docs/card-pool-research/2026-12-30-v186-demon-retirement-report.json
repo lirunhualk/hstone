@@ -1,0 +1,60 @@
+{
+  "spec": {
+    "blockStart": 103540001,
+    "blockSize": 2000,
+    "salt": "r215-v186-demon-retirement-v1",
+    "candidateCount": 2000
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v186",
+    "poolHash": "09754e9b3e1b94a3aa03240b48e889600ffce77c8c04cd001aa3ceff1df03bc8",
+    "initialHealth": 40
+  },
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v185",
+    "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+    "initialHealth": 40
+  },
+  "manifestSha256": "a1b0ed783f8a7e7a8ec1f1e23d0a96b5ebd13015ff53a2533ce60b5dda32530e",
+  "rawSha256": "566144b2ce7f264b04aaefddd6c0f8a7f69127427028492126fb8c023252d1f2",
+  "summary": {
+    "newGames": 20,
+    "oldGames": 4,
+    "newPhases": 750,
+    "oldPhases": 154,
+    "newSaveChecks": 750,
+    "oldSaveChecks": 154,
+    "newQuilboarGames": 11,
+    "newDemonGames": 13,
+    "newDemonOnlyGames": 4,
+    "promotion": false,
+    "quilboarPurchasesBySeat": {
+      "player-6": 44,
+      "player-1": 19,
+      "player-0": 18,
+      "player-2": 17,
+      "player-5": 11,
+      "player-3": 12,
+      "player-7": 10,
+      "player-4": 13
+    },
+    "demonPurchasesBySeat": {
+      "player-5": 29,
+      "player-2": 38,
+      "player-4": 15,
+      "player-1": 36,
+      "player-7": 27,
+      "player-6": 27,
+      "player-0": 32,
+      "player-3": 17
+    },
+    "demonBoardPhases": 2109,
+    "historicalRetiredSeen": 407,
+    "historicalDefilerPortraitSeen": 62,
+    "newRetainedDefilerPortraitSeen": 119
+  }
+}

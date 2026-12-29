@@ -1,0 +1,796 @@
+{
+  "purpose": "Five confirmed ordinary Demon retirees, with Defiler and its actual local sources retained; no claim of official current portrait eligibility or complete season recreation.",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "balancePatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "retiredOrdinaryIds": [
+    "BG24_009",
+    "BG33_156",
+    "BG21_005",
+    "BG33_154",
+    "BG35_153"
+  ],
+  "retainedCoupledId": "BG35_151",
+  "retainedLocalPortraits": [
+    "BG35_MagicItem_151",
+    "BG35_MagicItem_151t"
+  ],
+  "notRegisteredLocally": "BG30_MagicItem_991",
+  "source": {
+    "247416-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG24_009",
+          "dbfId": 92400,
+          "name": "Picky Eater",
+          "techLevel": 1,
+          "attack": 1,
+          "health": 1,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 92427,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "2fad49870d11a1bdebc40a3f441dbba518627c2c66eee15ca6bc9524b14744f8"
+        },
+        {
+          "id": "BG24_009_G",
+          "dbfId": 92427,
+          "name": "Picky Eater",
+          "techLevel": 1,
+          "attack": 2,
+          "health": 2,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "acd73f2a018898abe56a4ca6aefe9ed37af130c22c91ffbc0a5a75c6977467a7"
+        },
+        {
+          "id": "BG33_156",
+          "dbfId": 122605,
+          "name": "Silent Enforcer",
+          "techLevel": 4,
+          "attack": 6,
+          "health": 2,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 122606,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "c555565daf5bc62c6f18fc97dbd99f01b9567b8983d6a8dcb5571473150f08f5"
+        },
+        {
+          "id": "BG33_156_G",
+          "dbfId": 122606,
+          "name": "Silent Enforcer",
+          "techLevel": 4,
+          "attack": 12,
+          "health": 4,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "0cec003af953539a1fe01466d5535ddedb53e2d3ab1eb710de55e6ec0ee78761"
+        },
+        {
+          "id": "BG21_005",
+          "dbfId": 72067,
+          "name": "Famished Felbat",
+          "techLevel": 5,
+          "attack": 6,
+          "health": 3,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 72824,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "a1e770af6cf49196ec51a9e05e8782dac380a8438a86d397a830649de820bb28"
+        },
+        {
+          "id": "BG21_005_G",
+          "dbfId": 72824,
+          "name": "Famished Felbat",
+          "techLevel": 5,
+          "attack": 12,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "438a8f330bc7a1aa0b563d89d8bf2bd94845a95a4f5a5f3e4ba7885730b06dfd"
+        },
+        {
+          "id": "BG33_154",
+          "dbfId": 122116,
+          "name": "Lord of the Ruins",
+          "techLevel": 6,
+          "attack": 5,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 122117,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "08b4a396ebf0788023cb8322ba06fbc90474cf808620dc86a9021c519ab0920b"
+        },
+        {
+          "id": "BG33_154_G",
+          "dbfId": 122117,
+          "name": "Lord of the Ruins",
+          "techLevel": 6,
+          "attack": 10,
+          "health": 12,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "6a88f729058bbcfbc1d1480d9164584a5da622dd18e36b20e3e1f1281b003366"
+        },
+        {
+          "id": "BG35_153",
+          "dbfId": 130079,
+          "name": "Consummate Conqueror",
+          "techLevel": 6,
+          "attack": 9,
+          "health": 7,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 130083,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "6f5081351e65876ab96f1580385207ed6b12853e30f78fde4347d16fe10c397f"
+        },
+        {
+          "id": "BG35_153_G",
+          "dbfId": 130083,
+          "name": "Consummate Conqueror",
+          "techLevel": 6,
+          "attack": 18,
+          "health": 14,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "bad0ea0b7272b155dbf0e800f7ba415ac24a405f468b9895d9e5a895834b62cf"
+        },
+        {
+          "id": "BG35_151",
+          "dbfId": 130076,
+          "name": "Woodland Defiler",
+          "techLevel": 4,
+          "attack": 5,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 130081,
+          "battlegroundsRelatedCard": 130084,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "e7afdd96b61d223dced9224a24aa037a6c1e84babf2bf048b529e61f208dd2e7"
+        },
+        {
+          "id": "BG35_151_G",
+          "dbfId": 130081,
+          "name": "Woodland Defiler",
+          "techLevel": 4,
+          "attack": 10,
+          "health": 12,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsRelatedCard": 130084,
+          "textSha256": "c41f12dca84b850ae53711c3380171853f6b25e3eb7edd20cb64ae4d2356bb61"
+        },
+        {
+          "id": "BG35_MagicItem_151",
+          "dbfId": 131278,
+          "name": "Defiler Portrait",
+          "battlegroundsRelatedCard": 130076,
+          "textSha256": "e43dd360a82103cdfe068fb21155530c47a137508c1c541b790ee762516b7b46"
+        },
+        {
+          "id": "BG35_MagicItem_151t",
+          "dbfId": 131277,
+          "name": "Defiler Portrait",
+          "battlegroundsRelatedCard": 130076,
+          "textSha256": "6a13210ecc7e2277c86a36beb2dddc865cb599961bae4c897781caeebda32b39"
+        },
+        {
+          "id": "BG30_MagicItem_991",
+          "dbfId": 112054,
+          "name": "Felbat Portrait",
+          "battlegroundsRelatedCard": 72067,
+          "textSha256": "c23bf9b5e5a99ce5ce38be9b88d37aaac0e2a507fd66cdeedac99a2545b68dd9"
+        }
+      ]
+    },
+    "247416-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG24_009",
+          "dbfId": 92400,
+          "name": "挑食魔犬",
+          "techLevel": 1,
+          "attack": 1,
+          "health": 1,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 92427,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "1ee514b64cf75d5f3604e5d27c3f7df3f2ac79d11431f481ce98e485d92393ea"
+        },
+        {
+          "id": "BG24_009_G",
+          "dbfId": 92427,
+          "name": "挑食魔犬",
+          "techLevel": 1,
+          "attack": 2,
+          "health": 2,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "3109b8aa43251f2df91aa5ff7f788f4e1cf5244ea1b2a6cd059a71f6c2b1640e"
+        },
+        {
+          "id": "BG33_156",
+          "dbfId": 122605,
+          "name": "沉默的惩罚者",
+          "techLevel": 4,
+          "attack": 6,
+          "health": 2,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 122606,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "69fe4c1c420ffc8c9b6d746f9849789d030bffe42dab6a4b894ec45399d51cca"
+        },
+        {
+          "id": "BG33_156_G",
+          "dbfId": 122606,
+          "name": "沉默的惩罚者",
+          "techLevel": 4,
+          "attack": 12,
+          "health": 4,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "5dd487e7b52bc523325007538a86b66d3b2d77fa6fde429a4793becd3eaf7286"
+        },
+        {
+          "id": "BG21_005",
+          "dbfId": 72067,
+          "name": "饥饿的魔蝠",
+          "techLevel": 5,
+          "attack": 6,
+          "health": 3,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 72824,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "7e02d2376f934aacbac19ff3554e9493e4c6c187a1108a89edd8bf585ff27339"
+        },
+        {
+          "id": "BG21_005_G",
+          "dbfId": 72824,
+          "name": "饥饿的魔蝠",
+          "techLevel": 5,
+          "attack": 12,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "ebf891985783f8e37423e5cefad2cb885c667d74ecab97cfa2a4c1c99da5cf19"
+        },
+        {
+          "id": "BG33_154",
+          "dbfId": 122116,
+          "name": "废墟领主",
+          "techLevel": 6,
+          "attack": 5,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 122117,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "f4f79a6ee8dfdedee1127650d590cad42bd6b4380fed4368d0d2fc87821f5728"
+        },
+        {
+          "id": "BG33_154_G",
+          "dbfId": 122117,
+          "name": "废墟领主",
+          "techLevel": 6,
+          "attack": 10,
+          "health": 12,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "b1989de61954d281cf5386c6c2ac01ceaef9803a3595ce7b93abc616703021a5"
+        },
+        {
+          "id": "BG35_153",
+          "dbfId": 130079,
+          "name": "食力征服者",
+          "techLevel": 6,
+          "attack": 9,
+          "health": 7,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 130083,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "158eab28367d7c875a86e8b1b73591f1e44e30f41041115793fc3d4525da6c99"
+        },
+        {
+          "id": "BG35_153_G",
+          "dbfId": 130083,
+          "name": "食力征服者",
+          "techLevel": 6,
+          "attack": 18,
+          "health": 14,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "b1395162b40fa21c7115647f325c00fba89e66a991d747d932ce3f2fe7e4e14b"
+        },
+        {
+          "id": "BG35_151",
+          "dbfId": 130076,
+          "name": "林地亵渎者",
+          "techLevel": 4,
+          "attack": 5,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 130081,
+          "battlegroundsRelatedCard": 130084,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "d7895c45ca4deb4c743dae4fc2e956139a572e031e3d96cb3d23299461f87be0"
+        },
+        {
+          "id": "BG35_151_G",
+          "dbfId": 130081,
+          "name": "林地亵渎者",
+          "techLevel": 4,
+          "attack": 10,
+          "health": 12,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsRelatedCard": 130084,
+          "textSha256": "7f2f6504ce9b2a9ed293c1bc70f456d37c8115ab1411ed7d5351a5aefb27c46b"
+        },
+        {
+          "id": "BG35_MagicItem_151",
+          "dbfId": 131278,
+          "name": "亵渎者肖像",
+          "battlegroundsRelatedCard": 130076,
+          "textSha256": "49595631adb4606ffbe28524456b17024fa2518817c27d2195a88264c8c9dde7"
+        },
+        {
+          "id": "BG35_MagicItem_151t",
+          "dbfId": 131277,
+          "name": "亵渎者肖像",
+          "battlegroundsRelatedCard": 130076,
+          "textSha256": "af957b7bf43ed7865864c1eb9de346cb2577292981ac3832b27314a17de31c35"
+        },
+        {
+          "id": "BG30_MagicItem_991",
+          "dbfId": 112054,
+          "name": "魔蝠肖像",
+          "battlegroundsRelatedCard": 72067,
+          "textSha256": "dc36de5bf7f62f148578d14108081bc05ad42d5b3a29c9447e54af43e66f4dfe"
+        }
+      ]
+    },
+    "260747-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG24_009",
+          "dbfId": 92400,
+          "name": "Picky Eater",
+          "techLevel": 1,
+          "attack": 1,
+          "health": 1,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 92427,
+          "textSha256": "2fad49870d11a1bdebc40a3f441dbba518627c2c66eee15ca6bc9524b14744f8"
+        },
+        {
+          "id": "BG24_009_G",
+          "dbfId": 92427,
+          "name": "Picky Eater",
+          "techLevel": 1,
+          "attack": 2,
+          "health": 2,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "acd73f2a018898abe56a4ca6aefe9ed37af130c22c91ffbc0a5a75c6977467a7"
+        },
+        {
+          "id": "BG33_156",
+          "dbfId": 122605,
+          "name": "Silent Enforcer",
+          "techLevel": 4,
+          "attack": 6,
+          "health": 2,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 122606,
+          "textSha256": "c555565daf5bc62c6f18fc97dbd99f01b9567b8983d6a8dcb5571473150f08f5"
+        },
+        {
+          "id": "BG33_156_G",
+          "dbfId": 122606,
+          "name": "Silent Enforcer",
+          "techLevel": 4,
+          "attack": 12,
+          "health": 4,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "0cec003af953539a1fe01466d5535ddedb53e2d3ab1eb710de55e6ec0ee78761"
+        },
+        {
+          "id": "BG21_005",
+          "dbfId": 72067,
+          "name": "Famished Felbat",
+          "techLevel": 5,
+          "attack": 6,
+          "health": 3,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 72824,
+          "textSha256": "a1e770af6cf49196ec51a9e05e8782dac380a8438a86d397a830649de820bb28"
+        },
+        {
+          "id": "BG21_005_G",
+          "dbfId": 72824,
+          "name": "Famished Felbat",
+          "techLevel": 5,
+          "attack": 12,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "438a8f330bc7a1aa0b563d89d8bf2bd94845a95a4f5a5f3e4ba7885730b06dfd"
+        },
+        {
+          "id": "BG33_154",
+          "dbfId": 122116,
+          "name": "Lord of the Ruins",
+          "techLevel": 6,
+          "attack": 5,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 122117,
+          "textSha256": "08b4a396ebf0788023cb8322ba06fbc90474cf808620dc86a9021c519ab0920b"
+        },
+        {
+          "id": "BG33_154_G",
+          "dbfId": 122117,
+          "name": "Lord of the Ruins",
+          "techLevel": 6,
+          "attack": 10,
+          "health": 12,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "6a88f729058bbcfbc1d1480d9164584a5da622dd18e36b20e3e1f1281b003366"
+        },
+        {
+          "id": "BG35_153",
+          "dbfId": 130079,
+          "name": "Consummate Conqueror",
+          "techLevel": 6,
+          "attack": 9,
+          "health": 7,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 130083,
+          "textSha256": "6f5081351e65876ab96f1580385207ed6b12853e30f78fde4347d16fe10c397f"
+        },
+        {
+          "id": "BG35_153_G",
+          "dbfId": 130083,
+          "name": "Consummate Conqueror",
+          "techLevel": 6,
+          "attack": 18,
+          "health": 14,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "bad0ea0b7272b155dbf0e800f7ba415ac24a405f468b9895d9e5a895834b62cf"
+        },
+        {
+          "id": "BG35_151",
+          "dbfId": 130076,
+          "name": "Woodland Defiler",
+          "techLevel": 4,
+          "attack": 5,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 130081,
+          "battlegroundsRelatedCard": 130084,
+          "textSha256": "e7afdd96b61d223dced9224a24aa037a6c1e84babf2bf048b529e61f208dd2e7"
+        },
+        {
+          "id": "BG35_151_G",
+          "dbfId": 130081,
+          "name": "Woodland Defiler",
+          "techLevel": 4,
+          "attack": 10,
+          "health": 12,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsRelatedCard": 130084,
+          "textSha256": "c41f12dca84b850ae53711c3380171853f6b25e3eb7edd20cb64ae4d2356bb61"
+        },
+        {
+          "id": "BG35_MagicItem_151",
+          "dbfId": 131278,
+          "name": "Defiler Portrait",
+          "battlegroundsRelatedCard": 130076,
+          "textSha256": "e43dd360a82103cdfe068fb21155530c47a137508c1c541b790ee762516b7b46"
+        },
+        {
+          "id": "BG35_MagicItem_151t",
+          "dbfId": 131277,
+          "name": "Defiler Portrait",
+          "battlegroundsRelatedCard": 130076,
+          "textSha256": "6a13210ecc7e2277c86a36beb2dddc865cb599961bae4c897781caeebda32b39"
+        },
+        {
+          "id": "BG30_MagicItem_991",
+          "dbfId": 112054,
+          "name": "Felbat Portrait",
+          "battlegroundsRelatedCard": 72067,
+          "textSha256": "c23bf9b5e5a99ce5ce38be9b88d37aaac0e2a507fd66cdeedac99a2545b68dd9"
+        }
+      ]
+    },
+    "260747-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG24_009",
+          "dbfId": 92400,
+          "name": "挑食魔犬",
+          "techLevel": 1,
+          "attack": 1,
+          "health": 1,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 92427,
+          "textSha256": "1ee514b64cf75d5f3604e5d27c3f7df3f2ac79d11431f481ce98e485d92393ea"
+        },
+        {
+          "id": "BG24_009_G",
+          "dbfId": 92427,
+          "name": "挑食魔犬",
+          "techLevel": 1,
+          "attack": 2,
+          "health": 2,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "3109b8aa43251f2df91aa5ff7f788f4e1cf5244ea1b2a6cd059a71f6c2b1640e"
+        },
+        {
+          "id": "BG33_156",
+          "dbfId": 122605,
+          "name": "沉默的惩罚者",
+          "techLevel": 4,
+          "attack": 6,
+          "health": 2,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 122606,
+          "textSha256": "69fe4c1c420ffc8c9b6d746f9849789d030bffe42dab6a4b894ec45399d51cca"
+        },
+        {
+          "id": "BG33_156_G",
+          "dbfId": 122606,
+          "name": "沉默的惩罚者",
+          "techLevel": 4,
+          "attack": 12,
+          "health": 4,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "5dd487e7b52bc523325007538a86b66d3b2d77fa6fde429a4793becd3eaf7286"
+        },
+        {
+          "id": "BG21_005",
+          "dbfId": 72067,
+          "name": "饥饿的魔蝠",
+          "techLevel": 5,
+          "attack": 6,
+          "health": 3,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 72824,
+          "textSha256": "7e02d2376f934aacbac19ff3554e9493e4c6c187a1108a89edd8bf585ff27339"
+        },
+        {
+          "id": "BG21_005_G",
+          "dbfId": 72824,
+          "name": "饥饿的魔蝠",
+          "techLevel": 5,
+          "attack": 12,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "ebf891985783f8e37423e5cefad2cb885c667d74ecab97cfa2a4c1c99da5cf19"
+        },
+        {
+          "id": "BG33_154",
+          "dbfId": 122116,
+          "name": "废墟领主",
+          "techLevel": 6,
+          "attack": 5,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 122117,
+          "textSha256": "f4f79a6ee8dfdedee1127650d590cad42bd6b4380fed4368d0d2fc87821f5728"
+        },
+        {
+          "id": "BG33_154_G",
+          "dbfId": 122117,
+          "name": "废墟领主",
+          "techLevel": 6,
+          "attack": 10,
+          "health": 12,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "b1989de61954d281cf5386c6c2ac01ceaef9803a3595ce7b93abc616703021a5"
+        },
+        {
+          "id": "BG35_153",
+          "dbfId": 130079,
+          "name": "食力征服者",
+          "techLevel": 6,
+          "attack": 9,
+          "health": 7,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 130083,
+          "textSha256": "158eab28367d7c875a86e8b1b73591f1e44e30f41041115793fc3d4525da6c99"
+        },
+        {
+          "id": "BG35_153_G",
+          "dbfId": 130083,
+          "name": "食力征服者",
+          "techLevel": 6,
+          "attack": 18,
+          "health": 14,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "textSha256": "b1395162b40fa21c7115647f325c00fba89e66a991d747d932ce3f2fe7e4e14b"
+        },
+        {
+          "id": "BG35_151",
+          "dbfId": 130076,
+          "name": "林地亵渎者",
+          "techLevel": 4,
+          "attack": 5,
+          "health": 6,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsPremiumDbfId": 130081,
+          "battlegroundsRelatedCard": 130084,
+          "textSha256": "d7895c45ca4deb4c743dae4fc2e956139a572e031e3d96cb3d23299461f87be0"
+        },
+        {
+          "id": "BG35_151_G",
+          "dbfId": 130081,
+          "name": "林地亵渎者",
+          "techLevel": 4,
+          "attack": 10,
+          "health": 12,
+          "race": "DEMON",
+          "races": [
+            "DEMON"
+          ],
+          "battlegroundsRelatedCard": 130084,
+          "textSha256": "7f2f6504ce9b2a9ed293c1bc70f456d37c8115ab1411ed7d5351a5aefb27c46b"
+        },
+        {
+          "id": "BG35_MagicItem_151",
+          "dbfId": 131278,
+          "name": "亵渎者肖像",
+          "battlegroundsRelatedCard": 130076,
+          "textSha256": "49595631adb4606ffbe28524456b17024fa2518817c27d2195a88264c8c9dde7"
+        },
+        {
+          "id": "BG35_MagicItem_151t",
+          "dbfId": 131277,
+          "name": "亵渎者肖像",
+          "battlegroundsRelatedCard": 130076,
+          "textSha256": "b80a5080bfaaea2d258acf3a0459412a11ed5dcf2adfaa7f2c86bb1d641507b9"
+        },
+        {
+          "id": "BG30_MagicItem_991",
+          "dbfId": 112054,
+          "name": "魔蝠肖像",
+          "battlegroundsRelatedCard": 72067,
+          "textSha256": "dc36de5bf7f62f148578d14108081bc05ad42d5b3a29c9447e54af43e66f4dfe"
+        }
+      ]
+    }
+  }
+}

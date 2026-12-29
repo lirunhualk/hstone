@@ -1,0 +1,32 @@
+{
+  "parent": "f50600e12befc279e1d79d3b2a2dd4e22c055e33",
+  "poolHash": "09754e9b3e1b94a3aa03240b48e889600ffce77c8c04cd001aa3ceff1df03bc8",
+  "oldPoolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+  "manifestSha256": "a1b0ed783f8a7e7a8ec1f1e23d0a96b5ebd13015ff53a2533ce60b5dda32530e",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "8063ccab35b53a5cbb094349ff9e0ff3b21d1eb43b5685e46462b86a2d0a3176",
+    "lib/game/s15-rotation-v185.ts": "0e1c836edaa239c0ea7b3681b90de05602ba4aa0c8520ab0f784f11d51c4c02b",
+    "lib/game/s15-rotation-v186.ts": "4a9bea6aee517ddd75d120a3d2a21b97ad59f60d21c3cb525a0ce7d832b154af",
+    "scripts/ai-seed-ledger.ts": "3abf14d50adf9097efddb86445e62d3929a9a92d95d3746be8fdb9c1d7a8ca5e",
+    "scripts/smoke-s15-v186-demon-retirement.ts": "8ce2cc546b7f38a48ae38c11e0ee8e53d3d6c022e42eaa5f44e5c495e2c77c6e",
+    "tests/frostlamp-season.test.ts": "35d6ced57afcdd0e57882db306e05de04ea4e37d1cdb5a086210cab3355c175f",
+    "tests/aberration-deity-foundation.test.ts": "f8b4e4147fbc36974b4ed03847686ce9d2318b532d6db978d1e2e4617ac6cbfe",
+    "tests/ai-strategy.test.ts": "0ec3211c95d96a61850e9141b7ac7229e3b7cd4cf797fe1aea163105bc6c7596",
+    "docs/card-pool-research/2026-12-30-v186-demon-retirement-evidence.json": "85f5e3795bb7e20fcf8c8c22a20f1776ad43738049b9fad9f93ca1436c7a9dcb",
+    "lib/game/engine.ts": "ccb45f1bd3966f57c275b96373194ad496a9534adb704ad0c0b1732870e9c952",
+    "lib/game/save.ts": "7ae3edd997f3ae1c97478769b5d77bd521fd7b3822d2c432d34fad08a01336c0",
+    "lib/game/hero-powers.ts": "d41c2a1ec07a06ca065833df0d834526b84b8fd7bc7e3788691b8bde6094f4ba"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "058ce7d54f199edc225a9b176e22890169a3aa1a3c21f0143bf5cea810a5e7f9",
+    "lib/game/s15-rotation-v185.ts": "c47c0a2807b6e3f1ef94e8f64ceea743734db7ed1f1bb52c8a0d0fb718df2d9e",
+    "scripts/ai-seed-ledger.ts": "bb811b4442cf503f9ffcedb44786c743fc320984715a0cdae68065921ca98517",
+    "tests/frostlamp-season.test.ts": "497b2ffce6f637b45d74e55c2c21e1ae02cd2319b00b876c2b7bd6599f568dc8",
+    "tests/aberration-deity-foundation.test.ts": "61c3523fa770c8fd7bf165c33009262d09f02a832fba676246ac1847e6aaf58b",
+    "tests/ai-strategy.test.ts": "9132c88ef95f1fad1b2cbae3ece952917357fb0b10849aff517b2fecb74b039c",
+    "lib/game/engine.ts": "ccb45f1bd3966f57c275b96373194ad496a9534adb704ad0c0b1732870e9c952",
+    "lib/game/save.ts": "7ae3edd997f3ae1c97478769b5d77bd521fd7b3822d2c432d34fad08a01336c0",
+    "lib/game/hero-powers.ts": "d41c2a1ec07a06ca065833df0d834526b84b8fd7bc7e3788691b8bde6094f4ba"
+  },
+  "purpose": "12 unconditional new games, 8 initial Demon lobbies new, 4 independent initial Demon legacy v185; actual purchases and all retired IDs absent at every phase, old exact frozen parent and saved states, no AI promotion. Initial lobby-only filter; no gameplay outcome screening."
+}

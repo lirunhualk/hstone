@@ -75,7 +75,8 @@ interface SealedAiSeedLedgerEntry {
     | "ai-policy-next-confirmation-cycle-30500001-sealed-v1"
     | "capital-sale-settled-warband-v6-confirmation-92310001-sealed-v1"
     | "cooperative-cem-roster-final-93200001-sealed-v1"
-    | "frostlamp-v136-102490001-grant-fate-unrun-sealed-v1";
+    | "frostlamp-v136-102490001-grant-fate-unrun-sealed-v1"
+    | "frostlamp-v185-103530001-othaar-order-unrun-sealed-v1";
   readonly disposition: "sealed";
   readonly startSeed: number;
   readonly endSeed: number;
@@ -3543,6 +3544,26 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       startSeed: 103510001,
       endSeed: 103512000,
       retirementReason: "predeclared-independent-native-othaar-discount-activation-purchase-receipts-new-legacy",
+    }),
+    Object.freeze({
+      id: "frostlamp-v185-103520001-othaar-order-development",
+      disposition: "consumed",
+      startSeed: 103520001,
+      endSeed: 103522000,
+      retirementReason: "predeclared-28-game-development-screen-rejected-one-real-change-one-profile-no-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v185-103530001-othaar-order-unrun-sealed-v1",
+      disposition: "sealed",
+      startSeed: 103530001,
+      endSeed: 103532000,
+    }),
+    Object.freeze({
+      id: "frostlamp-v186-103540001-demon-retirement",
+      disposition: "consumed",
+      startSeed: 103540001,
+      endSeed: 103542000,
+      retirementReason: "predeclared-independent-five-confirmed-ordinary-demon-retirees-new-legacy",
     }),
   ]);
 
