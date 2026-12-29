@@ -1,7 +1,7 @@
 import { countS15DistinctBonusKeywords, S15_RANDOM_BONUS_KEYWORDS } from "./s15-bonus-keywords.ts";
 import { getAiStrategyProfile } from "./ai.ts";
 import { getMinionDefinition, TRIBE_NAMES } from "./content.ts";
-import { FROSTLAMP_KINDLING_SPELL_ID } from "./frostlamp-season.ts";
+import { FROSTLAMP_KINDLING_SPELL_ID, FROSTLAMP_V174_NAVIGATOR_ID, isFrostlampTypeless, frostlampNeutralQuadraticGain } from "./frostlamp-season.ts";
 import { getTrinketDefinition } from "./lobby-systems.ts";
 import type {
   BloodGemBonusKeyword, BoardMinionInstance, MagneticAttachment,
@@ -213,7 +213,7 @@ export function aiCompositionValue(
     },0);
   }
   const spellSources = sources.filter(({ definition }) =>
-    definition.id === "frostlamp-night-navigator" ||
+    definition.id === "frostlamp-night-navigator" || definition.id === FROSTLAMP_V174_NAVIGATOR_ID ||
     definition.id === "frostlamp-ember-mechanic");
   if (spellSources.length > 0) {
     // Count held spells, at most one current purchase, and a conservative
@@ -238,6 +238,7 @@ export function aiCompositionValue(
       for (const effect of definition.afterTavernSpellCast ?? []) {
         if (effect.kind !== "buff") continue;
         const targets = effect.target === "allFriendly" ? board.length :
+          effect.target==="friendlyTribe"&&effect.tribe==="neutral"?board.filter(c=>c.health>0&&isFrostlampTypeless(c)).length:
           Number(sourceIndex > 0) + Number(sourceIndex + 1 < board.length);
         growth += targets * (effect.attack + effect.health) * scale * projectedCasts;
       }
@@ -253,6 +254,11 @@ export function aiCompositionValue(
     if (!effect) continue;
     const sourceIndex = board.indexOf(source);
     switch (effect.kind) {
+      case "neutralQuadraticEndOfTurn": {
+        const targets=board.filter(c=>c!==source&&c.health>0&&isFrostlampTypeless(c)).length;
+        growth+=targets*2*frostlampNeutralQuadraticGain(targets,effect.countCap,scale)*repetitions;
+        break;
+      }
       case "buffPerDistinctBonusKeyword": {
         const targets=board.filter(target=>effect.target==="otherFriendly"?target!==source:!!effect.tribe&&hasTribe(target,effect.tribe)).length;
         growth+=targets*(1+countS15DistinctBonusKeywords(board))*(effect.attack+effect.health)*scale*repetitions;

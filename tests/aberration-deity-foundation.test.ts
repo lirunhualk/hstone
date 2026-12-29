@@ -1,3 +1,4 @@
+import {S15_V174_ROSTER_VERSION} from "../lib/game/s15-rotation-v174.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 import {readFileSync} from "node:fs";
@@ -90,15 +91,16 @@ test("normal and golden N'Zoth reawaken repeatedly only after actual return-to-s
   }
 });
 
-test("combat starts reset progress, invalid receipt bounds reject, and current v173 runtime remains exactly unchanged",()=>{
+test("combat starts reset progress, invalid receipt bounds reject, and v174 does not enable Aberrations and frozen v173 identity remains exact",()=>{
   const p=beginDeityCombat("player-1","nzoth");const pending=sacrifice(p,1,3);
   assert.equal(pending.phase,"summon-pending");assert.deepEqual(beginDeityCombat("player-1","nzoth"),p);
   for(const bad of [death(-1),death(1,-1),death(1,7),death(1,0,{instanceId:""}),death(1.5)])assert.throws(()=>recordDeityCombatDeath(p,bad),/Invalid combat death receipt/);
   const all=JSON.parse(readFileSync(new URL("../docs/card-pool-research/2026-12-28-aberration-foundation-evidence.json",import.meta.url),"utf8"));
   const ids=new Set([...all.ordinary,...all.tier7,...all.duosOnly,...all.deities].flatMap(x=>[x.normal.id,x.golden.id]));
-  assert.equal(LIVE_ROSTER_VERSION,S15_V173_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION,S15_V174_ROSTER_VERSION);
   for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
     assert.ok(!minionDefinitionsForSeason(season,LIVE_ROSTER_VERSION).some(x=>ids.has(x.cardId??x.id)||ids.has(x.id)));
   }
-  assert.equal(aiLateGamePoolIdentity("frostlamp",LIVE_ROSTER_VERSION).poolHash,"337bddf4017266fb5e7284c0e242cc2b9fa2122dd0b0e0b9561c2d82ecb9c7c9");
+  assert.equal(aiLateGamePoolIdentity("frostlamp",LIVE_ROSTER_VERSION).poolHash,"1e38340a4912040beaa8713c62f89807b4814fdb71c562ceef798f1a31d5a560");
+  assert.equal(aiLateGamePoolIdentity("frostlamp",S15_V173_ROSTER_VERSION).poolHash,"337bddf4017266fb5e7284c0e242cc2b9fa2122dd0b0e0b9561c2d82ecb9c7c9");
 });

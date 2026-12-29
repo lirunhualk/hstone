@@ -993,6 +993,7 @@ export type EndOfTurnEffect =
   | GainRandomGeneratedMinionEffect
   | BuffOwnedEffect
   | BuffLowerThanSourceEffect
+  | { kind: "neutralQuadraticEndOfTurn"; countCap: number }
   | ImproveTavernSpellBuffsEffect
   | PeriodicGainRandomMinionEndOfTurnEffect
   | QueueDemonFodderEffect

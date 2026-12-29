@@ -1,4 +1,4 @@
-import type { MinionDefinition } from "./types.ts";
+import type { MinionDefinition, MinionInstance } from "./types.ts";
 
 export const FROSTLAMP_V1_SEASON_ID = "frostlamp-v1" as const;
 export const FROSTLAMP_SEASON_ID = "frostlamp-v2" as const;
@@ -140,3 +140,45 @@ export const FROSTLAMP_MINION_DEFINITIONS = Object.freeze([
   ...FROSTLAMP_V1_MINION_DEFINITIONS,
   ...FROSTLAMP_EXPANSION_MINION_DEFINITIONS,
 ]);
+
+/** A true untyped Neutral; All, dual tribes and associated-race tags are not
+ * substitute types. Associated tags do not themselves grant an actual type. */
+export function isFrostlampTypeless(minion: Pick<MinionInstance,"tribe"|"tribes">): boolean {
+  return minion.tribe === "neutral" && minion.tribes.length === 0;
+}
+
+export const FROSTLAMP_V174_GUIDE_ID = "frostlamp-lantern-guide-v174";
+export const FROSTLAMP_V174_NAVIGATOR_ID = "frostlamp-night-navigator-v174";
+export const FROSTLAMP_V174_REPLACED_IDS = Object.freeze([
+  "frostlamp-lantern-guide", "frostlamp-night-navigator",
+] as const);
+const oldGuide = FROSTLAMP_V1_MINION_DEFINITIONS.find(d=>d.id===FROSTLAMP_V174_REPLACED_IDS[0])!;
+const oldNavigator = FROSTLAMP_EXPANSION_MINION_DEFINITIONS.find(d=>d.id===FROSTLAMP_V174_REPLACED_IDS[1])!;
+export const FROSTLAMP_V174_ADDITIONS = Object.freeze<readonly MinionDefinition[]>([
+  {
+    ...oldGuide,
+    id: FROSTLAMP_V174_GUIDE_ID,
+    description:"在你的回合结束时，使其他中立随从各获得+N/+N，N等于其他中立随从数量的平方（最多按4个计算）。",
+    goldenDescription:"在你的回合结束时，使其他中立随从各获得+N/+N，N等于其他中立随从数量平方的两倍（最多按4个计算）。",
+    endOfTurn:{kind:"neutralQuadraticEndOfTurn",countCap:4},
+  },
+  {
+    ...oldNavigator,
+    id:FROSTLAMP_V174_NAVIGATOR_ID,
+    description:"每当你施放一个酒馆法术，使你的中立随从获得+4/+4。每花费5枚铸币，获得一张引灯火种。（还剩5枚！）",
+    goldenDescription:"每当你施放一个酒馆法术，使你的中立随从获得+8/+8。每花费5枚铸币，获得两张引灯火种。（还剩5枚！）",
+    afterTavernSpellCast:[{kind:"buff",target:"friendlyTribe",tribe:"neutral",attack:4,health:4}],
+  },
+]);
+
+export const FROSTLAMP_V174_MINION_DEFINITIONS = Object.freeze([
+  ...FROSTLAMP_MINION_DEFINITIONS.filter(d=>!FROSTLAMP_V174_REPLACED_IDS.some(id=>id===d.id)),
+  ...FROSTLAMP_V174_ADDITIONS,
+]);
+
+/** One actual trigger; golden doubles the amount, never squares it again. */
+export function frostlampNeutralQuadraticGain(
+  otherNeutralCount:number,countCap:number,scale:number,
+):number {
+  return Math.min(otherNeutralCount,countCap)**2*scale;
+}

@@ -1,0 +1,64 @@
+{
+  "engine": "Chromium headless",
+  "viewport": [
+    1368,
+    900
+  ],
+  "fixtures": "isolated native recruit game actions, no user save",
+  "checks": [
+    "real v174/v173 save restoration",
+    "clicked both original minions and checked version-specific rule text",
+    "local artwork complete 512px",
+    "no page errors"
+  ],
+  "results": [
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v174",
+      "guide": true,
+      "navigator": true,
+      "artworks": [
+        {
+          "src": "/season-art/frostlamp-lantern-guide.webp",
+          "complete": true,
+          "width": 512
+        },
+        {
+          "src": "/season-art/frostlamp-night-navigator.webp",
+          "complete": true,
+          "width": 512
+        },
+        {
+          "src": "/season-art/frostlamp-night-navigator.webp",
+          "complete": true,
+          "width": 512
+        }
+      ],
+      "saveRestored": true,
+      "pageErrors": []
+    },
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v173",
+      "guide": true,
+      "navigator": true,
+      "artworks": [
+        {
+          "src": "/season-art/frostlamp-lantern-guide.webp",
+          "complete": true,
+          "width": 512
+        },
+        {
+          "src": "/season-art/frostlamp-night-navigator.webp",
+          "complete": true,
+          "width": 512
+        },
+        {
+          "src": "/season-art/frostlamp-night-navigator.webp",
+          "complete": true,
+          "width": 512
+        }
+      ],
+      "saveRestored": true,
+      "pageErrors": []
+    }
+  ]
+}

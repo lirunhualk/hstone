@@ -1,3 +1,4 @@
+import {hasV174Rules} from "./s15-rotation-v174.ts";
 import {hasV170Rules,isV170TrinketAvailable} from "./s15-rotation-v170.ts";
 import {hasV169Rules,S15_KODO_ID} from "./s15-rotation-v169.ts";
 import {hasV168Rules,S15_V168_ADDITIONS} from "./s15-rotation-v168.ts";
@@ -83,6 +84,9 @@ import {
 } from "./content.ts";
 import {
   FROSTLAMP_EXPANSION_MINION_DEFINITIONS,
+  FROSTLAMP_V174_ADDITIONS,
+  FROSTLAMP_V174_MINION_DEFINITIONS,
+  FROSTLAMP_V174_REPLACED_IDS,
   FROSTLAMP_MINION_DEFINITIONS,
   FROSTLAMP_SEASON_ID,
   FROSTLAMP_V1_MINION_DEFINITIONS,
@@ -2751,6 +2755,10 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const eligibility = rosterRotationEligibility(value.contentVersion);
   const spellEligibility=tavernSpellRotationEligibility(value.contentVersion);
   const excluded = new Set([...eligibility.excluded,...spellEligibility.excluded]);
+  const newNeutralPrints=hasV174Rules(value.contentVersion)&&value.season===FROSTLAMP_SEASON_ID;
+  const unavailableNeutralIds=newNeutralPrints?FROSTLAMP_V174_REPLACED_IDS:FROSTLAMP_V174_ADDITIONS.map(d=>d.id);
+  for(const id of unavailableNeutralIds)excluded.add(id);
+  if(isRecord(pool)&&unavailableNeutralIds.some(id=>Object.hasOwn(pool,id)))return false;
   // Generated-only current prints are never ordinary offers; historical
   // owned entities may only use the print belonging to their saved match.
   for(const row of S15_V150_GENERATED_ONLY_PRINTS)excluded.add(hasV150Rules(value.contentVersion)?row.oldId:row.newId);
@@ -3067,7 +3075,7 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   if (!expanded && FROSTLAMP_EXPANSION_MINION_DEFINITIONS.some(({ id }) => Object.hasOwn(pool, id))) {
     return false;
   }
-  const definitions = expanded ? FROSTLAMP_MINION_DEFINITIONS : FROSTLAMP_V1_MINION_DEFINITIONS;
+  const definitions = expanded ? (newNeutralPrints?FROSTLAMP_V174_MINION_DEFINITIONS:FROSTLAMP_MINION_DEFINITIONS) : FROSTLAMP_V1_MINION_DEFINITIONS;
   return definitions.every(({ id }) => {
     const copies = pool[id];
     return typeof copies === "number" && Number.isSafeInteger(copies) && copies >= 0;

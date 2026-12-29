@@ -89,6 +89,8 @@ import {
   FROSTLAMP_BONUS_ROUNDS,
   FROSTLAMP_KINDLING_SPELL_ID,
   FROSTLAMP_SEASON_ID,
+  isFrostlampTypeless,
+  frostlampNeutralQuadraticGain,
 } from "./frostlamp-season.ts";
 import { S15_SANCTIFY_ID } from "./s15-rotation-v61.ts";
 import { S15_NATURAL_BLESSING_ID, S15_PERFECT_VISION_ID } from "./s15-rotation-v62.ts";
@@ -1281,9 +1283,8 @@ export function minionHasTribe(
   minion: Pick<BoardMinionInstance, "tribe" | "tribes">,
   tribe: Tribe | undefined,
 ): boolean {
-  if (!tribe || tribe === "neutral") {
-    return minion.tribe === "neutral";
-  }
+  if (tribe === "neutral") return isFrostlampTypeless(minion);
+  if (!tribe) return minion.tribe === "neutral";
   return minion.tribes.includes("all") || minion.tribes.includes(tribe);
 }
 
@@ -10746,7 +10747,7 @@ function recruitEffectTargets(
       ));
     case "friendlyTribe":
       return filterTier(player.board.filter((minion) =>
-        minionHasTribe(minion, effect.tribe),
+        minionHasTribe(minion, effect.tribe) && (effect.tribe !== "neutral" || minion.health > 0),
       ));
     case "adjacentFriendly": {
       const sourceIndex = player.board.findIndex(
@@ -13445,6 +13446,13 @@ function applyOneEndOfTurnEffect(
     effect.kind === "queueDemonFodder"
   ) {
     applyRecruitEffects(state, player, source, [effect], scale);
+    return;
+  }
+
+  if (effect.kind === "neutralQuadraticEndOfTurn") {
+    const targets=player.board.filter(c=>c!==source&&c.health>0&&isFrostlampTypeless(c));
+    const gain=frostlampNeutralQuadraticGain(targets.length,effect.countCap,scale);
+    buffMinions(targets,gain,gain,player.board,player);
     return;
   }
 
@@ -33244,7 +33252,7 @@ function combatBuffTargets(
       );
     case "friendlyTribe":
       return board.filter((minion) =>
-        minionHasTribe(minion, effect.tribe),
+        minionHasTribe(minion, effect.tribe) && (effect.tribe !== "neutral" || minion.health > 0),
       );
     case "randomFriendlyTribe": {
       const candidates = board.filter(
@@ -38637,6 +38645,10 @@ function triggerCombatAfterTavernSpellCast(
           continue;
         }
         if (effect.kind === "buff") {
+          // The v174 neutral payoff never rescues lethal copies or reacts
+          // from an already removed/dead host during a nested combat cast.
+          if (effect.target==="friendlyTribe"&&effect.tribe==="neutral"&&
+            (source.health<=0||!board.includes(source))) continue;
           const repetitions = effect.goldenMode === "repeat" ? scale : 1;
           const statScale = effect.goldenMode === "repeat" ? 1 : scale;
           for (let repetition = 0; repetition < repetitions; repetition += 1) {

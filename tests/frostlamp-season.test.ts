@@ -1,3 +1,6 @@
+import {aiCompositionValue} from "../lib/game/ai-composition.ts";
+import {FROSTLAMP_V174_GUIDE_ID,FROSTLAMP_V174_NAVIGATOR_ID,isFrostlampTypeless,frostlampNeutralQuadraticGain} from "../lib/game/frostlamp-season.ts";
+import {S15_V174_ROSTER_VERSION} from "../lib/game/s15-rotation-v174.ts";
 import {S15_V173_ROSTER_VERSION,S15_V173_RETIRED_MINION_IDS,isV173RetiredMinion} from "../lib/game/s15-rotation-v173.ts";
 import {S15_V172_ROSTER_VERSION,S15_V172_RETIRED_MINION_IDS,isV172RetiredMinion} from "../lib/game/s15-rotation-v172.ts";
 import {S15_V171_ROSTER_VERSION,S15_V171_RETIRED_MINION_IDS,isV171RetiredMinion} from "../lib/game/s15-rotation-v171.ts";
@@ -656,7 +659,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V173_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V174_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12526,4 +12529,201 @@ test("v173 preserves the three retired-but-coupled Mrrglton family cards and ori
   const next=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"v173-sticker-source",optionInstanceId:id});
   assert.ok(next.players[0].trinketIds.includes(id));assert.ok(next.players[0].hand.some(c=>c.definitionId==="BG35_140"||c.definitionId==="BG35_141"));
   restoreSave(next);
+});
+
+function neutralV174Fixture():GameState {
+  const state=createGame(0x17456,undefined,FROSTLAMP_SEASON_ID,S15_V174_ROSTER_VERSION);
+  state.lobbySystemsEnabled=false;state.systemEventId=null;
+  for(const p of state.players){p.heroPowerId=null;p.trinketIds=[];}
+  return state;
+}
+function playCopiesV174(state:GameState,id:string,count=1):GameState {
+  const result=buyCopies(state,id,count);
+  let next=result;
+  const playCount=count===3?1:count;
+  for(let i=0;i<playCount;i++) next=playMinion(next,id);
+  return next;
+}
+test("v174 replaces exactly two original neutral prints only in expanded Frostlamp; art and historical saves remain",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(0x17456,undefined,season,S15_V173_ROSTER_VERSION);
+    const now=createGame(0x17456,undefined,season,S15_V174_ROSTER_VERSION);
+    const live=season===FROSTLAMP_SEASON_ID;
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(now.pool,id)).sort(),live?["frostlamp-lantern-guide","frostlamp-night-navigator"]:[]);
+    assert.deepEqual(Object.keys(now.pool).filter(id=>!Object.hasOwn(old.pool,id)).sort(),live?[FROSTLAMP_V174_GUIDE_ID,FROSTLAMP_V174_NAVIGATOR_ID]:[]);
+    assert.deepEqual(restoreSave(old).pool,old.pool);
+    assert.deepEqual(restoreSave(now).pool,now.pool);
+    const future=structuredClone(old);future.pool[FROSTLAMP_V174_GUIDE_ID]=1;
+    assert.equal(normalizePersistedGameState(future),null);
+    if(live){const prior=structuredClone(now);prior.pool["frostlamp-lantern-guide"]=1;assert.equal(normalizePersistedGameState(prior),null);}
+  }
+  for(const [oldId,newId] of [["frostlamp-lantern-guide",FROSTLAMP_V174_GUIDE_ID],["frostlamp-night-navigator",FROSTLAMP_V174_NAVIGATOR_ID]]){
+    const old=getMinionDefinition(oldId),current=getMinionDefinition(newId);
+    assert.equal(current.cardId,old.cardId);
+    assert.equal(current.tier,old.tier);
+    assert.ok(readFileSync(new URL(`../public/season-art/${current.cardId}.webp`,import.meta.url)).length>0);
+    const early=refreshOnly(neutralV174Fixture(),newId,1,current.tier-1);
+    assert.equal(early.players[0].shop.length,0);
+    const live=playCopiesV174(neutralV174Fixture(),newId);
+    const oldState=createGame(0x17456,undefined,FROSTLAMP_SEASON_ID,S15_V173_ROSTER_VERSION);
+    assert.equal(restoreSave(live).players[0].board[0].definitionId,newId);
+    const forged=structuredClone(oldState);
+    forged.players[0].board=live.players[0].board;
+    assert.equal(normalizePersistedGameState(forged),null);
+    const historical=playCopiesV174(oldState,oldId);
+    assert.equal(restoreSave(historical).players[0].board[0].definitionId,oldId);
+    const reverse=structuredClone(live);
+    reverse.players[0].board=historical.players[0].board;
+    assert.equal(normalizePersistedGameState(reverse),null);
+  }
+});
+
+test("v174 quadratic Guide gives every other true neutral its squared growth up to cap, no mixed or All buff",()=>{
+  for(const [count,copies] of [[0,1],[1,1],[2,1],[4,1],[6,1],[2,3],[6,3]]){
+    let state=playCopiesV174(neutralV174Fixture(),FROSTLAMP_V174_GUIDE_ID,copies);
+    const fillers=["frostlamp-snow-courier","frostlamp-pass-quartermaster","frostlamp-lodge-warden"];
+    for(let i=0;i<count;i+=2)state=playCopiesV174(state,fillers[i/2],Math.min(2,count-i));
+    if(count<=4) {
+      // Genuine typed and All/dual entities (actual type, not associated tags).
+      state=playCopiesV174(state,"BG32_111");
+      const wildcard=state.players[0].board.at(-1)!;assert.deepEqual(wildcard.tribes,["all"]);
+      if(count<=3)state=playCopiesV174(state,"BG27_005");
+    }
+    const source=state.players[0].board.find(c=>c.definitionId===FROSTLAMP_V174_GUIDE_ID)!;
+    assert.equal(source.golden,copies===3);
+    const before=new Map(state.players[0].board.map(c=>[c.instanceId,{attack:c.attack,health:c.health,eligible:c!==source&&isFrostlampTypeless(c)}]));
+    const actualCount=[...before.values()].filter(c=>c.eligible).length;
+    const expected=frostlampNeutralQuadraticGain(actualCount,4,copies===3?2:1);
+    assert.equal(expected,Math.min(actualCount,4)**2*(copies===3?2:1));
+    isolateMissionFight(state);
+    const next=gameReducer(state,{type:"END_TURN"});
+    for(const card of next.players[0].board){
+      const prior=before.get(card.instanceId)!;
+      if(prior.eligible)assert.deepEqual([card.attack-prior.attack,card.health-prior.health],[expected,expected],card.definitionId);
+      else assert.deepEqual([card.attack-prior.attack,card.health-prior.health],[0,0],card.definitionId);
+    }
+  }
+});
+
+test("v174 Guide uses actual Drakkari repetitions without squaring the pulse count",()=>{
+  let state=playCopiesV174(neutralV174Fixture(),FROSTLAMP_V174_GUIDE_ID,3);
+  state=playCopiesV174(state,"BG26_ICC_901");
+  state=playCopiesV174(state,"frostlamp-lodge-warden");
+  const recipients=state.players[0].board.filter(c=>c.definitionId!==FROSTLAMP_V174_GUIDE_ID&&isFrostlampTypeless(c));
+  assert.equal(recipients.length,2);
+  const before=recipients.map(c=>({id:c.instanceId,attack:c.attack,health:c.health}));
+  isolateMissionFight(state);
+  const next=gameReducer(state,{type:"END_TURN"});
+  for(const b of before){const c=next.players[0].board.find(m=>m.instanceId===b.id)!;assert.deepEqual([c.attack-b.attack,c.health-b.health],[16,16]);}
+});
+
+test("v174 Navigator buffs only actual neutral recipients on each real Tavern cast, including self and golden",()=>{
+  for(const count of [1,3]){
+    let state=playCopiesV174(neutralV174Fixture(),FROSTLAMP_V174_NAVIGATOR_ID,count);
+    state=playCopiesV174(state,"frostlamp-lodge-warden");
+    state=playCopiesV174(state,"BG32_111");
+    const target=state.players[0].board.at(-1)!;
+    assert.deepEqual(target.tribes,["all"]);
+    state=buyMissionSpell(state,FROSTLAMP_KINDLING_SPELL_ID);
+    const spell=state.players[0].hand.find(c=>c.definitionId===FROSTLAMP_KINDLING_SPELL_ID)!;
+    const before=new Map(state.players[0].board.map(c=>[c.instanceId,{attack:c.attack,health:c.health,eligible:isFrostlampTypeless(c)}]));
+    const next=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target.instanceId});
+    const expected=count===3?8:4;
+    for(const c of next.players[0].board){
+      const b=before.get(c.instanceId)!;const ownSpell=c.instanceId===target.instanceId?2:0;
+      const delta=(b.eligible?expected:0)+ownSpell;
+      assert.deepEqual([c.attack-b.attack,c.health-b.health],[delta,delta]);
+    }
+    assert.equal(next.players[0].tavernSpellsCastThisTurn,state.players[0].tavernSpellsCastThisTurn+1);
+  }
+});
+
+test("v174 AI values a true-neutral engine on actual eligible allies, not All or a fake tribe",()=>{
+  const state=playCopiesV174(neutralV174Fixture(),FROSTLAMP_V174_GUIDE_ID);
+  const more=playCopiesV174(state,"frostlamp-lodge-warden",2);
+  const human=more.players[0];human.tavernTier=5;
+  const first=aiCompositionValue(human);
+  const mixed=human.board.map(c=>c.definitionId==="frostlamp-lodge-warden"?{...c,tribe:"all" as const,tribes:["all" as const]}:c);
+  assert.ok(first>aiCompositionValue(human,mixed));
+  const both=playCopiesV174(more,FROSTLAMP_V174_NAVIGATOR_ID);
+  const p=both.players[0];
+  const untyped=aiCompositionValue(p);
+  const onlyEngines=p.board.map(c=>c.definitionId==="frostlamp-lodge-warden"?{...c,tribe:"beast" as const,tribes:["beast" as const]}:c);
+  assert.ok(untyped>aiCompositionValue(p,onlyEngines));
+});
+
+test("v174 actual AI buys a legal visible Guide and grows its established neutral board",()=>{
+  let state=playCopiesV174(neutralV174Fixture(),"frostlamp-lodge-warden",2);
+  state=playCopiesV174(state,"frostlamp-snow-courier");
+  state=refreshOnly(state,FROSTLAMP_V174_GUIDE_ID,1,6);
+  const human=state.players[0],ai=state.players[1];
+  ai.board=human.board;human.board=[];ai.hand=[];human.hand=[];
+  ai.shop=human.shop;human.shop=[];
+  ai.spellShop=null;ai.additionalSpellShop=[];ai.gold=3;ai.health=40;ai.armor=0;ai.tavernTier=6;
+  state.round=10;state.pendingInteraction=null;
+  const offered=ai.shop[0],before=ai.board.map(c=>({id:c.instanceId,a:c.attack,h:c.health}));
+  const result=gameReducer(state,{type:"END_TURN"}),real=result.players[1];
+  assert.ok(real.board.some(c=>c.instanceId===offered.instanceId&&c.definitionId===FROSTLAMP_V174_GUIDE_ID));
+  for(const b of before){const c=real.board.find(m=>m.instanceId===b.id)!;assert.deepEqual([c.attack-b.a,c.health-b.h],[9,9]);}
+});
+
+test("v174 actual AI spends a held Kindling with Navigator and gains the neutral-only engine pulse",()=>{
+  let state=playCopiesV174(neutralV174Fixture(),FROSTLAMP_V174_NAVIGATOR_ID);
+  state=playCopiesV174(state,"frostlamp-lodge-warden");
+  state=buyMissionSpell(state,FROSTLAMP_KINDLING_SPELL_ID);
+  const human=state.players[0],ai=state.players[1];
+  ai.board=human.board;human.board=[];ai.hand=human.hand;human.hand=[];
+  ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];ai.gold=0;ai.health=40;ai.armor=0;ai.tavernTier=6;
+  state.round=10;state.pendingInteraction=null;
+  const before=ai.board.map(c=>({id:c.instanceId,a:c.attack,h:c.health})),castCount=ai.tavernSpellsCastThisTurn;
+  const held=ai.hand.filter(c=>c.definitionId===FROSTLAMP_KINDLING_SPELL_ID).length;
+  assert.ok(held>0);
+  const result=gameReducer(state,{type:"END_TURN"}),real=result.players[1];
+  assert.equal(real.tavernSpellsCastThisTurn,castCount+held);
+  assert.ok(!real.hand.some(c=>c.definitionId===FROSTLAMP_KINDLING_SPELL_ID));
+  const deltas=before.map(b=>{const c=real.board.find(m=>m.instanceId===b.id)!;return [c.attack-b.a,c.health-b.h];});
+  assert.ok(deltas.every(([a,h])=>a===h&&a>=4*held));
+  assert.equal(deltas.reduce((sum,[a])=>sum+a,0),10*held);
+});
+
+test("v174 Navigator resolves real combat Tavern Spell pulses only on living untyped minions",()=>{
+  let state=playCopiesV174(neutralV174Fixture(),FROSTLAMP_V174_NAVIGATOR_ID);
+  state=playCopiesV174(state,"frostlamp-lodge-warden");
+  state=playCopiesV174(state,"BG34_921");
+  state=playCopiesV174(state,"BG32_111");
+  const human=state.players[0],navigator=human.board.find(c=>c.definitionId===FROSTLAMP_V174_NAVIGATOR_ID)!;
+  const prior=new Map(human.board.map(c=>[c.instanceId,{eligible:isFrostlampTypeless(c),attack:c.attack,health:c.health}]));
+  isolateMissionFight(state);
+  Object.assign(state.players[1].board[0],{attack:0,health:1});
+  const result=gameReducer(state,{type:"END_TURN"}),battle=result.lastBattle;
+  assert.ok(battle);
+  const casts=battle.events.filter(e=>e.type==="tavernSpellCast");
+  assert.ok(casts.length>0);
+  const pulses=battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===navigator.instanceId);
+  assert.ok(pulses.length>0);
+  for(const pulse of pulses){
+    assert.equal(prior.get(pulse.targetInstanceId!)?.eligible,true);
+    assert.deepEqual([pulse.attackDelta,pulse.healthDelta],[4,4]);
+  }
+  const settled=result.players[0].board.find(c=>c.instanceId===navigator.instanceId)!;
+  assert.deepEqual([settled.attack,settled.health],[navigator.attack,navigator.health],"ordinary combat pulse is not an unconditional permanent buff");
+});
+
+test("v174 Navigator AI projection counts one eligible neutral beside the source, not adjacent distance",()=>{
+  for(const copies of [1,3]){
+    let state=playCopiesV174(neutralV174Fixture(),FROSTLAMP_V174_NAVIGATOR_ID,copies);
+    state=playCopiesV174(state,"frostlamp-lodge-warden");
+    const p=state.players[0],navigator=p.board[0],other=p.board[1];
+    p.tavernTier=6;p.health=1000;p.gold=0;p.maxGold=10;p.hand=[];p.spellShop=null;p.additionalSpellShop=[];
+    navigator.effectCounters={...navigator.effectCounters,goldSpendProgress:0};
+    const trueNeutral=aiCompositionValue(p);
+    for(const tribes of [["all"],["dragon","pirate"]] as const){
+      const nonNeutral={...other,tribe:tribes[0],tribes:[...tribes]};
+      const altered=aiCompositionValue(p,[navigator,nonNeutral]);
+      // One generated Kindling at projected five spend, two if Golden.
+      // Actual source still qualifies; only the ally's exact marginal is lost.
+      const expected=(copies===3?16*2:8)*1.25;
+      assert.equal(trueNeutral-altered,expected);
+    }
+  }
 });
