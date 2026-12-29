@@ -1,3 +1,4 @@
+import {hasV185Rules,S15_OTHAAR_POWER_ID} from "./s15-rotation-v185.ts";
 import {hasV184Rules,S15_KRAGG_POWER_ID} from "./s15-rotation-v184.ts";
 import {hasV183Rules,S15_RENO_POWER_ID} from "./s15-rotation-v183.ts";
 import {hasV182Rules,isV182HeroLobbyAvailable} from "./s15-rotation-v182.ts";
@@ -514,6 +515,8 @@ function repairHeroPowerCounters(
     if (!isRecord(player)) {
       return false;
     }
+    if(hasV185Rules(value.contentVersion)&&player.heroPowerId===S15_OTHAAR_POWER_ID&&
+      (typeof player.nextTavernSpellDiscount!=="number"||!Number.isSafeInteger(player.nextTavernSpellDiscount)||player.nextTavernSpellDiscount<0))return false;
     if(hasV184Rules(value.contentVersion)&&player.heroPowerId===S15_KRAGG_POWER_ID){
       const counters=player.heroPowerCounters;
       if(!isRecord(counters)||(counters.kraggUsed!==0&&counters.kraggUsed!==1)||

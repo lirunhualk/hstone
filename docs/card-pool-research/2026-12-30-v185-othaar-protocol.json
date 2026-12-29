@@ -1,0 +1,24 @@
+{
+  "parent": "fbf85b233b1f2b6e46295296bc06a75b2b459c78",
+  "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+  "manifestSha256": "586d6f80ebe2cc8bf0e6458d391bdaefafc663ef04dc332e469acea7376effc3",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "ccb45f1bd3966f57c275b96373194ad496a9534adb704ad0c0b1732870e9c952",
+    "lib/game/hero-powers.ts": "d41c2a1ec07a06ca065833df0d834526b84b8fd7bc7e3788691b8bde6094f4ba",
+    "lib/game/content.ts": "058ce7d54f199edc225a9b176e22890169a3aa1a3c21f0143bf5cea810a5e7f9",
+    "lib/game/save.ts": "7ae3edd997f3ae1c97478769b5d77bd521fd7b3822d2c432d34fad08a01336c0",
+    "lib/game/s15-rotation-v184.ts": "77cc532ec0a38086e16b7242d838ba8548ce2cb37ef066071f5b4c30e343ddd3",
+    "lib/game/s15-rotation-v185.ts": "c47c0a2807b6e3f1ef94e8f64ceea743734db7ed1f1bb52c8a0d0fb718df2d9e",
+    "scripts/ai-seed-ledger.ts": "fc302def8755b7eee66bf54e71283759c7983f3c71a00fb7c7aa481022da45cc",
+    "scripts/smoke-s15-v185-othaar.ts": "d7c24871eaf3e7d33f93ff3fc77e28a64f634e359b7d7d26245643be41214eff"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "01ed29c52a0db692f5634b4754b7e43d36ce36c57bba556b600fcae02b9653b8",
+    "lib/game/hero-powers.ts": "ec68dba1f3219aeda373a46258fb0b7216d512f94659e156ea19eb91ed7049fb",
+    "lib/game/content.ts": "5ecb7aa51d292e7efceb725c029b2cd8036938d6cb95d27753c979f52aaf3efb",
+    "lib/game/save.ts": "947bb38bd124f1bbd31d1d7897d57460822e7f4364ed6e652335ea232b484ad3",
+    "lib/game/s15-rotation-v184.ts": "280e557ba14cf4498eec8919e6c119dfab83c975be3f1c03f40f589c49dd0678",
+    "scripts/ai-seed-ledger.ts": "fc302def8755b7eee66bf54e71283759c7983f3c71a00fb7c7aa481022da45cc"
+  },
+  "purpose": "20 new/4 legacy full natural games, exact native activation and actual purchase receipts, same physical quote removing only actual current-turn discount grant (not alternative play or historical contribution), all seven seats and anchor twice plus four unconditional, direct parent legacy parity, no formal AI promotion."
+}

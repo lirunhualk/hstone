@@ -1,0 +1,63 @@
+{
+  "origin": "http://localhost:3000/",
+  "controlledInitializationSeed": 2656029105,
+  "results": [
+    {
+      "viewport": {
+        "width": 1368,
+        "height": 900
+      },
+      "touch": false,
+      "newVersion": "battlegrounds-36.0.3-247416-s15-mix-v185",
+      "actualHeroChoice": true,
+      "r1Locked": true,
+      "r3Discount": 1,
+      "actualSpell": "tavern-spell-enchanted-lasso",
+      "quoteBefore": 2,
+      "quoteAfter": 1,
+      "discountConsumed": true,
+      "restoredBeforeAndAfterPurchase": true,
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v184",
+      "oldOfferPreserved": true,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "touch": false,
+      "newVersion": "battlegrounds-36.0.3-247416-s15-mix-v185",
+      "actualHeroChoice": true,
+      "r1Locked": true,
+      "r3Discount": 1,
+      "actualSpell": "tavern-spell-enchanted-lasso",
+      "quoteBefore": 2,
+      "quoteAfter": 1,
+      "discountConsumed": true,
+      "restoredBeforeAndAfterPurchase": true,
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v184",
+      "oldOfferPreserved": true,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "newVersion": "battlegrounds-36.0.3-247416-s15-mix-v185",
+      "actualHeroChoice": true,
+      "r1Locked": true,
+      "r3Discount": 1,
+      "actualSpell": "tavern-spell-enchanted-lasso",
+      "quoteBefore": 2,
+      "quoteAfter": 1,
+      "discountConsumed": true,
+      "restoredBeforeAndAfterPurchase": true,
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v184",
+      "oldOfferPreserved": true,
+      "errors": []
+    }
+  ]
+}

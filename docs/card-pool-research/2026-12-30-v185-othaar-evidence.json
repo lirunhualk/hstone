@@ -1,0 +1,69 @@
+{
+  "officialSource": "https://hearthstone.blizzard.com/en-us/news/24163459/31-2-patch-notes",
+  "build": 260747,
+  "rule": "zero-cost active; next Tavern spell purchase costs 1 less, unlocks on turn 3; current hero armor 15. Native implementation retains existing next-purchase shared discount bank.",
+  "prints": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "armor": 15,
+          "artist": "Jakub Kasper",
+          "battlegroundsBuddyDbfId": 122342,
+          "battlegroundsHero": true,
+          "cardClass": "NEUTRAL",
+          "dbfId": 117425,
+          "health": 30,
+          "heroPowerDbfId": 117426,
+          "id": "BG31_HERO_006",
+          "name": "Exarch Othaar",
+          "rarity": "FREE",
+          "set": "BATTLEGROUNDS",
+          "type": "HERO"
+        },
+        {
+          "cardClass": "NEUTRAL",
+          "cost": 0,
+          "dbfId": 117426,
+          "id": "BG31_HERO_006p",
+          "name": "Arcane Knowledge",
+          "set": "BATTLEGROUNDS",
+          "text": "[x]The next Tavern spell\nyou buy costs (1) less.\n<i>(Unlocks on Turn 3.)</i>",
+          "type": "HERO_POWER"
+        }
+      ]
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "armor": 15,
+          "artist": "Jakub Kasper",
+          "battlegroundsBuddyDbfId": 122342,
+          "battlegroundsHero": true,
+          "cardClass": "NEUTRAL",
+          "dbfId": 117425,
+          "health": 30,
+          "heroPowerDbfId": 117426,
+          "id": "BG31_HERO_006",
+          "name": "大主教奥萨尔",
+          "rarity": "FREE",
+          "set": "BATTLEGROUNDS",
+          "type": "HERO"
+        },
+        {
+          "cardClass": "NEUTRAL",
+          "cost": 0,
+          "dbfId": 117426,
+          "id": "BG31_HERO_006p",
+          "name": "奥术知识",
+          "set": "BATTLEGROUNDS",
+          "text": "你购买的下一张酒馆法术牌消耗的铸币减少（1）枚。<i>（第3回合解锁。）</i>",
+          "type": "HERO_POWER"
+        }
+      ]
+    }
+  }
+}

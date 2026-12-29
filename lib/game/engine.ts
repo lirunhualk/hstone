@@ -1,3 +1,4 @@
+import {hasV185Rules,S15_OTHAAR_POWER_ID} from "./s15-rotation-v185.ts";
 import {hasV184Rules,S15_KRAGG_POWER_ID} from "./s15-rotation-v184.ts";
 import {hasV183Rules,S15_RENO_POWER_ID} from "./s15-rotation-v183.ts";
 import {isV182HeroLobbyAvailable} from "./s15-rotation-v182.ts";
@@ -15319,6 +15320,16 @@ function buyTavernSpell(
     player.freeTavernSpellPurchases > 0 &&
     !usesTaeThelanFreeTavernSpell(player);
   const cost = quote.cost;
+  const othaar=othaarDiscountObservers.get(state),credited=othaar?.credits.get(player.id)??0;
+  const paidBaseGold=tavernSpellPurchaseCurrency(spell)==="gold";
+  const discountBefore=player.nextTavernSpellDiscount;
+  const othaarPurchase=othaar&&credited>0&&paidBaseGold?{
+    kind:"purchase" as const,playerId:player.id,round:state.round,tier:player.tavernTier,spellId:spell.instanceId,definitionId:spell.definitionId,
+    currency:quote.currency,cost:quote.cost,discountBefore,creditedThisTurn:credited,
+    // Same physical offer, same native cost formula, only remove the actual current-turn grant.
+    withoutCurrentGrant: Math.max(0,tavernSpellPurchaseCost({...player,nextTavernSpellDiscount:Math.max(0,discountBefore-credited)},spell)-
+      (currency==="gold"?(spell.shopGoldPriceReduction??0):0)),
+  }:null;
   state.spellPool[spell.definitionId] =
     (state.spellPool[spell.definitionId] ?? 0) + 1;
   addCardToHand(state, player, spell);
@@ -15346,6 +15357,11 @@ function buyTavernSpell(
       setEffectCounter(source, "timewarpDiscountUses", effectCounter(source, "timewarpDiscountUses", 0) + 1);
     }
     player.nextTavernSpellDiscount = 0;
+    if(othaarPurchase&&othaar){
+      othaar.credits.delete(player.id);
+      othaar.rows.push(Object.freeze({...othaarPurchase,discountAfter:player.nextTavernSpellDiscount,
+        marginalSaving:othaarPurchase.withoutCurrentGrant-othaarPurchase.cost}));
+    }
   }
   if (usesFreeTavernSpellPurchase) {
     player.freeTavernSpellPurchases -= 1;
@@ -28310,7 +28326,8 @@ function tryActivateAiHeroPower(
     definition.effect === "getBloodGemsPerTurn" ||
     definition.effect === "refreshToTavernSpells" ||
     definition.effect === "oncePerGameGolden" ||
-    definition.effect === "goldPerTurnOnce"
+    definition.effect === "goldPerTurnOnce" ||
+    definition.effect === "nextTavernSpellDiscountDelayed"
   ) {
     return null;
   }
@@ -29559,6 +29576,33 @@ function findAiMarginalReplacement(state:GameState,player:PlayerState,
   return best;
 }
 
+export type AiOthaarDiscountReceipt =
+  | Readonly<{kind:"activation";playerId:PlayerId;round:number;tier:number;discountBefore:number;discountAfter:number;multiplier:number;goldSpentDelta:number}>
+  | Readonly<{kind:"purchase";playerId:PlayerId;round:number;tier:number;spellId:string;definitionId:string;currency:"gold"|"health";cost:number;
+    discountBefore:number;discountAfter:number;creditedThisTurn:number;withoutCurrentGrant:number;marginalSaving:number}>;
+const othaarDiscountObservers=new WeakMap<GameState,{rows:AiOthaarDiscountReceipt[];credits:Map<PlayerId,number>}>();
+
+/** A free, persistent next-spell discount should be invoked before native
+ * purchasing. Extra legal uses from native trinkets follow their actual quote. */
+function activateAiOthaarOpening(state:GameState,player:PlayerState):number{
+  if(!hasV185Rules(state.contentVersion)||player.heroPowerId!==S15_OTHAAR_POWER_ID||state.round<3)return 0;
+  const maximumUses=1+playerTrinkets(player).filter(t=>t.cardId===SOUS_CHEF_LABEL_CARD_ID).length;
+  let used=0;
+  while(used<maximumUses&&getHeroPowerActivationQuote(state,player.id)?.usable){
+    const before=player.nextTavernSpellDiscount,spent=player.goldSpentThisTurn,multiplier=heroPowerTriggerMultiplier(player);
+    if(!activateHeroPower(state,player))break;
+    used++;
+    const tracker=othaarDiscountObservers.get(state);
+    if(tracker){
+      const delta=player.nextTavernSpellDiscount-before;
+      tracker.credits.set(player.id,(tracker.credits.get(player.id)??0)+delta);
+      tracker.rows.push(Object.freeze({kind:"activation",playerId:player.id,round:state.round,tier:player.tavernTier,
+        discountBefore:before,discountAfter:player.nextTavernSpellDiscount,multiplier,goldSpentDelta:player.goldSpentThisTurn-spent}));
+    }
+  }
+  return used;
+}
+
 export interface AiKraggGoldReceipt {
   readonly playerId:PlayerId;readonly round:number;readonly tier:number;readonly reason:"urgent"|"deadline"|"upgrade-window";
   readonly health:number;readonly armor:number;readonly goldBefore:number;readonly goldAfter:number;readonly maxGold:number;
@@ -29671,6 +29715,7 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     [...tracked].map(([id,pulse])=>describeRefreshConversion(state,player,id,pulse,outcome)):[];
     if (stopForDeath()) return;
   if(activateAiKraggOpening(state,player))actions++;
+  actions+=activateAiOthaarOpening(state,player);
   if (stopForDeath()) return;
   let upgradedThisTurn = false;
   const missionOffer=findAiMissionBeforeHeldBuffs(state,player);
@@ -45417,7 +45462,7 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
         player,
         "nextTavernSpellDiscountDelayed",
       ) &&
-      state.round >= 3
+      state.round >= 3 && !hasV185Rules(state.contentVersion)
     ) {
       player.nextTavernSpellDiscount += 1;
     }
@@ -47724,6 +47769,17 @@ export interface AiHeroPowerStopDiagnostic {
   readonly targetKind: HeroPowerTargetKind | null;
 }
 
+/** Actual native activation/purchase receipts, no alternative state simulation. */
+export function advanceHeadlessGameWithOthaarDiscountDiagnostics(state:GameState,observe:(row:AiOthaarDiscountReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state),tracker={rows:[] as AiOthaarDiscountReceipt[],credits:new Map<PlayerId,number>()};
+  othaarDiscountObservers.set(next,tracker);
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+  finally{othaarDiscountObservers.delete(next);}
+  for(const r of tracker.rows)observe(r);
+  return next;
+}
+
 /** Observation only: actual settled AI gold grant at its opening purchase boundary. */
 export function advanceHeadlessGameWithKraggGoldDiagnostics(state:GameState,observe:(row:AiKraggGoldReceipt)=>void):GameState {
   assertHeadlessInvariant(state,"input");
@@ -48479,6 +48535,7 @@ export function heroPowerActiveCost(effect: HeroPowerDefinition["effect"]): numb
   switch (effect) {
     case "oncePerGameGolden": return 0;
     case "goldPerTurnOnce": return 0;
+    case "nextTavernSpellDiscountDelayed": return 0;
     case "activeRandomTavernSpell": return 1;
     case "activeRollDiceForGold": return 1;
     case "activeEndOfTurnScalingBuff": return 1;
@@ -48605,6 +48662,7 @@ function activateHeroPowerMutating(
   const baseCost = heroPowerActivationCost(player, effect);
   if (effect === "oncePerGameGolden" && (!hasV183Rules(state.contentVersion) || heroPowerCounter(player,"renoUsed") > 0)) return false;
   if (effect === "goldPerTurnOnce" && (!hasV184Rules(state.contentVersion) || heroPowerCounter(player,"kraggUsed") !== 0 || targetInstanceId !== undefined)) return false;
+  if(effect==="nextTavernSpellDiscountDelayed"&&(!hasV185Rules(state.contentVersion)||state.round<3||targetInstanceId!==undefined))return false;
 
   if (
     effect === "activeRefreshHigherTier" &&
@@ -48628,6 +48686,10 @@ function activateHeroPowerMutating(
   player.heroPowerActiveThisTurn = true;
 
   switch (effect) {
+    case "nextTavernSpellDiscountDelayed": {
+      player.nextTavernSpellDiscount += heroPowerTriggerMultiplier(player);
+      break;
+    }
     case "goldPerTurnOnce": {
       player.gold += (2 + heroPowerCounter(player,"kraggBonus")) * heroPowerTriggerMultiplier(player);
       setHeroPowerCounter(player,"kraggUsed",1);

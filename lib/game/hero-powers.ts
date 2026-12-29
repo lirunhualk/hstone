@@ -1,3 +1,4 @@
+import {hasV185Rules,S15_OTHAAR_HERO_ID,S15_OTHAAR_POWER_ID,S15_OTHAAR_DESCRIPTION,S15_OTHAAR_ARMOR} from "./s15-rotation-v185.ts";
 import {hasV184Rules,S15_KRAGG_HERO_ID,S15_KRAGG_POWER_ID,S15_KRAGG_DESCRIPTION,S15_KRAGG_ARMOR} from "./s15-rotation-v184.ts";
 // Hero and Hero Power registry for local Battlegrounds lobby.
 // Total: 120 heroes, 120 hero powers
@@ -2038,6 +2039,7 @@ validateHeroRegistry();
 export function getHeroPowerDefinition(definitionId: string, rosterVersion?: unknown): HeroPowerDefinition {
   const def = HERO_POWER_BY_ID.get(definitionId);
   if (!def) throw new Error(`Unknown hero power definition: ${definitionId}`);
+  if (hasV185Rules(rosterVersion) && definitionId === S15_OTHAAR_POWER_ID) return {...def, activation:"active", description:S15_OTHAAR_DESCRIPTION};
   if (hasV184Rules(rosterVersion) && definitionId === S15_KRAGG_POWER_ID) return {...def, activation:"active", description:S15_KRAGG_DESCRIPTION};
   if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_POWER_ID) return {...def, activation:"active", description:S15_RENO_DESCRIPTION};
   return def;
@@ -2048,6 +2050,7 @@ export function heroPowerCanBeManuallyActivated(definitionId: string, rosterVers
 }
 
 export function heroPowerIsPlayable(definitionId: string, rosterVersion?: unknown): boolean {
+  if (hasV185Rules(rosterVersion) && definitionId === S15_OTHAAR_POWER_ID) return true;
   if (hasV184Rules(rosterVersion) && definitionId === S15_KRAGG_POWER_ID) return true;
   if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_POWER_ID) return true;
   return !UNSUPPORTED_HERO_POWER_EFFECTS.has(
@@ -2062,6 +2065,7 @@ export function isHeroPowerDefinitionId(definitionId: string): boolean {
 export function getHeroDefinition(definitionId: string, rosterVersion?: unknown): HeroDefinition {
   const def = HERO_BY_ID.get(definitionId);
   if (!def) throw new Error(`Unknown hero definition: ${definitionId}`);
+  if (hasV185Rules(rosterVersion) && definitionId === S15_OTHAAR_HERO_ID) return {...def, armor:S15_OTHAAR_ARMOR};
   if (hasV184Rules(rosterVersion) && definitionId === S15_KRAGG_HERO_ID) return {...def, armor:S15_KRAGG_ARMOR};
   if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_HERO_ID) return {...def, armor:S15_RENO_ARMOR};
   return def;
@@ -2210,9 +2214,13 @@ export function getHeroPowerProgressText(
   counters: Readonly<Record<string, number>>,
   currentRound: number,
   rosterVersion?: unknown,
+  nextSpellDiscount?:number,
 ): string | null {
   const effect = getHeroPowerDefinition(heroPowerId, rosterVersion).effect;
   switch (effect) {
+    case "nextTavernSpellDiscountDelayed":
+      return hasV185Rules(rosterVersion) ? (currentRound<3?"第3回合解锁":
+        `下张法术折扣${Math.max(0,Math.floor(nextSpellDiscount??0))}`) : null;
     case "oncePerGameGolden":
       return hasV183Rules(rosterVersion) ? (safeCounter(counters,HERO_POWER_COUNTER_KEYS.renoUsed)>0 ? "本局已使用" : "本局尚可使用1次") : null;
     case "goldAfterSellNextTurn":

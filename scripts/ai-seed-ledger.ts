@@ -3537,6 +3537,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103502000,
       retirementReason: "predeclared-independent-native-kragg-gold-receipts-new-legacy",
     }),
+    Object.freeze({
+      id: "frostlamp-v185-103510001-othaar-hero-power",
+      disposition: "consumed",
+      startSeed: 103510001,
+      endSeed: 103512000,
+      retirementReason: "predeclared-independent-native-othaar-discount-activation-purchase-receipts-new-legacy",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -5197,6 +5197,7 @@ export default function GameClient() {
         human.heroPowerCounters,
         game.round,
         game.contentVersion,
+        human.nextTavernSpellDiscount,
       )
     : null;
   const humanHeroPowerStatus = humanHeroPower
@@ -5605,7 +5606,8 @@ export default function GameClient() {
   // description in the accessible name; never derive a second rules counter.
   const humanHeroPowerCompactProgress =
     humanHeroPowerUsedThisTurn
-      ? humanHeroPowerOncePerGame ? "本局已使用" : "本轮已使用"
+      ? humanHeroPowerOncePerGame ? "本局已使用" :
+        humanHeroPower?.effect==="nextTavernSpellDiscountDelayed" ? `已用 · 折扣${human.nextTavernSpellDiscount}` : "本轮已使用"
       : humanHeroPowerProgress ??
         (humanHeroPowerActive
           ? humanHeroPowerCanActivate

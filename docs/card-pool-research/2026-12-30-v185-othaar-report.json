@@ -1,0 +1,71 @@
+{
+  "spec": {
+    "blockStart": 103510001,
+    "blockSize": 2000,
+    "salt": "r213-v185-othaar-v1",
+    "candidateCount": 2000
+  },
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v184",
+    "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+    "initialHealth": 40
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v185",
+    "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+    "initialHealth": 40
+  },
+  "manifestSha256": "586d6f80ebe2cc8bf0e6458d391bdaefafc663ef04dc332e469acea7376effc3",
+  "rawSha256": "60a903f973467eeb6557c26fa83f87d1dca5aa39122a133097dcaf4033c257f3",
+  "summary": {
+    "newGames": 20,
+    "oldGames": 4,
+    "newPhases": 734,
+    "oldPhases": 150,
+    "newSaveChecks": 734,
+    "oldSaveChecks": 150,
+    "othaarGames": 16,
+    "actualActivations": 190,
+    "actualUsesBySeat": {
+      "player-2": 21,
+      "player-4": 24,
+      "player-5": 23,
+      "player-1": 23,
+      "player-3": 25,
+      "player-0": 30,
+      "player-6": 20,
+      "player-7": 24
+    },
+    "othaarGamesBySeat": {
+      "player-2": 2,
+      "player-4": 2,
+      "player-5": 2,
+      "player-1": 2,
+      "player-3": 2,
+      "player-0": 2,
+      "player-6": 2,
+      "player-7": 2
+    },
+    "uniqueActivatedSeatRounds": 190,
+    "earliestActivation": 3,
+    "latestActivation": 19,
+    "midLateR6Plus": 142,
+    "totalActualDiscountGranted": 190,
+    "extraTriggers": 0,
+    "stackedActivations": 16,
+    "maxBank": 2,
+    "actualDiscountPurchases": 176,
+    "positiveGoldSavingPurchases": 170,
+    "zeroGoldSavingPurchases": 6,
+    "healthPurchases": 0,
+    "marginalActualGoldSaved": 170,
+    "marginalActualHealthSaved": 0,
+    "freeGoldPurchases": 68,
+    "powerSwitches": 4,
+    "promotion": false
+  }
+}

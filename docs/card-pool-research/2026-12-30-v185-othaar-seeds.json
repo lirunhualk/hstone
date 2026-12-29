@@ -1,0 +1,160 @@
+{
+  "spec": {
+    "blockStart": 103510001,
+    "blockSize": 2000,
+    "salt": "r213-v185-othaar-v1",
+    "candidateCount": 2000
+  },
+  "unconditionalCount": 4,
+  "targetedPerSeat": 2,
+  "oldCount": 4,
+  "examined": 119,
+  "schedule": [
+    {
+      "seed": 103510519,
+      "arm": "new",
+      "stratum": "unconditional",
+      "seat": null
+    },
+    {
+      "seed": 103510814,
+      "arm": "new",
+      "stratum": "unconditional",
+      "seat": null
+    },
+    {
+      "seed": 103510105,
+      "arm": "new",
+      "stratum": "unconditional",
+      "seat": null
+    },
+    {
+      "seed": 103510137,
+      "arm": "new",
+      "stratum": "unconditional",
+      "seat": null
+    },
+    {
+      "seed": 103510586,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-2"
+    },
+    {
+      "seed": 103511576,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-4"
+    },
+    {
+      "seed": 103510023,
+      "arm": "old",
+      "stratum": "legacy",
+      "seat": null
+    },
+    {
+      "seed": 103511272,
+      "arm": "old",
+      "stratum": "legacy",
+      "seat": null
+    },
+    {
+      "seed": 103511689,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-4"
+    },
+    {
+      "seed": 103510239,
+      "arm": "old",
+      "stratum": "legacy",
+      "seat": null
+    },
+    {
+      "seed": 103511089,
+      "arm": "old",
+      "stratum": "legacy",
+      "seat": null
+    },
+    {
+      "seed": 103510281,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-5"
+    },
+    {
+      "seed": 103510974,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-2"
+    },
+    {
+      "seed": 103511037,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-1"
+    },
+    {
+      "seed": 103511691,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-3"
+    },
+    {
+      "seed": 103511506,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-0"
+    },
+    {
+      "seed": 103511010,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-6"
+    },
+    {
+      "seed": 103510911,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-5"
+    },
+    {
+      "seed": 103511692,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-6"
+    },
+    {
+      "seed": 103511482,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-0"
+    },
+    {
+      "seed": 103510542,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-3"
+    },
+    {
+      "seed": 103511321,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-1"
+    },
+    {
+      "seed": 103511197,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-7"
+    },
+    {
+      "seed": 103510964,
+      "arm": "new",
+      "stratum": "othaar-seat",
+      "seat": "player-7"
+    }
+  ],
+  "playedGames": 0,
+  "maxPhases": 80
+}
