@@ -5183,10 +5183,10 @@ export default function GameClient() {
     [game],
   );
   const humanHero = human.heroId
-    ? getHeroDefinition(human.heroId)
+    ? getHeroDefinition(human.heroId, game.contentVersion)
     : null;
   const humanHeroPower = human.heroPowerId
-    ? getHeroPowerDefinition(human.heroPowerId)
+    ? getHeroPowerDefinition(human.heroPowerId, game.contentVersion)
     : null;
   const humanSecrets = human.secretIds.map((secretId) =>
     getHeroSecretDefinition(secretId),
@@ -5196,6 +5196,7 @@ export default function GameClient() {
         human.heroPowerId,
         human.heroPowerCounters,
         game.round,
+        game.contentVersion,
       )
     : null;
   const humanHeroPowerStatus = humanHeroPower
@@ -5209,10 +5210,9 @@ export default function GameClient() {
     : null;
   const humanHeroPowerActive =
     humanHeroPower !== null &&
-    heroPowerCanBeManuallyActivated(humanHeroPower.id);
+    heroPowerCanBeManuallyActivated(humanHeroPower.id, game.contentVersion);
   const humanHeroPowerUsedThisTurn =
-    human.heroPowerActiveThisTurn === true &&
-    !heroPowerHasAvailableUse(game, human.id);
+    humanHeroPowerActive && !heroPowerHasAvailableUse(game, human.id);
   const systemEvent = game.systemEventId
     ? getSystemEventDefinition(game.systemEventId,game.contentVersion)
     : null;
@@ -5340,10 +5340,10 @@ export default function GameClient() {
     name: TRIBE_NAMES[tribe],
   }));
   const selectedHeroChoice = heroChoicePresentation
-    ? getHeroDefinition(heroChoicePresentation.selectedHeroId)
+    ? getHeroDefinition(heroChoicePresentation.selectedHeroId, game.contentVersion)
     : null;
   const selectedHeroChoicePower = selectedHeroChoice
-    ? getHeroPowerDefinition(selectedHeroChoice.heroPowerId)
+    ? getHeroPowerDefinition(selectedHeroChoice.heroPowerId, game.contentVersion)
     : null;
   const trinketChoiceInteraction =
     humanInteraction?.kind === "trinketChoice"
@@ -5957,7 +5957,7 @@ export default function GameClient() {
     : human.lastOpponentId;
   const opponent = game.players.find((player) => player.id === opponentId);
   const opponentHero = opponent?.heroId
-    ? getHeroDefinition(opponent.heroId)
+    ? getHeroDefinition(opponent.heroId, game.contentVersion)
     : null;
   const scheduledHumanOpponent =
     game.phase === "recruit"
@@ -9159,7 +9159,7 @@ export default function GameClient() {
             data-testid="human-hero-power"
             title={
               humanHeroPowerUsedThisTurn
-                ? "本轮已使用英雄技能"
+                ? humanHeroPower?.effect === "oncePerGameGolden" ? "本局已使用英雄技能" : "本轮已使用英雄技能"
                 : humanHeroPowerActive
                   ? "英雄技能无法使用（战斗阶段或锁定中）"
                   : humanHeroPowerStatus ?? "尚未获得英雄技能"
@@ -12378,8 +12378,8 @@ export default function GameClient() {
               )}
               <div className="lobby-choice-options hero-choice-options">
                 {heroChoiceOptionIds.map((optionId, index) => {
-                  const option = getHeroDefinition(optionId);
-                  const power = getHeroPowerDefinition(option.heroPowerId);
+                  const option = getHeroDefinition(optionId, game.contentVersion);
+                  const power = getHeroPowerDefinition(option.heroPowerId, game.contentVersion);
                   const selectionState = heroChoicePresentation
                     ? option.id === heroChoicePresentation.selectedHeroId
                       ? "selected"
@@ -12468,7 +12468,7 @@ export default function GameClient() {
                   const lobbyHero =
                     typeof player.heroId === "string" &&
                     isHeroDefinitionId(player.heroId)
-                      ? getHeroDefinition(player.heroId)
+                      ? getHeroDefinition(player.heroId, game.contentVersion)
                       : null;
                   return (
                     <div

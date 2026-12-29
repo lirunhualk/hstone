@@ -1,3 +1,4 @@
+import {hasV183Rules,S15_RENO_POWER_ID} from "./s15-rotation-v183.ts";
 import {isV182HeroLobbyAvailable} from "./s15-rotation-v182.ts";
 import {hasV180Rules,S15_V180_GEM_CONFISCATION_ID,isV180GemConfiscationPrint} from "./s15-rotation-v180.ts";
 import {hasV179Rules,S15_V179_EASTERLY_WINDS_ID,S15_V179_WAVE_OF_GOLD_ID,isV179UpdatedSpell} from "./s15-rotation-v179.ts";
@@ -83,6 +84,7 @@ import {
   type PlayableRosterVersion,
   MINION_DEFINITIONS,
   TIMEWARP_COST_TWO_MINION_DEFINITIONS,
+  TIMEWARP_MINION_DEFINITIONS,
   tierSevenDefinitionsForRosterVersion,
   TRIBE_NAMES,
   getMinionDefinition,
@@ -1848,7 +1850,7 @@ function assignHeroDefinition(
   }
 
   // Reno (oncePerGameGolden): once per game, make a friendly minion golden.
-  // TODO: add active UI targeting to use this power.
+  // Initialize the one-shot counter; the versioned recruitment action consumes it.
   if (playerHasHeroPower(player, "oncePerGameGolden")) {
     setHeroPowerCounter(player, "renoUsed", 0);
   }
@@ -24954,7 +24956,7 @@ function resolvePendingInteraction(
     }
     let definition;
     try {
-      definition = getHeroDefinition(action.optionInstanceId);
+      definition = getHeroDefinition(action.optionInstanceId, state.contentVersion);
     } catch {
       return state;
     }
@@ -28285,7 +28287,7 @@ function tryActivateAiHeroPower(
 ): string | null {
   if (
     !player.heroPowerId ||
-    !heroPowerCanBeManuallyActivated(player.heroPowerId)
+    !heroPowerCanBeManuallyActivated(player.heroPowerId, state.contentVersion)
   ) {
     return null;
   }
@@ -28305,7 +28307,8 @@ function tryActivateAiHeroPower(
   // Let Blackthorn buy a minion to buff and Chromie buy before replacing the shop.
   if (
     definition.effect === "getBloodGemsPerTurn" ||
-    definition.effect === "refreshToTavernSpells"
+    definition.effect === "refreshToTavernSpells" ||
+    definition.effect === "oncePerGameGolden"
   ) {
     return null;
   }
@@ -28450,6 +28453,45 @@ function selectAiGeorgeDivineShieldTarget(
       left.instanceId.localeCompare(right.instanceId),
   );
   return candidates[0]?.instanceId ?? null;
+}
+
+interface RenoGoldenSnapshot {
+  instanceId:string;definitionId:string;golden:boolean;tier:number;attack:number;health:number;
+  poolCopies:number;poolCopiesByDefinitionId:Readonly<Record<string,number>>;
+  attachmentIds:readonly string[];grantsTripleReward:boolean;timewarp:boolean;
+}
+export interface AiRenoGoldenReceipt {
+  playerId:PlayerId;round:number;tavernTier:number;health:number;armor:number;
+  before:RenoGoldenSnapshot;after:RenoGoldenSnapshot;goldSpentDelta:number;uses:number;
+}
+function renoGoldenSnapshot(minion:BoardMinionInstance):RenoGoldenSnapshot{
+  return Object.freeze({instanceId:minion.instanceId,definitionId:minion.definitionId,golden:minion.golden,tier:minion.tier,
+    attack:minion.attack,health:minion.health,poolCopies:minion.poolCopies,
+    poolCopiesByDefinitionId:Object.freeze({...minion.poolCopiesByDefinitionId}),
+    attachmentIds:Object.freeze(minion.attachments.map(a=>a.sourceInstanceId)),grantsTripleReward:minion.grantsTripleReward,
+    timewarp:TIMEWARP_MINION_DEFINITIONS.some(d=>d.id===minion.definitionId)});
+}
+const renoGoldenObservers=new WeakMap<GameState,(row:AiRenoGoldenReceipt)=>void>();
+
+/** One-shot Hero-specific decision: inspect the settled owned board; do not use
+ * opponent hidden state or change the formal shared AI v6 strategy. */
+function selectAiRenoGoldenTarget(state:GameState, player:PlayerState):string|null {
+  const urgency=player.health+player.armor<=15;
+  const deadline=state.round>=11;
+  const before=aiCompositionValue(player);
+  const candidates=player.board.filter(m=>!m.golden).map(target=>{
+    const projected=structuredClone(target);
+    makeRecruitMinionGolden(player,projected);
+    const board=player.board.map(m=>m.instanceId===target.instanceId?projected:m);
+    const growth=aiCompositionValue(player,board)-before;
+    const baseDelta=Math.max(0,projected.attack-target.attack)+Math.max(0,projected.health-target.health);
+    const delta=baseDelta+Math.max(0,growth);
+    const durable=target.tier>=4||growth>=6;
+    return {target,growth,delta,durable};
+  }).filter(c=>c.delta>0 && (urgency||deadline||(state.round>=6&&c.durable&&c.growth>=4)||(state.round>=8&&c.target.tier>=4)));
+  candidates.sort((a,b)=>(b.delta-a.delta)||(b.target.tier-a.target.tier)||a.target.instanceId.localeCompare(b.target.instanceId));
+  for(const c of candidates) if(getHeroPowerActivationQuote(state,player.id,c.target.instanceId)?.usable) return c.target.instanceId;
+  return null;
 }
 
 function selectAiHeroPowerBoardTarget(
@@ -30078,6 +30120,23 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
         .map(target=>({target,value:aiTempleKeywordValue(player,target,source.golden?4:2)}))
         .filter(row=>row.value>0).sort((a,b)=>b.value-a.value||a.target.instanceId.localeCompare(b.target.instanceId))[0];
       if(best&&activateMinion(state,player,source.instanceId,best.target.instanceId,templeAcquisitionTrackers.has(state)?{phase:"final",actions,refreshes,bestMinionId:null,bestSpellId:null,protectedId:galakrondChainTargetInstanceId}:undefined))actions++;
+    }
+  }
+  if (stopForDeath()) return;
+  if (hasV183Rules(state.contentVersion) && player.heroPowerId === S15_RENO_POWER_ID && heroPowerCounter(player,"renoUsed") === 0) {
+    const target = selectAiRenoGoldenTarget(state,player);
+    const selected = player.board.find(m=>m.instanceId===target);
+    const observe = renoGoldenObservers.get(state);
+    const receiptBefore = observe && selected ? renoGoldenSnapshot(selected) : null;
+    const goldSpentBefore = player.goldSpentThisTurn;
+    if (target && activateHeroPower(state,player,target)) {
+      actions++;
+      const result = player.board.find(m=>m.instanceId===target);
+      if (observe && receiptBefore && result) observe(Object.freeze({
+        playerId:player.id,round:state.round,tavernTier:player.tavernTier,health:player.health,armor:player.armor,
+        before:receiptBefore,after:renoGoldenSnapshot(result),
+        goldSpentDelta:player.goldSpentThisTurn-goldSpentBefore,uses:heroPowerCounter(player,"renoUsed")
+      }));
     }
   }
   if (stopForDeath()) return;
@@ -47597,6 +47656,18 @@ export interface AiHeroPowerStopDiagnostic {
   readonly targetKind: HeroPowerTargetKind | null;
 }
 
+/** Native receipt observer only, comparing exact state to the unobserved path. */
+export function advanceHeadlessGameWithRenoGoldenDiagnostics(state:GameState,observe:(row:AiRenoGoldenReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  const rows:AiRenoGoldenReceipt[]=[];
+  renoGoldenObservers.set(next,row=>rows.push(row));
+  try {advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+  finally {renoGoldenObservers.delete(next);}
+  for(const row of rows) observe(row);
+  return next;
+}
+
 /** Diagnostics only: quote legality is not exposed as new policy information. */
 export function advanceHeadlessGameWithHeroPowerStopDiagnostics(
   state: GameState,
@@ -47608,7 +47679,7 @@ export function advanceHeadlessGameWithHeroPowerStopDiagnostics(
     endTurn(next,(current,player)=>{
       runAiRecruit(current,player);
       if (current.round>=6 && player.tavernTier>=3 && player.heroPowerId &&
-        heroPowerCanBeManuallyActivated(player.heroPowerId) && heroPowerHasAvailableUse(current,player.id)) {
+        heroPowerCanBeManuallyActivated(player.heroPowerId, current.contentVersion) && heroPowerHasAvailableUse(current,player.id)) {
         const effect=getHeroPowerDefinition(player.heroPowerId).effect;
         const cost=heroPowerActivationCost(player,effect);
         if (cost<=player.gold) {
@@ -48314,6 +48385,7 @@ export function createHeadlessLobbyGame(
 
 export function heroPowerActiveCost(effect: HeroPowerDefinition["effect"]): number {
   switch (effect) {
+    case "oncePerGameGolden": return 0;
     case "activeRandomTavernSpell": return 1;
     case "activeRollDiceForGold": return 1;
     case "activeEndOfTurnScalingBuff": return 1;
@@ -48361,6 +48433,7 @@ const HERO_POWER_SHOP_TARGET_EFFECTS = new Set<HeroPowerDefinition["effect"]>([
 ]);
 
 const HERO_POWER_BOARD_TARGET_EFFECTS = new Set<HeroPowerDefinition["effect"]>([
+  "oncePerGameGolden",
   "activeScalingTargetBuff",
   "activeKillUndeadForUndead",
 ]);
@@ -48419,7 +48492,7 @@ function activateHeroPowerMutating(
     state.pendingInteraction !== null ||
     !player.alive ||
     !player.heroPowerId ||
-    !heroPowerCanBeManuallyActivated(player.heroPowerId)
+    !heroPowerCanBeManuallyActivated(player.heroPowerId, state.contentVersion)
   ) {
     return false;
   }
@@ -48437,6 +48510,7 @@ function activateHeroPowerMutating(
   const definition = getHeroPowerDefinition(player.heroPowerId);
   const effect = definition.effect;
   const baseCost = heroPowerActivationCost(player, effect);
+  if (effect === "oncePerGameGolden" && (!hasV183Rules(state.contentVersion) || heroPowerCounter(player,"renoUsed") > 0)) return false;
 
   if (
     effect === "activeRefreshHigherTier" &&
@@ -48460,6 +48534,18 @@ function activateHeroPowerMutating(
   player.heroPowerActiveThisTurn = true;
 
   switch (effect) {
+    case "oncePerGameGolden": {
+      const target = player.board.find(m => m.instanceId === targetInstanceId && !m.golden);
+      if (!target) return false;
+      const pendingShield = pendingConditionalShieldThreshold(target);
+      const previousAttack = target.attack, previousHealth = target.health;
+      makeRecruitMinionGolden(player, target);
+      observeRecruitFriendlyAttackGain(player,target,Math.max(0,target.attack-previousAttack));
+      observeRecruitFriendlyHealthGain(player,target,Math.max(0,target.health-previousHealth));
+      reconcileRecruitBonusKeywordThreshold(player,target,pendingShield);
+      setHeroPowerCounter(player,"renoUsed",1);
+      break;
+    }
     case "getBloodGemsPerTurn": {
       if (player.hand.length >= MAX_HAND_SIZE) {
         return false;
@@ -49205,6 +49291,7 @@ export function heroPowerHasAvailableUse(
   playerId: PlayerId,
 ): boolean {
   const player = findPlayer(state, playerId);
+  if (player?.heroPowerId === S15_RENO_POWER_ID && hasV183Rules(state.contentVersion) && heroPowerCounter(player,"renoUsed") > 0) return false;
   return !!player && (!player.heroPowerActiveThisTurn || playerTrinkets(player).some(
     (trinket) => trinket.cardId === SOUS_CHEF_LABEL_CARD_ID &&
       player.trinketCounters[trinket.id] !== state.round,
@@ -49219,7 +49306,7 @@ export function getHeroPowerActivationQuote(
   const player = findPlayer(state, playerId);
   if (
     !player?.heroPowerId ||
-    !heroPowerCanBeManuallyActivated(player.heroPowerId)
+    !heroPowerCanBeManuallyActivated(player.heroPowerId, state.contentVersion)
   ) {
     return null;
   }

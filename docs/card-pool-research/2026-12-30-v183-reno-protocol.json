@@ -1,0 +1,26 @@
+{
+  "frozenParent": "5f29de6e593872e3abc3a8215e9792a08b7108d3",
+  "manifestSha256": "33aa3279eed5aa82dedd0e768ec282af165041d69dc57be89c3354cee0fcc0ba",
+  "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+  "candidateFilesSha256": {
+    "app/GameClient.tsx": "c617beb7d2f52fade034cccd6617ad616a1f86523e31702db7ffacbb731d8471",
+    "lib/game/content.ts": "5a6d02b0b54a34443f35a0b7a118c4db78c622128f9dacb0649123107356da00",
+    "lib/game/engine.ts": "f6e1c7c3dcba547b1cea0eaa61c933c2246b3222339e43d4802df9e83fb4c769",
+    "lib/game/save.ts": "aa20f392b832487da34258e8c668f24b053fac93529115c3841f264f3b07dca8",
+    "lib/game/hero-powers.ts": "ce2a8609de05293cafa7c3b36b36620c0c53efd5f096547fd200f64e3e83ae90",
+    "lib/game/s15-rotation-v182.ts": "77ab67977d281c7e1d62e2c1b51fb93fef954578206f94b1f5ecfd3cc8c168a1",
+    "lib/game/s15-rotation-v183.ts": "97f4f648c4ec765c48a665666f38304c630b5bf88cfe2d50135dda16b3e4eee6",
+    "scripts/smoke-s15-v183-reno.ts": "61860ef20c4b0736aae74ba6cbb75ffe01f45410f47542c90622c401187e3ed4",
+    "scripts/ai-seed-ledger.ts": "7deaf2e92c6b970ea4c0cc7644af7979db58ad8da64bd7c092833140b688d420"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "a79ea990978a711fcd890ec3289ca47bbc0c710a9a4606443006e3730ca3d1b3",
+    "lib/game/engine.ts": "492360ee04b26ac250f976850fa6bead4e45c51606e1c9b080b19c10be629e95",
+    "lib/game/save.ts": "c33fdadd6b8e1776e34b1c8ca249804bdfe581a937b3af856a3a38931b8768f6",
+    "lib/game/hero-powers.ts": "200c18267b1ab27ce541018b0acef03c9317636978688bcfecb115833363cd31",
+    "lib/game/s15-rotation-v182.ts": "6f358eaee2ed857e9a73c4d6961afb815d058578db8fb5025513b5659a870ae4",
+    "scripts/ai-seed-ledger.ts": "e0fec35b5244a99006f88be6b8b32d899c0cfaf24bd2d316eb35e637caeb4740",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  },
+  "method": "4 unconditional v183, 2 targeted initial actually assigned Reno Hero+Power each of 8 anchor/AI seats, 4 distinct v182 legacy. Selection only initial native state, not gameplay. Native receipt observer exact parity every phase, prior v182 exact parent, all saves. No policy or balance promotion."
+}

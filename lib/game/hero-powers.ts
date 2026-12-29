@@ -2,6 +2,7 @@
 // Total: 120 heroes, 120 hero powers
 // Based on HearthstoneJSON build 247416 (patch 36.0.3)
 
+import {hasV183Rules,S15_RENO_HERO_ID,S15_RENO_POWER_ID,S15_RENO_DESCRIPTION,S15_RENO_ARMOR} from "./s15-rotation-v183.ts";
 import {isV182HeroLobbyAvailable} from "./s15-rotation-v182.ts";
 
 import type {
@@ -2033,17 +2034,19 @@ function validateHeroRegistry(): void {
 
 validateHeroRegistry();
 
-export function getHeroPowerDefinition(definitionId: string): HeroPowerDefinition {
+export function getHeroPowerDefinition(definitionId: string, rosterVersion?: unknown): HeroPowerDefinition {
   const def = HERO_POWER_BY_ID.get(definitionId);
   if (!def) throw new Error(`Unknown hero power definition: ${definitionId}`);
+  if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_POWER_ID) return {...def, activation:"active", description:S15_RENO_DESCRIPTION};
   return def;
 }
 
-export function heroPowerCanBeManuallyActivated(definitionId: string): boolean {
-  return getHeroPowerDefinition(definitionId).activation === "active";
+export function heroPowerCanBeManuallyActivated(definitionId: string, rosterVersion?: unknown): boolean {
+  return getHeroPowerDefinition(definitionId, rosterVersion).activation === "active";
 }
 
-export function heroPowerIsPlayable(definitionId: string): boolean {
+export function heroPowerIsPlayable(definitionId: string, rosterVersion?: unknown): boolean {
+  if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_POWER_ID) return true;
   return !UNSUPPORTED_HERO_POWER_EFFECTS.has(
     getHeroPowerDefinition(definitionId).effect,
   );
@@ -2053,9 +2056,10 @@ export function isHeroPowerDefinitionId(definitionId: string): boolean {
   return HERO_POWER_BY_ID.has(definitionId);
 }
 
-export function getHeroDefinition(definitionId: string): HeroDefinition {
+export function getHeroDefinition(definitionId: string, rosterVersion?: unknown): HeroDefinition {
   const def = HERO_BY_ID.get(definitionId);
   if (!def) throw new Error(`Unknown hero definition: ${definitionId}`);
+  if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_HERO_ID) return {...def, armor:S15_RENO_ARMOR};
   return def;
 }
 
@@ -2105,10 +2109,10 @@ export function heroesAvailableForTribes(
   return HERO_DEFINITIONS
     .filter(
       (d) =>
-        heroPowerIsPlayable(d.heroPowerId) &&
+        heroPowerIsPlayable(d.heroPowerId, rosterVersion) &&
         heroIsAvailableForTribes(d as unknown as HeroDefinition, activeTribes, rosterVersion),
     )
-    .map((d) => ({ ...(d as unknown as HeroDefinition), associatedTribes: undefined }));
+    .map((d) => ({ ...getHeroDefinition(d.id, rosterVersion), associatedTribes: undefined }));
 }
 
 export function identityEligibleHeroPowers(
@@ -2201,9 +2205,12 @@ export function getHeroPowerProgressText(
   heroPowerId: string,
   counters: Readonly<Record<string, number>>,
   currentRound: number,
+  rosterVersion?: unknown,
 ): string | null {
-  const effect = getHeroPowerDefinition(heroPowerId).effect;
+  const effect = getHeroPowerDefinition(heroPowerId, rosterVersion).effect;
   switch (effect) {
+    case "oncePerGameGolden":
+      return hasV183Rules(rosterVersion) ? (safeCounter(counters,HERO_POWER_COUNTER_KEYS.renoUsed)>0 ? "本局已使用" : "本局尚可使用1次") : null;
     case "goldAfterSellNextTurn":
       return `下回合已储存${safeCounter(counters, HERO_POWER_COUNTER_KEYS.smartSavingsGold)}枚铸币`;
     case "upgradeDiscountAfterElementals":

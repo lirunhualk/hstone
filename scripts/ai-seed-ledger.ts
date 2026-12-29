@@ -3509,6 +3509,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103475000,
       retirementReason: "predeclared-independent-hero-lobby-rule-new-legacy",
     }),
+    Object.freeze({
+      id: "frostlamp-v183-103480001-reno-hero-power",
+      disposition: "consumed",
+      startSeed: 103480001,
+      endSeed: 103482000,
+      retirementReason: "predeclared-independent-native-reno-golden-receipts-new-legacy",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

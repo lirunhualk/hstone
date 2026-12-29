@@ -1,0 +1,160 @@
+{
+  "spec": {
+    "blockStart": 103480001,
+    "blockSize": 2000,
+    "salt": "r209-v183-reno-v1",
+    "candidateCount": 2000
+  },
+  "unconditionalCount": 4,
+  "targetedPerSeat": 2,
+  "oldCount": 4,
+  "examined": 90,
+  "schedule": [
+    {
+      "seed": 103481717,
+      "arm": "new",
+      "stratum": "unconditional",
+      "renoSeat": "player-7"
+    },
+    {
+      "seed": 103481076,
+      "arm": "new",
+      "stratum": "unconditional",
+      "renoSeat": null
+    },
+    {
+      "seed": 103480075,
+      "arm": "new",
+      "stratum": "unconditional",
+      "renoSeat": null
+    },
+    {
+      "seed": 103481817,
+      "arm": "new",
+      "stratum": "unconditional",
+      "renoSeat": null
+    },
+    {
+      "seed": 103481129,
+      "arm": "old",
+      "stratum": "legacy",
+      "renoSeat": null
+    },
+    {
+      "seed": 103480494,
+      "arm": "old",
+      "stratum": "legacy",
+      "renoSeat": null
+    },
+    {
+      "seed": 103480518,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-1"
+    },
+    {
+      "seed": 103480310,
+      "arm": "old",
+      "stratum": "legacy",
+      "renoSeat": null
+    },
+    {
+      "seed": 103481886,
+      "arm": "old",
+      "stratum": "legacy",
+      "renoSeat": null
+    },
+    {
+      "seed": 103480796,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-5"
+    },
+    {
+      "seed": 103480915,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-3"
+    },
+    {
+      "seed": 103480181,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-1"
+    },
+    {
+      "seed": 103480431,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-6"
+    },
+    {
+      "seed": 103481732,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-2"
+    },
+    {
+      "seed": 103480116,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-7"
+    },
+    {
+      "seed": 103481673,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-5"
+    },
+    {
+      "seed": 103480508,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-6"
+    },
+    {
+      "seed": 103480024,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-2"
+    },
+    {
+      "seed": 103481694,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-7"
+    },
+    {
+      "seed": 103481202,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-0"
+    },
+    {
+      "seed": 103480512,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-3"
+    },
+    {
+      "seed": 103480874,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-4"
+    },
+    {
+      "seed": 103480719,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-4"
+    },
+    {
+      "seed": 103481409,
+      "arm": "new",
+      "stratum": "reno-seat",
+      "renoSeat": "player-0"
+    }
+  ],
+  "playedGames": 0,
+  "maxPhases": 80
+}

@@ -1,3 +1,4 @@
+import {hasV183Rules,S15_RENO_POWER_ID} from "./s15-rotation-v183.ts";
 import {hasV182Rules,isV182HeroLobbyAvailable} from "./s15-rotation-v182.ts";
 import {S15_SCARLET_SURVIVOR_ID,hasV177Rules} from "./s15-rotation-v177.ts";
 import {hasV176Rules} from "./s15-rotation-v176.ts";
@@ -512,6 +513,8 @@ function repairHeroPowerCounters(
     if (!isRecord(player)) {
       return false;
     }
+    if (hasV183Rules(value.contentVersion) && player.heroPowerId===S15_RENO_POWER_ID &&
+      (!isRecord(player.heroPowerCounters) || (player.heroPowerCounters.renoUsed!==0 && player.heroPowerCounters.renoUsed!==1))) return false;
     if (player.heroPowerCounters === undefined) {
       player.heroPowerCounters = createInitialHeroPowerCounters(
         typeof player.heroPowerId === "string" &&

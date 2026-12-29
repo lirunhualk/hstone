@@ -1,0 +1,78 @@
+{
+  "origin": "http://localhost:3000/",
+  "seed": 103481202,
+  "results": [
+    {
+      "viewport": {
+        "width": 1368,
+        "height": 900
+      },
+      "newVersion": "battlegrounds-36.0.3-247416-s15-mix-v183",
+      "actualNewHeroChoice": true,
+      "nativeOrdinaryPurchaseAndPlay": true,
+      "ordinary": {
+        "id": "minion-34",
+        "stats": [
+          10,
+          4
+        ],
+        "gold": 6,
+        "used": 1,
+        "targetIds": [
+          "minion-34"
+        ]
+      },
+      "timewarp": {
+        "id": "reno-browser-timewarp",
+        "stats": [
+          16,
+          16
+        ],
+        "gold": 0,
+        "used": 1,
+        "targetIds": [
+          "reno-browser-timewarp"
+        ]
+      },
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v182",
+      "oldOfferPreserved": true,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "newVersion": "battlegrounds-36.0.3-247416-s15-mix-v183",
+      "actualNewHeroChoice": true,
+      "nativeOrdinaryPurchaseAndPlay": true,
+      "ordinary": {
+        "id": "minion-34",
+        "stats": [
+          10,
+          4
+        ],
+        "gold": 6,
+        "used": 1,
+        "targetIds": [
+          "minion-34"
+        ]
+      },
+      "timewarp": {
+        "id": "reno-browser-timewarp",
+        "stats": [
+          16,
+          16
+        ],
+        "gold": 0,
+        "used": 1,
+        "targetIds": [
+          "reno-browser-timewarp"
+        ]
+      },
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v182",
+      "oldOfferPreserved": true,
+      "errors": []
+    }
+  ]
+}
