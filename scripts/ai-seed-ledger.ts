@@ -3418,6 +3418,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103362000,
       retirementReason: "predeclared-separate-R10-boundary-recovery-supplement-after-cloud-reset-no-policy",
     }),
+    Object.freeze({
+      id: "frostlamp-v174-103370001-neutral-core-source-interrupted",
+      disposition: "consumed",
+      startSeed: 103370001,
+      endSeed: 103372000,
+      retirementReason: "native-source-audit-launch-cloud-reset-completion-unverified-never-reuse",
+    }),
+    Object.freeze({
+      id: "frostlamp-v174-103380001-neutral-core-source-recovery",
+      disposition: "consumed",
+      startSeed: 103380001,
+      endSeed: 103382000,
+      retirementReason: "predeclared-separate-native-core-source-and-real-discover-R12-recovery",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

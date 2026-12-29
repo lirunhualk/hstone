@@ -1,0 +1,171 @@
+{
+  "spec": {
+    "blockStart": 103380001,
+    "blockSize": 2000,
+    "salt": "r199-v174-neutral-core-source-recovery-v1",
+    "candidateCount": 2000
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v174",
+    "poolHash": "1e38340a4912040beaa8713c62f89807b4814fdb71c562ceef798f1a31d5a560",
+    "initialHealth": 40
+  },
+  "manifestSha256": "07fa81d42415b546c6ca0ea7a183b67c1c4c6cd837237d54682cca2344711ee8",
+  "journalSha256": "0dc009f2983fe22ed78fb9453af555187e5078b283f1fe4220079dca881601df",
+  "summary": {
+    "games": 16,
+    "phases": 384,
+    "offerGames": 5,
+    "eventCounts": {
+      "discover": 86,
+      "hand": 6,
+      "purchase": 4,
+      "play": 6,
+      "sale": 1
+    },
+    "discovery": {
+      "triple-reward-discover": {
+        "choices": 53,
+        "coreOptions": 6,
+        "selected": 2,
+        "settled": 2
+      },
+      "discover:greater-trinket-bg32-magicitem-361t": {
+        "choices": 1,
+        "coreOptions": 0,
+        "selected": 0,
+        "settled": 0
+      },
+      "discover-completion:tavernSpellCast": {
+        "choices": 28,
+        "coreOptions": 1,
+        "selected": 0,
+        "settled": 0
+      },
+      "discover:lesser-trinket-bg30-magicitem-700": {
+        "choices": 4,
+        "coreOptions": 0,
+        "selected": 0,
+        "settled": 0
+      }
+    },
+    "choicesByCore": {
+      "frostlamp-night-navigator-v174": {
+        "offered": 1,
+        "selected": 1,
+        "settled": 1
+      },
+      "frostlamp-lantern-guide-v174": {
+        "offered": 6,
+        "selected": 1,
+        "settled": 1
+      }
+    },
+    "channels": {
+      "native-shop": {
+        "entries": 4,
+        "games": 3,
+        "played": 4,
+        "boardObserved": 4,
+        "golden": 0
+      },
+      "triple-reward-discover": {
+        "entries": 2,
+        "games": 2,
+        "played": 2,
+        "boardObserved": 2,
+        "golden": 0
+      }
+    },
+    "entries": [
+      {
+        "seed": 103380388,
+        "seat": "player-7",
+        "id": "minion-776",
+        "definitionId": "frostlamp-night-navigator-v174",
+        "golden": false,
+        "firstRound": 10,
+        "source": "native-shop",
+        "sourceId": null,
+        "played": true,
+        "boardObserved": true,
+        "firstBoardRound": 10
+      },
+      {
+        "seed": 103380388,
+        "seat": "player-1",
+        "id": "minion-935",
+        "definitionId": "frostlamp-night-navigator-v174",
+        "golden": false,
+        "firstRound": 11,
+        "source": "triple-reward-discover",
+        "sourceId": "card-934",
+        "played": true,
+        "boardObserved": true,
+        "firstBoardRound": 11
+      },
+      {
+        "seed": 103380388,
+        "seat": "player-6",
+        "id": "minion-1136",
+        "definitionId": "frostlamp-night-navigator-v174",
+        "golden": false,
+        "firstRound": 12,
+        "source": "native-shop",
+        "sourceId": null,
+        "played": true,
+        "boardObserved": true,
+        "firstBoardRound": 12
+      },
+      {
+        "seed": 103381986,
+        "seat": "player-4",
+        "id": "minion-1011",
+        "definitionId": "frostlamp-night-navigator-v174",
+        "golden": false,
+        "firstRound": 11,
+        "source": "native-shop",
+        "sourceId": null,
+        "played": true,
+        "boardObserved": true,
+        "firstBoardRound": 11
+      },
+      {
+        "seed": 103381182,
+        "seat": "player-6",
+        "id": "minion-1037",
+        "definitionId": "frostlamp-night-navigator-v174",
+        "golden": false,
+        "firstRound": 12,
+        "source": "native-shop",
+        "sourceId": null,
+        "played": true,
+        "boardObserved": true,
+        "firstBoardRound": 12
+      },
+      {
+        "seed": 103381100,
+        "seat": "player-1",
+        "id": "minion-616",
+        "definitionId": "frostlamp-lantern-guide-v174",
+        "golden": false,
+        "firstRound": 8,
+        "source": "triple-reward-discover",
+        "sourceId": "card-615",
+        "played": true,
+        "boardObserved": true,
+        "firstBoardRound": 8
+      }
+    ],
+    "screen": {
+      "count": 0,
+      "games": 0,
+      "profiles": 0,
+      "gate": false,
+      "cases": []
+    },
+    "promotion": false
+  }
+}

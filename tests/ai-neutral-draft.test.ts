@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {createGame,gameReducer,advanceHeadlessGame,advanceHeadlessGameWithNeutralDraftDiagnostics,
+import {createGame,gameReducer,advanceHeadlessGame,advanceHeadlessGameWithNeutralDraftDiagnostics,advanceHeadlessGameWithNeutralCoreSourceDiagnostics,type AiNeutralCoreReceipt,
   type GameState,type AiNeutralDraftRow,type AiNeutralDraftOffer,type AiNeutralDraftWindow} from "../lib/game/engine.ts";
 import {FROSTLAMP_SEASON_ID,FROSTLAMP_V174_GUIDE_ID as GUIDE,FROSTLAMP_V174_NAVIGATOR_ID as NAV,
   FROSTLAMP_KINDLING_SPELL_ID as KINDLING,isFrostlampTypeless} from "../lib/game/frostlamp-season.ts";
@@ -162,4 +162,40 @@ test("early on-ramp screen requires close legal same-cost competition and same n
   assert.equal(onRampScreen({...full,offers:[a,{...b,replacement:{...replacement,soldId:"f1"}}]},a),false);
   assert.equal(onRampScreen({...full,offers:[a,b]},{...a,replacement:{...replacement,soldId:"n1"}}),false);
   assert.equal(summarizeOnRamp([]).promotion,false);
+});
+
+
+test("real triple reward selects the only offered tier-five Guide and links physical discovery to native hand and play",()=>{
+  let state=fixture();const h=state.players[0];h.shop=[];h.gold=30;h.tavernTier=4;for(const k of Object.keys(state.pool))state.pool[k]=0;state.pool["frostlamp-snow-courier"]=3;
+  state=gameReducer(state,{type:"REFRESH_SHOP"});for(let i=0;i<3;i++)state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});
+  const golden=state.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId==="frostlamp-snow-courier")!;assert.ok(golden.kind==="minion"&&golden.golden);
+  state=gameReducer(state,{type:"PLAY_HAND_CARD",cardInstanceId:golden.instanceId});const reward=state.players[0].hand.find(c=>c.kind==="tripleReward")!;assert.ok(reward.kind==="tripleReward");assert.equal(reward.tier,5);
+  forceSevenSeatAnchor(state,0);state.players[1].hand=[reward];state.players[1].tavernTier=4;for(const k of Object.keys(state.pool))state.pool[k]=0;state.pool[GUIDE]=1;
+  const receipts:AiNeutralCoreReceipt[]=[];const input=JSON.stringify(state),next=advanceHeadlessGameWithNeutralCoreSourceDiagnostics(state,r=>receipts.push(r));assert.deepEqual(next,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),input);
+  const choice=receipts.find(r=>r.kind==="discover"&&r.selectedDefinitionId===GUIDE);assert.ok(choice?.kind==="discover");assert.equal(choice.completionSource,"tripleRewardCast");assert.equal(choice.sourceId,reward.instanceId);assert.equal(choice.options.length,1);assert.equal(choice.settled,true);assert.equal(choice.resultId,choice.selectedId);
+  assert.ok(receipts.some(r=>r.kind==="hand"&&r.origin==="discover"&&r.id===choice.resultId));assert.ok(receipts.some(r=>r.kind==="play"&&r.id===choice.resultId));assert.ok(!receipts.some(r=>r.kind==="purchase"&&r.id===choice.resultId));
+});
+
+test("vault native start-of-round receipt is actual golden grant, not an invented Discover",()=>{
+  const state=fixture();forceSevenSeatAnchor(state,0);state.phase="combat";state.round=4;state.lobbySystemsEnabled=true;state.systemEventId="system-event-vault";
+  for(const k of Object.keys(state.pool))state.pool[k]=0;state.pool[GUIDE]=1;
+  state.players[0].systemEventCounters.vaultRoundUsed=5;state.players[0].tavernTier=1;state.players[1].tavernTier=4;
+  const rows:AiNeutralCoreReceipt[]=[];const next=advanceHeadlessGameWithNeutralCoreSourceDiagnostics(state,r=>rows.push(r));assert.deepEqual(next,advanceHeadlessGame(state));
+  const grant=rows.find(r=>r.kind==="hand"&&r.origin==="system-vault");assert.ok(grant?.kind==="hand");assert.equal(grant.seat,"player-1");assert.equal(grant.round,5);assert.equal(grant.definitionId,GUIDE);assert.equal(grant.golden,true);assert.ok(next.players[1].hand.some(c=>c.kind==="minion"&&c.instanceId===grant.id));assert.ok(!rows.some(r=>r.kind==="discover"&&r.options.some(o=>o.definitionId===GUIDE)));
+});
+
+test("native paid core receipt links exact successful shop purchase and hand play",()=>{
+  let state=fixture();const h=state.players[0];h.shop=[];h.gold=30;h.tavernTier=6;for(const k of Object.keys(state.pool))state.pool[k]=0;state.pool[GUIDE]=1;state=gameReducer(state,{type:"REFRESH_SHOP"});const id=state.players[0].shop[0].instanceId;
+  forceSevenSeatAnchor(state,3,true);const rows:AiNeutralCoreReceipt[]=[];const next=advanceHeadlessGameWithNeutralCoreSourceDiagnostics(state,r=>rows.push(r));assert.deepEqual(next,advanceHeadlessGame(state));
+  const paid=rows.find(r=>r.kind==="purchase"&&r.id===id);assert.ok(paid?.kind==="purchase");assert.equal(paid.definitionId,GUIDE);assert.equal(paid.origin,"native-shop");assert.equal(paid.cost,3);assert.ok(rows.some(r=>r.kind==="hand"&&r.id===id));assert.ok(rows.some(r=>r.kind==="play"&&r.id===id));
+});
+
+test("vault with three eligible tier-five identities still auto-grants one to human without choice (current v174 behavior)",()=>{
+  const state=fixture();forceSevenSeatAnchor(state,0);state.phase="combat";state.round=4;state.lobbySystemsEnabled=true;state.systemEventId="system-event-vault";
+  for(const k of Object.keys(state.pool))state.pool[k]=0;
+  const eligible=[GUIDE,"titus-rivendare","brann-bronzebeard"];for(const id of eligible)state.pool[id]=1;
+  state.players[0].isHuman=true;state.players[0].tavernTier=4;state.players[1].tavernTier=4;state.players[1].systemEventCounters.vaultRoundUsed=5;
+  const next=gameReducer(state,{type:"CONTINUE"});assert.equal(next.round,5);
+  const reward=next.players[0].hand.filter(c=>c.kind==="minion"&&eligible.includes(c.definitionId));assert.equal(reward.length,1);assert.ok(reward[0].kind==="minion"&&reward[0].golden);assert.equal(next.pendingInteraction,null);
+  assert.equal(eligible.reduce((n,id)=>n+(next.pool[id]??0),0),2);
 });

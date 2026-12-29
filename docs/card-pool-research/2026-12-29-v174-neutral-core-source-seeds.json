@@ -1,0 +1,30 @@
+{
+  "spec": {
+    "blockStart": 103380001,
+    "blockSize": 2000,
+    "salt": "r199-v174-neutral-core-source-recovery-v1",
+    "candidateCount": 2000
+  },
+  "count": 16,
+  "schedule": [
+    103381637,
+    103380613,
+    103380388,
+    103381986,
+    103381182,
+    103381308,
+    103380668,
+    103380013,
+    103381746,
+    103380190,
+    103381796,
+    103380074,
+    103381632,
+    103381100,
+    103380983,
+    103380567
+  ],
+  "playedGames": 0,
+  "stopRound": 12,
+  "screen": "actual high-tier Discover / >=3 typeless / hp+armor>=15 / open board / hand room / unmodified best hand / ordinary core score gap [0,2) / selected no core / >=12games4profiles"
+}

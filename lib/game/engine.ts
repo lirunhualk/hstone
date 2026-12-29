@@ -6216,6 +6216,7 @@ function addCardToHand(
     }
   }
   player.hand.push(card);
+  if(card.kind==="minion"&&neutralCoreReceipts.has(state))recordCoreCard(state,player,card,"hand",options.aiResourceOrigin??"unclassified-add");
   recordHandCapacityGrant(state,player,"addCardToHand","added",card.kind,card.definitionId,1);
   if (card.kind === "minion") {
     refreshDynamicMinionDescription(card, player);
@@ -9070,6 +9071,43 @@ export interface AiNeutralDraftRow {
 type NeutralDraftTracker={player:PlayerState;decisionCount:number;windows:AiNeutralDraftWindow[];payouts:AiNeutralDraftPayout[];onRamp?:boolean};
 const aiNeutralDraftTrackers=new WeakMap<GameState,NeutralDraftTracker>();
 const FROSTLAMP_CORE_IDS=new Set([FROSTLAMP_V174_GUIDE_ID,FROSTLAMP_V174_NAVIGATOR_ID]);
+/** Detached native acquisition evidence, never read by production scoring. */
+export interface AiNeutralCoreCardReceipt {
+  kind:"hand"|"purchase"|"play"|"sale"|"triple";seat:PlayerId;profile:string;round:number;phase:GameState["phase"];
+  id:string;definitionId:string;golden:boolean;origin:string|null;sourceId:string|null;neutralBoard:number;
+  cost?:number;currency?:"gold"|"health";consumed?:string[];
+}
+export interface AiNeutralCoreChoiceReceipt {
+  kind:"discover";seat:PlayerId;profile:string;round:number;phase:GameState["phase"];
+  sourceId:string;sourceDefinitionId:string|null;completionSource:string|null;destination:string;mode:NonHumanChoiceMode;
+  specialEffect:string|null;neutralBoard:number;boardSize:number;handSize:number;hp:number;
+  options:Array<{id:string;definitionId:string;tier:number;golden:boolean;score:number|null}>;
+  selectedId:string;selectedDefinitionId:string;resultId:string|null;settled:boolean;
+}
+export type AiNeutralCoreReceipt=AiNeutralCoreCardReceipt|AiNeutralCoreChoiceReceipt;
+const neutralCoreReceipts=new WeakMap<GameState,AiNeutralCoreReceipt[]>();
+function coreReceipts(state:GameState,player:PlayerState):AiNeutralCoreReceipt[]|undefined{
+  return player.isHuman||player.id==="player-0"?undefined:neutralCoreReceipts.get(state);
+}
+function recordCoreCard(state:GameState,player:PlayerState,card:Pick<BoardMinionInstance,"instanceId"|"definitionId"|"golden">,
+  kind:AiNeutralCoreCardReceipt["kind"],origin:string|null=null,sourceId:string|null=null,extra:Pick<AiNeutralCoreCardReceipt,"cost"|"currency"|"consumed">={}):void{
+  const rows=coreReceipts(state,player);if(!rows||!FROSTLAMP_CORE_IDS.has(card.definitionId))return;
+  rows.push({kind,seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,phase:state.phase,id:card.instanceId,
+    definitionId:card.definitionId,golden:card.golden,origin,sourceId,neutralBoard:player.board.filter(c=>c.health>0&&isFrostlampTypeless(c)).length,...extra});
+}
+function beginCoreChoice(state:GameState,player:PlayerState,options:readonly BoardMinionInstance[],selected:BoardMinionInstance,
+  sourceId:string,sourceDefinitionId:string|undefined,completionSource:PendingDiscoverInteraction["completionSource"],destination:DiscoverDestination,
+  mode:NonHumanChoiceMode,effect:PendingDiscoverInteraction["selectionEffect"]):AiNeutralCoreChoiceReceipt|undefined{
+  const rows=coreReceipts(state,player);if(!rows||!options.some(c=>c.tier>=5))return;
+  const relevant=options.some(c=>FROSTLAMP_CORE_IDS.has(c.definitionId));
+  const row:AiNeutralCoreChoiceReceipt={kind:"discover",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,phase:state.phase,
+    sourceId,sourceDefinitionId:sourceDefinitionId??null,completionSource:completionSource??null,destination:destination.kind,mode,specialEffect:effect?.kind??null,
+    neutralBoard:player.board.filter(c=>c.health>0&&isFrostlampTypeless(c)).length,boardSize:player.board.length,handSize:player.hand.length,hp:player.health+player.armor,
+    options:options.map(c=>({id:c.instanceId,definitionId:c.definitionId,tier:c.tier,golden:c.golden,
+      score:relevant&&mode==="best"?minionScore(player,c,destination.kind==="magnetize"?"magneticAttachment":"card"):null})),
+    selectedId:selected.instanceId,selectedDefinitionId:selected.definitionId,resultId:null,settled:false};rows.push(row);return row;
+}
+
 function neutralDraftSnapshot(player:PlayerState):AiNeutralDraftSnapshot {
   const card=(c:BoardMinionInstance):AiNeutralDraftMinion=>({
     id:c.instanceId,definitionId:c.definitionId,golden:c.golden,neutral:isFrostlampTypeless(c),
@@ -9459,7 +9497,10 @@ function observeCardPurchase(
             card.instanceId === purchase.instanceId,
         )
       : undefined;
-  if(purchasedMinion)settleSlabPurchase(state,player,purchasedMinion);
+  if(purchasedMinion){
+    if(neutralCoreReceipts.has(state))recordCoreCard(state,player,purchasedMinion,"purchase","native-shop",null,{cost:purchase.cost,currency:purchase.currency});
+    settleSlabPurchase(state,player,purchasedMinion);
+  }
   for (const source of [...player.board]) {
     const definition = getMinionDefinition(source.definitionId);
     // A printed Gold discount is evaluated using the successful pre-purchase
@@ -14774,7 +14815,8 @@ function resolveTriples(
           }
         }
       }
-      addCardToHand(state, player, golden);
+      const addedGolden=addCardToHand(state, player, golden);
+      if(addedGolden&&neutralCoreReceipts.has(state))recordCoreCard(state,player,golden,"triple","native-merge",null,{consumed:[...consumedIds]});
       combined = true;
       break;
     }
@@ -15154,6 +15196,7 @@ function buyMinion(
         handCopy.description=recurringGrowthDescription(handCopy.description,{attack:0,health:0});
     retainAlwaysGoldenPrint(handCopy, true);
     player.hand.push(handCopy);
+    if(neutralCoreReceipts.has(state))recordCoreCard(state,player,handCopy,"hand","system-buy-one-get-one",minion.instanceId);
     player.systemEventCounters.copyGrantedRound = state.round;
   }
   resolveTriples(state, player);
@@ -15399,6 +15442,7 @@ function sellMinionTransaction(
   }
   const recordCycle=beginPaidCycleTransaction(state,player,"sell",player.board[boardIndex],undefined,cycleOrigin);
   const [minion] = player.board.splice(boardIndex, 1);
+  if(neutralCoreReceipts.has(state))recordCoreCard(state,player,minion,"sale","native-sell");
   const tracked=trackedAiMinionResource(state,player,minion.instanceId);
   if(tracked)tracked.sold=true;
   const sellValue = getMinionSellValue(state, player.id, minion);
@@ -16204,6 +16248,7 @@ function playMinion(
       ? player.board.length
       : Math.max(0, Math.min(boardIndex, player.board.length));
   player.board.splice(insertAt, 0, minion);
+  if(neutralCoreReceipts.has(state))recordCoreCard(state,player,minion,"play","native-hand-play");
   const sequence=aiSpellEngineSequenceTrackers.get(state);
   if(sequence?.player===player)sequence.row.actions.push({kind:"play",instanceId:minion.instanceId,definitionId:minion.definitionId});
   const tracked=trackedAiMinionResource(state,player,minion.instanceId);
@@ -21109,6 +21154,7 @@ function refreshShop(state: GameState, player: PlayerState,observePulse?:Refresh
           reconcilePainPromoter(reward, player.heroDamageTakenThisGame ?? 0);
         }
         player.hand.push(reward);
+        if(neutralCoreReceipts.has(state))recordCoreCard(state,player,reward,"hand","system-treasure-seeker");
       }
       player.systemEventCounters.treasureSeeksRefreshes = 0;
     } else {
@@ -23520,6 +23566,7 @@ function beginDiscoverInteraction(
     const gainsSelected =
       destination.kind !== "hand" ||
       player.hand.length < MAX_HAND_SIZE;
+    const coreChoice=neutralCoreReceipts.has(state)?beginCoreChoice(state,player,options,selected,sourceInstanceId,sourceDefinitionId,completionSource,destination,nonHumanSelectionMode,selectionEffect):undefined;
     returnDiscoverOptions(
       state,
       options,
@@ -23629,6 +23676,7 @@ function beginDiscoverInteraction(
     } else {
       return false;
     }
+    if(coreChoice){coreChoice.settled=gainsSelected;coreChoice.resultId=gainsSelected?selected.instanceId:null;}
     applyDiscoverSelectionAfterResolution(player, selected, selectionEffect);
     if (destination.kind !== "transform") {
       applyAfterDiscoverTrinkets(state, player, selected);
@@ -44919,6 +44967,7 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
         retainAlwaysGoldenPrint(copy, true);
         if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(copy, player.heroDamageTakenThisGame);
         player.hand.push(copy);
+        if(neutralCoreReceipts.has(state))recordCoreCard(state,player,copy,"hand","system-assembly-line",leftmost.instanceId);
         player.systemEventCounters.assemblyLineTurns = 1;
       } else {
         player.systemEventCounters.assemblyLineTurns = turns + 1;
@@ -45118,6 +45167,7 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
             retainAlwaysGoldenPrint(copy, true);
             if (player.heroDamageTakenThisGame !== undefined) reconcilePainPromoter(copy, player.heroDamageTakenThisGame);
             player.hand.push(copy);
+            if(neutralCoreReceipts.has(state))recordCoreCard(state,player,copy,"hand","hero-voone-copy",leftmostMinion.instanceId);
           }
         }
         setHeroPowerCounter(player, "vooneRound", 3);
@@ -45306,6 +45356,7 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
             reconcilePainPromoter(minion, player.heroDamageTakenThisGame ?? 0);
           }
           player.hand.push(minion);
+          if(neutralCoreReceipts.has(state))recordCoreCard(state,player,minion,"hand","system-vault");
         }
       }
     }
@@ -45754,6 +45805,12 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Identical ordinary advance; deliver native neutral receipts after invariants. */
+export function advanceHeadlessGameWithNeutralCoreSourceDiagnostics(state:GameState,observe:(r:AiNeutralCoreReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:AiNeutralCoreReceipt[]=[];
+  neutralCoreReceipts.set(next,rows);try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}finally{neutralCoreReceipts.delete(next);}
+  for(const row of rows)observe(row);return next;
 }
 /** Real headless phase, detached receipts delivered only after the invariant. */
 export function advanceHeadlessGameWithNativeDeathWaveDiagnostics(
