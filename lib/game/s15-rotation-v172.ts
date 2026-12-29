@@ -1,3 +1,4 @@
+import {isV181TrinketAvailable} from "./s15-rotation-v181.ts";
 import {hasV173Rules} from "./s15-rotation-v173.ts";
 /** Fixed client 260747: remaining eight ordinary Mech retirees.
  * Both linked portraits were also explicitly removed in patch 37.2. */
@@ -12,5 +13,5 @@ export const S15_V172_RETIRED_TRINKET_CARD_IDS=Object.freeze([
 export function hasV172Rules(version:unknown):boolean{return version===S15_V172_ROSTER_VERSION||hasV173Rules(version);}
 export function isV172RetiredMinion(id:unknown):boolean{return S15_V172_RETIRED_MINION_IDS.some(retired=>retired===id);}
 export function isV172TrinketAvailable(version:unknown,cardId:unknown):boolean{
-  return !hasV172Rules(version)||!S15_V172_RETIRED_TRINKET_CARD_IDS.some(id=>id===cardId);
+  return (!hasV172Rules(version)||!S15_V172_RETIRED_TRINKET_CARD_IDS.some(id=>id===cardId))&&isV181TrinketAvailable(version,cardId);
 }

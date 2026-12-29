@@ -1,0 +1,798 @@
+{
+  "source": {
+    "247416-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG20_301",
+          "dbfId": 70147,
+          "name": "Sun-Bacon Relaxer",
+          "techLevel": 1,
+          "attack": 2,
+          "health": 3,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 70148,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "c80e941bbc05a9caf413dfcb25c56619a0e98fce0c5bdbd6a576e4dc2f0e3915"
+        },
+        {
+          "id": "BG20_301_G",
+          "dbfId": 70148,
+          "name": "Sun-Bacon Relaxer",
+          "techLevel": 1,
+          "attack": 4,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "2c2fa120cceabab144f750bca6e05e6d9a52a5f29e512ce2b284c087d2d7ccca"
+        },
+        {
+          "id": "BG32_430",
+          "dbfId": 120031,
+          "name": "Glowgullet Warlord",
+          "techLevel": 2,
+          "attack": 2,
+          "health": 2,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 120032,
+          "battlegroundsRelatedCard": 120718,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "c34ce3a84fbd04c3f39280b1ea5bd6913b4dd309aef1f37a011785290a92ffd7"
+        },
+        {
+          "id": "BG32_430_G",
+          "dbfId": 120032,
+          "name": "Glowgullet Warlord",
+          "techLevel": 2,
+          "attack": 4,
+          "health": 4,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "098b57e4a551f0e3fcb8c030bb50c78424fcf834149fb9ff57d820ef560cb791"
+        },
+        {
+          "id": "BG30_121",
+          "dbfId": 113152,
+          "name": "Hot-Air Surveyor",
+          "techLevel": 4,
+          "attack": 3,
+          "health": 7,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 113153,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "7c07b800e585066bb57b5b22bc90b55e647209b67a1d3b9f5d909ae90d378fa3"
+        },
+        {
+          "id": "BG30_121_G",
+          "dbfId": 113153,
+          "name": "Hot-Air Surveyor",
+          "techLevel": 4,
+          "attack": 6,
+          "health": 14,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "1c416f8cb9a78b30ab646a39b941c5682eddbdad2922379bfe724e014aedf35b"
+        },
+        {
+          "id": "BG23_018",
+          "dbfId": 80756,
+          "name": "Darkgaze Elder",
+          "techLevel": 5,
+          "attack": 6,
+          "health": 8,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 80774,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "344a06142bfd7f7674b6f4fdc2ef14c39b54d024024da549d491c64f73dfeab2"
+        },
+        {
+          "id": "BG23_018_G",
+          "dbfId": 80774,
+          "name": "Darkgaze Elder",
+          "techLevel": 5,
+          "attack": 12,
+          "health": 16,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "91c5b92d6248bade18e329ab229daeac41a83fcc2bda41aaea9e8bb6be33c82d"
+        },
+        {
+          "id": "BG28_633",
+          "dbfId": 110664,
+          "name": "Felboar",
+          "techLevel": 5,
+          "attack": 2,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "DEMON",
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 110665,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "c26534112f5ce164b086b76ef81d3b85a7596f09a4d08e10cb380f094f4f7f35"
+        },
+        {
+          "id": "BG28_633_G",
+          "dbfId": 110665,
+          "name": "Felboar",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 12,
+          "race": "QUILBOAR",
+          "races": [
+            "DEMON",
+            "QUILBOAR"
+          ],
+          "textSha256": "2a369695dd14aa6c99ea5deb44eb8d4e971a214561b6708df2aa28904339b2b8"
+        },
+        {
+          "id": "BG35_437",
+          "dbfId": 130157,
+          "name": "Vinespeaker",
+          "techLevel": 5,
+          "attack": 5,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 130158,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "0ba9a27b2ff603e940c262eae00d9d84dc3811fdc9ba1ab63c08385b8ccdb7e8"
+        },
+        {
+          "id": "BG35_437_G",
+          "dbfId": 130158,
+          "name": "Vinespeaker",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 12,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "b132227a956a2942c9a72a72c44f4c9537667892dfd82095080f1f44df43b0c2"
+        },
+        {
+          "id": "BG26_157",
+          "dbfId": 100997,
+          "name": "Bristlebach",
+          "techLevel": 6,
+          "attack": 3,
+          "health": 10,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 100999,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "137b1ce904685a5e5c3e1cf9242ead3be56b3c05f10c1bceb5c4e82cc1b29224"
+        },
+        {
+          "id": "BG26_157_G",
+          "dbfId": 100999,
+          "name": "Bristlebach",
+          "techLevel": 6,
+          "attack": 6,
+          "health": 20,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "8e6a28c55ca3a5e79dca5d531128e23b8240c7a1120764ad4fdfd061cd227b15"
+        }
+      ],
+      "coupled": [
+        {
+          "id": "BG30_MagicItem_943",
+          "dbfId": 117856,
+          "name": "Surveyor Portrait",
+          "battlegroundsRelatedCard": 113152,
+          "spellSchool": "GREATER_TRINKET",
+          "textSha256": "4d25c4df6f6cfdb018be4459bb2f19047eda46e2861f5d88e2c0ddaf120e6727"
+        },
+        {
+          "id": "BG35_MagicItem_430",
+          "dbfId": 130900,
+          "name": "Scrapsmith Portrait",
+          "battlegroundsRelatedCard": 97115,
+          "spellSchool": "LESSER_TRINKET",
+          "textSha256": "979231a3c126b2de5e7acb48e9f855938e7699d2ef47864ceb7cc472d33bbfd3"
+        },
+        {
+          "id": "BG32_MagicItem_274",
+          "dbfId": 121044,
+          "name": "Bristlebach Portrait",
+          "battlegroundsRelatedCard": 100997,
+          "spellSchool": "GREATER_TRINKET",
+          "textSha256": "eb1d676909c267d9a9fb103bbfeb61a8532094b8a0e20d7c6a9cd2a0fac42b4d"
+        },
+        {
+          "id": "BG35_MagicItem_433",
+          "dbfId": 130905,
+          "name": "Vinespeaker Portrait",
+          "battlegroundsRelatedCard": 130157,
+          "spellSchool": "GREATER_TRINKET",
+          "textSha256": "fb5df4ee27a6f92b8e8c6de8b57344fb1bc44cc2df0cfedf8187176eae05567e"
+        },
+        {
+          "id": "BG24_707",
+          "dbfId": 97115,
+          "name": "Bristlemane Scrapsmith",
+          "techLevel": 3,
+          "attack": 4,
+          "health": 4,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 97116,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "f4af539df8f1d9156e343a8bdb1f69ececc41f1cebf51e21d7fa303dd731a072"
+        },
+        {
+          "id": "BG25_039",
+          "dbfId": 97549,
+          "name": "Pufferquil",
+          "techLevel": 3,
+          "attack": 2,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR",
+            "NAGA"
+          ],
+          "battlegroundsPremiumDbfId": 97550,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "bd3ba1557723ab1384b4b90eea86c25b394af11a8d1826c326b3abd7435d94b7"
+        }
+      ]
+    },
+    "260747-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG20_301",
+          "dbfId": 70147,
+          "name": "Sun-Bacon Relaxer",
+          "techLevel": 1,
+          "attack": 2,
+          "health": 3,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 70148,
+          "textSha256": "c80e941bbc05a9caf413dfcb25c56619a0e98fce0c5bdbd6a576e4dc2f0e3915"
+        },
+        {
+          "id": "BG20_301_G",
+          "dbfId": 70148,
+          "name": "Sun-Bacon Relaxer",
+          "techLevel": 1,
+          "attack": 4,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "2c2fa120cceabab144f750bca6e05e6d9a52a5f29e512ce2b284c087d2d7ccca"
+        },
+        {
+          "id": "BG32_430",
+          "dbfId": 120031,
+          "name": "Glowgullet Warlord",
+          "techLevel": 2,
+          "attack": 2,
+          "health": 2,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 120032,
+          "battlegroundsRelatedCard": 120718,
+          "textSha256": "c34ce3a84fbd04c3f39280b1ea5bd6913b4dd309aef1f37a011785290a92ffd7"
+        },
+        {
+          "id": "BG32_430_G",
+          "dbfId": 120032,
+          "name": "Glowgullet Warlord",
+          "techLevel": 2,
+          "attack": 4,
+          "health": 4,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "098b57e4a551f0e3fcb8c030bb50c78424fcf834149fb9ff57d820ef560cb791"
+        },
+        {
+          "id": "BG30_121",
+          "dbfId": 113152,
+          "name": "Hot-Air Surveyor",
+          "techLevel": 5,
+          "attack": 3,
+          "health": 7,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 113153,
+          "textSha256": "7c07b800e585066bb57b5b22bc90b55e647209b67a1d3b9f5d909ae90d378fa3"
+        },
+        {
+          "id": "BG30_121_G",
+          "dbfId": 113153,
+          "name": "Hot-Air Surveyor",
+          "techLevel": 5,
+          "attack": 6,
+          "health": 14,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "1c416f8cb9a78b30ab646a39b941c5682eddbdad2922379bfe724e014aedf35b"
+        },
+        {
+          "id": "BG23_018",
+          "dbfId": 80756,
+          "name": "Darkgaze Elder",
+          "techLevel": 5,
+          "attack": 6,
+          "health": 8,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 80774,
+          "textSha256": "344a06142bfd7f7674b6f4fdc2ef14c39b54d024024da549d491c64f73dfeab2"
+        },
+        {
+          "id": "BG23_018_G",
+          "dbfId": 80774,
+          "name": "Darkgaze Elder",
+          "techLevel": 5,
+          "attack": 12,
+          "health": 16,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "91c5b92d6248bade18e329ab229daeac41a83fcc2bda41aaea9e8bb6be33c82d"
+        },
+        {
+          "id": "BG28_633",
+          "dbfId": 110664,
+          "name": "Felboar",
+          "techLevel": 5,
+          "attack": 2,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "DEMON",
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 110665,
+          "textSha256": "1da4fb4164a2878ba613958d3eed7c5f260738ac59e3443096fcf8059be16a97"
+        },
+        {
+          "id": "BG28_633_G",
+          "dbfId": 110665,
+          "name": "Felboar",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 12,
+          "race": "QUILBOAR",
+          "races": [
+            "DEMON",
+            "QUILBOAR"
+          ],
+          "textSha256": "79bbef4fd5b99e0d4d447a167aac28eb21c6ec8c54e6aeb811eff068d73fc01b"
+        },
+        {
+          "id": "BG35_437",
+          "dbfId": 130157,
+          "name": "Vinespeaker",
+          "techLevel": 5,
+          "attack": 5,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 130158,
+          "textSha256": "0ba9a27b2ff603e940c262eae00d9d84dc3811fdc9ba1ab63c08385b8ccdb7e8"
+        },
+        {
+          "id": "BG35_437_G",
+          "dbfId": 130158,
+          "name": "Vinespeaker",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 12,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "b132227a956a2942c9a72a72c44f4c9537667892dfd82095080f1f44df43b0c2"
+        },
+        {
+          "id": "BG26_157",
+          "dbfId": 100997,
+          "name": "Bristlebach",
+          "techLevel": 6,
+          "attack": 3,
+          "health": 10,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 100999,
+          "textSha256": "137b1ce904685a5e5c3e1cf9242ead3be56b3c05f10c1bceb5c4e82cc1b29224"
+        },
+        {
+          "id": "BG26_157_G",
+          "dbfId": 100999,
+          "name": "Bristlebach",
+          "techLevel": 6,
+          "attack": 6,
+          "health": 20,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "8e6a28c55ca3a5e79dca5d531128e23b8240c7a1120764ad4fdfd061cd227b15"
+        }
+      ],
+      "coupled": [
+        {
+          "id": "BG30_MagicItem_943",
+          "dbfId": 117856,
+          "name": "Surveyor Portrait",
+          "battlegroundsRelatedCard": 113152,
+          "spellSchool": "GREATER_TRINKET",
+          "textSha256": "4d25c4df6f6cfdb018be4459bb2f19047eda46e2861f5d88e2c0ddaf120e6727"
+        },
+        {
+          "id": "BG35_MagicItem_430",
+          "dbfId": 130900,
+          "name": "Scrapsmith Portrait",
+          "battlegroundsRelatedCard": 97115,
+          "spellSchool": "LESSER_TRINKET",
+          "textSha256": "979231a3c126b2de5e7acb48e9f855938e7699d2ef47864ceb7cc472d33bbfd3"
+        },
+        {
+          "id": "BG32_MagicItem_274",
+          "dbfId": 121044,
+          "name": "Bristlebach Portrait",
+          "battlegroundsRelatedCard": 100997,
+          "spellSchool": "GREATER_TRINKET",
+          "textSha256": "eb1d676909c267d9a9fb103bbfeb61a8532094b8a0e20d7c6a9cd2a0fac42b4d"
+        },
+        {
+          "id": "BG35_MagicItem_433",
+          "dbfId": 130905,
+          "name": "Vinespeaker Portrait",
+          "battlegroundsRelatedCard": 130157,
+          "spellSchool": "GREATER_TRINKET",
+          "textSha256": "fb5df4ee27a6f92b8e8c6de8b57344fb1bc44cc2df0cfedf8187176eae05567e"
+        },
+        {
+          "id": "BG24_707",
+          "dbfId": 97115,
+          "name": "Bristlemane Scrapsmith",
+          "techLevel": 3,
+          "attack": 4,
+          "health": 4,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 97116,
+          "textSha256": "f4af539df8f1d9156e343a8bdb1f69ececc41f1cebf51e21d7fa303dd731a072"
+        },
+        {
+          "id": "BG25_039",
+          "dbfId": 97549,
+          "name": "Pufferquil",
+          "techLevel": 3,
+          "attack": 2,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR",
+            "NAGA"
+          ],
+          "battlegroundsPremiumDbfId": 97550,
+          "textSha256": "bd3ba1557723ab1384b4b90eea86c25b394af11a8d1826c326b3abd7435d94b7"
+        }
+      ]
+    },
+    "260747-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG20_301",
+          "dbfId": 70147,
+          "name": "晾膘的游客",
+          "techLevel": 1,
+          "attack": 2,
+          "health": 3,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 70148,
+          "textSha256": "4fd8735a219269a69deb9c98e89c90a0e71d29413cc9216dc4a84f38841cb009"
+        },
+        {
+          "id": "BG20_301_G",
+          "dbfId": 70148,
+          "name": "晾膘的游客",
+          "techLevel": 1,
+          "attack": 4,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "cb1d66f33755d9d4720c6dd10128efc4d47d7f02c521fe652ac39bda435f012b"
+        },
+        {
+          "id": "BG32_430",
+          "dbfId": 120031,
+          "name": "亮喉督军",
+          "techLevel": 2,
+          "attack": 2,
+          "health": 2,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 120032,
+          "battlegroundsRelatedCard": 120718,
+          "textSha256": "281520abb03fcf735928ad7270d90036ccfc5c77ab10757c3a159fc6491a35d1"
+        },
+        {
+          "id": "BG32_430_G",
+          "dbfId": 120032,
+          "name": "亮喉督军",
+          "techLevel": 2,
+          "attack": 4,
+          "health": 4,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "87eaf5f5f95ef8f93b3d0b315aa819e52822bf5ec89e7418052d076a0a8e36d4"
+        },
+        {
+          "id": "BG30_121",
+          "dbfId": 113152,
+          "name": "热气球测绘员",
+          "techLevel": 5,
+          "attack": 3,
+          "health": 7,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 113153,
+          "textSha256": "47b2c3e3784757d80604aed18bedf3ccb718a84b2c165cb5433ebfe1a4f02452"
+        },
+        {
+          "id": "BG30_121_G",
+          "dbfId": 113153,
+          "name": "热气球测绘员",
+          "techLevel": 5,
+          "attack": 6,
+          "health": 14,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "0d02f87c1499b657fab644ec0c29d4829a299e140d7fb6587ef18e70e012f59a"
+        },
+        {
+          "id": "BG23_018",
+          "dbfId": 80756,
+          "name": "暗视长者",
+          "techLevel": 5,
+          "attack": 6,
+          "health": 8,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 80774,
+          "textSha256": "d931cc1cc601e4e98408dd1de69ac7e594ba5baf65373cacfe1e64ae02249e05"
+        },
+        {
+          "id": "BG23_018_G",
+          "dbfId": 80774,
+          "name": "暗视长者",
+          "techLevel": 5,
+          "attack": 12,
+          "health": 16,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "cf4466bd0492effb8e34d46edf4f2993fbd9c9b344c02a0bd0095a481de9faae"
+        },
+        {
+          "id": "BG28_633",
+          "dbfId": 110664,
+          "name": "邪能野猪人",
+          "techLevel": 5,
+          "attack": 2,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "DEMON",
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 110665,
+          "textSha256": "5753df0b94d4f60c7b19e145839a40389df2c78e3710b23bdfbfa89f6456681b"
+        },
+        {
+          "id": "BG28_633_G",
+          "dbfId": 110665,
+          "name": "邪能野猪人",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 12,
+          "race": "QUILBOAR",
+          "races": [
+            "DEMON",
+            "QUILBOAR"
+          ],
+          "textSha256": "edf1fc0a4e7b77145f605caed5cdf8f30c33a52ee4cdda5de99a5af44cab2135"
+        },
+        {
+          "id": "BG35_437",
+          "dbfId": 130157,
+          "name": "藤语野猪人",
+          "techLevel": 5,
+          "attack": 5,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 130158,
+          "textSha256": "6276070b6c493ee05f65c7eb85cfe58990cc229153bcf15236ca572106623d50"
+        },
+        {
+          "id": "BG35_437_G",
+          "dbfId": 130158,
+          "name": "藤语野猪人",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 12,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "50052b63680ec98349e055274ffa47cf20fed55389542bac2db9c8131f278e57"
+        },
+        {
+          "id": "BG26_157",
+          "dbfId": 100997,
+          "name": "作曲鬃师",
+          "techLevel": 6,
+          "attack": 3,
+          "health": 10,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 100999,
+          "textSha256": "37fb3bf33351e87e7ed8a1e18962cb9e8aab5c2eae9675a9821a17bf6eff4e66"
+        },
+        {
+          "id": "BG26_157_G",
+          "dbfId": 100999,
+          "name": "作曲鬃师",
+          "techLevel": 6,
+          "attack": 6,
+          "health": 20,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "textSha256": "5d63c40c8755bf735fbf2e970cfcccec259c361b494a9be9794aa96fc6b97d35"
+        }
+      ],
+      "coupled": [
+        {
+          "id": "BG30_MagicItem_943",
+          "dbfId": 117856,
+          "name": "测绘员肖像",
+          "battlegroundsRelatedCard": 113152,
+          "spellSchool": "GREATER_TRINKET",
+          "textSha256": "edf3d7856ea015a334f01865d8f7b047d5fb457ed0bd2ebb8ea63a2d77c1dbf0"
+        },
+        {
+          "id": "BG35_MagicItem_430",
+          "dbfId": 130900,
+          "name": "废料铁匠肖像",
+          "battlegroundsRelatedCard": 97115,
+          "spellSchool": "LESSER_TRINKET",
+          "textSha256": "ef604309c1c8456c3fcddb336f7ecbd6ab8eb725543b0acf3b22ef429a8bc536"
+        },
+        {
+          "id": "BG32_MagicItem_274",
+          "dbfId": 121044,
+          "name": "作曲鬃师肖像",
+          "battlegroundsRelatedCard": 100997,
+          "spellSchool": "GREATER_TRINKET",
+          "textSha256": "3385c5fdcefddcc7224ecc089b26954e20a5db8823086b26320eaacb2df14ca2"
+        },
+        {
+          "id": "BG35_MagicItem_433",
+          "dbfId": 130905,
+          "name": "藤语野猪人肖像",
+          "battlegroundsRelatedCard": 130157,
+          "spellSchool": "GREATER_TRINKET",
+          "textSha256": "7079d9013d3fc730324f4bf7e65961dc10942a74c8463d54d3bd873b9a73ffd1"
+        },
+        {
+          "id": "BG24_707",
+          "dbfId": 97115,
+          "name": "刺鬃废料铁匠",
+          "techLevel": 3,
+          "attack": 4,
+          "health": 4,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 97116,
+          "textSha256": "25433a181372a9e594bc09cba7906693b7d7b6ee0b42e6a18fc402a6dd756e4e"
+        },
+        {
+          "id": "BG25_039",
+          "dbfId": 97549,
+          "name": "刺豚野猪",
+          "techLevel": 3,
+          "attack": 2,
+          "health": 6,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR",
+            "NAGA"
+          ],
+          "battlegroundsPremiumDbfId": 97550,
+          "textSha256": "d70f0db5fb3259409a1843cd2ccef14ce9f85d335aac2f369850b7997d327e93"
+        }
+      ]
+    }
+  },
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "notes": "Surveyor Portrait explicitly removed in S15 official preview. Local Scrapsmith Portrait remains and actually grants BG24_707; retain. Bristlebach and Vinespeaker official trinket definitions not in local registry. Pufferquil retained for Naga compatibility."
+}

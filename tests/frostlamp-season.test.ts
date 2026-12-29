@@ -1,3 +1,4 @@
+import {S15_V181_ROSTER_VERSION,S15_V181_RETIRED_MINION_IDS,isV181RetiredMinion,S15_V181_RETIRED_TRINKET_CARD_ID,isV181TrinketAvailable} from "../lib/game/s15-rotation-v181.ts";
 import {S15_V180_ROSTER_VERSION,S15_V180_GEM_CONFISCATION_ID,S15_V180_GEM_CONFISCATION_OLD_ID} from "../lib/game/s15-rotation-v180.ts";
 import {S15_SCARLET_SURVIVOR_ID} from "../lib/game/s15-rotation-v177.ts";
 import {S15_V179_ROSTER_VERSION,S15_V179_EASTERLY_WINDS_ID,S15_V179_EASTERLY_WINDS_OLD_ID,S15_V179_WAVE_OF_GOLD_ID,S15_V179_WAVE_OF_GOLD_OLD_ID} from "../lib/game/s15-rotation-v179.ts";
@@ -665,7 +666,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V180_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V181_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12926,4 +12927,60 @@ test("v180 ordinary and golden Bloodfin copies each resolve exactly three real g
   assert.ok(q.hand.some(c=>c.instanceId===held.instanceId&&c.definitionId===v180Id(version)));
   assert.deepEqual([after.attack-source.attack,after.health-source.health,after.bloodGemAttack-source.bloodGemAttack,after.bloodGemHealth-source.bloodGemHealth],[2*n*count,3*n*count,2*n*count,3*n*count]);assert.equal(q.tavernSpellsCastThisTurn-p.tavernSpellsCastThisTurn,count);
  }
+});
+
+test("v181 removes exactly seven confirmed Quilboar retirees from all new season pools, without changing spell or Tier 7 definitions",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x18101,undefined,season,S15_V180_ROSTER_VERSION),now=createGame(0x18101,undefined,season,S15_V181_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)).sort(),[...S15_V181_RETIRED_MINION_IDS].sort());
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[]);
+    assert.deepEqual(old.spellPool,now.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V181_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V180_ROSTER_VERSION));
+    for(const id of S15_V181_RETIRED_MINION_IDS){assert.ok(getMinionDefinition(id));const forged=structuredClone(now);forged.pool[id]=0;assert.equal(normalizePersistedGameState(forged),null);}
+    restoreSave(old);restoreSave(now);
+  }
+});
+test("v181 historical normal/golden Quilboar retirees retain native acquisition/three copies and old save; forged v181 owned prints rejected",()=>{
+  for(const id of S15_V181_RETIRED_MINION_IDS)for(const copies of [1,3]){
+    let old=Array.from({length:32},(_,i)=>createGame(0x18100+i*65537,undefined,FROSTLAMP_SEASON_ID,S15_V180_ROSTER_VERSION)).find(s=>s.pool[id]>0);
+    assert.ok(old);old.players[0].heroPowerId=null;old.players[0].trinketIds=[];old.lobbySystemsEnabled=false;old.systemEventId=null;
+    old=engineerAdd(old,id,copies);const owned=[...old.players[0].board,...old.players[0].hand].filter(c=>c.kind==="minion"&&c.definitionId===id);
+    assert.equal(owned.length,1);assert.equal(owned[0].kind==="minion"&&owned[0].golden,copies===3);restoreSave(old);
+    const forged=structuredClone(old);forged.contentVersion=S15_V181_ROSTER_VERSION;for(const retired of S15_V181_RETIRED_MINION_IDS)delete forged.pool[retired];
+    assert.equal(normalizePersistedGameState(forged),null);
+  }
+});
+test("v181 current Quilboar lobby has positive ordinary stock in each tier and native shop never draws retirees",()=>{
+  const n=Array.from({length:60},(_,i)=>createLobbyGame(1000003+i*7919,undefined,FROSTLAMP_SEASON_ID,S15_V181_ROSTER_VERSION)).find(s=>s.activeTribes.includes("quilboar")&&s.activeTribes.length===5);
+  assert.ok(n);const choice=n.pendingInteraction;assert.ok(choice?.kind==="heroChoice");let s=gameReducer(n,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:choice.optionIds[0]});
+  const positive=Object.entries(s.pool).filter(([id,count])=>count>0&&getMinionDefinition(id).tribes?.includes("quilboar"));for(let tier=1;tier<=6;tier++)assert.ok(positive.some(([id])=>getMinionDefinition(id).tier===tier),"empty Quilboar tier "+tier);
+  restoreSave(s); // natural lobby, before isolated shop probes
+  s=createGame(n.seed,undefined,FROSTLAMP_SEASON_ID,S15_V181_ROSTER_VERSION);
+  s.players[0].tavernTier=6;
+  for(let i=0;i<30;i++){s.players[0].gold=10;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(s.players[0].shop.length>0&&!s.players[0].shop.some(c=>isV181RetiredMinion(c.definitionId)));}
+  restoreSave(s);
+});
+test("v181 Surveyor Portrait is removed with its coupled minion; v180 historical real grant and current unrelated Scrapsmith are valid",()=>{
+  const retired="greater-trinket-bg30-magicitem-943",retained="lesser-trinket-bg35-magicitem-430";
+  for(const version of [S15_V180_ROSTER_VERSION,S15_V181_ROSTER_VERSION] as const){
+    const s=createGame(294916,undefined,FROSTLAMP_SEASON_ID,version),p=s.players[0];s.round=9;p.gold=10;
+    assert.equal(isV181TrinketAvailable(version,S15_V181_RETIRED_TRINKET_CARD_ID),version===S15_V180_ROSTER_VERSION);
+    s.pendingInteraction={kind:"trinketChoice",interactionId:"v181-surveyor",playerId:p.id,sourceInstanceId:"v181-surveyor-source",trinketTier:"greater",optionIds:[retired]};
+    const next=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"v181-surveyor",optionInstanceId:retired});
+    if(version===S15_V180_ROSTER_VERSION){assert.ok(next.players[0].trinketIds.includes(retired));assert.ok(next.players[0].hand.some(c=>c.definitionId==="BG30_121"));restoreSave(next);}
+    else{assert.deepEqual(next,s);assert.equal(next.players[0].gold,10);assert.equal(normalizePersistedGameState(next),null);}
+    const separate=createGame(294916,undefined,FROSTLAMP_SEASON_ID,version),q=separate.players[0];separate.round=6;q.gold=10;separate.pendingInteraction={kind:"trinketChoice",interactionId:"v181-scrapsmith",playerId:q.id,sourceInstanceId:"v181-scrapsmith-source",trinketTier:"lesser",optionIds:[retained]};
+    const legal=gameReducer(separate,{type:"RESOLVE_INTERACTION",interactionId:"v181-scrapsmith",optionInstanceId:retained});assert.ok(legal.players[0].trinketIds.includes(retained));assert.ok(legal.players[0].hand.some(c=>c.definitionId==="BG24_707"));restoreSave(legal);
+  }
+  const forged=createGame(294916,undefined,FROSTLAMP_SEASON_ID,S15_V181_ROSTER_VERSION);forged.players[0].trinketIds=[retired];forged.players[0].trinketCounters={[retired]:0};assert.equal(normalizePersistedGameState(forged),null);
+});
+test("v181 keeps Pufferquil in legacy-compatible Naga pool and removes Felboar from both its Demon and Quilboar shared pools",()=>{
+  let checkedDemon=false,checkedNaga=false;
+  for(let i=0;i<60;i++){
+    const seed=0x18131+i*65537,a=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V180_ROSTER_VERSION),b=createGame(seed,undefined,FROSTLAMP_SEASON_ID,S15_V181_ROSTER_VERSION);
+    if(a.activeTribes.includes("demon")&&!a.activeTribes.includes("quilboar")){assert.ok(a.pool.BG28_633>0);assert.ok(!Object.hasOwn(b.pool,"BG28_633"));checkedDemon=true;}
+    if(a.activeTribes.includes("naga")){assert.ok(a.pool.BG25_039>0);assert.equal(b.pool.BG25_039,a.pool.BG25_039);checkedNaga=true;}
+    if(checkedDemon&&checkedNaga)break;
+  }
+  assert.ok(checkedDemon&&checkedNaga);
 });

@@ -1,0 +1,28 @@
+{
+  "parentCommit": "e07b11e13b1637522659760c9acbec5c5d343429",
+  "spec": {
+    "blockStart": 103460001,
+    "blockSize": 2000,
+    "salt": "r207-v181-quilboar-retirement-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "0a6f41350cf87f32ce249887f7c474560aaa03fcbd9216cdc936b37e3246d611",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "c3e1027f13858bba2d54ee50d2e15ae7a45d9a93f5a8da136a53a11641b7c84f",
+    "lib/game/s15-rotation-v172.ts": "644b943d121d0e1b842c3d799df48137dd9fe538b79ebce64975815fed11a8f7",
+    "lib/game/s15-rotation-v180.ts": "6be6e345a8b8343e7e14518c1bc4f32014f692fcfac67160e6c6b69035bb35f9",
+    "lib/game/s15-rotation-v181.ts": "6614553cd208d5ea6215afe806825692925d359c1326286eccd8ba0f5a29848e",
+    "scripts/smoke-s15-v181-quilboar-retirement.ts": "b76e232e1bcff703dffedafb69589052a708e1b606931f3899fb4483266e754c",
+    "scripts/ai-seed-ledger.ts": "3edb04a4cbef3308f25cfe9eb6f8ae50b6443c286d250be99315e7a6daa8ef71"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "e411c48262d9f341aefc3a84b35b6dcd4d68fe1dca359087fa8c210a3105525b",
+    "lib/game/engine.ts": "eed15397d70b5ab631e96b4f27d80de8300c901948a10ea7af1e5c562d940725",
+    "lib/game/s15-rotation-v172.ts": "ab0e83f408567ad225a72d61f1dc50813164bb1fad8915dfb575c0814e99fc1f",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "ad3398039ed36d5c84bf0c994c5dd248dbb8ca54da2fed0de91e5db55184d93f",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  },
+  "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+  "oldPoolHash": "d57d0151bb52ffac6e13375d499b096ea3908bcfb06e07bb7494f50834eee300"
+}

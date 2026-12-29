@@ -1,0 +1,183 @@
+{
+  "spec": {
+    "blockStart": 103460001,
+    "blockSize": 2000,
+    "salt": "r207-v181-quilboar-retirement-v1",
+    "candidateCount": 2000
+  },
+  "unconditionalCount": 12,
+  "targetedCount": 8,
+  "oldCount": 4,
+  "schedule": [
+    {
+      "seed": 103460602,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103461959,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true,
+      "demon": false
+    },
+    {
+      "seed": 103461130,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": false,
+      "demon": true
+    },
+    {
+      "seed": 103461435,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103461235,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103460222,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true,
+      "demon": false
+    },
+    {
+      "seed": 103461643,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103461145,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": false,
+      "demon": true
+    },
+    {
+      "seed": 103460023,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": false,
+      "demon": true
+    },
+    {
+      "seed": 103461391,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": false,
+      "demon": false
+    },
+    {
+      "seed": 103460703,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103461515,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": false,
+      "demon": true
+    },
+    {
+      "seed": 103460260,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103460452,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": false
+    },
+    {
+      "seed": 103461355,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103460838,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103460828,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": false
+    },
+    {
+      "seed": 103461696,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103460244,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": false
+    },
+    {
+      "seed": 103460133,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103461652,
+      "arm": "old",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103461621,
+      "arm": "old",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": false
+    },
+    {
+      "seed": 103460692,
+      "arm": "old",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": true
+    },
+    {
+      "seed": 103461923,
+      "arm": "old",
+      "stratum": "quilboar",
+      "quilboar": true,
+      "demon": false
+    }
+  ],
+  "playedGames": 0,
+  "maxPhases": 80
+}

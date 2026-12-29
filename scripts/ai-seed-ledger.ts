@@ -3488,6 +3488,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103452000,
       retirementReason: "predeclared-independent-gem-confiscation-receipts-new-legacy-complete",
     }),
+    Object.freeze({
+      id: "frostlamp-v181-103460001-quilboar-retirement",
+      disposition: "consumed",
+      startSeed: 103460001,
+      endSeed: 103462000,
+      retirementReason: "predeclared-independent-quilboar-retirement-native-new-legacy",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
