@@ -1,3 +1,4 @@
+import {hasV175Rules,VAULT_SYSTEM_EVENT_ID} from "./s15-rotation-v175.ts";
 import type {
   TavernSpellDefinition,
   Tribe,
@@ -764,11 +765,16 @@ export function areOwnedTrinketDefinitionIdsValid(
 
 export function getSystemEventDefinition(
   id: string,
+  rosterVersion?:string,
 ): SystemEventDefinition {
   const definition = SYSTEM_EVENT_BY_ID.get(id);
   if (!definition) {
     throw new Error(`Unknown system event definition: ${id}`);
   }
+  if(id===VAULT_SYSTEM_EVENT_ID&&rosterVersion!==undefined)return {...definition,
+    description:hasV175Rules(rosterVersion)
+      ?"第3至7回合开始时，从对应等级的共享随从池发现一个金色随从（有候选且手牌有空位时，每回合一次）。"
+      :"旧版规则：第3至7回合开始时，从对应等级的共享随从池随机获得一个金色随从（有候选且手牌有空位时，每回合一次）。"};
   return definition;
 }
 

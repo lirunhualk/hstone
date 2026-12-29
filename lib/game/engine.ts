@@ -1,3 +1,4 @@
+import {hasV175Rules,VAULT_SYSTEM_EVENT_ID,VAULT_PENDING_ROUND_COUNTER} from "./s15-rotation-v175.ts";
 import {isV170TrinketAvailable} from "./s15-rotation-v170.ts";
 import {hasV167Rules,S15_STONE_AGE_SLAB_ID} from "./s15-rotation-v167.ts";
 import {hasV166Rules,S15_VOIDTOUCHED_GEOPRIESTESS_ID} from "./s15-rotation-v166.ts";
@@ -9098,8 +9099,8 @@ function recordCoreCard(state:GameState,player:PlayerState,card:Pick<BoardMinion
 function beginCoreChoice(state:GameState,player:PlayerState,options:readonly BoardMinionInstance[],selected:BoardMinionInstance,
   sourceId:string,sourceDefinitionId:string|undefined,completionSource:PendingDiscoverInteraction["completionSource"],destination:DiscoverDestination,
   mode:NonHumanChoiceMode,effect:PendingDiscoverInteraction["selectionEffect"]):AiNeutralCoreChoiceReceipt|undefined{
-  const rows=coreReceipts(state,player);if(!rows||!options.some(c=>c.tier>=5))return;
-  const relevant=options.some(c=>FROSTLAMP_CORE_IDS.has(c.definitionId));
+  const rows=coreReceipts(state,player);if(!rows||(!options.some(c=>c.tier>=5)&&sourceDefinitionId!==VAULT_SYSTEM_EVENT_ID))return;
+  const relevant=sourceDefinitionId===VAULT_SYSTEM_EVENT_ID||options.some(c=>FROSTLAMP_CORE_IDS.has(c.definitionId));
   const row:AiNeutralCoreChoiceReceipt={kind:"discover",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,phase:state.phase,
     sourceId,sourceDefinitionId:sourceDefinitionId??null,completionSource:completionSource??null,destination:destination.kind,mode,specialEffect:effect?.kind??null,
     neutralBoard:player.board.filter(c=>c.health>0&&isFrostlampTypeless(c)).length,boardSize:player.board.length,handSize:player.hand.length,hp:player.health+player.armor,
@@ -23519,6 +23520,9 @@ function beginDiscoverInteraction(
   }
   const options = reserveDiscoverOptions(state, filter);
   for (const option of options) {
+    if(hasV175Rules(state.contentVersion)&&sourceDefinitionId===VAULT_SYSTEM_EVENT_ID){
+      makeMinionGoldenPreservingEnchantments(option);option.sellValue=1;option.grantsTripleReward=false;
+    }
     reconcileWhereverMinion(
       option,
       player.astralAutomatonsSummoned ?? 0,
@@ -44813,6 +44817,21 @@ function finishRecruitCombat(
   state.phase = "combat";
 }
 
+/** Vault keeps the custom R3–7 reward schedule. A human's start-turn
+ * existing mandatory interaction resolves first; this counter survives saves. */
+function flushPendingVaultDiscover(state:GameState,player:PlayerState):boolean {
+  const due=player.systemEventCounters[VAULT_PENDING_ROUND_COUNTER];
+  if(!hasV175Rules(state.contentVersion)||due===undefined)return false;
+  if(state.phase!=="recruit"||!player.alive||!state.lobbySystemsEnabled||state.systemEventId!==VAULT_SYSTEM_EVENT_ID||due!==state.round||due<3||due>7){
+    delete player.systemEventCounters[VAULT_PENDING_ROUND_COUNTER];return false;
+  }
+  if(player.isHuman&&state.pendingInteraction!==null)return false;
+  delete player.systemEventCounters[VAULT_PENDING_ROUND_COUNTER];
+  if(player.hand.length>=MAX_HAND_SIZE)return false;
+  return beginDiscoverInteraction(state,player,`${VAULT_SYSTEM_EVENT_ID}:${due}:${player.id}`,{exactTier:due as MinionTier,usesSharedPool:true},1,
+    {kind:"hand"},undefined,undefined,VAULT_SYSTEM_EVENT_ID);
+}
+
 function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObserver, comparison?: AiTrinketComparison): void {
   const alivePlayers = state.players.filter((player) => player.alive);
   const human = humanPlayer(state);
@@ -45335,7 +45354,15 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
     ) {
       const used =
         player.systemEventCounters.vaultRoundUsed ?? 0;
-      if (state.round > used && player.hand.length < MAX_HAND_SIZE) {
+      if(hasV175Rules(state.contentVersion)){
+        if(state.round>used){
+          player.systemEventCounters.vaultRoundUsed=state.round;
+          if(player.hand.length<MAX_HAND_SIZE){
+            player.systemEventCounters[VAULT_PENDING_ROUND_COUNTER]=state.round;
+            if(!player.isHuman)flushPendingVaultDiscover(state,player);
+          }
+        }
+      } else if (state.round > used && player.hand.length < MAX_HAND_SIZE) {
         player.systemEventCounters.vaultRoundUsed = state.round;
         const minion = drawMatchingFromPool(
           state,
@@ -45595,6 +45622,7 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
   if (state.pendingInteraction === null) {
     flushPendingBookOfMedivhDiscoveries(state, human);
   }
+  if(state.pendingInteraction===null)flushPendingVaultDiscover(state,human);
   settleRecruitDeaths(state);
 }
 
@@ -49205,6 +49233,7 @@ function reduceGame(
         flushPendingSystemSpells(resolved, player);
         resolvePendingStirDeaths(resolved, player);
       }
+      if(resolved.pendingInteraction===null)flushPendingVaultDiscover(resolved,player);
     }
     if (accepted) settleRecruitDeaths(resolved);
     return resolved;
@@ -49346,6 +49375,7 @@ function reduceGame(
       flushPendingSystemSpells(next, player);
       reconcileConditionalMinions(player);
     }
+    if(next.pendingInteraction===null)flushPendingVaultDiscover(next,player);
   }
   settleRecruitDeaths(next);
   return next;

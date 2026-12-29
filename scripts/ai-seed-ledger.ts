@@ -3432,6 +3432,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103382000,
       retirementReason: "predeclared-separate-native-core-source-and-real-discover-R12-recovery",
     }),
+    Object.freeze({
+      id: "frostlamp-v175-103390001-vault-new-old-rule-smoke",
+      disposition: "consumed",
+      startSeed: 103390001,
+      endSeed: 103392000,
+      retirementReason: "predeclared-new-old-forced-vault-and-unconditional-R8-rule-smoke",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

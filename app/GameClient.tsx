@@ -5214,7 +5214,7 @@ export default function GameClient() {
     human.heroPowerActiveThisTurn === true &&
     !heroPowerHasAvailableUse(game, human.id);
   const systemEvent = game.systemEventId
-    ? getSystemEventDefinition(game.systemEventId)
+    ? getSystemEventDefinition(game.systemEventId,game.contentVersion)
     : null;
   const humanTrinkets = human.trinketIds.map(getTrinketDefinition);
   const humanTrinketDescription = (
@@ -6616,7 +6616,9 @@ export default function GameClient() {
         )
       : undefined;
   const discoverTitle = discoverInteraction
-    ? discoverInteraction.destination.kind === "replaceShop"
+    ? discoverInteraction.sourceDefinitionId === "system-event-vault"
+      ? `宝库 · 发现一个等级${discoverInteraction.filter.exactTier}的金色随从`
+      : discoverInteraction.destination.kind === "replaceShop"
       ? `迦拉克隆的贪婪 · 为${discoverShopReplaceTarget?.name ?? "目标随从"}选择高一级随从`
       : discoverInteraction.destination.kind === "transform"
       ? `古神信物 · 为${discoverTransformTarget?.name ?? "目标随从"}选择高一级形态`
@@ -6672,7 +6674,9 @@ export default function GameClient() {
         : "发现一个随从"
     : "";
   const discoverCopy = discoverInteraction
-    ? discoverInteraction.filter.uncontrolledTribes !== undefined
+    ? discoverInteraction.sourceDefinitionId === "system-event-vault"
+      ? "选择一个金色随从加入手牌；其余候选回到共享随从池。此金色随从不附带三连奖励。"
+      : discoverInteraction.filter.uncontrolledTribes !== undefined
       ? `未控制的类型：${discoverInteraction.filter.uncontrolledTribes.map(tribe=>TRIBE_NAMES[tribe]).join("、")}。选择一张加入手牌；其他候选回到共享随从池。`
       : discoverInteraction.destination.kind === "replaceShop"
       ? "选择后，所选随从会替换酒馆中的目标；原目标和另外两张候选会回到共享随从池。"

@@ -1,0 +1,92 @@
+{
+  "spec": {
+    "blockStart": 103390001,
+    "blockSize": 2000,
+    "salt": "r200-v175-vault-new-old-v1",
+    "candidateCount": 2000
+  },
+  "schedule": [
+    {
+      "seed": 103391034,
+      "arm": "new-forced-vault"
+    },
+    {
+      "seed": 103391755,
+      "arm": "new-forced-vault"
+    },
+    {
+      "seed": 103391757,
+      "arm": "new-forced-vault"
+    },
+    {
+      "seed": 103391996,
+      "arm": "new-forced-vault"
+    },
+    {
+      "seed": 103391150,
+      "arm": "new-forced-vault"
+    },
+    {
+      "seed": 103391236,
+      "arm": "new-forced-vault"
+    },
+    {
+      "seed": 103390812,
+      "arm": "new-forced-vault"
+    },
+    {
+      "seed": 103391451,
+      "arm": "new-forced-vault"
+    },
+    {
+      "seed": 103390084,
+      "arm": "old-forced-vault"
+    },
+    {
+      "seed": 103390258,
+      "arm": "old-forced-vault"
+    },
+    {
+      "seed": 103391737,
+      "arm": "old-forced-vault"
+    },
+    {
+      "seed": 103391151,
+      "arm": "old-forced-vault"
+    },
+    {
+      "seed": 103391561,
+      "arm": "new-unconditional"
+    },
+    {
+      "seed": 103391469,
+      "arm": "new-unconditional"
+    },
+    {
+      "seed": 103391288,
+      "arm": "new-unconditional"
+    },
+    {
+      "seed": 103391774,
+      "arm": "new-unconditional"
+    },
+    {
+      "seed": 103391554,
+      "arm": "old-unconditional"
+    },
+    {
+      "seed": 103391640,
+      "arm": "old-unconditional"
+    },
+    {
+      "seed": 103391037,
+      "arm": "old-unconditional"
+    },
+    {
+      "seed": 103391370,
+      "arm": "old-unconditional"
+    }
+  ],
+  "throughRound": 8,
+  "forced": "new game without hero/event initialization; assign Vault before first phase; native shops/actions/combat, no claims on event prevalence"
+}

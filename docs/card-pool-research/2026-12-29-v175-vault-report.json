@@ -1,0 +1,130 @@
+{
+  "spec": {
+    "blockStart": 103390001,
+    "blockSize": 2000,
+    "salt": "r200-v175-vault-new-old-v1",
+    "candidateCount": 2000
+  },
+  "poolHash": "1e38340a4912040beaa8713c62f89807b4814fdb71c562ceef798f1a31d5a560",
+  "manifestSha256": "ca5bf7c984f8c9e21d65e02b1da32a8885eb859d69d5c3a261116db0956b70f6",
+  "journalSha256": "5b86653a69160a2f3079c45cc06cad99d35d5edb598a2488ff2860d4c8655a0d",
+  "summary": [
+    {
+      "arm": "new-forced-vault",
+      "games": 8,
+      "phases": 128,
+      "oldParity": 0,
+      "vaultChoiceReceipts": 224,
+      "rounds": [
+        {
+          "round": 3,
+          "choices": 56
+        },
+        {
+          "round": 4,
+          "choices": 56
+        },
+        {
+          "round": 5,
+          "choices": 56
+        },
+        {
+          "round": 6,
+          "choices": 56
+        },
+        {
+          "round": 7,
+          "choices": 0
+        }
+      ]
+    },
+    {
+      "arm": "old-forced-vault",
+      "games": 4,
+      "phases": 64,
+      "oldParity": 64,
+      "vaultChoiceReceipts": 0,
+      "rounds": [
+        {
+          "round": 3,
+          "choices": 0
+        },
+        {
+          "round": 4,
+          "choices": 0
+        },
+        {
+          "round": 5,
+          "choices": 0
+        },
+        {
+          "round": 6,
+          "choices": 0
+        },
+        {
+          "round": 7,
+          "choices": 0
+        }
+      ]
+    },
+    {
+      "arm": "new-unconditional",
+      "games": 4,
+      "phases": 64,
+      "oldParity": 0,
+      "vaultChoiceReceipts": 0,
+      "rounds": [
+        {
+          "round": 3,
+          "choices": 0
+        },
+        {
+          "round": 4,
+          "choices": 0
+        },
+        {
+          "round": 5,
+          "choices": 0
+        },
+        {
+          "round": 6,
+          "choices": 0
+        },
+        {
+          "round": 7,
+          "choices": 0
+        }
+      ]
+    },
+    {
+      "arm": "old-unconditional",
+      "games": 4,
+      "phases": 64,
+      "oldParity": 64,
+      "vaultChoiceReceipts": 0,
+      "rounds": [
+        {
+          "round": 3,
+          "choices": 0
+        },
+        {
+          "round": 4,
+          "choices": 0
+        },
+        {
+          "round": 5,
+          "choices": 0
+        },
+        {
+          "round": 6,
+          "choices": 0
+        },
+        {
+          "round": 7,
+          "choices": 0
+        }
+      ]
+    }
+  ],
+  "promotion": false
+}

@@ -1,0 +1,41 @@
+{
+  "origin": "http://localhost:3000/",
+  "entry": "actual local launcher",
+  "results": [
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v175",
+      "viewport": {
+        "width": 1368,
+        "height": 900
+      },
+      "touch": false,
+      "actualDialog": true,
+      "threeGoldenOptions": true,
+      "reloadBeforeSelection": true,
+      "selectedPhysicalId": "minion-37",
+      "poolConserved": true
+    },
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v175",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "actualDialog": true,
+      "threeGoldenOptions": true,
+      "reloadBeforeSelection": true,
+      "selectedPhysicalId": "minion-37",
+      "poolConserved": true
+    },
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v174",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "legacyDirectGrant": true,
+      "compactLobbyOverview": true
+    }
+  ]
+}

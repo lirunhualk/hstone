@@ -1,3 +1,4 @@
+import {hasV175Rules,VAULT_SYSTEM_EVENT_ID,VAULT_PENDING_ROUND_COUNTER} from "./s15-rotation-v175.ts";
 import {hasV174Rules} from "./s15-rotation-v174.ts";
 import {hasV170Rules,isV170TrinketAvailable} from "./s15-rotation-v170.ts";
 import {hasV169Rules,S15_KODO_ID} from "./s15-rotation-v169.ts";
@@ -766,10 +767,16 @@ function repairStaleLobbyInteraction(
         typeof trinketCounters[definitionId] === "number" &&
         trinketCounters[definitionId] >= 1,
     );
+  // v175 can carry a deferred Vault choice behind Marin's real early offer.
+  // Preserve that turn-five interaction across save/reload instead of treating
+  // it as a stale regular turn-six offer.
+  const isMarinEarlyOffer=hasV175Rules(value.contentVersion)&&pending.trinketTier==="lesser"&&value.round===5&&
+    pending.sourceInstanceId==="turn-5-marin-lesser-trinket-offer"&&eligibleHeroPowerId==="hero-power-bg30_hero_304p"&&
+    isRecord(player.heroPowerCounters)&&player.heroPowerCounters.marinRound===0;
   const isRegularOffer =
     replacementId === undefined &&
     additionalTrinketSourceId === undefined &&
-    ((pending.trinketTier === "lesser" &&
+    (isMarinEarlyOffer || (pending.trinketTier === "lesser" &&
       value.round === LESSER_TRINKET_ROUND) ||
       (pending.trinketTier === "greater" &&
         (value.round === GREATER_TRINKET_ROUND ||
@@ -785,6 +792,7 @@ function repairStaleLobbyInteraction(
       !isMysteriousOrbAdditional &&
       !isRegularOffer)
   ) {
+    if(hasV175Rules(value.contentVersion)&&isRecord(player.systemEventCounters)&&player.systemEventCounters[VAULT_PENDING_ROUND_COUNTER]!==undefined)return false;
     value.pendingInteraction = null;
   }
   return true;
@@ -2746,6 +2754,31 @@ function hasGeneratedSurprisePoolOwnership(value:unknown):boolean{
 
 function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const pool = value.pool;
+  const vaultPending=value.pendingInteraction;
+  const players=Array.isArray(value.players)?value.players.filter(isRecord):[];
+  for(const player of players){
+    const counters=player.systemEventCounters;
+    if(!isRecord(counters)||counters[VAULT_PENDING_ROUND_COUNTER]===undefined)continue;
+    const due=counters[VAULT_PENDING_ROUND_COUNTER];
+    if(!hasV175Rules(value.contentVersion)||value.systemEventId!==VAULT_SYSTEM_EVENT_ID||value.lobbySystemsEnabled!==true||
+      value.phase!=="recruit"||typeof due!=="number"||!Number.isInteger(due)||due<3||due>7||due!==value.round||
+      counters.vaultRoundUsed!==due||player.isHuman!==true||player.alive!==true||!isRecord(vaultPending)||
+      vaultPending.playerId!==player.id||vaultPending.kind==="heroChoice"||vaultPending.sourceDefinitionId===VAULT_SYSTEM_EVENT_ID)return false;
+  }
+  if(isRecord(vaultPending)&&vaultPending.sourceDefinitionId===VAULT_SYSTEM_EVENT_ID){
+    const owner=players.find(p=>p.id===vaultPending.playerId),filter=vaultPending.filter,destination=vaultPending.destination,options=vaultPending.options;
+    if(!hasV175Rules(value.contentVersion)||value.systemEventId!==VAULT_SYSTEM_EVENT_ID||value.lobbySystemsEnabled!==true||value.phase!=="recruit"||
+      typeof value.round!=="number"||value.round<3||value.round>7||!Number.isInteger(value.round)||vaultPending.kind!=="discover"||
+      !owner||owner.isHuman!==true||owner.alive!==true||!isRecord(owner.systemEventCounters)||owner.systemEventCounters.vaultRoundUsed!==value.round||
+      owner.systemEventCounters[VAULT_PENDING_ROUND_COUNTER]!==undefined||!Array.isArray(owner.hand)||owner.hand.length>=10||
+      vaultPending.sourceInstanceId!==`${VAULT_SYSTEM_EVENT_ID}:${value.round}:${String(owner.id)}`||vaultPending.remainingDiscoveries!==1||
+      vaultPending.selectionEffect!==undefined||vaultPending.completionSource!==undefined||vaultPending.battlecry!==undefined||
+      !isRecord(filter)||filter.exactTier!==value.round||filter.usesSharedPool!==true||Object.keys(filter).some(k=>k!=="exactTier"&&k!=="usesSharedPool")||
+      !isRecord(destination)||destination.kind!=="hand"||Object.keys(destination).length!==1||
+      !Array.isArray(options)||options.length<1||options.length>3||new Set(options.map(c=>isRecord(c)?c.definitionId:null)).size!==options.length||
+      new Set(options.map(c=>isRecord(c)?c.instanceId:null)).size!==options.length||
+      options.some(c=>!isRecord(c)||c.kind!=="minion"||c.tier!==value.round||c.golden!==true||c.grantsTripleReward!==false||c.poolCopies!==1||c.sellValue!==1))return false;
+  }
   if(hasV170Rules(value.contentVersion)){
     const retiredTrinket=(id:unknown)=>typeof id==="string"&&isTrinketDefinitionId(id)&&!isV170TrinketAvailable(value.contentVersion,getTrinketDefinition(id).cardId);
     if(Array.isArray(value.players)&&value.players.some(p=>isRecord(p)&&Array.isArray(p.trinketIds)&&p.trinketIds.some(retiredTrinket)))return false;
