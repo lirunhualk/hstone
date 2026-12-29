@@ -1,3 +1,4 @@
+import {hasV179Rules,S15_V179_EASTERLY_WINDS_ID,S15_V179_WAVE_OF_GOLD_ID,isV179UpdatedSpell} from "./s15-rotation-v179.ts";
 import {S15_SCARLET_SURVIVOR_ID,hasV177Rules} from "./s15-rotation-v177.ts";
 import {hasV175Rules,VAULT_SYSTEM_EVENT_ID,VAULT_PENDING_ROUND_COUNTER} from "./s15-rotation-v175.ts";
 import {isV170TrinketAvailable} from "./s15-rotation-v170.ts";
@@ -2621,7 +2622,7 @@ function castRideTheWindFromTrinket(
   effectPulses: number,
 ): void {
   const definition = getTavernSpellDefinition(
-    "tavern-spell-ride-the-wind",
+    tavernSpellIdForRoster("tavern-spell-ride-the-wind",state.contentVersion),
   );
   const spell = createTavernSpell(state, definition);
   const bonusAtCast = recruitTavernSpellBuffBonus(player);
@@ -9928,6 +9929,7 @@ function applyAfterTavernRefreshEffects(
       const beforeAttack=target.attack,beforeHealth=target.health;
       buffMinions([target], buff.attack, buff.health, player.shop);
       observePulse?.(target.instanceId,target.attack-beforeAttack,target.health-beforeHealth);
+      aiV179SpellObservers.get(state)?.({kind:"refreshPayout",seat:player.id,round:state.round,targetId:target.instanceId,attack:buff.attack,health:buff.health,attackDelta:target.attack-beforeAttack,healthDelta:target.health-beforeHealth});
     }
   }
   applyAfterTavernRefreshedTrinkets(player);
@@ -15380,6 +15382,7 @@ function buyTavernSpell(
     }
   }
   if(paidMinionResource)minionTracker?.paidSpells.set(spell.instanceId,paidMinionResource);
+  if(isV179UpdatedSpell(spell.definitionId))aiV179SpellObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,definitionId:spell.definitionId,spellId:spell.instanceId,currency,cost});
   if(spell.definitionId===S15_WINNERS_BREAD_ID)aiWinnersBreadObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,spellId:spell.instanceId,currency,cost});
   if(observed)tracker?.purchases.set(spell.instanceId,observed);
   if (!player.isHuman) flushPendingArtisanDiscoveries(state, player);
@@ -19757,6 +19760,13 @@ export type AiWinnersBreadReceipt =
   | {kind:"cast";seat:PlayerId;round:number;spellId:string;targetId:string;zone:"board"|"shop";attackDelta:number;healthDelta:number;pendingAttackDelta:number;pendingHealthDelta:number;bonusAttack:number;bonusHealth:number}
   | {kind:"settle";seat:PlayerId;round:number;targetId:string;zone:"board"|"shop"|"hand";result:BattleResult|"absent";eligible:boolean;attack:number;health:number;attackDelta:number;healthDelta:number};
 const aiWinnersBreadObservers=new WeakMap<GameState,(r:AiWinnersBreadReceipt)=>void>();
+/** Actual spell purchase and settlement receipts; observers never affect decisions. */
+export type AiV179SpellReceipt=
+  |{kind:"purchase";seat:PlayerId;round:number;definitionId:string;spellId:string;cost:number;currency:"gold"|"health"}
+  |{kind:"refreshBuff";seat:PlayerId;round:number;definitionId:string;spellId:string;attack:number;health:number;bonusAttack:number;bonusHealth:number}
+  |{kind:"refreshPayout";seat:PlayerId;round:number;targetId:string;attack:number;health:number;attackDelta:number;healthDelta:number}
+  |{kind:"wave";seat:PlayerId;round:number;definitionId:string;spellId:string;targets:Array<{id:string;golden:boolean;attackDelta:number;healthDelta:number}>};
+const aiV179SpellObservers=new WeakMap<GameState,(r:AiV179SpellReceipt)=>void>();
 function addSquirkyStatBonus(bonus:CombatStatBuff,extra:number):CombatStatBuff {
   return extra?{attack:bonus.attack+extra,health:bonus.health+extra}:bonus;
 }
@@ -20293,12 +20303,13 @@ function applyTavernSpellEffect(
         );
       }
       break;
-    case "rideTheWind":
-      player.rideTheWindBuffs.push({
-        attack: 6 + bonusAtCast.attack,
-        health: 6 + bonusAtCast.health,
-      });
+    case "rideTheWind": {
+      const amount=hasV179Rules(state.contentVersion)?10:6;
+      const buff={attack:amount+bonusAtCast.attack,health:amount+bonusAtCast.health};
+      player.rideTheWindBuffs.push(buff);
+      aiV179SpellObservers.get(state)?.({kind:"refreshBuff",seat:player.id,round:state.round,definitionId:spell.definitionId,spellId:spell.instanceId,...buff,bonusAttack:bonusAtCast.attack,bonusHealth:bonusAtCast.health});
       break;
+    }
     case "stirTheGraveyard":
       beginDiscoverInteraction(
         state,
@@ -20581,15 +20592,14 @@ function applyTavernSpellEffect(
         definition.id===S15_SANCTIFY_ID ? 2 : 0,
       );
       break;
-    case "waveOfGold":
-      spellBuff(player, player.board, 3, 2);
-      spellBuff(
-        player,
-        player.board.filter((minion) => minion.golden),
-        3,
-        2,
-      );
+    case "waveOfGold": {
+      const observer=aiV179SpellObservers.get(state),before=observer?player.board.map(c=>({c,attack:c.attack,health:c.health})):undefined;
+      const health=hasV179Rules(state.contentVersion)?3:2;
+      spellBuff(player, player.board, 3, health);
+      spellBuff(player,player.board.filter(minion=>minion.golden),3,health);
+      if(observer&&before)observer({kind:"wave",seat:player.id,round:state.round,definitionId:spell.definitionId,spellId:spell.instanceId,targets:before.map(({c,attack,health})=>({id:c.instanceId,golden:c.golden,attackDelta:c.attack-attack,healthDelta:c.health-health}))});
       break;
+    }
     case "azeriteEmpowerment":
       spellBuff(player, player.board, 2, 2, 2);
       break;
@@ -27253,7 +27263,7 @@ function baseTavernSpellAiScore(
     case "temperatureShift":
       return player.hand.length <= 8 ? 10 : 3;
     case "rideTheWind":
-      return 11;
+      return spell.definitionId===S15_V179_EASTERLY_WINDS_ID?11*10/6:11;
     case "stirTheGraveyard":
       return player.hand.length < MAX_HAND_SIZE ? 8 : 0;
     case "blazingInferno":
@@ -27309,8 +27319,9 @@ function baseTavernSpellAiScore(
       return spell.definitionId===S15_MISPLACED_TEA_SET_ID
         ? selectDistinctMinionsByTribe(undefined,player.board,false).length*6 : boardSize*4;
     case "queensCommand":
-    case "waveOfGold":
       return boardSize * 4;
+    case "waveOfGold":
+      return spell.definitionId===S15_V179_WAVE_OF_GOLD_ID?4*6/5*(boardSize+player.board.filter(c=>c.golden).length):boardSize*4;
     case "sanctify":
       return spell.definitionId===S15_SANCTIFY_ID
         ? player.board.filter(minion=>minion.divineShield).length*4 : boardSize*4;
@@ -29370,7 +29381,7 @@ function marginalSpellPrintedStats(player:PlayerState,spell:TavernSpellInstance)
     case "mightOfStormwind":return Math.min(4,board.length)*3;
     case "misplacedTeaSet":return selectDistinctMinionsByTribe(undefined,board,false).length*(definition.id===S15_MISPLACED_TEA_SET_ID?6:4);
     case "sanctify":return board.filter(c=>c.divineShield).length*6;
-    case "waveOfGold":return 5*(board.length+board.filter(c=>c.golden).length);
+    case "waveOfGold":return (definition.id===S15_V179_WAVE_OF_GOLD_ID?6:5)*(board.length+board.filter(c=>c.golden).length);
     case "azeriteEmpowerment":return 8*board.length;
     default:return 0;
   }
@@ -45912,6 +45923,13 @@ export function advanceHeadlessGameWithWinnersBreadDiagnostics(state:GameState,o
   const next=cloneState(state);aiWinnersBreadObservers.set(next,observe);
   try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
   finally{aiWinnersBreadObservers.delete(next);}
+}
+
+export function advanceHeadlessGameWithV179SpellDiagnostics(state:GameState,observe:(r:AiV179SpellReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);aiV179SpellObservers.set(next,observe);
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
+  finally{aiV179SpellObservers.delete(next);}
 }
 
 /** One physical-seat opt-in, offline only. No override state is persisted. */

@@ -1,0 +1,77 @@
+{
+  "origin": "http://localhost:3000/",
+  "results": [
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v179",
+      "viewport": {
+        "width": 1368,
+        "height": 900
+      },
+      "touch": false,
+      "waveNormal": [
+        3,
+        3
+      ],
+      "waveGolden": [
+        6,
+        6
+      ],
+      "windRefresh": [
+        10,
+        10
+      ],
+      "castBoth": true,
+      "nativeRefresh": true,
+      "reload": true,
+      "errors": []
+    },
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v179",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "touch": true,
+      "waveNormal": [
+        3,
+        3
+      ],
+      "waveGolden": [
+        6,
+        6
+      ],
+      "windRefresh": [
+        10,
+        10
+      ],
+      "castBoth": true,
+      "nativeRefresh": true,
+      "reload": true,
+      "errors": []
+    },
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v178",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "touch": false,
+      "waveNormal": [
+        3,
+        2
+      ],
+      "waveGolden": [
+        6,
+        4
+      ],
+      "windRefresh": [
+        6,
+        6
+      ],
+      "castBoth": true,
+      "nativeRefresh": true,
+      "reload": true,
+      "errors": []
+    }
+  ]
+}

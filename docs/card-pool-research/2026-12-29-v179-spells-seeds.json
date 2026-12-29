@@ -1,0 +1,183 @@
+{
+  "spec": {
+    "blockStart": 103440001,
+    "blockSize": 2000,
+    "salt": "r205-v179-spells-v1",
+    "candidateCount": 2000
+  },
+  "unconditionalCount": 12,
+  "targetedCount": 8,
+  "oldCount": 4,
+  "schedule": [
+    {
+      "seed": 103440049,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": true
+    },
+    {
+      "seed": 103440357,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103440027,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": false
+    },
+    {
+      "seed": 103440797,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": false
+    },
+    {
+      "seed": 103440860,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103440015,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103441411,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": true
+    },
+    {
+      "seed": 103441555,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": true
+    },
+    {
+      "seed": 103440412,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": true
+    },
+    {
+      "seed": 103440913,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103441562,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": true
+    },
+    {
+      "seed": 103441642,
+      "arm": "new",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": false
+    },
+    {
+      "seed": 103441304,
+      "arm": "old",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": true
+    },
+    {
+      "seed": 103441730,
+      "arm": "old",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": true
+    },
+    {
+      "seed": 103440670,
+      "arm": "new",
+      "stratum": "both",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103441466,
+      "arm": "old",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": true
+    },
+    {
+      "seed": 103440252,
+      "arm": "new",
+      "stratum": "both",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103441290,
+      "arm": "old",
+      "stratum": "unconditional",
+      "elemental": false,
+      "pirate": true
+    },
+    {
+      "seed": 103440951,
+      "arm": "new",
+      "stratum": "both",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103440884,
+      "arm": "new",
+      "stratum": "both",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103441251,
+      "arm": "new",
+      "stratum": "both",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103441935,
+      "arm": "new",
+      "stratum": "both",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103441487,
+      "arm": "new",
+      "stratum": "both",
+      "elemental": true,
+      "pirate": true
+    },
+    {
+      "seed": 103441999,
+      "arm": "new",
+      "stratum": "both",
+      "elemental": true,
+      "pirate": true
+    }
+  ],
+  "playedGames": 0,
+  "maxPhases": 80
+}

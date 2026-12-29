@@ -1,0 +1,30 @@
+{
+  "parentCommit": "4f58aace93e60ac2ec90ff11e53a68adab98b384",
+  "spec": {
+    "blockStart": 103440001,
+    "blockSize": 2000,
+    "salt": "r205-v179-spells-v1",
+    "candidateCount": 2000
+  },
+  "maxPhases": 80,
+  "manifestSha256": "ce22b751bf96e499804ba1e5d025771e4692e24ff90a58ccb499d58407830209",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "ce62fe73759fdf69c775871096fed2f4aab5e6f403e57802753790bc2570d43f",
+    "lib/game/tavern-spells.ts": "dfe01d6cf511705ac911ee0beb50602d5c07f5692a0e316df1e9cfd8e66410b4",
+    "lib/game/engine.ts": "8610e7b34871e5fcddb4df683dbb4eee8fecf1be805c39ffc66b6b421df7e04b",
+    "lib/game/s15-rotation-v178.ts": "28c303a647ba88c01d7a6fe5161abb3489374b5d6060b7be62cea34a18df38dd",
+    "lib/game/s15-rotation-v179.ts": "46713cfb8cd0d692ba04ec61f2a23f12fee6a94edc15c00b154934ac8a6f68b8",
+    "scripts/smoke-s15-v179-spells.ts": "f28c1c008992565a961fb87d8db47cb1680d68150ff0fbaaa0dfe14702d7ed8b",
+    "scripts/ai-seed-ledger.ts": "be4cf8fc6aa7507c8bfd00e2563c17a0b9324626c44306f29ad5678adc40cb12"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "63649857833c691201dbacf7384e08524da833c05a0d0482c36c4f48b86651e6",
+    "lib/game/tavern-spells.ts": "a103fb6ac31e591b80adebf79ada8ba0d81c6c0950d077d793b2fc057fa78586",
+    "lib/game/engine.ts": "259bb2a7c9585172cb6c861518398ef664d16c97fcfd31d490eb22915524aca1",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "2e896ccd67a86768b3e26ec42002dad6c5e645bcc92ea8d5b7590b3880c0bfa6",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  },
+  "poolHash": "bd230bde4034652b3c79f18b561a0403186ef499165c6fc66458839144692458",
+  "oldPoolHash": "3f48bb185522e23ceef6959a663d735f09eb1f669567e92c0c712166c91cdf21"
+}

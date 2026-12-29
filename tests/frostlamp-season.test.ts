@@ -1,3 +1,5 @@
+import {S15_V179_ROSTER_VERSION,S15_V179_EASTERLY_WINDS_ID,S15_V179_EASTERLY_WINDS_OLD_ID,S15_V179_WAVE_OF_GOLD_ID,S15_V179_WAVE_OF_GOLD_OLD_ID} from "../lib/game/s15-rotation-v179.ts";
+import {tavernSpellIdForRoster} from "../lib/game/tavern-spells.ts";
 import {S15_V177_ROSTER_VERSION} from "../lib/game/s15-rotation-v177.ts";
 import {S15_V178_ROSTER_VERSION,S15_V178_RETIRED_MINION_IDS,isV178RetiredMinion} from "../lib/game/s15-rotation-v178.ts";
 import {aiCompositionValue} from "../lib/game/ai-composition.ts";
@@ -661,7 +663,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V178_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V179_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12760,4 +12762,83 @@ test("v178 current Dragon lobby has positive ordinary stock in each tier and nat
   s.players[0].tavernTier=6;
   for(let i=0;i<30;i++){s.players[0].gold=10;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(s.players[0].shop.length>0&&!s.players[0].shop.some(c=>isV178RetiredMinion(c.definitionId)));}
   restoreSave(s);
+});
+
+const V179_SPELL_PAIRS=[[S15_V179_EASTERLY_WINDS_OLD_ID,S15_V179_EASTERLY_WINDS_ID],[S15_V179_WAVE_OF_GOLD_OLD_ID,S15_V179_WAVE_OF_GOLD_ID]] as const;
+function v179Fixture(version:PlayableRosterVersion):GameState {
+  const s=createGame(1407253,undefined,FROSTLAMP_SEASON_ID,version);s.round=9;s.lobbySystemsEnabled=false;s.systemEventId=null;s.pendingInteraction=null;
+  for(const p of s.players){p.heroPowerId=null;p.trinketIds=[];}return s;
+}
+function v179Cast(s:GameState,id:string):GameState{
+  s=buyMissionSpell(s,id);
+  const c=s.players[0].hand.find(c=>c.definitionId===id);assert.ok(c);
+  return gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:c.instanceId});
+}
+test("v179 exactly replaces two ordinary Tavern spell prints, exclusive save identity and all mode parity",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(0x17901,undefined,season,S15_V178_ROSTER_VERSION),now=createGame(0x17901,undefined,season,S15_V179_ROSTER_VERSION);
+    assert.deepEqual(now.pool,old.pool);
+    assert.deepEqual(Object.keys(old.spellPool).filter(id=>!Object.hasOwn(now.spellPool,id)).sort(),V179_SPELL_PAIRS.map(row=>row[0]).sort());
+    assert.deepEqual(Object.keys(now.spellPool).filter(id=>!Object.hasOwn(old.spellPool,id)).sort(),V179_SPELL_PAIRS.map(row=>row[1]).sort());
+    for(const [oldId,newId] of V179_SPELL_PAIRS){
+      const a=getTavernSpellDefinition(oldId),b=getTavernSpellDefinition(newId);
+      assert.deepEqual([a.cardId,a.tier,a.cost,a.effect,a.target],[b.cardId,b.tier,b.cost,b.effect,b.target]);
+      assert.equal(tavernSpellIdForRoster(oldId,S15_V179_ROSTER_VERSION),newId);
+      assert.equal(tavernSpellIdForRoster(newId,S15_V178_ROSTER_VERSION),oldId);
+      const forged=structuredClone(now);forged.spellPool[oldId]=1;assert.equal(normalizePersistedGameState(forged),null);
+      const forgedOld=structuredClone(old);forgedOld.spellPool[newId]=1;assert.equal(normalizePersistedGameState(forgedOld),null);
+    }
+    restoreSave(old);restoreSave(now);
+  }
+});
+test("v179 Easterly Winds purchases actual print, snapshots cast bonus, applies one real payout per refresh and persists; v178 unchanged",()=>{
+  for(const version of [S15_V178_ROSTER_VERSION,S15_V179_ROSTER_VERSION] as const){
+    const current=version===S15_V179_ROSTER_VERSION,id=current?S15_V179_EASTERLY_WINDS_ID:S15_V179_EASTERLY_WINDS_OLD_ID;
+    let s=v179Fixture(version);s.players[0].tavernSpellAttackBonus=2;s.players[0].tavernSpellHealthBonus=1;
+    s=v179Cast(s,id);const expected={attack:(current?10:6)+2,health:(current?10:6)+1};
+    assert.deepEqual(s.players[0].rideTheWindBuffs,[expected]);assert.equal(s.players[0].tavernSpellsCast,1);
+    s=restoreSave(s);s.players[0].tavernSpellAttackBonus=99;s.players[0].tavernSpellHealthBonus=99;
+    const d=getMinionDefinition("BG24_500");
+    s=refreshOnly(s,d.id,1,6);assert.deepEqual([s.players[0].shop[0].attack,s.players[0].shop[0].health],[d.attack+expected.attack,d.health+expected.health]);
+    s=refreshOnly(s,d.id,1,6);assert.deepEqual([s.players[0].shop[0].attack,s.players[0].shop[0].health],[d.attack+expected.attack,d.health+expected.health]);restoreSave(s);
+  }
+});
+test("v179 Wave of Gold settles one normal pulse and exactly two golden pulses including current bonuses, no buff to hand or shop; v178 unchanged",()=>{
+  for(const version of [S15_V178_ROSTER_VERSION,S15_V179_ROSTER_VERSION] as const){
+    const current=version===S15_V179_ROSTER_VERSION,id=current?S15_V179_WAVE_OF_GOLD_ID:S15_V179_WAVE_OF_GOLD_OLD_ID;
+    let s=v179Fixture(version);s=engineerAdd(s,"BG24_500",3);s=engineerAdd(s,"BG24_500");
+    s.players[0].tavernSpellAttackBonus=2;s.players[0].tavernSpellHealthBonus=1;
+    s=buyMissionSpell(s,id);
+    s=buyCopies(s,"BG24_500");s=refreshOnly(s,"BG24_500",1,6);
+    const held=s.players[0].hand.find(c=>c.kind==="minion")!,offer=s.players[0].shop[0];assert.ok(held?.kind==="minion"&&offer);
+    const unrelated=[held.instanceId,offer.instanceId],unrelatedStats=[held.attack,held.health,offer.attack,offer.health];
+    const before=s.players[0].board.map(c=>({id:c.instanceId,attack:c.attack,health:c.health,golden:c.golden}));
+    const spell=s.players[0].hand.find(c=>c.definitionId===id);assert.ok(spell);
+    s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId});
+    for(const d of before){const c=s.players[0].board.find(c=>c.instanceId===d.id)!;const n=d.golden?2:1;assert.equal(c.attack-d.attack,5*n);assert.equal(c.health-d.health,(current?4:3)*n);}
+    const afterHeld=s.players[0].hand.find(c=>c.instanceId===unrelated[0]),afterOffer=s.players[0].shop.find(c=>c.instanceId===unrelated[1]);assert.ok(afterHeld?.kind==="minion"&&afterOffer);
+    assert.deepEqual([afterHeld.attack,afterHeld.health,afterOffer.attack,afterOffer.health],unrelatedStats);
+    assert.equal(before.filter(c=>c.golden).length,1);assert.equal(s.players[0].tavernSpellsCast,1);restoreSave(s);
+  }
+});
+test("v179 Bag of Whistles native direct spell routes through new print while preserving one cast and multiple refresh effects",()=>{
+  for(const version of [S15_V178_ROSTER_VERSION,S15_V179_ROSTER_VERSION] as const){
+    let s=v179Fixture(version);const id="greater-trinket-bg35-magicitem-850t",p=s.players[0];p.gold=20;
+    s.pendingInteraction={kind:"trinketChoice",interactionId:"v179-whistles",playerId:p.id,sourceInstanceId:"source-v179-whistles",trinketTier:"greater",optionIds:[id]};
+    s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"v179-whistles",optionInstanceId:id});
+    const q=s.players[0],amount=version===S15_V179_ROSTER_VERSION?10:6;
+    assert.deepEqual(q.rideTheWindBuffs,Array.from({length:4},()=>({attack:amount,health:amount})));assert.equal(q.tavernSpellsCast,1);restoreSave(s);
+  }
+});
+test("v179 actual ordinary and golden Bloodfin copy both updated spell identities without consuming held originals",()=>{
+  for(const version of [S15_V178_ROSTER_VERSION,S15_V179_ROSTER_VERSION] as const)for(const copies of [1,3])for(const pair of V179_SPELL_PAIRS){
+    const current=version===S15_V179_ROSTER_VERSION,id=pair[current?1:0];let s=v179Fixture(version);
+    s=engineerAdd(s,S15_BLOODFIN_SCHOLAR_ID,copies);s=buyMissionSpell(s,id);
+    const before=s.players[0],source=before.board[0],held=before.hand.find(c=>c.definitionId===id)!;assert.ok(held.kind==="tavernSpell");
+    const count=copies===3?2:1;
+    s=restoreSave(gameReducer(s,{type:"END_TURN"}));const after=s.players[0],actual=after.board.find(c=>c.instanceId===source.instanceId)!;
+    assert.equal(after.tavernSpellsCastThisTurn-before.tavernSpellsCastThisTurn,count);assert.ok(after.hand.some(c=>c.instanceId===held.instanceId&&c.definitionId===id));
+    if(pair[1]===S15_V179_EASTERLY_WINDS_ID)assert.deepEqual(after.rideTheWindBuffs,Array.from({length:count},()=>({attack:current?10:6,health:current?10:6})));
+    else {assert.equal(actual.attack-source.attack,3*count*count);assert.equal(actual.health-source.health,(current?3:2)*count*count);}
+  }
 });

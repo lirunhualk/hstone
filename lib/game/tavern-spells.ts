@@ -1,3 +1,4 @@
+import {hasV179Rules,S15_V179_EASTERLY_WINDS_ID,S15_V179_WAVE_OF_GOLD_ID,S15_V179_EASTERLY_WINDS_OLD_ID,S15_V179_WAVE_OF_GOLD_OLD_ID} from "./s15-rotation-v179.ts";
 import {hasV161Rules,S15_WINNERS_BREAD,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
 import {hasV159Rules,S15_CORRUPTED_COIN,S15_CORRUPTED_COIN_ID} from "./s15-rotation-v159.ts";
 import { hasV150Rules, S15_BUTCHERING_ID, S15_BLOOD_GEM_BARRAGE_ID, S15_V150_GENERATED_ONLY_PRINTS } from "./s15-rotation-v150.ts";
@@ -703,7 +704,13 @@ const S15_SPELL_REPLACEMENTS_V102 = [
   { oldId:"tavern-spell-misplaced-tea-set", newId:S15_MISPLACED_TEA_SET_ID, tier:4 as const, cost:2,
     description:"使每个类型的各一个友方随从获得+3/+3。" },
 ] as const;
-const S15_SPELL_REPLACEMENTS = [...S15_SPELL_REPLACEMENTS_V61,...S15_SPELL_REPLACEMENTS_V62,...S15_SPELL_REPLACEMENTS_V102];
+const S15_SPELL_REPLACEMENTS_V179=[
+  {oldId:S15_V179_EASTERLY_WINDS_OLD_ID,newId:S15_V179_EASTERLY_WINDS_ID,tier:4 as const,cost:1,
+    description:"在本局对战中，在酒馆刷新后，使酒馆中一个随机随从获得+10/+10。"},
+  {oldId:S15_V179_WAVE_OF_GOLD_OLD_ID,newId:S15_V179_WAVE_OF_GOLD_ID,tier:5 as const,cost:2,
+    description:"使你的随从获得+3/+3。使你的金色随从额外获得+3/+3。"},
+] as const;
+const S15_SPELL_REPLACEMENTS = [...S15_SPELL_REPLACEMENTS_V61,...S15_SPELL_REPLACEMENTS_V62,...S15_SPELL_REPLACEMENTS_V102,...S15_SPELL_REPLACEMENTS_V179];
 
 type SpellReplacement = (typeof S15_SPELL_REPLACEMENTS)[number];
 function spellReplacementDefinitions(rows:readonly SpellReplacement[]):readonly TavernSpellDefinition[] {
@@ -762,10 +769,18 @@ const V159_CLASSIC_TAVERN_SPELLS=Object.freeze([...V149_CLASSIC_TAVERN_SPELLS,S1
 const V159_FROSTLAMP_TAVERN_SPELLS=Object.freeze([...V149_FROSTLAMP_TAVERN_SPELLS,S15_CORRUPTED_COIN]);
 const V161_CLASSIC_TAVERN_SPELLS=Object.freeze([...V159_CLASSIC_TAVERN_SPELLS,S15_WINNERS_BREAD]);
 const V161_FROSTLAMP_TAVERN_SPELLS=Object.freeze([...V159_FROSTLAMP_TAVERN_SPELLS,S15_WINNERS_BREAD]);
+const V179_TAVERN_SPELL_DEFINITIONS=spellReplacementDefinitions(S15_SPELL_REPLACEMENTS_V179);
+const replace179=(pool:readonly TavernSpellDefinition[])=>Object.freeze(pool.map(d=>{
+  const replacement=S15_SPELL_REPLACEMENTS_V179.find(row=>row.oldId===d.id);
+  return replacement?V179_TAVERN_SPELL_DEFINITIONS.find(row=>row.id===replacement.newId)!:d;
+}));
+const V179_CLASSIC_TAVERN_SPELLS=replace179(V161_CLASSIC_TAVERN_SPELLS);
+const V179_FROSTLAMP_TAVERN_SPELLS=replace179(V161_FROSTLAMP_TAVERN_SPELLS);
 export function tavernSpellDefinitionsForSeason(
   season?: FrostlampSeasonId,
   rosterVersion?: string,
 ): readonly TavernSpellDefinition[] {
+  if(hasV179Rules(rosterVersion))return season===FROSTLAMP_SEASON_ID?V179_FROSTLAMP_TAVERN_SPELLS:V179_CLASSIC_TAVERN_SPELLS;
   if(hasV161Rules(rosterVersion))return season===FROSTLAMP_SEASON_ID?V161_FROSTLAMP_TAVERN_SPELLS:V161_CLASSIC_TAVERN_SPELLS;
   if(hasV159Rules(rosterVersion))return season===FROSTLAMP_SEASON_ID?V159_FROSTLAMP_TAVERN_SPELLS:V159_CLASSIC_TAVERN_SPELLS;
   if(hasV149Rules(rosterVersion))return season===FROSTLAMP_SEASON_ID?V149_FROSTLAMP_TAVERN_SPELLS:V149_CLASSIC_TAVERN_SPELLS;
@@ -790,6 +805,7 @@ export function tavernSpellDefinitionsForSeason(
 }
 
 function spellReplacementIsActive(row:SpellReplacement,rosterVersion:unknown):boolean{
+  if(row.newId===S15_V179_EASTERLY_WINDS_ID||row.newId===S15_V179_WAVE_OF_GOLD_ID)return hasV179Rules(rosterVersion);
   if(row.newId===S15_MISPLACED_TEA_SET_ID)return (rosterVersion === S15_V102_ROSTER_VERSION || (rosterVersion === S15_V103_ROSTER_VERSION || (rosterVersion === S15_V104_ROSTER_VERSION || (rosterVersion === S15_V105_ROSTER_VERSION || (rosterVersion === S15_V106_ROSTER_VERSION || (rosterVersion === S15_V107_ROSTER_VERSION || (rosterVersion === S15_V108_ROSTER_VERSION || (rosterVersion === S15_V109_ROSTER_VERSION || (rosterVersion === S15_V110_ROSTER_VERSION || (rosterVersion === S15_V111_ROSTER_VERSION || (rosterVersion === S15_V112_ROSTER_VERSION || (rosterVersion === S15_V113_ROSTER_VERSION || (rosterVersion === S15_V114_ROSTER_VERSION || (rosterVersion === S15_V115_ROSTER_VERSION || (rosterVersion === S15_V116_ROSTER_VERSION || (rosterVersion === S15_V117_ROSTER_VERSION || (rosterVersion === S15_V118_ROSTER_VERSION || (rosterVersion === S15_V119_ROSTER_VERSION || (rosterVersion === S15_V120_ROSTER_VERSION || (rosterVersion === S15_V121_ROSTER_VERSION || (rosterVersion === S15_V122_ROSTER_VERSION || (rosterVersion === S15_V123_ROSTER_VERSION || (rosterVersion === S15_V124_ROSTER_VERSION || (rosterVersion === S15_V125_ROSTER_VERSION || (rosterVersion === S15_V126_ROSTER_VERSION || (rosterVersion === S15_V127_ROSTER_VERSION || (rosterVersion === S15_V128_ROSTER_VERSION || (rosterVersion === S15_V129_ROSTER_VERSION || (rosterVersion === S15_V130_ROSTER_VERSION || (rosterVersion === S15_V131_ROSTER_VERSION || (rosterVersion === S15_V132_ROSTER_VERSION || (rosterVersion === S15_V133_ROSTER_VERSION || (rosterVersion === S15_V134_ROSTER_VERSION || (rosterVersion === S15_V135_ROSTER_VERSION || (rosterVersion === S15_V136_ROSTER_VERSION || (rosterVersion === S15_V137_ROSTER_VERSION || (rosterVersion === S15_V138_ROSTER_VERSION || (rosterVersion === S15_V139_ROSTER_VERSION || (rosterVersion === S15_V140_ROSTER_VERSION || (rosterVersion === S15_V141_ROSTER_VERSION || (rosterVersion === S15_V142_ROSTER_VERSION || hasV143Rules(rosterVersion))))))))))))))))))))))))))))))))))))))))));
   return rosterVersion===S15_V62_ROSTER_VERSION || rosterVersion===S15_V63_ROSTER_VERSION || rosterVersion===S15_V64_ROSTER_VERSION || rosterVersion===S15_V65_ROSTER_VERSION || rosterVersion===S15_V66_ROSTER_VERSION || rosterVersion===S15_V67_ROSTER_VERSION || rosterVersion===S15_V68_ROSTER_VERSION || rosterVersion===S15_V69_ROSTER_VERSION || rosterVersion===S15_V70_ROSTER_VERSION || rosterVersion===S15_V71_ROSTER_VERSION || rosterVersion===S15_V72_ROSTER_VERSION || (rosterVersion===S15_V73_ROSTER_VERSION||(rosterVersion===S15_V74_ROSTER_VERSION||(rosterVersion===S15_V75_ROSTER_VERSION||(rosterVersion===S15_V76_ROSTER_VERSION||rosterVersion===S15_V77_ROSTER_VERSION||rosterVersion===S15_V78_ROSTER_VERSION||rosterVersion===S15_V79_ROSTER_VERSION||rosterVersion===S15_V80_ROSTER_VERSION||(rosterVersion===S15_V81_ROSTER_VERSION||(rosterVersion===S15_V82_ROSTER_VERSION||(rosterVersion===S15_V83_ROSTER_VERSION||rosterVersion===S15_V84_ROSTER_VERSION||rosterVersion===S15_V85_ROSTER_VERSION||(rosterVersion===S15_V86_ROSTER_VERSION||rosterVersion===S15_V87_ROSTER_VERSION||rosterVersion===S15_V88_ROSTER_VERSION||rosterVersion===S15_V89_ROSTER_VERSION||rosterVersion===S15_V90_ROSTER_VERSION||rosterVersion===S15_V91_ROSTER_VERSION||rosterVersion===S15_V92_ROSTER_VERSION||rosterVersion===S15_V93_ROSTER_VERSION||rosterVersion===S15_V94_ROSTER_VERSION||(rosterVersion===S15_V95_ROSTER_VERSION||(rosterVersion===S15_V96_ROSTER_VERSION||(rosterVersion===S15_V97_ROSTER_VERSION||(rosterVersion===S15_V98_ROSTER_VERSION||(rosterVersion===S15_V99_ROSTER_VERSION||(rosterVersion===S15_V100_ROSTER_VERSION || (rosterVersion===S15_V101_ROSTER_VERSION || (rosterVersion === S15_V102_ROSTER_VERSION || (rosterVersion === S15_V103_ROSTER_VERSION || (rosterVersion === S15_V104_ROSTER_VERSION || (rosterVersion === S15_V105_ROSTER_VERSION || (rosterVersion === S15_V106_ROSTER_VERSION || (rosterVersion === S15_V107_ROSTER_VERSION || (rosterVersion === S15_V108_ROSTER_VERSION || (rosterVersion === S15_V109_ROSTER_VERSION || (rosterVersion === S15_V110_ROSTER_VERSION || (rosterVersion === S15_V111_ROSTER_VERSION || (rosterVersion === S15_V112_ROSTER_VERSION || (rosterVersion === S15_V113_ROSTER_VERSION || (rosterVersion === S15_V114_ROSTER_VERSION || (rosterVersion === S15_V115_ROSTER_VERSION || (rosterVersion === S15_V116_ROSTER_VERSION || (rosterVersion === S15_V117_ROSTER_VERSION || (rosterVersion === S15_V118_ROSTER_VERSION || (rosterVersion === S15_V119_ROSTER_VERSION || (rosterVersion === S15_V120_ROSTER_VERSION || (rosterVersion === S15_V121_ROSTER_VERSION || (rosterVersion === S15_V122_ROSTER_VERSION || (rosterVersion === S15_V123_ROSTER_VERSION || (rosterVersion === S15_V124_ROSTER_VERSION || (rosterVersion === S15_V125_ROSTER_VERSION || (rosterVersion === S15_V126_ROSTER_VERSION || (rosterVersion === S15_V127_ROSTER_VERSION || (rosterVersion === S15_V128_ROSTER_VERSION || (rosterVersion === S15_V129_ROSTER_VERSION || (rosterVersion === S15_V130_ROSTER_VERSION || (rosterVersion === S15_V131_ROSTER_VERSION || (rosterVersion === S15_V132_ROSTER_VERSION || (rosterVersion === S15_V133_ROSTER_VERSION || (rosterVersion === S15_V134_ROSTER_VERSION || (rosterVersion === S15_V135_ROSTER_VERSION || (rosterVersion === S15_V136_ROSTER_VERSION || (rosterVersion === S15_V137_ROSTER_VERSION || (rosterVersion === S15_V138_ROSTER_VERSION || (rosterVersion === S15_V139_ROSTER_VERSION || (rosterVersion === S15_V140_ROSTER_VERSION || (rosterVersion === S15_V141_ROSTER_VERSION || (rosterVersion === S15_V142_ROSTER_VERSION || hasV143Rules(rosterVersion))))))))))))))))))))))))))))))))))))))))))))))))))))))))) ||
     (rosterVersion===S15_V61_ROSTER_VERSION && S15_SPELL_REPLACEMENTS_V61.some(old=>old.newId===row.newId));
@@ -836,6 +852,7 @@ const TAVERN_SPELL_BY_ID = new Map<string, TavernSpellDefinition>(
     ...V150_GENERATED_SPELLS,
     S15_CORRUPTED_COIN,
     S15_WINNERS_BREAD,
+    ...V179_TAVERN_SPELL_DEFINITIONS,
     ...SYSTEM_TAVERN_SPELL_DEFINITIONS,
   ].map((definition) => [definition.id, definition]),
 );

@@ -1,0 +1,66 @@
+{
+  "spec": {
+    "blockStart": 103440001,
+    "blockSize": 2000,
+    "salt": "r205-v179-spells-v1",
+    "candidateCount": 2000
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v179",
+    "poolHash": "bd230bde4034652b3c79f18b561a0403186ef499165c6fc66458839144692458",
+    "initialHealth": 40
+  },
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v178",
+    "poolHash": "3f48bb185522e23ceef6959a663d735f09eb1f669567e92c0c712166c91cdf21",
+    "initialHealth": 40
+  },
+  "manifestSha256": "ce22b751bf96e499804ba1e5d025771e4692e24ff90a58ccb499d58407830209",
+  "rawSha256": "3236b7bfd7c010d15feb2dc0fb7fbf6bff41e5cfe5eb64a37c3f55a14d3da080",
+  "summary": {
+    "newGames": 20,
+    "oldGames": 4,
+    "newPhases": 722,
+    "oldPhases": 146,
+    "newSaveChecks": 722,
+    "oldSaveChecks": 146,
+    "elementalGames": 12,
+    "pirateGames": 17,
+    "promotion": false,
+    "receipts": {
+      "new/refreshPayout/all-installed-refresh-buffs": 2891,
+      "new/refreshBuff/s15-BG34_444-v179": 239,
+      "new/purchase/s15-BG34_444-v179": 52,
+      "new/purchase/s15-BG34_990-v179": 25,
+      "new/wave/s15-BG34_990-v179": 27,
+      "old/purchase/tavern-spell-wave-of-gold": 6,
+      "old/wave/tavern-spell-wave-of-gold": 8
+    },
+    "purchasesBySeat": {
+      "s15-BG34_444-v179/player-0": 11,
+      "s15-BG34_990-v179/player-2": 11,
+      "s15-BG34_444-v179/player-2": 11,
+      "s15-BG34_990-v179/player-4": 2,
+      "s15-BG34_444-v179/player-1": 4,
+      "s15-BG34_990-v179/player-0": 3,
+      "s15-BG34_990-v179/player-7": 1,
+      "s15-BG34_990-v179/player-6": 4,
+      "s15-BG34_444-v179/player-4": 6,
+      "s15-BG34_444-v179/player-7": 4,
+      "s15-BG34_990-v179/player-3": 1,
+      "s15-BG34_444-v179/player-3": 5,
+      "s15-BG34_990-v179/player-5": 2,
+      "s15-BG34_990-v179/player-1": 1,
+      "s15-BG34_444-v179/player-5": 6,
+      "s15-BG34_444-v179/player-6": 5
+    },
+    "waveTargets": 189,
+    "waveGoldenTargets": 29,
+    "refreshPayouts": 2891,
+    "refreshPayoutExact": 2873
+  }
+}

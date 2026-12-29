@@ -1,0 +1,70 @@
+{
+  "source": {
+    "enUS": {
+      "build": 260747,
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG34_444",
+          "dbfId": 126909,
+          "name": "Easterly Winds",
+          "techLevel": 4,
+          "cost": 1,
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "isBattlegroundsPoolSpell": true,
+          "text": "[x]After the Tavern\nis <b>Refreshed</b> this game,\ngive a random minion\nin it +10/+10."
+        },
+        {
+          "id": "BG34_990",
+          "dbfId": 127506,
+          "name": "Wave of Gold",
+          "techLevel": 5,
+          "cost": 2,
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "isBattlegroundsPoolSpell": true,
+          "text": "Give your minions +3/+3. Give Golden ones another +3/+3."
+        }
+      ]
+    },
+    "zhCN": {
+      "build": 260747,
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG34_444",
+          "dbfId": 126909,
+          "name": "乘借东风",
+          "techLevel": 4,
+          "cost": 1,
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "isBattlegroundsPoolSpell": true,
+          "text": "在本局对战中，在酒馆<b>刷新</b>后，使酒馆中一个随机随从获得+10/+10。"
+        },
+        {
+          "id": "BG34_990",
+          "dbfId": 127506,
+          "name": "黄金狂潮",
+          "techLevel": 5,
+          "cost": 2,
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "isBattlegroundsPoolSpell": true,
+          "text": "使你的随从获得+3/+3。使你的金色随从额外获得+3/+3。"
+        }
+      ]
+    }
+  },
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "historicalRoster": "v178",
+  "newRoster": "v179",
+  "notes": "Easterly Winds official +10/+10, Wave of Gold fixed client +3/+3 per pulse; not explicitly in 37.2.2 announcement."
+}
