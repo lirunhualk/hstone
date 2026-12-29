@@ -3,7 +3,7 @@ import test from "node:test";
 import {createGame,gameReducer,advanceHeadlessGame,advanceHeadlessGameWithBonusKeywordGainDiagnostics,type GameState,type AiBonusKeywordGainReceipt} from "../lib/game/engine.ts";
 import {S15_V177_ROSTER_VERSION as NEW,S15_SCARLET_SURVIVOR_ID as ID,S15_SCARLET_SURVIVOR_OLD_ID as OLD_ID} from "../lib/game/s15-rotation-v177.ts";
 import {S15_V176_ROSTER_VERSION as OLD} from "../lib/game/s15-rotation-v176.ts";
-import {LIVE_ROSTER_VERSION,getMinionDefinition,minionDefinitionsForSeason,type PlayableRosterVersion} from "../lib/game/content.ts";
+import {getMinionDefinition,minionDefinitionsForSeason,type PlayableRosterVersion} from "../lib/game/content.ts";
 import {FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID} from "../lib/game/frostlamp-season.ts";
 import {normalizePersistedGameState} from "../lib/game/save.ts";
 const saved=(state:GameState)=>normalizePersistedGameState(JSON.parse(JSON.stringify(state))) as GameState|null;
@@ -25,7 +25,6 @@ function duel(s:GameState,attack=2,health=50):void{
  s.players[1].board=[{...structuredClone(donor),definitionId:d.id,cardId:d.cardId??d.id,name:d.name,instanceId:"scarlet-test-enemy",attack,health,taunt:false,divineShield:false,reborn:false,windfury:false,tribe:d.tribe,tribes:[...(d.tribes??[])],attachments:[],effectCounters:{}}];
 }
 test("v177 official print replaces only old Dragon, historical v176 and classic/v1 rosters preserve their own copies",()=>{
- assert.equal(LIVE_ROSTER_VERSION,NEW);
  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
    const a=minionDefinitionsForSeason(season,OLD),b=minionDefinitionsForSeason(season,NEW);
    assert.deepEqual(a.filter(c=>c.id!==OLD_ID),b.filter(c=>c.id!==ID));

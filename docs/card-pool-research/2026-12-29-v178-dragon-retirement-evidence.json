@@ -1,0 +1,383 @@
+{
+  "source": {
+    "247416-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG34_630",
+          "dbfId": 126741,
+          "name": "Twilight Hatchling",
+          "techLevel": 1,
+          "attack": 1,
+          "health": 1,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 126742,
+          "battlegroundsRelatedCard": 126748,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "3443ebd15ea4499dfbe4d0bececfaf2def597e7dcf8d8cd97a85e5c890732ba8"
+        },
+        {
+          "id": "BG34_630_G",
+          "dbfId": 126742,
+          "name": "Twilight Hatchling",
+          "techLevel": 1,
+          "attack": 2,
+          "health": 2,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "textSha256": "537e46ec62f7f86008d6c41af0f1564449f77206bb4aab6653b94972e692065e"
+        },
+        {
+          "id": "BG29_816",
+          "dbfId": 109806,
+          "name": "Roaring Recruiter",
+          "techLevel": 3,
+          "attack": 2,
+          "health": 8,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 109807,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "066d3b4c680df67ed5239c0c3a0e14a89555405aeda409590faf29df88d62e1a"
+        },
+        {
+          "id": "BG29_816_G",
+          "dbfId": 109807,
+          "name": "Roaring Recruiter",
+          "techLevel": 3,
+          "attack": 4,
+          "health": 16,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "textSha256": "62b2c4b246786971cb117e06b2353577718c3cd270358c8b0c8e7e1710abb4af"
+        },
+        {
+          "id": "BG21_014",
+          "dbfId": 72073,
+          "name": "Prized Promo-Drake",
+          "techLevel": 4,
+          "attack": 1,
+          "health": 1,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 73452,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "b6ad661cc334408f89332a04ccda61a9378cca70139c670d29fef014feba8df4"
+        },
+        {
+          "id": "BG21_014_G",
+          "dbfId": 73452,
+          "name": "Prized Promo-Drake",
+          "techLevel": 4,
+          "attack": 2,
+          "health": 2,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "textSha256": "e9f300d578c7a22583430e7b8a92476f1c474272b9b289af0da57d38d26cea0f"
+        },
+        {
+          "id": "BG34_731",
+          "dbfId": 127236,
+          "name": "Twilight Broodmother",
+          "techLevel": 5,
+          "attack": 7,
+          "health": 4,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 127237,
+          "battlegroundsRelatedCard": 126741,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "ad9b76a021886f053c61bfd727f6c76da1f641a3e3c0b038e03cfebcb670ac53"
+        },
+        {
+          "id": "BG34_731_G",
+          "dbfId": 127237,
+          "name": "Twilight Broodmother",
+          "techLevel": 5,
+          "attack": 14,
+          "health": 8,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsRelatedCard": 126741,
+          "textSha256": "bd44f4b020c3c0fa554646622f39535270baa2136f831b807f14ade4f1607597"
+        }
+      ],
+      "relatedPortrait": {
+        "id": "BG30_MagicItem_918",
+        "dbfId": 117798,
+        "name": "Promo Portrait",
+        "battlegroundsRelatedCard": 72073,
+        "textSha256": "07d6097fcbf87b3221381109c3938e0486bf00b361b29e80bebf2606fed3e4b1"
+      }
+    },
+    "260747-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG34_630",
+          "dbfId": 126741,
+          "name": "Twilight Hatchling",
+          "techLevel": 1,
+          "attack": 1,
+          "health": 1,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 126742,
+          "battlegroundsRelatedCard": 126748,
+          "textSha256": "3443ebd15ea4499dfbe4d0bececfaf2def597e7dcf8d8cd97a85e5c890732ba8"
+        },
+        {
+          "id": "BG34_630_G",
+          "dbfId": 126742,
+          "name": "Twilight Hatchling",
+          "techLevel": 1,
+          "attack": 2,
+          "health": 2,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "textSha256": "537e46ec62f7f86008d6c41af0f1564449f77206bb4aab6653b94972e692065e"
+        },
+        {
+          "id": "BG29_816",
+          "dbfId": 109806,
+          "name": "Roaring Recruiter",
+          "techLevel": 3,
+          "attack": 2,
+          "health": 8,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 109807,
+          "textSha256": "066d3b4c680df67ed5239c0c3a0e14a89555405aeda409590faf29df88d62e1a"
+        },
+        {
+          "id": "BG29_816_G",
+          "dbfId": 109807,
+          "name": "Roaring Recruiter",
+          "techLevel": 3,
+          "attack": 4,
+          "health": 16,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "textSha256": "62b2c4b246786971cb117e06b2353577718c3cd270358c8b0c8e7e1710abb4af"
+        },
+        {
+          "id": "BG21_014",
+          "dbfId": 72073,
+          "name": "Prized Promo-Drake",
+          "techLevel": 4,
+          "attack": 1,
+          "health": 1,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 73452,
+          "textSha256": "b6ad661cc334408f89332a04ccda61a9378cca70139c670d29fef014feba8df4"
+        },
+        {
+          "id": "BG21_014_G",
+          "dbfId": 73452,
+          "name": "Prized Promo-Drake",
+          "techLevel": 4,
+          "attack": 2,
+          "health": 2,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "textSha256": "e9f300d578c7a22583430e7b8a92476f1c474272b9b289af0da57d38d26cea0f"
+        },
+        {
+          "id": "BG34_731",
+          "dbfId": 127236,
+          "name": "Twilight Broodmother",
+          "techLevel": 5,
+          "attack": 7,
+          "health": 4,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 127237,
+          "battlegroundsRelatedCard": 126741,
+          "textSha256": "ad9b76a021886f053c61bfd727f6c76da1f641a3e3c0b038e03cfebcb670ac53"
+        },
+        {
+          "id": "BG34_731_G",
+          "dbfId": 127237,
+          "name": "Twilight Broodmother",
+          "techLevel": 5,
+          "attack": 14,
+          "health": 8,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsRelatedCard": 126741,
+          "textSha256": "bd44f4b020c3c0fa554646622f39535270baa2136f831b807f14ade4f1607597"
+        }
+      ],
+      "relatedPortrait": {
+        "id": "BG30_MagicItem_918",
+        "dbfId": 117798,
+        "name": "Promo Portrait",
+        "battlegroundsRelatedCard": 72073,
+        "textSha256": "07d6097fcbf87b3221381109c3938e0486bf00b361b29e80bebf2606fed3e4b1"
+      }
+    },
+    "260747-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG34_630",
+          "dbfId": 126741,
+          "name": "暮光龙崽",
+          "techLevel": 1,
+          "attack": 1,
+          "health": 1,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 126742,
+          "battlegroundsRelatedCard": 126748,
+          "textSha256": "c2f250983e8ff93dc82f3290c73a9a5ae32b6d8a9cd7bbe8cfb803e0c79d4935"
+        },
+        {
+          "id": "BG34_630_G",
+          "dbfId": 126742,
+          "name": "暮光龙崽",
+          "techLevel": 1,
+          "attack": 2,
+          "health": 2,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "textSha256": "86e916451991eb26a4c508243ddcadfb3d5e762731b0a8e20362575372e7343f"
+        },
+        {
+          "id": "BG29_816",
+          "dbfId": 109806,
+          "name": "咆哮募兵龙",
+          "techLevel": 3,
+          "attack": 2,
+          "health": 8,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 109807,
+          "textSha256": "f9b6a2d47bfa9143d22f25f8a4ab20208d9027359bd3a5604eac7b2d0fdd67d1"
+        },
+        {
+          "id": "BG29_816_G",
+          "dbfId": 109807,
+          "name": "咆哮募兵龙",
+          "techLevel": 3,
+          "attack": 4,
+          "health": 16,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "textSha256": "0f38ffc75d7c5f4d7ec5adf518ed73ba75b329f47b99c8af39a7611ec1469398"
+        },
+        {
+          "id": "BG21_014",
+          "dbfId": 72073,
+          "name": "珍稀增强幼龙",
+          "techLevel": 4,
+          "attack": 1,
+          "health": 1,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 73452,
+          "textSha256": "a48fde9d14ce4cdcf45df4e3d647337730fbb23909baef68b5a5ffd64ef9b24c"
+        },
+        {
+          "id": "BG21_014_G",
+          "dbfId": 73452,
+          "name": "珍稀增强幼龙",
+          "techLevel": 4,
+          "attack": 2,
+          "health": 2,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "textSha256": "7d34467940b159e33be494f72069e58dafeadc0cc66596f8e89510474c6b64c1"
+        },
+        {
+          "id": "BG34_731",
+          "dbfId": 127236,
+          "name": "暮光巢母",
+          "techLevel": 5,
+          "attack": 7,
+          "health": 4,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsPremiumDbfId": 127237,
+          "battlegroundsRelatedCard": 126741,
+          "textSha256": "6ff65c7898b37938e28deaba169ad1db9c2b35c0c9a4414cd536083e919eee5b"
+        },
+        {
+          "id": "BG34_731_G",
+          "dbfId": 127237,
+          "name": "暮光巢母",
+          "techLevel": 5,
+          "attack": 14,
+          "health": 8,
+          "race": "DRAGON",
+          "races": [
+            "DRAGON"
+          ],
+          "battlegroundsRelatedCard": 126741,
+          "textSha256": "d267cbc53f65805e102f521f5f01dfd47e990f5d47817e3db9503eb902604beb"
+        }
+      ],
+      "relatedPortrait": {
+        "id": "BG30_MagicItem_918",
+        "dbfId": 117798,
+        "name": "增强肖像",
+        "battlegroundsRelatedCard": 72073,
+        "textSha256": "115f1d2c39b9bafd532f43093aca3cfc2febc2a518c1cdb2c9cab229a7934638"
+      }
+    }
+  },
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "effectivePatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "notes": "Only the four ordinary Dragon identities lose ordinary pool markers; Promo Portrait exists in external source but not the local trinket registry; no local grant dependency. Twilight summon chain retained for legacy."
+}

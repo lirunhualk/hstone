@@ -3460,6 +3460,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103422000,
       retirementReason: "predeclared-independent-new-old-unconditional-R10-scarlet-shield-mission",
     }),
+    Object.freeze({
+      id: "frostlamp-v178-103430001-dragon-retirement",
+      disposition: "consumed",
+      startSeed: 103430001,
+      endSeed: 103432000,
+      retirementReason: "predeclared-independent-dragon-retirement-new-legacy-natural-complete",
+    }),
+    Object.freeze({
+      id: "frostlamp-v177-103433001-dragon-retirement-legacy",
+      disposition: "consumed",
+      startSeed: 103433001,
+      endSeed: 103433004,
+      retirementReason: "predeclared-frozen-parent-exact-legacy",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

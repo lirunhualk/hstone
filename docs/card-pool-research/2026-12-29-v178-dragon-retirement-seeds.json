@@ -1,0 +1,137 @@
+{
+  "spec": {
+    "blockStart": 103430001,
+    "blockSize": 2000,
+    "salt": "r204-v178-dragon-retirement-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103433001,
+    "seeds": 4
+  },
+  "unconditionalCount": 12,
+  "targetedCount": 8,
+  "playedGames": 0,
+  "schedule": [
+    {
+      "seed": 103430575,
+      "stratum": "unconditional",
+      "dragon": true,
+      "event": "system-event-mimiron-clockwork"
+    },
+    {
+      "seed": 103431745,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-perfected-alchemy"
+    },
+    {
+      "seed": 103430124,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103430189,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-treasure-seeker"
+    },
+    {
+      "seed": 103431469,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-refund-trick"
+    },
+    {
+      "seed": 103430120,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-final-hour"
+    },
+    {
+      "seed": 103431779,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103430319,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-match-fixing"
+    },
+    {
+      "seed": 103430858,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-golden-arrow"
+    },
+    {
+      "seed": 103430341,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-false-idols"
+    },
+    {
+      "seed": 103430640,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-match-fixing"
+    },
+    {
+      "seed": 103431992,
+      "stratum": "unconditional",
+      "dragon": false,
+      "event": "system-event-plane-alignment"
+    },
+    {
+      "seed": 103430532,
+      "stratum": "dragon",
+      "dragon": true,
+      "event": "system-event-final-hour"
+    },
+    {
+      "seed": 103430111,
+      "stratum": "dragon",
+      "dragon": true,
+      "event": "system-event-perfected-alchemy"
+    },
+    {
+      "seed": 103430043,
+      "stratum": "dragon",
+      "dragon": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103430148,
+      "stratum": "dragon",
+      "dragon": true,
+      "event": "system-event-tavern-special"
+    },
+    {
+      "seed": 103430129,
+      "stratum": "dragon",
+      "dragon": true,
+      "event": "system-event-match-fixing"
+    },
+    {
+      "seed": 103430243,
+      "stratum": "dragon",
+      "dragon": true,
+      "event": "system-event-final-hour"
+    },
+    {
+      "seed": 103430034,
+      "stratum": "dragon",
+      "dragon": true,
+      "event": "system-event-amanthul"
+    },
+    {
+      "seed": 103430015,
+      "stratum": "dragon",
+      "dragon": true,
+      "event": "system-event-tavern-special"
+    }
+  ]
+}

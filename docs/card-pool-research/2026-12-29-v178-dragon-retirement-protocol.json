@@ -1,0 +1,31 @@
+{
+  "parentCommit": "32535b7b9b8692b269384af2712252c1f6916ec7",
+  "spec": {
+    "blockStart": 103430001,
+    "blockSize": 2000,
+    "salt": "r204-v178-dragon-retirement-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103433001,
+    "seeds": 4
+  },
+  "maxPhases": 80,
+  "manifestSha256": "3d1d78e6ac8341441cc7afd7c45983d5d888857da80a39c2c2f23426031e6d37",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "63649857833c691201dbacf7384e08524da833c05a0d0482c36c4f48b86651e6",
+    "lib/game/s15-rotation-v177.ts": "a0e3646e5ff0ce18e6cceafb38dcae80f9ed1963c051c7743737cc2ea43d9592",
+    "lib/game/s15-rotation-v178.ts": "f9f8b28976d9aca7fc81a48d24ea3262279f7d72fca2683b11b3f461d073c81e",
+    "scripts/smoke-s15-v178.ts": "1ce5b45e84ad498a8d31cb51b6466ff9229984b4e187535b2238bd029260fe87",
+    "scripts/ai-seed-ledger.ts": "2e896ccd67a86768b3e26ec42002dad6c5e645bcc92ea8d5b7590b3880c0bfa6"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "83820e26c87dc296fe0fd34f90c05706951aeaaa64118a0a030ad0d91be46b76",
+    "lib/game/engine.ts": "259bb2a7c9585172cb6c861518398ef664d16c97fcfd31d490eb22915524aca1",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "206a166618e1b43666685ba96144c01422af18a477829b915a5b076732d6e39e",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  },
+  "poolHash": "3f48bb185522e23ceef6959a663d735f09eb1f669567e92c0c712166c91cdf21",
+  "baselinePoolHash": "0d7835bef7c231e33ea9e4ca2b0972b30bf27fb5308c97771910d23f2fe7e8e6"
+}

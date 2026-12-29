@@ -1,0 +1,51 @@
+{
+  "spec": {
+    "blockStart": 103430001,
+    "blockSize": 2000,
+    "salt": "r204-v178-dragon-retirement-v1",
+    "candidateCount": 2000
+  },
+  "compatRange": {
+    "startSeed": 103433001,
+    "seeds": 4
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v178",
+    "poolHash": "3f48bb185522e23ceef6959a663d735f09eb1f669567e92c0c712166c91cdf21",
+    "initialHealth": 40
+  },
+  "prior": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v177",
+    "poolHash": "0d7835bef7c231e33ea9e4ca2b0972b30bf27fb5308c97771910d23f2fe7e8e6",
+    "initialHealth": 40
+  },
+  "protocolSha256": "ac481a045c5a8f46dfcda862cb5697e1216d65de45ece256e7851694c2ba5d8c",
+  "manifestSha256": "3d1d78e6ac8341441cc7afd7c45983d5d888857da80a39c2c2f23426031e6d37",
+  "journalSha256": "7bef94c5c3b9c23b5f5a596e590baf679caa51a7e4eebbe8cdae47ce464278ee",
+  "summary": {
+    "completed": 20,
+    "phases": 726,
+    "verifiedSaves": 726,
+    "dragonPurchases": 136,
+    "dragonBoardPhases": 1170,
+    "dragonPurchasesBySeat": {
+      "player-4": 20,
+      "player-1": 26,
+      "player-0": 21,
+      "player-2": 7,
+      "player-5": 12,
+      "player-3": 21,
+      "player-6": 21,
+      "player-7": 8
+    },
+    "dragonGames": 9,
+    "legacyCompleted": 4,
+    "legacyPhases": 146,
+    "legacyRetiredSeen": 96,
+    "promotion": false
+  }
+}

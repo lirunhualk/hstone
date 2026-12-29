@@ -1,0 +1,29 @@
+{
+  "origin": "http://localhost:3000/",
+  "results": [
+    {
+      "viewport": {
+        "width": 1368,
+        "height": 900
+      },
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v177",
+      "oldGoldenAndFrozenRestored": true,
+      "oldReloadVersionPreserved": true,
+      "nativeStartVersion": "battlegrounds-36.0.3-247416-s15-mix-v178",
+      "retiredPoolAbsent": 4,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v177",
+      "oldGoldenAndFrozenRestored": true,
+      "oldReloadVersionPreserved": true,
+      "nativeStartVersion": "battlegrounds-36.0.3-247416-s15-mix-v178",
+      "retiredPoolAbsent": 4,
+      "errors": []
+    }
+  ]
+}

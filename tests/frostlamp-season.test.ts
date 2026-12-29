@@ -1,4 +1,5 @@
 import {S15_V177_ROSTER_VERSION} from "../lib/game/s15-rotation-v177.ts";
+import {S15_V178_ROSTER_VERSION,S15_V178_RETIRED_MINION_IDS,isV178RetiredMinion} from "../lib/game/s15-rotation-v178.ts";
 import {aiCompositionValue} from "../lib/game/ai-composition.ts";
 import {FROSTLAMP_V174_GUIDE_ID,FROSTLAMP_V174_NAVIGATOR_ID,isFrostlampTypeless,frostlampNeutralQuadraticGain} from "../lib/game/frostlamp-season.ts";
 import {S15_V174_ROSTER_VERSION} from "../lib/game/s15-rotation-v174.ts";
@@ -660,7 +661,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V177_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V178_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12727,4 +12728,36 @@ test("v174 Navigator AI projection counts one eligible neutral beside the source
       assert.equal(trueNeutral-altered,expected);
     }
   }
+});
+
+test("v178 removes exactly four confirmed Dragon retirees from all new season pools, without changing spell or Tier 7 definitions",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x17801,undefined,season,S15_V177_ROSTER_VERSION),now=createGame(0x17801,undefined,season,S15_V178_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)).sort(),[...S15_V178_RETIRED_MINION_IDS].sort());
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[]);
+    assert.deepEqual(old.spellPool,now.spellPool);
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V178_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V177_ROSTER_VERSION));
+    for(const id of S15_V178_RETIRED_MINION_IDS){assert.ok(getMinionDefinition(id));const forged=structuredClone(now);forged.pool[id]=0;assert.equal(normalizePersistedGameState(forged),null);}
+    restoreSave(old);restoreSave(now);
+  }
+});
+test("v178 historical normal/golden Dragon retirees retain native acquisition/three copies and old save; forged v178 owned prints rejected",()=>{
+  for(const id of S15_V178_RETIRED_MINION_IDS)for(const copies of [1,3]){
+    let old=Array.from({length:32},(_,i)=>createGame(0x17800+i*65537,undefined,FROSTLAMP_SEASON_ID,S15_V177_ROSTER_VERSION)).find(s=>s.pool[id]>0);
+    assert.ok(old);old.players[0].heroPowerId=null;old.players[0].trinketIds=[];old.lobbySystemsEnabled=false;old.systemEventId=null;
+    old=engineerAdd(old,id,copies);const owned=[...old.players[0].board,...old.players[0].hand].filter(c=>c.kind==="minion"&&c.definitionId===id);
+    assert.equal(owned.length,1);assert.equal(owned[0].kind==="minion"&&owned[0].golden,copies===3);restoreSave(old);
+    const forged=structuredClone(old);forged.contentVersion=S15_V178_ROSTER_VERSION;for(const retired of S15_V178_RETIRED_MINION_IDS)delete forged.pool[retired];
+    assert.equal(normalizePersistedGameState(forged),null);
+  }
+});
+test("v178 current Dragon lobby has positive ordinary stock in each tier and native shop never draws retirees",()=>{
+  const n=Array.from({length:60},(_,i)=>createLobbyGame(1000003+i*7919,undefined,FROSTLAMP_SEASON_ID,S15_V178_ROSTER_VERSION)).find(s=>s.activeTribes.includes("dragon")&&s.activeTribes.length===5);
+  assert.ok(n);const choice=n.pendingInteraction;assert.ok(choice?.kind==="heroChoice");let s=gameReducer(n,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:choice.optionIds[0]});
+  const positive=Object.entries(s.pool).filter(([id,count])=>count>0&&getMinionDefinition(id).tribes?.includes("dragon"));for(let tier=1;tier<=6;tier++)assert.ok(positive.some(([id])=>getMinionDefinition(id).tier===tier),"empty Dragon tier "+tier);
+  restoreSave(s); // natural lobby, before isolated shop probes
+  s=createGame(n.seed,undefined,FROSTLAMP_SEASON_ID,S15_V178_ROSTER_VERSION);
+  s.players[0].tavernTier=6;
+  for(let i=0;i<30;i++){s.players[0].gold=10;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(s.players[0].shop.length>0&&!s.players[0].shop.some(c=>isV178RetiredMinion(c.definitionId)));}
+  restoreSave(s);
 });

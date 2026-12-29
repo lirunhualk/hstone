@@ -1,7 +1,8 @@
+import {hasV178Rules} from "./s15-rotation-v178.ts";
 import type {MinionDefinition} from "./types.ts";
 /** Official 37.2.2 / client 260747: the Scarlet Survivor mission is permanent. */
 export const S15_V177_ROSTER_VERSION="battlegrounds-36.0.3-247416-s15-mix-v177";
-export function hasV177Rules(version:unknown):boolean{return version===S15_V177_ROSTER_VERSION;}
+export function hasV177Rules(version:unknown):boolean{return version===S15_V177_ROSTER_VERSION||hasV178Rules(version);}
 export const S15_SCARLET_SURVIVOR_ID="s15-BG35_814-v177";
 export const S15_SCARLET_SURVIVOR_OLD_ID="BG35_814";
 export const S15_V177_SCARLET_SURVIVOR:MinionDefinition=Object.freeze({
