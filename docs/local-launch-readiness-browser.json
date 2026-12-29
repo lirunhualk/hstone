@@ -1,0 +1,54 @@
+{
+  "origin": "http://localhost:3000/",
+  "entry": "actual local Vinext launcher --no-browser",
+  "seededPriorToColdStart": true,
+  "fixtures": [
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v174",
+      "viewport": {
+        "width": 1368,
+        "height": 900
+      },
+      "origin": "http://localhost:3000",
+      "round": 10,
+      "cardIdsPreserved": true,
+      "normalizedStateIdentical": true,
+      "description": true,
+      "art": true,
+      "seedBeforeServer": true,
+      "rawUnchanged": false,
+      "errors": []
+    },
+    {
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v173",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "origin": "http://localhost:3000",
+      "round": 10,
+      "cardIdsPreserved": true,
+      "normalizedStateIdentical": true,
+      "description": true,
+      "art": true,
+      "seedBeforeServer": true,
+      "rawUnchanged": false,
+      "errors": []
+    }
+  ],
+  "occupiedOther200": {
+    "exitCode": 1,
+    "stillRunning": true,
+    "ready": false
+  },
+  "readyMilliseconds": 8840,
+  "secondLaunch": {
+    "exitCode": 1,
+    "originalStillListening": true,
+    "noAlternative": true
+  },
+  "ctrlC": {
+    "exitCode": 0,
+    "portReleased": true
+  }
+}

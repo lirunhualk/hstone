@@ -40,13 +40,18 @@ export default defineConfig(async () => {
   process.env.WRANGLER_LOG_PATH ??= ".wrangler/logs";
   process.env.MINIFLARE_REGISTRY_PATH ??= ".wrangler/registry";
 
+  // The standalone local game has no D1/R2 or server data dependency.
+  // Keep hosted preview behavior unchanged but skip workerd for the explicit local launcher.
+  const launchId = process.env.HSTONE_LOCAL_LAUNCH_ID ?? "";
+  const localLauncher = /^[a-f0-9-]{36}$/u.test(launchId);
+
   // Cloudflare's local workerd binary is not published for Windows on ARM.
   // Keep the Sites-compatible plugin for supported machines and production,
   // while allowing this Surface to run the game with vinext directly.
   const canRunWorkerdLocally = !(
     process.platform === "win32" && process.arch === "arm64"
   );
-  const cloudflarePlugins = canRunWorkerdLocally
+  const cloudflarePlugins = canRunWorkerdLocally && !localLauncher
     ? [
         (
           await import("@cloudflare/vite-plugin")
@@ -57,11 +62,23 @@ export default defineConfig(async () => {
       ]
     : [];
 
+  // A per-launch non-secret nonce marks responses from this exact local
+  // server. The launcher still verifies the SSR HTML game identity and status.
   return {
-    server: isCodexSeatbeltSandbox
-      ? { watch: { useFsEvents: false, usePolling: true } }
-      : undefined,
+    server: {
+      ...(isCodexSeatbeltSandbox ? { watch: { useFsEvents: false, usePolling: true } } : {}),
+      ...(localLauncher ? { strictPort: true } : {}),
+    },
     plugins: [
+      ...(localLauncher ? [{
+        name: "hstone-local-launch-identity",
+        configureServer(server: import("vite").ViteDevServer) {
+          server.middlewares.use((request, response, next) => {
+            if (request.url === "/") response.setHeader("x-hstone-local-launch", launchId);
+            next();
+          });
+        },
+      }] : []),
       vinext(),
       sites(),
       ...cloudflarePlugins,

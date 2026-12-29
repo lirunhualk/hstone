@@ -25,9 +25,10 @@ if errorlevel 1 (
   echo Some card art could not be cached. The game will use online images or a text fallback.
 )
 
-start "" powershell.exe -NoProfile -WindowStyle Hidden -Command "Start-Sleep -Seconds 3; Start-Process 'http://localhost:3000/'"
-echo Starting Battlegrounds Solo at http://localhost:3000/
-echo Press Ctrl+C to stop the game.
-call npm run dev
+node scripts\start-game.mjs
+if errorlevel 1 (
+  pause
+  exit /b 1
+)
 
 endlocal

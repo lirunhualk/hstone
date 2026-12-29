@@ -21,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN">
-      <body>{children}</body>
+      <body data-hstone-app="battlegrounds-solo-local">{children}</body>
     </html>
   );
 }
