@@ -1,0 +1,225 @@
+{
+  "kind": "observed funnel decomposition, no new selection threshold",
+  "stages": {
+    "navigatorDecisionWindows": {
+      "count": 675,
+      "games": 20,
+      "profiles": 7
+    },
+    "fullHealthyAtLeastThreeNeutrals": {
+      "count": 256,
+      "games": 10,
+      "profiles": 7
+    },
+    "bestAffordableSafeSimpleSpell": {
+      "count": 10,
+      "games": 6,
+      "profiles": 4
+    },
+    "noTempoTripleActivationAndComparableMinion": {
+      "count": 1,
+      "games": 1,
+      "profiles": 1
+    },
+    "nativeAlreadyPrefersSpell": {
+      "count": 0,
+      "games": 0,
+      "profiles": 0
+    },
+    "nativeDoesNotPreferSpell": {
+      "count": 1,
+      "games": 1,
+      "profiles": 1
+    },
+    "crossesPredeclaredEfficiency": {
+      "count": 0,
+      "games": 0,
+      "profiles": 0
+    },
+    "actualCompetingPurchaseNoSameSpell": {
+      "count": 0,
+      "games": 0,
+      "profiles": 0
+    },
+    "actualCompetingGoldPurchaseNoSameSpell": {
+      "count": 0,
+      "games": 0,
+      "profiles": 0
+    }
+  },
+  "sourceGrowthDistribution": [
+    {
+      "kind": "guide",
+      "golden": false,
+      "targets": 0,
+      "pulses": 5,
+      "printed": 0,
+      "net": 0,
+      "games": 3
+    },
+    {
+      "kind": "guide",
+      "golden": false,
+      "targets": 1,
+      "pulses": 10,
+      "printed": 20,
+      "net": 20,
+      "games": 2
+    },
+    {
+      "kind": "guide",
+      "golden": false,
+      "targets": 2,
+      "pulses": 3,
+      "printed": 48,
+      "net": 48,
+      "games": 2
+    },
+    {
+      "kind": "guide",
+      "golden": false,
+      "targets": 3,
+      "pulses": 10,
+      "printed": 540,
+      "net": 540,
+      "games": 3
+    },
+    {
+      "kind": "guide",
+      "golden": false,
+      "targets": 4,
+      "pulses": 13,
+      "printed": 1664,
+      "net": 1664,
+      "games": 3
+    },
+    {
+      "kind": "guide",
+      "golden": false,
+      "targets": 5,
+      "pulses": 17,
+      "printed": 2720,
+      "net": 2720,
+      "games": 4
+    },
+    {
+      "kind": "navigator",
+      "golden": false,
+      "targets": 1,
+      "pulses": 37,
+      "printed": 296,
+      "net": 296,
+      "games": 4
+    },
+    {
+      "kind": "navigator",
+      "golden": false,
+      "targets": 2,
+      "pulses": 265,
+      "printed": 4240,
+      "net": 4240,
+      "games": 13
+    },
+    {
+      "kind": "navigator",
+      "golden": false,
+      "targets": 3,
+      "pulses": 158,
+      "printed": 3792,
+      "net": 3792,
+      "games": 8
+    },
+    {
+      "kind": "navigator",
+      "golden": false,
+      "targets": 4,
+      "pulses": 142,
+      "printed": 4544,
+      "net": 4544,
+      "games": 9
+    },
+    {
+      "kind": "navigator",
+      "golden": false,
+      "targets": 5,
+      "pulses": 166,
+      "printed": 6640,
+      "net": 6640,
+      "games": 8
+    },
+    {
+      "kind": "navigator",
+      "golden": false,
+      "targets": 6,
+      "pulses": 34,
+      "printed": 1632,
+      "net": 1632,
+      "games": 3
+    },
+    {
+      "kind": "navigator",
+      "golden": true,
+      "targets": 1,
+      "pulses": 4,
+      "printed": 64,
+      "net": 64,
+      "games": 1
+    },
+    {
+      "kind": "navigator",
+      "golden": true,
+      "targets": 2,
+      "pulses": 14,
+      "printed": 448,
+      "net": 448,
+      "games": 1
+    },
+    {
+      "kind": "navigator",
+      "golden": true,
+      "targets": 3,
+      "pulses": 6,
+      "printed": 288,
+      "net": 288,
+      "games": 1
+    },
+    {
+      "kind": "navigator",
+      "golden": true,
+      "targets": 4,
+      "pulses": 9,
+      "printed": 576,
+      "net": 576,
+      "games": 2
+    },
+    {
+      "kind": "navigator",
+      "golden": true,
+      "targets": 5,
+      "pulses": 29,
+      "printed": 2320,
+      "net": 2320,
+      "games": 1
+    }
+  ],
+  "distinctObservedNavigatorCastOrdinals": 643,
+  "strictPositiveSupportUnboughtExamples": [
+    {
+      "seed": 103341035,
+      "seat": "player-2",
+      "round": 15,
+      "profile": "magnetic",
+      "id": "minion-1328",
+      "definitionId": "BG_LOE_077",
+      "gain": 11.290000000000006,
+      "statsDelta": 3,
+      "bestMinionId": "minion-1327",
+      "bestSpellId": "card-1333",
+      "nativePrefersSpell": false,
+      "plannedActivationId": null,
+      "nativeSelectedOffer": false,
+      "frozenRemaining": false
+    }
+  ],
+  "promotion": false
+}

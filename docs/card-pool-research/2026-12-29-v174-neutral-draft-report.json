@@ -1,0 +1,259 @@
+{
+  "spec": {
+    "blockStart": 103340001,
+    "blockSize": 2000,
+    "salt": "r197-v174-native-neutral-draft-v1",
+    "candidateCount": 2000
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v174",
+    "poolHash": "1e38340a4912040beaa8713c62f89807b4814fdb71c562ceef798f1a31d5a560",
+    "initialHealth": 40
+  },
+  "manifestSha256": "a9e3ba1305a10f50571bc7f2357f0e381012b01c886b5f573c1534cb392a5111",
+  "journalSha256": "b1e07f5f722f688942fa22ff963c7a4d8661d8f8342ed0ce0074e591d4566f00",
+  "summary": {
+    "games": 48,
+    "phases": 1706,
+    "formalR6Rows": 2997,
+    "allDecisionWindows": 16075,
+    "retainedRelevantRows": 262,
+    "mid": {
+      "observedRows": 3,
+      "engineRows": 1,
+      "engineGames": 1,
+      "viableRows": 0,
+      "viableGames": 0,
+      "viableProfiles": 0,
+      "naturalMaxNeutral": 2,
+      "actualCorePurchases": 0,
+      "actualCoreSales": 0,
+      "battleRows": 3,
+      "viableBattles": 0,
+      "viableWins": 0,
+      "viableTies": 0,
+      "viableLosses": 0,
+      "coreOffers": {
+        "guide": {
+          "count": 0,
+          "qualified": 0,
+          "potentialViable": 0,
+          "certified": 0,
+          "bought": 0,
+          "boughtQualified": 0,
+          "boughtViable": 0,
+          "samePhysicalBoard": 0,
+          "samePhysicalHeld": 0,
+          "otherFate": 0,
+          "unboughtFrozen": 0
+        },
+        "navigator": {
+          "count": 0,
+          "qualified": 0,
+          "potentialViable": 0,
+          "certified": 0,
+          "bought": 0,
+          "boughtQualified": 0,
+          "boughtViable": 0,
+          "samePhysicalBoard": 0,
+          "samePhysicalHeld": 0,
+          "otherFate": 0,
+          "unboughtFrozen": 0
+        }
+      },
+      "supports": {
+        "count": 1,
+        "qualified": 1,
+        "positiveCertified": 1,
+        "positiveCertifiedBought": 1
+      },
+      "payouts": {
+        "guide": 1,
+        "guideZero": 0,
+        "guidePositive": 1,
+        "guideGolden": 0,
+        "guidePrinted": 2,
+        "guideNet": 2,
+        "navigator": 0,
+        "navigatorGolden": 0,
+        "navigatorPrinted": 0,
+        "navigatorNet": 0,
+        "navigatorTargetReceipts": 0,
+        "guideTargetReceipts": 1
+      },
+      "pulseGames": 1,
+      "pulseProfiles": 1,
+      "guideGames": 1,
+      "guideProfiles": 1,
+      "navGames": 0,
+      "navProfiles": 0,
+      "screen": {
+        "cases": 0,
+        "games": 0,
+        "profiles": 0,
+        "gameIds": [],
+        "gate": false,
+        "examples": []
+      }
+    },
+    "late": {
+      "observedRows": 259,
+      "engineRows": 136,
+      "engineGames": 24,
+      "viableRows": 57,
+      "viableGames": 12,
+      "viableProfiles": 6,
+      "naturalMaxNeutral": 6,
+      "actualCorePurchases": 35,
+      "actualCoreSales": 7,
+      "battleRows": 259,
+      "viableBattles": 57,
+      "viableWins": 44,
+      "viableTies": 0,
+      "viableLosses": 13,
+      "coreOffers": {
+        "guide": {
+          "count": 117,
+          "qualified": 99,
+          "potentialViable": 3,
+          "certified": 11,
+          "bought": 13,
+          "boughtQualified": 11,
+          "boughtViable": 3,
+          "samePhysicalBoard": 13,
+          "samePhysicalHeld": 0,
+          "otherFate": 0,
+          "unboughtFrozen": 18
+        },
+        "navigator": {
+          "count": 54,
+          "qualified": 39,
+          "potentialViable": 1,
+          "certified": 13,
+          "bought": 22,
+          "boughtQualified": 12,
+          "boughtViable": 1,
+          "samePhysicalBoard": 17,
+          "samePhysicalHeld": 0,
+          "otherFate": 5,
+          "unboughtFrozen": 3
+        }
+      },
+      "supports": {
+        "count": 411,
+        "qualified": 345,
+        "positiveCertified": 10,
+        "positiveCertifiedBought": 9
+      },
+      "payouts": {
+        "guide": 58,
+        "guideZero": 5,
+        "guidePositive": 53,
+        "guideGolden": 0,
+        "guidePrinted": 4992,
+        "guideNet": 4992,
+        "navigator": 864,
+        "navigatorGolden": 62,
+        "navigatorPrinted": 24840,
+        "navigatorNet": 24840,
+        "navigatorTargetReceipts": 2874,
+        "guideTargetReceipts": 183
+      },
+      "pulseGames": 22,
+      "pulseProfiles": 7,
+      "guideGames": 12,
+      "guideProfiles": 6,
+      "navGames": 17,
+      "navProfiles": 7,
+      "screen": {
+        "cases": 0,
+        "games": 0,
+        "profiles": 0,
+        "gameIds": [],
+        "gate": false,
+        "examples": []
+      }
+    },
+    "end": {
+      "observedRows": 205,
+      "engineRows": 108,
+      "engineGames": 23,
+      "viableRows": 47,
+      "viableGames": 11,
+      "viableProfiles": 6,
+      "naturalMaxNeutral": 6,
+      "actualCorePurchases": 25,
+      "actualCoreSales": 6,
+      "battleRows": 205,
+      "viableBattles": 47,
+      "viableWins": 36,
+      "viableTies": 0,
+      "viableLosses": 11,
+      "coreOffers": {
+        "guide": {
+          "count": 89,
+          "qualified": 75,
+          "potentialViable": 2,
+          "certified": 7,
+          "bought": 9,
+          "boughtQualified": 7,
+          "boughtViable": 2,
+          "samePhysicalBoard": 9,
+          "samePhysicalHeld": 0,
+          "otherFate": 0,
+          "unboughtFrozen": 13
+        },
+        "navigator": {
+          "count": 48,
+          "qualified": 35,
+          "potentialViable": 1,
+          "certified": 9,
+          "bought": 16,
+          "boughtQualified": 8,
+          "boughtViable": 1,
+          "samePhysicalBoard": 13,
+          "samePhysicalHeld": 0,
+          "otherFate": 3,
+          "unboughtFrozen": 3
+        }
+      },
+      "supports": {
+        "count": 344,
+        "qualified": 288,
+        "positiveCertified": 2,
+        "positiveCertifiedBought": 1
+      },
+      "payouts": {
+        "guide": 50,
+        "guideZero": 3,
+        "guidePositive": 47,
+        "guideGolden": 0,
+        "guidePrinted": 4384,
+        "guideNet": 4384,
+        "navigator": 769,
+        "navigatorGolden": 58,
+        "navigatorPrinted": 22712,
+        "navigatorNet": 22712,
+        "navigatorTargetReceipts": 2612,
+        "guideTargetReceipts": 161
+      },
+      "pulseGames": 21,
+      "pulseProfiles": 7,
+      "guideGames": 11,
+      "guideProfiles": 6,
+      "navGames": 16,
+      "navProfiles": 7,
+      "screen": {
+        "cases": 0,
+        "games": 0,
+        "profiles": 0,
+        "gameIds": [],
+        "gate": false,
+        "examples": []
+      }
+    },
+    "promotion": false
+  }
+}

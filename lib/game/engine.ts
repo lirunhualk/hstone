@@ -91,6 +91,8 @@ import {
   FROSTLAMP_SEASON_ID,
   isFrostlampTypeless,
   frostlampNeutralQuadraticGain,
+  FROSTLAMP_V174_GUIDE_ID,
+  FROSTLAMP_V174_NAVIGATOR_ID,
 } from "./frostlamp-season.ts";
 import { S15_SANCTIFY_ID } from "./s15-rotation-v61.ts";
 import { S15_NATURAL_BLESSING_ID, S15_PERFECT_VISION_ID } from "./s15-rotation-v62.ts";
@@ -9021,6 +9023,79 @@ type AiRecruitFlowTracker = {
   refreshes:Array<{currency:"gold"|"health";cost:number}>;
 };
 const aiRecruitFlowTrackers=new WeakMap<GameState,AiRecruitFlowTracker>();
+/** Native neutral-engine audit: detached visible facts and actual printed
+ * recruit payouts, never read by production AI or applied to projections. */
+export interface AiNeutralDraftMinion {
+  id:string;definitionId:string;golden:boolean;neutral:boolean;
+  attack:number;health:number;recurring:boolean;
+}
+export interface AiNeutralDraftSnapshot {
+  board:AiNeutralDraftMinion[];held:AiNeutralDraftMinion[];
+  shop:Array<{id:string;definitionId:string}>;spellShop:Array<{id:string;definitionId:string}>;
+  heldSpells:number;gold:number;tier:number;hp:number;casts:number;handSize:number;
+}
+export interface AiNeutralDraftOffer {
+  id:string;definitionId:string;neutral:boolean;golden:boolean;cost:number|null;
+  currency:"gold"|"health"|null;affordable:boolean;canBuy:boolean;safe:boolean|null;rawDamage:number|null;
+  copies:number;magnetic:boolean;protected:boolean;rankScore:number|null;
+  replacement:{soldId:string;gain:number;growthLoss:number;statsDelta:number;certified:boolean}|null;
+}
+export interface AiNeutralDraftSpell {
+  id:string;definitionId:string;cost:number|null;currency:"gold"|"health"|null;
+  affordable:boolean;canBuy:boolean;safeSimple:boolean;legalTargetIds:string[];
+  actualPrintedNavigatorStats:number;nativeScore:number|null;
+}
+export interface AiNeutralDraftWindow {
+  actions:number;refreshes:number;before:AiNeutralDraftSnapshot;
+  bestMinionId:string|null;bestSpellId:string|null;plannedActivationId:string|null;
+  minionEfficiency:number|null;spellEfficiency:number|null;spellPreservesTempo:boolean;
+  minionCompletesTriple:boolean;needsBoardMinion:boolean;nativePrefersSpell:boolean;
+  purchasesBefore:number;salesBefore:number;refreshesBefore:number;
+  offers:AiNeutralDraftOffer[];spells:AiNeutralDraftSpell[];
+}
+export interface AiNeutralDraftPayout {
+  kind:"guide"|"navigator";sourceId:string;sourceDefinitionId:string;golden:boolean;
+  castOrdinal:number|null;spellId:string|null;attackPerTarget:number;healthPerTarget:number;
+  targets:Array<{id:string;definitionId:string;beforeAttack:number;beforeHealth:number;
+    afterAttack:number;afterHealth:number;stillOnBoard:boolean}>;
+}
+export interface AiNeutralDraftRow {
+  seat:PlayerId;profile:string;round:number;before:AiNeutralDraftSnapshot;
+  afterActions:AiNeutralDraftSnapshot;afterEndTurn:AiNeutralDraftSnapshot;
+  windows:AiNeutralDraftWindow[];payouts:AiNeutralDraftPayout[];decisionCount:number;
+  purchases:RecruitCardPurchase[];sales:AiRecruitFlowTracker["sales"];refreshes:AiRecruitFlowTracker["refreshes"];
+  stop:AiRecruitStopDiagnostic;frozen:boolean;
+}
+type NeutralDraftTracker={player:PlayerState;decisionCount:number;windows:AiNeutralDraftWindow[];payouts:AiNeutralDraftPayout[]};
+const aiNeutralDraftTrackers=new WeakMap<GameState,NeutralDraftTracker>();
+const FROSTLAMP_CORE_IDS=new Set([FROSTLAMP_V174_GUIDE_ID,FROSTLAMP_V174_NAVIGATOR_ID]);
+function neutralDraftSnapshot(player:PlayerState):AiNeutralDraftSnapshot {
+  const card=(c:BoardMinionInstance):AiNeutralDraftMinion=>({
+    id:c.instanceId,definitionId:c.definitionId,golden:c.golden,neutral:isFrostlampTypeless(c),
+    attack:c.attack-(c.temporaryAttack??0),health:c.health-(c.temporaryHealth??0),recurring:flowRecurringSource(c),
+  });
+  return {board:player.board.map(card),held:player.hand.filter((c):c is BoardMinionInstance=>c.kind==="minion").map(card),
+    shop:player.shop.map(c=>({id:c.instanceId,definitionId:c.definitionId})),
+    spellShop:tavernSpellShopOffers(player).map(c=>({id:c.instanceId,definitionId:c.definitionId})),
+    heldSpells:player.hand.filter(c=>c.kind==="tavernSpell").length,gold:player.gold,tier:player.tavernTier,
+    hp:player.health+player.armor,casts:player.tavernSpellsCastThisTurn,handSize:player.hand.length};
+}
+function beginNeutralDraftPayout(state:GameState,player:PlayerState,source:MinionInstance,
+  sourceDefinitionId:string,kind:AiNeutralDraftPayout["kind"],scale:number,gain:number,targets:readonly MinionInstance[]):(()=>void)|undefined {
+  const tracker=aiNeutralDraftTrackers.get(state);
+  if(tracker?.player!==player)return;
+  const row:AiNeutralDraftPayout={kind,sourceId:source.instanceId,sourceDefinitionId,golden:scale>1,
+    castOrdinal:kind==="navigator"?player.tavernSpellsCastThisTurn:null,
+    spellId:kind==="navigator"?player.lastTavernSpellDefinitionId:null,
+    attackPerTarget:gain,healthPerTarget:gain,targets:[]};
+  const before=targets.map(c=>({id:c.instanceId,definitionId:c.definitionId,beforeAttack:c.attack,beforeHealth:c.health}));
+  return ()=>{
+    row.targets=targets.map((c,index)=>({...before[index],afterAttack:c.attack,afterHealth:c.health,
+      stillOnBoard:player.board.some(b=>b===c)}));
+    tracker.payouts.push(row);
+  };
+}
+
 
 // Observation-only ledger for v116's actual earned and spent Battlecry credits.
 export type AiBattlecryDiscountGrant={kind:"grant";hostId:string;definitionId:string;before:number;after:number;amount:number};
@@ -13452,7 +13527,9 @@ function applyOneEndOfTurnEffect(
   if (effect.kind === "neutralQuadraticEndOfTurn") {
     const targets=player.board.filter(c=>c!==source&&c.health>0&&isFrostlampTypeless(c));
     const gain=frostlampNeutralQuadraticGain(targets.length,effect.countCap,scale);
+    const receipt=beginNeutralDraftPayout(state,player,source,FROSTLAMP_V174_GUIDE_ID,"guide",scale,gain,targets);
     buffMinions(targets,gain,gain,player.board,player);
+    receipt?.();
     return;
   }
 
@@ -18526,6 +18603,9 @@ function applyAfterTavernSpellCastTriggers(
           effect.kind === "improveUndeadArmy" ||
           effect.kind === "buffTavernType"
         ) {
+          const receipt=component.definitionId===FROSTLAMP_V174_NAVIGATOR_ID&&effect.kind==="buff"?
+            beginNeutralDraftPayout(state,player,source,component.definitionId,"navigator",scale,effect.attack*scale,
+              player.board.filter(c=>c.health>0&&isFrostlampTypeless(c))):undefined;
           applyRecruitEffects(
             state,
             player,
@@ -18534,6 +18614,7 @@ function applyAfterTavernSpellCastTriggers(
             scale,
             { effectSourceDefinitionId: component.definitionId },
           );
+          receipt?.();
           continue;
         }
         if (effect.kind === "onePerTribe") {
@@ -29068,6 +29149,64 @@ export interface AiShopDecisionWindow{
   protectedShopId:string|null;purchasesBefore:number;salesBefore:number;refreshesBefore:number;
   offers:AiShopDecisionOffer[];spells:AiShopDecisionSpell[];
 }
+/** Narrow native decision window: only core offers or existing core boards.
+ * No unowned/hidden pool rolls or counterfactual purchases are executed. */
+function observeNeutralDraftDecision(state:GameState,player:PlayerState,actions:number,refreshes:number,
+  bestMinionId:string|null,bestSpellId:string|null,plannedActivationId:string|null,protectedShopId:string|null,
+  minionEfficiency:number,spellEfficiency:number,spellPreservesTempo:boolean,minionCompletesTriple:boolean,
+  needsBoardMinion:boolean,nativePrefersSpell:boolean):void {
+  const tracker=aiNeutralDraftTrackers.get(state),flow=aiRecruitFlowTrackers.get(state);
+  if(tracker?.player!==player||flow?.player!==player)return;
+  tracker.decisionCount++;
+  const core=player.board.some(c=>c.health>0&&FROSTLAMP_CORE_IDS.has(c.definitionId));
+  const relevant=player.shop.some(c=>FROSTLAMP_CORE_IDS.has(c.definitionId))||core;
+  if(!relevant)return;
+  const profile=getAiStrategyProfile(player.id);
+  const finite=(v:number)=>Number.isFinite(v)?v:null;
+  const offers=player.shop.flatMap((offer,index):AiNeutralDraftOffer[]=>{
+    if(!FROSTLAMP_CORE_IDS.has(offer.definitionId)&&!(core&&isFrostlampTypeless(offer)))return [];
+    const quote=getMinionPurchaseQuote(state,player.id,index),canBuy=canAiPurchaseMinion(state,player,index);
+    const protectedOffer=offer.instanceId===protectedShopId,copies=tripleProgressForCandidate(player,offer);
+    const magnetic=player.board.some(target=>canMagnetize(offer,target));
+    let replacement:AiNeutralDraftOffer["replacement"]=null,rankScore:number|null=null;
+    let safe:boolean|null=null,rawDamage:number|null=null;
+    if(canBuy&&!protectedOffer){
+      safe=canAiSafelyPlayMinion(state,player,offer);
+      rawDamage=projectedAiMinionPlayDamage(state,player,offer).rawDamage;
+      if(player.board.length===MAX_BOARD_SIZE&&copies<2&&!magnetic){
+        const acquiredStats=flowStats(aiAcquisitionView(player,offer));
+        for(const option of aiReplacementOptions(player,offer)){
+          if(!replacement||option.gain>replacement.gain){
+            const sold=player.board[option.boardIndex];
+            replacement={soldId:sold.instanceId,gain:option.gain,growthLoss:option.growthLoss,
+              statsDelta:acquiredStats-flowStats(sold),certified:option.gain>=profile.replacementMargin};
+          }
+        }
+        if(replacement?.certified&&aiDreamCanDeploy(player,offer))rankScore=finite(replacement.gain+cheapGoldPurchaseValue(player,quote));
+      }else rankScore=finite(aiShopMinionScore(player,offer)+cheapGoldPurchaseValue(player,quote));
+    }
+    return [{id:offer.instanceId,definitionId:offer.definitionId,neutral:isFrostlampTypeless(offer),golden:offer.golden,
+      cost:quote?.cost??null,currency:quote?.currency??null,affordable:quote?.affordable===true,canBuy,safe,
+      rawDamage,copies,magnetic,protected:protectedOffer,rankScore,replacement}];
+  });
+  const navigators=player.board.filter(c=>c.health>0&&c.definitionId===FROSTLAMP_V174_NAVIGATOR_ID);
+  const neutralCount=player.board.filter(c=>c.health>0&&isFrostlampTypeless(c)).length;
+  const actualPrintedNavigatorStats=navigators.reduce((sum,c)=>sum+8*(c.golden?2:1)*neutralCount,0);
+  const simple=new Set(["pointyArrow","tavernDishBanana","frostlampKindling","repairJob","backToBack","seafoodStew"]);
+  const spells=navigators.length?tavernSpellShopOffers(player).map((spell):AiNeutralDraftSpell=>{
+    const definition=getTavernSpellDefinition(spell.definitionId),quote=getTavernSpellPurchaseQuote(state,player.id,spell.instanceId);
+    const canBuy=canAiPurchaseTavernSpell(state,player,spell);
+    const legalTargetIds=simple.has(definition.effect)?tavernSpellLegalTargets(player,definition)
+      .filter(c=>player.board.includes(c)&&c.health>0&&aiDreamSpellSafe(player,definition,c)).map(c=>c.instanceId):[];
+    return {id:spell.instanceId,definitionId:spell.definitionId,cost:quote?.cost??null,currency:quote?.currency??null,
+      affordable:quote?.affordable===true,canBuy,safeSimple:simple.has(definition.effect)&&legalTargetIds.length>0&&!isSystemTavernSpellDefinitionId(spell.definitionId),
+      legalTargetIds,actualPrintedNavigatorStats,nativeScore:canBuy?finite(tavernSpellShopAiScore(state,player,spell)):null};
+  }):[];
+  tracker.windows.push({actions,refreshes,before:neutralDraftSnapshot(player),bestMinionId,bestSpellId,plannedActivationId,
+    minionEfficiency:finite(minionEfficiency),spellEfficiency:finite(spellEfficiency),spellPreservesTempo,minionCompletesTriple,
+    needsBoardMinion,nativePrefersSpell,purchasesBefore:flow.freshPurchases.length,salesBefore:flow.sales.length,
+    refreshesBefore:flow.refreshes.length,offers,spells});
+}
 function observeAiShopDecisionWindow(state:GameState,player:PlayerState,actions:number,refreshes:number,
   bestMinionId:string|null,bestSpellId:string|null,plannedActivationId:string|null,protectedShopId:string|null):void{
   const tracker=aiRecruitFlowTrackers.get(state);
@@ -29458,6 +29597,11 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
     const plannedActivation=aiMinionActivationPlan(state,player);
     observeAiShopDecisionWindow(state,player,actions,refreshes,bestMinionOffer?.instanceId??null,spellOffer?.instanceId??null,
       plannedActivation?.source.instanceId??null,galakrondChainTargetInstanceId);
+    if(aiNeutralDraftTrackers.has(state))observeNeutralDraftDecision(state,player,actions,refreshes,
+      bestMinionOffer?.instanceId??null,spellOffer?.instanceId??null,plannedActivation?.source.instanceId??null,
+      galakrondChainTargetInstanceId,minionEfficiency,spellEfficiency,spellPreservesTempo,minionCompletesTriple,needsBoardMinion,
+      spellPreservesTempo&&(spellCurrency==="health"||bestMinionOffer===undefined||minionPurchaseQuote===null||
+        (!minionCompletesTriple&&spellEfficiency>=minionEfficiency*0.85)));
     const decoyPlanned=plannedActivation?.source.definitionId===S15_DECOY_CONJURER_ID;
     // Preserve an available triple except when every highest-Attack tie is
     // that exact triple definition: stealing it then saves a real Gold.
@@ -46189,6 +46333,32 @@ export function advanceHeadlessGameWithShopFunnelDiagnostics(state:GameState,obs
   else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
+}
+
+/** Actual R6+ neutral drafting/settlement, with immutable-by-detachment
+ * evidence only. Ordinary gameplay allocates no observer state. */
+export function advanceHeadlessGameWithNeutralDraftDiagnostics(state:GameState,observe:(row:AiNeutralDraftRow)=>void):GameState {
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  const rows:AiNeutralDraftRow[]=[];
+  if(next.phase==="recruit")endTurn(next,(current,player)=>{
+    if(current.round<6||player.id==="player-0"){runAiRecruit(current,player);finishPlayerRecruit(current,player);return;}
+    const flow:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[]};
+    const tracker:NeutralDraftTracker={player,decisionCount:0,windows:[],payouts:[]};
+    const before=neutralDraftSnapshot(player);let stop:AiRecruitStopDiagnostic|undefined;
+    aiRecruitFlowTrackers.set(current,flow);aiNeutralDraftTrackers.set(current,tracker);
+    try{
+      runAiRecruit(current,player,r=>{stop=r;});
+      if(!stop)throw Error("missing native neutral draft stop");
+      const afterActions=neutralDraftSnapshot(player);
+      finishPlayerRecruit(current,player);
+      rows.push({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,
+        before,afterActions,afterEndTurn:neutralDraftSnapshot(player),windows:tracker.windows,payouts:tracker.payouts,
+        decisionCount:tracker.decisionCount,purchases:flow.freshPurchases.map(p=>({...p})),
+        sales:flow.sales.map(s=>({...s})),refreshes:flow.refreshes.map(r=>({...r})),stop:{...stop},frozen:player.frozen});
+    }finally{aiRecruitFlowTrackers.delete(current);aiNeutralDraftTrackers.delete(current);}
+  });
+  else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");for(const row of rows)observe(row);return next;
 }
 
 /** Narrow offline entry point; normal gameplay and other research callers

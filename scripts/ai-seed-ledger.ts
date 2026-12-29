@@ -3397,6 +3397,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103332004,
       retirementReason: "fixed-final-neutral-living-guard-smoke",
     }),
+    Object.freeze({
+      id: "frostlamp-v174-103340001-neutral-draft-natural-funnel",
+      disposition: "consumed",
+      startSeed: 103340001,
+      endSeed: 103342000,
+      retirementReason: "predeclared-unconditional-neutral-drafting-and-native-payout-audit-no-choices",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
