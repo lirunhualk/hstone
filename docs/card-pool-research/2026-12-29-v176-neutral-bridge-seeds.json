@@ -1,0 +1,41 @@
+{
+  "spec": {
+    "blockStart": 103410001,
+    "blockSize": 2000,
+    "salt": "r202-v176-bridge-retention-native-R6-14-v1",
+    "candidateCount": 2000
+  },
+  "count": 24,
+  "schedule": [
+    103410589,
+    103411273,
+    103411066,
+    103411523,
+    103411832,
+    103411779,
+    103410873,
+    103411944,
+    103411648,
+    103411479,
+    103410454,
+    103410223,
+    103411942,
+    103410789,
+    103410364,
+    103410069,
+    103411584,
+    103410743,
+    103411464,
+    103410184,
+    103410323,
+    103410953,
+    103410725,
+    103411808
+  ],
+  "rounds": [
+    6,
+    14
+  ],
+  "allUnconditional": true,
+  "screen": "actual next same-offer purchase + engine sale + board settlement, full board >=3 neutral, hp>=15, simple ordinary no-copy safely deployable paid offer, native certified nonneutral ordinary nonrecurring alternate sale; no extra score loss >=2, no stats, growth, refund worsening; 12 games 4 profiles before any future policy OOS"
+}

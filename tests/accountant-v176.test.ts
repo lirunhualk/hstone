@@ -1,11 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import {createGame,gameReducer,advanceHeadlessGame,advanceHeadlessGameWithAccountantDiagnostics,type AiAccountantReceipt,type GameState} from "../lib/game/engine.ts";
+import {createGame,gameReducer,advanceHeadlessGame,advanceHeadlessGameWithAccountantDiagnostics,advanceHeadlessGameWithNeutralDraftDiagnostics,type AiNeutralDraftRow,type AiNeutralDraftOffer,type AiAccountantReceipt,type GameState} from "../lib/game/engine.ts";
 import {FROSTLAMP_SEASON_ID,FROSTLAMP_V176_ACCOUNTANT_ID as NEW,FROSTLAMP_ACCOUNTANT_LEGACY_ID as OLD,isFrostlampTypeless} from "../lib/game/frostlamp-season.ts";
 import {S15_V175_ROSTER_VERSION as V175} from "../lib/game/s15-rotation-v175.ts";
 import {S15_V176_ROSTER_VERSION as V176} from "../lib/game/s15-rotation-v176.ts";
 import {LIVE_ROSTER_VERSION,minionDefinitionsForSeason,getMinionDefinition,type PlayableRosterVersion} from "../lib/game/content.ts";
 import {normalizePersistedGameState} from "../lib/game/save.ts";
+import {bridgeScreen,type BridgeRow} from "../scripts/diagnose-ai-neutral-bridge-v176.ts";
 import {aiCompositionValue} from "../lib/game/ai-composition.ts";
 function fixture(version:PlayableRosterVersion=V176):GameState{
   const state=createGame(0x17601,undefined,FROSTLAMP_SEASON_ID,version);
@@ -103,4 +104,49 @@ test("native AI paid-threshold receipts and unchanged observer trajectory",()=>{
   state.round=8;const rows:AiAccountantReceipt[]=[];const next=advanceHeadlessGameWithAccountantDiagnostics(state,r=>rows.push(r));
   assert.deepEqual(next,advanceHeadlessGame(state));assert.ok(rows.length>0);
   for(const r of rows){assert.equal(r.definitionId,NEW);assert.equal(r.seat,"player-1");assert.equal(r.thresholds,Math.floor((r.paid+r.progressBefore)/5));for(const c of r.board){assert.equal(c.afterAttack-c.beforeAttack,c.neutral?2*r.thresholds:0);assert.equal(c.afterHealth-c.beforeHealth,c.neutral?2*r.thresholds:0);}}
+});
+
+test("bridge observer combines real paid receipts with native ranking and all legal same-offer options without changing trajectory",()=>{
+  let state=buyPlay(fixture(),"frostlamp-lodge-warden");state=buyPlay(state,"frostlamp-lodge-warden");
+  state=buyPlay(state,"frostlamp-snow-courier");state=buyPlay(state,"frostlamp-snow-courier");
+  state=buyPlay(state,"BG32_111");state=buyPlay(state,"BG27_005");state=buyPlay(state,NEW);
+  const h=state.players[0];h.shop=[];h.gold=10;for(const k of Object.keys(state.pool))state.pool[k]=0;
+  state.pool["frostlamp-pass-quartermaster"]=1;state=gameReducer(state,{type:"REFRESH_SHOP"});
+  const human=state.players[0],ai=state.players[1];const offered=human.shop[0];assert.ok(offered);
+  ai.board=human.board;human.board=[];ai.hand=[];ai.tavernTier=6;ai.shop=human.shop;human.shop=[];
+  for(const p of state.players){p.isHuman=false;p.alive=p.id==="player-0"||p.id==="player-1";p.health=p.alive?40:0;p.gold=p===ai?10:0;p.spellShop=null;p.additionalSpellShop=[];}
+  state.round=12;const rows:AiNeutralDraftRow[]=[],paid:AiAccountantReceipt[]=[];
+  const next=advanceHeadlessGameWithNeutralDraftDiagnostics(state,r=>rows.push(r),false,r=>paid.push(r));
+  assert.deepEqual(next,advanceHeadlessGame(state));assert.equal(rows.length,1);assert.equal(rows[0].round,12);
+  assert.ok(rows[0].bridgeSpend);assert.ok(paid.length>0);
+  const observed=rows[0].windows.flatMap(w=>w.offers.map(o=>({o,w}))).find(x=>x.o.id===offered.instanceId&&x.o.bridgeAlternatives?.length);
+  assert.ok(observed);assert.equal(observed.w.before.board.length,7);assert.ok(observed.o.bridgeAlternatives);
+  assert.equal(new Set(observed.o.bridgeAlternatives.map(a=>a.soldId)).size,observed.o.bridgeAlternatives.length);
+  assert.ok(observed.o.bridgeAlternatives.every(a=>observed.w.before.board.some(c=>c.id===a.soldId)));
+  assert.equal(observed.o.replacement?.gain,Math.max(...observed.o.bridgeAlternatives.map(a=>a.gain)));
+});
+test("bridge screen requires actual same physical sale, paid purchase, settlement and native certified close alternative",()=>{
+  let state=buyPlay(fixture(),"frostlamp-lodge-warden");state=buyPlay(state,"frostlamp-lodge-warden");
+  state=buyPlay(state,"frostlamp-snow-courier");state=buyPlay(state,"frostlamp-snow-courier");
+  state=buyPlay(state,"BG32_111");state=buyPlay(state,"BG27_005");state=buyPlay(state,NEW);
+  const h=state.players[0];h.shop=[];h.gold=10;for(const k of Object.keys(state.pool))state.pool[k]=0;
+  state.pool["frostlamp-pass-quartermaster"]=1;state=gameReducer(state,{type:"REFRESH_SHOP"});
+  const human=state.players[0],ai=state.players[1];const offered=human.shop[0];assert.ok(offered);
+  ai.board=human.board;human.board=[];ai.hand=[];ai.tavernTier=6;ai.shop=human.shop;human.shop=[];
+  for(const p of state.players){p.isHuman=false;p.alive=p.id==="player-0"||p.id==="player-1";p.health=p.alive?40:0;p.gold=p===ai?10:0;p.spellShop=null;p.additionalSpellShop=[];}
+  state.round=12;const rows:AiNeutralDraftRow[]=[];
+  advanceHeadlessGameWithNeutralDraftDiagnostics(state,r=>rows.push(r),false,()=>{});
+  const source=rows[0].windows.find(w=>w.before.board.length===7&&w.offers.some(o=>o.id===offered.instanceId));assert.ok(source);
+  const w=structuredClone(source),sold=w.before.board.find(c=>c.definitionId===NEW)!,other=w.before.board.find(c=>!c.neutral&&!c.recurring)!;
+  assert.ok(sold&&other);
+  const o:AiNeutralDraftOffer={id:offered.instanceId,definitionId:offered.definitionId,neutral:true,golden:false,cost:3,currency:"gold",affordable:true,canBuy:true,safe:true,rawDamage:0,copies:0,magnetic:false,protected:false,rankScore:10,
+    replacement:{soldId:sold.id,gain:10,growthLoss:4,statsDelta:2,certified:true},bridgeAlternatives:[{soldId:sold.id,gain:10,growthLoss:4,statsDelta:2,certified:true,refund:1},{soldId:other.id,gain:9,growthLoss:0,statsDelta:3,certified:true,refund:1}]};
+  Object.assign(w,{bestMinionId:o.id,plannedActivationId:null,minionCompletesTriple:false,needsBoardMinion:false,nativePrefersSpell:false,purchasesBefore:0,salesBefore:0,offers:[o]});
+  const acquired={...w.before.board[0],id:o.id,definitionId:o.definitionId};
+  const row:BridgeRow={...structuredClone(rows[0]),round:12,sales:[{instanceId:sold.id,definitionId:sold.definitionId,stats:10,recurring:true,refund:1}],purchases:[{instanceId:o.id,definitionId:o.definitionId,kind:"minion",currency:"gold",cost:3}],afterEndTurn:{...w.before,board:[...w.before.board.filter(c=>c.id!==sold.id),acquired]},battle:null};
+  assert.equal(bridgeScreen(row,w)?.alternativeId,other.id);
+  assert.equal(bridgeScreen({...row,purchases:[]},w),null);
+  assert.equal(bridgeScreen({...row,afterEndTurn:w.before},w),null);
+  o.bridgeAlternatives![1].gain=8;assert.equal(bridgeScreen(row,w),null);
+  o.bridgeAlternatives![1].gain=9;o.bridgeAlternatives![1].refund=0;assert.equal(bridgeScreen(row,w),null);
 });

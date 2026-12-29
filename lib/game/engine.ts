@@ -9043,7 +9043,10 @@ export interface AiNeutralDraftOffer {
   copies:number;magnetic:boolean;protected:boolean;rankScore:number|null;
   replacement:{soldId:string;gain:number;growthLoss:number;statsDelta:number;certified:boolean}|null;
   onRamp?:{tier:number;acquiredStats:number;recurring:boolean};
+  /** Bridge-only snapshots of existing native legal replacement choices. */
+  bridgeAlternatives?:Array<{soldId:string;gain:number;growthLoss:number;statsDelta:number;certified:boolean;refund:number}>;
 }
+
 export interface AiNeutralDraftSpell {
   id:string;definitionId:string;cost:number|null;currency:"gold"|"health"|null;
   affordable:boolean;canBuy:boolean;safeSimple:boolean;legalTargetIds:string[];
@@ -9069,8 +9072,9 @@ export interface AiNeutralDraftRow {
   windows:AiNeutralDraftWindow[];payouts:AiNeutralDraftPayout[];decisionCount:number;
   purchases:RecruitCardPurchase[];sales:AiRecruitFlowTracker["sales"];refreshes:AiRecruitFlowTracker["refreshes"];
   stop:AiRecruitStopDiagnostic;frozen:boolean;
+  bridgeSpend?:AiRecruitGoldTotals;
 }
-type NeutralDraftTracker={player:PlayerState;decisionCount:number;windows:AiNeutralDraftWindow[];payouts:AiNeutralDraftPayout[];onRamp?:boolean};
+type NeutralDraftTracker={player:PlayerState;decisionCount:number;windows:AiNeutralDraftWindow[];payouts:AiNeutralDraftPayout[];onRamp?:boolean;bridge?:boolean};
 const aiNeutralDraftTrackers=new WeakMap<GameState,NeutralDraftTracker>();
 /** Native paid-threshold receipts, collected only by the offline bridge audit. */
 export interface AiAccountantReceipt {
@@ -29228,7 +29232,11 @@ function observeNeutralDraftDecision(state:GameState,player:PlayerState,actions:
   if(tracker?.player!==player||flow?.player!==player)return;
   tracker.decisionCount++;
   const core=player.board.some(c=>c.health>0&&FROSTLAMP_CORE_IDS.has(c.definitionId));
-  const relevant=tracker.onRamp||player.shop.some(c=>FROSTLAMP_CORE_IDS.has(c.definitionId))||core;
+  const bridgeOnBoard=player.board.some(c=>c.health>0&&c.definitionId===FROSTLAMP_V176_ACCOUNTANT_ID);
+  const relevant=tracker.bridge
+    ?core||bridgeOnBoard||player.board.filter(c=>c.health>0&&isFrostlampTypeless(c)).length>=3||
+      player.shop.some(c=>FROSTLAMP_CORE_IDS.has(c.definitionId)||c.definitionId===FROSTLAMP_V176_ACCOUNTANT_ID)
+    :tracker.onRamp||player.shop.some(c=>FROSTLAMP_CORE_IDS.has(c.definitionId))||core;
   if(!relevant)return;
   const profile=getAiStrategyProfile(player.id);
   const finite=(v:number)=>Number.isFinite(v)?v:null;
@@ -29238,6 +29246,7 @@ function observeNeutralDraftDecision(state:GameState,player:PlayerState,actions:
     const protectedOffer=offer.instanceId===protectedShopId,copies=tripleProgressForCandidate(player,offer);
     const magnetic=player.board.some(target=>canMagnetize(offer,target));
     let replacement:AiNeutralDraftOffer["replacement"]=null,rankScore:number|null=null;
+    const bridgeAlternatives:NonNullable<AiNeutralDraftOffer["bridgeAlternatives"]>=[];
     let safe:boolean|null=null,rawDamage:number|null=null;
     if(canBuy&&!protectedOffer){
       safe=canAiSafelyPlayMinion(state,player,offer);
@@ -29245,11 +29254,11 @@ function observeNeutralDraftDecision(state:GameState,player:PlayerState,actions:
       if(player.board.length===MAX_BOARD_SIZE&&copies<2&&!magnetic){
         const acquiredStats=flowStats(aiAcquisitionView(player,offer));
         for(const option of aiReplacementOptions(player,offer)){
-          if(!replacement||option.gain>replacement.gain){
-            const sold=player.board[option.boardIndex];
-            replacement={soldId:sold.instanceId,gain:option.gain,growthLoss:option.growthLoss,
-              statsDelta:acquiredStats-flowStats(sold),certified:option.gain>=profile.replacementMargin};
-          }
+          const sold=player.board[option.boardIndex];
+          const candidate={soldId:sold.instanceId,gain:option.gain,growthLoss:option.growthLoss,
+            statsDelta:acquiredStats-flowStats(sold),certified:option.gain>=profile.replacementMargin};
+          if(!replacement||option.gain>replacement.gain)replacement=candidate;
+          if(tracker.bridge&&(core||bridgeOnBoard))bridgeAlternatives.push({...candidate,refund:getMinionSellValue(state,player.id,sold)});
         }
         if(replacement?.certified&&aiDreamCanDeploy(player,offer))rankScore=finite(replacement.gain+cheapGoldPurchaseValue(player,quote));
       }else rankScore=finite(aiShopMinionScore(player,offer)+cheapGoldPurchaseValue(player,quote));
@@ -29257,7 +29266,8 @@ function observeNeutralDraftDecision(state:GameState,player:PlayerState,actions:
     return [{id:offer.instanceId,definitionId:offer.definitionId,neutral:isFrostlampTypeless(offer),golden:offer.golden,
       cost:quote?.cost??null,currency:quote?.currency??null,affordable:quote?.affordable===true,canBuy,safe,
       rawDamage,copies,magnetic,protected:protectedOffer,rankScore,replacement,
-      ...(tracker.onRamp?{onRamp:{tier:offer.tier,acquiredStats:flowStats(aiAcquisitionView(player,offer)),recurring:flowRecurringSource(offer)}}:{})}];
+      ...(tracker.onRamp?{onRamp:{tier:offer.tier,acquiredStats:flowStats(aiAcquisitionView(player,offer)),recurring:flowRecurringSource(offer)}}:{}),
+      ...(tracker.bridge?{bridgeAlternatives}:{})}];
   });
   if(tracker.onRamp){
     let selected:AiNeutralDraftOffer|undefined;
@@ -46445,13 +46455,17 @@ export function advanceHeadlessGameWithShopFunnelDiagnostics(state:GameState,obs
 
 /** Actual R6+ neutral drafting/settlement (default). Explicit on-ramp audit
  * observes all R4–10 offers. Evidence is detached and production allocates no observer state. */
-export function advanceHeadlessGameWithNeutralDraftDiagnostics(state:GameState,observe:(row:AiNeutralDraftRow)=>void,onRamp=false):GameState {
+export function advanceHeadlessGameWithNeutralDraftDiagnostics(state:GameState,observe:(row:AiNeutralDraftRow)=>void,onRamp=false,
+  observeBridge?:(r:AiAccountantReceipt)=>void):GameState {
   assertHeadlessInvariant(state,"input");const next=cloneState(state);
-  const rows:AiNeutralDraftRow[]=[];
+  const rows:AiNeutralDraftRow[]=[],bridgeRows:AiAccountantReceipt[]=[];
+  const bridge=observeBridge!==undefined;
+  if(bridge)accountantReceipts.set(next,bridgeRows);
+  try{
   if(next.phase==="recruit")endTurn(next,(current,player)=>{
-    if((onRamp?(current.round<4||current.round>10):current.round<6)||player.id==="player-0"){runAiRecruit(current,player);finishPlayerRecruit(current,player);return;}
+    if((bridge?(current.round<6||current.round>14):onRamp?(current.round<4||current.round>10):current.round<6)||player.id==="player-0"){runAiRecruit(current,player);finishPlayerRecruit(current,player);return;}
     const flow:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[]};
-    const tracker:NeutralDraftTracker={player,decisionCount:0,windows:[],payouts:[],onRamp};
+    const tracker:NeutralDraftTracker={player,decisionCount:0,windows:[],payouts:[],onRamp:onRamp||bridge,bridge};
     const before=neutralDraftSnapshot(player);let stop:AiRecruitStopDiagnostic|undefined;
     aiRecruitFlowTrackers.set(current,flow);aiNeutralDraftTrackers.set(current,tracker);
     try{
@@ -46462,11 +46476,16 @@ export function advanceHeadlessGameWithNeutralDraftDiagnostics(state:GameState,o
       rows.push({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,
         before,afterActions,afterEndTurn:neutralDraftSnapshot(player),windows:tracker.windows,payouts:tracker.payouts,
         decisionCount:tracker.decisionCount,purchases:flow.freshPurchases.map(p=>({...p})),
-        sales:flow.sales.map(s=>({...s})),refreshes:flow.refreshes.map(r=>({...r})),stop:{...stop},frozen:player.frozen});
+        sales:flow.sales.map(s=>({...s})),refreshes:flow.refreshes.map(r=>({...r})),stop:{...stop},frozen:player.frozen,
+        ...(bridge?{bridgeSpend:{...flow.gold}}:{})});
     }finally{aiRecruitFlowTrackers.delete(current);aiNeutralDraftTrackers.delete(current);}
   });
   else if(next.phase==="combat")beginNextRecruit(next);
-  assertHeadlessInvariant(next,"output");for(const row of rows)observe(row);return next;
+  assertHeadlessInvariant(next,"output");
+  }finally{if(bridge)accountantReceipts.delete(next);}
+  for(const row of rows)observe(row);
+  if(observeBridge)for(const row of bridgeRows)observeBridge(row);
+  return next;
 }
 
 /** Narrow offline entry point; normal gameplay and other research callers

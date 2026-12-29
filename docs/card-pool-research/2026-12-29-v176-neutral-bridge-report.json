@@ -1,0 +1,232 @@
+{
+  "spec": {
+    "blockStart": 103410001,
+    "blockSize": 2000,
+    "salt": "r202-v176-bridge-retention-native-R6-14-v1",
+    "candidateCount": 2000
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v176",
+    "poolHash": "91063d0ef5f73f116a37205528387ad19ddb8817cd27a8541409ee65e83d6294",
+    "initialHealth": 40
+  },
+  "manifestSha256": "f77075188d170ae25776db3ee6136710a077eac3b3e01ad0972ee7f32b07bf48",
+  "journalSha256": "c234b608f2f8f73120ea3709e6f2ece86672d777c8f3c32207af7ddf631645be",
+  "summary": {
+    "games": 24,
+    "phases": 672,
+    "parentParity": 672,
+    "seatTurns": 1293,
+    "allWindows": 880,
+    "engineAppearances": 20,
+    "bridgeTurns": 86,
+    "accTurns": 77,
+    "coreTurns": 16,
+    "viableTurns": 12,
+    "accThree": 48,
+    "paidRecruitGold": 923,
+    "viableBattles": 12,
+    "win": 9,
+    "tie": 0,
+    "loss": 3,
+    "accPayouts": {
+      "payments": 132,
+      "thresholds": 149,
+      "golden": 1,
+      "printedStats": 1804,
+      "observedStats": 1804,
+      "targets": 921,
+      "eligibleTargets": 398,
+      "ineligibleTargets": 523,
+      "exactTargetDeltas": 921,
+      "otherDifferences": 0
+    },
+    "corePayouts": {
+      "guide": 9,
+      "navigator": 81,
+      "printedStats": 3534,
+      "observedStats": 3534,
+      "targets": 342
+    },
+    "offers": [
+      {
+        "definitionId": "frostlamp-hearth-accountant-v176",
+        "offers": 88,
+        "eligible": 20,
+        "viable": 2,
+        "bought": 12,
+        "onBoard": 13
+      },
+      {
+        "definitionId": "frostlamp-lantern-guide-v174",
+        "offers": 27,
+        "eligible": 3,
+        "viable": 2,
+        "bought": 2,
+        "onBoard": 2
+      },
+      {
+        "definitionId": "frostlamp-night-navigator-v174",
+        "offers": 15,
+        "eligible": 3,
+        "viable": 0,
+        "bought": 4,
+        "onBoard": 3
+      }
+    ],
+    "cohort": {
+      "total": 9,
+      "nextObservable": 9,
+      "nextRetained": 9,
+      "nextThree": 9,
+      "r14Observable": 5,
+      "r14Retained": 5,
+      "converted": 3,
+      "rows": [
+        {
+          "seed": 103410589,
+          "seat": "player-1",
+          "round": 9,
+          "id": "minion-825",
+          "nextObservable": true,
+          "nextRetained": true,
+          "nextThree": true,
+          "throughR14Observable": true,
+          "throughR14Retained": true,
+          "converted": true
+        },
+        {
+          "seed": 103411066,
+          "seat": "player-3",
+          "round": 8,
+          "id": "minion-537",
+          "nextObservable": true,
+          "nextRetained": true,
+          "nextThree": true,
+          "throughR14Observable": false,
+          "throughR14Retained": false,
+          "converted": false
+        },
+        {
+          "seed": 103410223,
+          "seat": "player-3",
+          "round": 8,
+          "id": "minion-555",
+          "nextObservable": true,
+          "nextRetained": true,
+          "nextThree": true,
+          "throughR14Observable": false,
+          "throughR14Retained": false,
+          "converted": false
+        },
+        {
+          "seed": 103411942,
+          "seat": "player-2",
+          "round": 8,
+          "id": "minion-493",
+          "nextObservable": true,
+          "nextRetained": true,
+          "nextThree": true,
+          "throughR14Observable": true,
+          "throughR14Retained": true,
+          "converted": true
+        },
+        {
+          "seed": 103410069,
+          "seat": "player-2",
+          "round": 8,
+          "id": "minion-469",
+          "nextObservable": true,
+          "nextRetained": true,
+          "nextThree": true,
+          "throughR14Observable": false,
+          "throughR14Retained": false,
+          "converted": false
+        },
+        {
+          "seed": 103411584,
+          "seat": "player-1",
+          "round": 9,
+          "id": "minion-449",
+          "nextObservable": true,
+          "nextRetained": true,
+          "nextThree": true,
+          "throughR14Observable": true,
+          "throughR14Retained": true,
+          "converted": true
+        },
+        {
+          "seed": 103411464,
+          "seat": "player-5",
+          "round": 7,
+          "id": "minion-481",
+          "nextObservable": true,
+          "nextRetained": true,
+          "nextThree": true,
+          "throughR14Observable": false,
+          "throughR14Retained": false,
+          "converted": false
+        },
+        {
+          "seed": 103410184,
+          "seat": "player-5",
+          "round": 6,
+          "id": "minion-415",
+          "nextObservable": true,
+          "nextRetained": true,
+          "nextThree": true,
+          "throughR14Observable": true,
+          "throughR14Retained": true,
+          "converted": false
+        },
+        {
+          "seed": 103411808,
+          "seat": "player-1",
+          "round": 11,
+          "id": "minion-417",
+          "nextObservable": true,
+          "nextRetained": true,
+          "nextThree": true,
+          "throughR14Observable": true,
+          "throughR14Retained": true,
+          "converted": false
+        }
+      ]
+    },
+    "sales": [
+      {
+        "seed": 103411523,
+        "seat": "player-1",
+        "round": 14,
+        "id": "minion-1605",
+        "definitionId": "frostlamp-night-navigator-v174",
+        "startNeutral": 6,
+        "endNeutral": 6,
+        "paidSameRound": false,
+        "coreEnd": true,
+        "settledShopPair": false
+      },
+      {
+        "seed": 103410454,
+        "seat": "player-3",
+        "round": 11,
+        "id": "minion-555",
+        "definitionId": "frostlamp-hearth-accountant-v176",
+        "startNeutral": 2,
+        "endNeutral": 1,
+        "paidSameRound": true,
+        "coreEnd": false,
+        "settledShopPair": true
+      }
+    ],
+    "screen": {
+      "cases": [],
+      "independentGames": 0,
+      "profiles": [],
+      "gate": false
+    },
+    "promotion": false
+  }
+}
