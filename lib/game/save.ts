@@ -1,3 +1,4 @@
+import {hasV184Rules,S15_KRAGG_POWER_ID} from "./s15-rotation-v184.ts";
 import {hasV183Rules,S15_RENO_POWER_ID} from "./s15-rotation-v183.ts";
 import {hasV182Rules,isV182HeroLobbyAvailable} from "./s15-rotation-v182.ts";
 import {S15_SCARLET_SURVIVOR_ID,hasV177Rules} from "./s15-rotation-v177.ts";
@@ -512,6 +513,13 @@ function repairHeroPowerCounters(
   for (const player of value.players) {
     if (!isRecord(player)) {
       return false;
+    }
+    if(hasV184Rules(value.contentVersion)&&player.heroPowerId===S15_KRAGG_POWER_ID){
+      const counters=player.heroPowerCounters;
+      if(!isRecord(counters)||(counters.kraggUsed!==0&&counters.kraggUsed!==1)||
+        typeof counters.kraggBonus!=="number"||!Number.isSafeInteger(counters.kraggBonus)||counters.kraggBonus<0||
+        typeof value.round!=="number"||counters.kraggBonus>value.round-1||
+        (player.alive===true&&counters.kraggUsed===0&&counters.kraggBonus!==value.round-1))return false;
     }
     if (hasV183Rules(value.contentVersion) && player.heroPowerId===S15_RENO_POWER_ID &&
       (!isRecord(player.heroPowerCounters) || (player.heroPowerCounters.renoUsed!==0 && player.heroPowerCounters.renoUsed!==1))) return false;

@@ -5213,6 +5213,8 @@ export default function GameClient() {
     heroPowerCanBeManuallyActivated(humanHeroPower.id, game.contentVersion);
   const humanHeroPowerUsedThisTurn =
     humanHeroPowerActive && !heroPowerHasAvailableUse(game, human.id);
+  const humanHeroPowerOncePerGame = humanHeroPower?.effect === "oncePerGameGolden" ||
+    humanHeroPower?.effect === "goldPerTurnOnce";
   const systemEvent = game.systemEventId
     ? getSystemEventDefinition(game.systemEventId,game.contentVersion)
     : null;
@@ -5603,7 +5605,7 @@ export default function GameClient() {
   // description in the accessible name; never derive a second rules counter.
   const humanHeroPowerCompactProgress =
     humanHeroPowerUsedThisTurn
-      ? humanHeroPower?.effect === "oncePerGameGolden" ? "本局已使用" : "本轮已使用"
+      ? humanHeroPowerOncePerGame ? "本局已使用" : "本轮已使用"
       : humanHeroPowerProgress ??
         (humanHeroPowerActive
           ? humanHeroPowerCanActivate
@@ -9174,7 +9176,7 @@ export default function GameClient() {
             data-testid="human-hero-power"
             title={
               humanHeroPowerUsedThisTurn
-                ? humanHeroPower?.effect === "oncePerGameGolden" ? "本局已使用英雄技能" : "本轮已使用英雄技能"
+                ? humanHeroPowerOncePerGame ? "本局已使用英雄技能" : "本轮已使用英雄技能"
                 : humanHeroPowerActive
                   ? "英雄技能无法使用（战斗阶段或锁定中）"
                   : humanHeroPowerStatus ?? "尚未获得英雄技能"

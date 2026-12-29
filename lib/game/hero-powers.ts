@@ -1,3 +1,4 @@
+import {hasV184Rules,S15_KRAGG_HERO_ID,S15_KRAGG_POWER_ID,S15_KRAGG_DESCRIPTION,S15_KRAGG_ARMOR} from "./s15-rotation-v184.ts";
 // Hero and Hero Power registry for local Battlegrounds lobby.
 // Total: 120 heroes, 120 hero powers
 // Based on HearthstoneJSON build 247416 (patch 36.0.3)
@@ -2037,6 +2038,7 @@ validateHeroRegistry();
 export function getHeroPowerDefinition(definitionId: string, rosterVersion?: unknown): HeroPowerDefinition {
   const def = HERO_POWER_BY_ID.get(definitionId);
   if (!def) throw new Error(`Unknown hero power definition: ${definitionId}`);
+  if (hasV184Rules(rosterVersion) && definitionId === S15_KRAGG_POWER_ID) return {...def, activation:"active", description:S15_KRAGG_DESCRIPTION};
   if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_POWER_ID) return {...def, activation:"active", description:S15_RENO_DESCRIPTION};
   return def;
 }
@@ -2046,6 +2048,7 @@ export function heroPowerCanBeManuallyActivated(definitionId: string, rosterVers
 }
 
 export function heroPowerIsPlayable(definitionId: string, rosterVersion?: unknown): boolean {
+  if (hasV184Rules(rosterVersion) && definitionId === S15_KRAGG_POWER_ID) return true;
   if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_POWER_ID) return true;
   return !UNSUPPORTED_HERO_POWER_EFFECTS.has(
     getHeroPowerDefinition(definitionId).effect,
@@ -2059,6 +2062,7 @@ export function isHeroPowerDefinitionId(definitionId: string): boolean {
 export function getHeroDefinition(definitionId: string, rosterVersion?: unknown): HeroDefinition {
   const def = HERO_BY_ID.get(definitionId);
   if (!def) throw new Error(`Unknown hero definition: ${definitionId}`);
+  if (hasV184Rules(rosterVersion) && definitionId === S15_KRAGG_HERO_ID) return {...def, armor:S15_KRAGG_ARMOR};
   if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_HERO_ID) return {...def, armor:S15_RENO_ARMOR};
   return def;
 }
@@ -2254,7 +2258,7 @@ export function getHeroPowerProgressText(
     }
     case "goldPerTurnOnce": {
       if (safeCounter(counters, HERO_POWER_COUNTER_KEYS.kraggUsed)) {
-        return "已使用";
+        return hasV184Rules(rosterVersion) ? "本局已使用" : "已使用";
       }
       const bonus = Math.max(0, safeCounter(counters, HERO_POWER_COUNTER_KEYS.kraggBonus));
       return `可获得${bonus + 2}枚铸币`;

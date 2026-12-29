@@ -1,0 +1,76 @@
+{
+  "spec": {
+    "blockStart": 103500001,
+    "blockSize": 2000,
+    "salt": "r212-v184-kragg-v1",
+    "candidateCount": 2000
+  },
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v183",
+    "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+    "initialHealth": 40
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v184",
+    "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+    "initialHealth": 40
+  },
+  "manifestSha256": "8215368661de998e4abcf61144a4297e9b5fc4f0aad7a3eaf45c8b8b72637f21",
+  "rawSha256": "50fd2cead3b879d52fb7aa08f8b2f37a1555f74b849d352f4f738014eefdc260",
+  "summary": {
+    "newGames": 20,
+    "oldGames": 4,
+    "newPhases": 722,
+    "oldPhases": 138,
+    "newSaveChecks": 722,
+    "oldSaveChecks": 138,
+    "kraggGames": 17,
+    "actualUses": 17,
+    "actualUsesBySeat": {
+      "player-5": 3,
+      "player-2": 2,
+      "player-4": 2,
+      "player-7": 2,
+      "player-3": 2,
+      "player-6": 2,
+      "player-1": 2,
+      "player-0": 2
+    },
+    "kraggGamesBySeat": {
+      "player-5": 3,
+      "player-2": 2,
+      "player-4": 2,
+      "player-7": 2,
+      "player-3": 2,
+      "player-6": 2,
+      "player-1": 2,
+      "player-0": 2
+    },
+    "unspent": 0,
+    "earliestActivation": 6,
+    "latestActivation": 7,
+    "rounds": {
+      "6": 3,
+      "7": 14
+    },
+    "reason": {
+      "upgrade-window": 3,
+      "deadline": 14
+    },
+    "totalPrintedGold": 133,
+    "totalActualGold": 133,
+    "overTen": 15,
+    "withExtraTrigger": 0,
+    "withLabelGold": 0,
+    "nativeSpend": 17,
+    "nativeUpgrade": 9,
+    "spendAtLeastBaseGrant": 17,
+    "powerSwitches": 3,
+    "unusedAliveRounds": 198,
+    "promotion": false
+  }
+}

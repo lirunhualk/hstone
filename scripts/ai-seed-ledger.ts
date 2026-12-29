@@ -3530,6 +3530,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103495000,
       retirementReason: "predeclared-independent-seven-seat-native-reno-choice-observation-no-candidate-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v184-103500001-kragg-hero-power",
+      disposition: "consumed",
+      startSeed: 103500001,
+      endSeed: 103502000,
+      retirementReason: "predeclared-independent-native-kragg-gold-receipts-new-legacy",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

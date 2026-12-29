@@ -1,0 +1,105 @@
+{
+  "origin": "http://localhost:3000/",
+  "controlledInitializationSeed": 388868981,
+  "results": [
+    {
+      "viewport": {
+        "width": 1368,
+        "height": 900
+      },
+      "newVersion": "battlegrounds-36.0.3-247416-s15-mix-v184",
+      "actualChoice": true,
+      "early": {
+        "gain": 2,
+        "gold": 5,
+        "maxGold": 10,
+        "goldSpent": 0,
+        "used": 1,
+        "visible": true,
+        "targetless": true,
+        "restored": true,
+        "touch": false
+      },
+      "bank": {
+        "gain": 13,
+        "gold": 21,
+        "maxGold": 10,
+        "goldSpent": 0,
+        "used": 1,
+        "visible": true,
+        "targetless": true,
+        "restored": true,
+        "touch": false
+      },
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v183",
+      "oldOfferPreserved": true,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "newVersion": "battlegrounds-36.0.3-247416-s15-mix-v184",
+      "actualChoice": true,
+      "early": {
+        "gain": 2,
+        "gold": 5,
+        "maxGold": 10,
+        "goldSpent": 0,
+        "used": 1,
+        "visible": true,
+        "targetless": true,
+        "restored": true,
+        "touch": false
+      },
+      "bank": {
+        "gain": 13,
+        "gold": 21,
+        "maxGold": 10,
+        "goldSpent": 0,
+        "used": 1,
+        "visible": true,
+        "targetless": true,
+        "restored": true,
+        "touch": false
+      },
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v183",
+      "oldOfferPreserved": true,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "newVersion": "battlegrounds-36.0.3-247416-s15-mix-v184",
+      "actualChoice": true,
+      "early": {
+        "gain": 2,
+        "gold": 5,
+        "maxGold": 10,
+        "goldSpent": 0,
+        "used": 1,
+        "visible": true,
+        "targetless": true,
+        "restored": true,
+        "touch": true
+      },
+      "bank": {
+        "gain": 13,
+        "gold": 21,
+        "maxGold": 10,
+        "goldSpent": 0,
+        "used": 1,
+        "visible": true,
+        "targetless": true,
+        "restored": true,
+        "touch": true
+      },
+      "oldVersion": "battlegrounds-36.0.3-247416-s15-mix-v183",
+      "oldOfferPreserved": true,
+      "errors": []
+    }
+  ]
+}

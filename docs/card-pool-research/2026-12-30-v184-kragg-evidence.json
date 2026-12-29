@@ -1,0 +1,72 @@
+{
+  "officialSources": [
+    "https://hearthstone.blizzard.com/en-us/news/24232759/33-6-patch-notes",
+    "https://hearthstone.blizzard.com/en-us/news/23831411/24-2-patch-notes"
+  ],
+  "build": 260747,
+  "rule": "zero-cost once per game, 2 Gold on turn 1 increasing by 1 each turn; bank and current gold may exceed 10; current base hero armor 14",
+  "prints": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "armor": 14,
+          "artist": "Alex Horley Orlandelli",
+          "battlegroundsBuddyDbfId": 77833,
+          "battlegroundsHero": true,
+          "cardClass": "NEUTRAL",
+          "dbfId": 62268,
+          "health": 30,
+          "heroPowerDbfId": 62269,
+          "id": "TB_BaconShop_HERO_68",
+          "name": "Skycap'n Kragg",
+          "rarity": "FREE",
+          "set": "BATTLEGROUNDS",
+          "type": "HERO"
+        },
+        {
+          "cardClass": "NEUTRAL",
+          "cost": 0,
+          "dbfId": 62269,
+          "id": "TB_BaconShop_HP_076",
+          "name": "Piggy Bank",
+          "set": "BATTLEGROUNDS",
+          "text": "[x]Gain 2 Gold.\nIncreases by 1 each turn.\n<i>(Once per game.)</i>",
+          "type": "HERO_POWER"
+        }
+      ]
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "armor": 14,
+          "artist": "Alex Horley Orlandelli",
+          "battlegroundsBuddyDbfId": 77833,
+          "battlegroundsHero": true,
+          "cardClass": "NEUTRAL",
+          "dbfId": 62268,
+          "health": 30,
+          "heroPowerDbfId": 62269,
+          "id": "TB_BaconShop_HERO_68",
+          "name": "天空上尉库拉格",
+          "rarity": "FREE",
+          "set": "BATTLEGROUNDS",
+          "type": "HERO"
+        },
+        {
+          "cardClass": "NEUTRAL",
+          "cost": 0,
+          "dbfId": 62269,
+          "id": "TB_BaconShop_HP_076",
+          "name": "招财小猪",
+          "set": "BATTLEGROUNDS",
+          "text": "获得2枚铸币。每回合都会提高1枚。<i>（每局对战限一次。）</i>",
+          "type": "HERO_POWER"
+        }
+      ]
+    }
+  }
+}

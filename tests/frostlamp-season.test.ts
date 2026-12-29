@@ -1,4 +1,4 @@
-import {S15_V183_ROSTER_VERSION} from "../lib/game/s15-rotation-v183.ts";
+import {S15_V184_ROSTER_VERSION} from "../lib/game/s15-rotation-v184.ts";
 import {S15_V181_ROSTER_VERSION,S15_V181_RETIRED_MINION_IDS,isV181RetiredMinion,S15_V181_RETIRED_TRINKET_CARD_ID,isV181TrinketAvailable} from "../lib/game/s15-rotation-v181.ts";
 import {S15_V180_ROSTER_VERSION,S15_V180_GEM_CONFISCATION_ID,S15_V180_GEM_CONFISCATION_OLD_ID} from "../lib/game/s15-rotation-v180.ts";
 import {S15_SCARLET_SURVIVOR_ID} from "../lib/game/s15-rotation-v177.ts";
@@ -667,7 +667,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V183_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V184_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {

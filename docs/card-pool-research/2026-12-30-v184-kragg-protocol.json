@@ -1,0 +1,24 @@
+{
+  "parent": "943e3a38e80dcfd8b32db62fd02465017b9f3142",
+  "poolHash": "5200fba6b182316e03e39b4f9a5d8a30a0376300b0c4b671ad563614eb60d96a",
+  "manifestSha256": "8215368661de998e4abcf61144a4297e9b5fc4f0aad7a3eaf45c8b8b72637f21",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "01ed29c52a0db692f5634b4754b7e43d36ce36c57bba556b600fcae02b9653b8",
+    "lib/game/hero-powers.ts": "ec68dba1f3219aeda373a46258fb0b7216d512f94659e156ea19eb91ed7049fb",
+    "lib/game/content.ts": "5ecb7aa51d292e7efceb725c029b2cd8036938d6cb95d27753c979f52aaf3efb",
+    "lib/game/save.ts": "947bb38bd124f1bbd31d1d7897d57460822e7f4364ed6e652335ea232b484ad3",
+    "lib/game/s15-rotation-v183.ts": "550cf0a19e3e3f38f1f8cb5c690945b79fd70a9342905e3b8beb717dd288ab2f",
+    "lib/game/s15-rotation-v184.ts": "280e557ba14cf4498eec8919e6c119dfab83c975be3f1c03f40f589c49dd0678",
+    "scripts/ai-seed-ledger.ts": "13261154352d31060bc972f72b6f27cd977ef586025a770296cb2bd9625f22d8",
+    "scripts/smoke-s15-v184-kragg.ts": "2b23d8fc8d6a723e50420ce11cdbbd19654a35a37c1be7d53e99cabfa3c26274"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "23b30b0738e7108d619a95c0f9238fbee4a0f96bb62536c5657c524a8dd43193",
+    "lib/game/hero-powers.ts": "ce2a8609de05293cafa7c3b36b36620c0c53efd5f096547fd200f64e3e83ae90",
+    "lib/game/content.ts": "5a6d02b0b54a34443f35a0b7a118c4db78c622128f9dacb0649123107356da00",
+    "lib/game/save.ts": "aa20f392b832487da34258e8c668f24b053fac93529115c3841f264f3b07dca8",
+    "lib/game/s15-rotation-v183.ts": "97f4f648c4ec765c48a665666f38304c630b5bf88cfe2d50135dda16b3e4eee6",
+    "scripts/ai-seed-ledger.ts": "13261154352d31060bc972f72b6f27cd977ef586025a770296cb2bd9625f22d8"
+  },
+  "purpose": "20 new/4 legacy complete natural native hero rule smoke; two each of seven AI seats and simulated anchor, four unconditional; actual activation gain, legal opening reason, actual later recruit spend/tier, save every phase and exact parent legacy parity. No formal AI strength claim. No outcome selection; reserve full seed envelope."
+}

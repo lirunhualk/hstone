@@ -1,3 +1,4 @@
+import {hasV184Rules,S15_KRAGG_POWER_ID} from "./s15-rotation-v184.ts";
 import {hasV183Rules,S15_RENO_POWER_ID} from "./s15-rotation-v183.ts";
 import {isV182HeroLobbyAvailable} from "./s15-rotation-v182.ts";
 import {hasV180Rules,S15_V180_GEM_CONFISCATION_ID,isV180GemConfiscationPrint} from "./s15-rotation-v180.ts";
@@ -28308,7 +28309,8 @@ function tryActivateAiHeroPower(
   if (
     definition.effect === "getBloodGemsPerTurn" ||
     definition.effect === "refreshToTavernSpells" ||
-    definition.effect === "oncePerGameGolden"
+    definition.effect === "oncePerGameGolden" ||
+    definition.effect === "goldPerTurnOnce"
   ) {
     return null;
   }
@@ -29557,6 +29559,36 @@ function findAiMarginalReplacement(state:GameState,player:PlayerState,
   return best;
 }
 
+export interface AiKraggGoldReceipt {
+  readonly playerId:PlayerId;readonly round:number;readonly tier:number;readonly reason:"urgent"|"deadline"|"upgrade-window";
+  readonly health:number;readonly armor:number;readonly goldBefore:number;readonly goldAfter:number;readonly maxGold:number;
+  readonly bonus:number;readonly printedGain:number;readonly multiplier:number;readonly labelGold:number;readonly goldSpentDelta:number;readonly uses:number;
+  readonly upgradeCost:number;
+}
+const kraggGoldObservers=new WeakMap<GameState,(row:AiKraggGoldReceipt)=>void>();
+
+/** Hero-specific one-shot economy. Cash in before any purchases, using only
+ * own public turn, health, board, current gold and actual upgrade cost. */
+function activateAiKraggOpening(state:GameState, player:PlayerState):boolean {
+  if(!hasV184Rules(state.contentVersion)||player.heroPowerId!==S15_KRAGG_POWER_ID||heroPowerCounter(player,"kraggUsed")!==0)return false;
+  const bonus=heroPowerCounter(player,"kraggBonus"),printedGain=2+bonus;
+  const multiplier=heroPowerTriggerMultiplier(player);
+  const labelGold=playerTrinkets(player).filter(t=>t.cardId===SOUS_CHEF_LABEL_CARD_ID).length;
+  const upgradeCost=getUpgradeCost(state,player.id);
+  const urgent=player.health+player.armor<=15;
+  const upgradeWindow=state.round>=5&&player.tavernTier<getMaximumTavernTier(state)&&player.board.length>=4&&
+    player.health+player.armor>=getAiStrategyProfile(player.id).minimumUpgradeHealth&&
+    upgradeCost>player.gold&&upgradeCost+3<=player.gold+printedGain*multiplier+labelGold;
+  const reason=urgent?"urgent":state.round>=7?"deadline":upgradeWindow?"upgrade-window":null;
+  if(reason===null||!getHeroPowerActivationQuote(state,player.id)?.usable)return false;
+  const before=player.gold,spent=player.goldSpentThisTurn,health=player.health,armor=player.armor,tier=player.tavernTier,maxGold=player.maxGold;
+  if(!activateHeroPower(state,player))return false;
+  kraggGoldObservers.get(state)?.(Object.freeze({playerId:player.id,round:state.round,tier,reason,health,armor,
+    goldBefore:before,goldAfter:player.gold,maxGold,bonus,printedGain,multiplier,labelGold,goldSpentDelta:player.goldSpentThisTurn-spent,
+    uses:heroPowerCounter(player,"kraggUsed"),upgradeCost}));
+  return true;
+}
+
 function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diagnostic: AiRecruitStopDiagnostic) => void, observeSpellcraft?:AiSpellcraftTargetObserver, observeBlessing?:AiBlessingTargetObserver,observeAssembler?:AiAssemblerAttachmentObserver,observeGrowth?:AiOpenSlotGrowthObserver,observeReplacement?:AiGrowthReplacementObserver,observeUpgrade?:AiUpgradePressureObserver,observeConversion?:AiRefreshConversionObserver,observeBundle?:AiVisibleTripleBundleObserver,observeTwoReplacement?:AiTwoReplacementObserver): void {
 
   const profile = getAiStrategyProfile(player.id);
@@ -29638,6 +29670,8 @@ function runAiRecruit(state: GameState, player: PlayerState, observeStop?: (diag
   const snapshotUnbought=(outcome:AiRefreshConversionDiagnostic["outcome"])=>tracked?
     [...tracked].map(([id,pulse])=>describeRefreshConversion(state,player,id,pulse,outcome)):[];
     if (stopForDeath()) return;
+  if(activateAiKraggOpening(state,player))actions++;
+  if (stopForDeath()) return;
   let upgradedThisTurn = false;
   const missionOffer=findAiMissionBeforeHeldBuffs(state,player);
   if(missionOffer>=0){
@@ -45100,9 +45134,12 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
       if (heroPowerCounter(player, "kraggUsed") === 0) {
         const bonus = heroPowerCounter(player, "kraggBonus") + 1;
         setHeroPowerCounter(player, "kraggBonus", bonus);
-        const multiplier = heroPowerTriggerMultiplier(player);
-        player.gold += (2 + bonus) * multiplier;
-        setHeroPowerCounter(player, "kraggUsed", 1);
+        if(!hasV184Rules(state.contentVersion)){
+          // Retain the historical unsupported synthetic behavior for old states.
+          const multiplier = heroPowerTriggerMultiplier(player);
+          player.gold += (2 + bonus) * multiplier;
+          setHeroPowerCounter(player, "kraggUsed", 1);
+        }
       }
     }
     if (playerHasHeroPower(player, "growingTavernSpellBuff")) {
@@ -47687,6 +47724,17 @@ export interface AiHeroPowerStopDiagnostic {
   readonly targetKind: HeroPowerTargetKind | null;
 }
 
+/** Observation only: actual settled AI gold grant at its opening purchase boundary. */
+export function advanceHeadlessGameWithKraggGoldDiagnostics(state:GameState,observe:(row:AiKraggGoldReceipt)=>void):GameState {
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state),rows:AiKraggGoldReceipt[]=[];
+  kraggGoldObservers.set(next,r=>rows.push(r));
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+  finally{kraggGoldObservers.delete(next);}
+  for(const r of rows)observe(r);
+  return next;
+}
+
 /** Native receipt observer only, comparing exact state to the unobserved path. */
 export function advanceHeadlessGameWithRenoGoldenDiagnostics(state:GameState,observe:(row:AiRenoGoldenReceipt)=>void):GameState{
   assertHeadlessInvariant(state,"input");
@@ -48430,6 +48478,7 @@ export function createHeadlessLobbyGame(
 export function heroPowerActiveCost(effect: HeroPowerDefinition["effect"]): number {
   switch (effect) {
     case "oncePerGameGolden": return 0;
+    case "goldPerTurnOnce": return 0;
     case "activeRandomTavernSpell": return 1;
     case "activeRollDiceForGold": return 1;
     case "activeEndOfTurnScalingBuff": return 1;
@@ -48555,6 +48604,7 @@ function activateHeroPowerMutating(
   const effect = definition.effect;
   const baseCost = heroPowerActivationCost(player, effect);
   if (effect === "oncePerGameGolden" && (!hasV183Rules(state.contentVersion) || heroPowerCounter(player,"renoUsed") > 0)) return false;
+  if (effect === "goldPerTurnOnce" && (!hasV184Rules(state.contentVersion) || heroPowerCounter(player,"kraggUsed") !== 0 || targetInstanceId !== undefined)) return false;
 
   if (
     effect === "activeRefreshHigherTier" &&
@@ -48578,6 +48628,11 @@ function activateHeroPowerMutating(
   player.heroPowerActiveThisTurn = true;
 
   switch (effect) {
+    case "goldPerTurnOnce": {
+      player.gold += (2 + heroPowerCounter(player,"kraggBonus")) * heroPowerTriggerMultiplier(player);
+      setHeroPowerCounter(player,"kraggUsed",1);
+      break;
+    }
     case "oncePerGameGolden": {
       const target = player.board.find(m => m.instanceId === targetInstanceId && !m.golden);
       if (!target) return false;
@@ -49336,6 +49391,7 @@ export function heroPowerHasAvailableUse(
 ): boolean {
   const player = findPlayer(state, playerId);
   if (player?.heroPowerId === S15_RENO_POWER_ID && hasV183Rules(state.contentVersion) && heroPowerCounter(player,"renoUsed") > 0) return false;
+  if (player?.heroPowerId === S15_KRAGG_POWER_ID && hasV184Rules(state.contentVersion) && heroPowerCounter(player,"kraggUsed") > 0) return false;
   return !!player && (!player.heroPowerActiveThisTurn || playerTrinkets(player).some(
     (trinket) => trinket.cardId === SOUS_CHEF_LABEL_CARD_ID &&
       player.trinketCounters[trinket.id] !== state.round,
