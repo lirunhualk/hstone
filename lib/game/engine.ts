@@ -6601,6 +6601,39 @@ export interface AiBonusKeywordGainReceipt {
   /** Present only for receipts buffered until a hero-power transaction commits. */
   transaction?:"heroPower";
 }
+/** Offline evidence from actual native combat death waves, never an input to AI. */
+export type NativeCombatDeathReceipt = Readonly<{
+  eventIndex: number;
+  ownerId: PlayerId;
+  instanceId: string;
+  definitionId: string;
+  cardId: string;
+  golden: boolean;
+  tribes: readonly Tribe[];
+  position: number;
+  preRemovalBoardSize: number;
+  survivorGap: number;
+  attackAtRemoval: number;
+  healthAtRemoval: number;
+  maximumHealth: number | null;
+  originalRecruitMinion: boolean;
+  ghost: boolean;
+  adjacentInstanceIds: readonly string[];
+}>;
+export type NativeCombatDeathWave = Readonly<{
+  round: number;
+  pair: readonly [PlayerId, PlayerId];
+  ghostOwnerId: PlayerId | null;
+  depth: number;
+  waveStartEventIndex: number;
+  deaths: readonly NativeCombatDeathReceipt[];
+}>;
+let activeNativeDeathWaveObservation: {
+  state: GameState;
+  humanInput?: GameState;
+  rows: NativeCombatDeathWave[];
+} | null = null;
+
 let activeBonusKeywordObservation:{state:GameState;observe:(row:AiBonusKeywordGainReceipt)=>void;humanInput?:GameState}|null=null;
 
 /** Only the reducer's actual action clone can inherit the human diagnostic
@@ -6611,6 +6644,8 @@ function cloneHumanActionState(state:GameState):GameState {
   if(tracker?.humanInput===state&&tracker.state===state)tracker.state=next;
   const permanent=activePermanentDeathrattleObservation;
   if(permanent?.humanInput===state&&permanent.state===state)permanent.state=next;
+  const deathWave=activeNativeDeathWaveObservation;
+  if(deathWave?.humanInput===state&&deathWave.state===state)deathWave.state=next;
   return next;
 }
 
@@ -42401,7 +42436,32 @@ function resolveCombatDeaths(context: CombatContext): void {
         return;
       }
 
-      for (const death of deaths) {
+      // Snapshot every member before native death events or their deferred
+      // triggers can mutate a surviving neighbor or the maximum-health ledger.
+      const observation = activeNativeDeathWaveObservation?.state === context.state
+        ? activeNativeDeathWaveObservation : null;
+      const waveStartEventIndex = context.events.length;
+      const snapshots = observation ? deaths.map(death => {
+        const {ownerId, minion, index} = death;
+        const sideDeaths = deaths.filter(other => other.ownerId === ownerId);
+        return {
+          ownerId, instanceId: minion.instanceId, definitionId: minion.definitionId,
+          cardId: minion.cardId, golden: minion.golden,
+          tribes: Object.freeze([...minion.tribes]), position: index,
+          preRemovalBoardSize: context.boards[ownerId].length + sideDeaths.length,
+          survivorGap: index - sideDeaths.filter(other => other.index < index).length,
+          attackAtRemoval: minion.attack, healthAtRemoval: minion.health,
+          maximumHealth: context.maximumHealths[ownerId][minion.instanceId] ?? null,
+          originalRecruitMinion: context.originalCombatMinionIds[ownerId].has(minion.instanceId),
+          ghost: ownerId === context.ghostOwnerId,
+          adjacentInstanceIds: Object.freeze([...(death.adjacentInstanceIds ?? [])]),
+        };
+      }) : null;
+      const receipts: NativeCombatDeathReceipt[] = [];
+      for (const [deathIndex, death] of deaths.entries()) {
+        if (snapshots) receipts.push(Object.freeze({
+          ...snapshots[deathIndex], eventIndex: context.events.length,
+        }));
         if (minionHasTribe(death.minion, "mech")) {
           context.deadMechs[death.ownerId].push(
             cloneMinion(death.minion),
@@ -42448,6 +42508,14 @@ function resolveCombatDeaths(context: CombatContext): void {
           }
         }
       }
+      if (observation) observation.rows.push(Object.freeze({
+        round: context.state.round,
+        pair: Object.freeze([...context.playerIds] as [PlayerId, PlayerId]),
+        ghostOwnerId: context.ghostOwnerId ?? null,
+        depth: context.deathResolutionDepth,
+        waveStartEventIndex,
+        deaths: Object.freeze(receipts),
+      }));
       for (const death of deaths) {
         removeCombatAuraSource(context, death);
       }
@@ -45522,6 +45590,24 @@ export function advanceHeadlessGame(state: GameState): GameState {
   const next = cloneState(state);
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
+  return next;
+}
+/** Real headless phase, detached receipts delivered only after the invariant. */
+export function advanceHeadlessGameWithNativeDeathWaveDiagnostics(
+  state: GameState, observe: (wave: NativeCombatDeathWave) => void,
+): GameState {
+  assertHeadlessInvariant(state, "input");
+  if (activeNativeDeathWaveObservation) throw Error("native death-wave observation cannot nest");
+  const next = cloneState(state);
+  const rows: NativeCombatDeathWave[] = [];
+  activeNativeDeathWaveObservation = {state: next, rows};
+  try {
+    advanceMutableHeadlessGame(next);
+    assertHeadlessInvariant(next, "output");
+  } finally {
+    activeNativeDeathWaveObservation = null;
+  }
+  for (const row of rows) observe(row);
   return next;
 }
 export function advanceHeadlessGameWithWinnersBreadDiagnostics(state:GameState,observe:(r:AiWinnersBreadReceipt)=>void):GameState{
@@ -49040,6 +49126,23 @@ export function gameTransition(
     trace,
     accepted: acceptance.accepted,
   };
+}
+
+/** Actual human reducer with detached native death-wave receipts. */
+export function gameTransitionWithNativeDeathWaveDiagnostics(
+  state: GameState, action: GameAction, observe: (wave: NativeCombatDeathWave) => void,
+): GameTransition {
+  if (activeNativeDeathWaveObservation) throw Error("native death-wave observation cannot nest");
+  const rows: NativeCombatDeathWave[] = [];
+  activeNativeDeathWaveObservation = {state, humanInput: state, rows};
+  let result: GameTransition;
+  try {
+    result = gameTransition(state, action);
+  } finally {
+    activeNativeDeathWaveObservation = null;
+  }
+  if (result.accepted) for (const row of rows) observe(row);
+  return result;
 }
 
 /** Same actual human reducer and trace, with detached permanent Deathrattle evidence. */

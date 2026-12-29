@@ -3362,6 +3362,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103303008,
       retirementReason: "frozen-v172-parent-parity-for-v173-protocol",
     }),
+    Object.freeze({
+      id: "frostlamp-v173-103310001-native-death-wave-interrupted",
+      disposition: "consumed",
+      startSeed: 103310001,
+      endSeed: 103312000,
+      retirementReason: "interrupted-native-death-wave-audit-raw-workspace-lost-no-reuse",
+    }),
+    Object.freeze({
+      id: "frostlamp-v173-103320001-native-death-wave-recovery",
+      disposition: "consumed",
+      startSeed: 103320001,
+      endSeed: 103320008,
+      retirementReason: "fresh-native-death-wave-recovery-parity-smoke",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

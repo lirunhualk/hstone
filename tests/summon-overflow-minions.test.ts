@@ -8,6 +8,8 @@ import {
   createGame,
   gameTransition,
   gameTransitionWithBonusKeywordGainDiagnostics,
+  gameTransitionWithNativeDeathWaveDiagnostics,
+  type NativeCombatDeathWave,
   gameReducer,
   type BoardMinionInstance,
   type GameState,
@@ -1002,4 +1004,59 @@ test("stage4 ghost Crasher threshold gain has no permanent writeback or duplicat
   assert.equal(gains.length,1);
   assert.deepEqual([gains[0].sourceId,gains[0].retentionMultiplier,gains[0].originalRecipient,gains[0].ghost],[watcher.instanceId,0,true,true]);
   assert.deepEqual(observed.state.players[3].board,before);
+});
+
+
+test("native death waves preserve simultaneous positions, actual event indices and Reborn identity", () => {
+  const state = createGame(0xfa96);
+  state.lobbySystemsEnabled = false;
+  state.systemEventId = null;
+  const player = humanPlayer(state);
+  player.board = [
+    minion("tabbycat-token", "wave-0", {attack:0, health:1000}),
+    minion("tabbycat-token", "wave-1", {attack:0, health:3, reborn:true}),
+    minion("tabbycat-token", "wave-2", {attack:0, health:4, taunt:true}),
+    minion("tabbycat-token", "wave-3", {attack:0, health:5}),
+  ];
+  prepareDuel(state, [minion("tabbycat-token", "wave-enemy", {
+    attack:100, health:1000, cleave:true,
+  })]);
+  for (const p of state.players) { p.heroPowerId=null; p.trinketIds=[]; }
+  const rows: NativeCombatDeathWave[] = [];
+  const observed = gameTransitionWithNativeDeathWaveDiagnostics(state, {type:"END_TURN"}, row => rows.push(row));
+  assert.deepEqual(observed, gameTransition(state, {type:"END_TURN"}));
+  assert.ok(observed.accepted);
+  const battle = observed.state.lastBattle;
+  assert.ok(battle);
+  const wave = rows.find(r => r.deaths.some(d => d.instanceId === "wave-2"));
+  assert.ok(wave);
+  assert.deepEqual(wave.deaths.map(d => [d.instanceId,d.position,d.preRemovalBoardSize,d.survivorGap,d.maximumHealth]),
+    [["wave-1",1,4,1,3],["wave-2",2,4,1,4],["wave-3",3,4,1,5]]);
+  const receipts = rows.flatMap(r => r.deaths).sort((a,b)=>a.eventIndex-b.eventIndex);
+  assert.deepEqual(receipts.map(r => [r.eventIndex,r.ownerId,r.instanceId,r.cardId]), battle.events.filter(e=>e.type==="death")
+    .map(e => [e.index,e.actorPlayerId,e.actorInstanceId,e.minion?.cardId]));
+  const reborn = receipts.find(r => !r.originalRecruitMinion && r.ownerId === player.id);
+  assert.ok(reborn);
+  assert.equal(reborn.maximumHealth,1);
+  assert.equal(reborn.cardId,wave.deaths[0].cardId);
+  assert.notEqual(reborn.instanceId,wave.deaths[0].instanceId);
+  assert.ok(Object.isFrozen(wave) && Object.isFrozen(wave.deaths) && Object.isFrozen(wave.deaths[0].tribes));
+});
+
+test("native death diagnostics do not leak rejected actions or callback failures into live reduction", () => {
+  const state = createGame(0xfa97);
+  state.lobbySystemsEnabled=false; state.systemEventId=null;
+  const player = humanPlayer(state);
+  player.board = [minion("tabbycat-token","failure-check",{attack:0,health:1})];
+  prepareDuel(state,[minion("tabbycat-token","failure-enemy",{attack:10,health:10})]);
+  for (const p of state.players) { p.heroPowerId=null; p.trinketIds=[]; }
+  const reject = gameTransitionWithNativeDeathWaveDiagnostics(state,{type:"SELL_MINION",boardIndex:99},
+    () => assert.fail("rejected action emitted a death"));
+  assert.equal(reject.accepted,false);
+  assert.throws(() => gameTransitionWithNativeDeathWaveDiagnostics(state,{type:"END_TURN"},
+    () => { throw Error("observer failure"); }),/observer failure/);
+  const rows: NativeCombatDeathWave[]=[];
+  assert.deepEqual(gameTransitionWithNativeDeathWaveDiagnostics(state,{type:"END_TURN"},r=>rows.push(r)),
+    gameTransition(state,{type:"END_TURN"}));
+  assert.ok(rows.length>0);
 });
