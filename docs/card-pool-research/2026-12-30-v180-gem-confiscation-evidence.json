@@ -1,0 +1,43 @@
+{
+  "source": {
+    "enUS": {
+      "build": 260747,
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "card": {
+        "id": "BG28_698",
+        "dbfId": 110642,
+        "name": "Gem Confiscation",
+        "techLevel": 4,
+        "cost": 1,
+        "battlegroundsAssociatedRaces": [
+          "QUILBOAR"
+        ],
+        "isBattlegroundsPoolSpell": true,
+        "text": "[x]This plays 3 <b>Blood\nGems</b> on a minion.\nIt steals all <b>Blood Gems</b>\nfrom its neighbors."
+      }
+    },
+    "zhCN": {
+      "build": 260747,
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "card": {
+        "id": "BG28_698",
+        "dbfId": 110642,
+        "name": "查抄宝石",
+        "techLevel": 4,
+        "cost": 1,
+        "battlegroundsAssociatedRaces": [
+          "QUILBOAR"
+        ],
+        "isBattlegroundsPoolSpell": true,
+        "text": "本牌对一个随从使用3张<b>鲜血宝石</b>，并使其偷取相邻随从的所有<b>鲜血宝石</b>。"
+      }
+    }
+  },
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24303864/3663-patch-notes",
+  "officialCard": "https://hearthstone.blizzard.com/en-us/battlegrounds/110642-gem-confiscation/",
+  "historicalRoster": "v179",
+  "newRoster": "v180",
+  "notes": "Official patch explicitly changes two Blood Gems to three; all other transfer rules retained."
+}

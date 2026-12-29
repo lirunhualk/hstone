@@ -1,3 +1,4 @@
+import {hasV180Rules,S15_V180_GEM_CONFISCATION_ID,isV180GemConfiscationPrint} from "./s15-rotation-v180.ts";
 import {hasV179Rules,S15_V179_EASTERLY_WINDS_ID,S15_V179_WAVE_OF_GOLD_ID,isV179UpdatedSpell} from "./s15-rotation-v179.ts";
 import {S15_SCARLET_SURVIVOR_ID,hasV177Rules} from "./s15-rotation-v177.ts";
 import {hasV175Rules,VAULT_SYSTEM_EVENT_ID,VAULT_PENDING_ROUND_COUNTER} from "./s15-rotation-v175.ts";
@@ -15382,6 +15383,7 @@ function buyTavernSpell(
     }
   }
   if(paidMinionResource)minionTracker?.paidSpells.set(spell.instanceId,paidMinionResource);
+  if(isV180GemConfiscationPrint(spell.definitionId))aiGemConfiscationObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,definitionId:spell.definitionId,spellId:spell.instanceId,currency,cost});
   if(isV179UpdatedSpell(spell.definitionId))aiV179SpellObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,definitionId:spell.definitionId,spellId:spell.instanceId,currency,cost});
   if(spell.definitionId===S15_WINNERS_BREAD_ID)aiWinnersBreadObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,spellId:spell.instanceId,currency,cost});
   if(observed)tracker?.purchases.set(spell.instanceId,observed);
@@ -19767,6 +19769,13 @@ export type AiV179SpellReceipt=
   |{kind:"refreshPayout";seat:PlayerId;round:number;targetId:string;attack:number;health:number;attackDelta:number;healthDelta:number}
   |{kind:"wave";seat:PlayerId;round:number;definitionId:string;spellId:string;targets:Array<{id:string;golden:boolean;attackDelta:number;healthDelta:number}>};
 const aiV179SpellObservers=new WeakMap<GameState,(r:AiV179SpellReceipt)=>void>();
+/** Physically played Gem Confiscation pulses and separately moved existing gem attributes. */
+export type AiGemConfiscationReceipt=
+  |{kind:"purchase";seat:PlayerId;round:number;definitionId:string;spellId:string;cost:number;currency:"gold"|"health"}
+  |{kind:"cast";seat:PlayerId;round:number;definitionId:string;spellId:string;targetId:string;zone:"board"|"shop";targetGolden:boolean;
+    pulses:Array<{expectedAttack:number;expectedHealth:number;attackDelta:number;healthDelta:number;ledgerAttackDelta:number;ledgerHealthDelta:number}>;
+    thefts:Array<{id:string;attack:number;health:number;suppressedAttack:number;suppressedHealth:number;beforeAttack:number;beforeHealth:number;afterAttack:number;afterHealth:number;afterGemAttack:number;afterGemHealth:number;targetLedgerAttackDelta:number;targetLedgerHealthDelta:number}>};
+const aiGemConfiscationObservers=new WeakMap<GameState,(r:AiGemConfiscationReceipt)=>void>();
 function addSquirkyStatBonus(bonus:CombatStatBuff,extra:number):CombatStatBuff {
   return extra?{attack:bonus.attack+extra,health:bonus.health+extra}:bonus;
 }
@@ -20155,11 +20164,21 @@ function applyTavernSpellEffect(
       if (!target) {
         break;
       }
-      applyRecruitBloodGemPulse(state, player, target);
-      applyRecruitBloodGemPulse(state, player, target);
+      const observer=aiGemConfiscationObservers.get(state);
+      const receipt:Extract<AiGemConfiscationReceipt,{kind:"cast"}>|undefined=observer?{
+        kind:"cast",seat:player.id,round:state.round,definitionId:spell.definitionId,spellId:spell.instanceId,
+        targetId:target.instanceId,zone:player.board.includes(target)?"board":"shop",targetGolden:target.golden,pulses:[],thefts:[],
+      }:undefined;
+      for(let i=0;i<(hasV180Rules(state.contentVersion)?3:2);i++){
+        const bonus=receipt?thornedPauldronsBloodGemBonus(player):undefined;
+        const before=receipt&&bonus?{attack:target.attack,health:target.health,gemAttack:target.bloodGemAttack,gemHealth:target.bloodGemHealth,expectedAttack:player.bloodGemAttack+bonus.attack,expectedHealth:player.bloodGemHealth+bonus.health}:undefined;
+        applyRecruitBloodGemPulse(state, player, target);
+        if(before&&receipt)receipt.pulses.push({expectedAttack:before.expectedAttack,expectedHealth:before.expectedHealth,attackDelta:target.attack-before.attack,healthDelta:target.health-before.health,ledgerAttackDelta:target.bloodGemAttack-before.gemAttack,ledgerHealthDelta:target.bloodGemHealth-before.gemHealth});
+      }
       for (const neighbor of adjacentRecruitMinions(player, target)) {
         const stolenAttack = neighbor.bloodGemAttack;
         const stolenHealth = neighbor.bloodGemHealth;
+        const before=receipt?{attack:neighbor.attack,health:neighbor.health,targetGemAttack:target.bloodGemAttack,targetGemHealth:target.bloodGemHealth}:undefined;
         const suppressedAttack = Math.min(
           stolenAttack,
           neighbor.suppressedBloodGemAttack ?? 0,
@@ -20180,6 +20199,7 @@ function applyTavernSpellEffect(
         neighbor.bloodGemHealth = 0;
         neighbor.suppressedBloodGemAttack = 0;
         neighbor.suppressedBloodGemHealth = 0;
+        const after=receipt?{attack:neighbor.attack,health:neighbor.health,gemAttack:neighbor.bloodGemAttack,gemHealth:neighbor.bloodGemHealth}:undefined;
         const triggeredHealth = healthGainedFromExternalAttack(
           target,
           stolenAttack,
@@ -20196,7 +20216,11 @@ function applyTavernSpellEffect(
         target.bloodGemAttack += stolenAttack;
         target.bloodGemHealth += stolenHealth;
         if(pendingShield && stolenAttack>0)reconcileRecruitBonusKeywordThreshold(player,target,true);
+        if(receipt&&before&&after)receipt.thefts.push({id:neighbor.instanceId,attack:stolenAttack,health:stolenHealth,suppressedAttack,suppressedHealth,
+          beforeAttack:before.attack,beforeHealth:before.health,afterAttack:after.attack,afterHealth:after.health,afterGemAttack:after.gemAttack,afterGemHealth:after.gemHealth,
+          targetLedgerAttackDelta:target.bloodGemAttack-before.targetGemAttack,targetLedgerHealthDelta:target.bloodGemHealth-before.targetGemHealth});
       }
+      if(receipt)observer?.(receipt);
       break;
     }
     case "backToBack":
@@ -27259,7 +27283,7 @@ function baseTavernSpellAiScore(
     case "slimySeafood":
       return player.hand.length <= 7 && boardSize > 0 ? 10 : 2;
     case "gemConfiscation":
-      return targetCount > 0 ? 9 : 0;
+      return targetCount>0?9+(spell.definitionId===S15_V180_GEM_CONFISCATION_ID?player.bloodGemAttack+player.bloodGemHealth:0):0;
     case "temperatureShift":
       return player.hand.length <= 8 ? 10 : 3;
     case "rideTheWind":
@@ -45930,6 +45954,13 @@ export function advanceHeadlessGameWithV179SpellDiagnostics(state:GameState,obse
   const next=cloneState(state);aiV179SpellObservers.set(next,observe);
   try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
   finally{aiV179SpellObservers.delete(next);}
+}
+
+export function advanceHeadlessGameWithGemConfiscationDiagnostics(state:GameState,observe:(r:AiGemConfiscationReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);aiGemConfiscationObservers.set(next,observe);
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
+  finally{aiGemConfiscationObservers.delete(next);}
 }
 
 /** One physical-seat opt-in, offline only. No override state is persisted. */

@@ -3481,6 +3481,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103442000,
       retirementReason: "predeclared-current-spell-native-receipts-new-legacy-complete",
     }),
+    Object.freeze({
+      id: "frostlamp-v180-103450001-gem-confiscation-native",
+      disposition: "consumed",
+      startSeed: 103450001,
+      endSeed: 103452000,
+      retirementReason: "predeclared-independent-gem-confiscation-receipts-new-legacy-complete",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

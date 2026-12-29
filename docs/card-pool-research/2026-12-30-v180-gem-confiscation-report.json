@@ -1,0 +1,112 @@
+{
+  "spec": {
+    "blockStart": 103450001,
+    "blockSize": 2000,
+    "salt": "r206-v180-gem-confiscation-v1",
+    "candidateCount": 2000
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v180",
+    "poolHash": "d57d0151bb52ffac6e13375d499b096ea3908bcfb06e07bb7494f50834eee300",
+    "initialHealth": 40
+  },
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v179",
+    "poolHash": "bd230bde4034652b3c79f18b561a0403186ef499165c6fc66458839144692458",
+    "initialHealth": 40
+  },
+  "manifestSha256": "a19accac65ecbf3e739b743d842e9946f6dba22ef44ccaae217a618a4c81cf1c",
+  "rawSha256": "153455474d1b28e61b5dd37145ea1ad7b62e0a1ef71ad68db3c8c06b8a5ac9e8",
+  "summary": {
+    "newGames": 20,
+    "oldGames": 4,
+    "newPhases": 748,
+    "oldPhases": 144,
+    "newSaveChecks": 748,
+    "oldSaveChecks": 144,
+    "newQuilboarGames": 15,
+    "promotion": false,
+    "receipts": {
+      "new/purchase": 60,
+      "new/cast": 62,
+      "old/purchase": 15,
+      "old/cast": 15
+    },
+    "purchasesBySeat": {
+      "new/player-5": 7,
+      "new/player-4": 5,
+      "new/player-6": 9,
+      "new/player-0": 9,
+      "new/player-2": 9,
+      "new/player-1": 8,
+      "new/player-7": 7,
+      "new/player-3": 6,
+      "old/player-6": 4,
+      "old/player-2": 5,
+      "old/player-1": 2,
+      "old/player-4": 4
+    },
+    "castsBySeat": {
+      "new/player-5": 7,
+      "new/player-4": 5,
+      "new/player-6": 9,
+      "new/player-0": 10,
+      "new/player-2": 9,
+      "new/player-1": 8,
+      "new/player-3": 7,
+      "new/player-7": 7,
+      "old/player-6": 4,
+      "old/player-2": 5,
+      "old/player-1": 2,
+      "old/player-4": 4
+    },
+    "pulses": {
+      "new": 186,
+      "old": 30
+    },
+    "thefts": {
+      "new": 107,
+      "old": 27
+    },
+    "stolenAttack": {
+      "new": 137,
+      "old": 92
+    },
+    "stolenHealth": {
+      "new": 604,
+      "old": 214
+    },
+    "goldenTargets": {
+      "new": 14,
+      "old": 4
+    },
+    "shopTargets": {
+      "new": 0,
+      "old": 0
+    },
+    "suppressedDonors": {
+      "new": 0,
+      "old": 0
+    },
+    "exactTransferLedger": {
+      "new": 107,
+      "old": 27
+    },
+    "pulseLedgerAttack": {
+      "new": 282,
+      "old": 38
+    },
+    "pulseLedgerHealth": {
+      "new": 327,
+      "old": 68
+    },
+    "exactPulseLedger": {
+      "new": 186,
+      "old": 30
+    }
+  }
+}

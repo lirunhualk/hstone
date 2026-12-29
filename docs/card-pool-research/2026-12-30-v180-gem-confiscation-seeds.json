@@ -1,0 +1,159 @@
+{
+  "spec": {
+    "blockStart": 103450001,
+    "blockSize": 2000,
+    "salt": "r206-v180-gem-confiscation-v1",
+    "candidateCount": 2000
+  },
+  "unconditionalCount": 12,
+  "targetedCount": 8,
+  "oldCount": 4,
+  "schedule": [
+    {
+      "seed": 103450338,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": false
+    },
+    {
+      "seed": 103450748,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true
+    },
+    {
+      "seed": 103451309,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true
+    },
+    {
+      "seed": 103451015,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": false
+    },
+    {
+      "seed": 103451331,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true
+    },
+    {
+      "seed": 103450869,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true
+    },
+    {
+      "seed": 103451673,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": false
+    },
+    {
+      "seed": 103450455,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true
+    },
+    {
+      "seed": 103450404,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": false
+    },
+    {
+      "seed": 103451404,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true
+    },
+    {
+      "seed": 103451401,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": true
+    },
+    {
+      "seed": 103450368,
+      "arm": "new",
+      "stratum": "unconditional",
+      "quilboar": false
+    },
+    {
+      "seed": 103450932,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103450180,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103450487,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103451304,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103450673,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103451877,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103451145,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103450710,
+      "arm": "new",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103450330,
+      "arm": "old",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103450144,
+      "arm": "old",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103451250,
+      "arm": "old",
+      "stratum": "quilboar",
+      "quilboar": true
+    },
+    {
+      "seed": 103451745,
+      "arm": "old",
+      "stratum": "quilboar",
+      "quilboar": true
+    }
+  ],
+  "playedGames": 0,
+  "maxPhases": 80
+}

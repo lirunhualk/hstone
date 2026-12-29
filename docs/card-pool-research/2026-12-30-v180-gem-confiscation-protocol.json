@@ -1,0 +1,30 @@
+{
+  "parentCommit": "4a712fa94da6a66a14c220bb82cc41942757e777",
+  "spec": {
+    "blockStart": 103450001,
+    "blockSize": 2000,
+    "salt": "r206-v180-gem-confiscation-v1",
+    "candidateCount": 2000
+  },
+  "maxPhases": 80,
+  "manifestSha256": "a19accac65ecbf3e739b743d842e9946f6dba22ef44ccaae217a618a4c81cf1c",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "e411c48262d9f341aefc3a84b35b6dcd4d68fe1dca359087fa8c210a3105525b",
+    "lib/game/tavern-spells.ts": "867b8d64553c379cbfee917cc6c1e0e8dd656a8dd759ab08550d1e7754a55ec9",
+    "lib/game/engine.ts": "eed15397d70b5ab631e96b4f27d80de8300c901948a10ea7af1e5c562d940725",
+    "lib/game/s15-rotation-v179.ts": "3a39b88ce2ddb62b013a80294618db4e67776652e076ea619d5ba7a74acd07c8",
+    "lib/game/s15-rotation-v180.ts": "7d0d4b85d75a2f664dd797b217e067fc048102077e9b39a70b49909f44e4632e",
+    "scripts/smoke-s15-v180-gem-confiscation.ts": "7051c4f2cd6cee35c533f3773807f89ee0f7c312b797bb63a1f98cfae7b33149",
+    "scripts/ai-seed-ledger.ts": "ad3398039ed36d5c84bf0c994c5dd248dbb8ca54da2fed0de91e5db55184d93f"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "ce62fe73759fdf69c775871096fed2f4aab5e6f403e57802753790bc2570d43f",
+    "lib/game/tavern-spells.ts": "dfe01d6cf511705ac911ee0beb50602d5c07f5692a0e316df1e9cfd8e66410b4",
+    "lib/game/engine.ts": "8610e7b34871e5fcddb4df683dbb4eee8fecf1be805c39ffc66b6b421df7e04b",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "be4cf8fc6aa7507c8bfd00e2563c17a0b9324626c44306f29ad5678adc40cb12",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  },
+  "poolHash": "d57d0151bb52ffac6e13375d499b096ea3908bcfb06e07bb7494f50834eee300",
+  "oldPoolHash": "bd230bde4034652b3c79f18b561a0403186ef499165c6fc66458839144692458"
+}

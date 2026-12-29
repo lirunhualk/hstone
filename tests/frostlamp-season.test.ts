@@ -1,3 +1,5 @@
+import {S15_V180_ROSTER_VERSION,S15_V180_GEM_CONFISCATION_ID,S15_V180_GEM_CONFISCATION_OLD_ID} from "../lib/game/s15-rotation-v180.ts";
+import {S15_SCARLET_SURVIVOR_ID} from "../lib/game/s15-rotation-v177.ts";
 import {S15_V179_ROSTER_VERSION,S15_V179_EASTERLY_WINDS_ID,S15_V179_EASTERLY_WINDS_OLD_ID,S15_V179_WAVE_OF_GOLD_ID,S15_V179_WAVE_OF_GOLD_OLD_ID} from "../lib/game/s15-rotation-v179.ts";
 import {tavernSpellIdForRoster} from "../lib/game/tavern-spells.ts";
 import {S15_V177_ROSTER_VERSION} from "../lib/game/s15-rotation-v177.ts";
@@ -663,7 +665,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V179_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V180_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -12841,4 +12843,87 @@ test("v179 actual ordinary and golden Bloodfin copy both updated spell identitie
     if(pair[1]===S15_V179_EASTERLY_WINDS_ID)assert.deepEqual(after.rideTheWindBuffs,Array.from({length:count},()=>({attack:current?10:6,health:current?10:6})));
     else {assert.equal(actual.attack-source.attack,3*count*count);assert.equal(actual.health-source.health,(current?3:2)*count*count);}
   }
+});
+
+function v180Fixture(version:PlayableRosterVersion):GameState{
+  const s=createGame(294916,undefined,FROSTLAMP_SEASON_ID,version);s.round=9;s.lobbySystemsEnabled=false;s.systemEventId=null;s.pendingInteraction=null;
+  for(const p of s.players){p.heroPowerId=null;p.trinketIds=[];}return s;
+}
+function v180Gem(s:GameState,targetId:string,id:string):GameState{
+  s.players[0].hand.push({kind:"bloodGem",instanceId:id,definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"});
+  return gameReducer(s,{type:"CAST_BLOOD_GEM",cardInstanceId:id,targetInstanceId:targetId});
+}
+function v180Id(version:PlayableRosterVersion){return version===S15_V180_ROSTER_VERSION?S15_V180_GEM_CONFISCATION_ID:S15_V180_GEM_CONFISCATION_OLD_ID;}
+test("v180 exactly replaces Gem Confiscation print across three modes, old and future IDs exclusive",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const a=createGame(294916,undefined,season,S15_V179_ROSTER_VERSION),b=createGame(294916,undefined,season,S15_V180_ROSTER_VERSION);
+    assert.deepEqual(a.pool,b.pool);
+    assert.deepEqual(Object.keys(a.spellPool).filter(id=>!Object.hasOwn(b.spellPool,id)),[S15_V180_GEM_CONFISCATION_OLD_ID]);
+    assert.deepEqual(Object.keys(b.spellPool).filter(id=>!Object.hasOwn(a.spellPool,id)),[S15_V180_GEM_CONFISCATION_ID]);
+    const old=getTavernSpellDefinition(S15_V180_GEM_CONFISCATION_OLD_ID),now=getTavernSpellDefinition(S15_V180_GEM_CONFISCATION_ID);
+    assert.deepEqual([old.cardId,old.tier,old.cost,old.target,old.associatedTribes,old.effect],[now.cardId,now.tier,now.cost,now.target,now.associatedTribes,now.effect]);
+    assert.equal(tavernSpellIdForRoster(old.id,S15_V180_ROSTER_VERSION),now.id);assert.equal(tavernSpellIdForRoster(now.id,S15_V179_ROSTER_VERSION),old.id);restoreSave(a);restoreSave(b);
+    const forged=structuredClone(b);forged.spellPool[old.id]=1;assert.equal(normalizePersistedGameState(forged),null);
+    const forgedOld=structuredClone(a);forgedOld.spellPool[now.id]=1;assert.equal(normalizePersistedGameState(forgedOld),null);
+  }
+});
+test("v180 actual bought Gem Confiscation plays exactly three gems even on golden, steals old suppressed and new adjacent gems without duplicated donor deductions",()=>{
+  for(const version of [S15_V179_ROSTER_VERSION,S15_V180_ROSTER_VERSION] as const)for(const golden of [false,true]){
+    let s=v180Fixture(version);s=engineerAdd(s,"BG24_500",golden?3:1);
+    // Distinct donor IDs avoid an unintended triple when testing a normal target.
+    s=engineerAdd(s,"BG24_500",1,0);s=engineerAdd(s,"BG35_801");
+    const [left,target,right]=s.players[0].board;assert.equal(target.golden,golden);
+    s.players[0].bloodGemAttack=2;s.players[0].bloodGemHealth=3;
+    s=v180Gem(s,left.instanceId,"v180-gem-left");s=v180Gem(s,right.instanceId,"v180-gem-right-1");
+    s=castMissionSpell(s,S15_PERFECT_VISION_ID,left.instanceId);
+    const fixed=s.players[0].board.find(c=>c.instanceId===left.instanceId)!;assert.deepEqual([fixed.attack,fixed.health,fixed.suppressedBloodGemAttack,fixed.suppressedBloodGemHealth],[20,20,2,3]);
+    s=v180Gem(s,left.instanceId,"v180-gem-left-new");s=v180Gem(s,right.instanceId,"v180-gem-right-2");
+    s=buyMissionSpell(s,v180Id(version));const spell=s.players[0].hand.find(c=>c.definitionId===v180Id(version))!;
+    const p=s.players[0],pre=p.board.map(c=>({id:c.instanceId,a:c.attack,h:c.health,ga:c.bloodGemAttack,gh:c.bloodGemHealth}));
+    assert.ok(spell.kind==="tavernSpell");assert.ok(breadLegalTargets(s,p.id,spell).includes(target.instanceId));
+    const denied=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:"not-a-legal-target"});assert.deepEqual(denied,s);
+    s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target.instanceId});
+    const [l,t,r]=s.players[0].board,n=version===S15_V180_ROSTER_VERSION?3:2;
+    assert.deepEqual([l.attack,l.health,l.bloodGemAttack,l.bloodGemHealth,l.suppressedBloodGemAttack,l.suppressedBloodGemHealth],[20,20,0,0,0,0]);
+    assert.deepEqual([r.attack,r.health,r.bloodGemAttack,r.bloodGemHealth],[pre[2].a-pre[2].ga,pre[2].h-pre[2].gh,0,0]);
+    const movedAttack=pre[0].ga+pre[2].ga,movedHealth=pre[0].gh+pre[2].gh;
+    assert.deepEqual([t.attack,t.health,t.bloodGemAttack,t.bloodGemHealth],[pre[1].a+n*2+movedAttack,pre[1].h+n*3+movedHealth,pre[1].ga+n*2+movedAttack,pre[1].gh+n*3+movedHealth]);
+    assert.equal(s.players[0].hand.some(c=>c.instanceId===spell.instanceId),false);restoreSave(s);
+  }
+});
+test("v180 shop targeting obeys actual interleaved spell blockers, receives all three fresh gems and transfers only contiguous physical neighbors",()=>{
+  for(const version of [S15_V179_ROSTER_VERSION,S15_V180_ROSTER_VERSION] as const){
+    let s=v180Fixture(version);s=buyMissionSpell(s,v180Id(version));s=refreshOnly(s,"BG24_500",3,6);
+    const p=s.players[0],spell=p.hand.find(c=>c.definitionId===v180Id(version))!;assert.ok(spell.kind==="tavernSpell");
+    assert.ok(p.spellShop);const physical=p.shop.map(c=>({kind:"minion",id:c.instanceId}));
+    for(const card of [p.spellShop,...p.additionalSpellShop]){const position=[...card.instanceId].reduce((h,ch)=>(Math.imul(h,33)+ch.charCodeAt(0))>>>0,5381)%(physical.length+1);physical.splice(position,0,{kind:"spell",id:card.instanceId});}
+    const target=p.shop.find(c=>{const i=physical.findIndex(o=>o.id===c.instanceId),near=[physical[i-1],physical[i+1]];return near.some(o=>o?.kind==="spell")&&near.some(o=>o?.kind==="minion");});assert.ok(target);
+    const i=physical.findIndex(o=>o.id===target.instanceId),ids=[physical[i-1],physical[i+1]].filter(o=>o?.kind==="minion").map(o=>o.id);assert.equal(ids.length,1);
+    p.bloodGemAttack=2;p.bloodGemHealth=3;for(const c of p.shop)if(c!==target){c.bloodGemAttack=4;c.bloodGemHealth=5;c.attack+=4;c.health+=5;}
+    const before=p.shop.map(c=>({id:c.instanceId,a:c.attack,h:c.health,ga:c.bloodGemAttack,gh:c.bloodGemHealth}));
+    assert.ok(breadLegalTargets(s,p.id,spell).includes(target.instanceId));
+    s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target.instanceId});
+    const n=version===S15_V180_ROSTER_VERSION?3:2;
+    for(const c of s.players[0].shop){const b=before.find(x=>x.id===c.instanceId)!;
+      if(c.instanceId===target.instanceId)assert.deepEqual([c.attack,c.health,c.bloodGemAttack,c.bloodGemHealth],[b.a+n*2+4,b.h+n*3+5,n*2+4,n*3+5]);
+      else if(ids.includes(c.instanceId))assert.deepEqual([c.attack,c.health,c.bloodGemAttack,c.bloodGemHealth],[b.a-4,b.h-5,0,0]);
+      else assert.deepEqual([c.attack,c.health,c.bloodGemAttack,c.bloodGemHealth],[b.a,b.h,b.ga,b.gh]);
+    }restoreSave(s);
+  }
+});
+test("v180 third real Gem Confiscation pulse alone completes Scarlet mission, not old two-pulse v179",()=>{
+ for(const version of [S15_V179_ROSTER_VERSION,S15_V180_ROSTER_VERSION] as const){
+  const current=version===S15_V180_ROSTER_VERSION;let s=v180Fixture(version);s=engineerAdd(s,S15_SCARLET_SURVIVOR_ID);s.players[0].bloodGemAttack=1;s.players[0].bloodGemHealth=1;
+  const c=s.players[0].board[0];assert.equal(c.attack,3);assert.equal(c.divineShield,false);
+  s=castMissionSpell(s,v180Id(version),c.instanceId);const next=s.players[0].board[0];assert.equal(next.attack,current?6:5);assert.equal(next.divineShield,current);assert.equal(next.effectCounters?.missionCompleted===1,current);restoreSave(s);
+ }
+});
+test("v180 ordinary and golden Bloodfin copies each resolve exactly three real gems with held original intact",()=>{
+ for(const version of [S15_V179_ROSTER_VERSION,S15_V180_ROSTER_VERSION] as const)for(const copies of [1,3]){
+  let s=v180Fixture(version);s=engineerAdd(s,S15_BLOODFIN_SCHOLAR_ID,copies);s.players[0].bloodGemAttack=2;s.players[0].bloodGemHealth=3;s=buyMissionSpell(s,v180Id(version));
+  const p=s.players[0],source=p.board[0],held=p.hand.find(c=>c.definitionId===v180Id(version))!,count=copies===3?2:1,n=version===S15_V180_ROSTER_VERSION?3:2;
+  s=restoreSave(gameReducer(s,{type:"END_TURN"}));const q=s.players[0],after=q.board.find(c=>c.instanceId===source.instanceId)!;
+  assert.ok(q.hand.some(c=>c.instanceId===held.instanceId&&c.definitionId===v180Id(version)));
+  assert.deepEqual([after.attack-source.attack,after.health-source.health,after.bloodGemAttack-source.bloodGemAttack,after.bloodGemHealth-source.bloodGemHealth],[2*n*count,3*n*count,2*n*count,3*n*count]);assert.equal(q.tavernSpellsCastThisTurn-p.tavernSpellsCastThisTurn,count);
+ }
 });
