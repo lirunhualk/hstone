@@ -1,0 +1,104 @@
+{
+  "spec": {
+    "blockStart": 103810001,
+    "blockSize": 2000,
+    "salt": "r230-v198-miniature-ship-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "fa9c1301942cca68fc121c643cd6ede3e664a55acdd3cdc2b5d79e1190f21785",
+  "rawSha256": "f2ebfb6da11ab153ae16a121933eac20e375d54b47ba73ae851d117d9f36f844",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 746,
+      "saves": 746,
+      "offers": 5,
+      "affordable": 5,
+      "chosen": 5,
+      "paid": 5,
+      "tripPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "treasureCost": 5,
+      "handCasts": 98,
+      "automaticCasts": 10,
+      "playerCasts": 102,
+      "zeroTargetCasts": 0,
+      "pulses": 290,
+      "targetSinglePirate": 285,
+      "targetDual": 3,
+      "targetAll": 2,
+      "targetGolden": 160,
+      "directAttack": 1160,
+      "directHealth": 1160,
+      "actualAttackGain": 1160,
+      "actualHealthGain": 1160,
+      "extraAttackTargets": 0,
+      "extraHealthTargets": 0,
+      "acquisitionProfiles": {
+        "tempo": 1,
+        "balanced": 1,
+        "powerLevel": 1,
+        "triple": 1,
+        "deathrattle": 1
+      },
+      "offerSeats": {
+        "player-3": 1,
+        "player-1": 1,
+        "player-5": 1,
+        "player-4": 1,
+        "player-7": 1
+      },
+      "castSeats": {
+        "player-3": 31,
+        "player-1": 25,
+        "player-5": 2,
+        "player-7": 2,
+        "player-4": 48
+      },
+      "paidSeats": {
+        "player-3": 1,
+        "player-1": 1,
+        "player-5": 1,
+        "player-4": 1,
+        "player-7": 1
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 156,
+      "saves": 156,
+      "offers": 1,
+      "affordable": 1,
+      "chosen": 0,
+      "paid": 0,
+      "tripPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "treasureCost": 0,
+      "handCasts": 0,
+      "automaticCasts": 0,
+      "playerCasts": 0,
+      "zeroTargetCasts": 0,
+      "pulses": 0,
+      "targetSinglePirate": 0,
+      "targetDual": 0,
+      "targetAll": 0,
+      "targetGolden": 0,
+      "directAttack": 0,
+      "directHealth": 0,
+      "actualAttackGain": 0,
+      "actualHealthGain": 0,
+      "extraAttackTargets": 0,
+      "extraHealthTargets": 0,
+      "acquisitionProfiles": {},
+      "offerSeats": {
+        "player-0": 1
+      },
+      "castSeats": {},
+      "paidSeats": {}
+    },
+    "parity": 902,
+    "promotion": false
+  }
+}

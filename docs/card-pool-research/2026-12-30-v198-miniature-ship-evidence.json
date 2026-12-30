@@ -1,0 +1,93 @@
+{
+  "scope": "Existing playable hybrid-pool GREATER Miniature Ship only. Fixed bilingual cost 3→1; printed Tavern-spell Pirate +2/+2→+4/+4. Existing native cast-source boundary unchanged; no claim of official auto-cast parity or current entire seasonal pool.",
+  "official36.4.2Zh": "https://hs.blizzard.cn/news/24296231/index.html",
+  "official36.4.2En": "https://hearthstone.blizzard.com/en-us/news/24296231",
+  "official37.0.2Zh": "https://hs.blizzard.cn/news/24307311/",
+  "official37.0.2En": "https://hearthstone.blizzard.com/en-us/news/24307311",
+  "fixedSources": [
+    {
+      "version": 247416,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "card": {
+        "id": "BG35_MagicItem_710",
+        "dbfId": 130892,
+        "name": "Miniature Ship",
+        "cost": 3,
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "PIRATE"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "text": "After you cast a Tavern spell, give your Pirates +2/+2."
+      }
+    },
+    {
+      "version": 247416,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "card": {
+        "id": "BG35_MagicItem_710",
+        "dbfId": 130892,
+        "name": "迷你船模",
+        "cost": 3,
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "PIRATE"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "text": "在你施放一个酒馆法术后，使你的海盗获得+2/+2。"
+      }
+    },
+    {
+      "version": 260747,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "card": {
+        "id": "BG35_MagicItem_710",
+        "dbfId": 130892,
+        "name": "Miniature Ship",
+        "cost": 1,
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "PIRATE"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "text": "After you cast a Tavern spell, give your Pirates +4/+4."
+      }
+    },
+    {
+      "version": 260747,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "card": {
+        "id": "BG35_MagicItem_710",
+        "dbfId": 130892,
+        "name": "迷你船模",
+        "cost": 1,
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "PIRATE"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "text": "在你施放一个酒馆法术后，使你的海盗获得+4/+4。"
+      }
+    }
+  ]
+}
