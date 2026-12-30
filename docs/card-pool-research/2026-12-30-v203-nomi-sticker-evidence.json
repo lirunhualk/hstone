@@ -1,0 +1,222 @@
+{
+  "scope": "v203 Nomi Stickers lesser 1g/+2/+2 to 0g/+3/+2; greater 4g to 1g/+5/+5 unchanged; legacy frozen; independent 20+4 no AI promotion",
+  "official": [
+    {
+      "version": "36.2.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24293284",
+      "zh": "https://hs.blizzard.cn/news/24293284/index.html"
+    },
+    {
+      "version": "36.4.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24296231",
+      "zh": "https://hs.blizzard.cn/news/24296231/index.html"
+    },
+    {
+      "version": "36.6.3",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24303864",
+      "zh": "https://hs.blizzard.cn/news/24303864/index.html"
+    }
+  ],
+  "fixedSources": [
+    {
+      "version": 247416,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_544",
+          "dbfId": 112392,
+          "name": "Nomi Sticker",
+          "cost": 1,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you play an Elemental,\ngive Elementals in the\nTavern +2/+2 this game."
+        },
+        {
+          "id": "BG30_MagicItem_544t",
+          "dbfId": 115235,
+          "name": "Nomi Sticker",
+          "cost": 4,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you play an Elemental,\ngive Elementals in the\nTavern +5/+5 this game."
+        },
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "Souvenir Stand",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]When you buy a\nGreater <b>Trinket</b>, this\ntransforms into a\ncopy of it."
+        }
+      ]
+    },
+    {
+      "version": 247416,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_544",
+          "dbfId": 112392,
+          "name": "诺米标签",
+          "cost": 1,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张元素牌后，使酒馆中的元素在本局对战中获得+2/+2。"
+        },
+        {
+          "id": "BG30_MagicItem_544t",
+          "dbfId": 115235,
+          "name": "诺米标签",
+          "cost": 4,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张元素牌后，使酒馆中的元素在本局对战中获得+5/+5。"
+        },
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "纪念品货架",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "当你购买大型<b>饰品</b>时，本饰品变形成为它的复制。"
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_544",
+          "dbfId": 112392,
+          "name": "Nomi Sticker",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you play an Elemental,\ngive Elementals in the\nTavern +3/+2 this game."
+        },
+        {
+          "id": "BG30_MagicItem_544t",
+          "dbfId": 115235,
+          "name": "Nomi Sticker",
+          "cost": 1,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you play an Elemental,\ngive Elementals in the\nTavern +5/+5 this game."
+        },
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "Souvenir Stand",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]When you buy a\nGreater <b>Trinket</b>, this\ntransforms into a\ncopy of it."
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_544",
+          "dbfId": 112392,
+          "name": "诺米标签",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张元素牌后，使酒馆中的元素在本局对战中获得+3/+2。"
+        },
+        {
+          "id": "BG30_MagicItem_544t",
+          "dbfId": 115235,
+          "name": "诺米标签",
+          "cost": 1,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张元素牌后，使酒馆中的元素在本局对战中获得+5/+5。"
+        },
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "纪念品货架",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "当你购买大型<b>饰品</b>时，本饰品变形成为它的复制。"
+        }
+      ]
+    }
+  ]
+}

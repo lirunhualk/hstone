@@ -1,0 +1,23 @@
+{
+  "scope": "v203 Nomi Stickers lesser 1g/+2/+2 to 0g/+3/+2; greater 4g to 1g/+5/+5 unchanged; legacy frozen; independent 20+4 no AI promotion",
+  "seedEnvelope": [
+    103860001,
+    103862000
+  ],
+  "manifestSha256": "7130623608155124e412cd349becc6e19b5c7f80ee1907106a4053e9276cd76b",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "c257e1b084ec875293beaa37270f4d5e61201486d3e1eaea9d3ddb5afc2912ce",
+    "lib/game/engine.ts": "f876577ccee1336227ad10e60f1a339d857f1ba7e3e51034b089e728ccd102bb",
+    "lib/game/lobby-systems.ts": "e67045afe69f15a78243b2da0bda3317c77c21a953ab952920dc70f7a68eaf80",
+    "lib/game/s15-rotation-v202.ts": "33e3ff0748288e10edeb868a724038f33a0c7e2c0578e308c2b93f79303a894b",
+    "lib/game/s15-rotation-v203.ts": "061d606db664a11502fbd03b1fcaca50aad97995cf2de058ad5db3786b802666",
+    "scripts/smoke-s15-v203-nomi-sticker.ts": "68a13421ebf85dbc9c04a6beea0dd80031b532b2e9b45f833dd147f36b7e3366"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "6294d69fd48bece4dfde4b90f4c5379cbcdc21f30a023ae3abb9192f1b17338b",
+    "lib/game/engine.ts": "c1513144ba52737882c3c8b4047dfed9c7b51505908985a0741a6fc51c4b4983",
+    "lib/game/lobby-systems.ts": "7d4160255d629401466961cbd0f28211468780e8329b7e4cc0ddb8d39280ec33",
+    "lib/game/s15-rotation-v202.ts": "ddd7c0a0b4c74bd9f7207c94ff420996f452a9ae1c5b2ff0f67443e44038d0c4"
+  },
+  "parent": "54d336ce0ae8fcf5433a0be5af2ff13ad9c13cb8"
+}
