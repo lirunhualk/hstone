@@ -1,3 +1,4 @@
+import {hasV197Rules,S15_NEUTRAL_ANVIL_ID,S15_NEUTRAL_EYE_ID} from "./s15-rotation-v197.ts";
 import {hasV196Rules,heartOfForestThreshold} from "./s15-rotation-v196.ts";
 import {taethelanPurchaseInterval,TAE_THELAN_POWER} from "./s15-rotation-v195.ts";
 import {heroGrowthInterval} from "./s15-rotation-v194.ts";
@@ -697,6 +698,23 @@ export type HeartForestReceipt =
  | {kind:"offer";seat:PlayerId;profile:string;round:number;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"free"|"tripPaid"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;attackBefore:number;attackAfter:number;healthBefore:number;healthAfter:number;counter:number}
  | {kind:"cast";seat:PlayerId;profile:string;round:number;id:string;spellDefinitionId:string;fromHand:boolean;castByPlayer:boolean;threshold:number;progressBefore:number;progressAfter:number;attackBefore:number;attackAfter:number;healthBefore:number;healthAfter:number};
+type NeutralTrinketPriceSource="paid"|"tripPaid"|"orbPaid"|"free"|"souvenirCopy"|"mysteryCube";
+export type NeutralTrinketPriceReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;cardId:string;id:string;source:string;cost:number;gold:number;affordable:boolean;chosen:boolean;neutralCount:number}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;cardId:string;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;neutralCount:number}
+ | {kind:"anvil";seat:PlayerId;profile:string;round:number;id:string;targetId:string;tribes:readonly Tribe[];attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number;ghost:boolean}
+ | {kind:"eye";seat:PlayerId;profile:string;round:number;id:string;targetId:string;tribes:readonly Tribe[];result:"added"|"handFull"|"noCandidate"|"noOwner";handBefore:number;handAfter:number;ghost:boolean};
+const neutralTrinketPriceObservers=new WeakMap<GameState,(r:NeutralTrinketPriceReceipt)=>void>();
+function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
+function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
+ if((hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId)))return getTrinketDefinition(definition.id,state.contentVersion);
+ return definition;
+}
+function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(!isNeutralPriceTrinket(cardId))return;
+ neutralTrinketPriceObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId,id,source,cost,goldBefore,goldAfter,goldSpentDelta,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+}
+
 const heartForestObservers=new WeakMap<GameState,(r:HeartForestReceipt)=>void>();
 function forestAcquireReceipt(state:GameState,player:PlayerState,id:string,source:Extract<HeartForestReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number,attackBefore:number,healthBefore:number):void{
  heartForestObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,source,cost,goldBefore,goldAfter,goldSpentDelta,attackBefore,attackAfter:player.tavernSpellAttackBonus,healthBefore,healthAfter:player.tavernSpellHealthBonus,counter:player.trinketCounters[id]??0});
@@ -4162,7 +4180,7 @@ function grantTrinketDefinitionWithoutCost(
   state: GameState,
   player: PlayerState,
   definition: TrinketDefinition,
-  paid?:{cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number},
+  paid?:{cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;neutralSource?:"paid"|"orbPaid"},
 ): boolean {
   if (!isV170TrinketAvailable(state.contentVersion,definition.cardId)||player.trinketIds.includes(definition.id)) {
     return false;
@@ -4173,6 +4191,7 @@ function grantTrinketDefinitionWithoutCost(
   player.trinketCounters[definition.id] = 0;
   applyTrinketDefinitionEffects(state, player, definition);
   if(forest)forestAcquireReceipt(state,player,definition.id,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0,attackBefore,healthBefore);
+  neutralPriceAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
 
@@ -4217,6 +4236,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   delete player.trinketCounters[souvenirId];
   player.trinketCounters[copyId] = 0;
   // These are ongoing Tavern auras rather than one-shot purchase rewards.
+  neutralPriceAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
   }
@@ -4236,7 +4256,7 @@ function applyTrinketDefinition(
   player: PlayerState,
   definition: TrinketDefinition,
 ): boolean {
-  if(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)definition=getTrinketDefinition(definition.id,state.contentVersion);
+  definition=resolveVersionedTrinketPrice(state,definition);
   const goldBefore=player.gold,spentBefore=player.goldSpentThisTurn;
   if (
     !isV170TrinketAvailable(state.contentVersion,definition.cardId) ||
@@ -4251,7 +4271,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    definition.cardId===HEART_OF_THE_FOREST_CARD_ID?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4265,7 +4285,7 @@ function replaceTripVouchersWithGreaterTrinket(
   replaceTrinketId: string,
   definition: TrinketDefinition,
 ): boolean {
-  if(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)definition=getTrinketDefinition(definition.id,state.contentVersion);
+  definition=resolveVersionedTrinketPrice(state,definition);
   const goldBefore=player.gold,spentBefore=player.goldSpentThisTurn;
   const replaceIndex = player.trinketIds.indexOf(replaceTrinketId);
   if (
@@ -4298,6 +4318,7 @@ function replaceTripVouchersWithGreaterTrinket(
     getTrinketDefinition(replacementId,state.contentVersion),
   );
   if(definition.cardId===HEART_OF_THE_FOREST_CARD_ID)forestAcquireReceipt(state,player,replacementId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore,attackBefore,healthBefore);
+  neutralPriceAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
 }
@@ -4308,6 +4329,8 @@ function grantAdditionalLesserFromMysteriousOrb(
   sourceId: string,
   definition: TrinketDefinition,
 ): boolean {
+  definition=resolveVersionedTrinketPrice(state,definition);
+  const goldBefore=player.gold,spentBefore=player.goldSpentThisTurn;
   if (
     !isV170TrinketAvailable(state.contentVersion,definition.cardId) ||
     !player.trinketIds.includes(sourceId) ||
@@ -4321,7 +4344,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,isNeutralPriceTrinket(definition.cardId)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -4409,8 +4432,9 @@ function replaceMysteryCubeWithLesserTrinket(
   applyTrinketDefinitionEffects(
     state,
     player,
-    getTrinketDefinition(replacementId),
+    getTrinketDefinition(replacementId,state.contentVersion),
   );
+  neutralPriceAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   return true;
 }
 
@@ -4471,7 +4495,7 @@ export function getTrinketAiScore(
   player: PlayerState,
   definition: TrinketDefinition,
 ): number {
-  if(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)definition=getTrinketDefinition(definition.id,state.contentVersion);
+  definition=resolveVersionedTrinketPrice(state,definition);
   switch (definition.effect) {
     case "repeatUpgradeDiscount":
       return player.tavernTier < getMaximumTavernTier(state)
@@ -4594,6 +4618,8 @@ function offerTrinkets(
       .filter(definition=>definition.cost<=player.gold)
       .sort((left,right)=>score(right,generation)-score(left,generation)||left.id.localeCompare(right.id))[0];
     const choice=choose();
+    const neutralObserver=neutralTrinketPriceObservers.get(state);
+    if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
     const forest=drawn.find(d=>d.cardId===HEART_OF_THE_FOREST_CARD_ID);
     if(forest)heartForestObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,source:options.source,cost:forest.cost,affordable:forest.cost<=player.gold,chosen:choice?.id===forest.id});
     const compare=standard&&comparison?.candidateSeats.has(player.id);
@@ -33179,10 +33205,12 @@ function applyStartOfCombatTrinkets(
       // Ironforge Anvil sets current stats to exactly triple rather than
       // emitting a conventional stat-gain enchantment.
       const pendingShield = pendingConditionalShieldThreshold(target);
+      const attackBefore=target.attack,healthBefore=target.health;
       const attackDelta = target.attack * 2;
       const healthDelta = target.health * 2;
       target.attack *= 3;
       target.health *= 3;
+      neutralTrinketPriceObservers.get(context.state)?.({kind:"anvil",seat:ownerId,profile:getAiStrategyProfile(ownerId).id,round:context.state.round,id:anvil.id,targetId:target.instanceId,tribes:[...target.tribes],attackBefore,healthBefore,attackAfter:target.attack,healthAfter:target.health,ghost:context.ghostOwnerId===ownerId});
       adjustCombatMaximumHealth(context, ownerId, target, healthDelta);
       reconcileNativeCombatKeywordThreshold(context, ownerId, target, pendingShield);
       pushBattleEvent(context.events, {
@@ -41540,7 +41568,15 @@ function advanceCombatDeathTrinkets(
         minion: cloneMinion(death.minion),
         message: `${eye.name}响应了没有类型的${death.minion.name}死亡。`,
       });
+      const observe=neutralTrinketPriceObservers.get(context.state);
+      const owner=observe?persistentCombatOwner(context,ownerId):undefined;
+      const handBefore=owner?.hand.length??0,eventBefore=context.events.length;
       gainRandomTavernSpellFromTrinket(context, ownerId, eye);
+      if(observe){
+        const result=owner?context.events.slice(eventBefore).find(e=>e.type==="cardGain"&&e.actorInstanceId===eye.id)?.cardGainResult:undefined;
+        const settled=result==="added"||result==="handFull"||result==="noCandidate"?result:"noOwner";
+        observe({kind:"eye",seat:ownerId,profile:getAiStrategyProfile(ownerId).id,round:context.state.round,id:eye.id,targetId:death.minion.instanceId,tribes:[...death.minion.tribes],result:settled,handBefore,handAfter:owner?.hand.length??0,ghost:context.ghostOwnerId===ownerId});
+      }
     }
   }
 
@@ -46554,6 +46590,13 @@ export function advanceHeadlessGameWithHeartForestDiagnostics(state:GameState,ob
  assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:HeartForestReceipt[]=[];heartForestObservers.set(next,r=>rows.push(r));
  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
  finally{heartForestObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
+}
+/** Native offer, actual payment and combat receipt observation only. */
+export function advanceHeadlessGameWithNeutralTrinketPriceDiagnostics(state:GameState,observe:(r:NeutralTrinketPriceReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:NeutralTrinketPriceReceipt[]=[];neutralTrinketPriceObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{neutralTrinketPriceObservers.delete(next);}
  for(const row of rows)observe(row);return next;
 }
 /** Identical ordinary advance; deliver native neutral receipts after invariants. */
