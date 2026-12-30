@@ -1,0 +1,45 @@
+name: R218 exact v187 Undead retirement validation
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: cd5f30250f587d4625b7525f83dbf3425f16d34c
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "cd5f30250f587d4625b7525f83dbf3425f16d34c"
+          test "$(git rev-parse HEAD^{tree})" = "10204da514dbd13efbb912efcd787f2a060dc9c2"
+          test "$(git rev-parse HEAD^)" = "1d9cd4caa7407785f90169f0a0f91e7b4d8450cf"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build:pages
+      - name: Verify immutable natural archive without gameplay
+        run: |
+          mkdir -p /tmp/r218-frozen-parent
+          git archive HEAD^ | tar -x -C /tmp/r218-frozen-parent
+          ln -s "$PWD/node_modules" /tmp/r218-frozen-parent/node_modules
+          D=docs/card-pool-research/2026-12-30-v187-undead-retirement
+          node --experimental-strip-types scripts/smoke-s15-v187-undead-retirement.ts --baseline-dir /tmp/r218-frozen-parent --manifest "$D-seeds.json" --protocol "$D-protocol.json" --archive "$D-raw.jsonl.gz" --report "$D-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r218-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Actual Chromium legacy gold freeze and fresh v187 start
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r218-browser
+        run: node --experimental-strip-types scripts/verify-v187-undead-retirement-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
