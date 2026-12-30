@@ -37,7 +37,7 @@ function checkReceipt(r:GreaterUrnReceipt,old:boolean){
   const delta=old&&r.origin==="souvenirCopy"?0:amount;assert.equal(r.amount,delta);assert.equal(r.armyAfter-r.armyBefore,delta);assert.equal(r.armyHealthAfter,r.armyHealthBefore);
   assert.deepEqual(r.before.map(m=>[m.id,m.zone]),r.after.map(m=>[m.id,m.zone]));
   for(const [i,m] of r.before.entries()){
-   const now=r.after[i];if(m.zone==="shop"||delta===0)assert.deepEqual(now,m);else if(m.tribes.includes("undead")||m.tribes.includes("all"))assert.ok(now.attack-m.attack>=delta);
+   const now:(typeof r.after)[number]=r.after[i];if(m.zone==="shop"||delta===0)assert.deepEqual(now,m);else if(m.tribes.includes("undead")||m.tribes.includes("all"))assert.ok(now.attack-m.attack>=delta);
   }
   return;
  }
