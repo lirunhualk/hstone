@@ -1,0 +1,640 @@
+{
+  "officialSeason": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "officialSeasonZh": "https://hs.blizzard.cn/news/24316976/index.html",
+  "officialPatchZh": "https://hs.blizzard.cn/news/24323167/index.html",
+  "previousBuild": 247416,
+  "currentBuild": 260747,
+  "normalOrdinaryRetired": [
+    "BG35_140",
+    "BG35_141",
+    "BG35_142"
+  ],
+  "retainedExplicitGeneratedParents": [
+    "BG35_140",
+    "BG35_141"
+  ],
+  "fixedXmlSha256": "623229b8f621ad073089fd011dcfbc505f709e812798c91e95482bacb62c6d07",
+  "xmlPrintedData": {
+    "BG35_140": 3,
+    "BG35_140_G": 6,
+    "BG35_141": 3,
+    "BG35_141_G": 6
+  },
+  "scope": "Only ordinary pool removal. Do not infer server family growth step from NUM_1. Current fixed Sticker is GREATER 2 gold; mixed-season local lesser 6 gold existing effect intentionally frozen for this release, future dedicated versioning necessary.",
+  "snapshots": {
+    "old-en": {
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "attack": 5,
+          "battlegroundsPremiumDbfId": 131146,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131145,
+          "health": 3,
+          "id": "BG35_140",
+          "isBattlegroundsPoolMinion": true,
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "Mama Mrrglton",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "[x]<b>Battlecry:</b> Give your other\nMurlocs +2 Attack.\n<i>(Improved by each Mrrglton\n    you played this game!)</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 10,
+          "battlegroundsNormalDbfId": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131146,
+          "health": 6,
+          "id": "BG35_140_G",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "Mama Mrrglton",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "[x]<b>Battlecry:</b> Give your other\nMurlocs +4 Attack.\n<i>(Improved by each Mrrglton\n    you played this game!)</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 3,
+          "battlegroundsPremiumDbfId": 131148,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131147,
+          "health": 5,
+          "id": "BG35_141",
+          "isBattlegroundsPoolMinion": true,
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "Papa Mrrglton",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "[x]<b>Battlecry:</b> Give your other\nMurlocs +2 Health.\n<i>(Improved by each Mrrglton\n    you played this game!)</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 6,
+          "battlegroundsNormalDbfId": 131147,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131148,
+          "health": 10,
+          "id": "BG35_141_G",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "Papa Mrrglton",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "[x]<b>Battlecry:</b> Give your other\nMurlocs +4 Health.\n<i>(Improved by each Mrrglton\n    you played this game!)</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 5,
+          "battlegroundsPremiumDbfId": 131150,
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131149,
+          "health": 5,
+          "id": "BG35_142",
+          "isBattlegroundsPoolMinion": true,
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "name": "Cousin Errgl",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 5,
+          "text": "[x]At the end of your turn,\nget a Mama Mrrglton or a\nPapa Mrrglton.",
+          "type": "MINION"
+        },
+        {
+          "attack": 10,
+          "battlegroundsNormalDbfId": 131149,
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131150,
+          "health": 10,
+          "id": "BG35_142_G",
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "name": "Cousin Errgl",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 5,
+          "text": "[x]At the end of your turn,\nget a Mama Mrrglton and\na Papa Mrrglton.",
+          "type": "MINION"
+        },
+        {
+          "artist": "Eva Widermann",
+          "battlegroundsAssociatedRaces": [
+            "MURLOC"
+          ],
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "NEUTRAL",
+          "cost": 6,
+          "dbfId": 131296,
+          "id": "BG35_MagicItem_309",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "name": "Errgl Sticker",
+          "set": "BATTLEGROUNDS",
+          "spellSchool": "LESSER_TRINKET",
+          "text": "[x]Get a Mama Mrrglton\nor a Papa Mrrglton.\nAt the start of each turn,\nrepeat this.",
+          "type": "BATTLEGROUND_TRINKET"
+        }
+      ]
+    },
+    "old-zh": {
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "attack": 5,
+          "battlegroundsPremiumDbfId": 131146,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131145,
+          "health": 3,
+          "id": "BG35_140",
+          "isBattlegroundsPoolMinion": true,
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "莫格顿大妈",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "<b>战吼：</b>使你的其他鱼人获得+2攻击力。<i>（在本局对战中你每使用过一张莫格顿家的鱼人牌都会提升！）</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 10,
+          "battlegroundsNormalDbfId": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131146,
+          "health": 6,
+          "id": "BG35_140_G",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "莫格顿大妈",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "<b>战吼：</b>使你的其他鱼人获得+4攻击力。<i>（在本局对战中你每使用过一张莫格顿家的鱼人牌都会提升！）</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 3,
+          "battlegroundsPremiumDbfId": 131148,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131147,
+          "health": 5,
+          "id": "BG35_141",
+          "isBattlegroundsPoolMinion": true,
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "莫格顿老爹",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "<b>战吼：</b>使你的其他鱼人获得+2生命值。<i>（在本局对战中你每使用过一张莫格顿家的鱼人牌都会提升！）</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 6,
+          "battlegroundsNormalDbfId": 131147,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131148,
+          "health": 10,
+          "id": "BG35_141_G",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "莫格顿老爹",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "<b>战吼：</b>使你的其他鱼人获得+4生命值。<i>（在本局对战中你每使用过一张莫格顿家的鱼人牌都会提升！）</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 5,
+          "battlegroundsPremiumDbfId": 131150,
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131149,
+          "health": 5,
+          "id": "BG35_142",
+          "isBattlegroundsPoolMinion": true,
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "name": "厄戈尔表弟",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 5,
+          "text": "在你的回合结束时，获取一张莫格顿大妈或莫格顿老爹。",
+          "type": "MINION"
+        },
+        {
+          "attack": 10,
+          "battlegroundsNormalDbfId": 131149,
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131150,
+          "health": 10,
+          "id": "BG35_142_G",
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "name": "厄戈尔表弟",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 5,
+          "text": "在你的回合结束时，获取莫格顿大妈和莫格顿老爹各一张。",
+          "type": "MINION"
+        },
+        {
+          "artist": "Eva Widermann",
+          "battlegroundsAssociatedRaces": [
+            "MURLOC"
+          ],
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "NEUTRAL",
+          "cost": 6,
+          "dbfId": 131296,
+          "id": "BG35_MagicItem_309",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "name": "厄戈尔标签",
+          "set": "BATTLEGROUNDS",
+          "spellSchool": "LESSER_TRINKET",
+          "text": "获取一张莫格顿大妈或莫格顿老爹。在每个回合开始时，重复此效果。",
+          "type": "BATTLEGROUND_TRINKET"
+        }
+      ]
+    },
+    "en": {
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "attack": 4,
+          "battlegroundsPremiumDbfId": 131146,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131145,
+          "health": 2,
+          "id": "BG35_140",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "Mama Mrrglton",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "[x]<b>Battlecry:</b> Give your other\nMurlocs +3 Attack.\n<i>(Improved by each Mrrglton\n    you played this game!)</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 8,
+          "battlegroundsNormalDbfId": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131146,
+          "health": 4,
+          "id": "BG35_140_G",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "Mama Mrrglton",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "[x]<b>Battlecry:</b> Give your other\nMurlocs +6 Attack.\n<i>(Improved by each Mrrglton\n    you played this game!)</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 2,
+          "battlegroundsPremiumDbfId": 131148,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131147,
+          "health": 4,
+          "id": "BG35_141",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "Papa Mrrglton",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "[x]<b>Battlecry:</b> Give your other\nMurlocs +3 Health.\n<i>(Improved by each Mrrglton\n    you played this game!)</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 4,
+          "battlegroundsNormalDbfId": 131147,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131148,
+          "health": 8,
+          "id": "BG35_141_G",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "Papa Mrrglton",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "[x]<b>Battlecry:</b> Give your other\nMurlocs +6 Health.\n<i>(Improved by each Mrrglton\n    you played this game!)</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 5,
+          "battlegroundsPremiumDbfId": 131150,
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131149,
+          "health": 5,
+          "id": "BG35_142",
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "name": "Cousin Errgl",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 5,
+          "text": "[x]At the end of your turn,\nget a Mama Mrrglton or a\nPapa Mrrglton.",
+          "type": "MINION"
+        },
+        {
+          "attack": 10,
+          "battlegroundsNormalDbfId": 131149,
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131150,
+          "health": 10,
+          "id": "BG35_142_G",
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "name": "Cousin Errgl",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 5,
+          "text": "[x]At the end of your turn,\nget a Mama Mrrglton and\na Papa Mrrglton.",
+          "type": "MINION"
+        },
+        {
+          "artist": "Eva Widermann",
+          "battlegroundsAssociatedRaces": [
+            "MURLOC"
+          ],
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "NEUTRAL",
+          "cost": 2,
+          "dbfId": 131296,
+          "id": "BG35_MagicItem_309",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "name": "Errgl Sticker",
+          "set": "BATTLEGROUNDS",
+          "spellSchool": "GREATER_TRINKET",
+          "text": "[x]Get a Mama Mrrglton\nor a Papa Mrrglton.\nAt the start of each turn,\nrepeat this.",
+          "type": "BATTLEGROUND_TRINKET"
+        }
+      ]
+    },
+    "zh": {
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "attack": 4,
+          "battlegroundsPremiumDbfId": 131146,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131145,
+          "health": 2,
+          "id": "BG35_140",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "莫格顿大妈",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "<b>战吼：</b>使你的其他鱼人获得+3攻击力。<i>（在本局对战中你每使用过一张莫格顿家的鱼人牌都会提升！）</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 8,
+          "battlegroundsNormalDbfId": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131146,
+          "health": 4,
+          "id": "BG35_140_G",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "莫格顿大妈",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "<b>战吼：</b>使你的其他鱼人获得+6攻击力。<i>（在本局对战中你每使用过一张莫格顿家的鱼人牌都会提升！）</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 2,
+          "battlegroundsPremiumDbfId": 131148,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131147,
+          "health": 4,
+          "id": "BG35_141",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "莫格顿老爹",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "<b>战吼：</b>使你的其他鱼人获得+3生命值。<i>（在本局对战中你每使用过一张莫格顿家的鱼人牌都会提升！）</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 4,
+          "battlegroundsNormalDbfId": 131147,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131148,
+          "health": 8,
+          "id": "BG35_141_G",
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "name": "莫格顿老爹",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 3,
+          "text": "<b>战吼：</b>使你的其他鱼人获得+6生命值。<i>（在本局对战中你每使用过一张莫格顿家的鱼人牌都会提升！）</i>",
+          "type": "MINION"
+        },
+        {
+          "attack": 5,
+          "battlegroundsPremiumDbfId": 131150,
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131149,
+          "health": 5,
+          "id": "BG35_142",
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "name": "厄戈尔表弟",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 5,
+          "text": "在你的回合结束时，获取一张莫格顿大妈或莫格顿老爹。",
+          "type": "MINION"
+        },
+        {
+          "attack": 10,
+          "battlegroundsNormalDbfId": 131149,
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "SHAMAN",
+          "cost": 0,
+          "dbfId": 131150,
+          "health": 10,
+          "id": "BG35_142_G",
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "name": "厄戈尔表弟",
+          "race": "MURLOC",
+          "races": [
+            "MURLOC"
+          ],
+          "set": "BATTLEGROUNDS",
+          "techLevel": 5,
+          "text": "在你的回合结束时，获取莫格顿大妈和莫格顿老爹各一张。",
+          "type": "MINION"
+        },
+        {
+          "artist": "Eva Widermann",
+          "battlegroundsAssociatedRaces": [
+            "MURLOC"
+          ],
+          "battlegroundsRelatedCard": 131145,
+          "cardClass": "NEUTRAL",
+          "cost": 2,
+          "dbfId": 131296,
+          "id": "BG35_MagicItem_309",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "name": "厄戈尔标签",
+          "set": "BATTLEGROUNDS",
+          "spellSchool": "GREATER_TRINKET",
+          "text": "获取一张莫格顿大妈或莫格顿老爹。在每个回合开始时，重复此效果。",
+          "type": "BATTLEGROUND_TRINKET"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "spec": {
+    "blockStart": 103650001,
+    "blockSize": 2000,
+    "salt": "r222-v190-forest-bounty-native-choice-v1",
+    "candidateCount": 2000,
+    "selectCount": 24
+  },
+  "schedule": [
+    103651661,
+    103651939,
+    103651798,
+    103651318,
+    103651708,
+    103650454,
+    103650351,
+    103650774,
+    103651537,
+    103651813,
+    103651396,
+    103651609,
+    103651495,
+    103650364,
+    103650821,
+    103650991,
+    103650123,
+    103650477,
+    103650233,
+    103650647,
+    103651642,
+    103650091,
+    103651271,
+    103650127
+  ],
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v190",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v190",
+    "poolHash": "c1a537071446f21b8c8780b3b2954d821f36702518aac06f766bb1cfba0c9693",
+    "initialHealth": 40
+  },
+  "sources": {
+    "./diagnose-ai-forest-bounty-choice-v1.ts": "cf455fb07bbe2d2d4de5ef322333ea2ebd25c3ce02e881d3f5cf0987dfeecb0c",
+    "../lib/game/engine.ts": "cdeb85d826f6f008eadbf44dd3bd064da020349d414593530963330a841ff02c"
+  },
+  "maxPhases": 80,
+  "gate": {
+    "minGames": 12,
+    "all7Profiles": true,
+    "minAttackGain": 4,
+    "minHealthGain": 4,
+    "roundMin": 9,
+    "tierMin": 4,
+    "strict": "same physical board/hand/shop except held card consumed; no new pending interaction, no hidden state change or RNG advancement; own/card metadata equal vs actual baseline; every recorded monotonic resource >= baseline; other hand/shop bodies not shrunk; alternate group or friendly-board target only; actual board total +4 attack AND +4 health vs actual baseline"
+  }
+}

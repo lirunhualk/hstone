@@ -1,3 +1,5 @@
+import {S15_V191_ROSTER_VERSION,S15_V191_RETIRED_MINION_IDS,isV191RetiredMinion} from "../lib/game/s15-rotation-v191.ts";
+import {advanceHeadlessGameWithForestBountyChoiceObservation,type AiForestBountyChoiceObservation} from "../lib/game/engine.ts";
 import {advanceHeadlessGameWithTumultuousDiagnostics,gameTransitionWithTumultuousDiagnostics,type AiTumultuousReceipt} from "../lib/game/engine.ts";
 import {S15_V190_ROSTER_VERSION,S15_TUMULTUOUS_GROWTH_ID} from "../lib/game/s15-rotation-v190.ts";
 import {advanceHeadlessGameWithForestBountyDiagnostics} from "../lib/game/engine.ts";
@@ -674,7 +676,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V190_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V191_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -13403,4 +13405,112 @@ test("v190 real two-health purchase of ordinary Tumultuous Growth through each e
     const updated=next.trinketCounters[id];s=spellOnly(result.state,S15_TUMULTUOUS_GROWTH_ID,4);s.players[0].trinketIds=[id];s.players[0].trinketCounters[id]=updated;
     assert.equal(getTavernSpellPurchaseQuote(s,p.id,s.players[0].spellShop!.instanceId)?.currency,"gold");
   }
+});
+
+// R222 observation only. A real group-vs-single alternative with the native
+// Beast army trigger validates the instrument, not a formal AI improvement.
+test("v190 Forest Bounty detached actual choice observation detects immediate own-board Moonbeast synergy and leaves native baseline identical",()=>{
+  let s=v179Fixture(S15_V190_ROSTER_VERSION);
+  for(const id of ["s15-BG37_328","s15-BG37_326","s15-BGS_078","s15-BG35_602","s15-BGS_018","s15-BG19_010","s15-BG26_800"])s=engineerAdd(s,id);
+  s=forestBuy(s);const human=s.players[0],ai=s.players[1],held=human.hand.find(c=>c.definitionId===S15_FOREST_BOUNTY_ID)!;
+  const source=human.board.find(c=>c.definitionId==="s15-BG37_328")!;assert.equal(human.board.length,7);
+  ai.board=[...human.board];ai.hand=[held];ai.tavernTier=5;ai.gold=0;ai.freeRefreshes=0;ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];
+  human.board=[];human.hand=[];human.shop=[];human.spellShop=null;human.additionalSpellShop=[];human.gold=0;
+  for(const p of s.players){p.isHuman=false;p.heroPowerId=null;p.trinketIds=[];if(p!==ai){p.gold=0;p.freeRefreshes=0;}}
+  const rows:AiForestBountyChoiceObservation[]=[];
+  const next=advanceHeadlessGameWithForestBountyChoiceObservation(s,r=>rows.push(r));assert.deepEqual(next,advanceHeadlessGame(s));
+  const row=rows.find(r=>r.seat===ai.id&&r.spellId===held.instanceId);assert.ok(row);assert.equal(row.baselineTarget,null);
+  const alt=row.alternatives.find(a=>a.target===source.instanceId);assert.ok(alt?.accepted);
+  const sum=(b:typeof row.baseline.board)=>b.reduce((n,c)=>[n[0]+c.attack,n[1]+c.health],[0,0]);
+  const a=sum(alt.settled.board),b=sum(row.baseline.board);
+  assert.deepEqual([a[0]-b[0],a[1]-b[1]],[19,19]);
+  assert.deepEqual(alt.settled.resources.beastArmyAttackBonus-row.baseline.resources.beastArmyAttackBonus,3);
+  assert.equal(alt.settled.rng,row.before.rng);assert.equal(row.baseline.rng,row.before.rng);
+  assert.equal(alt.settled.globalUnchanged,true);assert.equal(row.baseline.globalUnchanged,true);
+  assert.equal(alt.settled.ownMeta,row.baseline.ownMeta);assert.deepEqual(alt.settled.cardMeta,row.baseline.cardMeta);
+  assert.deepEqual(alt.settled.board.map(c=>c.id),row.baseline.board.map(c=>c.id));
+});
+
+// R222 ordinary pool-only Mrrglton retirement; retain explicit generated
+// family cards and the mixed-season existing Sticker implementation.
+const MRRGLTON_PARENT_IDS=["BG35_140","BG35_141"] as const;
+const ERRGL_STICKER_ID="lesser-trinket-bg35-magicitem-309";
+function acquireV191Sticker(state:GameState):GameState{
+  const p=state.players[0];p.gold=30;state.round=Math.max(state.round,6);
+  state.pendingInteraction={kind:"trinketChoice",interactionId:"v191-sticker",playerId:p.id,sourceInstanceId:"v191-sticker-source",trinketTier:"lesser",optionIds:[ERRGL_STICKER_ID]};
+  const result=gameTransition(state,{type:"RESOLVE_INTERACTION",interactionId:"v191-sticker",optionInstanceId:ERRGL_STICKER_ID});assert.ok(result.accepted);
+  assert.ok(result.state.players[0].trinketIds.includes(ERRGL_STICKER_ID));assert.equal(result.state.players[0].gold,24);return result.state;
+}
+test("v191 only three ordinary Murloc identities removed, all tiers retain positive stock, three modes and v190 historical ordinary/golden preserved",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(1407253,undefined,season,S15_V190_ROSTER_VERSION),now=createGame(1407253,undefined,season,S15_V191_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(now.pool,id)).sort(),[...S15_V191_RETIRED_MINION_IDS].sort());
+    assert.deepEqual(Object.keys(now.pool).filter(id=>!Object.hasOwn(old.pool,id)),[]);assert.deepEqual(old.spellPool,now.spellPool);
+    assert.ok(S15_V191_RETIRED_MINION_IDS.every(id=>old.pool[id]>0));
+    const positive=Object.entries(now.pool).filter(([id,count])=>count>0&&getMinionDefinition(id).tribes?.includes("murloc"));
+    for(let tier=1;tier<=6;tier++)assert.ok(positive.some(([id])=>getMinionDefinition(id).tier===tier));
+    restoreSave(old);restoreSave(now);
+    for(const id of S15_V191_RETIRED_MINION_IDS){const invalid=structuredClone(now);invalid.pool[id]=1;assert.equal(normalizePersistedGameState(invalid),null);}
+  }
+  for(const id of S15_V191_RETIRED_MINION_IDS)for(const copies of [1,3]){
+    const old=engineerAdd(v179Fixture(S15_V190_ROSTER_VERSION),id,copies);
+    const source=old.players[0].board.find(c=>c.definitionId===id)!;assert.equal(source.golden,copies===3);assert.equal(source.poolCopies,copies);restoreSave(old);
+    const converted=structuredClone(old);converted.contentVersion=S15_V191_ROSTER_VERSION;for(const retired of S15_V191_RETIRED_MINION_IDS)delete converted.pool[retired];assert.equal(normalizePersistedGameState(converted),null);
+  }
+  let s=createGame(1407253,undefined,FROSTLAMP_SEASON_ID,S15_V191_ROSTER_VERSION);s.players[0].tavernTier=6;
+  for(let i=0;i<30;i++){s.players[0].gold=10;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(s.players[0].shop.length>0&&!s.players[0].shop.some(c=>isV191RetiredMinion(c.definitionId)));}restoreSave(s);
+});
+test("v191 real retained Errgl Sticker both generated parents cost no shared copies, true triple and family battlecry, no pool reintroduction on selling",()=>{
+  for(const [parent,rng] of [["BG35_140",1],["BG35_141",0xdeadbeef]] as const){
+    // Find a fixed control RNG that selects this parent on actual acquisition.
+    let s:GameState|undefined;
+    for(const fixed of [rng,0x87654321,0xabcdef01,0x9e3779b1,0x12345678,0xfedcba98]){
+      let trial=engineerAdd(v179Fixture(S15_V191_ROSTER_VERSION),"s15-BG31_149");trial.rngState=fixed;
+      trial=acquireV191Sticker(trial);
+      if(trial.players[0].hand.some(c=>c.definitionId===parent)){s=trial;break;}
+    }
+    assert.ok(s);const first=s.players[0].hand.find(c=>c.definitionId===parent)!;assert.ok(first.kind==="minion");assert.equal(first.poolCopies,0);restoreSave(s);
+    const target=s.players[0].board[0],oldStats=[target.attack,target.health];s=gameReducer(s,{type:"PLAY_HAND_CARD",cardInstanceId:first.instanceId});
+    const source=s.players[0].board.find(c=>c.instanceId===first.instanceId)!;assert.ok(source&&!source.golden);assert.equal(s.players[0].mrrgltonsPlayed,1);
+    const retained=s.players[0].board.find(c=>c.instanceId===target.instanceId)!;
+    assert.deepEqual([retained.attack-oldStats[0],retained.health-oldStats[1]],parent==="BG35_140"?[3,0]:[0,3]);
+    // Native free warband copy refresh: generated parents can be shown by an
+    // explicit copying effect but acquiring them must never create pool stock.
+    const trinket="greater-trinket-bg35-magicitem-930";s.players[0].gold=30;s.pendingInteraction={kind:"trinketChoice",interactionId:"v191-refresh",playerId:s.players[0].id,sourceInstanceId:"v191-refresh-source",trinketTier:"greater",optionIds:[trinket]};
+    s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"v191-refresh",optionInstanceId:trinket});assert.ok(s.players[0].trinketIds.includes(trinket));assert.equal(getTavernRefreshQuote(s,s.players[0].id)?.cost,0);
+    s=gameReducer(s,{type:"REFRESH_SHOP"});assert.equal(s.players[0].lastHelpfulRefreshKind,"warbandCopies");
+    const copy=s.players[0].shop.find(c=>c.definitionId===parent)!;assert.ok(copy);assert.equal(copy.poolCopies,0);assert.equal(copy.poolCopiesOnPurchase,undefined);restoreSave(s);
+    const index=s.players[0].shop.indexOf(copy);s.players[0].gold=30;s=gameReducer(s,{type:"BUY_MINION",shopIndex:index});
+    assert.ok(s.players[0].hand.some(c=>c.kind==="minion"&&c.instanceId===copy.instanceId&&c.poolCopies===0));
+    const invalid=structuredClone(s);const bad=invalid.players[0].hand.find(c=>c.kind==="minion"&&c.instanceId===copy.instanceId);assert.ok(bad?.kind==="minion");bad.poolCopies=1;assert.equal(normalizePersistedGameState(invalid),null);
+    // Actual start-of-recruit grants continue; use the sufficient physical
+    // two copies already owned and real random Sticker acquisitions to triple.
+    const enemy=s.players[1];enemy.board=[structuredClone(s.players[0].board[0])];enemy.board[0].instanceId="v191-enemy-"+parent;enemy.board[0].poolCopies=0;enemy.board[0].attack=1;enemy.board[0].health=1;
+    enemy.heroPowerId=null;enemy.trinketIds=[];enemy.gold=0;enemy.health=100;
+    for(const p of s.players.slice(2)){p.alive=false;p.health=0;p.board=[];p.hand=[];p.shop=[];p.gold=0;}
+    s.players[0].health=100;s.lobbySystemsEnabled=false;s.systemEventId=null;
+    for(let i=0;i<12&&!s.players[0].hand.some(c=>c.kind==="minion"&&c.definitionId===parent&&c.golden);i++){
+      s=gameReducer(s,{type:"END_TURN"});assert.equal(s.phase,"combat");s=gameReducer(s,{type:"CONTINUE"});assert.equal(s.phase,"recruit");
+      assert.ok(!s.players[0].hand.some(c=>c.kind==="minion"&&MRRGLTON_PARENT_IDS.some(id=>id===c.definitionId)&&c.poolCopies>0));
+      restoreSave(s);
+    }
+    const golden=s.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===parent&&c.golden);assert.ok(golden?.kind==="minion");assert.equal(golden.poolCopies,0);
+    const before=s.players[0].mrrgltonsPlayed;s=gameReducer(s,{type:"PLAY_HAND_CARD",cardInstanceId:golden.instanceId});
+    assert.equal(s.players[0].mrrgltonsPlayed,before+1);const at=s.players[0].board.findIndex(c=>c.definitionId===parent&&c.golden);assert.ok(at>=0);
+    s=gameReducer(s,{type:"SELL_MINION",boardIndex:at});assert.ok(S15_V191_RETIRED_MINION_IDS.every(id=>!Object.hasOwn(s.pool,id)));restoreSave(s);
+  }
+});
+test("v191 actual dynamic Murloc purchase classification: single printed tribe GreyMist and Brann typed only by retained Portrait",()=>{
+  let s=v179Fixture(S15_V191_ROSTER_VERSION);
+  const grey=getMinionDefinition(S15_GREYMIST_ID);assert.equal(grey.tribe,"murloc");assert.equal(grey.tribes,undefined);
+  s=buyCopies(s,S15_GREYMIST_ID,1);
+  const got=s.players[0].hand.find(c=>c.definitionId===S15_GREYMIST_ID);assert.ok(got?.kind==="minion"&&got.tribes.includes("murloc"));
+  const id="greater-trinket-bg30-magicitem-418";s.players[0].gold=30;
+  s.pendingInteraction={kind:"trinketChoice",interactionId:"v191-brann-portrait",playerId:s.players[0].id,sourceInstanceId:"v191-brann-source",trinketTier:"greater",optionIds:[id]};
+  s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"v191-brann-portrait",optionInstanceId:id});assert.ok(s.players[0].trinketIds.includes(id));
+  const printed=getMinionDefinition("BG_LOE_077");assert.equal(printed.tribe,"neutral");assert.deepEqual(printed.tribes,[]);
+  s=refreshOnly(s,"BG_LOE_077",1,6);const offer=s.players[0].shop[0];assert.ok(offer);
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});const bought=s.players[0].hand.find(c=>c.instanceId===offer.instanceId);
+  assert.ok(bought?.kind==="minion"&&bought.tribes.includes("murloc")&&bought.tribes.includes("dragon"));
+  restoreSave(s);
 });
