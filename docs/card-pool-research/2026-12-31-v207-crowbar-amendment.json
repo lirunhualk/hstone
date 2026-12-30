@@ -1,0 +1,16 @@
+{
+  "frozenCandidateCommit": "a7df355cfd2bc7846b6c0f4577cb90fed9b52f1a",
+  "frozenCandidateTree": "089e8545cb67fee587953f8a027eea147bfbc596",
+  "naturalRun": 52809722052,
+  "naturalJob": 163468049833,
+  "amendedFilesSha256": {
+    "lib/game/engine.ts": "d357cdfbeadde16db949287a5aa334a8363bf345cd170ac7bfd3ffd1ca581235",
+    "scripts/ai-seed-ledger.ts": "a4dd069f01912325cce271e284cbebfffb91063a57b002e58c28baae17476fb6",
+    "tests/crowbar-v207.test.ts": "6e3e1c971a2360964d233537540fe1fdc4eaf541e0781c1b14594d423c33d71b"
+  },
+  "amendments": {
+    "lib/game/engine.ts": "One erased Pick<CombatEnchantingGainResult,\"attackGainHealth\"|\"retentionMultiplier\"> type annotation for inferred fallback retentionMultiplier, original behavior unchanged. First exact full validation 52811077415 failed TSC TS2322 because full CombatEnchantingGainResult requires unused gainedKeywords; final Pick is limited to the two actual observed fields. Reconstruct original by reversing annotation; both TypeScript strip transforms SHA256 64c54cce5261e12db1516c9bc12f2242ba7b0c7e54d40407747ad3ba4de73502.",
+    "scripts/ai-seed-ledger.ts": "Chronological positioning of already-consumed R239 ledger row after R238, exact row content unchanged.",
+    "tests/crowbar-v207.test.ts": "Equivalent const declarations in existing eight controls (original lint prefer-const); additional ninth actual legal native Trip replacement \u2192 Candlestick Discover \u2192 Timewarp Moose play \u2192 combat Pirate acquisition in both versions, no prior business assertion weakened."
+  }
+}
