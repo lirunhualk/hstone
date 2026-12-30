@@ -1,0 +1,51 @@
+name: R226 exact v195 Tae'thelan third Tavern spell and immutable evidence
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 311b8355c48114ddbafd1cd01d8ea686fd6a03bd
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "311b8355c48114ddbafd1cd01d8ea686fd6a03bd"
+          test "$(git rev-parse HEAD^{tree})" = "5004a311fa93e14deb1638c30f90f841bcb77f2c"
+          test "$(git rev-parse HEAD^)" = "16fd86cae736d1c099a717e219fbd8184500aeb4"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build:pages
+      - name: Verify both interrupted original prefixes and complete fresh archive without replay
+        run: |
+          mkdir -p /tmp/r226-parent /tmp/r226-verify-original /tmp/r226-verify-taunt
+          git archive HEAD^ | tar -x -C /tmp/r226-parent
+          git archive HEAD^ | tar -x -C /tmp/r226-verify-original
+          git archive HEAD^ | tar -x -C /tmp/r226-verify-taunt
+          ln -s "$PWD/node_modules" /tmp/r226-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-30-v195-taethelan"
+          Q="$PWD/docs/ai-late-game-research/2026-12-30-v194-taunt-target-interrupted"
+          (cd /tmp/r226-verify-original && gzip -dc "$P-interrupted-frozen.patch.gz" | git apply)
+          (cd /tmp/r226-verify-taunt && gzip -dc "$Q-frozen.patch.gz" | git apply)
+          node scripts/verify-r226-interrupted-prefixes.mjs /tmp/r226-verify-original /tmp/r226-verify-taunt
+          node --experimental-strip-types scripts/smoke-s15-v195-taethelan.ts --baseline-dir /tmp/r226-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r226-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Actual Chromium three viewport new third and old fourth free purchase and reload
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r226-browser
+        run: node --experimental-strip-types scripts/verify-v195-taethelan-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
