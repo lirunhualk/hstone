@@ -1,3 +1,4 @@
+import {hasV202Rules,S15_NAZJATAR_POSTCARD_ID,nazjatarPostcardThreshold} from "./s15-rotation-v202.ts";
 import {hasV201Rules,S15_GREATER_URN_ID,greaterUrnAttack} from "./s15-rotation-v201.ts";
 import {hasV200Rules,S15_LAVA_LAMP_ID,lavaLampThreshold} from "./s15-rotation-v200.ts";
 import {hasV199Rules,S15_SHARK_CANNON_ID,sharkCannonThreshold} from "./s15-rotation-v199.ts";
@@ -714,6 +715,15 @@ export type SharkCannonReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
  | {kind:"spend";seat:PlayerId;profile:string;round:number;id:string;category:AiRecruitGoldCategory;amount:number;goldAfterPayment:number;goldSpentThisTurn:number;threshold:number;encodedBefore:number;encodedAfter:number;pulses:SharkCannonPulse[]};
+export type PostcardReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
+ | {kind:"play";seat:PlayerId;profile:string;round:number;id:string;sourceInstanceId:string;tribes:readonly Tribe[];threshold:number;counterBefore:number;counterAfter:number;triggered:boolean;handBefore:number;handAfter:number;tavernTier:number;added:number;rewards:readonly {id:string;definitionId:string}[]};
+const postcardObservers=new WeakMap<GameState,(r:PostcardReceipt)=>void>();
+function postcardAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:Extract<PostcardReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(cardId!==S15_NAZJATAR_POSTCARD_ID)return;
+ postcardObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,source,cost,goldBefore,goldAfter,goldSpentDelta,counter:player.trinketCounters[id]??0});
+}
 type UrnUnit={id:string;definitionId:string;tribes:readonly Tribe[];golden:boolean;attack:number;health:number;zone:"board"|"hand"|"shop"};
 export type GreaterUrnReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
@@ -782,7 +792,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -2211,6 +2221,8 @@ export function getTrinketProgressText(
     Math.floor(player.trinketCounters[definition.id] ?? 0),
   );
   switch (definition.cardId) {
+    case S15_NAZJATAR_POSTCARD_ID:
+      return hasV202Rules(rosterVersion)?`再使用${nazjatarPostcardThreshold(rosterVersion)-progress}张纳迦牌后，随机获取一张塑造法术的法术牌`:null;
     case S15_LAVA_LAMP_ID:
       return hasV200Rules(rosterVersion)?`再出售${lavaLampThreshold(rosterVersion)-progress}个随从后，随机获取一张元素牌`:null;
     case SHARK_CANNON_CARD_ID: {
@@ -4277,6 +4289,7 @@ function grantTrinketDefinitionWithoutCost(
   miniatureShipAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   sharkCannonAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   lavaLampAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  postcardAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
 
@@ -4329,6 +4342,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   miniatureShipAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   sharkCannonAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   lavaLampAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  postcardAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if(purchased.cardId===S15_GREATER_URN_ID)applyGreaterUrnAura(state,player,copyId,"souvenirCopy");
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
@@ -4365,7 +4379,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4417,6 +4431,7 @@ function replaceTripVouchersWithGreaterTrinket(
   miniatureShipAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   sharkCannonAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   lavaLampAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
+  postcardAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
 }
@@ -4737,6 +4752,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const postcard=drawn.find(d=>d.cardId===S15_NAZJATAR_POSTCARD_ID);
+    if(postcard)postcardObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:postcard.id,source:options.source,cost:postcard.cost,affordable:postcard.cost<=player.gold,chosen:choice?.id===postcard.id});
     const urn=drawn.find(d=>d.cardId===S15_GREATER_URN_ID);
     if(urn)greaterUrnObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:urn.id,source:options.source,cost:urn.cost,affordable:urn.cost<=player.gold,chosen:choice?.id===urn.id});
     const lamp=drawn.find(d=>d.cardId===S15_LAVA_LAMP_ID);
@@ -8571,11 +8588,16 @@ function applyAfterMinionPlayedTrinkets(
 
   const playedNaga =
     event.tribes.includes("naga") || event.tribes.includes("all");
-  if (
-    playedNaga &&
-    playerHasTrinketCardId(player, NAZJATAR_POSTCARD_CARD_ID)
-  ) {
-    addRandomSpellcraftSpells(state, player, 1);
+  if(playedNaga){
+    const postcards=playerTrinkets(player).filter(t=>t.cardId===NAZJATAR_POSTCARD_CARD_ID);
+    const versioned=hasV202Rules(state.contentVersion),threshold=nazjatarPostcardThreshold(state.contentVersion);
+    // Legacy behavior intentionally triggers once even when there is a duplicate.
+    for(const trinket of versioned?postcards:postcards.slice(0,1)){
+      const observe=postcardObservers.get(state),counterBefore=player.trinketCounters[trinket.id]??0;
+      const triggered=!versioned||advanceTrinketCounter(player,trinket,threshold),handBefore=player.hand.length,oldIds=observe?new Set(player.hand.map(c=>c.instanceId)):null;
+      const added=triggered?addRandomSpellcraftSpells(state,player,1):0;
+      if(observe)observe({kind:"play",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:trinket.id,sourceInstanceId:event.sourceInstanceId,tribes:[...event.tribes],threshold,counterBefore,counterAfter:player.trinketCounters[trinket.id]??0,triggered,handBefore,handAfter:player.hand.length,tavernTier:player.tavernTier,added,rewards:player.hand.filter(c=>c.kind==="spellcraft"&&!oldIds!.has(c.instanceId)).map(c=>({id:c.instanceId,definitionId:c.definitionId}))});
+    }
   }
 
   const playedDemon =
@@ -46710,6 +46732,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Actual Postcard acquisition, hand-play counter and native generated spellcraft. */
+export function advanceHeadlessGameWithPostcardDiagnostics(state:GameState,observe:(r:PostcardReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:PostcardReceipt[]=[];postcardObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{postcardObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Native Urn acquisition, army bonus on real purchases and combat summons. */
 export function advanceHeadlessGameWithGreaterUrnDiagnostics(state:GameState,observe:(r:GreaterUrnReceipt)=>void):GameState{
