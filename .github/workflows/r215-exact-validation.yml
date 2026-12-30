@@ -1,0 +1,54 @@
+name: R221 exact v190 Tumultuous Growth and support-order validation
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 537a2af76bc489dfafc239ae6b4ea44bca7d4a75
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "537a2af76bc489dfafc239ae6b4ea44bca7d4a75"
+          test "$(git rev-parse HEAD^{tree})" = "1ab2fe7da3fc2c2f697facba7a9808c2f650a312"
+          test "$(git rev-parse HEAD^)" = "14005716ddb84d8e4c5ad5134789d82e6a3f3256"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build:pages
+      - name: Verify all three immutable native archives without replay
+        run: |
+          mkdir -p /tmp/r221-frozen-parent /tmp/r221-pre-review-verifier
+          git archive HEAD^ | tar -x -C /tmp/r221-frozen-parent
+          git archive HEAD | tar -x -C /tmp/r221-pre-review-verifier
+          ln -s "$PWD/node_modules" /tmp/r221-frozen-parent/node_modules
+          ln -s "$PWD/node_modules" /tmp/r221-pre-review-verifier/node_modules
+          D="$PWD/docs/card-pool-research/2026-12-30-v190-tumultuous-growth-pre-review"
+          cp /tmp/r221-frozen-parent/lib/game/engine.ts /tmp/r221-pre-review-verifier/lib/game/engine.ts
+          (cd /tmp/r221-pre-review-verifier && gzip -dc "$D-engine.patch.gz" | git apply)
+          cp "$D-frozen-script.ts.txt" /tmp/r221-pre-review-verifier/scripts/smoke-s15-v190-tumultuous-growth.ts
+          node --experimental-strip-types /tmp/r221-pre-review-verifier/scripts/smoke-s15-v190-tumultuous-growth.ts --baseline-dir /tmp/r221-frozen-parent --manifest "$D-protocol.json" --archive "$D-raw.jsonl.gz" --report "$D-report.json" --verify
+          node scripts/verify-recruit-only-support-order-v189-archive.mjs
+          node scripts/verify-v190-tumultuous-final-archive.mjs
+      - name: Install pinned real-browser dependencies and exact card portrait
+        run: |
+          npm install --prefix /tmp/hstone-r221-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+          npm run assets:sync -- --card-id BG37_901
+      - name: Actual Chromium new and old targeted Tavern spell
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r221-browser
+        run: node --experimental-strip-types scripts/verify-v190-tumultuous-growth-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
