@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 193e8887e05a787681731b491886aaa3dff06fe9
+          ref: a0817bdef10e3df50c2641c4b0253883507b2145
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -21,8 +21,8 @@ jobs:
           node-version: '24'
       - name: Assert exact candidate tree
         run: |
-          test "$(git rev-parse HEAD)" = "193e8887e05a787681731b491886aaa3dff06fe9"
-          test "$(git rev-parse HEAD^{tree})" = "93653c5481afc50d7fba42b7904a90e5ca501628"
+          test "$(git rev-parse HEAD)" = "a0817bdef10e3df50c2641c4b0253883507b2145"
+          test "$(git rev-parse HEAD^{tree})" = "4c2024f2d3290085b1799de2b8ddfb05eb7e89fe"
           test "$(git rev-parse HEAD^)" = "781b9dabb758083006b365225db829514e0da560"
           git show -s --format='%H %T %P' HEAD
       - run: npm ci --no-audit --no-fund
@@ -47,13 +47,13 @@ jobs:
             final=pathlib.Path(name).read_bytes()
             assert sha(final)==amendment["amendedFilesSha256"].get(name,digest),name
             if name=="lib/game/engine.ts":
-              assert final.replace(b"const gain:CombatEnchantingGainResult=leftmost?",b"const gain=leftmost?",1)==original
+              assert final.replace(b'const gain:Pick<CombatEnchantingGainResult,"attackGainHealth"|"retentionMultiplier">=leftmost?',b"const gain=leftmost?",1)==original
             if name=="scripts/ai-seed-ledger.ts":
               assert sorted(final.splitlines())==sorted(original.splitlines())
           PY
           node --experimental-strip-types --input-type=module - <<'JS'
           import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {stripTypeScriptTypes} from "node:module";import {createHash} from "node:crypto";
-          const s=readFileSync("lib/game/engine.ts","utf8"),old=s.replace("const gain:CombatEnchantingGainResult=leftmost?","const gain=leftmost?");const a=stripTypeScriptTypes(old,{mode:"transform"}),b=stripTypeScriptTypes(s,{mode:"transform"});assert.equal(a,b);assert.equal(createHash("sha256").update(a).digest("hex"),"64c54cce5261e12db1516c9bc12f2242ba7b0c7e54d40407747ad3ba4de73502");
+          const s=readFileSync("lib/game/engine.ts","utf8"),old=s.replace('const gain:Pick<CombatEnchantingGainResult,"attackGainHealth"|"retentionMultiplier">=leftmost?',"const gain=leftmost?");const a=stripTypeScriptTypes(old,{mode:"transform"}),b=stripTypeScriptTypes(s,{mode:"transform"});assert.equal(a,b);assert.equal(createHash("sha256").update(a).digest("hex"),"64c54cce5261e12db1516c9bc12f2242ba7b0c7e54d40407747ad3ba4de73502");
           JS
           mkdir -p /tmp/r239-parent
           git archive HEAD^ | tar -x -C /tmp/r239-parent
