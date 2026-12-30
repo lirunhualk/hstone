@@ -1,0 +1,55 @@
+name: R228 frozen fresh native v197 typeless trinket price audit only
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  native-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: a0ed932ae4035f9d685769af12e4310e43a0aeaa
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert frozen candidate and parent
+        run: |
+          test "$(git rev-parse HEAD)" = "a0ed932ae4035f9d685769af12e4310e43a0aeaa"
+          test "$(git rev-parse HEAD^{tree})" = "c63935aad9cd2296fa3553cd6f218de9a6ab3f30"
+          test "$(git rev-parse HEAD^)" = "565bfb07600cb9d3d0a6cc54ac9707ae0f3e5233"
+      - run: npm ci --no-audit --no-fund
+      - name: Frozen independent 20 new and 4 legacy games
+        run: |
+          mkdir -p /tmp/r228-parent
+          git archive HEAD^ | tar -x -C /tmp/r228-parent
+          ln -s "$PWD/node_modules" /tmp/r228-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-30-v197-neutral-trinket-price"
+          node --experimental-strip-types scripts/smoke-s15-v197-neutral-trinket-price.ts --baseline-dir /tmp/r228-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r228-run-raw.jsonl --report /tmp/r228-run-report.json
+      - name: Preserve actual original raw and report in public job log
+        if: always()
+        run: |
+          if test -f /tmp/r228-run-raw.jsonl; then
+            gzip -n -c /tmp/r228-run-raw.jsonl >/tmp/r228-run-raw.jsonl.gz
+            wc -l /tmp/r228-run-raw.jsonl
+            sha256sum /tmp/r228-run-raw.jsonl /tmp/r228-run-raw.jsonl.gz
+            echo R228_RAW_GZ_BASE64_BEGIN
+            base64 -w 120 /tmp/r228-run-raw.jsonl.gz
+            echo R228_RAW_GZ_BASE64_END
+          fi
+          if test -f /tmp/r228-run-report.json; then
+            echo R228_REPORT_BASE64_BEGIN
+            base64 -w 120 /tmp/r228-run-report.json
+            echo R228_REPORT_BASE64_END
+          fi
+      - name: Verify original complete archive without replay
+        run: |
+          P="$PWD/docs/card-pool-research/2026-12-30-v197-neutral-trinket-price"
+          node --experimental-strip-types scripts/smoke-s15-v197-neutral-trinket-price.ts --baseline-dir /tmp/r228-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r228-run-raw.jsonl.gz --report /tmp/r228-run-report.json --verify
+          git diff --exit-code
