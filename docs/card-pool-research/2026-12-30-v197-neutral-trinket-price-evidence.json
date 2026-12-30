@@ -1,0 +1,138 @@
+{
+  "scope": "Fixed client 247416→260747 two registered active hybrid-pool neutral trinket prices only. Existing effect text unchanged; no claim that the old hybrid trinket pool is official current pool. Official historical exact effect evidence: 30.2 descriptions; exact latest costs from fixed bilingual client records.",
+  "officialHistoricalRules": "https://hearthstone.blizzard.com/en-us/news/24122902/30-2-patch-notes",
+  "fixedSources": [
+    {
+      "version": 247416,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_403",
+          "dbfId": 111488,
+          "name": "Ironforge Anvil",
+          "cost": 4,
+          "text": "<b>Start of Combat:</b> Triple the stats of your minions with no type.",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "START_OF_COMBAT",
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_981",
+          "dbfId": 112850,
+          "name": "The Eye of Dalaran",
+          "cost": 4,
+          "text": "[x]Whenever a friendly\nminion with no type dies,\nget a random Tavern spell.",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "version": 247416,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_403",
+          "dbfId": 111488,
+          "name": "铁炉堡锻砧",
+          "cost": 4,
+          "text": "<b>战斗开始时：</b>使你没有类型的随从的属性值变为三倍。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "START_OF_COMBAT",
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_981",
+          "dbfId": 112850,
+          "name": "达拉然之眼",
+          "cost": 4,
+          "text": "每当一个没有类型的友方随从死亡时，随机获取一张酒馆法术牌。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_403",
+          "dbfId": 111488,
+          "name": "Ironforge Anvil",
+          "cost": 1,
+          "text": "<b>Start of Combat:</b> Triple the stats of your minions with no type.",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "START_OF_COMBAT",
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_981",
+          "dbfId": 112850,
+          "name": "The Eye of Dalaran",
+          "cost": 2,
+          "text": "[x]Whenever a friendly\nminion with no type dies,\nget a random Tavern spell.",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_403",
+          "dbfId": 111488,
+          "name": "铁炉堡锻砧",
+          "cost": 1,
+          "text": "<b>战斗开始时：</b>使你没有类型的随从的属性值变为三倍。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "START_OF_COMBAT",
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_981",
+          "dbfId": 112850,
+          "name": "达拉然之眼",
+          "cost": 2,
+          "text": "每当一个没有类型的友方随从死亡时，随机获取一张酒馆法术牌。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    }
+  ]
+}

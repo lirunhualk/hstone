@@ -1,0 +1,20 @@
+{
+  "manifestSha256": "8a4d0ea3251412f28351e438c3b818718a8810438c238fd0b45b008395318be5",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "584dc1130a0d22630f26640d246da3cb31d7f6451394eb706d9ea3d4775f2261",
+    "lib/game/engine.ts": "c908f4de73d77dbc89c148d722e164c098bc300e3e3d481ceb238038f693c609",
+    "lib/game/lobby-systems.ts": "09536f2ea9571c7fa77278c47e1f03d51d32d45ff3d2144f157e156c1d2fd4fa",
+    "lib/game/s15-rotation-v196.ts": "3c8ba84ff143aeed6af22f598193019863e4afb604ee9341b6d39b69054a263d",
+    "lib/game/s15-rotation-v197.ts": "e58efe1ee89741eff45dd9f398df9c9020e484c85bb26a6959386bdedbb3872a",
+    "scripts/smoke-s15-v197-neutral-trinket-price.ts": "5e7cecad1fb75dba13ffd968ad5687789bd2d9d0e99b64774207bc01746f840b"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "d1a785ee4576f8f6f8f685182c53f0372bf2754f856ccae25b39d11de4ea2032",
+    "lib/game/engine.ts": "a5cd9a84a5a5f680fbf3576c8efff916b5e0184b2133bae05d0131e98c03caef",
+    "lib/game/lobby-systems.ts": "8cfb0c1a158ae84063ff014c9a9604d07a9bcb89a4cbeb76faad6562b636f82c",
+    "lib/game/s15-rotation-v196.ts": "9c4e359cae67f387af2bba515bb63ee8b5b031fe315daa9dee02254984800da3",
+    "lib/game/save.ts": "a9feacee9b916a9a384eb98b837eb21c464c1da1c54f650ba533d5382257e2cc",
+    "scripts/ai-seed-ledger.ts": "bd2e3379eca99d3276c74a5a4ce87099eca619a7d1b395de265d79c446a3b752",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  }
+}

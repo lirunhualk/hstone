@@ -1,3 +1,4 @@
+import {neutralTrinketVersionedCost} from "./s15-rotation-v197.ts";
 import {hasV196Rules,heartOfForestCost,S15_HEART_OF_FOREST_ID} from "./s15-rotation-v196.ts";
 import {hasV175Rules,VAULT_SYSTEM_EVENT_ID} from "./s15-rotation-v175.ts";
 import type {
@@ -702,6 +703,8 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  const neutralCost=neutralTrinketVersionedCost(definition.cardId,rosterVersion);
+  if(neutralCost!==undefined)return {...definition,cost:neutralCost};
   if(hasV196Rules(rosterVersion)&&definition.cardId===S15_HEART_OF_FOREST_ID)return {...definition,cost:heartOfForestCost(rosterVersion),description:"你的酒馆法术使随从额外获得+1/+1。在你从手牌施放5个酒馆法术后，提升此效果。"};
   return definition;
 }
