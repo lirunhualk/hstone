@@ -1,0 +1,12 @@
+{
+  "reason": "First complete exact CI 52836712973: lint prefer-const at one test-only binding; no production, assertion or natural data change.",
+  "amendedFilesSha256": {
+    "tests/trinket-combat-effects.test.ts": "49be2232bd6266fd42f2ff3226893f2c8d01b3b0efafe8c434550ec349717aa0"
+  },
+  "oneExactReverseMapping": {
+    "path": "tests/trinket-combat-effects.test.ts",
+    "new": "  const s=deathRewardChoice(deathRewardGame(DEATH_NEW),cardId,0).n;",
+    "old": "  let s=deathRewardChoice(deathRewardGame(DEATH_NEW),cardId,0).n;",
+    "originalDigest": "6dab7ace801a2741e44886213725129fe7fbe1b318274da4d8e521d24426ee80"
+  }
+}

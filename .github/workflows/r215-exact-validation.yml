@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 7470fcb1a6796934c0eab901cbf19f2afc32a86f
+          ref: 7f1197671e687f64f3d1f5424bf7479333d3e8ec
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -21,8 +21,8 @@ jobs:
           node-version: '24'
       - name: Assert exact candidate tree
         run: |
-          test "$(git rev-parse HEAD)" = "7470fcb1a6796934c0eab901cbf19f2afc32a86f"
-          test "$(git rev-parse HEAD^{tree})" = "1ac0dfbc08ce1d6c54a741adec9d5d21c1f7ad33"
+          test "$(git rev-parse HEAD)" = "7f1197671e687f64f3d1f5424bf7479333d3e8ec"
+          test "$(git rev-parse HEAD^{tree})" = "e967ae91ca71a8724a9a03c158cfae65a22cdfbe"
           test "$(git rev-parse HEAD^)" = "32eeb77964c1ad909b073fca987bdb02018bb13e"
           git show -s --format='%H %T %P' HEAD
       - run: npm ci --no-audit --no-fund
@@ -36,8 +36,16 @@ jobs:
           import hashlib,json,pathlib
           p=pathlib.Path("docs/card-pool-research/2026-12-31-v210-death-rewards-protocol.json")
           protocol=json.loads(p.read_text())
+          amendment=json.loads(pathlib.Path("docs/card-pool-research/2026-12-31-v210-death-rewards-amendment.json").read_text())
+          mapping=amendment["oneExactReverseMapping"]
           for name,digest in protocol["candidateFilesSha256"].items():
-            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+            data=pathlib.Path(name).read_bytes()
+            assert hashlib.sha256(data).hexdigest()==amendment["amendedFilesSha256"].get(name,digest),name
+            if name==mapping["path"]:
+              new=mapping["new"].encode(); old=mapping["old"].encode()
+              assert data.count(new)==1 and mapping["originalDigest"]==digest
+              assert hashlib.sha256(data.replace(new,old,1)).hexdigest()==digest
+
           assert hashlib.sha256(pathlib.Path("docs/card-pool-research/2026-12-31-v210-death-rewards-raw.jsonl.gz").read_bytes()).hexdigest()=="bcc001e70792f193bb6ee4489a7d654983187db72fd52d77b78b46f84d8dae7a"
           PY
           mkdir -p /tmp/r242-parent

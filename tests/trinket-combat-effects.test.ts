@@ -1804,7 +1804,7 @@ test("v210 actual fees, dynamic remaining, two separate battle death windows and
 });
 test("v210 exact partial carry, full-hand burns each threshold, then legacy/new persistence stays separate",()=>{
  for(const cardId of [S15_LUCKY_TABBY_ID,S15_STORMCOIL_STICKER_ID]){
-  let s=deathRewardChoice(deathRewardGame(DEATH_NEW),cardId,0).n;
+  const s=deathRewardChoice(deathRewardGame(DEATH_NEW),cardId,0).n;
   const id=s.players[0].trinketIds[0],rule=deathRewardTrinketRules(cardId,DEATH_NEW);
   s.players[0].hand=Array.from({length:10},(_,i)=>minion("murloc-tidehunter","r242-burn-"+i));
   s.players[0].board=scallywagDeathChain("r242-burn-death");s.players[1].board=[passiveWall("r242-burn-wall",{attack:100,health:10000})];
