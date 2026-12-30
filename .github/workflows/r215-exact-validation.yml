@@ -1,59 +1,53 @@
-name: R235 exact v203 Nomi Sticker native archive and real Chromium
+name: R236 frozen v204 Elemental Trinkets native audit
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  natural:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 368dad91260f66a46a43cb2a2da850227fd15a96
+          ref: 0ecbd09d196ab474996d0e4b9bf27f9a9e762dc3
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Assert exact candidate tree
+      - name: exact frozen native candidate
         run: |
-          test "$(git rev-parse HEAD)" = "368dad91260f66a46a43cb2a2da850227fd15a96"
-          test "$(git rev-parse HEAD^{tree})" = "e31bf79a0de0501b6e352eedfc599f71764b2782"
-          test "$(git rev-parse HEAD^)" = "54d336ce0ae8fcf5433a0be5af2ff13ad9c13cb8"
-          git show -s --format='%H %T %P' HEAD
+          test "$(git rev-parse HEAD)" = "0ecbd09d196ab474996d0e4b9bf27f9a9e762dc3"
+          test "$(git rev-parse HEAD^{tree})" = "77b15d43f6264d2f2c2e665d47ad205c91afb77f"
+          test "$(git rev-parse HEAD^)" = "368dad91260f66a46a43cb2a2da850227fd15a96"
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      - name: Obtain actual Nomi Sticker artwork
-        run: npm run assets:sync -- --card-id BG30_MagicItem_544 --card-id BG30_MagicItem_544t
-      - run: npm run build:pages
-      - name: Frozen native source digest and exact complete raw archive offline, no replay
+      - run: node --experimental-strip-types --test tests/elemental-trinkets-v204.test.ts
+      - name: Run one predeclared native 20+4 audit
         run: |
-          python - <<'PY'
-          import hashlib,json,pathlib
-          p=pathlib.Path("docs/card-pool-research/2026-12-30-v203-nomi-sticker-protocol.json")
-          protocol=json.loads(p.read_text())
-          for name,digest in protocol["candidateFilesSha256"].items():
-            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
-          initial=json.loads(pathlib.Path("docs/card-pool-research/2026-12-30-v203-nomi-sticker-initial-protocol.json").read_text())
-          assert hashlib.sha256(pathlib.Path("docs/card-pool-research/2026-12-30-v203-nomi-sticker-initial-audit.ts.txt").read_bytes()).hexdigest()==initial["candidateFilesSha256"]["scripts/smoke-s15-v203-nomi-sticker.ts"]
-          PY
-          mkdir -p /tmp/r235-parent
-          git archive HEAD^ | tar -x -C /tmp/r235-parent
-          ln -s "$PWD/node_modules" /tmp/r235-parent/node_modules
-          P="$PWD/docs/card-pool-research/2026-12-30-v203-nomi-sticker"
-          node --experimental-strip-types scripts/smoke-s15-v203-nomi-sticker.ts --baseline-dir /tmp/r235-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
-          cp "$P-initial-audit.ts.txt" scripts/.r235-initial-audit.ts
-          node --experimental-strip-types scripts/.r235-initial-audit.ts --baseline-dir /tmp/r235-parent --manifest "$P-initial-seeds.json" --protocol "$P-initial-protocol.json" --archive "$P-initial-raw.jsonl.gz" --report "$P-initial-report.json" --verify
-          rm scripts/.r235-initial-audit.ts
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r235-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Actual Chromium three viewports old/new lesser/greater/copied Nomi, actual hand plays, refresh and reloads
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r235-browser
-        run: node --experimental-strip-types scripts/verify-v203-nomi-sticker-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
+          mkdir -p /tmp/r236-parent
+          git archive HEAD^ | tar -x -C /tmp/r236-parent
+          ln -s "$PWD/node_modules" /tmp/r236-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-31-v204-elemental-trinkets"
+          node --experimental-strip-types scripts/smoke-s15-v204-elemental-trinkets.ts --baseline-dir /tmp/r236-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r236-native.jsonl --report /tmp/r236-report.json
+          gzip -n -c /tmp/r236-native.jsonl > /tmp/r236-native.jsonl.gz
+          node --experimental-strip-types scripts/smoke-s15-v204-elemental-trinkets.ts --baseline-dir /tmp/r236-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r236-native.jsonl.gz --report /tmp/r236-report.json --verify
+      - name: Print complete raw native archive and report for durable capture
+        if: always()
+        run: |
+          if test -f /tmp/r236-native.jsonl; then
+            gzip -n -c /tmp/r236-native.jsonl > /tmp/r236-native.jsonl.gz
+            sha256sum /tmp/r236-native.jsonl /tmp/r236-native.jsonl.gz
+            echo RAW_BASE64_R236_BEGIN
+            base64 -w0 /tmp/r236-native.jsonl.gz; echo
+            echo RAW_BASE64_R236_END
+          fi
+          if test -f /tmp/r236-report.json; then
+            echo REPORT_BASE64_R236_BEGIN
+            base64 -w0 /tmp/r236-report.json; echo
+            echo REPORT_BASE64_R236_END
+          fi
+      - run: git diff --exit-code
