@@ -1,3 +1,4 @@
+import {taethelanPurchaseInterval,TAE_THELAN_POWER} from "./s15-rotation-v195.ts";
 import {heroGrowthInterval} from "./s15-rotation-v194.ts";
 import {isV193RetiredTavernSpell} from "./s15-rotation-v193.ts";
 import {hasV185Rules,S15_OTHAAR_POWER_ID} from "./s15-rotation-v185.ts";
@@ -1698,6 +1699,11 @@ function setHeroPowerCounter(
 
 export type HeroGrowthReceipt={kind:"assign"|"buy"|"turn";playerId:PlayerId;round:number;powerId:string;before:Record<string,number>;after:Record<string,number>;interval:number;multiplier:number};
 const heroGrowthObservers=new WeakMap<GameState,(r:HeroGrowthReceipt)=>void>();
+export type TaeThelanReceipt =
+  | {kind:"assign";playerId:PlayerId;round:number;interval:number;progress:number}
+  | {kind:"buy";playerId:PlayerId;profile:string;round:number;tier:number;spellId:string;definitionId:string;currency:"gold"|"health";cost:number;costWithoutHero:number;interval:number;progressBefore:number;progressAfter:number;
+      sharedFreeBefore:number;sharedFreeAfter:number;sharedDiscountBefore:number;sharedDiscountAfter:number;goldBeforePay:number;goldAfterPay:number;healthArmorBeforePay:number;healthArmorAfterPay:number;freeByHero:boolean};
+const taeThelanObservers=new WeakMap<GameState,(r:TaeThelanReceipt)=>void>();
 function assignHeroPower(
   state: GameState,
   player: PlayerState,
@@ -1724,6 +1730,7 @@ function assignHeroPower(
     playerHasHeroPower(player, "freeRefreshAtTurnStart");
   trimTavernForAssignedHeroPower(state, player);
   if(observer&&(playerHasHeroPower(player,"growingTavernBuff")||playerHasHeroPower(player,"growingTavernSpellBuff")))observer({kind:"assign",playerId:player.id,round:currentRound,powerId:heroPowerId,before,after:{...player.heroPowerCounters},interval:heroGrowthInterval(state.contentVersion),multiplier:1});
+  if(heroPowerId===TAE_THELAN_POWER)taeThelanObservers.get(state)?.({kind:"assign",playerId:player.id,round:currentRound,interval:taethelanPurchaseInterval(player.heroPowerCounters),progress:heroPowerCounter(player,"taethelanSpells")});
 }
 
 function assignHeroDefinition(
@@ -10614,7 +10621,7 @@ function usesTaeThelanFreeTavernSpell(
 ): boolean {
   return (
     playerHasHeroPower(player, "freeFourthTavernSpell") &&
-    heroPowerCounter(player, "taethelanSpells") === 3
+    heroPowerCounter(player, "taethelanSpells") === taethelanPurchaseInterval(player.heroPowerCounters)-1
   );
 }
 
@@ -15333,6 +15340,16 @@ function buyTavernSpell(
   if (!quote?.affordable) {
     return false;
   }
+  const cycleObserver=player.heroPowerId===TAE_THELAN_POWER?taeThelanObservers.get(state):undefined;
+  const cycleBefore=cycleObserver?{
+    interval:taethelanPurchaseInterval(player.heroPowerCounters),
+    progressBefore:heroPowerCounter(player,"taethelanSpells"),
+    sharedFreeBefore:player.freeTavernSpellPurchases,
+    sharedDiscountBefore:player.nextTavernSpellDiscount,
+    freeByHero:usesTaeThelanFreeTavernSpell(player),
+    costWithoutHero:Math.max(0,tavernSpellPurchaseCost({...player,heroPowerCounters:{...player.heroPowerCounters,taethelanSpells:0}},spell)-
+      (quote.currency==="gold"?(spell.shopGoldPriceReduction??0):0)),
+  }:undefined;
   const tracker=aiResourceSpellTrackers.get(state);
   const effect=tracker?.player===player?getTavernSpellDefinition(spell.definitionId).effect:undefined;
   const observed=effect&&AI_RESOURCE_SPELL_EFFECTS.has(effect)?{
@@ -15379,11 +15396,13 @@ function buyTavernSpell(
   ) {
     fillShop(state, player, false);
   }
+  const goldBeforePay=player.gold,healthArmorBeforePay=player.health+player.armor;
   if (currency === "health") {
     payRecruitHealth(state,player,cost,"spell",spell.instanceId,spell.definitionId);
   } else {
     spendGold(state, player, cost, "spell");
   }
+  const goldAfterPay=player.gold,healthArmorAfterPay=player.health+player.armor;
   if (tavernSpellPurchaseCurrency(spell) === "gold") {
     for (const source of player.board) if (timewarpSources(source, "discountSpells").length > 0) {
       setEffectCounter(source, "timewarpDiscountUses", effectCounter(source, "timewarpDiscountUses", 0) + 1);
@@ -15402,9 +15421,12 @@ function buyTavernSpell(
     setHeroPowerCounter(
       player,
       "taethelanSpells",
-      (heroPowerCounter(player, "taethelanSpells") + 1) % 4,
+      (heroPowerCounter(player, "taethelanSpells") + 1) % taethelanPurchaseInterval(player.heroPowerCounters),
     );
   }
+  if(cycleObserver&&cycleBefore)cycleObserver({kind:"buy",playerId:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier:player.tavernTier,spellId:spell.instanceId,definitionId:spell.definitionId,currency,cost,
+    ...cycleBefore,progressAfter:heroPowerCounter(player,"taethelanSpells"),sharedFreeAfter:player.freeTavernSpellPurchases,sharedDiscountAfter:player.nextTavernSpellDiscount,
+    goldBeforePay,goldAfterPay,healthArmorBeforePay,healthArmorAfterPay});
   recordHealthPurchaseTrinketProgress(
     player,
     "tavernSpell",
@@ -48239,6 +48261,15 @@ export interface AiHeroPowerStopDiagnostic {
   readonly cost: number;
   readonly usable: boolean;
   readonly targetKind: HeroPowerTargetKind | null;
+}
+
+/** Native actual successful spell purchases; never changes decisions or quotes. */
+export function advanceHeadlessGameWithTaeThelanDiagnostics(state:GameState,observe:(r:TaeThelanReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:TaeThelanReceipt[]=[];
+  taeThelanObservers.set(next,r=>rows.push(r));
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+  finally{taeThelanObservers.delete(next);}
+  for(const row of rows)observe(row);return next;
 }
 
 /** Native successful purchases and start-of-turn progression, observation only. */

@@ -1,0 +1,29 @@
+{
+  "rawGzipSha256": "90a47f0b379e61b55541728682125621705e35a20e01cda881c4b7817d693542",
+  "rawSha256": "e442d1e0806a8e0c965e6f413dc4c952c1872f7042af41e0a4a81077a25d4cc8",
+  "retainedGames": 16,
+  "retainedPhases": 578,
+  "seeds": [
+    103751050,
+    103751965,
+    103750919,
+    103751545,
+    103751649,
+    103750988,
+    103751761,
+    103750437,
+    103750117,
+    103751727,
+    103750500,
+    103750485,
+    103750187,
+    103751458,
+    103750447,
+    103751494
+  ],
+  "completeAudit": false,
+  "formalPromotion": false,
+  "observedActualGamesAtLeast": 17,
+  "scope": "Original interrupted 103750001\u2013103752000. At least 17 actual completed as seen, only first16 exact raw preserved, rest lost; not full. No replay.",
+  "retainedReceipts": 260
+}

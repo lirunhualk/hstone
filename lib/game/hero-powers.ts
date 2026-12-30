@@ -1,3 +1,4 @@
+import {hasV195Rules,TAE_THELAN_POWER} from "./s15-rotation-v195.ts";
 import {hasV194Rules,heroGrowthInterval,v194HeroArmor,SAURFANG_POWER,RAKANISHU_POWER} from "./s15-rotation-v194.ts";
 import {v188HeroArmor} from "./s15-rotation-v188.ts";
 import {hasV185Rules,S15_OTHAAR_HERO_ID,S15_OTHAAR_POWER_ID,S15_OTHAAR_DESCRIPTION,S15_OTHAAR_ARMOR} from "./s15-rotation-v185.ts";
@@ -123,6 +124,7 @@ export const HERO_POWER_COUNTER_KEYS = {
   chenvaalaElementals: "chenvaalaElementals",
   kaelthasMinions: "kaelthasMinions",
   taethelanSpells: "taethelanSpells",
+  taethelanInterval: "taethelanInterval",
   rakanishuTurns: "rakanishuTurns",
   rakanishuBonus: "rakanishuBonus",
   saurfangBuys: "saurfangBuys",
@@ -2041,6 +2043,7 @@ validateHeroRegistry();
 export function getHeroPowerDefinition(definitionId: string, rosterVersion?: unknown): HeroPowerDefinition {
   const def = HERO_POWER_BY_ID.get(definitionId);
   if (!def) throw new Error(`Unknown hero power definition: ${definitionId}`);
+  if(hasV195Rules(rosterVersion)&&definitionId===TAE_THELAN_POWER)return {...def,description:"你每购买三张酒馆法术牌，第三张消耗的铸币为（0）枚。"};
   if(hasV194Rules(rosterVersion)&&definitionId===SAURFANG_POWER)return {...def,description:"酒馆中的随从拥有+1/+1。在你购买3个随从后提升此效果。"};
   if(hasV194Rules(rosterVersion)&&definitionId===RAKANISHU_POWER)return {...def,description:"你的酒馆法术使随从额外获得+1/+1。每3个回合，在回合开始时，提升此效果。"};
   if (hasV185Rules(rosterVersion) && definitionId === S15_OTHAAR_POWER_ID) return {...def, activation:"active", description:S15_OTHAAR_DESCRIPTION};
@@ -2155,7 +2158,7 @@ export function createInitialHeroPowerCounters(
     case "goldAfterSellNextTurn": return { [HERO_POWER_COUNTER_KEYS.smartSavingsGold]: 0 };
     case "upgradeDiscountAfterElementals": return { [HERO_POWER_COUNTER_KEYS.chenvaalaElementals]: 0 };
     case "tavernCoinAfterThreeMinions": return { [HERO_POWER_COUNTER_KEYS.kaelthasMinions]: 0 };
-    case "freeFourthTavernSpell": return { [HERO_POWER_COUNTER_KEYS.taethelanSpells]: 0 };
+    case "freeFourthTavernSpell": return { [HERO_POWER_COUNTER_KEYS.taethelanSpells]: 0, ...(hasV195Rules(rosterVersion)?{[HERO_POWER_COUNTER_KEYS.taethelanInterval]:3}:{}) };
     case "growingTavernSpellBuff": return { [HERO_POWER_COUNTER_KEYS.rakanishuTurns]: heroGrowthInterval(rosterVersion), [HERO_POWER_COUNTER_KEYS.rakanishuBonus]: 1 };
     case "growingTavernBuff": return { [HERO_POWER_COUNTER_KEYS.saurfangBuys]: heroGrowthInterval(rosterVersion), [HERO_POWER_COUNTER_KEYS.saurfangBuff]: 1 };
     case "buyTierTripleReward": return { [HERO_POWER_COUNTER_KEYS.guffTiers]: 20 };
@@ -2237,8 +2240,9 @@ export function getHeroPowerProgressText(
     case "tavernCoinAfterThreeMinions":
       return `已购买${Math.min(2, safeCounter(counters, HERO_POWER_COUNTER_KEYS.kaelthasMinions))}/3个随从`;
     case "freeFourthTavernSpell": {
-      const p = Math.min(3, safeCounter(counters, HERO_POWER_COUNTER_KEYS.taethelanSpells));
-      return p === 3 ? "下一张酒馆法术免费" : `本周期已购买${p}/4张酒馆法术`;
+      const interval=hasV195Rules(rosterVersion)?3:4;
+      const p = Math.min(interval-1, safeCounter(counters, HERO_POWER_COUNTER_KEYS.taethelanSpells));
+      return p === interval-1 ? "下一张酒馆法术免费" : `本周期已购买${p}/${interval}张酒馆法术`;
     }
     case "growingTavernSpellBuff": {
       const interval=heroGrowthInterval(rosterVersion);
