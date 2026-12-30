@@ -1,0 +1,62 @@
+{
+  "spec": {
+    "blockStart": 103850001,
+    "blockSize": 2000,
+    "salt": "r234-v202-nazjatar-postcard-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "dc4d04e7ea2989c11a456e6d837b78e2622693608a617bc7394417c8b6d314d8",
+  "rawSha256": "64341967c6c48481140fe07da4d17f2ca736e3de1dff19e62ce58eb462ee9c80",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 710,
+      "saves": 710,
+      "offers": 3,
+      "affordable": 3,
+      "chosen": 0,
+      "paid": 0,
+      "tripPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "plays": 0,
+      "dualPlays": 0,
+      "allPlays": 0,
+      "triggered": 0,
+      "added": 0,
+      "full": 0,
+      "noCandidate": 0,
+      "actualPaidGold": 0,
+      "acquisitionProfiles": {},
+      "acquisitionSeats": {},
+      "playSeats": {},
+      "rewardDefinitions": {}
+    },
+    "old": {
+      "games": 4,
+      "phases": 132,
+      "saves": 132,
+      "offers": 2,
+      "affordable": 2,
+      "chosen": 0,
+      "paid": 0,
+      "tripPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "plays": 0,
+      "dualPlays": 0,
+      "allPlays": 0,
+      "triggered": 0,
+      "added": 0,
+      "full": 0,
+      "noCandidate": 0,
+      "actualPaidGold": 0,
+      "acquisitionProfiles": {},
+      "acquisitionSeats": {},
+      "playSeats": {},
+      "rewardDefinitions": {}
+    },
+    "parity": 842,
+    "promotion": false
+  }
+}

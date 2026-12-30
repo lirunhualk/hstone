@@ -1,53 +1,54 @@
-name: R234 frozen v202 Nazjatar Postcard native audit
+name: R234 exact v202 Nazjatar Postcard native archive and real Chromium
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  natural:
+  exact-candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 6f10ef95571f58ac67bc09813a8c88ddaf74ba00
+          ref: 54d336ce0ae8fcf5433a0be5af2ff13ad9c13cb8
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: exact frozen native candidate
+      - name: Assert exact candidate tree
         run: |
-          test "$(git rev-parse HEAD)" = "6f10ef95571f58ac67bc09813a8c88ddaf74ba00"
-          test "$(git rev-parse HEAD^{tree})" = "9f6b6820b02c74f90c5100da835f95bd68b227fb"
+          test "$(git rev-parse HEAD)" = "54d336ce0ae8fcf5433a0be5af2ff13ad9c13cb8"
+          test "$(git rev-parse HEAD^{tree})" = "918bba575060919287e13fea661921c4d16b5690"
           test "$(git rev-parse HEAD^)" = "eebe1bfe4eb2425d6c38c3b4c52c9dec57806168"
+          git show -s --format='%H %T %P' HEAD
       - run: npm ci --no-audit --no-fund
-      - run: node --experimental-strip-types --test tests/nazjatar-postcard-v202.test.ts
-      - name: Run one predeclared native 20+4 audit
+      - run: npm run check
+      - name: Obtain actual Nazjatar Postcard artwork
+        run: npm run assets:sync -- --card-id BG30_MagicItem_919
+      - run: npm run build:pages
+      - name: Frozen native source digest and exact complete raw archive offline, no replay
         run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("docs/card-pool-research/2026-12-30-v202-nazjatar-postcard-protocol.json")
+          protocol=json.loads(p.read_text())
+          for name,digest in protocol["candidateFilesSha256"].items():
+            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+          PY
           mkdir -p /tmp/r234-parent
           git archive HEAD^ | tar -x -C /tmp/r234-parent
           ln -s "$PWD/node_modules" /tmp/r234-parent/node_modules
           P="$PWD/docs/card-pool-research/2026-12-30-v202-nazjatar-postcard"
-          node --experimental-strip-types scripts/smoke-s15-v202-nazjatar-postcard.ts --baseline-dir /tmp/r234-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r234-native.jsonl --report /tmp/r234-report.json
-          gzip -n -c /tmp/r234-native.jsonl > /tmp/r234-native.jsonl.gz
-          node --experimental-strip-types scripts/smoke-s15-v202-nazjatar-postcard.ts --baseline-dir /tmp/r234-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r234-native.jsonl.gz --report /tmp/r234-report.json --verify
-      - name: Print complete raw native archive and report for durable capture
-        if: always()
-        run: |
-          if test -f /tmp/r234-native.jsonl; then
-            gzip -n -c /tmp/r234-native.jsonl > /tmp/r234-native.jsonl.gz
-            sha256sum /tmp/r234-native.jsonl /tmp/r234-native.jsonl.gz
-            echo RAW_BASE64_R234_BEGIN
-            base64 -w0 /tmp/r234-native.jsonl.gz; echo
-            echo RAW_BASE64_R234_END
-          fi
-          if test -f /tmp/r234-report.json; then
-            echo REPORT_BASE64_R234_BEGIN
-            base64 -w0 /tmp/r234-report.json; echo
-            echo REPORT_BASE64_R234_END
-          fi
-      - run: git diff --exit-code
+          node --experimental-strip-types scripts/smoke-s15-v202-nazjatar-postcard.ts --baseline-dir /tmp/r234-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r234-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Actual Chromium three viewports old/new copied or single Postcard, two actual hand plays and two reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r234-browser
+        run: node --experimental-strip-types scripts/verify-v202-nazjatar-postcard-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
