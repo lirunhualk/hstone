@@ -3696,6 +3696,7 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
     Object.freeze({id:"frostlamp-v198-103810001-miniature-ship-native",disposition:"consumed",startSeed:103810001,endSeed:103812000,retirementReason:"frozen-independent-public-CI-20-new-4-legacy-native-miniature-ship"}),
     Object.freeze({id:"frostlamp-v199-103820001-shark-cannon-native",disposition:"consumed",startSeed:103820001,endSeed:103822000,retirementReason:"frozen-independent-public-CI-20-new-4-legacy-native-shark-cannon"}),
     Object.freeze({id:"frostlamp-v200-103830001-lava-lamp-native",disposition:"consumed",startSeed:103830001,endSeed:103832000,retirementReason:"frozen-independent-public-CI-20-new-4-legacy-native-lava-lamp"}),
+    Object.freeze({id:"frostlamp-v201-103840001-greater-urn-native",disposition:"consumed",startSeed:103840001,endSeed:103842000,retirementReason:"frozen-independent-public-CI-20-new-4-legacy-native-greater-urn"}),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

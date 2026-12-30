@@ -1,3 +1,4 @@
+import {hasV201Rules,S15_GREATER_URN_ID,greaterUrnAttack} from "./s15-rotation-v201.ts";
 import {hasV200Rules,S15_LAVA_LAMP_ID,lavaLampThreshold} from "./s15-rotation-v200.ts";
 import {hasV199Rules,S15_SHARK_CANNON_ID,sharkCannonThreshold} from "./s15-rotation-v199.ts";
 import {hasV198Rules,S15_MINIATURE_SHIP_ID,miniatureShipAmount} from "./s15-rotation-v198.ts";
@@ -713,6 +714,20 @@ export type SharkCannonReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
  | {kind:"spend";seat:PlayerId;profile:string;round:number;id:string;category:AiRecruitGoldCategory;amount:number;goldAfterPayment:number;goldSpentThisTurn:number;threshold:number;encodedBefore:number;encodedAfter:number;pulses:SharkCannonPulse[]};
+type UrnUnit={id:string;definitionId:string;tribes:readonly Tribe[];golden:boolean;attack:number;health:number;zone:"board"|"hand"|"shop"};
+export type GreaterUrnReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"aura";seat:PlayerId;profile:string;round:number;id:string;origin:"native"|"souvenirCopy";amount:number;armyBefore:number;armyAfter:number;armyHealthBefore:number;armyHealthAfter:number;before:UrnUnit[];after:UrnUnit[]}
+ | {kind:"buy";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;tribes:readonly Tribe[];golden:boolean;armyAttack:number;armyHealth:number;attackBefore:number;attackAfter:number;healthBefore:number;healthAfter:number;beastAttack:number;beastHealth:number}
+ | {kind:"combatSummon";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;tribes:readonly Tribe[];golden:boolean;ghost:boolean;alreadyOwned:boolean;armyAttack:number;inheritedAttack:number;attackBefore:number;attackAfter:number};
+const greaterUrnObservers=new WeakMap<GameState,(r:GreaterUrnReceipt)=>void>();
+function observeUrnTargets(p:PlayerState):UrnUnit[]{return [...p.board.map(m=>({m,zone:"board" as const})),...p.hand.filter((m):m is BoardMinionInstance=>m.kind==="minion").map(m=>({m,zone:"hand" as const})),...p.shop.map(m=>({m,zone:"shop" as const}))].map(({m,zone})=>({id:m.instanceId,definitionId:m.definitionId,tribes:[...m.tribes],golden:m.golden,attack:m.attack,health:m.health,zone}));}
+function applyGreaterUrnAura(state:GameState,player:PlayerState,id:string,origin:"native"|"souvenirCopy"):void{
+ const observe=greaterUrnObservers.get(state),before=observe?observeUrnTargets(player):[],armyBefore=player.undeadArmyAttackBonus,armyHealthBefore=player.undeadArmyHealthBonus;
+ const amount=origin==="souvenirCopy"&&!hasV201Rules(state.contentVersion)?0:greaterUrnAttack(state.contentVersion);
+ if(amount>0)improveUndeadArmyFromTrinket(player,amount,0);
+ if(observe)observe({kind:"aura",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,origin,amount,armyBefore,armyAfter:player.undeadArmyAttackBonus,armyHealthBefore,armyHealthAfter:player.undeadArmyHealthBonus,before,after:observeUrnTargets(player)});
+}
 export type LavaLampReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
@@ -3819,8 +3834,8 @@ function applyOfficialTrinketOnAcquire(
       player.bloodGemHealth += 3;
       addBloodGems(state, player, 5);
       break;
-    case "BG30_MagicItem_989t":
-      improveUndeadArmyFromTrinket(player, 15, 0);
+    case S15_GREATER_URN_ID:
+      applyGreaterUrnAura(state,player,definition.id,"native");
       break;
     case "BG32_MagicItem_400":
       transformWarbandIntoRandomTierFourMinions(state, player);
@@ -4314,6 +4329,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   miniatureShipAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   sharkCannonAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   lavaLampAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  if(purchased.cardId===S15_GREATER_URN_ID)applyGreaterUrnAura(state,player,copyId,"souvenirCopy");
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
   }
@@ -4721,6 +4737,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const urn=drawn.find(d=>d.cardId===S15_GREATER_URN_ID);
+    if(urn)greaterUrnObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:urn.id,source:options.source,cost:urn.cost,affordable:urn.cost<=player.gold,chosen:choice?.id===urn.id});
     const lamp=drawn.find(d=>d.cardId===S15_LAVA_LAMP_ID);
     if(lamp)lavaLampObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:lamp.id,source:options.source,cost:lamp.cost,affordable:lamp.cost<=player.gold,chosen:choice?.id===lamp.id});
     const cannon=drawn.find(d=>d.cardId===S15_SHARK_CANNON_ID);
@@ -15352,7 +15370,9 @@ function buyMinion(
   if (boughtShopGoldenShouldGrantTripleReward(minion)) {
     minion.grantsTripleReward = true;
   }
+  const urnBuyObserve=greaterUrnObservers.get(state),urnAttackBefore=minion.attack,urnHealthBefore=minion.health;
   applyOwnedUndeadArmyBonus(player, minion);
+  if(urnBuyObserve&&playerOwnsTrinketCardId(player,S15_GREATER_URN_ID))urnBuyObserve({kind:"buy",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:minion.instanceId,definitionId:minion.definitionId,tribes:[...minion.tribes],golden:minion.golden,armyAttack:player.undeadArmyAttackBonus,armyHealth:player.undeadArmyHealthBonus,beastAttack:player.beastArmyAttackBonus??0,beastHealth:player.beastArmyHealthBonus??0,attackBefore:urnAttackBefore,attackAfter:minion.attack,healthBefore:urnHealthBefore,healthAfter:minion.health});
   applyOwnedBeetleBonus(player, minion);
   if (minionHasTribe(minion, "elemental")) {
     for (const watcher of [...player.board]) for (const component of timewarpSources(watcher, "purchaseElementalStats")) {
@@ -35162,8 +35182,13 @@ function applyPersistentTribeBuff(
       minion,
       attack,
     );
+    const attackBefore=minion.attack;
     minion.attack += attack;
     minion.health += health + triggeredHealth;
+    if(tribe==="undead"){
+      const observe=greaterUrnObservers.get(context.state),actualOwner=observe?findPlayer(context.state,ownerId):null;
+      if(observe&&actualOwner&&playerOwnsTrinketCardId(actualOwner,S15_GREATER_URN_ID))observe({kind:"combatSummon",seat:ownerId,profile:getAiStrategyProfile(ownerId).id,round:context.state.round,id:minion.instanceId,definitionId:minion.definitionId,tribes:[...minion.tribes],golden:minion.golden,ghost:context.ghostOwnerId===ownerId,alreadyOwned:sourceAlreadyIncludesOwnedTribeBuffs,armyAttack:buff.attack,inheritedAttack,attackBefore,attackAfter:minion.attack});
+    }
   }
 }
 
@@ -46685,6 +46710,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Native Urn acquisition, army bonus on real purchases and combat summons. */
+export function advanceHeadlessGameWithGreaterUrnDiagnostics(state:GameState,observe:(r:GreaterUrnReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:GreaterUrnReceipt[]=[];greaterUrnObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{greaterUrnObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Lava Lamp native sales, acquired reward and actual payment. */
 export function advanceHeadlessGameWithLavaLampDiagnostics(state:GameState,observe:(r:LavaLampReceipt)=>void):GameState{

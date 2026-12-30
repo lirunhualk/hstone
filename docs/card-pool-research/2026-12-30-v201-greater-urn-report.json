@@ -1,0 +1,102 @@
+{
+  "spec": {
+    "blockStart": 103840001,
+    "blockSize": 2000,
+    "salt": "r233-v201-greater-urn-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "482d3bf1694ce934a06b6e9af62f0b3dad9b13434dcabda0c80e5dfd98f4d97a",
+  "rawSha256": "992b5d1e82ec591fe65a3f0042ed0444b12f9272ac40e072593a75754284ad79",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 698,
+      "saves": 698,
+      "offers": 11,
+      "chosen": 10,
+      "aura": 10,
+      "copy": 0,
+      "directTargets": 49,
+      "boardTargets": 47,
+      "handTargets": 2,
+      "goldenTargets": 5,
+      "dualTargets": 2,
+      "allTargets": 0,
+      "attackDirect": 980,
+      "attackActual": 980,
+      "healthActual": 0,
+      "shopExcluded": 50,
+      "otherTargets": 31,
+      "otherStatChanges": 0,
+      "buys": 58,
+      "undeadBuys": 49,
+      "boughtArmyAttack": 2675,
+      "combatSummons": 219,
+      "alreadyOwnedSummons": 0,
+      "ghostSummons": 17,
+      "combatArmyAttack": 11716,
+      "acquisitionProfiles": {
+        "magnetic": 2,
+        "balanced": 3,
+        "triple": 2,
+        "tempo": 2,
+        "deathrattle": 1
+      },
+      "buySeats": {
+        "player-2": 25,
+        "player-0": 7,
+        "player-1": 9,
+        "player-4": 6,
+        "player-3": 8,
+        "player-7": 3
+      },
+      "summonSeats": {
+        "player-2": 58,
+        "player-0": 19,
+        "player-1": 40,
+        "player-4": 49,
+        "player-3": 37,
+        "player-7": 16
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 144,
+      "saves": 144,
+      "offers": 1,
+      "chosen": 1,
+      "aura": 1,
+      "copy": 0,
+      "directTargets": 2,
+      "boardTargets": 2,
+      "handTargets": 0,
+      "goldenTargets": 0,
+      "dualTargets": 0,
+      "allTargets": 0,
+      "attackDirect": 30,
+      "attackActual": 30,
+      "healthActual": 0,
+      "shopExcluded": 5,
+      "otherTargets": 5,
+      "otherStatChanges": 0,
+      "buys": 6,
+      "undeadBuys": 5,
+      "boughtArmyAttack": 85,
+      "combatSummons": 26,
+      "alreadyOwnedSummons": 0,
+      "ghostSummons": 4,
+      "combatArmyAttack": 520,
+      "acquisitionProfiles": {
+        "deathrattle": 1
+      },
+      "buySeats": {
+        "player-7": 6
+      },
+      "summonSeats": {
+        "player-7": 26
+      }
+    },
+    "parity": 842,
+    "promotion": false
+  }
+}
