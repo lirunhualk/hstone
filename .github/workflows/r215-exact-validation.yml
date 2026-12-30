@@ -1,0 +1,53 @@
+name: R224 exact v193 Tavern spell retirement and frozen shield development
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 892a9df40d0db55a1fe7f0fb4bfffeb1a7545383
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "892a9df40d0db55a1fe7f0fb4bfffeb1a7545383"
+          test "$(git rev-parse HEAD^{tree})" = "900fc3e497780e881aff5ccaa4df441b745bfc71"
+          test "$(git rev-parse HEAD^)" = "0616f9c4777ae741533200bfcb3717c1c2b5186a"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build:pages
+      - name: Verify both immutable native archives without replay
+        run: |
+          mkdir -p /tmp/r224-parent /tmp/r224-observer
+          git archive HEAD^ | tar -x -C /tmp/r224-parent
+          git archive HEAD^ | tar -x -C /tmp/r224-observer
+          ln -s "$PWD/node_modules" /tmp/r224-parent/node_modules
+          ln -s "$PWD/node_modules" /tmp/r224-observer/node_modules
+          D="$PWD/docs/ai-late-game-research/2026-12-30-v192-shield-magnetic-development-v1"
+          (cd /tmp/r224-observer && gzip -dc "$D-frozen-engine.patch.gz" | git apply)
+          cp "$D-frozen-script.ts.txt" /tmp/r224-observer/scripts/diagnose-ai-shield-magnetic-development-v1.ts
+          node --experimental-strip-types /tmp/r224-observer/scripts/diagnose-ai-shield-magnetic-development-v1.ts --baseline-dir /tmp/r224-parent --manifest "$D-protocol.json" --archive "$D-raw.jsonl.gz" --report "$D-report.json" --verify
+          P="$PWD/docs/card-pool-research/2026-12-30-v193-spell-retirement"
+          node --experimental-strip-types scripts/smoke-s15-v193-spell-retirement.ts --baseline-dir /tmp/r224-parent --manifest "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies and card portrait
+        run: |
+          npm install --prefix /tmp/hstone-r224-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+          npm run assets:sync -- --card-id BG30_802
+      - name: Actual Chromium old held spell and current Wisdomball Supply
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r224-browser
+        run: node --experimental-strip-types scripts/verify-v193-spell-retirement-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
