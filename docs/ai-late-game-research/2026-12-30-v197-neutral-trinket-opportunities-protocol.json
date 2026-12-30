@@ -1,0 +1,17 @@
+{
+  "manifestSha256": "b7084f216f72849638904be4367f12748b06841698c79eb34e0dc8fc098f7227",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "9bd47de5c58862efb61794b65c5f0745b70123dc211f4d054e01eccfb5b1886a",
+    "scripts/diagnose-v197-neutral-trinket-opportunities.ts": "39f2c3f40829510aaed65d68ea96b7a2f4d69768ddfe5ef65cfd5a3445d6dae7"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "6d81c8ec035043895dd42ee7233e3f60c3244e1c98e2cd4096f8eec70e42fdba",
+    "lib/game/content.ts": "584dc1130a0d22630f26640d246da3cb31d7f6451394eb706d9ea3d4775f2261",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/lobby-systems.ts": "09536f2ea9571c7fa77278c47e1f03d51d32d45ff3d2144f157e156c1d2fd4fa",
+    "lib/game/s15-rotation-v197.ts": "e58efe1ee89741eff45dd9f398df9c9020e484c85bb26a6959386bdedbb3872a",
+    "lib/game/save.ts": "a9feacee9b916a9a384eb98b837eb21c464c1da1c54f650ba533d5382257e2cc",
+    "scripts/ai-seed-ledger.ts": "e95f76675b135cd7559ee566150f76f4c4ffe0e2417ba1b31b1fc83fdd559e7e",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  }
+}
