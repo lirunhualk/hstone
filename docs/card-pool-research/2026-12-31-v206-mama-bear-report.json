@@ -1,0 +1,116 @@
+{
+  "spec": {
+    "blockStart": 103900001,
+    "blockSize": 2000,
+    "salt": "r238-v206-mama-bear-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "7a618cebe1a2c1cd754d73152fc95077853f6ef8b3c954245a06ee4883565bc8",
+  "rawSha256": "ebde5d33a85219cceee88818a32d9c7010e6e8a30c5e5ed9c37b2a540a0aaccc",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 744,
+      "saves": 744,
+      "offers": 8,
+      "affordable": 8,
+      "chosen": 5,
+      "paid": 5,
+      "tripPaid": 0,
+      "orbPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "mysteryCube": 0,
+      "recruitSummons": 12,
+      "combatSummons": 57,
+      "ghostCombatSummons": 0,
+      "combatRetained": 0,
+      "goldenRecruit": 2,
+      "goldenCombat": 6,
+      "dualTargets": 1,
+      "allTargets": 0,
+      "poolCopyRecruit": 12,
+      "generatedRecruit": 0,
+      "recruitAttackDirect": 84,
+      "recruitHealthDirect": 84,
+      "combatAttackDirect": 399,
+      "combatHealthDirect": 399,
+      "extraAttackHealth": 0,
+      "otherReactiveHealth": 0,
+      "actualPaidGold": 0,
+      "combatReasons": {
+        "unobserved": 57
+      },
+      "acquisitionProfiles": {
+        "deathrattle": 1,
+        "balanced": 1,
+        "triple": 2,
+        "powerLevel": 1
+      },
+      "acquisitionSeats": {
+        "player-7": 1,
+        "player-0": 1,
+        "player-4": 2,
+        "player-5": 1
+      },
+      "recruitSeats": {
+        "player-7": 2,
+        "player-0": 6,
+        "player-4": 4
+      },
+      "combatSeats": {
+        "player-7": 24,
+        "player-0": 29,
+        "player-4": 4
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 162,
+      "saves": 162,
+      "offers": 3,
+      "affordable": 3,
+      "chosen": 1,
+      "paid": 1,
+      "tripPaid": 0,
+      "orbPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "mysteryCube": 0,
+      "recruitSummons": 5,
+      "combatSummons": 42,
+      "ghostCombatSummons": 2,
+      "combatRetained": 0,
+      "goldenRecruit": 1,
+      "goldenCombat": 0,
+      "dualTargets": 2,
+      "allTargets": 0,
+      "poolCopyRecruit": 5,
+      "generatedRecruit": 0,
+      "recruitAttackDirect": 25,
+      "recruitHealthDirect": 25,
+      "combatAttackDirect": 210,
+      "combatHealthDirect": 210,
+      "extraAttackHealth": 0,
+      "otherReactiveHealth": 0,
+      "actualPaidGold": 0,
+      "combatReasons": {
+        "unobserved": 42
+      },
+      "acquisitionProfiles": {
+        "balanced": 1
+      },
+      "acquisitionSeats": {
+        "player-1": 1
+      },
+      "recruitSeats": {
+        "player-1": 5
+      },
+      "combatSeats": {
+        "player-1": 42
+      }
+    },
+    "parity": 906,
+    "promotion": false
+  }
+}
