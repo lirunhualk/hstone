@@ -1,67 +1,53 @@
-name: R233 exact v201 Greater Artisanal Urn native archive and real Chromium
+name: R234 frozen v202 Nazjatar Postcard native audit
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  natural:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: eebe1bfe4eb2425d6c38c3b4c52c9dec57806168
+          ref: 6f10ef95571f58ac67bc09813a8c88ddaf74ba00
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Assert exact candidate tree
+      - name: exact frozen native candidate
         run: |
-          test "$(git rev-parse HEAD)" = "eebe1bfe4eb2425d6c38c3b4c52c9dec57806168"
-          test "$(git rev-parse HEAD^{tree})" = "5be09bcd198cea570b262b085a0b62aad4152982"
-          test "$(git rev-parse HEAD^)" = "80703995f11cd5f340d6dfccca918152aad3e29f"
-          git show -s --format='%H %T %P' HEAD
+          test "$(git rev-parse HEAD)" = "6f10ef95571f58ac67bc09813a8c88ddaf74ba00"
+          test "$(git rev-parse HEAD^{tree})" = "9f6b6820b02c74f90c5100da835f95bd68b227fb"
+          test "$(git rev-parse HEAD^)" = "eebe1bfe4eb2425d6c38c3b4c52c9dec57806168"
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      - name: Obtain actual Greater Artisanal Urn artwork
-        run: npm run assets:sync -- --card-id BG30_MagicItem_989t
-      - run: npm run build:pages
-      - name: Frozen native source digest and exact complete raw archive offline, no replay
+      - run: node --experimental-strip-types --test tests/nazjatar-postcard-v202.test.ts
+      - name: Run one predeclared native 20+4 audit
         run: |
-          python - <<'PY'
-          import hashlib,json,pathlib
-          p=pathlib.Path("docs/card-pool-research/2026-12-30-v201-greater-urn-protocol.json")
-          protocol=json.loads(p.read_text())
-          for name,digest in protocol["candidateFilesSha256"].items():
-            data=pathlib.Path(name).read_bytes()
-            if name=="scripts/smoke-s15-v201-greater-urn.ts":
-              old=b"const now=r.after[i];"
-              new=b"const now:(typeof r.after)[number]=r.after[i];"
-              assert data.count(new)==1 and old not in data
-              data=data.replace(new,old)
-            assert hashlib.sha256(data).hexdigest()==digest,name
-          PY
-          node --input-type=module - <<'JS'
-          import fs from 'node:fs';import assert from 'node:assert/strict';import ts from 'typescript';
-          const next=fs.readFileSync('scripts/smoke-s15-v201-greater-urn.ts','utf8'),old=next.replace('const now:(typeof r.after)[number]=r.after[i];','const now=r.after[i];');
-          const opts={compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}};
-          assert.equal(ts.transpileModule(old,opts).outputText,ts.transpileModule(next,opts).outputText);
-          console.log('Frozen audit transpiled JS identical');
-          JS
-          mkdir -p /tmp/r233-parent
-          git archive HEAD^ | tar -x -C /tmp/r233-parent
-          ln -s "$PWD/node_modules" /tmp/r233-parent/node_modules
-          P="$PWD/docs/card-pool-research/2026-12-30-v201-greater-urn"
-          node --experimental-strip-types scripts/smoke-s15-v201-greater-urn.ts --baseline-dir /tmp/r233-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r233-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Actual Chromium three viewports actual old/new copied Urn aura, future native minion buy and two reloads
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r233-browser
-        run: node --experimental-strip-types scripts/verify-v201-greater-urn-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
+          mkdir -p /tmp/r234-parent
+          git archive HEAD^ | tar -x -C /tmp/r234-parent
+          ln -s "$PWD/node_modules" /tmp/r234-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-30-v202-nazjatar-postcard"
+          node --experimental-strip-types scripts/smoke-s15-v202-nazjatar-postcard.ts --baseline-dir /tmp/r234-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r234-native.jsonl --report /tmp/r234-report.json
+          gzip -n -c /tmp/r234-native.jsonl > /tmp/r234-native.jsonl.gz
+          node --experimental-strip-types scripts/smoke-s15-v202-nazjatar-postcard.ts --baseline-dir /tmp/r234-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r234-native.jsonl.gz --report /tmp/r234-report.json --verify
+      - name: Print complete raw native archive and report for durable capture
+        if: always()
+        run: |
+          if test -f /tmp/r234-native.jsonl; then
+            gzip -n -c /tmp/r234-native.jsonl > /tmp/r234-native.jsonl.gz
+            sha256sum /tmp/r234-native.jsonl /tmp/r234-native.jsonl.gz
+            echo RAW_BASE64_R234_BEGIN
+            base64 -w0 /tmp/r234-native.jsonl.gz; echo
+            echo RAW_BASE64_R234_END
+          fi
+          if test -f /tmp/r234-report.json; then
+            echo REPORT_BASE64_R234_BEGIN
+            base64 -w0 /tmp/r234-report.json; echo
+            echo REPORT_BASE64_R234_END
+          fi
+      - run: git diff --exit-code

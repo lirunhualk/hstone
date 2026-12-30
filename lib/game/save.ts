@@ -1,3 +1,4 @@
+import {hasV202Rules,S15_NAZJATAR_POSTCARD_ID,nazjatarPostcardThreshold} from "./s15-rotation-v202.ts";
 import {hasV200Rules,S15_LAVA_LAMP_ID,lavaLampThreshold} from "./s15-rotation-v200.ts";
 import {hasV199Rules,S15_SHARK_CANNON_ID,isV199SharkCannonCounter} from "./s15-rotation-v199.ts";
 import {hasV196Rules,heartOfForestThreshold,S15_HEART_OF_FOREST_ID} from "./s15-rotation-v196.ts";
@@ -421,6 +422,13 @@ function repairTrinketSelections(
   for (const player of value.players) {
     if (!isRecord(player)) {
       return false;
+    }
+    if(hasV202Rules(value.contentVersion)&&Array.isArray(player.trinketIds)){
+      for(const id of player.trinketIds){
+        if(typeof id!=="string"||!isTrinketDefinitionId(id)||getTrinketDefinition(id).cardId!==S15_NAZJATAR_POSTCARD_ID)continue;
+        const counter=isRecord(player.trinketCounters)?player.trinketCounters[id]:undefined;
+        if(typeof counter!=="number"||!Number.isSafeInteger(counter)||counter<0||counter>=nazjatarPostcardThreshold(value.contentVersion))return false;
+      }
     }
     if(hasV200Rules(value.contentVersion)&&Array.isArray(player.trinketIds)){
       for(const id of player.trinketIds){

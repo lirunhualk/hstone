@@ -1,0 +1,156 @@
+{
+  "scope": "Greater Nazjatar Postcard BG30_MagicItem_919 fixed 247416 to 260747 6g/every1 Naga→2g/every2; official 36.4.2 confirms current 2g/every2 (official immediate prior 7g, not local older freeze 6g). Souvenir Stand continuing copy.",
+  "official": [
+    {
+      "version": "36.4.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24296231",
+      "zh": "https://hs.blizzard.cn/news/24296231/index.html"
+    },
+    {
+      "version": "30.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24122902"
+    }
+  ],
+  "fixedSources": [
+    {
+      "version": 247416,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "Souvenir Stand",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]When you buy a\nGreater <b>Trinket</b>, this\ntransforms into a\ncopy of it."
+        },
+        {
+          "id": "BG30_MagicItem_919",
+          "dbfId": 117797,
+          "name": "Nazjatar Postcard",
+          "cost": 6,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "After you play a Naga, get a random <b>Spellcraft</b> spell."
+        }
+      ]
+    },
+    {
+      "version": 247416,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "纪念品货架",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "当你购买大型<b>饰品</b>时，本饰品变形成为它的复制。"
+        },
+        {
+          "id": "BG30_MagicItem_919",
+          "dbfId": 117797,
+          "name": "纳沙塔尔明信片",
+          "cost": 6,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张纳迦牌后，随机获取一张<b>塑造法术</b>的法术牌。"
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "Souvenir Stand",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]When you buy a\nGreater <b>Trinket</b>, this\ntransforms into a\ncopy of it."
+        },
+        {
+          "id": "BG30_MagicItem_919",
+          "dbfId": 117797,
+          "name": "Nazjatar Postcard",
+          "cost": 2,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "After you play 2 Naga, get a random <b>Spellcraft</b> spell. <i>(2 left)</i>"
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "纪念品货架",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "当你购买大型<b>饰品</b>时，本饰品变形成为它的复制。"
+        },
+        {
+          "id": "BG30_MagicItem_919",
+          "dbfId": 117797,
+          "name": "纳沙塔尔明信片",
+          "cost": 2,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用2张纳迦牌后，随机获取一张<b>塑造法术</b>的法术牌。<i>（还剩2张）</i>"
+        }
+      ]
+    }
+  ]
+}

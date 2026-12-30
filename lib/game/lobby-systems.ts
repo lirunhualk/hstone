@@ -1,3 +1,4 @@
+import {hasV202Rules,S15_NAZJATAR_POSTCARD_ID,nazjatarPostcardCost} from "./s15-rotation-v202.ts";
 import {hasV201Rules,S15_GREATER_URN_ID} from "./s15-rotation-v201.ts";
 import {hasV200Rules,S15_LAVA_LAMP_ID,lavaLampCost} from "./s15-rotation-v200.ts";
 import {hasV199Rules,S15_SHARK_CANNON_ID} from "./s15-rotation-v199.ts";
@@ -707,6 +708,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV202Rules(rosterVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)return {...definition,cost:nazjatarPostcardCost(rosterVersion),description:"在你使用2张纳迦牌后，随机获取一张塑造法术的法术牌。"};
   if(hasV201Rules(rosterVersion)&&definition.cardId===S15_GREATER_URN_ID)return {...definition,description:"你的亡灵拥有+20攻击力。"};
   if(hasV200Rules(rosterVersion)&&definition.cardId===S15_LAVA_LAMP_ID)return {...definition,cost:lavaLampCost(rosterVersion),description:"在你出售6个随从后，随机获取一张元素牌。"};
   if(hasV199Rules(rosterVersion)&&definition.cardId===S15_SHARK_CANNON_ID)return {...definition,description:"在你花掉7枚铸币后，使你的海盗获得+1/+1并提升此效果。"};
