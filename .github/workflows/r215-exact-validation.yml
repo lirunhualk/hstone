@@ -1,54 +1,53 @@
-name: R236 exact v204 Elemental Trinkets native archive and real Chromium
+name: R237 frozen v205 Nerglish Phrasebook native audit
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  natural:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: eea880cffa0d45e8fc45fb2b00b48a1ffeea5f85
+          ref: 72471ee3ee9281e8989061f1fc262562ff10ddf3
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Assert exact candidate tree
+      - name: exact frozen native candidate
         run: |
-          test "$(git rev-parse HEAD)" = "eea880cffa0d45e8fc45fb2b00b48a1ffeea5f85"
-          test "$(git rev-parse HEAD^{tree})" = "3bdb54ca2b4c20a5bbf922c33f68ceaff9167cb4"
-          test "$(git rev-parse HEAD^)" = "368dad91260f66a46a43cb2a2da850227fd15a96"
-          git show -s --format='%H %T %P' HEAD
+          test "$(git rev-parse HEAD)" = "72471ee3ee9281e8989061f1fc262562ff10ddf3"
+          test "$(git rev-parse HEAD^{tree})" = "ef8095c6650e8ee9214404ed3901a4a0beacfd6a"
+          test "$(git rev-parse HEAD^)" = "eea880cffa0d45e8fc45fb2b00b48a1ffeea5f85"
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      - name: Obtain actual Elemental Trinkets artwork
-        run: npm run assets:sync -- --card-id BG35_MagicItem_851 --card-id BG35_MagicItem_861
-      - run: npm run build:pages
-      - name: Frozen native source digest and exact complete raw archive offline, no replay
+      - run: node --experimental-strip-types --test tests/phrasebook-v205.test.ts
+      - name: Run one predeclared native 20+4 audit
         run: |
-          python - <<'PY'
-          import hashlib,json,pathlib
-          p=pathlib.Path("docs/card-pool-research/2026-12-31-v204-elemental-trinkets-protocol.json")
-          protocol=json.loads(p.read_text())
-          for name,digest in protocol["candidateFilesSha256"].items():
-            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
-          PY
-          mkdir -p /tmp/r236-parent
-          git archive HEAD^ | tar -x -C /tmp/r236-parent
-          ln -s "$PWD/node_modules" /tmp/r236-parent/node_modules
-          P="$PWD/docs/card-pool-research/2026-12-31-v204-elemental-trinkets"
-          node --experimental-strip-types scripts/smoke-s15-v204-elemental-trinkets.ts --baseline-dir /tmp/r236-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r236-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Actual Chromium three viewports old/new Water Wheel and single/copied Baller, actual hand plays and saved cycle boundaries
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r236-browser
-        run: node --experimental-strip-types scripts/verify-v204-elemental-trinkets-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
+          mkdir -p /tmp/r237-parent
+          git archive HEAD^ | tar -x -C /tmp/r237-parent
+          ln -s "$PWD/node_modules" /tmp/r237-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-31-v205-phrasebook"
+          node --experimental-strip-types scripts/smoke-s15-v205-phrasebook.ts --baseline-dir /tmp/r237-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r237-native.jsonl --report /tmp/r237-report.json
+          gzip -n -c /tmp/r237-native.jsonl > /tmp/r237-native.jsonl.gz
+          node --experimental-strip-types scripts/smoke-s15-v205-phrasebook.ts --baseline-dir /tmp/r237-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r237-native.jsonl.gz --report /tmp/r237-report.json --verify
+      - name: Print complete raw native archive and report for durable capture
+        if: always()
+        run: |
+          if test -f /tmp/r237-native.jsonl; then
+            gzip -n -c /tmp/r237-native.jsonl > /tmp/r237-native.jsonl.gz
+            sha256sum /tmp/r237-native.jsonl /tmp/r237-native.jsonl.gz
+            echo RAW_BASE64_R237_BEGIN
+            base64 -w0 /tmp/r237-native.jsonl.gz; echo
+            echo RAW_BASE64_R237_END
+          fi
+          if test -f /tmp/r237-report.json; then
+            echo REPORT_BASE64_R237_BEGIN
+            base64 -w0 /tmp/r237-report.json; echo
+            echo REPORT_BASE64_R237_END
+          fi
+      - run: git diff --exit-code

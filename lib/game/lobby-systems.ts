@@ -1,3 +1,4 @@
+import {hasV205Rules,isPhrasebook,phrasebookCost,phrasebookAmount} from "./s15-rotation-v205.ts";
 import {hasV204Rules,S15_WATER_WHEEL_ID,S15_GREATER_BALLER_ID,waterWheelCost,greaterBallerThreshold} from "./s15-rotation-v204.ts";
 import {hasV203Rules,isNomiSticker,nomiStickerCost,nomiStickerBuff} from "./s15-rotation-v203.ts";
 import {hasV202Rules,S15_NAZJATAR_POSTCARD_ID,nazjatarPostcardCost} from "./s15-rotation-v202.ts";
@@ -709,6 +710,10 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   const definition = TRINKET_BY_ID.get(id) ?? getAliasedTrinketDefinition(id);
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
+  }
+  if(hasV205Rules(rosterVersion)&&isPhrasebook(definition.cardId)){
+    const n=phrasebookAmount(definition.cardId,rosterVersion);
+    return {...definition,cost:phrasebookCost(definition.cardId,rosterVersion),description:`在你使用一张随从牌后，使你手牌中最左边的随从牌获得+${n}/+${n}。`};
   }
   if(hasV204Rules(rosterVersion)&&definition.cardId===S15_WATER_WHEEL_ID)return {...definition,cost:waterWheelCost(rosterVersion),description:"在你使用一张元素牌后，随机获取一张酒馆法术牌。（每回合两次。）"};
   if(hasV204Rules(rosterVersion)&&definition.cardId===S15_GREATER_BALLER_ID)return {...definition,description:`获取一张寒热骤变。在你使用${greaterBallerThreshold(rosterVersion)}张元素牌后，重复此效果。`};
