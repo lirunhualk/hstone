@@ -1,0 +1,21 @@
+{
+  "manifestSha256": "33ffec162ff656264ced96120bda4305c248baa46c1854d648f5393aae55daed",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "a036c9b3ce0eafc2e7ba079c5cc1eaea55b509d77eee89edd3f54b309cba674b",
+    "lib/game/engine.ts": "ed369866ec2644d3054a43d4f2f2d91442201773aefc18bfd4d0bec6f027115d",
+    "lib/game/lobby-systems.ts": "79aff9a68a1aedbdd0cfcdf87894fd09284c304bd6f0416242f54f78b61a1f6f",
+    "lib/game/save.ts": "5b428f7d59cd256105017cb3314672152c1f17999124141f3a583f2ddc843c7b",
+    "lib/game/s15-rotation-v198.ts": "1f940c6ba600f17fd034db0c5c1a7552a71e8b51df1142dd47c75bf1610775e2",
+    "lib/game/s15-rotation-v199.ts": "607ff103ed6aba6e8b054cf28b212fae952ab77ca92d6b0ee9fb965a9279c476",
+    "scripts/smoke-s15-v199-shark-cannon.ts": "7df5e0c4993bb0de8781164d4f9dc7b6a7ec43b9ecf57bc93ae021b4bc12069c"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "0b891bbe54b7422ef6b011234ecb9bf6b9a5ffacefb89794257a0326325d0647",
+    "lib/game/engine.ts": "617b4414f1301a132cdc84cc3ba11035a243c1c015c775acf337786d7b348e76",
+    "lib/game/lobby-systems.ts": "d7bef46464185705dc6ab21a795aa04f41f9af9cd8f7c353e397d3c6b2526c3e",
+    "lib/game/save.ts": "a9feacee9b916a9a384eb98b837eb21c464c1da1c54f650ba533d5382257e2cc",
+    "lib/game/s15-rotation-v198.ts": "e38491933d84ec0a8fdb11fd1497ad130670379b8e9ac9d02402ae56f0db92e7",
+    "scripts/ai-seed-ledger.ts": "23f143ad1d9bd34dd68ab11097289d86bd369152da3c74983bf8b1e21940b3c2",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  }
+}

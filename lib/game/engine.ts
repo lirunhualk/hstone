@@ -1,3 +1,4 @@
+import {hasV199Rules,S15_SHARK_CANNON_ID,sharkCannonThreshold} from "./s15-rotation-v199.ts";
 import {hasV198Rules,S15_MINIATURE_SHIP_ID,miniatureShipAmount} from "./s15-rotation-v198.ts";
 import {hasV197Rules,S15_NEUTRAL_ANVIL_ID,S15_NEUTRAL_EYE_ID} from "./s15-rotation-v197.ts";
 import {hasV196Rules,heartOfForestThreshold} from "./s15-rotation-v196.ts";
@@ -709,6 +710,16 @@ export type MiniatureShipReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;pirateCount:number}
  | {kind:"cast";seat:PlayerId;profile:string;round:number;id:string;spellDefinitionId:string;fromHand:boolean;castByPlayer:boolean;amount:number;board:readonly {id:string;tribes:readonly Tribe[];golden:boolean;attack:number;health:number}[];targets:readonly {id:string;attackAfter:number;healthAfter:number;stillOnBoard:boolean}[]};
+type SharkCannonPulse={buff:number;board:readonly {id:string;tribes:readonly Tribe[];golden:boolean;attack:number;health:number}[];targets:readonly {id:string;attackAfter:number;healthAfter:number;stillOnBoard:boolean}[]};
+export type SharkCannonReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
+ | {kind:"spend";seat:PlayerId;profile:string;round:number;id:string;category:AiRecruitGoldCategory;amount:number;goldAfterPayment:number;goldSpentThisTurn:number;threshold:number;encodedBefore:number;encodedAfter:number;pulses:SharkCannonPulse[]};
+const sharkCannonObservers=new WeakMap<GameState,(r:SharkCannonReceipt)=>void>();
+function sharkCannonAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:Extract<SharkCannonReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(cardId!==S15_SHARK_CANNON_ID)return;
+ sharkCannonObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,source,cost,goldBefore,goldAfter,goldSpentDelta,counter:player.trinketCounters[id]??0});
+}
 const miniatureShipObservers=new WeakMap<GameState,(r:MiniatureShipReceipt)=>void>();
 function miniatureShipAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:Extract<MiniatureShipReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
  if(cardId!==S15_MINIATURE_SHIP_ID)return;
@@ -2178,6 +2189,11 @@ export function getTrinketProgressText(
     Math.floor(player.trinketCounters[definition.id] ?? 0),
   );
   switch (definition.cardId) {
+    case SHARK_CANNON_CARD_ID: {
+      if(!hasV199Rules(rosterVersion))return null;
+      const buff=Math.floor(progress/10)+1;
+      return `再花掉${sharkCannonThreshold(rosterVersion)-progress%10}枚铸币后，使你的海盗获得+${buff}/+${buff}`;
+    }
     case HEART_OF_THE_FOREST_CARD_ID:
       return `再从手牌施放${heartOfForestThreshold(rosterVersion)-(progress%heartOfForestThreshold(rosterVersion))}个酒馆法术后提升`;
     case PILGRIMP_STICKER_CARD_ID:
@@ -4235,6 +4251,7 @@ function grantTrinketDefinitionWithoutCost(
   if(forest)forestAcquireReceipt(state,player,definition.id,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0,attackBefore,healthBefore);
   neutralPriceAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   miniatureShipAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  sharkCannonAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
 
@@ -4281,6 +4298,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   // These are ongoing Tavern auras rather than one-shot purchase rewards.
   neutralPriceAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   miniatureShipAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  sharkCannonAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
   }
@@ -4315,7 +4333,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4364,6 +4382,7 @@ function replaceTripVouchersWithGreaterTrinket(
   if(definition.cardId===HEART_OF_THE_FOREST_CARD_ID)forestAcquireReceipt(state,player,replacementId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore,attackBefore,healthBefore);
   neutralPriceAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   miniatureShipAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
+  sharkCannonAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
 }
@@ -4684,6 +4703,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const cannon=drawn.find(d=>d.cardId===S15_SHARK_CANNON_ID);
+    if(cannon)sharkCannonObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:cannon.id,source:options.source,cost:cannon.cost,affordable:cannon.cost<=player.gold,chosen:choice?.id===cannon.id});
     const ship=drawn.find(d=>d.cardId===S15_MINIATURE_SHIP_ID);
     if(ship)miniatureShipObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:ship.id,source:options.source,cost:ship.cost,affordable:ship.cost<=player.gold,chosen:choice?.id===ship.id});
     const forest=drawn.find(d=>d.cardId===HEART_OF_THE_FOREST_CARD_ID);
@@ -8865,8 +8886,10 @@ function applyAfterMinionSoldTrinkets(
 function applyAfterGoldSpentTrinkets(
   state: GameState,
   player: PlayerState,
-  amount = 1,
+  amount: number,
+  category: AiRecruitGoldCategory,
 ): void {
+  const sharkObserve=sharkCannonObservers.get(state),goldAfterPayment=player.gold,goldSpentThisTurn=player.goldSpentThisTurn;
   for (const { value } of configuredOwnedTrinkets(
     player,
     BOOTY_BAY_BREW_BUFF_BY_CARD_ID,
@@ -8893,24 +8916,22 @@ function applyAfterGoldSpentTrinkets(
         0,
         Math.floor(player.trinketCounters[definition.id] ?? 0),
       );
+      const threshold=sharkCannonThreshold(state.contentVersion);
       let improvements = Math.floor(encoded / 10);
       const accumulated = (encoded % 10) + amount;
-      const triggers = Math.floor(accumulated / 10);
+      const triggers = Math.floor(accumulated / threshold);
+      const pulses:SharkCannonPulse[]=[];
       for (let trigger = 0; trigger < triggers; trigger += 1) {
         const buff = improvements + 1;
-        buffMinions(
-          player.board.filter((minion) =>
-            minionHasTribe(minion, "pirate"),
-          ),
-          buff,
-          buff,
-          player.board,
-          player,
-        );
+        const targets=player.board.filter(minion=>minionHasTribe(minion,"pirate"));
+        const before=sharkObserve?player.board.map(m=>({id:m.instanceId,tribes:[...m.tribes],golden:m.golden,attack:m.attack,health:m.health})):undefined;
+        buffMinions(targets,buff,buff,player.board,player);
+        if(before)pulses.push({buff,board:before,targets:targets.map(m=>({id:m.instanceId,attackAfter:m.attack,healthAfter:m.health,stillOnBoard:player.board.includes(m)}))});
         improvements += 1;
       }
-      player.trinketCounters[definition.id] =
-        improvements * 10 + (accumulated % 10);
+      const encodedAfter=improvements*10+(accumulated%threshold);
+      player.trinketCounters[definition.id]=encodedAfter;
+      sharkObserve?.({kind:"spend",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,category,amount,goldAfterPayment,goldSpentThisTurn,threshold,encodedBefore:encoded,encodedAfter,pulses});
       continue;
     }
     if (definition.cardId !== FANCY_SPELLBOOK_CARD_ID) {
@@ -9453,7 +9474,7 @@ function spendGold(
   player.goldSpentThisTurn += amount;
   const flow=aiRecruitFlowTrackers.get(state);
   if(flow?.player===player)flow.gold[category]=(flow.gold[category]??0)+amount;
-  applyAfterGoldSpentTrinkets(state, player, amount);
+  applyAfterGoldSpentTrinkets(state, player, amount,category);
 
   // NEW: discoverTier7ForGoldSpent - Thorim: track cumulative gold spent
   if (
@@ -46651,6 +46672,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Shark Cannon actual paid/copy/free receipt, actual positive Gold and each native pulse. */
+export function advanceHeadlessGameWithSharkCannonDiagnostics(state:GameState,observe:(r:SharkCannonReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:SharkCannonReceipt[]=[];sharkCannonObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{sharkCannonObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Actual Miniature Ship paid/copy/free receipt and native per-target pulses. */
 export function advanceHeadlessGameWithMiniatureShipDiagnostics(state:GameState,observe:(r:MiniatureShipReceipt)=>void):GameState{
