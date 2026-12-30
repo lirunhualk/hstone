@@ -1,0 +1,23 @@
+{
+  "scope": "v206 Mama Bear Sticker BG35_MagicItem_871 0g unchanged; recruit and combat actual Beast summons +5/+5\u2192+7/+7, preserved existing native acquisition, alias, retention and summon eligibility; old v205 frozen; independent20+4 no AI promotion",
+  "seedEnvelope": [
+    103900001,
+    103902000
+  ],
+  "manifestSha256": "7a618cebe1a2c1cd754d73152fc95077853f6ef8b3c954245a06ee4883565bc8",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "5b4d9b3e7441839fdcec162102129071a161da987190c31d9e1af1eedc515edb",
+    "lib/game/engine.ts": "c7ce5318a463e5f88271a615ca6126705367284d9e80b6fe9b7ccda87e42e607",
+    "lib/game/lobby-systems.ts": "f1ff03a7934c0fea7a68132c597d8bb2469cf4fb56c3232eabfdb3ce92254b27",
+    "lib/game/s15-rotation-v205.ts": "78ffbe6af8b1b6c2dd5b1d5269bf62ec57b0b78736fa5eed5cf5e304f86b3884",
+    "lib/game/s15-rotation-v206.ts": "2e169a5379c9c31690afe8a5c98ca1ac8bda79af06fc8020bf1a3c54e445cbb0",
+    "scripts/smoke-s15-v206-mama-bear.ts": "76f8cd6e2587c38f5cfd4b40414b2b23a12145f09da77afcd1fd0411fa1ca68e"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "9dbcc057865566d156d27f9d320997cb32b0cabb6a42d791da14baabe137c11c",
+    "lib/game/engine.ts": "e108ae0e92ef67a7cf0846da6a1564a230ee45a7ae3af239ab023d614e35ed90",
+    "lib/game/lobby-systems.ts": "c4775d041d90bbe4f7ca89f20566cf57a5baee81abf51d2d0dce2316f29fd7f3",
+    "lib/game/s15-rotation-v205.ts": "14baa10adabebb6b3d8fc87dad1a513d1301c45a4a4369b8c45b7d12f448d3a5"
+  },
+  "parent": "6457dccf2652adb413220c6d417145a51fff3b69"
+}

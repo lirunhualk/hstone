@@ -1,54 +1,53 @@
-name: R237 exact v205 Nerglish Phrasebook native archive and real Chromium
+name: R238 frozen v206 Mama Bear Sticker native audit
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  natural:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 6457dccf2652adb413220c6d417145a51fff3b69
+          ref: edc0a05e85f94fe2f3035853601fbb1a7bb5053c
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Assert exact candidate tree
+      - name: exact frozen native candidate
         run: |
-          test "$(git rev-parse HEAD)" = "6457dccf2652adb413220c6d417145a51fff3b69"
-          test "$(git rev-parse HEAD^{tree})" = "95fef86e17f5d6f28ea28f92cda0a6a8dbfc30de"
-          test "$(git rev-parse HEAD^)" = "eea880cffa0d45e8fc45fb2b00b48a1ffeea5f85"
-          git show -s --format='%H %T %P' HEAD
+          test "$(git rev-parse HEAD)" = "edc0a05e85f94fe2f3035853601fbb1a7bb5053c"
+          test "$(git rev-parse HEAD^{tree})" = "f7e452b8a8b3f4757cdff61881b02bfe80ab95a7"
+          test "$(git rev-parse HEAD^)" = "6457dccf2652adb413220c6d417145a51fff3b69"
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      - name: Obtain actual Nerglish Phrasebook artwork
-        run: npm run assets:sync -- --card-id BG30_MagicItem_914 --card-id BG30_MagicItem_914t
-      - run: npm run build:pages
-      - name: Frozen native source digest and exact complete raw archive offline, no replay
+      - run: node --experimental-strip-types --test tests/mama-bear-v206.test.ts
+      - name: Run one predeclared native 20+4 audit
         run: |
-          python - <<'PY'
-          import hashlib,json,pathlib
-          p=pathlib.Path("docs/card-pool-research/2026-12-31-v205-phrasebook-protocol.json")
-          protocol=json.loads(p.read_text())
-          for name,digest in protocol["candidateFilesSha256"].items():
-            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
-          PY
-          mkdir -p /tmp/r237-parent
-          git archive HEAD^ | tar -x -C /tmp/r237-parent
-          ln -s "$PWD/node_modules" /tmp/r237-parent/node_modules
-          P="$PWD/docs/card-pool-research/2026-12-31-v205-phrasebook"
-          node --experimental-strip-types scripts/smoke-s15-v205-phrasebook.ts --baseline-dir /tmp/r237-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r237-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Actual Chromium three viewports old/new lesser/greater/copied Phrasebook, actual hand growth, spell exclusion and deployment
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r237-browser
-        run: node --experimental-strip-types scripts/verify-v205-phrasebook-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
+          mkdir -p /tmp/r238-parent
+          git archive HEAD^ | tar -x -C /tmp/r238-parent
+          ln -s "$PWD/node_modules" /tmp/r238-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-31-v206-mama-bear"
+          node --experimental-strip-types scripts/smoke-s15-v206-mama-bear.ts --baseline-dir /tmp/r238-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r238-native.jsonl --report /tmp/r238-report.json
+          gzip -n -c /tmp/r238-native.jsonl > /tmp/r238-native.jsonl.gz
+          node --experimental-strip-types scripts/smoke-s15-v206-mama-bear.ts --baseline-dir /tmp/r238-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r238-native.jsonl.gz --report /tmp/r238-report.json --verify
+      - name: Print complete raw native archive and report for durable capture
+        if: always()
+        run: |
+          if test -f /tmp/r238-native.jsonl; then
+            gzip -n -c /tmp/r238-native.jsonl > /tmp/r238-native.jsonl.gz
+            sha256sum /tmp/r238-native.jsonl /tmp/r238-native.jsonl.gz
+            echo RAW_BASE64_R238_BEGIN
+            base64 -w0 /tmp/r238-native.jsonl.gz; echo
+            echo RAW_BASE64_R238_END
+          fi
+          if test -f /tmp/r238-report.json; then
+            echo REPORT_BASE64_R238_BEGIN
+            base64 -w0 /tmp/r238-report.json; echo
+            echo REPORT_BASE64_R238_END
+          fi
+      - run: git diff --exit-code

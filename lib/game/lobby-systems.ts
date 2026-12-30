@@ -1,3 +1,4 @@
+import {hasV206Rules,S15_MAMA_BEAR_STICKER_ID,mamaBearStickerAmount} from "./s15-rotation-v206.ts";
 import {hasV205Rules,isPhrasebook,phrasebookCost,phrasebookAmount} from "./s15-rotation-v205.ts";
 import {hasV204Rules,S15_WATER_WHEEL_ID,S15_GREATER_BALLER_ID,waterWheelCost,greaterBallerThreshold} from "./s15-rotation-v204.ts";
 import {hasV203Rules,isNomiSticker,nomiStickerCost,nomiStickerBuff} from "./s15-rotation-v203.ts";
@@ -711,6 +712,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV206Rules(rosterVersion)&&definition.cardId===S15_MAMA_BEAR_STICKER_ID)return {...definition,description:`每当你召唤一只野兽，使其获得+${mamaBearStickerAmount(rosterVersion)}/+${mamaBearStickerAmount(rosterVersion)}。`};
   if(hasV205Rules(rosterVersion)&&isPhrasebook(definition.cardId)){
     const n=phrasebookAmount(definition.cardId,rosterVersion);
     return {...definition,cost:phrasebookCost(definition.cardId,rosterVersion),description:`在你使用一张随从牌后，使你手牌中最左边的随从牌获得+${n}/+${n}。`};
