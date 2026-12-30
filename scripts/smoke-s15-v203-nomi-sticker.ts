@@ -10,7 +10,7 @@ import {FROSTLAMP_SEASON_ID as F} from "../lib/game/frostlamp-season.ts";
 import {S15_V202_ROSTER_VERSION as OLD} from "../lib/game/s15-rotation-v202.ts";
 import {S15_V203_ROSTER_VERSION as NEW} from "../lib/game/s15-rotation-v203.ts";
 
-const spec={blockStart:103860001,blockSize:2000,salt:"r235-v203-nomi-sticker-native-v1",candidateCount:2000};
+const spec={blockStart:103870001,blockSize:2000,salt:"r235-v203-nomi-sticker-payment-receipt-v2",candidateCount:2000};
 const sha=(x:string|Buffer)=>createHash("sha256").update(x).digest("hex"),hash=(v:unknown)=>sha(JSON.stringify(v));
 function arg(k:string){const i=process.argv.indexOf(k);assert.ok(i>=0&&process.argv[i+1],k);return process.argv[i+1];}
 const base=resolve(arg("--baseline-dir")),selector=await import(pathToFileURL(resolve(base,"scripts/select-balanced-tribe-seeds.ts")).href),ledger=await import(pathToFileURL(resolve(base,"scripts/ai-seed-ledger.ts")).href);
@@ -35,19 +35,19 @@ function checkReceipt(r:NomiStickerReceipt,old:boolean){
  const lesser=r.cardId==="BG30_MagicItem_544";assert.ok(lesser||r.cardId==="BG30_MagicItem_544t");
  const cost=lesser?(old?1:0):(old?4:1),amount=lesser?{attack:old?2:3,health:2}:{attack:5,health:5};
  if(r.kind==="offer"){assert.equal(r.cost,cost);if(r.chosen)assert.ok(r.affordable);return;}
- if(r.kind==="acquire"){const paid=r.source==="paid"||r.source==="tripPaid";assert.equal(r.cost,paid?cost:0);assert.equal(r.goldSpentDelta,r.cost);assert.equal(r.goldBefore-r.goldAfter,r.cost);return;}
+ if(r.kind==="acquire"){const paid=r.source==="paid"||r.source==="tripPaid"||r.source==="orbPaid";assert.equal(r.cost,paid?cost:0);assert.equal(r.goldSpentDelta,r.cost);assert.equal(r.goldBefore-r.goldAfter,r.cost);return;}
  assert.ok(r.tribes.includes("elemental")||r.tribes.includes("all"));assert.ok(r.sourceInstanceId);assert.deepEqual(r.amount,amount);
  assert.equal(r.ledgerAfter.attack-r.ledgerBefore.attack,amount.attack);assert.equal(r.ledgerAfter.health-r.ledgerBefore.health,amount.health);
  assert.equal(r.before.length,r.after.length);
- for(const before of r.before){const after=r.after.find(u=>u.id===before.id);assert.ok(after);const eligible=before.zone==="shop"&&(before.tribes.includes("elemental")||before.tribes.includes("all"));assert.deepEqual(after,{...before,attack:before.attack+(eligible?amount.attack:0),health:before.health+(eligible?amount.health:0)});}
+ for(const before of r.before){const after:Extract<NomiStickerReceipt,{kind:"play"}>["after"][number]|undefined=r.after.find(u=>u.id===before.id);assert.ok(after);const eligible=before.zone==="shop"&&(before.tribes.includes("elemental")||before.tribes.includes("all"));assert.deepEqual(after,{...before,attack:before.attack+(eligible?amount.attack:0),health:before.health+(eligible?amount.health:0)});}
 }
 function summarize(rows:Row[]){
  assert.deepEqual(rows.map(({seed,tribes,stratum,old})=>({seed,tribes,stratum,old})),schedule);
- function empty(){return {games:0,phases:0,saves:0,offers:0,affordable:0,chosen:0,paid:0,tripPaid:0,free:0,souvenirCopies:0,plays:0,dualPlays:0,allPlays:0,actualPaidGold:0,ledgerAttackGrowth:0,ledgerHealthGrowth:0,shopTargets:0,shopAttackGrowth:0,shopHealthGrowth:0,nonTargets:0,goldenTargets:0,acquisitionProfiles:{} as Record<string,number>,acquisitionSeats:{} as Record<string,number>,playSeats:{} as Record<string,number>,byCard:{} as Record<string,{offers:number;chosen:number;paid:number;plays:number}>};}
+ function empty(){return {games:0,phases:0,saves:0,offers:0,affordable:0,chosen:0,paid:0,tripPaid:0,orbPaid:0,free:0,souvenirCopies:0,mysteryCube:0,plays:0,dualPlays:0,allPlays:0,actualPaidGold:0,ledgerAttackGrowth:0,ledgerHealthGrowth:0,shopTargets:0,shopAttackGrowth:0,shopHealthGrowth:0,nonTargets:0,goldenTargets:0,acquisitionProfiles:{} as Record<string,number>,acquisitionSeats:{} as Record<string,number>,playSeats:{} as Record<string,number>,byCard:{} as Record<string,{offers:number;chosen:number;paid:number;plays:number}>};}
  const result={new:empty(),old:empty(),parity:0,promotion:false};
- for(const row of rows){const b=row.old?result.old:result.new;b.games++;b.phases+=row.phases;b.saves+=row.saves;result.parity+=row.parity;assert.equal(row.phases,row.saves);assert.equal(row.phases,row.parity);const acquired=new Set<string>();
-  for(const r of row.receipts){checkReceipt(r,row.old);const key=r.seat+":"+r.id,card=b.byCard[r.cardId]??={offers:0,chosen:0,paid:0,plays:0};if(r.kind==="offer"){b.offers++;card.offers++;if(r.affordable)b.affordable++;if(r.chosen){b.chosen++;card.chosen++;}}
-   else if(r.kind==="acquire"){if(r.source==="paid"){b.paid++;card.paid++;}else if(r.source==="tripPaid")b.tripPaid++;else if(r.source==="free")b.free++;else b.souvenirCopies++;acquired.add(key);b.actualPaidGold+=r.cost;b.acquisitionProfiles[r.profile]=(b.acquisitionProfiles[r.profile]??0)+1;b.acquisitionSeats[r.seat]=(b.acquisitionSeats[r.seat]??0)+1;}
+ for(const row of rows){const b=row.old?result.old:result.new;b.games++;b.phases+=row.phases;b.saves+=row.saves;result.parity+=row.parity;assert.equal(row.phases,row.saves);assert.equal(row.phases,row.parity);const acquired=new Set<string>();const standardChosen=new Set<string>();
+  for(const r of row.receipts){checkReceipt(r,row.old);const key=r.seat+":"+r.id,card=b.byCard[r.cardId]??={offers:0,chosen:0,paid:0,plays:0};if(r.kind==="offer"){b.offers++;card.offers++;if(r.affordable)b.affordable++;if(r.chosen){b.chosen++;card.chosen++;if(r.source==="lesser-trinket-offer"||r.source==="greater-trinket-offer")standardChosen.add(key);}}
+   else if(r.kind==="acquire"){if(standardChosen.has(key))assert.equal(r.source,"paid");if(r.source==="paid"){b.paid++;card.paid++;}else if(r.source==="tripPaid")b.tripPaid++;else if(r.source==="orbPaid")b.orbPaid++;else if(r.source==="free")b.free++;else if(r.source==="mysteryCube")b.mysteryCube++;else b.souvenirCopies++;acquired.add(key);b.actualPaidGold+=r.cost;b.acquisitionProfiles[r.profile]=(b.acquisitionProfiles[r.profile]??0)+1;b.acquisitionSeats[r.seat]=(b.acquisitionSeats[r.seat]??0)+1;}
    else{assert.ok(acquired.has(key));b.plays++;card.plays++;if(r.tribes.includes("all"))b.allPlays++;else if(r.tribes.length>1)b.dualPlays++;b.playSeats[r.seat]=(b.playSeats[r.seat]??0)+1;b.ledgerAttackGrowth+=r.amount.attack;b.ledgerHealthGrowth+=r.amount.health;for(const u of r.before){if(u.zone==="shop"&&(u.tribes.includes("elemental")||u.tribes.includes("all"))){b.shopTargets++;b.shopAttackGrowth+=r.amount.attack;b.shopHealthGrowth+=r.amount.health;if(u.golden)b.goldenTargets++;}else b.nonTargets++;}}
   }
  }

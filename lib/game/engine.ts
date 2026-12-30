@@ -719,7 +719,7 @@ export type SharkCannonReceipt=
 type NomiUnit={id:string;definitionId:string;tribes:readonly Tribe[];golden:boolean;attack:number;health:number;zone:"shop"|"board"|"hand"};
 export type NomiStickerReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
- | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:"paid"|"tripPaid"|"orbPaid"|"free"|"souvenirCopy"|"mysteryCube";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
  | {kind:"play";seat:PlayerId;profile:string;round:number;id:string;cardId:string;sourceInstanceId:string;tribes:readonly Tribe[];amount:{attack:number;health:number};ledgerBefore:{attack:number;health:number};ledgerAfter:{attack:number;health:number};before:NomiUnit[];after:NomiUnit[]};
 const nomiStickerObservers=new WeakMap<GameState,(r:NomiStickerReceipt)=>void>();
 function observeNomiUnits(p:PlayerState):NomiUnit[]{return [...p.shop.map(m=>({m,zone:"shop" as const})),...p.board.map(m=>({m,zone:"board" as const})),...p.hand.filter((m):m is BoardMinionInstance=>m.kind==="minion").map(m=>({m,zone:"hand" as const}))].map(({m,zone})=>({id:m.instanceId,definitionId:m.definitionId,tribes:[...m.tribes],golden:m.golden,attack:m.attack,health:m.health,zone}));}
@@ -4302,7 +4302,7 @@ function grantTrinketDefinitionWithoutCost(
   sharkCannonAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   lavaLampAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   postcardAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
-  nomiStickerAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  nomiStickerAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
 
@@ -4393,7 +4393,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4472,7 +4472,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,isNeutralPriceTrinket(definition.cardId)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -4563,6 +4563,7 @@ function replaceMysteryCubeWithLesserTrinket(
     getTrinketDefinition(replacementId,state.contentVersion),
   );
   neutralPriceAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
+  nomiStickerAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   return true;
 }
 

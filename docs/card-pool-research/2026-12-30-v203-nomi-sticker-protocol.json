@@ -1,17 +1,17 @@
 {
-  "scope": "v203 Nomi Stickers lesser 1g/+2/+2 to 0g/+3/+2; greater 4g to 1g/+5/+5 unchanged; legacy frozen; independent 20+4 no AI promotion",
+  "scope": "v203 Nomi rules; second independently preregistered sample only for actual paid receipt corrected diagnostic whitelist, initial growth sample frozen unchanged; 20 new+4 legacy; no AI promotion",
   "seedEnvelope": [
-    103860001,
-    103862000
+    103870001,
+    103872000
   ],
-  "manifestSha256": "7130623608155124e412cd349becc6e19b5c7f80ee1907106a4053e9276cd76b",
+  "manifestSha256": "f24e118a23d4fa0211e4a4e368d88c7e7e8fc5227f276d3bf356e6394dcc0d37",
   "candidateFilesSha256": {
     "lib/game/content.ts": "c257e1b084ec875293beaa37270f4d5e61201486d3e1eaea9d3ddb5afc2912ce",
-    "lib/game/engine.ts": "f876577ccee1336227ad10e60f1a339d857f1ba7e3e51034b089e728ccd102bb",
+    "lib/game/engine.ts": "fcc94dadf3ed7e8da9cfd95b6262a9468169a58407b9bd2da9942d7340da698e",
     "lib/game/lobby-systems.ts": "e67045afe69f15a78243b2da0bda3317c77c21a953ab952920dc70f7a68eaf80",
     "lib/game/s15-rotation-v202.ts": "33e3ff0748288e10edeb868a724038f33a0c7e2c0578e308c2b93f79303a894b",
     "lib/game/s15-rotation-v203.ts": "061d606db664a11502fbd03b1fcaca50aad97995cf2de058ad5db3786b802666",
-    "scripts/smoke-s15-v203-nomi-sticker.ts": "68a13421ebf85dbc9c04a6beea0dd80031b532b2e9b45f833dd147f36b7e3366"
+    "scripts/smoke-s15-v203-nomi-sticker.ts": "9bc7657fb13f27d1d64bb697a653078a5946f34340fee20b53b645ff0fd67402"
   },
   "baselineFilesSha256": {
     "lib/game/content.ts": "6294d69fd48bece4dfde4b90f4c5379cbcdc21f30a023ae3abb9192f1b17338b",

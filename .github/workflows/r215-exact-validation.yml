@@ -1,4 +1,4 @@
-name: R235 frozen v203 Nomi Sticker native audit
+name: R235 fresh v203 Nomi Sticker native payment audit
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 19c6a53127ac371459f29abce7be52d89d72b0ec
+          ref: c87b5f9fa80b4a5b024347f8db5ba66218f256c3
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -21,8 +21,8 @@ jobs:
           node-version: '24'
       - name: exact frozen native candidate
         run: |
-          test "$(git rev-parse HEAD)" = "19c6a53127ac371459f29abce7be52d89d72b0ec"
-          test "$(git rev-parse HEAD^{tree})" = "ed5ab2c11b781b624ac91464cf4cdf7f68f9adde"
+          test "$(git rev-parse HEAD)" = "c87b5f9fa80b4a5b024347f8db5ba66218f256c3"
+          test "$(git rev-parse HEAD^{tree})" = "e64413afe720cef6f757d6adc776afc2daab3968"
           test "$(git rev-parse HEAD^)" = "54d336ce0ae8fcf5433a0be5af2ff13ad9c13cb8"
       - run: npm ci --no-audit --no-fund
       - run: node --experimental-strip-types --test tests/nomi-sticker-v203.test.ts
