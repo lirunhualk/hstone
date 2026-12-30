@@ -1,0 +1,108 @@
+{
+  "spec": {
+    "blockStart": 103940001,
+    "blockSize": 2000,
+    "salt": "r242-v210-death-reward-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "f23f8cb8ef3e651d03e24c83e0549c372889b18c3bdc4edd0c01c68d6bdadcce",
+  "rawSha256": "55736af93f76830a118f86756dcd3ffb7399bbf6bbe1ab6276462f7e00836dd4",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 750,
+      "saves": 750,
+      "offers": 15,
+      "affordable": 15,
+      "chosen": 9,
+      "paid": 9,
+      "otherAcquires": 0,
+      "actualPaidGold": 0,
+      "deaths": 680,
+      "ghostDeaths": 55,
+      "persistentDeaths": 625,
+      "priorRoundCarries": 66,
+      "triggers": 119,
+      "ghostTriggers": 7,
+      "actualRewards": 99,
+      "handFull": 13,
+      "noCandidate": 0,
+      "noOwner": 7,
+      "byCard": {
+        "BG35_MagicItem_302": 4,
+        "BG30_MagicItem_931": 5
+      },
+      "rewardByCard": {
+        "BG35_MagicItem_302": 52,
+        "BG30_MagicItem_931": 47
+      },
+      "acquisitionProfiles": {
+        "powerLevel": 2,
+        "deathrattle": 2,
+        "balanced": 3,
+        "magnetic": 1,
+        "tempo": 1
+      },
+      "acquisitionSeats": {
+        "player-5": 2,
+        "player-7": 2,
+        "player-1": 2,
+        "player-0": 1,
+        "player-2": 1,
+        "player-3": 1
+      },
+      "rewardSeats": {
+        "player-5": 20,
+        "player-7": 18,
+        "player-1": 19,
+        "player-2": 10,
+        "player-0": 22,
+        "player-3": 10
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 150,
+      "saves": 150,
+      "offers": 6,
+      "affordable": 6,
+      "chosen": 3,
+      "paid": 3,
+      "otherAcquires": 0,
+      "actualPaidGold": 0,
+      "deaths": 209,
+      "ghostDeaths": 30,
+      "persistentDeaths": 0,
+      "priorRoundCarries": 0,
+      "triggers": 18,
+      "ghostTriggers": 3,
+      "actualRewards": 15,
+      "handFull": 0,
+      "noCandidate": 0,
+      "noOwner": 3,
+      "byCard": {
+        "BG35_MagicItem_302": 3
+      },
+      "rewardByCard": {
+        "BG35_MagicItem_302": 15
+      },
+      "acquisitionProfiles": {
+        "balanced": 1,
+        "magnetic": 1,
+        "triple": 1
+      },
+      "acquisitionSeats": {
+        "player-0": 1,
+        "player-2": 1,
+        "player-4": 1
+      },
+      "rewardSeats": {
+        "player-0": 7,
+        "player-2": 4,
+        "player-4": 4
+      }
+    },
+    "parity": 900,
+    "promotion": false
+  }
+}
