@@ -78,7 +78,12 @@ try{
   const touch=viewport.width<500;
   async function open(model){
    const context=await browser.newContext({viewport,hasTouch:touch,isMobile:touch,reducedMotion:"reduce"}),page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
-   await page.addInitScript(({key,model})=>{if(localStorage.getItem(key)===null)localStorage.setItem(key,JSON.stringify(model));},{key,model});
+   await page.addInitScript(({key,model})=>{
+    window.__r242ActualGameSaveWrites=[];
+    const original=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,v){const result=original.call(this,k,v);if(this===localStorage&&k===key)window.__r242ActualGameSaveWrites.push(String(v));return result;};
+    if(localStorage.getItem(key)===null)localStorage.setItem(key,JSON.stringify(model));
+   },{key,model});
    const response=await page.goto(GAME_URL,{waitUntil:"domcontentloaded"});assert.equal(response.status(),200);assert.ok(response.headers()["x-hstone-local-launch"]);
    return {context,page,errors,press:async l=>{await l.waitFor({timeout:30000});await l.scrollIntoViewIfNeeded();if(touch)await l.tap();else await l.click();},saved:()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key)};
   }
@@ -99,7 +104,20 @@ try{
     if(touch)await closeActualDrawer(ctx);await ctx.press(result);native=gameReducer(native,{type:"CONTINUE"});await page.waitForFunction(({key,round})=>{const s=JSON.parse(localStorage.getItem(key));return s.phase==="recruit"&&s.round===round;},{key,round:native.round},{timeout:30000});
     const post=await ctx.saved();assert.deepEqual(post.players[0],clean(native.players[0]));assert.equal(post.players[0].trinketCounters[f.ID],f.expected[i].progress);
     await ctx.press(page.getByTestId("trinket-hud"));const overview=page.getByTestId("lobby-overview-dialog");await overview.waitFor({timeout:20000});const status=await overview.innerText();assert.ok(status.replace(/\s+/g,"").includes(f.description.replace(/\s+/g,"")));const progress=getTrinketProgressText(native.players[0],f.ID,f.version);if(f.version===NEW){assert.ok(progress&&status.includes(progress));}else assert.equal(progress,null);
-    await ctx.press(page.getByTestId("close-lobby-overview"));const normalized=normalizedReload(post);await page.reload({waitUntil:"domcontentloaded"});await page.getByTestId("end-turn").waitFor({timeout:30000});const reloaded=await ctx.saved();assert.deepEqual(reloaded.players[0],clean(normalized.players[0]));native=normalized;
+    await ctx.press(page.getByTestId("close-lobby-overview"));const normalized=normalizedReload(post),expected=clean(normalized);
+    await page.reload({waitUntil:"domcontentloaded"});
+    await page.locator('[data-testid="game-shell"][data-loaded="true"]').waitFor({timeout:30000});
+    await page.getByTestId("end-turn").waitFor({timeout:30000});
+    // Waiting for a visible button is not a proof that the restored active save was written.
+    // Require an actual storage write from the app and complete structural equality to the native read-save result.
+    await page.waitForFunction(({key,expected})=>{
+     const canonical=x=>JSON.stringify(x,(_k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
+     const actual=localStorage.getItem(key),wanted=canonical(expected);
+     return !!actual&&canonical(JSON.parse(actual))===wanted&&window.__r242ActualGameSaveWrites.some(v=>canonical(JSON.parse(v))===wanted);
+    },{key,expected},{timeout:20000});
+    const reloaded=await ctx.saved();assert.deepEqual(reloaded,expected);
+    const actualWrites=await page.evaluate(()=>window.__r242ActualGameSaveWrites.length);
+    assert.ok(actualWrites>0);console.log("R242_RELOAD_WRITE "+JSON.stringify({viewport:viewport.width,id:f.ID,version:f.version,round:reloaded.round,actualWrites,exactWholeState:true}));native=normalized;
    }
    assert.equal(await page.evaluate(()=>location.origin),"http://localhost:3000");assert.deepEqual(ctx.errors,[]);await ctx.context.close();results.push({viewport,version:f.version,id:f.ID,actualFee:f.cost,actualDeaths:[3,3],actualProgress:f.expected.map(x=>x.progress),actualRewards:f.expected.map(x=>x.rewards.length),actualBattleContinueAndReload:true,actualArtwork:true});
   }
