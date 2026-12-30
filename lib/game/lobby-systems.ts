@@ -1,3 +1,4 @@
+import {hasV208Rules,isBootyBayBrew,bootyBayBrewRules} from "./s15-rotation-v208.ts";
 import {hasV207Rules,S15_TRUSTY_CROWBAR_ID,trustyCrowbarAmount} from "./s15-rotation-v207.ts";
 import {hasV206Rules,S15_MAMA_BEAR_STICKER_ID,mamaBearStickerAmount} from "./s15-rotation-v206.ts";
 import {hasV205Rules,isPhrasebook,phrasebookCost,phrasebookAmount} from "./s15-rotation-v205.ts";
@@ -713,6 +714,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV208Rules(rosterVersion)&&isBootyBayBrew(definition.cardId)){const r=bootyBayBrewRules(definition.cardId,rosterVersion);return {...definition,cost:r.cost,description:`每当你花费铸币，使两个友方海盗获得+${r.attack}/+${r.health}。`};}
   if(hasV207Rules(rosterVersion)&&definition.cardId===S15_TRUSTY_CROWBAR_ID)return {...definition,description:`每当你获取一张海盗牌，使你最左边的随从获得+${trustyCrowbarAmount(rosterVersion)}/+${trustyCrowbarAmount(rosterVersion)}。`};
   if(hasV206Rules(rosterVersion)&&definition.cardId===S15_MAMA_BEAR_STICKER_ID)return {...definition,description:`每当你召唤一只野兽，使其获得+${mamaBearStickerAmount(rosterVersion)}/+${mamaBearStickerAmount(rosterVersion)}。`};
   if(hasV205Rules(rosterVersion)&&isPhrasebook(definition.cardId)){
