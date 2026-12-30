@@ -1,0 +1,40 @@
+name: R216 exact native observation validation
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 1d9cd4caa7407785f90169f0a0f91e7b4d8450cf
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "1d9cd4caa7407785f90169f0a0f91e7b4d8450cf"
+          test "$(git rev-parse HEAD^{tree})" = "6dce861062a66ad991339419d0047d24ccf6eb7b"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build:pages
+      - name: Recompute immutable post-hoc archive without gameplay
+        run: |
+          python3 scripts/analyze-ai-kalecgos-v1.py docs/ai-late-game-research/2026-12-30-v186-kalecgos-native-v1-raw.jsonl.gz > /tmp/r216-second-pass.json
+          cmp /tmp/r216-second-pass.json docs/ai-late-game-research/2026-12-30-v186-kalecgos-native-v1-second-pass.json
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r216-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Actual Chromium unchanged v186 game and legacy gold frozen save
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r216-browser
+        run: node --experimental-strip-types scripts/verify-v186-demon-retirement-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
