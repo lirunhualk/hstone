@@ -1,0 +1,149 @@
+{
+  "spec": {
+    "blockStart": 103880001,
+    "blockSize": 2000,
+    "salt": "r236-v204-elemental-trinkets-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "616bc4069adfe3a01e6f38bc8348c7873b1c4ced24bbf82f8a795df3806fb1be",
+  "rawSha256": "161c60d1a3740c1713e887a5b491d46bafba1b6b39aacad0bfd09c06f8cecbc3",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 758,
+      "saves": 758,
+      "offers": 27,
+      "affordable": 27,
+      "chosen": 13,
+      "paid": 13,
+      "tripPaid": 0,
+      "orbPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "mysteryCube": 0,
+      "plays": 38,
+      "dualPlays": 5,
+      "allPlays": 2,
+      "actualPaidGold": 15,
+      "initialRewards": 3,
+      "initialBlocked": 0,
+      "triggered": 29,
+      "generated": 29,
+      "blocked": 0,
+      "capped": 3,
+      "acquisitionProfiles": {
+        "deathrattle": 2,
+        "powerLevel": 3,
+        "balanced": 4,
+        "tempo": 1,
+        "magnetic": 1,
+        "economy": 1,
+        "triple": 1
+      },
+      "acquisitionSeats": {
+        "player-7": 2,
+        "player-5": 3,
+        "player-0": 2,
+        "player-3": 1,
+        "player-1": 2,
+        "player-2": 1,
+        "player-6": 1,
+        "player-4": 1
+      },
+      "playSeats": {
+        "player-7": 12,
+        "player-0": 4,
+        "player-3": 1,
+        "player-5": 15,
+        "player-6": 4,
+        "player-1": 1,
+        "player-4": 1
+      },
+      "byCard": {
+        "BG35_MagicItem_851": {
+          "offers": 18,
+          "chosen": 10,
+          "paid": 10,
+          "plays": 32,
+          "triggered": 29,
+          "generated": 29,
+          "initial": 0,
+          "blocked": 0,
+          "capped": 3
+        },
+        "BG35_MagicItem_861": {
+          "offers": 9,
+          "chosen": 3,
+          "paid": 3,
+          "plays": 6,
+          "triggered": 0,
+          "generated": 0,
+          "initial": 3,
+          "blocked": 0,
+          "capped": 0
+        }
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 142,
+      "saves": 142,
+      "offers": 7,
+      "affordable": 7,
+      "chosen": 3,
+      "paid": 3,
+      "tripPaid": 0,
+      "orbPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "mysteryCube": 0,
+      "plays": 10,
+      "dualPlays": 2,
+      "allPlays": 1,
+      "actualPaidGold": 7,
+      "initialRewards": 1,
+      "initialBlocked": 0,
+      "triggered": 8,
+      "generated": 8,
+      "blocked": 0,
+      "capped": 2,
+      "acquisitionProfiles": {
+        "tempo": 1,
+        "triple": 2
+      },
+      "acquisitionSeats": {
+        "player-3": 1,
+        "player-4": 2
+      },
+      "playSeats": {
+        "player-4": 10
+      },
+      "byCard": {
+        "BG35_MagicItem_851": {
+          "offers": 4,
+          "chosen": 2,
+          "paid": 2,
+          "plays": 10,
+          "triggered": 8,
+          "generated": 8,
+          "initial": 0,
+          "blocked": 0,
+          "capped": 2
+        },
+        "BG35_MagicItem_861": {
+          "offers": 3,
+          "chosen": 1,
+          "paid": 1,
+          "plays": 0,
+          "triggered": 0,
+          "generated": 0,
+          "initial": 1,
+          "blocked": 0,
+          "capped": 0
+        }
+      }
+    },
+    "parity": 900,
+    "promotion": false
+  }
+}
