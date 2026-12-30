@@ -1,3 +1,4 @@
+import {hasV191Rules,isV191RetiredMinion} from "./s15-rotation-v191.ts";
 import {hasV189Rules,S15_FOREST_BOUNTY_ID,FOREST_BOUNTY_ALL,forestBountyTargetOption} from "./s15-rotation-v189.ts";
 import {hasV185Rules,S15_OTHAAR_POWER_ID} from "./s15-rotation-v185.ts";
 import {hasV184Rules,S15_KRAGG_POWER_ID} from "./s15-rotation-v184.ts";
@@ -2766,6 +2767,21 @@ function repairTimewarpMetadata(value: Record<string, unknown>): boolean {
   return true;
 }
 
+function hasRetiredMrrgltonPoolOwnership(value:unknown):boolean{
+  const pending:unknown[]=[value];
+  while(pending.length){
+    const row=pending.pop();
+    if(Array.isArray(row)){pending.push(...row);continue;}
+    if(!isRecord(row))continue;
+    const ownership=row.poolCopiesByDefinitionId;
+    if(isRecord(ownership)&&Object.entries(ownership).some(([id,copies])=>isV191RetiredMinion(id)&&copies!==0))return true;
+    if(isV191RetiredMinion(row.definitionId)&&
+      ((typeof row.poolCopies==="number"&&row.poolCopies>0&&!isRecord(ownership))||
+       (typeof row.poolCopiesOnPurchase==="number"&&row.poolCopiesOnPurchase>0)))return true;
+    pending.push(...Object.values(row));
+  }
+  return false;
+}
 function hasGeneratedSurprisePoolOwnership(value:unknown):boolean{
   const pending:unknown[]=[value];
   while(pending.length){
@@ -2841,6 +2857,7 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   // A mixed triple can own stock of its other Elementals; inspect the map
   // rather than assuming every copy belongs to the resulting definition.
   if(hasV165Rules(value.contentVersion)&&hasGeneratedSurprisePoolOwnership(value))return false;
+  if(hasV191Rules(value.contentVersion)&&hasRetiredMrrgltonPoolOwnership(value))return false;
   if(Array.isArray(value.players)&&value.players.some(p=>isRecord(p)&&p.slabPurchaseBuffs!==undefined&&
     (!hasV167Rules(value.contentVersion)||!isRecord(p.slabPurchaseBuffs)||p.slabPurchaseBuffs.round!==value.round||
       !Array.isArray(p.slabPurchaseBuffs.multipliers)||p.slabPurchaseBuffs.multipliers.length===0||

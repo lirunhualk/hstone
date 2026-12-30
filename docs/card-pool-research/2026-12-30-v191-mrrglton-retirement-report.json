@@ -1,0 +1,84 @@
+{
+  "sha256": "52059701d371eddd6308a28a41403f6eaeb3948b6413d007830e57338bfc1734",
+  "gzipSha256": "1529d9eb9fbb108cab06c97d3a9af033d5e7a1201aed3fd23cc73d42d03250dc",
+  "summary": {
+    "new": {
+      "games": 20,
+      "murlocGames": 13,
+      "phases": 728,
+      "saveChecks": 728,
+      "parityChecks": 728
+    },
+    "old": {
+      "games": 4,
+      "murlocGames": 4,
+      "phases": 150,
+      "saveChecks": 150,
+      "parityChecks": 150
+    },
+    "murlocCompatiblePurchases": 176,
+    "printedMurlocPurchases": 153,
+    "printedAllPurchases": 22,
+    "runtimeMurlocPrintedOtherPurchases": 1,
+    "classificationExceptions": [
+      {
+        "seed": 103661408,
+        "phase": 29,
+        "seat": "player-3",
+        "definitionId": "BG_LOE_077",
+        "printedTribe": "neutral",
+        "printedTribes": [],
+        "kind": "runtime-typed-printed-other"
+      },
+      {
+        "seed": 103660815,
+        "phase": 15,
+        "seat": "player-5",
+        "definitionId": "s15-BG37_863",
+        "printedTribe": "murloc",
+        "printedTribes": null,
+        "kind": "printed-single-tribe"
+      },
+      {
+        "seed": 103660410,
+        "phase": 13,
+        "seat": "player-5",
+        "definitionId": "s15-BG37_863",
+        "printedTribe": "murloc",
+        "printedTribes": null,
+        "kind": "printed-single-tribe"
+      },
+      {
+        "seed": 103660235,
+        "phase": 15,
+        "seat": "player-1",
+        "definitionId": "s15-BG37_863",
+        "printedTribe": "murloc",
+        "printedTribes": null,
+        "kind": "printed-single-tribe"
+      }
+    ],
+    "purchaseSeats": {
+      "player-1": 21,
+      "player-4": 38,
+      "player-0": 23,
+      "player-7": 9,
+      "player-3": 24,
+      "player-5": 23,
+      "player-6": 24,
+      "player-2": 14
+    },
+    "stickerAttempts": 0,
+    "stickerGrants": 0,
+    "stickerBlocked": 0,
+    "stickerSeats": {},
+    "explicitShopCopies": 0,
+    "parentPurchases": 0,
+    "generatedParentObservations": 0,
+    "generatedGoldenObservations": 0,
+    "stickerSeatPhases": 0,
+    "murlocBoardPhases": 1172,
+    "historicalRetiredSeen": 115,
+    "formalPromotion": false
+  }
+}

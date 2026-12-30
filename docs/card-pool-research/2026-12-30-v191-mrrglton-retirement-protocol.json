@@ -1,0 +1,181 @@
+{
+  "spec": {
+    "blockStart": 103660001,
+    "blockSize": 2000,
+    "salt": "r222-v191-mrrglton-ordinary-retirement-v1",
+    "candidateCount": 2000
+  },
+  "unconditionalCount": 12,
+  "targetedCount": 8,
+  "oldCount": 4,
+  "schedule": [
+    {
+      "seed": 103661541,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": false
+    },
+    {
+      "seed": 103660009,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": false
+    },
+    {
+      "seed": 103661937,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": false
+    },
+    {
+      "seed": 103661519,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": false
+    },
+    {
+      "seed": 103661408,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": true
+    },
+    {
+      "seed": 103660876,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": false
+    },
+    {
+      "seed": 103661068,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": false
+    },
+    {
+      "seed": 103660815,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": true
+    },
+    {
+      "seed": 103660410,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": true
+    },
+    {
+      "seed": 103660468,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": false
+    },
+    {
+      "seed": 103660529,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": true
+    },
+    {
+      "seed": 103660914,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "unconditional",
+      "murloc": true
+    },
+    {
+      "seed": 103660155,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103660576,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103660547,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103660220,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103660798,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103660235,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103661398,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103661599,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103660521,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103661538,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103661763,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190",
+      "stratum": "murloc",
+      "murloc": true
+    },
+    {
+      "seed": 103661137,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190",
+      "stratum": "murloc",
+      "murloc": true
+    }
+  ],
+  "playedGames": 0,
+  "maxPhases": 80,
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v190",
+    "poolHash": "c1a537071446f21b8c8780b3b2954d821f36702518aac06f766bb1cfba0c9693",
+    "initialHealth": 40
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v191",
+    "poolHash": "3da60a98dbe05c132593cf6125a312fd684e79896ce1257ac1e3b8711d7def82",
+    "initialHealth": 40
+  },
+  "sources": {
+    "./smoke-s15-v191-mrrglton-retirement.ts": "02193d487ca8e9a91b0e173f97dcf68b0e50d468bb86b0b07c47bdddc7e642ad",
+    "../lib/game/engine.ts": "4ce6e8b505047bf58a0da7a38cfa9ab76d69f3497da450488355fb207f282213",
+    "../lib/game/content.ts": "db2e2e673f5e18a30cbb8cabb39e33f9227897b2d3f486e80a7facc515590ac0",
+    "../lib/game/save.ts": "850a63e1ea1273e4e46643617290c0aca48527e82ee5ed5a9f3a3328458ed0e4",
+    "../lib/game/s15-rotation-v191.ts": "52fb7b0e9dac70d74fc1e4a6507fdebeabc29520fd0d809ce46bc37e563131b9",
+    "../lib/game/s15-rotation-v190.ts": "8702bb86c0858dca7c4aa67da7f2541c0830c369d7ee5a970b10da3167761784"
+  }
+}
