@@ -1,0 +1,57 @@
+{
+  "scope": "Greater Heart of the Forest only; current version cost and hand-cast period. Souvenir Stand copies the ongoing effect once. No policy promotion.",
+  "officialCost": "https://hs.blizzard.cn/news/24303864/",
+  "officialCycleEn": "https://hearthstone.blizzard.com/en-us/news/24307311",
+  "officialCycleZh": "https://hs.blizzard.cn/news/24307311/index.html",
+  "cardId": "BG32_MagicItem_801t",
+  "dbfId": 120160,
+  "trinketTier": "GREATER",
+  "associatedTribes": [
+    "pirate",
+    "naga"
+  ],
+  "fixedSources": [
+    {
+      "version": 247416,
+      "language": "enUS",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "cardId": "BG32_MagicItem_801t",
+      "cost": 4,
+      "text": "[x]Your Tavern spells give an\nextra +1/+1. After you cast\n6 Tavern spells from hand,\nimprove this. <i>(6 left!)</i>"
+    },
+    {
+      "version": 247416,
+      "language": "zhCN",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "cardId": "BG32_MagicItem_801t",
+      "cost": 4,
+      "text": "你的酒馆法术使随从额外获得+1/+1。在你从手牌施放6个酒馆法术后，提升此效果。<i>（还剩6个！）</i>"
+    },
+    {
+      "version": 260747,
+      "language": "enUS",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "cardId": "BG32_MagicItem_801t",
+      "cost": 3,
+      "text": "[x]Your Tavern spells give an\nextra +1/+1. After you cast\n5 Tavern spells from hand,\nimprove this. <i>(5 left!)</i>"
+    },
+    {
+      "version": 260747,
+      "language": "zhCN",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "cardId": "BG32_MagicItem_801t",
+      "cost": 3,
+      "text": "你的酒馆法术使随从额外获得+1/+1。在你从手牌施放5个酒馆法术后，提升此效果。<i>（还剩5个！）</i>"
+    }
+  ],
+  "souvenirStand": {
+    "cardId": "BG30_MagicItem_888",
+    "cost": 0,
+    "tier": "LESSER",
+    "fixedEnOldAndNewText": "When you buy a Greater Trinket, this transforms into a copy of it."
+  }
+}
