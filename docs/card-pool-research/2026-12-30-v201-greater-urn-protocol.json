@@ -1,0 +1,23 @@
+{
+  "scope": "v201 Greater Artisanal Urn 15->20, actual continuing Souvenir copy independently applies aura; old unchanged; 20 new+4 historical; no AI promotion",
+  "seedEnvelope": [
+    103840001,
+    103842000
+  ],
+  "manifestSha256": "482d3bf1694ce934a06b6e9af62f0b3dad9b13434dcabda0c80e5dfd98f4d97a",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "e284bec068d0c4a25aa7d159d99c0d7aaa2b8937b2775d5e42e8a544b07b5a15",
+    "lib/game/engine.ts": "b7a521e709a699168c26013e4296e5616d5bdb14faa8cf5906cb3f7f79afc57f",
+    "lib/game/lobby-systems.ts": "6bce715ffe5b0f929774fbfb7ee882960eb7ddf7475a57733ba4691c4eb1fe2d",
+    "lib/game/s15-rotation-v200.ts": "e4f1c6204659c78feacb1bb900a57d145aad6024687a93b04a021d07f777d969",
+    "lib/game/s15-rotation-v201.ts": "4cae499ff0534118fc3bd820afc7d181f5dfdbd3426a6983ff7cb391154a4d35",
+    "scripts/smoke-s15-v201-greater-urn.ts": "3afca45f43862143d0dd6fd6870215a1afb22bce6c5d8c2faef93de5b841395c"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "cb312c98aecddb9cb349e4a466ca6225641618031d58a4185637dcef53e8fb45",
+    "lib/game/engine.ts": "d09e3a9f814e3561907c5f947b8f73916d575413292d094f090f095afc8e8736",
+    "lib/game/lobby-systems.ts": "90cee99b3e0844a8a924101324a620dbd95fbf38c8c760bc43b848fc26a135ba",
+    "lib/game/s15-rotation-v200.ts": "e4523f7fbfce92c114563b16ba1959f0d62e0469423ce930a4b613730301fdb3"
+  },
+  "parent": "80703995f11cd5f340d6dfccca918152aad3e29f"
+}
