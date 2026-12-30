@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 3b18b9a7e536315e72ce8a880ceb150d0fee2534
+          ref: f52127506009dbdc8709679dfcc403834b5c235d
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -21,8 +21,8 @@ jobs:
           node-version: '24'
       - name: Assert exact candidate tree
         run: |
-          test "$(git rev-parse HEAD)" = "3b18b9a7e536315e72ce8a880ceb150d0fee2534"
-          test "$(git rev-parse HEAD^{tree})" = "bddee438f3dafed8cb6bd230826334d2b54bb418"
+          test "$(git rev-parse HEAD)" = "f52127506009dbdc8709679dfcc403834b5c235d"
+          test "$(git rev-parse HEAD^{tree})" = "019983594af7ddcf8331d08cd17bf6d92ee72852"
           test "$(git rev-parse HEAD^)" = "4ba3c6907e7eca967924418f6451378f3514e36a"
           git show -s --format='%H %T %P' HEAD
       - run: npm ci --no-audit --no-fund
@@ -51,9 +51,22 @@ jobs:
           node --experimental-strip-types scripts/smoke-s15-v209-factory.ts --baseline-dir /tmp/r241-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
       - name: Install pinned real-browser dependencies
         run: npm install --prefix /tmp/hstone-r241-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
       - name: Actual Chromium three viewports old/new Factory actual fees, typed Discover, generated copy and reload
         env:
           HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r241-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
         run: node --experimental-strip-types scripts/verify-v209-factory-browser.mjs
       - name: Exact tree remains unchanged
         run: git diff --exit-code
