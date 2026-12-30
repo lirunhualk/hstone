@@ -33,6 +33,17 @@ const child=spawn(process.execPath,["scripts/start-game.mjs","--no-browser"],{cw
 child.stdout.on("data",d=>log+=String(d));child.stderr.on("data",d=>log+=String(d));const exited=new Promise(r=>child.once("exit",(code,signal)=>r({code,signal})));
 let browser;const results=[];
 function progressText(t,encoded){const b=Math.floor(encoded/10)+1;return "再花掉"+(t-encoded%10)+"枚铸币后，使你的海盗获得+"+b+"/+"+b;}
+// Parent save normalization removes only empty learnedDeathrattles here. Preserve all other raw fields.
+function normalizedReload(before){
+ const normalized=normalizePersistedGameState(structuredClone(before));assert.ok(normalized);
+ function withoutEmptyLearned(value){
+  if(Array.isArray(value))return value.map(withoutEmptyLearned);
+  if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).filter(([k,v])=>!(value.kind==="minion"&&k==="learnedDeathrattles"&&Array.isArray(v)&&v.length===0)).map(([k,v])=>[k,withoutEmptyLearned(v)]));
+  return value;
+ }
+ assert.deepEqual(normalized.players[0],withoutEmptyLearned(before.players[0]));
+ return normalized;
+}
 async function assertProgress(page,f,encoded){
  if(f.version===NEW)await page.waitForFunction(({key,ID,encoded,text})=>{const label=document.querySelector('[data-testid="trinket-hud"]')?.getAttribute("aria-label");return JSON.parse(localStorage.getItem(key))?.players[0]?.trinketCounters[ID]===encoded&&label?.includes(text)&&!label.includes("还剩7枚");},{key,ID,encoded,text:progressText(f.threshold,encoded)},{timeout:30000});
  else await page.waitForFunction(({key,ID,encoded})=>JSON.parse(localStorage.getItem(key))?.players[0]?.trinketCounters[ID]===encoded&&document.querySelector('[data-testid="trinket-hud"]')?.getAttribute("aria-label")?.includes("花掉10枚铸币"),{key,ID,encoded},{timeout:30000});
@@ -60,10 +71,10 @@ try{
    for(let i=1;i<=f.threshold;i++){
     assert.equal(getRefreshCost(model,model.players[0].id),1);await ctx.press(page.getByTestId("refresh-shop"));model=gameReducer(model,{type:"REFRESH_SHOP"});
     const encoded=i===f.threshold?10:i;await assertProgress(page,f,encoded);assert.deepEqual((await ctx.saved()).players[0],model.players[0]);
-    if(i===f.threshold-1){const before=await ctx.saved();await page.reload({waitUntil:"domcontentloaded"});await assertProgress(page,f,encoded);assert.deepEqual((await ctx.saved()).players[0],before.players[0]);}
+    if(i===f.threshold-1){const before=await ctx.saved();await page.reload({waitUntil:"domcontentloaded"});await assertProgress(page,f,encoded);const normalized=normalizedReload(before);assert.deepEqual((await ctx.saved()).players[0],normalized.players[0]);model=normalizedReload(model);}
    }
-   const actual=await ctx.saved();assert.equal(actual.players[0].gold,0);assert.deepEqual([actual.players[0].board[0].attack,actual.players[0].board[0].health],[f.body.attack+1,f.body.health+1]);assert.ok(normalizePersistedGameState(actual));assert.ok(await page.getByTestId("refresh-shop").isDisabled());
-   await page.reload({waitUntil:"domcontentloaded"});await assertProgress(page,f,10);assert.deepEqual((await ctx.saved()).players[0],actual.players[0]);assert.equal(await page.evaluate(()=>location.origin),"http://localhost:3000");assert.deepEqual(ctx.errors,[]);await ctx.context.close();
+   const actual=await ctx.saved();assert.equal(actual.players[0].gold,0);assert.deepEqual([actual.players[0].board[0].attack,actual.players[0].board[0].health],[f.body.attack+1,f.body.health+1]);const normalized=normalizedReload(actual);assert.ok(await page.getByTestId("refresh-shop").isDisabled());
+   await page.reload({waitUntil:"domcontentloaded"});await assertProgress(page,f,10);assert.deepEqual((await ctx.saved()).players[0],normalized.players[0]);assert.equal(await page.evaluate(()=>location.origin),"http://localhost:3000");assert.deepEqual(ctx.errors,[]);await ctx.context.close();
    results.push({viewport,version:f.version,actualPrice:0,actualPaidRefreshes:f.threshold,actualArtwork:true,actualAttackGain:1,actualHealthGain:1,partialAndFinalReload:true});
   }
   console.error("verified",viewport.width);
