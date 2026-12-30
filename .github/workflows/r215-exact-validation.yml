@@ -1,0 +1,55 @@
+name: R229 frozen 96 natural v197 neutral trinket opportunity diagnosis
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  native-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 3458f9f0019eb6202410872e13ae3d18db79a9c3
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert frozen candidate and parent
+        run: |
+          test "$(git rev-parse HEAD)" = "3458f9f0019eb6202410872e13ae3d18db79a9c3"
+          test "$(git rev-parse HEAD^{tree})" = "2b32b8a830c00ae19075b17ef031da1114590da0"
+          test "$(git rev-parse HEAD^)" = "e983a6281c83ff0f19756d8e9d68169318083264"
+      - run: npm ci --no-audit --no-fund
+      - name: Frozen independent natural 96 games and eligible isolated native counterfactuals
+        run: |
+          mkdir -p /tmp/r229-parent
+          git archive HEAD^ | tar -x -C /tmp/r229-parent
+          ln -s "$PWD/node_modules" /tmp/r229-parent/node_modules
+          P="$PWD/docs/ai-late-game-research/2026-12-30-v197-neutral-trinket-opportunities"
+          node --experimental-strip-types scripts/diagnose-v197-neutral-trinket-opportunities.ts --baseline-dir /tmp/r229-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r229-raw.jsonl --report /tmp/r229-report.json
+      - name: Preserve original actual raw and report including failed prefix
+        if: always()
+        run: |
+          if test -f /tmp/r229-raw.jsonl; then
+            gzip -n -c /tmp/r229-raw.jsonl >/tmp/r229-raw.jsonl.gz
+            wc -l /tmp/r229-raw.jsonl
+            sha256sum /tmp/r229-raw.jsonl /tmp/r229-raw.jsonl.gz
+            echo R229_RAW_GZ_BASE64_BEGIN
+            base64 -w 120 /tmp/r229-raw.jsonl.gz
+            echo R229_RAW_GZ_BASE64_END
+          fi
+          if test -f /tmp/r229-report.json; then
+            echo R229_REPORT_BASE64_BEGIN
+            base64 -w 120 /tmp/r229-report.json
+            echo R229_REPORT_BASE64_END
+          fi
+      - name: Verify complete original archive without replay
+        run: |
+          P="$PWD/docs/ai-late-game-research/2026-12-30-v197-neutral-trinket-opportunities"
+          node --experimental-strip-types scripts/diagnose-v197-neutral-trinket-opportunities.ts --baseline-dir /tmp/r229-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r229-raw.jsonl.gz --report /tmp/r229-report.json --verify
+          git diff --exit-code
