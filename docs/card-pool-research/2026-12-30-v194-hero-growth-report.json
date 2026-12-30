@@ -1,0 +1,49 @@
+{
+  "spec": {
+    "blockStart": 103740001,
+    "blockSize": 2000,
+    "salt": "r225-v194-hero-growth-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "33c30840830fd7f68eb978de8c6d8b373b52d2bc98f3042e1c59213975df7b74",
+  "rawSha256": "945ec8cd8ed66da07680417434688efbc7190a5a06132f3bfff2e63293b6bda6",
+  "summary": {
+    "newGames": 20,
+    "oldGames": 4,
+    "newPhases": 716,
+    "oldPhases": 166,
+    "newSaves": 716,
+    "oldSaves": 166,
+    "parity": 882,
+    "grants": {
+      "hero-capn-hoggarr": 7,
+      "hero-rakanishu": 8,
+      "hero-kaelthas-sunstrider": 5,
+      "hero-bg33-001": 4,
+      "hero-sindragosa": 3,
+      "hero-bg20-102": 5,
+      "hero-bg34-001": 6
+    },
+    "seats": {
+      "player-4": 4,
+      "player-0": 3,
+      "player-3": 7,
+      "player-7": 4,
+      "player-6": 7,
+      "player-1": 6,
+      "player-2": 3,
+      "player-5": 4
+    },
+    "newBuys": 93,
+    "oldBuys": 60,
+    "newBuyTriggers": 30,
+    "oldBuyTriggers": 14,
+    "newTurns": 117,
+    "oldTurns": 34,
+    "newTurnTriggers": 38,
+    "oldTurnTriggers": 9,
+    "newAssignments": 1,
+    "oldAssignments": 2,
+    "promotion": false
+  }
+}

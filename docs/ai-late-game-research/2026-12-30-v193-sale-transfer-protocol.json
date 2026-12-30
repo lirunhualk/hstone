@@ -1,0 +1,56 @@
+{
+  "spec": {
+    "blockStart": 103720001,
+    "blockSize": 2000,
+    "salt": "r225-v193-transfer-sale-native-v1",
+    "candidateCount": 2000,
+    "selectCount": 24
+  },
+  "schedule": [
+    103720416,
+    103721174,
+    103720798,
+    103720204,
+    103720186,
+    103720403,
+    103721533,
+    103721793,
+    103720912,
+    103720151,
+    103721898,
+    103720279,
+    103720525,
+    103720071,
+    103720781,
+    103720704,
+    103721775,
+    103720382,
+    103720235,
+    103720165,
+    103721125,
+    103720631,
+    103720464,
+    103721018
+  ],
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v193",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v193",
+    "poolHash": "cd135785dbd729e9211b822eb260cb3216665f5203c6590ea3ac9e55a4fcdf5a",
+    "initialHealth": 40
+  },
+  "sources": {
+    "./diagnose-ai-transfer-sale-v1.ts": "015515791f866332c734bbf22e107b5e69c61e3019ae1f5c332f5a22bfce7ec1",
+    "../lib/game/engine.ts": "1a4b34597696c0a6e668f90b8bbb78c7587620e5b479f30a732d341dc6fba300"
+  },
+  "maxPhases": 80,
+  "selection": "first 24 hash ordered initial public Elemental lobbies; no outcome, no replacement",
+  "gate": {
+    "eachEffectMinIndependentGames": 12,
+    "eachEffectAll7Profiles": true,
+    "roundMin": 9,
+    "tierMin": 4,
+    "rule": "actual successful native hand-cast sale transfer, baseline chosen is a current recurring engine; candidate legal, plain nonrecurring without special keywords, Golden/attachments/pair/extra deathrattle/sell effects, both simple same actual ordinary sell quote and owned copies 0/1; exact one real spell-sale physical receipt each and expected pool return, board IDs exactly original minus respective sold id, all common board metadata unchanged except attack/health; all own resources/hand/shop and all other global state except the expected two returned shared stock identity deltas equal, RNG after equal (Invoke may legitimately advance), no pending; total attack and health each >= actual baseline, original recurring entity retained in detached alternative; actual subsequent combat for this seat recorded. Separate deterministic Avalanche and random Invoke, no pooled threshold. Body stat displacement and next combat are diagnostic only, never policy features."
+  }
+}

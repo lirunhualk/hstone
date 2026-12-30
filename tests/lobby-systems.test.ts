@@ -1,3 +1,8 @@
+import {S15_V193_ROSTER_VERSION as V193} from "../lib/game/s15-rotation-v193.ts";
+import {S15_V194_ROSTER_VERSION as V194,SAURFANG_POWER,RAKANISHU_POWER} from "../lib/game/s15-rotation-v194.ts";
+import {normalizePersistedGameState} from "../lib/game/save.ts";
+import {getHeroPowerProgressText} from "../lib/game/hero-powers.ts";
+import {FROSTLAMP_SEASON_ID} from "../lib/game/frostlamp-season.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -64,9 +69,10 @@ function lobbyGameForEvent(
 function lobbyGameOfferingHero(
   heroId: string,
   initialHealth = 999,
+  rosterVersion?: typeof V193 | typeof V194,
 ): GameState {
   for (let seed = 1; seed <= 10_000; seed += 1) {
-    const state = createLobbyGame(seed, initialHealth);
+    const state = createLobbyGame(seed, initialHealth,rosterVersion?FROSTLAMP_SEASON_ID:undefined,rosterVersion);
     if (state.systemEventId !== "system-event-final-hour") {
       continue;
     }
@@ -2081,4 +2087,107 @@ test("a failed AI Hero Power activation is fully transactional", () => {
   assert.equal(after.heroPowerActiveThisTurn, false);
   assert.equal(after.gold, 1);
   assert.equal(after.goldSpentThisTurn, 0);
+});
+
+test("v194 real Saurfang purchase boundaries, rejected purchase and legacy four",()=>{
+ for(const [version,interval] of [[V193,4],[V194,3]] as const){
+  let state=chooseHero(lobbyGameOfferingHero("hero-bg20-102",999,version),"hero-bg20-102");
+  let p=humanPlayer(state);
+  assert.equal(p.heroPowerCounters.saurfangBuys,interval);
+  assert.equal(p.tavernMinionAttackBonus,1);
+  assert.equal(p.heroPowerCounters.saurfangBuff,1);
+  const template=p.shop[0];assert.ok(template);
+  p.shop=safeLiveMinionIds(7).map((id,i)=>definitionMinion(template,id,"r225-buy-"+i));
+  p.gold=0;
+  assert.equal(gameReducer(state,{type:"BUY_MINION",shopIndex:0}),state);
+  p.gold=30;
+  for(let n=1;n<=interval;n++){
+   const before=humanPlayer(state).hand.length;
+   state=gameReducer(state,{type:"BUY_MINION",shopIndex:0});p=humanPlayer(state);
+   assert.equal(p.hand.length,before+1);
+   assert.equal(p.heroPowerCounters.saurfangBuys,n===interval?interval:interval-n);
+   assert.equal(p.heroPowerCounters.saurfangBuff,n===interval?2:1);
+   assert.equal(p.tavernMinionAttackBonus,n===interval?2:1);
+  }
+  if(version===V194)assert.match(getHeroPowerProgressText(SAURFANG_POWER,p.heroPowerCounters,state.round,version)??"",/还需购买3个/);
+ }
+});
+function resolveR225Trinket(state:GameState):GameState{
+ while(state.pendingInteraction){const pending=state.pendingInteraction;assert.ok(pending.kind==="trinketChoice");const next=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:pending.optionIds[0]});assert.notEqual(next,state);state=next;}
+ return state;
+}
+test("v194 Rakanishu native turn starts, actual spell power and replacement boundary",()=>{
+ for(const [version,interval] of [[V193,4],[V194,3]] as const){
+  let state=chooseHero(lobbyGameOfferingHero("hero-rakanishu",999,version),"hero-rakanishu");
+  for(let n=2;n<=interval*2;n++){
+   state=continueThroughCombat(resolveR225Trinket(state));
+   assert.equal(state.round,n);const p=humanPlayer(state);
+   assert.equal(p.heroPowerCounters.rakanishuBonus,1+Math.floor(n/interval));
+   assert.equal(p.heroPowerCounters.rakanishuTurns,(Math.floor(n/interval)+1)*interval);
+   if(n===interval){
+    const nativeState=structuredClone(state);
+    const template=p.shop[0];assert.ok(template);
+    p.board=[definitionMinion(template,"scallywag","r225-spell-target",{attack:5,health:7})];
+    p.hand=[tavernSpell("tavern-spell-tavern-dish-banana","r225-banana")];
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:"r225-banana",targetInstanceId:"r225-spell-target"});
+    assert.deepEqual([humanPlayer(state).board[0].attack,humanPlayer(state).board[0].health],[9,11]);
+    state=nativeState;
+   }
+  }
+  state=resolveR225Trinket(state);const p=humanPlayer(state);
+  for(const power of [SAURFANG_POWER,RAKANISHU_POWER]){
+   state.pendingInteraction={kind:"heroPowerChoice",interactionId:"r225-identity-"+power,playerId:p.id,sourceInstanceId:"r225-identity",definitionId:"tavern-spell-unmasked-identity",optionIds:[power]};
+   state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:"r225-identity-"+power,optionInstanceId:power});
+   assert.equal(humanPlayer(state).heroPowerId,power);
+   assert.deepEqual(humanPlayer(state).heroPowerCounters,power===SAURFANG_POWER?{saurfangBuys:interval,saurfangBuff:1}:{rakanishuTurns:interval*3,rakanishuBonus:1});
+  }
+
+ }
+});
+
+test("v194 genuine legal lobby hero and changed-power save preserve actual progress; invalid counters rejected",()=>{
+ for(const [version,interval] of [[V193,4],[V194,3]] as const){
+  let state:GameState|undefined;
+  for(let n=0;n<300;n++){
+   const offered=createLobbyGame((0x225800+Math.imul(n,0x9e3779b1))>>>0,undefined,FROSTLAMP_SEASON_ID,version);
+   if(offered.systemEventId!=="system-event-full-house"||offered.pendingInteraction?.kind!=="heroChoice"||!offered.pendingInteraction.optionIds.includes("hero-rakanishu"))continue;
+   state=chooseHero(offered,"hero-rakanishu");break;
+  }
+  assert.ok(state);assert.ok(normalizePersistedGameState(structuredClone(state)));
+  while(state.round<interval)state=continueThroughCombat(resolveR225Trinket(state));
+  assert.equal(humanPlayer(state).heroPowerCounters.rakanishuBonus,2);
+  assert.ok(normalizePersistedGameState(structuredClone(state)));
+  for(const power of [SAURFANG_POWER,RAKANISHU_POWER]){
+   const p=humanPlayer(state);
+   state.pendingInteraction={kind:"heroPowerChoice",interactionId:"r225-save-identity-"+power,playerId:p.id,sourceInstanceId:"r225-save-identity",definitionId:"tavern-spell-unmasked-identity",optionIds:[power]};
+   state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:"r225-save-identity-"+power,optionInstanceId:power});
+   assert.equal(humanPlayer(state).heroPowerId,power);
+   assert.deepEqual(humanPlayer(state).heroPowerCounters,power===SAURFANG_POWER?{saurfangBuys:interval,saurfangBuff:1}:{rakanishuTurns:interval*2,rakanishuBonus:1});
+   const normalized=normalizePersistedGameState(structuredClone(state)) as GameState|null;
+   assert.ok(normalized);assert.deepEqual(humanPlayer(normalized).heroPowerCounters,humanPlayer(state).heroPowerCounters);
+   if(version===V194){
+    const corrupt=structuredClone(state);if(power===SAURFANG_POWER)humanPlayer(corrupt).heroPowerCounters.saurfangBuys=4;else humanPlayer(corrupt).heroPowerCounters.rakanishuTurns=4;
+    assert.equal(normalizePersistedGameState(corrupt),null);
+   }
+   if(power===SAURFANG_POWER){
+    // Isolated controlled copy: use actual shared-pool Tavern entities and actual purchases.
+    let copy=structuredClone(state);const before=humanPlayer(copy).tavernMinionAttackBonus;
+    humanPlayer(copy).gold=30;
+    for(let n=0;n<interval;n++){
+     if(!humanPlayer(copy).shop.length)copy=gameReducer(copy,{type:"REFRESH_SHOP"});
+     const next=gameReducer(copy,{type:"BUY_MINION",shopIndex:0});assert.notEqual(next,copy);copy=next;
+    }
+    assert.equal(humanPlayer(copy).heroPowerCounters.saurfangBuys,interval);
+    assert.equal(humanPlayer(copy).heroPowerCounters.saurfangBuff,2);
+    assert.equal(humanPlayer(copy).tavernMinionAttackBonus,before+1);
+   }else{
+    // After real replacement and actual save restore, next scheduled turn improves.
+    let copy=normalized;
+    while(copy.round<interval*2)copy=continueThroughCombat(resolveR225Trinket(copy));
+    assert.equal(humanPlayer(copy).heroPowerCounters.rakanishuBonus,2);
+    assert.equal(humanPlayer(copy).heroPowerCounters.rakanishuTurns,interval*3);
+    assert.ok(normalizePersistedGameState(structuredClone(copy)));
+   }
+  }
+ }
 });

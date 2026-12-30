@@ -1,3 +1,4 @@
+import {heroGrowthInterval} from "./s15-rotation-v194.ts";
 import {isV193RetiredTavernSpell} from "./s15-rotation-v193.ts";
 import {hasV185Rules,S15_OTHAAR_POWER_ID} from "./s15-rotation-v185.ts";
 import {hasV184Rules,S15_KRAGG_POWER_ID} from "./s15-rotation-v184.ts";
@@ -1695,6 +1696,8 @@ function setHeroPowerCounter(
   player.heroPowerCounters[key] = Math.max(0, Math.floor(value));
 }
 
+export type HeroGrowthReceipt={kind:"assign"|"buy"|"turn";playerId:PlayerId;round:number;powerId:string;before:Record<string,number>;after:Record<string,number>;interval:number;multiplier:number};
+const heroGrowthObservers=new WeakMap<GameState,(r:HeroGrowthReceipt)=>void>();
 function assignHeroPower(
   state: GameState,
   player: PlayerState,
@@ -1703,21 +1706,24 @@ function assignHeroPower(
   grantCurrentTurnRefresh = false,
 ): void {
   getHeroPowerDefinition(heroPowerId);
+  const observer=heroGrowthObservers.get(state),before=observer?{...player.heroPowerCounters}:{};
   player.heroPowerId = heroPowerId;
   player.heroPowerCounters = createInitialHeroPowerCounters(
-    heroPowerId,
+    heroPowerId,state.contentVersion,
   );
   if (playerHasHeroPower(player, "growingTavernSpellBuff")) {
+    const interval=heroGrowthInterval(state.contentVersion);
     setHeroPowerCounter(
       player,
       "rakanishuTurns",
-      (Math.floor(Math.max(1, currentRound) / 4) + 1) * 4,
+      (Math.floor(Math.max(1, currentRound) / interval) + 1) * interval,
     );
   }
   player.heroRefreshAvailable =
     grantCurrentTurnRefresh &&
     playerHasHeroPower(player, "freeRefreshAtTurnStart");
   trimTavernForAssignedHeroPower(state, player);
+  if(observer&&(playerHasHeroPower(player,"growingTavernBuff")||playerHasHeroPower(player,"growingTavernSpellBuff")))observer({kind:"assign",playerId:player.id,round:currentRound,powerId:heroPowerId,before,after:{...player.heroPowerCounters},interval:heroGrowthInterval(state.contentVersion),multiplier:1});
 }
 
 function assignHeroDefinition(
@@ -14945,11 +14951,12 @@ function applyAfterMinionPurchasedHeroPower(
     }
   }
   if (playerHasHeroPower(player, "growingTavernBuff")) {
+    const observer=heroGrowthObservers.get(state),before=observer?{...player.heroPowerCounters}:{};
     const remaining = heroPowerCounter(player, "saurfangBuys") - 1;
     if (remaining <= 0) {
       const buff = heroPowerCounter(player, "saurfangBuff") + 1;
       setHeroPowerCounter(player, "saurfangBuff", buff);
-      setHeroPowerCounter(player, "saurfangBuys", 4);
+      setHeroPowerCounter(player, "saurfangBuys", heroGrowthInterval(state.contentVersion));
       const multiplier = heroPowerTriggerMultiplier(player);
       player.tavernMinionAttackBonus += multiplier;
       player.tavernMinionHealthBonus += multiplier;
@@ -14974,6 +14981,7 @@ function applyAfterMinionPurchasedHeroPower(
     } else {
       setHeroPowerCounter(player, "saurfangBuys", remaining);
     }
+    if(observer)observer({kind:"buy",playerId:player.id,round:state.round,powerId:player.heroPowerId!,before,after:{...player.heroPowerCounters},interval:heroGrowthInterval(state.contentVersion),multiplier:heroPowerTriggerMultiplier(player)});
   }
   if (playerHasHeroPower(player, "totalCardsForSulfuras")) {
     if (!heroPowerCounter(player, "ragnarosActive")) {
@@ -45572,13 +45580,15 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
       }
     }
     if (playerHasHeroPower(player, "growingTavernSpellBuff")) {
+      const observer=heroGrowthObservers.get(state),before=observer?{...player.heroPowerCounters}:{};
+      const interval=heroGrowthInterval(state.contentVersion);
       const nextImprovementRound = Math.max(
-        4,
-        heroPowerCounter(player, "rakanishuTurns") || 4,
+        interval,
+        heroPowerCounter(player, "rakanishuTurns") || interval,
       );
       if (state.round >= nextImprovementRound) {
         const improvements =
-          Math.floor((state.round - nextImprovementRound) / 4) + 1;
+          Math.floor((state.round - nextImprovementRound) / interval) + 1;
         setHeroPowerCounter(
           player,
           "rakanishuBonus",
@@ -45590,9 +45600,10 @@ function beginNextRecruit(state: GameState, observeTrinkets?: AiTrinketOfferObse
         setHeroPowerCounter(
           player,
           "rakanishuTurns",
-          nextImprovementRound + improvements * 4,
+          nextImprovementRound + improvements * interval,
         );
       }
+      if(observer)observer({kind:"turn",playerId:player.id,round:state.round,powerId:player.heroPowerId!,before,after:{...player.heroPowerCounters},interval,multiplier:heroPowerTriggerMultiplier(player)});
     }
     if (
       state.lobbySystemsEnabled &&
@@ -48228,6 +48239,17 @@ export interface AiHeroPowerStopDiagnostic {
   readonly cost: number;
   readonly usable: boolean;
   readonly targetKind: HeroPowerTargetKind | null;
+}
+
+/** Native successful purchases and start-of-turn progression, observation only. */
+export function advanceHeadlessGameWithHeroGrowthDiagnostics(state:GameState,observe:(r:HeroGrowthReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state),rows:HeroGrowthReceipt[]=[];
+  heroGrowthObservers.set(next,r=>rows.push(r));
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+  finally{heroGrowthObservers.delete(next);}
+  for(const row of rows)observe(row);
+  return next;
 }
 
 /** Actual native activation/purchase receipts, no alternative state simulation. */

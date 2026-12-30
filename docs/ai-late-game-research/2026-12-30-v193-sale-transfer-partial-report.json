@@ -1,0 +1,55 @@
+{
+  "scope": "Cloud loss: first 15 original raw games recovered without replay; all 24 actually completed, aggregate observed, last 9 raw unrecoverable. Full result is not independently re-verifiable. No promotion.",
+  "rawFirst15GzipSha256": "906ee79cd7df0cbc838de036b14c950f172e3dda4e19d2551f0a9a724ab89694",
+  "rawFirst15Sha256": "3ada762d9db06a581201d0ec43103c5e9beae053a4cf9e8555e5fb1438d3bf40",
+  "first15Seeds": [
+    103720416,
+    103721174,
+    103720798,
+    103720204,
+    103720186,
+    103720403,
+    103721533,
+    103721793,
+    103720912,
+    103720151,
+    103721898,
+    103720279,
+    103720525,
+    103720071,
+    103720781
+  ],
+  "first15Phases": 544,
+  "observed24": {
+    "games": 24,
+    "phases": 874,
+    "stackedAvalanche": {
+      "windows": 78,
+      "engineSales": 18,
+      "alternatives": 452,
+      "accepted": 452,
+      "eligible": 5,
+      "strict": 3,
+      "independentGames": 1,
+      "profiles": [
+        "deathrattle"
+      ],
+      "gate": false
+    },
+    "invokeTheDevourer": {
+      "windows": 28,
+      "engineSales": 12,
+      "alternatives": 168,
+      "accepted": 168,
+      "eligible": 3,
+      "strict": 2,
+      "independentGames": 2,
+      "profiles": [
+        "economy",
+        "triple"
+      ],
+      "gate": false
+    },
+    "formalPromotion": false
+  }
+}

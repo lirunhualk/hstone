@@ -1,3 +1,4 @@
+import {hasV194Rules,heroGrowthInterval,v194HeroArmor,SAURFANG_POWER,RAKANISHU_POWER} from "./s15-rotation-v194.ts";
 import {v188HeroArmor} from "./s15-rotation-v188.ts";
 import {hasV185Rules,S15_OTHAAR_HERO_ID,S15_OTHAAR_POWER_ID,S15_OTHAAR_DESCRIPTION,S15_OTHAAR_ARMOR} from "./s15-rotation-v185.ts";
 import {hasV184Rules,S15_KRAGG_HERO_ID,S15_KRAGG_POWER_ID,S15_KRAGG_DESCRIPTION,S15_KRAGG_ARMOR} from "./s15-rotation-v184.ts";
@@ -2040,6 +2041,8 @@ validateHeroRegistry();
 export function getHeroPowerDefinition(definitionId: string, rosterVersion?: unknown): HeroPowerDefinition {
   const def = HERO_POWER_BY_ID.get(definitionId);
   if (!def) throw new Error(`Unknown hero power definition: ${definitionId}`);
+  if(hasV194Rules(rosterVersion)&&definitionId===SAURFANG_POWER)return {...def,description:"酒馆中的随从拥有+1/+1。在你购买3个随从后提升此效果。"};
+  if(hasV194Rules(rosterVersion)&&definitionId===RAKANISHU_POWER)return {...def,description:"你的酒馆法术使随从额外获得+1/+1。每3个回合，在回合开始时，提升此效果。"};
   if (hasV185Rules(rosterVersion) && definitionId === S15_OTHAAR_POWER_ID) return {...def, activation:"active", description:S15_OTHAAR_DESCRIPTION};
   if (hasV184Rules(rosterVersion) && definitionId === S15_KRAGG_POWER_ID) return {...def, activation:"active", description:S15_KRAGG_DESCRIPTION};
   if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_POWER_ID) return {...def, activation:"active", description:S15_RENO_DESCRIPTION};
@@ -2066,7 +2069,7 @@ export function isHeroPowerDefinitionId(definitionId: string): boolean {
 export function getHeroDefinition(definitionId: string, rosterVersion?: unknown): HeroDefinition {
   const def = HERO_BY_ID.get(definitionId);
   if (!def) throw new Error(`Unknown hero definition: ${definitionId}`);
-  const armor=v188HeroArmor(rosterVersion,definitionId);
+  const armor=v194HeroArmor(rosterVersion,definitionId)??v188HeroArmor(rosterVersion,definitionId);
   if(armor!==undefined)return {...def,armor};
   if (hasV185Rules(rosterVersion) && definitionId === S15_OTHAAR_HERO_ID) return {...def, armor:S15_OTHAAR_ARMOR};
   if (hasV184Rules(rosterVersion) && definitionId === S15_KRAGG_HERO_ID) return {...def, armor:S15_KRAGG_ARMOR};
@@ -2144,6 +2147,7 @@ export function identityEligibleHeroPowers(
 
 export function createInitialHeroPowerCounters(
   heroPowerId: string | null,
+  rosterVersion?:unknown,
 ): Record<string, number> {
   if (heroPowerId === null) return {};
   const effect = getHeroPowerDefinition(heroPowerId).effect;
@@ -2152,8 +2156,8 @@ export function createInitialHeroPowerCounters(
     case "upgradeDiscountAfterElementals": return { [HERO_POWER_COUNTER_KEYS.chenvaalaElementals]: 0 };
     case "tavernCoinAfterThreeMinions": return { [HERO_POWER_COUNTER_KEYS.kaelthasMinions]: 0 };
     case "freeFourthTavernSpell": return { [HERO_POWER_COUNTER_KEYS.taethelanSpells]: 0 };
-    case "growingTavernSpellBuff": return { [HERO_POWER_COUNTER_KEYS.rakanishuTurns]: 4, [HERO_POWER_COUNTER_KEYS.rakanishuBonus]: 1 };
-    case "growingTavernBuff": return { [HERO_POWER_COUNTER_KEYS.saurfangBuys]: 4, [HERO_POWER_COUNTER_KEYS.saurfangBuff]: 1 };
+    case "growingTavernSpellBuff": return { [HERO_POWER_COUNTER_KEYS.rakanishuTurns]: heroGrowthInterval(rosterVersion), [HERO_POWER_COUNTER_KEYS.rakanishuBonus]: 1 };
+    case "growingTavernBuff": return { [HERO_POWER_COUNTER_KEYS.saurfangBuys]: heroGrowthInterval(rosterVersion), [HERO_POWER_COUNTER_KEYS.saurfangBuff]: 1 };
     case "buyTierTripleReward": return { [HERO_POWER_COUNTER_KEYS.guffTiers]: 20 };
     case "afterThreePurchasesGetCopy": return { [HERO_POWER_COUNTER_KEYS.kurtrusBuys]: 0, [HERO_POWER_COUNTER_KEYS.kurtrusUsed]: 0 };
     case "nagaExpedition": return { [HERO_POWER_COUNTER_KEYS.nagaAttack]: 0, [HERO_POWER_COUNTER_KEYS.nagaActive]: 0 };
@@ -2237,12 +2241,18 @@ export function getHeroPowerProgressText(
       return p === 3 ? "下一张酒馆法术免费" : `本周期已购买${p}/4张酒馆法术`;
     }
     case "growingTavernSpellBuff": {
-      const nr = Math.max(4, safeCounter(counters, HERO_POWER_COUNTER_KEYS.rakanishuTurns, 4));
+      const interval=heroGrowthInterval(rosterVersion);
+      const nr = Math.max(interval, safeCounter(counters, HERO_POWER_COUNTER_KEYS.rakanishuTurns, interval));
       const b = Math.max(1, safeCounter(counters, HERO_POWER_COUNTER_KEYS.rakanishuBonus, 1));
       const r = Math.max(0, nr - Math.max(1, Math.trunc(currentRound)));
       return r === 0 ? `酒馆法术额外+${b}/+${b}；本回合提升` : `酒馆法术额外+${b}/+${b}；还剩${r}个回合提升`;
     }
     case "growingTavernBuff": {
+      if(hasV194Rules(rosterVersion)){
+        const remaining=Math.min(3,Math.max(1,safeCounter(counters,HERO_POWER_COUNTER_KEYS.saurfangBuys,3)));
+        const bonus=Math.max(1,safeCounter(counters,HERO_POWER_COUNTER_KEYS.saurfangBuff,1));
+        return `酒馆随从+${bonus}/+${bonus}；还需购买${remaining}个随从提升`;
+      }
       const nb = Math.max(4, safeCounter(counters, HERO_POWER_COUNTER_KEYS.saurfangBuys, 4));
       const bb = Math.max(1, safeCounter(counters, HERO_POWER_COUNTER_KEYS.saurfangBuff, 1));
       const p = Math.min(nb, safeCounter(counters, HERO_POWER_COUNTER_KEYS.saurfangBuys));

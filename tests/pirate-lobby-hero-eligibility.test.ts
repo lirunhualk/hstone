@@ -1,3 +1,5 @@
+import {S15_V193_ROSTER_VERSION as V193} from "../lib/game/s15-rotation-v193.ts";
+import {S15_V194_ROSTER_VERSION as V194,S15_V194_HERO_ARMOR,SAURFANG_POWER,RAKANISHU_POWER} from "../lib/game/s15-rotation-v194.ts";
 import {S15_V187_ROSTER_VERSION} from "../lib/game/s15-rotation-v187.ts";
 import {S15_V188_ROSTER_VERSION,S15_V188_HERO_ARMOR} from "../lib/game/s15-rotation-v188.ts";
 import assert from "node:assert/strict";
@@ -138,6 +140,63 @@ test("v188 real offered human selection awards the new exact armor, preserves ex
    assert.equal(legacy.players[0].heroPowerId,current.players[0].heroPowerId);
    assert.equal(current.players[0].armor-legacy.players[0].armor,S15_V188_HERO_ARMOR[id as keyof typeof S15_V188_HERO_ARMOR]-oldArmor[id]);
    assert.equal(save(legacy)?.contentVersion,S15_V187_ROSTER_VERSION);assert.equal(save(current)?.contentVersion,S15_V188_ROSTER_VERSION);
+   const damaged=structuredClone(legacy);damaged.players[0].armor=Math.max(0,damaged.players[0].armor-5);
+   assert.equal(save(damaged)?.players[0].armor,damaged.players[0].armor,"restored reduced old armor must not reset");
+ }
+});
+
+const oldArmor194:Readonly<Record<string,number>>={"hero-bg20-102":18,"hero-capn-hoggarr":12,"hero-bg33-001":17,"hero-bg34-001":12,"hero-sindragosa":7,"hero-kaelthas-sunstrider":16,"hero-rakanishu":15};
+test("v194 fixes precisely seven official solo armor values while preserving every eligible Hero identity, power and old value",()=>{
+ const tribes:Tribe[]=["beast","demon","dragon","elemental","mech","murloc","naga","pirate","quilboar","undead"];
+ const found=new Set<string>();
+ for(let mask=0;mask<1<<tribes.length;mask++){
+   const active=tribes.filter((_,i)=>Boolean(mask&(1<<i)));if(active.length!==5)continue;
+   const old=heroesAvailableForTribes(active,V193),now=heroesAvailableForTribes(active,V194);
+   assert.deepEqual(now.map(h=>h.id),old.map(h=>h.id));
+   for(const [i,h] of now.entries()){
+     const target=S15_V194_HERO_ARMOR[h.id as keyof typeof S15_V194_HERO_ARMOR];
+     if(target!==undefined){found.add(h.id);assert.equal(old[i].armor,oldArmor194[h.id]);assert.equal(h.armor,target);}
+     assert.deepEqual(h,{...old[i],armor:target??old[i].armor});
+   }
+ }
+ assert.deepEqual([...found].sort(),Object.keys(S15_V194_HERO_ARMOR).sort());
+ for(const [id,armor] of Object.entries(oldArmor194))assert.equal(getHeroDefinition(id,V193).armor,armor);
+});
+test("v194 true all-season lobby deals preserve exact identity and RNG; seven corrected armor values apply to all seven real AI slots only on new versions",()=>{
+ const seen=new Set<string>(),seats=new Set<number>();
+ for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+  for(let n=0;n<64;n++){
+    const seed=0x225200+iHash(n),old=createLobbyGame(seed,undefined,season,V193),now=createLobbyGame(seed,undefined,season,V194);
+    assert.deepEqual(dealt(now),dealt(old));assert.deepEqual(now.activeTribes,old.activeTribes);
+    const expected=structuredClone(old);expected.contentVersion=V194;
+    for(const [i,p] of expected.players.entries()){
+      const target=S15_V194_HERO_ARMOR[p.heroId as keyof typeof S15_V194_HERO_ARMOR];
+      if(target!==undefined){assert.ok(p.heroId);seen.add(p.heroId);seats.add(i);p.armor+=target-oldArmor194[p.heroId];}
+      if(p.heroPowerId===SAURFANG_POWER)p.heroPowerCounters.saurfangBuys=3;
+      if(p.heroPowerId===RAKANISHU_POWER)p.heroPowerCounters.rakanishuTurns=3;
+    }
+    assert.deepEqual(now,expected);assert.ok(save(old));assert.ok(save(now));
+  }
+ }
+ assert.deepEqual([...seen].sort(),Object.keys(S15_V194_HERO_ARMOR).sort());assert.deepEqual([...seats].sort(),[1,2,3,4,5,6,7]);
+});
+test("v194 real offered human selection awards the new exact armor, preserves existing event armor and old save selection without migration",()=>{
+ for(const id of Object.keys(S15_V194_HERO_ARMOR)){
+   let old:GameState|undefined;
+   for(let n=0;n<360;n++){
+     const s=createLobbyGame(0x225500+iHash(n),undefined,FROSTLAMP_SEASON_ID,V193);
+     if(s.pendingInteraction?.kind==="heroChoice"&&s.pendingInteraction.optionIds.includes(id)){old=s;break;}
+   }
+   assert.ok(old);
+   const now=createLobbyGame(old.seed,undefined,FROSTLAMP_SEASON_ID,V194);
+   assert.deepEqual(dealt(now),dealt(old));assert.ok(save(old));assert.ok(save(now));
+   // Explicit pre-existing armor (e.g. system award) is additive at the native assignment.
+   old.players[0].armor+=3;now.players[0].armor+=3;
+   const legacy=resolve(save(old)!,id),current=resolve(save(now)!,id);
+   assert.equal(legacy.players[0].heroId,id);assert.equal(current.players[0].heroId,id);
+   assert.equal(legacy.players[0].heroPowerId,current.players[0].heroPowerId);
+   assert.equal(current.players[0].armor-legacy.players[0].armor,S15_V194_HERO_ARMOR[id as keyof typeof S15_V194_HERO_ARMOR]-oldArmor194[id]);
+   assert.equal(save(legacy)?.contentVersion,V193);assert.equal(save(current)?.contentVersion,V194);
    const damaged=structuredClone(legacy);damaged.players[0].armor=Math.max(0,damaged.players[0].armor-5);
    assert.equal(save(damaged)?.players[0].armor,damaged.players[0].armor,"restored reduced old armor must not reset");
  }

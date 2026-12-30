@@ -1,0 +1,21 @@
+{
+  "manifestSha256": "33c30840830fd7f68eb978de8c6d8b373b52d2bc98f3042e1c59213975df7b74",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "34093f8d574c0e731fbe7db0bb98f94c0479b1453c21c4d5cbbbb170a25959ad",
+    "lib/game/engine.ts": "b6efbdc84882063b53681189cb7b7011f59ad67f65e11601be4934e42a890fc6",
+    "lib/game/hero-powers.ts": "c4f030f9bdacde4f89d337f1dd111a34364d5fb81d0cccde528ed660ac3cd085",
+    "lib/game/s15-rotation-v193.ts": "6d9016a1e559c926ca92e3cf4b1623678259f543c887088175004c9504286678",
+    "lib/game/s15-rotation-v194.ts": "648643c844ca1b6185717bbd44387776b33770289f516565899749d5b80f1759",
+    "lib/game/save.ts": "f554047eec84038a863669df68411433dd98df91197bca4a3d9591980a901c3f",
+    "scripts/smoke-s15-v194-hero-growth.ts": "7440e59181c7f5c58230a81ef80fc19c5bfb9184bacc441e4d8948bbf7d56dfc"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "903e2866d305b8651e7e07b36bd3879b6b894a94eee9d34df6ef99a5f9e18e00",
+    "lib/game/engine.ts": "898398a9a6dda91c4381df5f89e4d60b9b107f7e1fad499e0574e8b71ece7a05",
+    "lib/game/hero-powers.ts": "a8154eaa7dfe2fbc32b7792dfe9568e6d46c8262a67c4c6d6c5cc581569f1b33",
+    "lib/game/s15-rotation-v193.ts": "50736d010c93ee79430b2054c373345e5f6a7a952fbb82972d49d66c55051a9b",
+    "lib/game/save.ts": "c15d86e1a264e468d9b25ee455eff781aa3c077f5f3ef6e7ce2890f8447e1e07",
+    "scripts/ai-seed-ledger.ts": "9e8f3e85378a01df59f811c97864374384b9169599e0538007e816749a0b16e8",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  }
+}

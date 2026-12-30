@@ -13190,7 +13190,7 @@ export default function GameClient() {
             <div className="hero-power-choice-options">
               {heroPowerChoiceInteraction.optionIds.map(
                 (optionId, index) => {
-                  const option = getHeroPowerDefinition(optionId);
+                  const option = getHeroPowerDefinition(optionId, game.contentVersion);
                   return (
                     <button
                       type="button"

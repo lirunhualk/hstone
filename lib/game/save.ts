@@ -1,3 +1,4 @@
+import {hasV194Rules,SAURFANG_POWER,RAKANISHU_POWER} from "./s15-rotation-v194.ts";
 import {hasV193Rules,isV193RetiredTavernSpell} from "./s15-rotation-v193.ts";
 import {hasV191Rules,isV191RetiredMinion} from "./s15-rotation-v191.ts";
 import {hasV189Rules,S15_FOREST_BOUNTY_ID,FOREST_BOUNTY_ALL,forestBountyTargetOption} from "./s15-rotation-v189.ts";
@@ -529,12 +530,19 @@ function repairHeroPowerCounters(
     }
     if (hasV183Rules(value.contentVersion) && player.heroPowerId===S15_RENO_POWER_ID &&
       (!isRecord(player.heroPowerCounters) || (player.heroPowerCounters.renoUsed!==0 && player.heroPowerCounters.renoUsed!==1))) return false;
+    if(hasV194Rules(value.contentVersion)&&(player.heroPowerId===SAURFANG_POWER||player.heroPowerId===RAKANISHU_POWER)){
+      const c=player.heroPowerCounters;
+      if(!isRecord(c))return false;
+      const positive=(x:unknown):x is number=>typeof x==="number"&&Number.isSafeInteger(x)&&x>0;
+      if(player.heroPowerId===SAURFANG_POWER&&(!positive(c.saurfangBuys)||c.saurfangBuys>3||!positive(c.saurfangBuff)))return false;
+      if(player.heroPowerId===RAKANISHU_POWER&&(!positive(c.rakanishuTurns)||c.rakanishuTurns%3!==0||!positive(c.rakanishuBonus)))return false;
+    }
     if (player.heroPowerCounters === undefined) {
       player.heroPowerCounters = createInitialHeroPowerCounters(
         typeof player.heroPowerId === "string" &&
           isHeroPowerDefinitionId(player.heroPowerId)
           ? player.heroPowerId
-          : null,
+          : null,value.contentVersion,
       );
       continue;
     }
@@ -555,7 +563,7 @@ function repairHeroPowerCounters(
       typeof player.heroPowerId === "string" &&
         isHeroPowerDefinitionId(player.heroPowerId)
         ? player.heroPowerId
-        : null,
+        : null,value.contentVersion,
     );
     if (
       Object.keys(player.heroPowerCounters).some(

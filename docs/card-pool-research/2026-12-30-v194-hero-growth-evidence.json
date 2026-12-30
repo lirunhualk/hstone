@@ -1,0 +1,307 @@
+{
+  "scope": "Seven solo armor and two 4→3 passive intervals; 36.2 EN explicitly has hero changes whereas the Chinese patch page omits that section; fixed 260747 Chinese client confirms both powers; 36.4.2 official EN and ZH confirm other five armor. No other hero or card pool changes.",
+  "official": {
+    "36.2-en": "https://hearthstone.blizzard.com/en-us/news/24290432/36-2-patch-notes",
+    "36.2-zh": "https://hs.blizzard.cn/news/24290432/index.html",
+    "36.4.2-en": "https://hearthstone.blizzard.com/en-gb/news/24296231",
+    "36.4.2-zh": "https://hs.blizzard.cn/news/24296231/index.html"
+  },
+  "fixedSources": {
+    "247416-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG20_HERO_102",
+          "name": "Overlord Saurfang",
+          "dbfId": 71454,
+          "heroPowerDbfId": 71455,
+          "armor": 18,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG26_HERO_101",
+          "name": "Cap'n Hoggarr",
+          "dbfId": 101130,
+          "heroPowerDbfId": 101132,
+          "armor": 12,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG33_HERO_001",
+          "name": "Loh, the Living Legend",
+          "dbfId": 122925,
+          "heroPowerDbfId": 129164,
+          "armor": 17,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG34_HERO_001",
+          "name": "Time Twister Chromie",
+          "dbfId": 126537,
+          "heroPowerDbfId": 126538,
+          "armor": 12,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_27",
+          "name": "Sindragosa",
+          "dbfId": 58435,
+          "heroPowerDbfId": 57945,
+          "armor": 7,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_60",
+          "name": "Kael'thas Sunstrider",
+          "dbfId": 61912,
+          "heroPowerDbfId": 61917,
+          "armor": 16,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_75",
+          "name": "Rakanishu",
+          "dbfId": 64400,
+          "heroPowerDbfId": 122960,
+          "armor": 15,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG20_HERO_102p",
+          "name": "For the Horde!",
+          "dbfId": 71455,
+          "text": "[x]Minions in the Tavern have\n+1/+1. Improves after\nyou buy 4 minions.\n<i>(4 left!)</i>"
+        },
+        {
+          "id": "TB_BaconShop_HP_085t",
+          "name": "Tavern Lighting",
+          "dbfId": 122960,
+          "text": "[x]Your Tavern spells give an\nextra +1/+1. At the start\nof every 4 turns, improve\nthis. <i>(4 turns left!)</i>"
+        }
+      ]
+    },
+    "247416-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG20_HERO_102",
+          "name": "萨鲁法尔大王",
+          "dbfId": 71454,
+          "heroPowerDbfId": 71455,
+          "armor": 18,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG26_HERO_101",
+          "name": "霍格船长",
+          "dbfId": 101130,
+          "heroPowerDbfId": 101132,
+          "armor": 12,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG33_HERO_001",
+          "name": "洛，在世传奇",
+          "dbfId": 122925,
+          "heroPowerDbfId": 129164,
+          "armor": 17,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG34_HERO_001",
+          "name": "时光扭曲者克罗米",
+          "dbfId": 126537,
+          "heroPowerDbfId": 126538,
+          "armor": 12,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_27",
+          "name": "辛达苟萨",
+          "dbfId": 58435,
+          "heroPowerDbfId": 57945,
+          "armor": 7,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_60",
+          "name": "凯尔萨斯·逐日者",
+          "dbfId": 61912,
+          "heroPowerDbfId": 61917,
+          "armor": 16,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_75",
+          "name": "拉卡尼休",
+          "dbfId": 64400,
+          "heroPowerDbfId": 122960,
+          "armor": 15,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG20_HERO_102p",
+          "name": "为了部落！",
+          "dbfId": 71455,
+          "text": "酒馆中的随从拥有+1/+1。在你购买4个随从后提升此效果。<i>（还剩4个！）</i>"
+        },
+        {
+          "id": "TB_BaconShop_HP_085t",
+          "name": "点亮酒馆",
+          "dbfId": 122960,
+          "text": "你的酒馆法术使随从额外获得+1/+1。每4个回合，在回合开始时，提升此效果。<i>（还剩4个回合！）</i>"
+        }
+      ]
+    },
+    "260747-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG20_HERO_102",
+          "name": "Overlord Saurfang",
+          "dbfId": 71454,
+          "heroPowerDbfId": 71455,
+          "armor": 15,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG26_HERO_101",
+          "name": "Cap'n Hoggarr",
+          "dbfId": 101130,
+          "heroPowerDbfId": 101132,
+          "armor": 14,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG33_HERO_001",
+          "name": "Loh, the Living Legend",
+          "dbfId": 122925,
+          "heroPowerDbfId": 129164,
+          "armor": 19,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG34_HERO_001",
+          "name": "Time Twister Chromie",
+          "dbfId": 126537,
+          "heroPowerDbfId": 126538,
+          "armor": 14,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_27",
+          "name": "Sindragosa",
+          "dbfId": 58435,
+          "heroPowerDbfId": 57945,
+          "armor": 10,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_60",
+          "name": "Kael'thas Sunstrider",
+          "dbfId": 61912,
+          "heroPowerDbfId": 61917,
+          "armor": 18,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_75",
+          "name": "Rakanishu",
+          "dbfId": 64400,
+          "heroPowerDbfId": 122960,
+          "armor": 10,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG20_HERO_102p",
+          "name": "For the Horde!",
+          "dbfId": 71455,
+          "text": "[x]Minions in the Tavern have\n+1/+1. Improves after\nyou buy 3 minions.\n<i>(3 left!)</i>"
+        },
+        {
+          "id": "TB_BaconShop_HP_085t",
+          "name": "Tavern Lighting",
+          "dbfId": 122960,
+          "text": "[x]Your Tavern spells give an\nextra +1/+1. At the start\nof every 3 turns, improve\nthis. <i>(3 turns left!)</i>"
+        }
+      ]
+    },
+    "260747-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG20_HERO_102",
+          "name": "萨鲁法尔大王",
+          "dbfId": 71454,
+          "heroPowerDbfId": 71455,
+          "armor": 15,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG26_HERO_101",
+          "name": "霍格船长",
+          "dbfId": 101130,
+          "heroPowerDbfId": 101132,
+          "armor": 14,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG33_HERO_001",
+          "name": "洛，在世传奇",
+          "dbfId": 122925,
+          "heroPowerDbfId": 129164,
+          "armor": 19,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG34_HERO_001",
+          "name": "时光扭曲者克罗米",
+          "dbfId": 126537,
+          "heroPowerDbfId": 126538,
+          "armor": 14,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_27",
+          "name": "辛达苟萨",
+          "dbfId": 58435,
+          "heroPowerDbfId": 57945,
+          "armor": 10,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_60",
+          "name": "凯尔萨斯·逐日者",
+          "dbfId": 61912,
+          "heroPowerDbfId": 61917,
+          "armor": 18,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "TB_BaconShop_HERO_75",
+          "name": "拉卡尼休",
+          "dbfId": 64400,
+          "heroPowerDbfId": 122960,
+          "armor": 10,
+          "battlegroundsHero": true
+        },
+        {
+          "id": "BG20_HERO_102p",
+          "name": "为了部落！",
+          "dbfId": 71455,
+          "text": "酒馆中的随从拥有+1/+1。在你购买3个随从后提升此效果。<i>（还剩3个！）</i>"
+        },
+        {
+          "id": "TB_BaconShop_HP_085t",
+          "name": "点亮酒馆",
+          "dbfId": 122960,
+          "text": "你的酒馆法术使随从额外获得+1/+1。每3个回合，在回合开始时，提升此效果。<i>（还剩3个回合！）</i>"
+        }
+      ]
+    }
+  }
+}
