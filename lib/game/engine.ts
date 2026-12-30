@@ -1,3 +1,4 @@
+import {hasV204Rules,S15_WATER_WHEEL_ID,S15_GREATER_BALLER_ID,isElementalTrinket204,greaterBallerThreshold} from "./s15-rotation-v204.ts";
 import {hasV203Rules,isNomiSticker,nomiStickerBuff} from "./s15-rotation-v203.ts";
 import {hasV202Rules,S15_NAZJATAR_POSTCARD_ID,nazjatarPostcardThreshold} from "./s15-rotation-v202.ts";
 import {hasV201Rules,S15_GREATER_URN_ID,greaterUrnAttack} from "./s15-rotation-v201.ts";
@@ -716,6 +717,17 @@ export type SharkCannonReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
  | {kind:"spend";seat:PlayerId;profile:string;round:number;id:string;category:AiRecruitGoldCategory;amount:number;goldAfterPayment:number;goldSpentThisTurn:number;threshold:number;encodedBefore:number;encodedAfter:number;pulses:SharkCannonPulse[]};
+type ElementalRewardCard={id:string;definitionId:string;kind:string};
+export type ElementalTrinketReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:"paid"|"tripPaid"|"orbPaid"|"free"|"souvenirCopy"|"mysteryCube";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
+ | {kind:"initial";seat:PlayerId;profile:string;round:number;id:string;cardId:string;handBefore:number;handAfter:number;added:boolean;rewards:ElementalRewardCard[]}
+ | {kind:"play";seat:PlayerId;profile:string;round:number;id:string;cardId:string;tribes:readonly Tribe[];activeTribes:readonly Tribe[];sourceInstanceId:string;limit:number;counterBefore:number;counterAfter:number;encodedBefore:number;encodedAfter:number;triggered:boolean;handBefore:number;handAfter:number;added:boolean;rewards:ElementalRewardCard[]};
+const elementalTrinketObservers=new WeakMap<GameState,(r:ElementalTrinketReceipt)=>void>();
+function elementalTrinketAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:Extract<ElementalTrinketReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isElementalTrinket204(cardId))elementalTrinketObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
+}
+function newElementalRewards(player:PlayerState,oldIds:ReadonlySet<string>):ElementalRewardCard[]{return player.hand.filter(c=>!oldIds.has(c.instanceId)).map(c=>({id:c.instanceId,definitionId:c.definitionId,kind:c.kind}));}
 type NomiUnit={id:string;definitionId:string;tribes:readonly Tribe[];golden:boolean;attack:number;health:number;zone:"shop"|"board"|"hand"};
 export type NomiStickerReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
@@ -804,7 +816,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -2233,6 +2245,8 @@ export function getTrinketProgressText(
     Math.floor(player.trinketCounters[definition.id] ?? 0),
   );
   switch (definition.cardId) {
+    case S15_GREATER_BALLER_ID:
+      return hasV204Rules(rosterVersion)?`再使用${greaterBallerThreshold(rosterVersion)-progress}张元素牌后，获取一张寒热骤变`:null;
     case S15_NAZJATAR_POSTCARD_ID:
       return hasV202Rules(rosterVersion)?`再使用${nazjatarPostcardThreshold(rosterVersion)-progress}张纳迦牌后，随机获取一张塑造法术的法术牌`:null;
     case S15_LAVA_LAMP_ID:
@@ -3746,13 +3760,12 @@ function applyOfficialTrinketOnAcquire(
         addRandomBountyToHand(state, player);
       }
       break;
-    case BALLER_PORTRAIT_CARD_ID:
-      addGeneratedTavernSpellToHand(
-        state,
-        player,
-        "tavern-spell-temperature-shift",
-      );
+    case BALLER_PORTRAIT_CARD_ID: {
+      const observe=elementalTrinketObservers.get(state),handBefore=player.hand.length,oldIds=observe?new Set(player.hand.map(c=>c.instanceId)):null;
+      const added=addGeneratedTavernSpellToHand(state,player,"tavern-spell-temperature-shift");
+      if(observe)observe({kind:"initial",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,handBefore,handAfter:player.hand.length,added,rewards:newElementalRewards(player,oldIds!)});
       break;
+    }
     case BLESSING_PORTRAIT_CARD_ID:
       addGeneratedTavernSpellToHand(
         state,
@@ -4303,6 +4316,7 @@ function grantTrinketDefinitionWithoutCost(
   lavaLampAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   postcardAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   nomiStickerAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  elementalTrinketAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
 
@@ -4357,6 +4371,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   lavaLampAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   postcardAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   nomiStickerAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  elementalTrinketAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if(purchased.cardId===S15_GREATER_URN_ID)applyGreaterUrnAura(state,player,copyId,"souvenirCopy");
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
@@ -4393,7 +4408,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4447,6 +4462,7 @@ function replaceTripVouchersWithGreaterTrinket(
   lavaLampAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   postcardAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   nomiStickerAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
+  elementalTrinketAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
 }
@@ -4472,7 +4488,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -4564,6 +4580,7 @@ function replaceMysteryCubeWithLesserTrinket(
   );
   neutralPriceAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   nomiStickerAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
+  elementalTrinketAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   return true;
 }
 
@@ -4768,6 +4785,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const elementalObserver=elementalTrinketObservers.get(state);
+    if(elementalObserver)for(const d of drawn.filter(d=>isElementalTrinket204(d.cardId)))elementalObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const nomiObserver=nomiStickerObservers.get(state);
     if(nomiObserver)for(const d of drawn.filter(d=>isNomiSticker(d.cardId)))nomiObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const postcard=drawn.find(d=>d.cardId===S15_NAZJATAR_POSTCARD_ID);
@@ -8569,33 +8588,16 @@ function applyAfterMinionPlayedTrinkets(
     )) {
       player.freeRefreshes += refreshes;
     }
-    for (const { definition, value: limit } of configuredOwnedTrinkets(
-      player,
-      WATER_WHEEL_LIMIT_BY_CARD_ID,
-    )) {
-      if (
-        consumePerRoundTrinketTrigger(
-          player,
-          definition,
-          state.round,
-          limit,
-        )
-      ) {
-        addRandomGeneratedTavernSpell(state, player);
-      }
+    for(const {definition,value:limit} of configuredOwnedTrinkets(player,WATER_WHEEL_LIMIT_BY_CARD_ID)){
+      const observe=elementalTrinketObservers.get(state),counterBefore=perRoundTrinketTriggerUses(player,definition,state.round,limit),encodedBefore=player.trinketCounters[definition.id]??0,handBefore=player.hand.length,oldIds=observe?new Set(player.hand.map(c=>c.instanceId)):null;
+      const triggered=consumePerRoundTrinketTrigger(player,definition,state.round,limit),added=triggered&&addRandomGeneratedTavernSpell(state,player);
+      if(observe)observe({kind:"play",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,tribes:[...event.tribes],activeTribes:[...state.activeTribes],sourceInstanceId:event.sourceInstanceId,limit,counterBefore,counterAfter:perRoundTrinketTriggerUses(player,definition,state.round,limit),encodedBefore,encodedAfter:player.trinketCounters[definition.id]??0,triggered,handBefore,handAfter:player.hand.length,added,rewards:newElementalRewards(player,oldIds!)});
     }
-    for (const definitionId of player.trinketIds) {
-      const trinket = getTrinketDefinition(definitionId);
-      if (
-        trinket.cardId === BALLER_PORTRAIT_CARD_ID &&
-        advanceTrinketCounter(player, trinket, 10)
-      ) {
-        addGeneratedTavernSpellToHand(
-          state,
-          player,
-          "tavern-spell-temperature-shift",
-        );
-      }
+    for(const definitionId of player.trinketIds){
+      const trinket=getTrinketDefinition(definitionId);if(trinket.cardId!==BALLER_PORTRAIT_CARD_ID)continue;
+      const limit=greaterBallerThreshold(state.contentVersion),observe=elementalTrinketObservers.get(state),counterBefore=player.trinketCounters[trinket.id]??0,handBefore=player.hand.length,oldIds=observe?new Set(player.hand.map(c=>c.instanceId)):null;
+      const triggered=advanceTrinketCounter(player,trinket,limit),added=triggered&&addGeneratedTavernSpellToHand(state,player,"tavern-spell-temperature-shift"),counterAfter=player.trinketCounters[trinket.id]??0;
+      if(observe)observe({kind:"play",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:trinket.id,cardId:trinket.cardId,tribes:[...event.tribes],activeTribes:[...state.activeTribes],sourceInstanceId:event.sourceInstanceId,limit,counterBefore,counterAfter,encodedBefore:counterBefore,encodedAfter:counterAfter,triggered,handBefore,handAfter:player.hand.length,added,rewards:newElementalRewards(player,oldIds!)});
     }
   }
 
@@ -46745,6 +46747,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Exact native Elemental hand-play counters, generated rewards, and real payments. */
+export function advanceHeadlessGameWithElementalTrinketDiagnostics(state:GameState,observe:(r:ElementalTrinketReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:ElementalTrinketReceipt[]=[];elementalTrinketObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{elementalTrinketObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Real Nomi acquisition and exact shop-only persistent growth receipts. */
 export function advanceHeadlessGameWithNomiStickerDiagnostics(state:GameState,observe:(r:NomiStickerReceipt)=>void):GameState{

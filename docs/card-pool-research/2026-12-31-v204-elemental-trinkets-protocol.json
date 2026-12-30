@@ -1,0 +1,25 @@
+{
+  "scope": "v204 Water Wheel 1g to 0g and two per-round random spells unchanged; Greater Baller Portrait 10\u219211 plays, 5g and acquisition Temperature Shift unchanged; legacy/copy one-shot behavior frozen; 20+4 no AI promotion",
+  "seedEnvelope": [
+    103880001,
+    103882000
+  ],
+  "manifestSha256": "616bc4069adfe3a01e6f38bc8348c7873b1c4ced24bbf82f8a795df3806fb1be",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "a82472276076fdc4148a687ba7cde2c54ec9a541f61baf574ba69cc78a3bdf78",
+    "lib/game/engine.ts": "5b29ae48ec121eb733965fcda8720774579b82528c81c35c7896e35574a86130",
+    "lib/game/lobby-systems.ts": "381c95b5d65647f63c60fc1effcc1c5b60d12b384c309a7302249574f97c39fb",
+    "lib/game/s15-rotation-v203.ts": "6950199834b3a8bb377b713e055dfe3cfc3ed36984d9d64be50455d9a408486b",
+    "lib/game/save.ts": "13be6d23ebd63683b01f93be9a37fbc2985c5ca9cb7d3c9bb8340fa271aa6243",
+    "lib/game/s15-rotation-v204.ts": "5887f4d0d5cf867a12725769ec37bce1ebb8ecdd7cb2272f5fccbcfd7b8e3df8",
+    "scripts/smoke-s15-v204-elemental-trinkets.ts": "9d732fb380f8b62c8ca8d48ef0af9e53f42afdde029d4c0573e610b9a350e287"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "c257e1b084ec875293beaa37270f4d5e61201486d3e1eaea9d3ddb5afc2912ce",
+    "lib/game/engine.ts": "fcc94dadf3ed7e8da9cfd95b6262a9468169a58407b9bd2da9942d7340da698e",
+    "lib/game/lobby-systems.ts": "e67045afe69f15a78243b2da0bda3317c77c21a953ab952920dc70f7a68eaf80",
+    "lib/game/s15-rotation-v203.ts": "061d606db664a11502fbd03b1fcaca50aad97995cf2de058ad5db3786b802666",
+    "lib/game/save.ts": "da1b3a51b19529d875e81d58a57b766d23ea232ba0780876980c9b2acb9dfbc1"
+  },
+  "parent": "368dad91260f66a46a43cb2a2da850227fd15a96"
+}

@@ -1,0 +1,247 @@
+{
+  "scope": "v204 Water Wheel 1g to 0g and two per-round random spells unchanged; Greater Baller Portrait 10→11 plays, 5g and acquisition Temperature Shift unchanged; legacy/copy one-shot behavior frozen; 20+4 no AI promotion",
+  "official": [
+    {
+      "version": "36.4.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24296231",
+      "zh": "https://hs.blizzard.cn/news/24296231/index.html"
+    },
+    {
+      "version": "36.6.3",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24303864",
+      "zh": "https://hs.blizzard.cn/news/24303864/index.html"
+    }
+  ],
+  "fixedSources": [
+    {
+      "version": 247416,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "Souvenir Stand",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]When you buy a\nGreater <b>Trinket</b>, this\ntransforms into a\ncopy of it."
+        },
+        {
+          "id": "BG35_MagicItem_851",
+          "dbfId": 130889,
+          "name": "Water Wheel",
+          "cost": 1,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "After you play an Elemental, get a random Tavern spell. <i>(Twice per turn.)</i>"
+        },
+        {
+          "id": "BG35_MagicItem_861",
+          "dbfId": 130873,
+          "name": "Baller Portrait",
+          "cost": 5,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]Get a Temperature Shift.\nAfter you play 10 Elementals,\nrepeat this. <i>(10 left!)</i>"
+        }
+      ]
+    },
+    {
+      "version": 247416,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "纪念品货架",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "当你购买大型<b>饰品</b>时，本饰品变形成为它的复制。"
+        },
+        {
+          "id": "BG35_MagicItem_851",
+          "dbfId": 130889,
+          "name": "水车",
+          "cost": 1,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张元素牌后，随机获取一张酒馆法术牌。<i>（每回合两次。）</i>2在你使用一张元素牌后，随机获取一张酒馆法术牌。<i>（还剩2次！）</i>"
+        },
+        {
+          "id": "BG35_MagicItem_861",
+          "dbfId": 130873,
+          "name": "投球手肖像",
+          "cost": 5,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "获取一张寒热骤变。在你使用10张元素牌后，重复此效果。<i>（还剩10张！）</i>"
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "Souvenir Stand",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]When you buy a\nGreater <b>Trinket</b>, this\ntransforms into a\ncopy of it."
+        },
+        {
+          "id": "BG35_MagicItem_851",
+          "dbfId": 130889,
+          "name": "Water Wheel",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "After you play an Elemental, get a random Tavern spell. <i>(Twice per turn.)</i>"
+        },
+        {
+          "id": "BG35_MagicItem_861",
+          "dbfId": 130873,
+          "name": "Baller Portrait",
+          "cost": 5,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]Get a Temperature Shift.\nAfter you play 11\nElementals, repeat this.\n<i>(11 left!)</i>"
+        },
+        {
+          "id": "BG36_MagicItem_390",
+          "dbfId": 134199,
+          "name": "Baller Portrait",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]Get a Fire Baller or a\nSnow Baller. At the start\nof each turn, repeat this."
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_888",
+          "dbfId": 112895,
+          "name": "纪念品货架",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "当你购买大型<b>饰品</b>时，本饰品变形成为它的复制。"
+        },
+        {
+          "id": "BG35_MagicItem_851",
+          "dbfId": 130889,
+          "name": "水车",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张元素牌后，随机获取一张酒馆法术牌。<i>（每回合两次。）</i>"
+        },
+        {
+          "id": "BG35_MagicItem_861",
+          "dbfId": 130873,
+          "name": "投球手肖像",
+          "cost": 5,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "获取一张寒热骤变。在你使用11张元素牌后，重复此效果。<i>（还剩11张！）</i>"
+        },
+        {
+          "id": "BG36_MagicItem_390",
+          "dbfId": 134199,
+          "name": "投球手肖像",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "ELEMENTAL"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "获取一张火焰投球手或冰雪投球手。在每个回合开始时，重复此效果。"
+        }
+      ]
+    }
+  ]
+}
