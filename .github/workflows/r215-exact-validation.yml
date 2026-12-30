@@ -1,0 +1,47 @@
+name: R219 exact v188 hero armor and price observation validation
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: eadc1141851bf674b3558c303d1c25e5518c484f
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "eadc1141851bf674b3558c303d1c25e5518c484f"
+          test "$(git rev-parse HEAD^{tree})" = "2200f7913a68ebf471f8bdde60c1a91f7bf14618"
+          test "$(git rev-parse HEAD^)" = "602c08978acfbb77187fc55db8a0293443e9c3d6"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build:pages
+      - name: Verify both immutable natural archives without gameplay
+        run: |
+          mkdir -p /tmp/r219-frozen-parent
+          git archive HEAD^ | tar -x -C /tmp/r219-frozen-parent
+          ln -s "$PWD/node_modules" /tmp/r219-frozen-parent/node_modules
+          P=docs/ai-late-game-research/2026-12-30-v187-price-dominance-v1
+          node --experimental-strip-types scripts/diagnose-ai-price-dominance-v1.ts --baseline-dir /tmp/r219-frozen-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+          D=docs/card-pool-research/2026-12-30-v188-hero-armor
+          node --experimental-strip-types scripts/smoke-s15-v188-hero-armor.ts --baseline-dir /tmp/r219-frozen-parent --manifest "$D-seeds.json" --protocol "$D-protocol.json" --archive "$D-raw.jsonl.gz" --report "$D-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r219-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Actual Chromium new and old Hero choice and armor
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r219-browser
+        run: node --experimental-strip-types scripts/verify-v188-hero-armor-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
