@@ -1,0 +1,183 @@
+{
+  "spec": {
+    "blockStart": 103690001,
+    "blockSize": 2000,
+    "salt": "r223-v192-pirate-retirement-v1",
+    "candidateCount": 2000
+  },
+  "schedule": [
+    {
+      "seed": 103691633,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103691658,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103690703,
+      "arm": "new",
+      "pirate": false,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103691212,
+      "arm": "new",
+      "pirate": false,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103690673,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103690248,
+      "arm": "new",
+      "pirate": false,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103690003,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103690572,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103690851,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103691003,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103691376,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103691318,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103690680,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103691875,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103690053,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103691423,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103690848,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103691659,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103690510,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103691190,
+      "arm": "new",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103691054,
+      "arm": "old",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103691439,
+      "arm": "old",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103691898,
+      "arm": "old",
+      "pirate": true,
+      "stratum": "pirate"
+    },
+    {
+      "seed": 103691308,
+      "arm": "old",
+      "pirate": true,
+      "stratum": "pirate"
+    }
+  ],
+  "maxPhases": 80,
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v191",
+    "poolHash": "3da60a98dbe05c132593cf6125a312fd684e79896ce1257ac1e3b8711d7def82",
+    "initialHealth": 40
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v192",
+    "poolHash": "51fb604ae965b5bdef20414e6ad234675755efaa923f50ad55fc7c480efef1d0",
+    "initialHealth": 40
+  },
+  "candidateFilesSha256": {
+    "scripts/smoke-s15-v192-pirate-retirement.ts": "eed9fda6b22cdb017ef78cbf298326ae05608d62761f2605dcd09479dc2715c6",
+    "lib/game/content.ts": "3db6a640cb8914ff942d20d9657468df6561bef663c0f9e05746c1518c0a3ad8",
+    "lib/game/s15-rotation-v191.ts": "7b6f56eb4a19c24c365c1ca2598efd1c68de35f1b35314575c8cc2718f623743",
+    "lib/game/s15-rotation-v192.ts": "32de3a0c717c4463f8982ea7528b2267eb843d004de0382eba6942d6ed6cd934",
+    "lib/game/engine.ts": "4ce6e8b505047bf58a0da7a38cfa9ab76d69f3497da450488355fb207f282213",
+    "lib/game/save.ts": "850a63e1ea1273e4e46643617290c0aca48527e82ee5ed5a9f3a3328458ed0e4"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "db2e2e673f5e18a30cbb8cabb39e33f9227897b2d3f486e80a7facc515590ac0",
+    "lib/game/s15-rotation-v191.ts": "52fb7b0e9dac70d74fc1e4a6507fdebeabc29520fd0d809ce46bc37e563131b9",
+    "lib/game/engine.ts": "4ce6e8b505047bf58a0da7a38cfa9ab76d69f3497da450488355fb207f282213",
+    "lib/game/save.ts": "850a63e1ea1273e4e46643617290c0aca48527e82ee5ed5a9f3a3328458ed0e4"
+  }
+}

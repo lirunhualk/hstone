@@ -1,0 +1,42 @@
+{
+  "interruptedBlock": [
+    103670001,
+    103672000
+  ],
+  "status": "unavailable after managed cloud reset; launch observed, completion count unknown, do not replay",
+  "predeclaredSchedule": [
+    103671402,
+    103671864,
+    103670079,
+    103670040,
+    103671989,
+    103670649,
+    103671281,
+    103670315,
+    103671520,
+    103670905,
+    103670096,
+    103670358,
+    103671924,
+    103671034,
+    103670033,
+    103670843,
+    103670243,
+    103671476,
+    103671458,
+    103671517,
+    103671098,
+    103670648,
+    103670436,
+    103670505
+  ],
+  "originalEngineSha256": "17f8268da17c7ba853142e0da328e2464bc9d7065dc86c90f7c195aefb034281",
+  "originalScriptSha256": "48c21b894d9fc5651145eea13c065c94348719ed756b91b8cd147422442c29c3",
+  "recoveredEngineSame": true,
+  "recoveredScriptSha256": "c54496826ffc9848f6332198a811b2c9bc01326686113b20e409ddb6a51ce656",
+  "scriptChangeOnly": "blockStart:103670001 \u2192 blockStart:103680001",
+  "freshBlock": [
+    103680001,
+    103682000
+  ]
+}

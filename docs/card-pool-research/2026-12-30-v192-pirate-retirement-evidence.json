@@ -1,0 +1,1104 @@
+{
+  "previousBuild": 247416,
+  "currentBuild": 260747,
+  "officialSeason": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "officialSeasonZh": "https://hs.blizzard.cn/news/24316976/index.html",
+  "scope": "Fixed bilingual HearthstoneJSON ordinary-pool-flag delta only. Preserve old ordinary and Golden definitions, valid existing different Bounty/Timewarp/token/generator paths.",
+  "ids": [
+    "BG21_018",
+    "BGS_049",
+    "BG33_820",
+    "BG35_702",
+    "BG35_701",
+    "BG31_820",
+    "BG32_234"
+  ],
+  "snapshots": {
+    "247416-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "normal": {
+            "id": "BG21_018",
+            "dbfId": 72061,
+            "name": "Defiant Shipwright",
+            "attack": 2,
+            "health": 5,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]Whenever this gains\nAttack from other sources,\ngain +1 Health.",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 74899,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG21_018_G",
+            "dbfId": 74899,
+            "name": "Defiant Shipwright",
+            "attack": 4,
+            "health": 10,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]Whenever this gains\nAttack from other sources,\n  gain +1 Health twice.",
+            "battlegroundsNormalDbfId": 72061,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BGS_049",
+            "dbfId": 61049,
+            "name": "Freedealing Gambler",
+            "attack": 3,
+            "health": 3,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "This minion sells for\n3 Gold.",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 62187,
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "TB_BaconUps_127",
+            "dbfId": 62187,
+            "name": "Freedealing Gambler",
+            "attack": 6,
+            "health": 6,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "This minion sells for\n6 Gold.",
+            "battlegroundsNormalDbfId": 61049,
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG33_820",
+            "dbfId": 122175,
+            "name": "Lost City Looter",
+            "attack": 1,
+            "health": 1,
+            "techLevel": 3,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]<b>Taunt</b>\nAt the end of your turn,\nget a random <b>Bounty</b>.",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 122176,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER",
+              "TAUNT"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG33_820_G",
+            "dbfId": 122176,
+            "name": "Lost City Looter",
+            "attack": 2,
+            "health": 2,
+            "techLevel": 3,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]<b>Taunt</b>\n At the end of your turn,\n   get 2 random <b>Bounties</b>.",
+            "battlegroundsNormalDbfId": 122175,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER",
+              "TAUNT"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG35_702",
+            "dbfId": 130705,
+            "name": "Roving Sailor",
+            "attack": 7,
+            "health": 3,
+            "techLevel": 4,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]<b>Battlecry:</b> Give a friendly\nminion +2/+2.\n  <i>(Improved by each Tavern\n        spell you cast this turn!)</i>    ",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 130706,
+            "mechanics": [
+              "BATTLECRY"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG35_702_G",
+            "dbfId": 130706,
+            "name": "Roving Sailor",
+            "attack": 14,
+            "health": 6,
+            "techLevel": 4,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]<b>Battlecry:</b> Give a friendly\nminion +2/+2 twice.\n<i>(Improved by each Tavern\n        spell you cast this turn!)</i>    ",
+            "battlegroundsNormalDbfId": 130705,
+            "mechanics": [
+              "BATTLECRY"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG35_701",
+            "dbfId": 130703,
+            "name": "Brazen Buccaneer",
+            "attack": 5,
+            "health": 6,
+            "techLevel": 5,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]At the end of your turn, give\nyour left-most Pirate +2/+3.\nRepeat for each card you\nplayed this turn. <i>(0)</i>",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 130704,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG35_701_G",
+            "dbfId": 130704,
+            "name": "Brazen Buccaneer",
+            "attack": 10,
+            "health": 12,
+            "techLevel": 5,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]At the end of your turn, give\nyour left-most Pirate +4/+6.\nRepeat for each card you\nplayed this turn. <i>(0)</i>",
+            "battlegroundsNormalDbfId": 130703,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG31_820",
+            "dbfId": 115593,
+            "name": "Spacefarer",
+            "attack": 3,
+            "health": 6,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "Whenever another friendly Pirate gains Attack, gain +2 Health.",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 115594,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG31_820_G",
+            "dbfId": 115594,
+            "name": "Spacefarer",
+            "attack": 6,
+            "health": 12,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "Whenever another friendly Pirate gains Attack, gain +4 Health.",
+            "battlegroundsNormalDbfId": 115593,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG32_234",
+            "dbfId": 119992,
+            "name": "Dastardly Drust",
+            "attack": 5,
+            "health": 4,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]Whenever you get a Pirate,\ngive your minions +2/+2.\nGive Golden ones\n+6/+6 instead.",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 119993,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG32_234_G",
+            "dbfId": 119993,
+            "name": "Dastardly Drust",
+            "attack": 10,
+            "health": 8,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]Whenever you get a Pirate,\ngive your minions +4/+4.\nGive Golden ones\n+12/+12 instead.",
+            "battlegroundsNormalDbfId": 119992,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        }
+      ]
+    },
+    "247416-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "normal": {
+            "id": "BG21_018",
+            "dbfId": 72061,
+            "name": "挑衅的船工",
+            "attack": 2,
+            "health": 5,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当本随从通过其他来源获得攻击力时，获得+1生命值。0每当本随从通过其他来源获得攻击力时，获得+0/+1。",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 74899,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG21_018_G",
+            "dbfId": 74899,
+            "name": "挑衅的船工",
+            "attack": 4,
+            "health": 10,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当本随从通过其他来源获得攻击力时，获得+1生命值，触发两次。0每当本随从通过其他来源获得攻击力时，获得+0/+1，触发两次。",
+            "battlegroundsNormalDbfId": 72061,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BGS_049",
+            "dbfId": 61049,
+            "name": "白赚赌徒",
+            "attack": 3,
+            "health": 3,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "出售本随从可以获得3枚铸币。",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 62187,
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "TB_BaconUps_127",
+            "dbfId": 62187,
+            "name": "白赚赌徒",
+            "attack": 6,
+            "health": 6,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "出售本随从可以获得6枚铸币。",
+            "battlegroundsNormalDbfId": 61049,
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG33_820",
+            "dbfId": 122175,
+            "name": "失落之城掠夺者",
+            "attack": 1,
+            "health": 1,
+            "techLevel": 3,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "<b>嘲讽</b>。在你的回合结束时，随机获取一张<b>悬赏令</b>。",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 122176,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER",
+              "TAUNT"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG33_820_G",
+            "dbfId": 122176,
+            "name": "失落之城掠夺者",
+            "attack": 2,
+            "health": 2,
+            "techLevel": 3,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "<b>嘲讽</b>。在你的回合结束时，随机获取2张<b>悬赏令</b>。",
+            "battlegroundsNormalDbfId": 122175,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER",
+              "TAUNT"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG35_702",
+            "dbfId": 130705,
+            "name": "浪荡水手",
+            "attack": 7,
+            "health": 3,
+            "techLevel": 4,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "<b>战吼：</b>使一个友方随从获得+2/+2。<i>（在本回合中，你每施放过一个酒馆法术都会提升！）</i>",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 130706,
+            "mechanics": [
+              "BATTLECRY"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG35_702_G",
+            "dbfId": 130706,
+            "name": "浪荡水手",
+            "attack": 14,
+            "health": 6,
+            "techLevel": 4,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "<b>战吼：</b>使一个友方随从获得+2/+2，触发两次。<i>（在本回合中，你每施放过一个酒馆法术都会提升！）</i>",
+            "battlegroundsNormalDbfId": 130705,
+            "mechanics": [
+              "BATTLECRY"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG35_701",
+            "dbfId": 130703,
+            "name": "无耻的海盗",
+            "attack": 5,
+            "health": 6,
+            "techLevel": 5,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "在你的回合结束时，使你最左边的海盗获得+2/+3。在本回合中你每使用过一张牌，重复一次。<i>（重复0次）</i>",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 130704,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG35_701_G",
+            "dbfId": 130704,
+            "name": "无耻的海盗",
+            "attack": 10,
+            "health": 12,
+            "techLevel": 5,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "在你的回合结束时，使你最左边的海盗获得+4/+6。在本回合中你每使用过一张牌，重复一次。<i>（重复0次）</i>",
+            "battlegroundsNormalDbfId": 130703,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG31_820",
+            "dbfId": 115593,
+            "name": "空间眺望者",
+            "attack": 3,
+            "health": 6,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当另一个友方海盗获得攻击力时，获得+2生命值。",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 115594,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG31_820_G",
+            "dbfId": 115594,
+            "name": "空间眺望者",
+            "attack": 6,
+            "health": 12,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当另一个友方海盗获得攻击力时，获得+4生命值。",
+            "battlegroundsNormalDbfId": 115593,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG32_234",
+            "dbfId": 119992,
+            "name": "卑鄙的德鲁斯特",
+            "attack": 5,
+            "health": 4,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当你获取一张海盗牌，使你的随从获得+2/+2，金色随从改为+6/+6。",
+            "isBattlegroundsPoolMinion": true,
+            "battlegroundsPremiumDbfId": 119993,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG32_234_G",
+            "dbfId": 119993,
+            "name": "卑鄙的德鲁斯特",
+            "attack": 10,
+            "health": 8,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当你获取一张海盗牌，使你的随从获得+4/+4，金色随从改为+12/+12。",
+            "battlegroundsNormalDbfId": 119992,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        }
+      ]
+    },
+    "260747-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "normal": {
+            "id": "BG21_018",
+            "dbfId": 72061,
+            "name": "Defiant Shipwright",
+            "attack": 2,
+            "health": 5,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]Whenever this gains\nAttack from other sources,\ngain +1 Health.",
+            "battlegroundsPremiumDbfId": 74899,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG21_018_G",
+            "dbfId": 74899,
+            "name": "Defiant Shipwright",
+            "attack": 4,
+            "health": 10,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]Whenever this gains\nAttack from other sources,\n  gain +1 Health twice.",
+            "battlegroundsNormalDbfId": 72061,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BGS_049",
+            "dbfId": 61049,
+            "name": "Freedealing Gambler",
+            "attack": 3,
+            "health": 3,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "This minion sells for\n3 Gold.",
+            "battlegroundsPremiumDbfId": 62187,
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "TB_BaconUps_127",
+            "dbfId": 62187,
+            "name": "Freedealing Gambler",
+            "attack": 6,
+            "health": 6,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "This minion sells for\n6 Gold.",
+            "battlegroundsNormalDbfId": 61049,
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG33_820",
+            "dbfId": 122175,
+            "name": "Lost City Looter",
+            "attack": 1,
+            "health": 1,
+            "techLevel": 3,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]<b>Taunt</b>\nAt the end of your turn,\nget a random <b>Bounty</b>.",
+            "battlegroundsPremiumDbfId": 122176,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER",
+              "TAUNT"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG33_820_G",
+            "dbfId": 122176,
+            "name": "Lost City Looter",
+            "attack": 2,
+            "health": 2,
+            "techLevel": 3,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]<b>Taunt</b>\n At the end of your turn,\n   get 2 random <b>Bounties</b>.",
+            "battlegroundsNormalDbfId": 122175,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER",
+              "TAUNT"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG35_702",
+            "dbfId": 130705,
+            "name": "Roving Sailor",
+            "attack": 7,
+            "health": 3,
+            "techLevel": 4,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]<b>Battlecry:</b> Give a friendly\nminion +2/+2.\n  <i>(Improved by each Tavern\n        spell you cast this turn!)</i>    ",
+            "battlegroundsPremiumDbfId": 130706,
+            "mechanics": [
+              "BATTLECRY"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG35_702_G",
+            "dbfId": 130706,
+            "name": "Roving Sailor",
+            "attack": 14,
+            "health": 6,
+            "techLevel": 4,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]<b>Battlecry:</b> Give a friendly\nminion +2/+2 twice.\n<i>(Improved by each Tavern\n        spell you cast this turn!)</i>    ",
+            "battlegroundsNormalDbfId": 130705,
+            "mechanics": [
+              "BATTLECRY"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG35_701",
+            "dbfId": 130703,
+            "name": "Brazen Buccaneer",
+            "attack": 5,
+            "health": 6,
+            "techLevel": 5,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]At the end of your turn, give\nyour left-most Pirate +2/+3.\nRepeat for each card you\nplayed this turn. <i>(0)</i>",
+            "battlegroundsPremiumDbfId": 130704,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG35_701_G",
+            "dbfId": 130704,
+            "name": "Brazen Buccaneer",
+            "attack": 10,
+            "health": 12,
+            "techLevel": 5,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]At the end of your turn, give\nyour left-most Pirate +4/+6.\nRepeat for each card you\nplayed this turn. <i>(0)</i>",
+            "battlegroundsNormalDbfId": 130703,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG31_820",
+            "dbfId": 115593,
+            "name": "Spacefarer",
+            "attack": 3,
+            "health": 6,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "Whenever another friendly Pirate gains Attack, gain +2 Health.",
+            "battlegroundsPremiumDbfId": 115594,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG31_820_G",
+            "dbfId": 115594,
+            "name": "Spacefarer",
+            "attack": 6,
+            "health": 12,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "Whenever another friendly Pirate gains Attack, gain +4 Health.",
+            "battlegroundsNormalDbfId": 115593,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG32_234",
+            "dbfId": 119992,
+            "name": "Dastardly Drust",
+            "attack": 5,
+            "health": 4,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]Whenever you get a Pirate,\ngive your minions +2/+2.\nGive Golden ones\n+6/+6 instead.",
+            "battlegroundsPremiumDbfId": 119993,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG32_234_G",
+            "dbfId": 119993,
+            "name": "Dastardly Drust",
+            "attack": 10,
+            "health": 8,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "[x]Whenever you get a Pirate,\ngive your minions +4/+4.\nGive Golden ones\n+12/+12 instead.",
+            "battlegroundsNormalDbfId": 119992,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        }
+      ]
+    },
+    "260747-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "normal": {
+            "id": "BG21_018",
+            "dbfId": 72061,
+            "name": "挑衅的船工",
+            "attack": 2,
+            "health": 5,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当本随从通过其他来源获得攻击力时，获得+1生命值。",
+            "battlegroundsPremiumDbfId": 74899,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG21_018_G",
+            "dbfId": 74899,
+            "name": "挑衅的船工",
+            "attack": 4,
+            "health": 10,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当本随从通过其他来源获得攻击力时，获得+1生命值，触发两次。",
+            "battlegroundsNormalDbfId": 72061,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BGS_049",
+            "dbfId": 61049,
+            "name": "白赚赌徒",
+            "attack": 3,
+            "health": 3,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "出售本随从可以获得3枚铸币。",
+            "battlegroundsPremiumDbfId": 62187,
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "TB_BaconUps_127",
+            "dbfId": 62187,
+            "name": "白赚赌徒",
+            "attack": 6,
+            "health": 6,
+            "techLevel": 2,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "出售本随从可以获得6枚铸币。",
+            "battlegroundsNormalDbfId": 61049,
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG33_820",
+            "dbfId": 122175,
+            "name": "失落之城掠夺者",
+            "attack": 1,
+            "health": 1,
+            "techLevel": 3,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "<b>嘲讽</b>。在你的回合结束时，随机获取一张<b>悬赏令</b>。",
+            "battlegroundsPremiumDbfId": 122176,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER",
+              "TAUNT"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG33_820_G",
+            "dbfId": 122176,
+            "name": "失落之城掠夺者",
+            "attack": 2,
+            "health": 2,
+            "techLevel": 3,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "<b>嘲讽</b>。在你的回合结束时，随机获取2张<b>悬赏令</b>。",
+            "battlegroundsNormalDbfId": 122175,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER",
+              "TAUNT"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG35_702",
+            "dbfId": 130705,
+            "name": "浪荡水手",
+            "attack": 7,
+            "health": 3,
+            "techLevel": 4,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "<b>战吼：</b>使一个友方随从获得+2/+2。<i>（在本回合中，你每施放过一个酒馆法术都会提升！）</i>",
+            "battlegroundsPremiumDbfId": 130706,
+            "mechanics": [
+              "BATTLECRY"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG35_702_G",
+            "dbfId": 130706,
+            "name": "浪荡水手",
+            "attack": 14,
+            "health": 6,
+            "techLevel": 4,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "<b>战吼：</b>使一个友方随从获得+2/+2，触发两次。<i>（在本回合中，你每施放过一个酒馆法术都会提升！）</i>",
+            "battlegroundsNormalDbfId": 130705,
+            "mechanics": [
+              "BATTLECRY"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG35_701",
+            "dbfId": 130703,
+            "name": "无耻的海盗",
+            "attack": 5,
+            "health": 6,
+            "techLevel": 5,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "在你的回合结束时，使你最左边的海盗获得+2/+3。在本回合中你每使用过一张牌，重复一次。<i>（重复0次）</i>",
+            "battlegroundsPremiumDbfId": 130704,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG35_701_G",
+            "dbfId": 130704,
+            "name": "无耻的海盗",
+            "attack": 10,
+            "health": 12,
+            "techLevel": 5,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "在你的回合结束时，使你最左边的海盗获得+4/+6。在本回合中你每使用过一张牌，重复一次。<i>（重复0次）</i>",
+            "battlegroundsNormalDbfId": 130703,
+            "mechanics": [
+              "END_OF_TURN_TRIGGER"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG31_820",
+            "dbfId": 115593,
+            "name": "空间眺望者",
+            "attack": 3,
+            "health": 6,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当另一个友方海盗获得攻击力时，获得+2生命值。",
+            "battlegroundsPremiumDbfId": 115594,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG31_820_G",
+            "dbfId": 115594,
+            "name": "空间眺望者",
+            "attack": 6,
+            "health": 12,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当另一个友方海盗获得攻击力时，获得+4生命值。",
+            "battlegroundsNormalDbfId": 115593,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        },
+        {
+          "normal": {
+            "id": "BG32_234",
+            "dbfId": 119992,
+            "name": "卑鄙的德鲁斯特",
+            "attack": 5,
+            "health": 4,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当你获取一张海盗牌，使你的随从获得+2/+2，金色随从改为+6/+6。",
+            "battlegroundsPremiumDbfId": 119993,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          },
+          "golden": {
+            "id": "BG32_234_G",
+            "dbfId": 119993,
+            "name": "卑鄙的德鲁斯特",
+            "attack": 10,
+            "health": 8,
+            "techLevel": 6,
+            "race": "PIRATE",
+            "races": [
+              "PIRATE"
+            ],
+            "text": "每当你获取一张海盗牌，使你的随从获得+4/+4，金色随从改为+12/+12。",
+            "battlegroundsNormalDbfId": 119992,
+            "mechanics": [
+              "TRIGGER_VISUAL"
+            ],
+            "set": "BATTLEGROUNDS"
+          }
+        }
+      ]
+    }
+  }
+}

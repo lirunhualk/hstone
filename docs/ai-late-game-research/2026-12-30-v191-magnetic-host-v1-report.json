@@ -1,0 +1,387 @@
+{
+  "sha256": "7fe4d02ae5cf360c9b5816e26bfb67b6ae9301fdc5393436f08cb449ad9a2943",
+  "gzipSha256": "a9e9f3df6f8be60aafc7fa04751cca752eea0377addd504893a1e61618e9447f",
+  "summary": {
+    "games": 24,
+    "phases": 896,
+    "windows": 57,
+    "copyWindows": 0,
+    "shieldWindows": 57,
+    "profiles": {
+      "magnetic": 16,
+      "powerLevel": 3,
+      "triple": 5,
+      "tempo": 9,
+      "balanced": 22,
+      "deathrattle": 1,
+      "economy": 1
+    },
+    "alternatives": 159,
+    "accepted": 159,
+    "common": 77,
+    "strictCopy": 0,
+    "strictCopyGames": [],
+    "strictCopyProfiles": [],
+    "strictShield": 13,
+    "strictShieldGames": [
+      103681990,
+      103681640,
+      103681674,
+      103681328
+    ],
+    "strictShieldProfiles": [
+      "balanced",
+      "magnetic"
+    ],
+    "examples": [
+      {
+        "kind": "shield",
+        "seed": 103681990,
+        "phase": 17,
+        "seat": "player-2",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-262",
+        "alternatives": [
+          {
+            "target": "minion-182",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681990,
+        "phase": 17,
+        "seat": "player-2",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-262",
+        "alternatives": [
+          {
+            "target": "minion-182",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681640,
+        "phase": 27,
+        "seat": "player-2",
+        "source": "s15-BG_BOT_911",
+        "baselineTarget": "minion-499",
+        "alternatives": [
+          {
+            "target": "minion-82",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681674,
+        "phase": 17,
+        "seat": "player-2",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-50",
+        "alternatives": [
+          {
+            "target": "minion-411",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-295",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-277",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681674,
+        "phase": 19,
+        "seat": "player-2",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-50",
+        "alternatives": [
+          {
+            "target": "minion-411",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-295",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-277",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681674,
+        "phase": 21,
+        "seat": "player-2",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-50",
+        "alternatives": [
+          {
+            "target": "minion-411",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-295",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-277",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681674,
+        "phase": 23,
+        "seat": "player-2",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-50",
+        "alternatives": [
+          {
+            "target": "minion-684",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-411",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-277",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681674,
+        "phase": 27,
+        "seat": "player-2",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-50",
+        "alternatives": [
+          {
+            "target": "minion-277",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-684",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681328,
+        "phase": 17,
+        "seat": "player-1",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-43",
+        "alternatives": [
+          {
+            "target": "minion-439",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-642",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681328,
+        "phase": 25,
+        "seat": "player-1",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-43",
+        "alternatives": [
+          {
+            "target": "minion-858",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-642",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681328,
+        "phase": 31,
+        "seat": "player-1",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-43",
+        "alternatives": [
+          {
+            "target": "minion-858",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-642",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681328,
+        "phase": 33,
+        "seat": "player-1",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-43",
+        "alternatives": [
+          {
+            "target": "minion-858",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-642",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      },
+      {
+        "kind": "shield",
+        "seed": 103681328,
+        "phase": 37,
+        "seat": "player-1",
+        "source": "BG25_807t4",
+        "baselineTarget": "minion-43",
+        "alternatives": [
+          {
+            "target": "minion-1817",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          },
+          {
+            "target": "minion-858",
+            "common": true,
+            "attackGain": 0,
+            "healthGain": 0,
+            "strictCopy": false,
+            "strictShield": true
+          }
+        ]
+      }
+    ],
+    "copyGate": false,
+    "formalPromotion": false
+  }
+}

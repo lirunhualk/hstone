@@ -1,0 +1,27 @@
+{
+  "rawSha256": "184ddd6f09c876c6b5c6c3abe0baa7a46a950c5b4fee7448c6b6d41f3e08798b",
+  "summary": {
+    "newGames": 20,
+    "oldGames": 4,
+    "newPhases": 728,
+    "oldPhases": 144,
+    "newPirateGames": 17,
+    "oldPirateGames": 4,
+    "printedPiratePurchases": 219,
+    "printedAllPurchases": 31,
+    "piratePurchasesBySeat": {
+      "player-4": 28,
+      "player-2": 23,
+      "player-7": 20,
+      "player-6": 26,
+      "player-0": 33,
+      "player-5": 23,
+      "player-1": 26,
+      "player-3": 40
+    },
+    "pirateBoardPhases": 2076,
+    "bountyHeldPhases": 46,
+    "historicalRetiredSeen": 376,
+    "promotion": false
+  }
+}

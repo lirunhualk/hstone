@@ -3649,6 +3649,27 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103662000,
       retirementReason: "predeclared-independent-20-new-4-legacy-mrrglton-ordinary-retirement-and-explicit-generated-source-smoke",
     }),
+    Object.freeze({
+      id: "frostlamp-v191-103670001-magnetic-host-interrupted",
+      disposition: "consumed",
+      startSeed: 103670001,
+      endSeed: 103672000,
+      retirementReason: "native-observation-launched-and-cloud-reset-lost-raw-journal-no-replay",
+    }),
+    Object.freeze({
+      id: "frostlamp-v191-103680001-magnetic-host-observation",
+      disposition: "consumed",
+      startSeed: 103680001,
+      endSeed: 103682000,
+      retirementReason: "independent-fixed-24-mech-lobby-native-host-observation-no-formal-policy-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v192-103690001-pirate-ordinary-retirement",
+      disposition: "consumed",
+      startSeed: 103690001,
+      endSeed: 103692000,
+      retirementReason: "predeclared-independent-20-new-4-legacy-pirate-retirement-native-smoke",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

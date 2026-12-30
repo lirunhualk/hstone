@@ -1,3 +1,4 @@
+import {S15_V192_ROSTER_VERSION,S15_V192_RETIRED_MINION_IDS,isV192RetiredMinion} from "../lib/game/s15-rotation-v192.ts";
 import {S15_V191_ROSTER_VERSION,S15_V191_RETIRED_MINION_IDS,isV191RetiredMinion} from "../lib/game/s15-rotation-v191.ts";
 import {advanceHeadlessGameWithForestBountyChoiceObservation,type AiForestBountyChoiceObservation} from "../lib/game/engine.ts";
 import {advanceHeadlessGameWithTumultuousDiagnostics,gameTransitionWithTumultuousDiagnostics,type AiTumultuousReceipt} from "../lib/game/engine.ts";
@@ -676,7 +677,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V191_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V192_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -13513,4 +13514,26 @@ test("v191 actual dynamic Murloc purchase classification: single printed tribe G
   s=gameReducer(s,{type:"BUY_MINION",shopIndex:0});const bought=s.players[0].hand.find(c=>c.instanceId===offer.instanceId);
   assert.ok(bought?.kind==="minion"&&bought.tribes.includes("murloc")&&bought.tribes.includes("dragon"));
   restoreSave(s);
+});
+
+// Fixed 260747 seven former ordinary Pirate prints; no named active generator.
+test("v192 exactly removes seven ordinary Pirates in all three modes; old inventory and new tier coverage",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(1407253,undefined,season,S15_V191_ROSTER_VERSION),now=createGame(1407253,undefined,season,S15_V192_ROSTER_VERSION);assert.ok(now.activeTribes.includes("pirate"));
+    assert.deepEqual(Object.keys(old.pool).filter(id=>!Object.hasOwn(now.pool,id)).sort(),[...S15_V192_RETIRED_MINION_IDS].sort());assert.deepEqual(Object.keys(now.pool).filter(id=>!Object.hasOwn(old.pool,id)),[]);assert.deepEqual(now.spellPool,old.spellPool);
+    assert.ok(S15_V192_RETIRED_MINION_IDS.every(id=>old.pool[id]>0));for(let t=1;t<=6;t++)assert.ok(Object.entries(now.pool).some(([id,n])=>n>0&&getMinionDefinition(id).tier===t&&getMinionDefinition(id).tribes?.includes("pirate")));
+    restoreSave(old);restoreSave(now);for(const id of S15_V192_RETIRED_MINION_IDS){const invalid=structuredClone(now);invalid.pool[id]=0;assert.equal(normalizePersistedGameState(invalid),null);}
+  }
+});
+test("v192 preserved old legal individual and true Golden owned Pirates, rejects forged cross-version physical entities",()=>{
+  for(const id of S15_V192_RETIRED_MINION_IDS)for(const copies of [1,3]){
+    const old=engineerAdd(v179Fixture(S15_V191_ROSTER_VERSION),id,copies);const source=old.players[0].board.find(c=>c.definitionId===id)!;
+    assert.equal(source.golden,copies===3);assert.equal(source.poolCopies,copies);restoreSave(old);
+    const invalid=structuredClone(old);invalid.contentVersion=S15_V192_ROSTER_VERSION;for(const retired of S15_V192_RETIRED_MINION_IDS)delete invalid.pool[retired];assert.equal(normalizePersistedGameState(invalid),null);
+  }
+});
+test("v192 actual surviving new Pirate true triple, Bounty grants, actual random shops and legacy Gambler selling",()=>{
+  let old=engineerAdd(v179Fixture(S15_V191_ROSTER_VERSION),"BGS_049",3);const before=old.players[0].gold;old=gameReducer(old,{type:"SELL_MINION",boardIndex:0});assert.equal(old.players[0].gold,before+6);assert.ok(old.pool.BGS_049>=3);restoreSave(old);
+  let now=engineerAdd(v179Fixture(S15_V192_ROSTER_VERSION),"BG33_821",3);assert.ok(now.players[0].board.some(c=>c.definitionId==="BG33_821"&&c.golden&&c.poolCopies===3));assert.ok(now.players[0].hand.filter(c=>c.definitionId.startsWith("tavern-spell-")&&c.definitionId.endsWith("-bounty")).length>=2);
+  restoreSave(now);now=v179Fixture(S15_V192_ROSTER_VERSION);now.players[0].tavernTier=6;for(let i=0;i<30;i++){now.players[0].gold=10;now=gameReducer(now,{type:"REFRESH_SHOP"});assert.ok(now.players[0].shop.length>0&&!now.players[0].shop.some(c=>isV192RetiredMinion(c.definitionId)));}restoreSave(now);
 });
