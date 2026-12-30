@@ -1,0 +1,111 @@
+{
+  "scope": "BG30_MagicItem_951 current 2-cost every six sales. 36.2.2 changed original 3-cost/five to 2/six; 36.4.2 changed six to seven; 36.6.3 returned six. 35.6.2 disallows offering to Souvenir Stand holder. Fixed 260747 matches current.",
+  "official": [
+    {
+      "version": "36.2.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24293284",
+      "zh": "https://hs.blizzard.cn/news/24293284/index.html"
+    },
+    {
+      "version": "36.4.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24296231",
+      "zh": "https://hs.blizzard.cn/news/24296231/index.html"
+    },
+    {
+      "version": "36.6.3",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24303864/36-6-3-patch-notes",
+      "zh": "https://hs.blizzard.cn/news/24303864/index.html"
+    },
+    {
+      "version": "35.6.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24271882",
+      "zh": "https://hs.blizzard.cn/news/24271882/index.html"
+    }
+  ],
+  "fixedSources": [
+    {
+      "version": 247416,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "card": {
+        "id": "BG30_MagicItem_951",
+        "dbfId": 111499,
+        "name": "Lava Lamp",
+        "cost": 3,
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "ELEMENTAL"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "text": "After you sell 5 minions, get a random Elemental. <i>(5 left!)</i>"
+      }
+    },
+    {
+      "version": 247416,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "card": {
+        "id": "BG30_MagicItem_951",
+        "dbfId": 111499,
+        "name": "熔岩提灯",
+        "cost": 3,
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "ELEMENTAL"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "text": "在你出售5个随从后，随机获取\n一张元素牌。<i>（还剩5个！）</i>"
+      }
+    },
+    {
+      "version": 260747,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "card": {
+        "id": "BG30_MagicItem_951",
+        "dbfId": 111499,
+        "name": "Lava Lamp",
+        "cost": 2,
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "ELEMENTAL"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "text": "After you sell 6 minions, get a random Elemental. <i>(6 left!)</i>"
+      }
+    },
+    {
+      "version": 260747,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "card": {
+        "id": "BG30_MagicItem_951",
+        "dbfId": 111499,
+        "name": "熔岩提灯",
+        "cost": 2,
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "ELEMENTAL"
+        ],
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "text": "在你出售6个\n随从后，随机获取一张元素牌。<i>（还剩6个！）</i>"
+      }
+    }
+  ]
+}
