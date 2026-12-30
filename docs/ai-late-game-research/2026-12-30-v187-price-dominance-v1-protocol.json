@@ -1,0 +1,22 @@
+{
+  "round": "R219",
+  "parent": "602c08978acfbb77187fc55db8a0293443e9c3d6",
+  "poolHash": "fa4d012d566226c7d3ceb287d61995bac782fc734a69574db0ef69811de0e3bf",
+  "manifestSha256": "1a4a89ca92316675f3fcebfbcb32c66a46433e51203cb1d84bc7b02861d89ac1",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "7ada0d1b03f7409c4e9697adff080c71479443b69dd9c2ab59b8ee254aa8c3a0",
+    "scripts/diagnose-ai-price-dominance-v1.ts": "60f1d2e4ab7f85d2b9a139bce7aabadb5acffedc2437482f1bcae93425e1edb1"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "8149f117a14cda71332b928095c86d67679a4540990352b97922651fe17772f9",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "145701ca0458fe84e28bd2f4f4073d221e7bcbc40961970941de1d719f1ab711"
+  },
+  "gate": {
+    "independentGames": 12,
+    "actualDistinctProfiles": 7,
+    "observationOnly": true,
+    "developmentRequiresSeparateSeeds": true
+  },
+  "boundary": "R9+ tier4+ full living warband, hand room, actual native initial quote and transaction; same print identical full payload after removing only physical instance and price fields, same rank/sale/gain and actual sale; stable zero-price direct positive legal spells excludes shared discount, Othaar, Dream risk, triples and active/protected action, never bought and disappeared across actual refresh interval or unfrozen end. Context and interval are descriptive not causal. Entire envelope consumed at launch."
+}

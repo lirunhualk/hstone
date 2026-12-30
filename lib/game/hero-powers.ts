@@ -1,3 +1,4 @@
+import {v188HeroArmor} from "./s15-rotation-v188.ts";
 import {hasV185Rules,S15_OTHAAR_HERO_ID,S15_OTHAAR_POWER_ID,S15_OTHAAR_DESCRIPTION,S15_OTHAAR_ARMOR} from "./s15-rotation-v185.ts";
 import {hasV184Rules,S15_KRAGG_HERO_ID,S15_KRAGG_POWER_ID,S15_KRAGG_DESCRIPTION,S15_KRAGG_ARMOR} from "./s15-rotation-v184.ts";
 // Hero and Hero Power registry for local Battlegrounds lobby.
@@ -2065,6 +2066,8 @@ export function isHeroPowerDefinitionId(definitionId: string): boolean {
 export function getHeroDefinition(definitionId: string, rosterVersion?: unknown): HeroDefinition {
   const def = HERO_BY_ID.get(definitionId);
   if (!def) throw new Error(`Unknown hero definition: ${definitionId}`);
+  const armor=v188HeroArmor(rosterVersion,definitionId);
+  if(armor!==undefined)return {...def,armor};
   if (hasV185Rules(rosterVersion) && definitionId === S15_OTHAAR_HERO_ID) return {...def, armor:S15_OTHAAR_ARMOR};
   if (hasV184Rules(rosterVersion) && definitionId === S15_KRAGG_HERO_ID) return {...def, armor:S15_KRAGG_ARMOR};
   if (hasV183Rules(rosterVersion) && definitionId === S15_RENO_HERO_ID) return {...def, armor:S15_RENO_ARMOR};

@@ -12431,7 +12431,7 @@ export default function GameClient() {
                       }
                     >
                       <CardArtwork unit={option} kind="portrait" />
-                      <small>英雄</small>
+                      <small data-testid="hero-choice-armor">英雄 · 护甲 {option.armor}</small>
                       <strong>{option.name}</strong>
                       <span className="lobby-choice-power-name">
                         {power.name}

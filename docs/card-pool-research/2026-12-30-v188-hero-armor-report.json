@@ -1,0 +1,73 @@
+{
+  "spec": {
+    "blockStart": 103590001,
+    "blockSize": 2000,
+    "salt": "r219-v188-hero-armor-v1",
+    "candidateCount": 2000
+  },
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v187",
+    "poolHash": "fa4d012d566226c7d3ceb287d61995bac782fc734a69574db0ef69811de0e3bf",
+    "initialHealth": 40
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v188",
+    "poolHash": "fa4d012d566226c7d3ceb287d61995bac782fc734a69574db0ef69811de0e3bf",
+    "initialHealth": 40
+  },
+  "manifestSha256": "58aea7a9c32481c9c8308a54c3fc92a8a63baf47c60e70370e58818e4a463705",
+  "rawSha256": "75c931fe9223e448e4b891bf10db3796c54186dc7885eaf371e20f90a594911f",
+  "summary": {
+    "initialDeals": 96,
+    "initialAiGrants": 87,
+    "initialAiBySeat": {
+      "player-3": 12,
+      "player-1": 11,
+      "player-7": 11,
+      "player-2": 12,
+      "player-4": 15,
+      "player-6": 17,
+      "player-5": 9
+    },
+    "initialOffersByHero": {
+      "hero-tb-02": 17,
+      "hero-tb-59": 16,
+      "hero-bg20-100": 23,
+      "hero-greybough": 7
+    },
+    "initialByHero": {
+      "hero-tb-59": 24,
+      "hero-bg20-100": 20,
+      "hero-greybough": 18,
+      "hero-tb-02": 25
+    },
+    "pairs": 12,
+    "actualNewGrants": 18,
+    "pairedGrantsByHero": {
+      "hero-tb-59": 7,
+      "hero-bg20-100": 3,
+      "hero-greybough": 6,
+      "hero-tb-02": 2
+    },
+    "pairedGrantsBySeat": {
+      "player-3": 4,
+      "player-1": 1,
+      "player-7": 2,
+      "player-2": 2,
+      "player-4": 4,
+      "player-6": 3,
+      "player-0": 2
+    },
+    "oldPhases": 438,
+    "newPhases": 436,
+    "oldParentParity": 438,
+    "oldSaves": 438,
+    "newSaves": 436,
+    "unaffectedParity": 0,
+    "promotion": false
+  }
+}

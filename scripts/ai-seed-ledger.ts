@@ -3586,6 +3586,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103572000,
       retirementReason: "predeclared-independent-eight-confirmed-ordinary-undead-retirees-new-legacy",
     }),
+    Object.freeze({
+      id: "frostlamp-v187-103580001-price-dominance-observation",
+      disposition: "consumed",
+      startSeed: 103580001,
+      endSeed: 103582000,
+      retirementReason: "predeclared-24-game-native-price-observation-zero-strict-exposure-no-policy-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v188-103590001-hero-armor",
+      disposition: "consumed",
+      startSeed: 103590001,
+      endSeed: 103592000,
+      retirementReason: "predeclared-independent-96-initial-deals-and-12-actual-paired-hero-armor-games-new-legacy",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,0 +1,27 @@
+{
+  "round": "R219-v188",
+  "parent": "602c08978acfbb77187fc55db8a0293443e9c3d6",
+  "poolHash": "fa4d012d566226c7d3ceb287d61995bac782fc734a69574db0ef69811de0e3bf",
+  "manifestSha256": "58aea7a9c32481c9c8308a54c3fc92a8a63baf47c60e70370e58818e4a463705",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "7d6b9d402ea68a509a169fb7ce0ad169f0aedb8a32b3cb1b2d6a048747faca6f",
+    "lib/game/s15-rotation-v187.ts": "812cb60611471042702eea6a3845b7588ea1bae58bfa630a8861beb75c10529c",
+    "lib/game/s15-rotation-v188.ts": "10b33e69d518eedc931f074f9a3bba56791da195bf3b16d8ebdcde1cdbaa16d9",
+    "lib/game/hero-powers.ts": "a8154eaa7dfe2fbc32b7792dfe9568e6d46c8262a67c4c6d6c5cc581569f1b33",
+    "lib/game/engine.ts": "7ada0d1b03f7409c4e9697adff080c71479443b69dd9c2ab59b8ee254aa8c3a0",
+    "scripts/smoke-s15-v188-hero-armor.ts": "5846aebd47e0b4b28f573044d6d3c413f249e042bc9bf2d3fb25e26cd53d57d3"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "46766cf5d1465d392cff8923c15afa886c6e9b21e63224888f62eda752e46799",
+    "lib/game/s15-rotation-v187.ts": "a2515fc08c1d034c09c799575d8c20c07f35a0f799433e4241b97fe9fe49a9a1",
+    "lib/game/hero-powers.ts": "d41c2a1ec07a06ca065833df0d834526b84b8fd7bc7e3788691b8bde6094f4ba",
+    "lib/game/engine.ts": "8149f117a14cda71332b928095c86d67679a4540990352b97922651fe17772f9",
+    "scripts/ai-seed-ledger.ts": "145701ca0458fe84e28bd2f4f4073d221e7bcbc40961970941de1d719f1ab711",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  },
+  "sourceSha256": {
+    "260747-enUS.json": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "260747-zhCN.json": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+  },
+  "purpose": "96 public initialization-only Hero deals, first four unconditional and two distinct initial assigned cases per four corrected heroes, 12 old/new full game pairs. Initial exact state apart from intended roster version and armor delta; unchanged old parent each phase, all saves, exact unaffected pair trajectories. This is a versioned rule compatibility audit, not same-pool AI strength comparison. Entire envelope consumed on launch."
+}

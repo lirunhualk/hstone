@@ -9012,6 +9012,7 @@ export interface AiDreamAcquisitionState {
 }
 type AiRecruitFlowTracker = {
   shopDecisionWindows?:AiShopDecisionWindow[];
+  priceAudit?:boolean;
   kalecgos?:{windows:AiKalecgosWindow[];plays:AiKalecgosPlay[];pulses:AiKalecgosPulse[]};
   squirkyShopWindows?:AiSquirkyShopWindow[];
   squirkyCasts?:AiSquirkyCastReceipt[];
@@ -29354,7 +29355,13 @@ export interface AiShopDecisionSpell{
   id:string;definitionId:string;currency:"gold"|"health"|null;cost:number|null;affordable:boolean;
   canBuy:boolean;score:number|null;
 }
+export interface AiPriceAuditWindow{
+  comparableMinions:Array<{id:string;key:string;attack:number;health:number;ordinary:boolean;heldSamePrint:boolean;bankerSaved:number}>;
+  zeroDirectSpells:Array<{id:string;definitionId:string;effect:TavernSpellEffect;legalBoardTargets:string[];printedPositive:boolean;
+    stablePrice:boolean;sharedDiscount:boolean;othaar:boolean;hasDreamRisk:boolean;shopReduction:number;bankerReduction:number;score:number|null}>;
+}
 export interface AiShopDecisionWindow{
+  priceAudit?:AiPriceAuditWindow;
   actions:number;refreshes:number;gold:number;health:number;armor:number;tier:number;
   handSize:number;boardSize:number;boardStats:number;targetBoardSize:number;replacementMargin:number;
   bestMinionId:string|null;bestSpellId:string|null;plannedActivationId:string|null;
@@ -29542,6 +29549,42 @@ function observeAiShopDecisionWindow(state:GameState,player:PlayerState,actions:
     handSize:player.hand.length,boardSize:player.board.length,boardStats:player.board.reduce((n,c)=>n+flowStats(c),0),
     targetBoardSize:aiTargetBoardSize(state.round),replacementMargin:margin,bestMinionId,bestSpellId,plannedActivationId,protectedShopId,
     purchasesBefore:tracker.freshPurchases.length,salesBefore:tracker.sales.length,refreshesBefore:tracker.refreshes.length,offers,spells};
+  if(tracker.priceAudit){
+    const comparableMinions:AiPriceAuditWindow["comparableMinions"]=[];
+    for(const [i,offer] of player.shop.entries()){
+      const row=offers[i],q=getMinionPurchaseQuote(state,player.id,i);
+      if(!row.canBuy||row.excluded||row.rankScore===null||row.currency!=="gold"||!q?.affordable)continue;
+      const ordinary=!offer.golden&&row.copies===0&&!row.magnetic&&row.safeToPlay===true&&row.rawPlayDamage===0&&
+        offer.attachments.length===0&&!offer.learnedDeathrattles?.length;
+      if(!ordinary)continue;
+      // Physical payload must match in every remaining field, including
+      // effective stats, keywords, effect counters, provenance and stock.
+      // Only ephemeral instance ID and per-offer prices are removed.
+      const {instanceId,shopPriceReduction,shopGoldPriceReduction,...payload}=offer;
+      void shopPriceReduction;void shopGoldPriceReduction;
+      comparableMinions.push({id:instanceId,key:JSON.stringify(payload),attack:offer.attack,health:offer.health,ordinary,
+        heldSamePrint:player.hand.some(c=>c.kind==="minion"&&c.definitionId===offer.definitionId),bankerSaved:q.bankerGoldSaved??0});
+    }
+    const zeroDirectSpells:AiPriceAuditWindow["zeroDirectSpells"]=[];
+    const sharedDiscount=(player.nextTavernSpellDiscount??0)>0||player.freeTavernSpellPurchases>0||
+      usesTaeThelanFreeTavernSpell(player)||player.board.some(c=>timewarpSources(c,"discountSpells").some(
+        part=>effectCounter(c,"timewarpDiscountUses",0)<(part.golden?4:2)));
+    const othaar=player.heroPowerId===S15_OTHAAR_POWER_ID;
+    const directTarget=new Set<TavernSpellEffect>(["pointyArrow","tavernDishBanana","frostlampKindling","repairJob","seafoodStew","winnersBread"]);
+    const directWarband=new Set<TavernSpellEffect>(["shinyRing","queensCommand","mightOfStormwind","sanctify","waveOfGold","azeriteEmpowerment"]);
+    for(const spell of tavernSpellShopOffers(player)){
+      const o=spells.find(c=>c.id===spell.instanceId),d=getTavernSpellDefinition(spell.definitionId);
+      if(!o?.canBuy||!o.affordable||o.currency!=="gold"||o.cost!==0||isSystemTavernSpellDefinitionId(d.id)||
+        (!directTarget.has(d.effect)&&!directWarband.has(d.effect)))continue;
+      const legalBoardTargets=tavernSpellLegalTargets(player,d).filter(c=>player.board.includes(c)&&c.health>0&&aiDreamSpellSafe(player,d,c)).map(c=>c.instanceId);
+      const printedPositive=aiDreamSpellSafe(player,d)&&(
+        directTarget.has(d.effect)?legalBoardTargets.length>0:marginalSpellPrintedStats(player,spell)>0);
+      zeroDirectSpells.push({id:spell.instanceId,definitionId:spell.definitionId,effect:d.effect,legalBoardTargets,printedPositive,
+        stablePrice:!sharedDiscount&&!othaar,sharedDiscount,othaar,hasDreamRisk:aiDreamPulses(player.board)>0,shopReduction:spell.shopPriceReduction??0,
+        bankerReduction:spell.shopGoldPriceReduction??0,score:o.score});
+    }
+    window.priceAudit={comparableMinions,zeroDirectSpells};
+  }
   tracker.shopDecisionWindows?.push(window);
   if(kalecgosRelevant)tracker.kalecgos!.windows.push(observeKalecgosWindow(state,player,window));
 }
@@ -46744,13 +46787,13 @@ export function advanceHeadlessGameWithTempleAcquisitionTimingDiagnostics(state:
 
 /** Offline-only actual native offer funnel. Observation snapshots only; the
  * formal gameplay policy cannot access the tracker or callbacks. */
-export function advanceHeadlessGameWithShopFunnelDiagnostics(state:GameState,observe:(row:AiShopFunnelRow)=>void):GameState{
+export function advanceHeadlessGameWithShopFunnelDiagnostics(state:GameState,observe:(row:AiShopFunnelRow)=>void,priceAudit=false):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(next.phase==="recruit")endTurn(next,(current,player)=>{
     const tracking=player.id!=="player-0"&&current.round>=6;
     if(!tracking){runAiRecruit(current,player);finishPlayerRecruit(current,player);return;}
-    const tracker:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[],shopDecisionWindows:[]};
+    const tracker:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[],shopDecisionWindows:[],...(priceAudit?{priceAudit:true}:{})};
     const before=flowSnapshot(player);let stop:AiRecruitStopDiagnostic|undefined;
     aiRecruitFlowTrackers.set(current,tracker);
     try{

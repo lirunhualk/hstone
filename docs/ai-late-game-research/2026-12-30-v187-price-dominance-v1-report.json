@@ -1,0 +1,46 @@
+{
+  "spec": {
+    "blockStart": 103580001,
+    "blockSize": 2000,
+    "salt": "r219-v187-price-dominance-v1",
+    "candidateCount": 2000,
+    "selectCount": 24
+  },
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v187",
+    "poolHash": "fa4d012d566226c7d3ceb287d61995bac782fc734a69574db0ef69811de0e3bf",
+    "initialHealth": 40
+  },
+  "manifestSha256": "1a4a89ca92316675f3fcebfbcb32c66a46433e51203cb1d84bc7b02861d89ac1",
+  "rawSha256": "8ee6c9e3a9949db62828f1b3b132f6685c83d185288a65ee4659f2c17d06e70a",
+  "summary": {
+    "games": 24,
+    "phases": 904,
+    "rows": 1070,
+    "windows": 6078,
+    "rankChosen": 1374,
+    "goldSelected": 1374,
+    "stableZeroDirectWindows": 16,
+    "equivalentMinion": {
+      "all": 0,
+      "strict": 0,
+      "independentGames": 0,
+      "profiles": {},
+      "seatTurns": 0,
+      "entersDevelopment": false,
+      "examples": []
+    },
+    "zeroDirectSpell": {
+      "all": 2,
+      "strict": 0,
+      "independentGames": 0,
+      "profiles": {},
+      "seatTurns": 0,
+      "entersDevelopment": false,
+      "examples": []
+    },
+    "promotion": false
+  }
+}

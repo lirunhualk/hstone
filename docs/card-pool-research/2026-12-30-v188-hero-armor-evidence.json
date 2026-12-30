@@ -1,0 +1,113 @@
+{
+  "officialEn": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "officialZh": "https://hs.blizzard.cn/news/24323167/index.html",
+  "scope": "Four affected fully playable registered local solo heroes only, official 37.2.2 EN & ZH and fixed client build260747 both languages. No changes to unavailable heroes, hero powers, pool, or old save armor.",
+  "cards": [
+    {
+      "localId": "hero-bg20-100",
+      "oldSolo": 18,
+      "officialNewSolo": 20,
+      "localHeroPower": "hero-power-bg20_hero_100p",
+      "current": {
+        "enUS": {
+          "id": "BG20_HERO_100",
+          "name": "Rokara",
+          "dbfId": 70838,
+          "heroPowerDbfId": 80229,
+          "armor": 20,
+          "battlegroundsHero": true
+        },
+        "zhCN": {
+          "id": "BG20_HERO_100",
+          "name": "洛卡拉",
+          "dbfId": 70838,
+          "heroPowerDbfId": 80229,
+          "armor": 20,
+          "battlegroundsHero": true
+        }
+      }
+    },
+    {
+      "localId": "hero-tb-02",
+      "oldSolo": 18,
+      "officialNewSolo": 16,
+      "localHeroPower": "hero-power-tb_baconshop_hp_011",
+      "current": {
+        "enUS": {
+          "id": "TB_BaconShop_HERO_02",
+          "name": "Galakrond",
+          "dbfId": 57635,
+          "heroPowerDbfId": 57555,
+          "armor": 16,
+          "battlegroundsHero": true
+        },
+        "zhCN": {
+          "id": "TB_BaconShop_HERO_02",
+          "name": "迦拉克隆",
+          "dbfId": 57635,
+          "heroPowerDbfId": 57555,
+          "armor": 16,
+          "battlegroundsHero": true
+        }
+      }
+    },
+    {
+      "localId": "hero-tb-59",
+      "oldSolo": 12,
+      "officialNewSolo": 16,
+      "localHeroPower": "hero-power-tb_baconshop_hp_065",
+      "current": {
+        "enUS": {
+          "id": "TB_BaconShop_HERO_59",
+          "name": "Aranna Starseeker",
+          "dbfId": 61910,
+          "heroPowerDbfId": 61915,
+          "armor": 16,
+          "battlegroundsHero": true
+        },
+        "zhCN": {
+          "id": "TB_BaconShop_HERO_59",
+          "name": "阿兰娜·逐星",
+          "dbfId": 61910,
+          "heroPowerDbfId": 61915,
+          "armor": 16,
+          "battlegroundsHero": true
+        }
+      }
+    },
+    {
+      "localId": "hero-greybough",
+      "oldSolo": 16,
+      "officialNewSolo": 18,
+      "localHeroPower": "hero-power-sprout-it-out",
+      "current": {
+        "enUS": {
+          "id": "TB_BaconShop_HERO_95",
+          "name": "Greybough",
+          "dbfId": 67553,
+          "heroPowerDbfId": 67554,
+          "armor": 18,
+          "battlegroundsHero": true
+        },
+        "zhCN": {
+          "id": "TB_BaconShop_HERO_95",
+          "name": "格雷布",
+          "dbfId": 67553,
+          "heroPowerDbfId": 67554,
+          "armor": 18,
+          "battlegroundsHero": true
+        }
+      }
+    }
+  ],
+  "sources": {
+    "enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba"
+    },
+    "zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+    }
+  }
+}

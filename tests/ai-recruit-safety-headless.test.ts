@@ -604,3 +604,61 @@ test("shop funnel never samples early turns or the anchor seat and does not chan
     assert.deepEqual(next,advanceHeadlessGame(s));assert.equal(rows.length,0);s=next;
   }
 });
+
+test("v187 price observation distinguishes a genuine otherwise-identical cheaper offer without changing native paid purchase",async()=>{
+  const {advanceHeadlessGameWithShopFunnelDiagnostics}=await import("../lib/game/engine.ts");
+  const {LIVE_ROSTER_VERSION,minionDefinitionsForSeason}=await import("../lib/game/content.ts");
+  const state=createHeadlessLobbyGame(0x21901,40,FROSTLAMP_SEASON_ID,LIVE_ROSTER_VERSION);
+  const p=state.players[1],template=p.shop[0]!;state.round=12;state.phase="recruit";state.pendingInteraction=null;state.lobbySystemsEnabled=false;state.systemEventId=null;
+  for(const x of state.players){x.health=40;x.armor=0;x.gold=0;x.heroPowerId=null;x.trinketIds=[];x.board=[];x.hand=[];x.shop=[];x.spellShop=null;x.additionalSpellShop=[];}
+  const ids=minionDefinitionsForSeason(FROSTLAMP_SEASON_ID,LIVE_ROSTER_VERSION).map(d=>d.id);
+  const body=(definitionId:string,id:string,attack:number,health=attack)=>{
+    assert.ok(ids.includes(definitionId));
+    const d=getMinionDefinition(definitionId);
+    return clonedMinion(template,id,{definitionId,cardId:d.cardId,name:d.name,tier:d.tier,tribe:d.tribe,tribes:[...(d.tribes??[d.tribe])],
+      attack,health,taunt:!!d.taunt,divineShield:!!d.divineShield,reborn:!!d.reborn,windfury:!!d.windfury,
+      cleave:!!d.cleave,temporaryAttack:0,temporaryHealth:0,attachments:[],effectCounters:{}});
+  };
+  p.board=["BGS_004","BG31_330","BG35_150","s15-BG37_005","s15-BG36_730","BG25_013","BG35_801"].map((id,i)=>body(id,"price-body-"+i,20));
+  const full=body("BG26_148","more-expensive",100),cheaper={...structuredClone(full),instanceId:"cheaper",shopPriceReduction:1};
+  const unequal=body("BG26_148","same-total-not-equivalent",99,101);
+  p.shop=[full,cheaper,unequal];p.tavernTier=5;p.gold=3;
+  const initial=JSON.stringify(state),rows:import("../lib/game/engine.ts").AiShopFunnelRow[]=[];
+  const next=advanceHeadlessGameWithShopFunnelDiagnostics(state,r=>rows.push(r),true);
+  assert.deepEqual(next,advanceHeadlessGame(state));assert.equal(JSON.stringify(state),initial);
+  const row=rows.find(r=>r.seat===p.id)!;
+  const w=row.windows.find(x=>x.offers.some(c=>c.id===full.instanceId))!;
+  const physical=w.priceAudit!.comparableMinions,first=physical.find(c=>c.id===full.instanceId)!,second=physical.find(c=>c.id===cheaper.instanceId)!,third=physical.find(c=>c.id===unequal.instanceId)!;
+  assert.equal(first.key,second.key);assert.notEqual(first.key,third.key);
+  assert.equal(w.offers.find(x=>x.id===first.id)!.cost,3);assert.equal(w.offers.find(x=>x.id===second.id)!.cost,2);
+  assert.equal(w.offers.find(x=>x.id===first.id)!.rankScore,w.offers.find(x=>x.id===second.id)!.rankScore);
+  assert.equal(w.bestMinionId,full.instanceId);
+  assert.ok(row.purchases.some(c=>c.instanceId===full.instanceId&&c.cost===3));
+  assert.ok(!row.purchases.some(c=>c.instanceId===cheaper.instanceId));
+  assert.ok(row.sales.length>0&&row.afterActions.board.some(c=>c.instanceId===full.instanceId));
+  const disabled:import("../lib/game/engine.ts").AiShopFunnelRow[]=[];
+  assert.deepEqual(advanceHeadlessGameWithShopFunnelDiagnostics(state,r=>disabled.push(r)),next);
+  assert.ok(disabled.every(r=>r.windows.every(x=>x.priceAudit===undefined)));
+});
+test("v187 zero-direct-spell observation requires stable offer discount rather than a shared discount, legal live board and no policy change",async()=>{
+  const {advanceHeadlessGameWithShopFunnelDiagnostics}=await import("../lib/game/engine.ts");
+  const {LIVE_ROSTER_VERSION}=await import("../lib/game/content.ts");
+  const {getTavernSpellDefinition}=await import("../lib/game/tavern-spells.ts");
+  for(const shared of [false,true]){
+    const state=createHeadlessLobbyGame(0x21902,40,FROSTLAMP_SEASON_ID,LIVE_ROSTER_VERSION),p=state.players[1],template=p.shop[0]!;
+    state.round=12;state.phase="recruit";state.pendingInteraction=null;state.lobbySystemsEnabled=false;state.systemEventId=null;
+    for(const x of state.players){x.health=40;x.armor=0;x.gold=0;x.heroPowerId=null;x.trinketIds=[];x.board=[];x.hand=[];x.shop=[];x.spellShop=null;x.additionalSpellShop=[];}
+    p.board=[clonedMinion(template,"legal-zero-target",{attack:20,health:20})];p.tavernTier=5;p.gold=0;
+    const d=getTavernSpellDefinition("tavern-spell-pointy-arrow");
+    p.spellShop={kind:"tavernSpell",instanceId:"zero-direct",definitionId:d.id,cardId:d.cardId,name:d.name,tier:d.tier,cost:d.cost,description:d.description,spellFamily:"tavern",target:d.target,...(shared?{}:{shopPriceReduction:d.cost})};
+    p.nextTavernSpellDiscount=shared?d.cost:0;
+    const rows:import("../lib/game/engine.ts").AiShopFunnelRow[]=[];
+    assert.deepEqual(advanceHeadlessGameWithShopFunnelDiagnostics(state,r=>rows.push(r),true),advanceHeadlessGame(state));
+    const row=rows.find(r=>r.seat===p.id)!;
+    const z=row.windows.flatMap(w=>w.priceAudit?.zeroDirectSpells??[]).find(x=>x.id==="zero-direct")!;
+    assert.ok(z?.printedPositive);assert.deepEqual(z.legalBoardTargets,["legal-zero-target"]);
+    assert.equal(z.stablePrice,!shared);assert.equal(z.sharedDiscount,shared);
+    assert.ok(row.purchases.some(c=>c.instanceId==="zero-direct"&&c.cost===0));
+    assert.ok(row.afterActions.board.find(c=>c.instanceId==="legal-zero-target")!.stats>40);
+  }
+});
