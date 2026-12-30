@@ -1,54 +1,53 @@
-name: R234 exact v202 Nazjatar Postcard native archive and real Chromium
+name: R235 frozen v203 Nomi Sticker native audit
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  natural:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 54d336ce0ae8fcf5433a0be5af2ff13ad9c13cb8
+          ref: 19c6a53127ac371459f29abce7be52d89d72b0ec
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Assert exact candidate tree
+      - name: exact frozen native candidate
         run: |
-          test "$(git rev-parse HEAD)" = "54d336ce0ae8fcf5433a0be5af2ff13ad9c13cb8"
-          test "$(git rev-parse HEAD^{tree})" = "918bba575060919287e13fea661921c4d16b5690"
-          test "$(git rev-parse HEAD^)" = "eebe1bfe4eb2425d6c38c3b4c52c9dec57806168"
-          git show -s --format='%H %T %P' HEAD
+          test "$(git rev-parse HEAD)" = "19c6a53127ac371459f29abce7be52d89d72b0ec"
+          test "$(git rev-parse HEAD^{tree})" = "ed5ab2c11b781b624ac91464cf4cdf7f68f9adde"
+          test "$(git rev-parse HEAD^)" = "54d336ce0ae8fcf5433a0be5af2ff13ad9c13cb8"
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      - name: Obtain actual Nazjatar Postcard artwork
-        run: npm run assets:sync -- --card-id BG30_MagicItem_919
-      - run: npm run build:pages
-      - name: Frozen native source digest and exact complete raw archive offline, no replay
+      - run: node --experimental-strip-types --test tests/nomi-sticker-v203.test.ts
+      - name: Run one predeclared native 20+4 audit
         run: |
-          python - <<'PY'
-          import hashlib,json,pathlib
-          p=pathlib.Path("docs/card-pool-research/2026-12-30-v202-nazjatar-postcard-protocol.json")
-          protocol=json.loads(p.read_text())
-          for name,digest in protocol["candidateFilesSha256"].items():
-            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
-          PY
-          mkdir -p /tmp/r234-parent
-          git archive HEAD^ | tar -x -C /tmp/r234-parent
-          ln -s "$PWD/node_modules" /tmp/r234-parent/node_modules
-          P="$PWD/docs/card-pool-research/2026-12-30-v202-nazjatar-postcard"
-          node --experimental-strip-types scripts/smoke-s15-v202-nazjatar-postcard.ts --baseline-dir /tmp/r234-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r234-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Actual Chromium three viewports old/new copied or single Postcard, two actual hand plays and two reloads
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r234-browser
-        run: node --experimental-strip-types scripts/verify-v202-nazjatar-postcard-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
+          mkdir -p /tmp/r235-parent
+          git archive HEAD^ | tar -x -C /tmp/r235-parent
+          ln -s "$PWD/node_modules" /tmp/r235-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-30-v203-nomi-sticker"
+          node --experimental-strip-types scripts/smoke-s15-v203-nomi-sticker.ts --baseline-dir /tmp/r235-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r235-native.jsonl --report /tmp/r235-report.json
+          gzip -n -c /tmp/r235-native.jsonl > /tmp/r235-native.jsonl.gz
+          node --experimental-strip-types scripts/smoke-s15-v203-nomi-sticker.ts --baseline-dir /tmp/r235-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r235-native.jsonl.gz --report /tmp/r235-report.json --verify
+      - name: Print complete raw native archive and report for durable capture
+        if: always()
+        run: |
+          if test -f /tmp/r235-native.jsonl; then
+            gzip -n -c /tmp/r235-native.jsonl > /tmp/r235-native.jsonl.gz
+            sha256sum /tmp/r235-native.jsonl /tmp/r235-native.jsonl.gz
+            echo RAW_BASE64_R235_BEGIN
+            base64 -w0 /tmp/r235-native.jsonl.gz; echo
+            echo RAW_BASE64_R235_END
+          fi
+          if test -f /tmp/r235-report.json; then
+            echo REPORT_BASE64_R235_BEGIN
+            base64 -w0 /tmp/r235-report.json; echo
+            echo REPORT_BASE64_R235_END
+          fi
+      - run: git diff --exit-code
