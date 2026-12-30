@@ -1,53 +1,54 @@
-name: R232 frozen v200 Lava Lamp native audit
+name: R232 exact v200 Lava Lamp native archive and real Chromium
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  natural:
+  exact-candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 2784f0c34fb2a6330d608241ede7f66b2e0c37a5
+          ref: 80703995f11cd5f340d6dfccca918152aad3e29f
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: exact frozen native candidate
+      - name: Assert exact candidate tree
         run: |
-          test "$(git rev-parse HEAD)" = "2784f0c34fb2a6330d608241ede7f66b2e0c37a5"
-          test "$(git rev-parse HEAD^{tree})" = "5bc020a51f9d37a174f191e755df94975c6ba591"
+          test "$(git rev-parse HEAD)" = "80703995f11cd5f340d6dfccca918152aad3e29f"
+          test "$(git rev-parse HEAD^{tree})" = "812714ee08a405b9926f08777226fbd157fcbf71"
           test "$(git rev-parse HEAD^)" = "bbc656f8fda348a519d7869c46047c1681006c3d"
+          git show -s --format='%H %T %P' HEAD
       - run: npm ci --no-audit --no-fund
-      - run: node --experimental-strip-types --test tests/lava-lamp-v200.test.ts
-      - name: Run one predeclared native 20+4 audit
+      - run: npm run check
+      - name: Obtain actual Lava Lamp artwork
+        run: npm run assets:sync -- --card-id BG30_MagicItem_951
+      - run: npm run build:pages
+      - name: Frozen native source digest and exact complete raw archive offline, no replay
         run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("docs/card-pool-research/2026-12-30-v200-lava-lamp-protocol.json")
+          protocol=json.loads(p.read_text())
+          for name,digest in protocol["candidateFilesSha256"].items():
+            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+          PY
           mkdir -p /tmp/r232-parent
           git archive HEAD^ | tar -x -C /tmp/r232-parent
           ln -s "$PWD/node_modules" /tmp/r232-parent/node_modules
           P="$PWD/docs/card-pool-research/2026-12-30-v200-lava-lamp"
-          node --experimental-strip-types scripts/smoke-s15-v200-lava-lamp.ts --baseline-dir /tmp/r232-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r232-native.jsonl --report /tmp/r232-report.json
-          gzip -n -c /tmp/r232-native.jsonl > /tmp/r232-native.jsonl.gz
-          node --experimental-strip-types scripts/smoke-s15-v200-lava-lamp.ts --baseline-dir /tmp/r232-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r232-native.jsonl.gz --report /tmp/r232-report.json --verify
-      - name: Print complete raw native archive and report for durable capture
-        if: always()
-        run: |
-          if test -f /tmp/r232-native.jsonl; then
-            gzip -n -c /tmp/r232-native.jsonl > /tmp/r232-native.jsonl.gz
-            sha256sum /tmp/r232-native.jsonl /tmp/r232-native.jsonl.gz
-            echo RAW_BASE64_R232_BEGIN
-            base64 -w0 /tmp/r232-native.jsonl.gz; echo
-            echo RAW_BASE64_R232_END
-          fi
-          if test -f /tmp/r232-report.json; then
-            echo REPORT_BASE64_R232_BEGIN
-            base64 -w0 /tmp/r232-report.json; echo
-            echo REPORT_BASE64_R232_END
-          fi
-      - run: git diff --exit-code
+          node --experimental-strip-types scripts/smoke-s15-v200-lava-lamp.ts --baseline-dir /tmp/r232-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r232-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Actual Chromium three viewports old and new price, actual five or six played minions sold and two reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r232-browser
+        run: node --experimental-strip-types scripts/verify-v200-lava-lamp-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code

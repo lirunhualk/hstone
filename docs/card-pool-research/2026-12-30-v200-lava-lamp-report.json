@@ -1,0 +1,76 @@
+{
+  "spec": {
+    "blockStart": 103830001,
+    "blockSize": 2000,
+    "salt": "r232-v200-lava-lamp-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "d8f075823164cd14709ceede3ef00decfa2edb589dc242d3a80e44ee2e135849",
+  "rawSha256": "c13daea72d51c6124d821b22524963670e07d591204e229b69c2d38bd8ca3259",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 722,
+      "saves": 722,
+      "offers": 9,
+      "affordable": 9,
+      "chosen": 6,
+      "paid": 6,
+      "tripPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "sales": 36,
+      "triggered": 4,
+      "drawn": 4,
+      "added": 4,
+      "full": 0,
+      "triples": 0,
+      "emptyPool": 0,
+      "acquisitionProfiles": {
+        "balanced": 1,
+        "magnetic": 1,
+        "triple": 3,
+        "powerLevel": 1
+      },
+      "saleSeats": {
+        "player-1": 4,
+        "player-2": 3,
+        "player-4": 17,
+        "player-5": 12
+      },
+      "rewardDefinitions": {
+        "s15-BG37_015": 2,
+        "BG35_881": 1,
+        "BG32_111": 1
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 144,
+      "saves": 144,
+      "offers": 3,
+      "affordable": 3,
+      "chosen": 1,
+      "paid": 1,
+      "tripPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "sales": 3,
+      "triggered": 0,
+      "drawn": 0,
+      "added": 0,
+      "full": 0,
+      "triples": 0,
+      "emptyPool": 0,
+      "acquisitionProfiles": {
+        "tempo": 1
+      },
+      "saleSeats": {
+        "player-3": 3
+      },
+      "rewardDefinitions": {}
+    },
+    "parity": 866,
+    "promotion": false
+  }
+}
