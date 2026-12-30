@@ -1,3 +1,4 @@
+import {hasV209Rules,isPortableFactory,portableFactoryRules} from "./s15-rotation-v209.ts";
 import {hasV208Rules,isBootyBayBrew,bootyBayBrewRules} from "./s15-rotation-v208.ts";
 import {hasV207Rules,S15_TRUSTY_CROWBAR_ID,trustyCrowbarAmount} from "./s15-rotation-v207.ts";
 import {S15_MAMA_BEAR_STICKER_ID,mamaBearStickerAmount} from "./s15-rotation-v206.ts";
@@ -213,6 +214,7 @@ import {
   getTrinketAliasKind,
   getTrinketDefinition,
   isSystemTavernSpellDefinitionId,
+  isTrinketDefinitionId,
   trinketsForTier,
   type TrinketDefinition,
 } from "./lobby-systems.ts";
@@ -721,6 +723,16 @@ export type SharkCannonReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
  | {kind:"spend";seat:PlayerId;profile:string;round:number;id:string;category:AiRecruitGoldCategory;amount:number;goldAfterPayment:number;goldSpentThisTurn:number;threshold:number;encodedBefore:number;encodedAfter:number;pulses:SharkCannonPulse[]};
+export type PortableFactoryReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:"paid"|"tripPaid"|"orbPaid"|"free"|"souvenirCopy"|"mysteryCube";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
+ | {kind:"open";seat:PlayerId;profile:string;round:number;id:string;cardId:string;tier:number;opened:boolean}
+ | {kind:"discover";seat:PlayerId;profile:string;round:number;id:string;cardId:string;tier:number;options:readonly {id:string;definitionId:string;tier:number;tribes:readonly Tribe[];golden:boolean;poolCopies:number;poolBefore:number;poolAfterReturn:number}[];selectedId:string;selectedDefinitionId:string;remembered:string|null;gained:boolean;handBefore:number;handAfter:number;keptInHand:boolean;merged:boolean}
+ | {kind:"copy";seat:PlayerId;profile:string;round:number;id:string;cardId:string;selectedDefinitionId:string|null;handBefore:number;handAfter:number;created:{id:string;definitionId:string;tier:number;tribes:readonly Tribe[];golden:boolean;poolCopies:number}|null;poolBefore:number|null;poolAfter:number|null;keptInHand:boolean;merged:boolean};
+const portableFactoryObservers=new WeakMap<GameState,(r:PortableFactoryReceipt)=>void>();
+function portableFactoryAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:Extract<PortableFactoryReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isPortableFactory(cardId))portableFactoryObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
+}
 export type BootyBayBrewReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:"paid"|"tripPaid"|"orbPaid"|"free"|"souvenirCopy"|"mysteryCube";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
@@ -854,7 +866,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -3540,9 +3552,9 @@ function applyOfficialTrinketOnAcquire(
     return;
   }
   const pocketFactoryTier =
-    POCKET_FACTORY_TIER_BY_CARD_ID[definition.cardId];
+    hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId)?portableFactoryRules(definition.cardId,state.contentVersion).tier:POCKET_FACTORY_TIER_BY_CARD_ID[definition.cardId];
   if (pocketFactoryTier !== undefined) {
-    beginDiscoverInteraction(
+    const opened=beginDiscoverInteraction(
       state,
       player,
       definition.id,
@@ -3556,6 +3568,7 @@ function applyOfficialTrinketOnAcquire(
       },
       definition.id,
     );
+    portableFactoryObservers.get(state)?.({kind:"open",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,tier:pocketFactoryTier,opened});
     return;
   }
   if (definition.cardId === INNKEEPERS_HEARTH_CARD_ID) {
@@ -4025,13 +4038,12 @@ function applyOfficialTrinketAtStartOfTurn(
       return;
     case "BG32_MagicItem_361":
     case "BG32_MagicItem_361t": {
-      const selectedDefinitionId = player.trinketSelections[definition.id];
-      if (selectedDefinitionId) {
-        addGeneratedMinionCopyToHand(
-          state,
-          player,
-          selectedDefinitionId,
-        );
+      const selectedDefinitionId=player.trinketSelections[definition.id],observe=portableFactoryObservers.get(state),handBefore=player.hand.length,poolBefore=selectedDefinitionId?(state.pool[selectedDefinitionId]??0):null;
+      const created:BoardMinionInstance[]=[],goldenBefore=observe?new Set([...player.board,...player.hand].filter(m=>m.kind==="minion"&&m.golden).map(m=>m.instanceId)):undefined;
+      if(selectedDefinitionId)addGeneratedMinionCopyToHand(state,player,selectedDefinitionId,false,observe?m=>created.push(m):undefined);
+      if(observe){
+        const card=created[0],keptInHand=Boolean(card&&player.hand.some(m=>m.instanceId===card.instanceId));
+        observe({kind:"copy",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,selectedDefinitionId:selectedDefinitionId??null,handBefore,handAfter:player.hand.length,created:card?{id:card.instanceId,definitionId:card.definitionId,tier:card.tier,tribes:[...card.tribes],golden:card.golden,poolCopies:card.poolCopies}:null,poolBefore,poolAfter:selectedDefinitionId?(state.pool[selectedDefinitionId]??0):null,keptInHand,merged:Boolean(card&&!keptInHand&&goldenBefore&&[...player.board,...player.hand].some(m=>m.kind==="minion"&&m.golden&&!goldenBefore.has(m.instanceId)))});
       }
       return;
     }
@@ -4359,6 +4371,7 @@ function grantTrinketDefinitionWithoutCost(
   mamaBearStickerAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   trustyCrowbarAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   bootyBayBrewAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  portableFactoryAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
 
@@ -4418,6 +4431,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   mamaBearStickerAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   trustyCrowbarAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   bootyBayBrewAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  portableFactoryAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if(purchased.cardId===S15_GREATER_URN_ID)applyGreaterUrnAura(state,player,copyId,"souvenirCopy");
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
@@ -4454,7 +4468,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4513,6 +4527,7 @@ function replaceTripVouchersWithGreaterTrinket(
   mamaBearStickerAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   trustyCrowbarAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   bootyBayBrewAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
+  portableFactoryAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
 }
@@ -4538,7 +4553,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -4635,6 +4650,7 @@ function replaceMysteryCubeWithLesserTrinket(
   mamaBearStickerAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   trustyCrowbarAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   bootyBayBrewAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
+  portableFactoryAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   return true;
 }
 
@@ -4839,6 +4855,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const factoryObserver=portableFactoryObservers.get(state);
+    if(factoryObserver)for(const d of drawn.filter(d=>isPortableFactory(d.cardId)))factoryObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const brewObserver=bootyBayBrewObservers.get(state);
     if(brewObserver)for(const d of drawn.filter(d=>isBootyBayBrew(d.cardId)))brewObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const crowbarObserver=trustyCrowbarObservers.get(state);
@@ -18841,6 +18859,7 @@ function addGeneratedMinionCopyToHand(
   player: PlayerState,
   definitionId: string,
   golden = false,
+  observeCreated?:(minion:BoardMinionInstance)=>void,
 ): void {
   if (player.hand.length >= MAX_HAND_SIZE) {
     recordHandCapacityGrant(state,player,"generated-minion","blocked","minion",definitionId,1);
@@ -18862,6 +18881,7 @@ function addGeneratedMinionCopyToHand(
       player.heroDamageTakenThisGame ?? 0,
     );
   addCardToHand(state, player, minion,{aiResourceOrigin:"generated-copy"});
+  observeCreated?.(minion);
   resolveTriples(state, player);
 }
 
@@ -24140,6 +24160,10 @@ function beginDiscoverInteraction(
   if(sourceDefinitionId===S15_REEF_EXPLORER_ID){
     filter={maximumTier:player.tavernTier,uncontrolledTribes:uncontrolledActiveTribes(state,player.board)};
   }
+  const factoryId=selectionEffect?.kind==="rememberTrinketMinion"?selectionEffect.trinketDefinitionId:null;
+  const factoryCardId=factoryId&&portableFactoryObservers.has(state)&&isTrinketDefinitionId(factoryId)?getTrinketDefinition(factoryId).cardId:null;
+  const factoryObserve=factoryCardId&&isPortableFactory(factoryCardId)?portableFactoryObservers.get(state):undefined;
+  const factoryPoolBefore=factoryObserve?{...state.pool}:undefined;
   const options = reserveDiscoverOptions(state, filter);
   for (const option of options) {
     if(hasV175Rules(state.contentVersion)&&sourceDefinitionId===VAULT_SYSTEM_EVENT_ID){
@@ -24198,6 +24222,8 @@ function beginDiscoverInteraction(
       options,
       gainsSelected ? selected.instanceId : undefined,
     );
+    const factoryHandBefore=player.hand.length,factoryGoldenBefore=factoryObserve?new Set([...player.board,...player.hand].filter(m=>m.kind==="minion"&&m.golden).map(m=>m.instanceId)):undefined;
+    const factoryOptions=factoryObserve&&factoryPoolBefore?options.map(c=>({id:c.instanceId,definitionId:c.definitionId,tier:c.tier,tribes:[...c.tribes],golden:c.golden,poolCopies:c.poolCopies,poolBefore:factoryPoolBefore[c.definitionId]??0,poolAfterReturn:state.pool[c.definitionId]??0})):undefined;
     prepareDiscoverSelection(player, selected, selectionEffect);
     if (destination.kind === "hand") {
       if (gainsSelected) {
@@ -24301,6 +24327,10 @@ function beginDiscoverInteraction(
       }
     } else {
       return false;
+    }
+    if(factoryObserve&&factoryOptions&&factoryId&&factoryCardId){
+      const keptInHand=player.hand.some(c=>c.instanceId===selected.instanceId);
+      factoryObserve({kind:"discover",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:factoryId,cardId:factoryCardId,tier:filter.exactTier??0,options:factoryOptions,selectedId:selected.instanceId,selectedDefinitionId:selected.definitionId,remembered:player.trinketSelections[factoryId]??null,gained:gainsSelected,handBefore:factoryHandBefore,handAfter:player.hand.length,keptInHand,merged:Boolean(gainsSelected&&!keptInHand&&factoryGoldenBefore&&[...player.board,...player.hand].some(m=>m.kind==="minion"&&m.golden&&!factoryGoldenBefore.has(m.instanceId)))});
     }
     if(coreChoice){coreChoice.settled=gainsSelected;coreChoice.resultId=gainsSelected?selected.instanceId:null;}
     applyDiscoverSelectionAfterResolution(player, selected, selectionEffect);
@@ -46779,6 +46809,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Actual Factory purchase, typed Discover reservation and plain generated-copy receipts and native purchase provenance. */
+export function advanceHeadlessGameWithPortableFactoryDiagnostics(state:GameState,observe:(r:PortableFactoryReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:PortableFactoryReceipt[]=[];portableFactoryObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{portableFactoryObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Actual paid transactions, distinct friendly Pirate targets and trinket acquisition provenance and native purchase provenance. */
 export function advanceHeadlessGameWithBootyBayBrewDiagnostics(state:GameState,observe:(r:BootyBayBrewReceipt)=>void):GameState{
