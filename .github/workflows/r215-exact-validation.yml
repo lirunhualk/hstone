@@ -1,54 +1,53 @@
-name: R240 exact v208 Booty Bay Brew native archive and real Chromium
+name: R241 frozen v209 Portable Factory native audit
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  natural:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4ba3c6907e7eca967924418f6451378f3514e36a
+          ref: 10b488b116695b6fc7325f2a36a98f259d3c6f02
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Assert exact candidate tree
+      - name: exact frozen native candidate
         run: |
-          test "$(git rev-parse HEAD)" = "4ba3c6907e7eca967924418f6451378f3514e36a"
-          test "$(git rev-parse HEAD^{tree})" = "b26b7a28b5530f40ed34a99d346f6dc1d9e5d5b8"
-          test "$(git rev-parse HEAD^)" = "a0817bdef10e3df50c2641c4b0253883507b2145"
-          git show -s --format='%H %T %P' HEAD
+          test "$(git rev-parse HEAD)" = "10b488b116695b6fc7325f2a36a98f259d3c6f02"
+          test "$(git rev-parse HEAD^{tree})" = "00045dfc1a2959a775f2f6bce849273c1dfec821"
+          test "$(git rev-parse HEAD^)" = "4ba3c6907e7eca967924418f6451378f3514e36a"
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      - name: Obtain both actual Booty Bay Brew artworks
-        run: npm run assets:sync -- --card-id BG30_MagicItem_924 --card-id BG30_MagicItem_924t
-      - run: npm run build:pages
-      - name: Frozen native source digest and exact complete raw archive offline, no replay
+      - run: node --experimental-strip-types --test tests/factory-v209.test.ts
+      - name: Run one predeclared native 20+4 audit
         run: |
-          python - <<'PY'
-          import hashlib,json,pathlib
-          p=pathlib.Path("docs/card-pool-research/2026-12-31-v208-brew-protocol.json")
-          protocol=json.loads(p.read_text())
-          for name,digest in protocol["candidateFilesSha256"].items():
-            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
-          PY
-          mkdir -p /tmp/r240-parent
-          git archive HEAD^ | tar -x -C /tmp/r240-parent
-          ln -s "$PWD/node_modules" /tmp/r240-parent/node_modules
-          P="$PWD/docs/card-pool-research/2026-12-31-v208-brew"
-          node --experimental-strip-types scripts/smoke-s15-v208-brew.ts --baseline-dir /tmp/r240-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r240-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Actual Chromium three viewports old/new both Brew fees and actual paid/free transactions, copies and reload
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r240-browser
-        run: node --experimental-strip-types scripts/verify-v208-brew-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
+          mkdir -p /tmp/r241-parent
+          git archive HEAD^ | tar -x -C /tmp/r241-parent
+          ln -s "$PWD/node_modules" /tmp/r241-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-31-v209-factory"
+          node --experimental-strip-types scripts/smoke-s15-v209-factory.ts --baseline-dir /tmp/r241-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r241-native.jsonl --report /tmp/r241-report.json
+          gzip -n -c /tmp/r241-native.jsonl > /tmp/r241-native.jsonl.gz
+          node --experimental-strip-types scripts/smoke-s15-v209-factory.ts --baseline-dir /tmp/r241-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r241-native.jsonl.gz --report /tmp/r241-report.json --verify
+      - name: Print complete raw native archive and report for durable capture
+        if: always()
+        run: |
+          if test -f /tmp/r241-native.jsonl; then
+            gzip -n -c /tmp/r241-native.jsonl > /tmp/r241-native.jsonl.gz
+            sha256sum /tmp/r241-native.jsonl /tmp/r241-native.jsonl.gz
+            echo RAW_BASE64_R241_BEGIN
+            base64 -w0 /tmp/r241-native.jsonl.gz; echo
+            echo RAW_BASE64_R241_END
+          fi
+          if test -f /tmp/r241-report.json; then
+            echo REPORT_BASE64_R241_BEGIN
+            base64 -w0 /tmp/r241-report.json; echo
+            echo REPORT_BASE64_R241_END
+          fi
+      - run: git diff --exit-code
