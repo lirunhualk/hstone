@@ -1,0 +1,23 @@
+{
+  "scope": "v205 lesser Phrasebook 1g/+3/+3 to 1g/+5/+5; greater 1g/+6/+6 to 0g/+10/+10 per fixed 260747 (37.0.2 intermediate 2g); actual hand-play leftmost native behavior preserved; independent 20+4 no AI promotion",
+  "seedEnvelope": [
+    103890001,
+    103892000
+  ],
+  "manifestSha256": "a7c1b7cff9f16a5f4a7d0a6358c2c09c4175d50347786ad8704f13a2b0fb9407",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "9dbcc057865566d156d27f9d320997cb32b0cabb6a42d791da14baabe137c11c",
+    "lib/game/engine.ts": "e108ae0e92ef67a7cf0846da6a1564a230ee45a7ae3af239ab023d614e35ed90",
+    "lib/game/lobby-systems.ts": "c4775d041d90bbe4f7ca89f20566cf57a5baee81abf51d2d0dce2316f29fd7f3",
+    "lib/game/s15-rotation-v204.ts": "7a916bbcef3d9eeb54b1d4684ea6c129d9efa469b6f6724c1e61f4c7c8bcae08",
+    "lib/game/s15-rotation-v205.ts": "14baa10adabebb6b3d8fc87dad1a513d1301c45a4a4369b8c45b7d12f448d3a5",
+    "scripts/smoke-s15-v205-phrasebook.ts": "7579807401bc41291e8e3bb830ff470ea26aa72f3250d1db3eec8603d5873388"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "a82472276076fdc4148a687ba7cde2c54ec9a541f61baf574ba69cc78a3bdf78",
+    "lib/game/engine.ts": "5b29ae48ec121eb733965fcda8720774579b82528c81c35c7896e35574a86130",
+    "lib/game/lobby-systems.ts": "381c95b5d65647f63c60fc1effcc1c5b60d12b384c309a7302249574f97c39fb",
+    "lib/game/s15-rotation-v204.ts": "5887f4d0d5cf867a12725769ec37bce1ebb8ecdd7cb2272f5fccbcfd7b8e3df8"
+  },
+  "parent": "eea880cffa0d45e8fc45fb2b00b48a1ffeea5f85"
+}
