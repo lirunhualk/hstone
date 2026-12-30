@@ -1,0 +1,60 @@
+{
+  "rawSha256": "1280d7f27f1de388ecf28ae3144131865091277b7ae2b7937db3c70abf890013",
+  "summary": {
+    "newGames": 20,
+    "oldGames": 4,
+    "newPhases": 744,
+    "oldPhases": 156,
+    "newElementalGames": 13,
+    "oldElementalGames": 4,
+    "ordinarySpellPurchases": 3937,
+    "purchasesBySeat": {
+      "player-6": 496,
+      "player-4": 515,
+      "player-1": 544,
+      "player-0": 495,
+      "player-3": 459,
+      "player-7": 544,
+      "player-2": 508,
+      "player-5": 376
+    },
+    "goldPurchases": 3808,
+    "healthPurchases": 129,
+    "discoverEvents": 2,
+    "discoverOptions": 6,
+    "randomEvents": 266,
+    "randomCasts": 84,
+    "newGrants": {
+      "tavern-spell-stacked-avalanche": 74
+    },
+    "newExplicitHelperGrants": {
+      "tavern-spell-stacked-avalanche": 74
+    },
+    "newCasts": {
+      "tavern-spell-stacked-avalanche": 74
+    },
+    "newGrantsBySeat": {
+      "player-1": 27,
+      "player-4": 18,
+      "player-5": 3,
+      "player-0": 16,
+      "player-7": 10
+    },
+    "newCastsBySeat": {
+      "player-1": 27,
+      "player-4": 18,
+      "player-5": 3,
+      "player-0": 16,
+      "player-7": 10
+    },
+    "newCastFromHand": 74,
+    "newTriggeredCast": 0,
+    "newWisdomballOwnerPhases": 0,
+    "newAvalancheOwnerPhases": 146,
+    "oldRetiredPurchases": 54,
+    "oldRetiredCasts": 62,
+    "oldRetiredShopSeen": 35,
+    "oldRetiredHandSeen": 6,
+    "promotion": false
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "previousBuild": 247416,
+  "currentBuild": 260747,
+  "scope": "Only ordinary shared Tavern spell/Discover/random-pool removal. Keep global named spell registry and explicit current Wisdomball Supply and Avalanche Sticker, plus historical Firelands Fugitive and legal copy/recast.",
+  "retiredOrdinaryIds": [
+    "BG28_519",
+    "BG33_899",
+    "BG35_952",
+    "BG35_910",
+    "BG30_802"
+  ],
+  "namedSources": [
+    "BG31_MagicItem_903",
+    "BG35_MagicItem_863",
+    "BG35_882"
+  ],
+  "snapshots": {
+    "247416-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "spells": [
+        {
+          "id": "BG28_519",
+          "dbfId": 105665,
+          "name": "Fleeting Vigor",
+          "cost": 1,
+          "techLevel": 3,
+          "text": "<b>Start of Combat:</b> Give your minions +2/+1.",
+          "isBattlegroundsPoolSpell": true,
+          "spellSchool": "TAVERN",
+          "mechanics": [
+            "START_OF_COMBAT"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG33_899",
+          "dbfId": 122862,
+          "name": "Mounting Avalanche",
+          "cost": 2,
+          "techLevel": 3,
+          "text": "[x]Sell a friendly minion.\n Give its stats to your\nleft-most Elemental.",
+          "isBattlegroundsPoolSpell": true,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG35_952",
+          "dbfId": 131153,
+          "name": "Back to Back",
+          "cost": 1,
+          "techLevel": 4,
+          "text": "[x]Give a minion +4/+4.\nYour future Back to Backs\ngive an extra +4/+4.",
+          "isBattlegroundsPoolSpell": true,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG35_910",
+          "dbfId": 130310,
+          "name": "Conflagration",
+          "cost": 2,
+          "techLevel": 4,
+          "text": "Give a minion +4/+4. <i>(Improved by each Elemental you played this turn!)</i>",
+          "isBattlegroundsPoolSpell": true,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG30_802",
+          "dbfId": 113902,
+          "name": "Knockoff Wisdomball",
+          "cost": 4,
+          "techLevel": 6,
+          "text": "Your next 2 <b>Refreshes</b> are helpful! <i>(2 left!)</i>",
+          "isBattlegroundsPoolSpell": true,
+          "spellSchool": "TAVERN",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        }
+      ],
+      "namedSources": [
+        {
+          "id": "BG31_MagicItem_903",
+          "dbfId": 120155,
+          "name": "Wisdomball Supply",
+          "cost": 2,
+          "text": "[x]Get a Knockoff\nWisdomball. At the start\nof each turn, repeat this.",
+          "battlegroundsRelatedCard": 113902,
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_863",
+          "dbfId": 131000,
+          "name": "Avalanche Sticker",
+          "cost": 1,
+          "text": "[x]Get a Mounting Avalanche.\nAfter you sell 4 minions,\nrepeat this. <i>(4 left!)</i>",
+          "battlegroundsRelatedCard": 122862,
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_882",
+          "dbfId": 130296,
+          "name": "Firelands Fugitive",
+          "attack": 5,
+          "health": 7,
+          "cost": 0,
+          "techLevel": 5,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "text": "<b>Battlecry:</b> Get a Conflagration.",
+          "isBattlegroundsPoolMinion": true,
+          "battlegroundsRelatedCard": 130310,
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "MINION"
+        }
+      ]
+    },
+    "247416-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "spells": [
+        {
+          "id": "BG28_519",
+          "dbfId": 105665,
+          "name": "瞬息活力",
+          "cost": 1,
+          "techLevel": 3,
+          "text": "<b>战斗开始时：</b>使你的随从获得+2/+1。",
+          "isBattlegroundsPoolSpell": true,
+          "spellSchool": "TAVERN",
+          "mechanics": [
+            "START_OF_COMBAT"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG33_899",
+          "dbfId": 122862,
+          "name": "累叠雪崩",
+          "cost": 2,
+          "techLevel": 3,
+          "text": "出售一个友方随从，使你最左边的元素获得其属性值。",
+          "isBattlegroundsPoolSpell": true,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG35_952",
+          "dbfId": 131153,
+          "name": "背靠背",
+          "cost": 1,
+          "techLevel": 4,
+          "text": "使一个随从获得+4/+4。你此后的背靠背使随从额外获得+4/+4。",
+          "isBattlegroundsPoolSpell": true,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG35_910",
+          "dbfId": 130310,
+          "name": "燃焰",
+          "cost": 2,
+          "techLevel": 4,
+          "text": "使一个随从获得+4/+4。<i>（在本回合中，你每使用过一张元素牌都会提升！）</i>",
+          "isBattlegroundsPoolSpell": true,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG30_802",
+          "dbfId": 113902,
+          "name": "冒牌的智慧之球",
+          "cost": 4,
+          "techLevel": 6,
+          "text": "你的下2次<b>刷新</b>均为有用的刷新！ <i>（还剩2次！）</i>",
+          "isBattlegroundsPoolSpell": true,
+          "spellSchool": "TAVERN",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        }
+      ],
+      "namedSources": [
+        {
+          "id": "BG31_MagicItem_903",
+          "dbfId": 120155,
+          "name": "智慧之球补给",
+          "cost": 2,
+          "text": "获取一张冒牌的智慧之球。在每个回合开始时，重复此\n效果。",
+          "battlegroundsRelatedCard": 113902,
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_863",
+          "dbfId": 131000,
+          "name": "雪崩标签",
+          "cost": 1,
+          "text": "获取一张累叠雪崩。在你出售4个随从后，重复此效果。<i>（还剩4个！）</i>",
+          "battlegroundsRelatedCard": 122862,
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_882",
+          "dbfId": 130296,
+          "name": "火焰之地的逸火",
+          "attack": 5,
+          "health": 7,
+          "cost": 0,
+          "techLevel": 5,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "text": "<b>战吼：</b>获取一张\n燃焰。",
+          "isBattlegroundsPoolMinion": true,
+          "battlegroundsRelatedCard": 130310,
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "MINION"
+        }
+      ]
+    },
+    "260747-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "spells": [
+        {
+          "id": "BG28_519",
+          "dbfId": 105665,
+          "name": "Fleeting Vigor",
+          "cost": 1,
+          "techLevel": 3,
+          "text": "<b>Start of Combat:</b> Give your minions +2/+1.",
+          "isBattlegroundsPoolSpell": false,
+          "spellSchool": "TAVERN",
+          "mechanics": [
+            "START_OF_COMBAT"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG33_899",
+          "dbfId": 122862,
+          "name": "Mounting Avalanche",
+          "cost": 2,
+          "techLevel": 3,
+          "text": "[x]Sell a friendly minion.\n Give its stats to your\nleft-most Elemental.",
+          "isBattlegroundsPoolSpell": false,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG35_952",
+          "dbfId": 131153,
+          "name": "Back to Back",
+          "cost": 1,
+          "techLevel": 4,
+          "text": "[x]Give a minion +4/+4.\nYour future Back to Backs\ngive an extra +4/+4.",
+          "isBattlegroundsPoolSpell": false,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG35_910",
+          "dbfId": 130310,
+          "name": "Conflagration",
+          "cost": 2,
+          "techLevel": 4,
+          "text": "Give a minion +4/+4. <i>(Improved by each Elemental you played this turn!)</i>",
+          "isBattlegroundsPoolSpell": false,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG30_802",
+          "dbfId": 113902,
+          "name": "Knockoff Wisdomball",
+          "cost": 4,
+          "techLevel": 6,
+          "text": "Your next 2 <b>Refreshes</b> are helpful! <i>(2 left!)</i>",
+          "isBattlegroundsPoolSpell": false,
+          "spellSchool": "TAVERN",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        }
+      ],
+      "namedSources": [
+        {
+          "id": "BG31_MagicItem_903",
+          "dbfId": 120155,
+          "name": "Wisdomball Supply",
+          "cost": 2,
+          "text": "[x]Get a Knockoff\nWisdomball. At the start\nof each turn, repeat this.",
+          "battlegroundsRelatedCard": 113902,
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_863",
+          "dbfId": 131000,
+          "name": "Avalanche Sticker",
+          "cost": 1,
+          "text": "[x]Get a Mounting Avalanche.\nAfter you sell 4 minions,\nrepeat this. <i>(4 left!)</i>",
+          "battlegroundsRelatedCard": 122862,
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_882",
+          "dbfId": 130296,
+          "name": "Firelands Fugitive",
+          "attack": 5,
+          "health": 7,
+          "cost": 0,
+          "techLevel": 5,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "text": "<b>Battlecry:</b> Get a Conflagration.",
+          "battlegroundsRelatedCard": 130310,
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "MINION"
+        }
+      ]
+    },
+    "260747-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "spells": [
+        {
+          "id": "BG28_519",
+          "dbfId": 105665,
+          "name": "瞬息活力",
+          "cost": 1,
+          "techLevel": 3,
+          "text": "<b>战斗开始时：</b>使你的随从获得+2/+1。",
+          "isBattlegroundsPoolSpell": false,
+          "spellSchool": "TAVERN",
+          "mechanics": [
+            "START_OF_COMBAT"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG33_899",
+          "dbfId": 122862,
+          "name": "累叠雪崩",
+          "cost": 2,
+          "techLevel": 3,
+          "text": "出售一个友方随从，使你最左边的元素获得其属性值。",
+          "isBattlegroundsPoolSpell": false,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG35_952",
+          "dbfId": 131153,
+          "name": "背靠背",
+          "cost": 1,
+          "techLevel": 4,
+          "text": "使一个随从获得+4/+4。你此后的背靠背使随从额外获得+4/+4。",
+          "isBattlegroundsPoolSpell": false,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG35_910",
+          "dbfId": 130310,
+          "name": "燃焰",
+          "cost": 2,
+          "techLevel": 4,
+          "text": "使一个随从获得+4/+4。<i>（在本回合中，你每使用过一张元素牌都会提升！）</i>",
+          "isBattlegroundsPoolSpell": false,
+          "spellSchool": "TAVERN",
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        },
+        {
+          "id": "BG30_802",
+          "dbfId": 113902,
+          "name": "冒牌的智慧之球",
+          "cost": 4,
+          "techLevel": 6,
+          "text": "你的下2次<b>刷新</b>均为有用的刷新！ <i>（还剩2次！）</i>",
+          "isBattlegroundsPoolSpell": false,
+          "spellSchool": "TAVERN",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_SPELL"
+        }
+      ],
+      "namedSources": [
+        {
+          "id": "BG31_MagicItem_903",
+          "dbfId": 120155,
+          "name": "智慧之球补给",
+          "cost": 2,
+          "text": "获取一张冒牌的智慧之球。在每个回合开始时，重复此\n效果。",
+          "battlegroundsRelatedCard": 113902,
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_863",
+          "dbfId": 131000,
+          "name": "雪崩标签",
+          "cost": 1,
+          "text": "获取一张累叠雪崩。在你出售4个随从后，重复此效果。<i>（还剩4个！）</i>",
+          "battlegroundsRelatedCard": 122862,
+          "spellSchool": "GREATER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_882",
+          "dbfId": 130296,
+          "name": "火焰之地的逸火",
+          "attack": 5,
+          "health": 7,
+          "cost": 0,
+          "techLevel": 5,
+          "race": "ELEMENTAL",
+          "races": [
+            "ELEMENTAL"
+          ],
+          "text": "<b>战吼：</b>获取一张\n燃焰。",
+          "battlegroundsRelatedCard": 130310,
+          "mechanics": [
+            "BATTLECRY"
+          ],
+          "set": "BATTLEGROUNDS",
+          "type": "MINION"
+        }
+      ]
+    }
+  }
+}

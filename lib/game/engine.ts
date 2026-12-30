@@ -1,3 +1,4 @@
+import {isV193RetiredTavernSpell} from "./s15-rotation-v193.ts";
 import {hasV185Rules,S15_OTHAAR_POWER_ID} from "./s15-rotation-v185.ts";
 import {hasV184Rules,S15_KRAGG_POWER_ID} from "./s15-rotation-v184.ts";
 import {hasV183Rules,S15_RENO_POWER_ID} from "./s15-rotation-v183.ts";
@@ -2310,6 +2311,13 @@ function addRandomChromaticWhelps(
   }
 }
 
+export type AiV193SpellRetirementReceipt=
+ | {kind:"grant"|"explicitGrant";seat:PlayerId;round:number;id:string;definitionId:string;poolPresent:boolean;trinkets:string[]}
+ | {kind:"purchase";seat:PlayerId;round:number;id:string;definitionId:string;currency:"gold"|"health";cost:number}
+ | {kind:"cast";seat:PlayerId;round:number;definitionId:string;fromHand:boolean;castByPlayer:boolean}
+ | {kind:"discover";seat:PlayerId;round:number;options:string[]}
+ | {kind:"random";round:number;randomCast:boolean;selectedId:string|null;retiredEligible:string[]};
+const v193SpellRetirementObservers=new WeakMap<GameState,(r:AiV193SpellRetirementReceipt)=>void>();
 function addGeneratedTavernSpellToHand(
   state: GameState,
   player: PlayerState,
@@ -2319,14 +2327,10 @@ function addGeneratedTavernSpellToHand(
     recordHandCapacityGrant(state,player,"generated-spell","blocked","tavernSpell",definitionId,1);
     return false;
   }
-  return addCardToHand(
-    state,
-    player,
-    createTavernSpell(
-      state,
-      getTavernSpellDefinition(definitionId),
-    ),
-  );
+  const card=createTavernSpell(state,getTavernSpellDefinition(definitionId));
+  const added=addCardToHand(state,player,card);
+  if(added&&isV193RetiredTavernSpell(definitionId))v193SpellRetirementObservers.get(state)?.({kind:"explicitGrant",seat:player.id,round:state.round,id:card.instanceId,definitionId,poolPresent:Object.hasOwn(state.spellPool,definitionId),trinkets:[...player.trinketIds]});
+  return added;
 }
 
 function addRandomBountyToHand(
@@ -6232,6 +6236,7 @@ function addCardToHand(
     }
   }
   player.hand.push(card);
+  if(card.kind==="tavernSpell"&&isV193RetiredTavernSpell(card.definitionId))v193SpellRetirementObservers.get(state)?.({kind:"grant",seat:player.id,round:state.round,id:card.instanceId,definitionId:card.definitionId,poolPresent:Object.hasOwn(state.spellPool,card.definitionId),trinkets:[...player.trinketIds]});
   if(card.kind==="minion"&&neutralCoreReceipts.has(state))recordCoreCard(state,player,card,"hand",options.aiResourceOrigin??"unclassified-add");
   recordHandCapacityGrant(state,player,"addCardToHand","added",card.kind,card.definitionId,1);
   if (card.kind === "minion") {
@@ -6370,6 +6375,7 @@ function randomGeneratedTavernSpellDefinition(
       tavernSpellIsAvailable(definition, state.activeTribes),
   );
   const selected=eligible.length===0?null:eligible[randomIndex(state,eligible.length)];
+  v193SpellRetirementObservers.get(state)?.({kind:"random",round:state.round,randomCast,selectedId:selected?.id??null,retiredEligible:eligible.filter(d=>isV193RetiredTavernSpell(d.id)).map(d=>d.id)});
   if(hasV190Rules(state.contentVersion))aiTumultuousObservers.get(state)?.({kind:"selection",randomCast,definitionId:selected?.id??null,
     eligibleIds:eligible.map(d=>d.id)});
   return selected;
@@ -9528,6 +9534,7 @@ function observeCardPurchase(
   player: PlayerState,
   purchase: RecruitCardPurchase,
 ): void {
+  if(purchase.kind==="tavernSpell")v193SpellRetirementObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,id:purchase.instanceId,definitionId:purchase.definitionId,currency:purchase.currency,cost:purchase.cost});
   const flow=aiRecruitFlowTrackers.get(state);
   if(flow?.player===player)flow.freshPurchases.push({...purchase});
   const sequence=aiSpellEngineSequenceTrackers.get(state);
@@ -18781,6 +18788,7 @@ function recordRecruitTavernSpellCast(
   fromHand = false,
   castByPlayer = false,
 ): void {
+  if(isV193RetiredTavernSpell(definitionId))v193SpellRetirementObservers.get(state)?.({kind:"cast",seat:player.id,round:state.round,definitionId,fromHand,castByPlayer});
   player.lastTavernSpellDefinitionId = definitionId;
   player.tavernSpellsCastThisTurn += 1;
   player.tavernSpellsCast = (player.tavernSpellsCast ?? 0) + 1;
@@ -24068,6 +24076,7 @@ function beginTavernSpellDiscoverInteraction(
     return false;
   }
   const options = reserveTavernSpellDiscoverOptions(state, maximumTier);
+  v193SpellRetirementObservers.get(state)?.({kind:"discover",seat:player.id,round:state.round,options:options.map(o=>o.definitionId)});
   if (options.length === 0) {
     if (battlecry) {
       const unresolvedTriggers = Math.ceil(
@@ -46509,6 +46518,11 @@ export function advanceHeadlessGameWithMrrgltonRetirementDiagnostics(state:GameS
   const next=cloneState(state);aiMrrgltonRetirementObservers.set(next,observe);
   try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
   finally{aiMrrgltonRetirementObservers.delete(next);}
+}
+export function advanceHeadlessGameWithV193SpellRetirementDiagnostics(state:GameState,observe:(r:AiV193SpellRetirementReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);v193SpellRetirementObservers.set(next,observe);
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
+  finally{v193SpellRetirementObservers.delete(next);}
 }
 export function advanceHeadlessGameWithForestBountyChoiceObservation(state:GameState,observe:(r:AiForestBountyChoiceObservation)=>void):GameState{
   assertHeadlessInvariant(state,"input");

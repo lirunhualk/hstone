@@ -1,0 +1,185 @@
+{
+  "spec": {
+    "blockStart": 103710001,
+    "blockSize": 2000,
+    "salt": "r224-v193-spell-retirement-v1",
+    "candidateCount": 2000
+  },
+  "schedule": [
+    {
+      "seed": 103711521,
+      "arm": "new",
+      "elemental": false,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103710274,
+      "arm": "new",
+      "elemental": false,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103711299,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103710257,
+      "arm": "new",
+      "elemental": false,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103710194,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103710005,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103711912,
+      "arm": "new",
+      "elemental": false,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103710284,
+      "arm": "new",
+      "elemental": false,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103710621,
+      "arm": "new",
+      "elemental": false,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103710477,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103711199,
+      "arm": "new",
+      "elemental": false,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103711205,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "unconditional"
+    },
+    {
+      "seed": 103710701,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103710310,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103711778,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103711322,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103710855,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103711607,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103711312,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103711371,
+      "arm": "new",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103711282,
+      "arm": "old",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103711145,
+      "arm": "old",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103710373,
+      "arm": "old",
+      "elemental": true,
+      "stratum": "elemental"
+    },
+    {
+      "seed": 103710078,
+      "arm": "old",
+      "elemental": true,
+      "stratum": "elemental"
+    }
+  ],
+  "maxPhases": 80,
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v192",
+    "poolHash": "51fb604ae965b5bdef20414e6ad234675755efaa923f50ad55fc7c480efef1d0",
+    "initialHealth": 40
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v193",
+    "poolHash": "cd135785dbd729e9211b822eb260cb3216665f5203c6590ea3ac9e55a4fcdf5a",
+    "initialHealth": 40
+  },
+  "candidateFilesSha256": {
+    "scripts/smoke-s15-v193-spell-retirement.ts": "4fa39fdd2d31d7399477413f15c9f7adbc38bedb7b7fc34f4c23f78626bd674b",
+    "lib/game/content.ts": "903e2866d305b8651e7e07b36bd3879b6b894a94eee9d34df6ef99a5f9e18e00",
+    "lib/game/s15-rotation-v192.ts": "8953533cd72a3646d6f9235f655d813660e9636386c7235f4fa00e22ed3573f3",
+    "lib/game/s15-rotation-v193.ts": "50736d010c93ee79430b2054c373345e5f6a7a952fbb82972d49d66c55051a9b",
+    "lib/game/engine.ts": "898398a9a6dda91c4381df5f89e4d60b9b107f7e1fad499e0574e8b71ece7a05",
+    "lib/game/save.ts": "c15d86e1a264e468d9b25ee455eff781aa3c077f5f3ef6e7ce2890f8447e1e07",
+    "lib/game/tavern-spells.ts": "c13979e5115e1d39b05c7c3e479ab536d10f4258c7646514015270333b250e4a"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "3db6a640cb8914ff942d20d9657468df6561bef663c0f9e05746c1518c0a3ad8",
+    "lib/game/s15-rotation-v192.ts": "32de3a0c717c4463f8982ea7528b2267eb843d004de0382eba6942d6ed6cd934",
+    "lib/game/engine.ts": "4ce6e8b505047bf58a0da7a38cfa9ab76d69f3497da450488355fb207f282213",
+    "lib/game/save.ts": "850a63e1ea1273e4e46643617290c0aca48527e82ee5ed5a9f3a3328458ed0e4",
+    "lib/game/tavern-spells.ts": "914893157b2af08730e513a21938035128ea316f6f93b4f1e7284c75bcd5d87d"
+  }
+}

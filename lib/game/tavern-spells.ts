@@ -1,3 +1,4 @@
+import {hasV193Rules,isV193RetiredTavernSpell} from "./s15-rotation-v193.ts";
 import {hasV190Rules,S15_TUMULTUOUS_GROWTH,S15_TUMULTUOUS_GROWTH_ID} from "./s15-rotation-v190.ts";
 import {hasV189Rules,S15_FOREST_BOUNTY,S15_FOREST_BOUNTY_ID} from "./s15-rotation-v189.ts";
 import {hasV180Rules,S15_V180_GEM_CONFISCATION_ID,S15_V180_GEM_CONFISCATION_OLD_ID} from "./s15-rotation-v180.ts";
@@ -791,10 +792,13 @@ const V189_CLASSIC_TAVERN_SPELLS=Object.freeze([...V180_CLASSIC_TAVERN_SPELLS,S1
 const V189_FROSTLAMP_TAVERN_SPELLS=Object.freeze([...V180_FROSTLAMP_TAVERN_SPELLS,S15_FOREST_BOUNTY]);
 const V190_CLASSIC_TAVERN_SPELLS=Object.freeze([...V189_CLASSIC_TAVERN_SPELLS,S15_TUMULTUOUS_GROWTH]);
 const V190_FROSTLAMP_TAVERN_SPELLS=Object.freeze([...V189_FROSTLAMP_TAVERN_SPELLS,S15_TUMULTUOUS_GROWTH]);
+const V193_CLASSIC_TAVERN_SPELLS=Object.freeze(V190_CLASSIC_TAVERN_SPELLS.filter(d=>!isV193RetiredTavernSpell(d.id)));
+const V193_FROSTLAMP_TAVERN_SPELLS=Object.freeze(V190_FROSTLAMP_TAVERN_SPELLS.filter(d=>!isV193RetiredTavernSpell(d.id)));
 export function tavernSpellDefinitionsForSeason(
   season?: FrostlampSeasonId,
   rosterVersion?: string,
 ): readonly TavernSpellDefinition[] {
+  if(hasV193Rules(rosterVersion))return season===FROSTLAMP_SEASON_ID?V193_FROSTLAMP_TAVERN_SPELLS:V193_CLASSIC_TAVERN_SPELLS;
   if(hasV190Rules(rosterVersion))return season===FROSTLAMP_SEASON_ID?V190_FROSTLAMP_TAVERN_SPELLS:V190_CLASSIC_TAVERN_SPELLS;
   if(hasV189Rules(rosterVersion))return season===FROSTLAMP_SEASON_ID?V189_FROSTLAMP_TAVERN_SPELLS:V189_CLASSIC_TAVERN_SPELLS;
   if(hasV180Rules(rosterVersion))return season===FROSTLAMP_SEASON_ID?V180_FROSTLAMP_TAVERN_SPELLS:V180_CLASSIC_TAVERN_SPELLS;

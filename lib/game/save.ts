@@ -1,3 +1,4 @@
+import {hasV193Rules,isV193RetiredTavernSpell} from "./s15-rotation-v193.ts";
 import {hasV191Rules,isV191RetiredMinion} from "./s15-rotation-v191.ts";
 import {hasV189Rules,S15_FOREST_BOUNTY_ID,FOREST_BOUNTY_ALL,forestBountyTargetOption} from "./s15-rotation-v189.ts";
 import {hasV185Rules,S15_OTHAAR_POWER_ID} from "./s15-rotation-v185.ts";
@@ -2877,6 +2878,15 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   if (isRecord(value.spellPool)&&Object.keys(value.spellPool).some(id=>spellEligibility.excluded.includes(id)))return false;
   // This retirement is pool-only: explicit printed generation remains valid
   // in hand/combat, but neither shared copies nor shop offers can reintroduce it.
+  if(hasV193Rules(value.contentVersion)){
+    if(isRecord(value.spellPool)&&Object.keys(value.spellPool).some(isV193RetiredTavernSpell))return false;
+    if(Array.isArray(value.players)&&value.players.some(who=>isRecord(who)&&
+      [who.spellShop,...(Array.isArray(who.additionalSpellShop)?who.additionalSpellShop:[])]
+        .some(offer=>isRecord(offer)&&isV193RetiredTavernSpell(offer.definitionId))))return false;
+    // These Discover options are from the ordinary pool, unlike explicit
+    // generated or copied hand cards and target interactions for them.
+    if(isRecord(value.pendingInteraction)&&value.pendingInteraction.kind==="tavernSpellDiscover"&&Array.isArray(value.pendingInteraction.options)&&value.pendingInteraction.options.some(offer=>isRecord(offer)&&isV193RetiredTavernSpell(offer.definitionId)))return false;
+  }
   if(hasV149Rules(value.contentVersion)){
     if(isRecord(value.spellPool)&&Object.keys(value.spellPool).some(isV149RetiredTavernSpell))return false;
     if(Array.isArray(value.players)&&value.players.some(who=>isRecord(who)&&

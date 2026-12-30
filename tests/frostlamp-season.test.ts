@@ -1,3 +1,5 @@
+import {advanceHeadlessGameWithV193SpellRetirementDiagnostics,type AiV193SpellRetirementReceipt} from "../lib/game/engine.ts";
+import {S15_V193_ROSTER_VERSION,S15_V193_RETIRED_TAVERN_SPELL_IDS,isV193RetiredTavernSpell} from "../lib/game/s15-rotation-v193.ts";
 import {S15_V192_ROSTER_VERSION,S15_V192_RETIRED_MINION_IDS,isV192RetiredMinion} from "../lib/game/s15-rotation-v192.ts";
 import {S15_V191_ROSTER_VERSION,S15_V191_RETIRED_MINION_IDS,isV191RetiredMinion} from "../lib/game/s15-rotation-v191.ts";
 import {advanceHeadlessGameWithForestBountyChoiceObservation,type AiForestBountyChoiceObservation} from "../lib/game/engine.ts";
@@ -677,7 +679,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V192_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V193_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -13536,4 +13538,55 @@ test("v192 actual surviving new Pirate true triple, Bounty grants, actual random
   let old=engineerAdd(v179Fixture(S15_V191_ROSTER_VERSION),"BGS_049",3);const before=old.players[0].gold;old=gameReducer(old,{type:"SELL_MINION",boardIndex:0});assert.equal(old.players[0].gold,before+6);assert.ok(old.pool.BGS_049>=3);restoreSave(old);
   let now=engineerAdd(v179Fixture(S15_V192_ROSTER_VERSION),"BG33_821",3);assert.ok(now.players[0].board.some(c=>c.definitionId==="BG33_821"&&c.golden&&c.poolCopies===3));assert.ok(now.players[0].hand.filter(c=>c.definitionId.startsWith("tavern-spell-")&&c.definitionId.endsWith("-bounty")).length>=2);
   restoreSave(now);now=v179Fixture(S15_V192_ROSTER_VERSION);now.players[0].tavernTier=6;for(let i=0;i<30;i++){now.players[0].gold=10;now=gameReducer(now,{type:"REFRESH_SHOP"});assert.ok(now.players[0].shop.length>0&&!now.players[0].shop.some(c=>isV192RetiredMinion(c.definitionId)));}restoreSave(now);
+});
+
+const V193_WISDOM="tavern-spell-knockoff-wisdomball",V193_AVALANCHE="tavern-spell-stacked-avalanche";
+function acquireV193Greater(s:GameState,id:string):GameState{
+  const p=s.players[0];p.gold=30;s.pendingInteraction={kind:"trinketChoice",interactionId:"v193-"+id,playerId:p.id,sourceInstanceId:"v193-trinket",trinketTier:"greater",optionIds:[id]};
+  const next=gameTransition(s,{type:"RESOLVE_INTERACTION",interactionId:s.pendingInteraction.interactionId,optionInstanceId:id});assert.ok(next.accepted);assert.ok(next.state.players[0].trinketIds.includes(id));assert.equal(next.state.players[0].gold,30-getTrinketDefinition(id).cost);return next.state;
+}
+function castV193Held(s:GameState,id:string,targetInstanceId?:string):GameState{
+  const held=s.players[0].hand.find(c=>c.definitionId===id);assert.ok(held?.kind==="tavernSpell");const result=gameTransition(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:held.instanceId,targetInstanceId});assert.ok(result.accepted);return result.state;
+}
+test("v193 exactly removes five ordinary spells in three modes; old purchase hand and frozen shop remain, new stock/offer forgery rejected",()=>{
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(1407253,undefined,season,S15_V192_ROSTER_VERSION),now=createGame(1407253,undefined,season,S15_V193_ROSTER_VERSION);assert.deepEqual(now.pool,old.pool);assert.deepEqual(Object.keys(old.spellPool).filter(id=>!Object.hasOwn(now.spellPool,id)).sort(),[...S15_V193_RETIRED_TAVERN_SPELL_IDS].sort());assert.deepEqual(Object.keys(now.spellPool).filter(id=>!Object.hasOwn(old.spellPool,id)),[]);restoreSave(old);restoreSave(now);
+    for(const id of S15_V193_RETIRED_TAVERN_SPELL_IDS){assert.ok(getTavernSpellDefinition(id));const invalid=structuredClone(now);invalid.spellPool[id]=0;assert.equal(normalizePersistedGameState(invalid),null);const offered=spellOnly(structuredClone(old),id,6);assert.equal(offered.players[0].spellShop?.definitionId,id);const frozen=gameReducer(offered,{type:"TOGGLE_FREEZE"});assert.ok(restoreSave(frozen).players[0].frozen);
+      const forged=structuredClone(now);forged.players[0].spellShop=offered.players[0].spellShop;assert.equal(normalizePersistedGameState(forged),null);const paid=gameReducer(offered,{type:"BUY_TAVERN_SPELL",spellInstanceId:offered.players[0].spellShop!.instanceId});assert.ok(restoreSave(paid).players[0].hand.some(c=>c.definitionId===id));}
+  }
+  let fresh=v179Fixture(S15_V193_ROSTER_VERSION);fresh.players[0].tavernTier=6;for(let i=0;i<30;i++){fresh.players[0].gold=10;fresh=gameReducer(fresh,{type:"REFRESH_SHOP"});assert.ok(fresh.players[0].spellShop&&!isV193RetiredTavernSpell(fresh.players[0].spellShop.definitionId));}restoreSave(fresh);
+});
+test("v193 actual new Wisdomball Supply generates, casts, current end-turn copy and repeat grant without shared spell stock",()=>{
+  let s=engineerAdd(v179Fixture(S15_V193_ROSTER_VERSION),"BG35_123");s=acquireV193Greater(s,"greater-trinket-bg31-magicitem-903");assert.equal(s.players[0].hand.filter(c=>c.definitionId===V193_WISDOM).length,1);restoreSave(s);
+  const before=s.players[0].helpfulRefreshes;s=castV193Held(s,V193_WISDOM);assert.equal(s.players[0].helpfulRefreshes,before+2);assert.equal(s.players[0].lastTavernSpellDefinitionId,V193_WISDOM);assert.ok(!Object.hasOwn(s.spellPool,V193_WISDOM));restoreSave(s);
+  s.players[0].health=100;s=gameReducer(s,{type:"END_TURN"});assert.equal(s.phase,"combat");assert.equal(s.players[0].hand.filter(c=>c.definitionId===V193_WISDOM).length,1);restoreSave(s);
+  s=gameReducer(s,{type:"CONTINUE"});assert.equal(s.phase,"recruit");assert.equal(s.players[0].hand.filter(c=>c.definitionId===V193_WISDOM).length,2);assert.ok(!Object.hasOwn(s.spellPool,V193_WISDOM));restoreSave(s);
+});
+test("v193 actual current Avalanche Sticker grant plus targeted sale transfers, four real sales repeat with no shared stock",()=>{
+  let s=engineerAdd(v179Fixture(S15_V193_ROSTER_VERSION),"BGS_119");s=engineerAdd(s,"BG26_817");s=acquireV193Greater(s,"greater-trinket-bg35-magicitem-863");assert.equal(s.players[0].hand.filter(c=>c.definitionId===V193_AVALANCHE).length,1);
+  const elemental=s.players[0].board[0],sold=s.players[0].board[1],before=[elemental.attack,elemental.health];s=castV193Held(s,V193_AVALANCHE,sold.instanceId);
+  assert.ok(!s.players[0].board.some(c=>c.instanceId===sold.instanceId));assert.deepEqual([s.players[0].board[0].attack,s.players[0].board[0].health],[before[0]+sold.attack,before[1]+sold.health]);assert.ok(!Object.hasOwn(s.spellPool,V193_AVALANCHE));restoreSave(s);
+  for(let i=0;i<3;i++){s=engineerAdd(s,"BG26_817");s=gameReducer(s,{type:"SELL_MINION",boardIndex:1});}assert.equal(s.players[0].hand.filter(c=>c.definitionId===V193_AVALANCHE).length,1);assert.ok(!Object.hasOwn(s.spellPool,V193_AVALANCHE));restoreSave(s);
+});
+test("v193 legacy Firelands Fugitive remains genuine generated Inferno in v56; ordinary spell Discover filters current retired IDs",()=>{
+  let legacy=engineerAdd(v179Fixture(S15_V56_ROSTER_VERSION),"BG35_882");const before=legacy.players[0].board[0],gain=4+legacy.players[0].elementalsPlayedThisTurn;assert.ok(legacy.players[0].hand.some(c=>c.definitionId==="tavern-spell-blazing-inferno"));legacy=castV193Held(legacy,"tavern-spell-blazing-inferno",before.instanceId);assert.deepEqual([legacy.players[0].board[0].attack,legacy.players[0].board[0].health],[before.attack+gain,before.health+gain]);restoreSave(legacy);
+  for(const fixed of [1,23,97,0x12345678,0xdeadbeef,0x87654321,0x1234abcd,0x9e3779b1]){let s=buyCopies(v179Fixture(S15_V193_ROSTER_VERSION),"BG28_550",1);s.rngState=fixed;s=playMinion(s,"BG28_550");assert.ok(s.pendingInteraction?.kind==="tavernSpellDiscover");const pending=s.pendingInteraction;assert.equal(pending.options.length,3);assert.ok(pending.options.every(c=>!isV193RetiredTavernSpell(c.definitionId)));restoreSave(s);
+    const def=getTavernSpellDefinition(V193_WISDOM),forged=structuredClone(s);assert.ok(forged.pendingInteraction?.kind==="tavernSpellDiscover");forged.pendingInteraction.options[0]={...forged.pendingInteraction.options[0],definitionId:def.id,cardId:def.cardId,name:def.name,tier:def.tier,cost:def.cost,description:def.description,target:def.target};assert.equal(normalizePersistedGameState(forged),null);
+    s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:pending.interactionId,optionInstanceId:pending.options[0].instanceId});assert.ok(s.players[0].hand.some(c=>c.instanceId===pending.options[0].instanceId));restoreSave(s);
+  }
+});
+test("v193 history retains old Fleeting Vigor and escalating Back to Back; current ordinary paid Pointy Arrow still resolves",()=>{
+  let old=engineerAdd(v179Fixture(S15_V192_ROSTER_VERSION),"BG35_123");old=buyMissionSpell(old,"tavern-spell-fleeting-vigor");old=castV193Held(old,"tavern-spell-fleeting-vigor");assert.equal(old.players[0].nextCombatAttackBonus,2);assert.equal(old.players[0].nextCombatHealthBonus,1);
+  for(const gain of [4,8]){old=buyMissionSpell(old,"tavern-spell-back-to-back");const before=old.players[0].board[0];old=castV193Held(old,"tavern-spell-back-to-back",before.instanceId);assert.deepEqual([old.players[0].board[0].attack,old.players[0].board[0].health],[before.attack+gain,before.health+gain]);}restoreSave(old);
+  let current=engineerAdd(v179Fixture(S15_V193_ROSTER_VERSION),"BG35_123");current=buyMissionSpell(current,"tavern-spell-pointy-arrow");const before=current.players[0].board[0];current=castV193Held(current,"tavern-spell-pointy-arrow",before.instanceId);assert.deepEqual([current.players[0].board[0].attack,current.players[0].board[0].health],[before.attack+4,before.health]);assert.ok(S15_V193_RETIRED_TAVERN_SPELL_IDS.every(id=>!Object.hasOwn(current.spellPool,id)));restoreSave(current);
+});
+
+test("v193 native formal AI receives and casts its retained Wisdomball trinket grant, and plays a legal generated Avalanche",()=>{
+  let s=v179Fixture(S15_V193_ROSTER_VERSION);for(const p of s.players){p.isHuman=false;p.health=100;p.gold=0;}s.players[1].trinketIds=["greater-trinket-bg31-magicitem-903"];
+  const rows:AiV193SpellRetirementReceipt[]=[];s=advanceHeadlessGameWithV193SpellRetirementDiagnostics(s,r=>rows.push(r));assert.equal(s.phase,"combat");s=advanceHeadlessGameWithV193SpellRetirementDiagnostics(s,r=>rows.push(r));assert.equal(s.phase,"recruit");
+  assert.ok(rows.some(r=>r.kind==="explicitGrant"&&r.seat==="player-1"&&r.definitionId===V193_WISDOM&&!r.poolPresent));assert.ok(s.players[1].hand.some(c=>c.definitionId===V193_WISDOM));s=advanceHeadlessGameWithV193SpellRetirementDiagnostics(s,r=>rows.push(r));assert.ok(rows.some(r=>r.kind==="cast"&&r.seat==="player-1"&&r.definitionId===V193_WISDOM&&r.fromHand));assert.ok(!Object.hasOwn(s.spellPool,V193_WISDOM));restoreSave(s);
+  // Controlled ownership fixture: the spell and both bodies are actually
+  // acquired by native actions, then transferred once to the formal test seat.
+  let a=engineerAdd(v179Fixture(S15_V193_ROSTER_VERSION),"BGS_119");a=engineerAdd(a,"BG26_817");a=acquireV193Greater(a,"greater-trinket-bg35-magicitem-863");const human=a.players[0],ai=a.players[1];ai.board=human.board;human.board=[];ai.hand=human.hand;human.hand=[];ai.trinketIds=human.trinketIds;human.trinketIds=[];ai.trinketCounters=human.trinketCounters;human.trinketCounters={};for(const p of a.players){p.isHuman=false;p.gold=0;p.health=100;}ai.tavernTier=6;
+  const castRows:AiV193SpellRetirementReceipt[]=[];a=advanceHeadlessGameWithV193SpellRetirementDiagnostics(a,r=>castRows.push(r));assert.ok(castRows.some(r=>r.kind==="cast"&&r.seat==="player-1"&&r.definitionId===V193_AVALANCHE&&r.fromHand));assert.ok(!Object.hasOwn(a.spellPool,V193_AVALANCHE));restoreSave(a);
 });

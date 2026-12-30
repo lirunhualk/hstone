@@ -1,0 +1,174 @@
+{
+  "spec": {
+    "blockStart": 103700001,
+    "blockSize": 2000,
+    "salt": "r224-v192-shield-magnetic-single-seat-development-v1",
+    "candidateCount": 2000,
+    "selectCount": 28
+  },
+  "schedule": [
+    {
+      "seed": 103701814,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "seed": 103700472,
+      "seat": "player-2",
+      "profile": "magnetic"
+    },
+    {
+      "seed": 103700345,
+      "seat": "player-3",
+      "profile": "tempo"
+    },
+    {
+      "seed": 103700665,
+      "seat": "player-4",
+      "profile": "triple"
+    },
+    {
+      "seed": 103701271,
+      "seat": "player-5",
+      "profile": "powerLevel"
+    },
+    {
+      "seed": 103701182,
+      "seat": "player-6",
+      "profile": "economy"
+    },
+    {
+      "seed": 103700168,
+      "seat": "player-7",
+      "profile": "deathrattle"
+    },
+    {
+      "seed": 103700448,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "seed": 103700815,
+      "seat": "player-2",
+      "profile": "magnetic"
+    },
+    {
+      "seed": 103700285,
+      "seat": "player-3",
+      "profile": "tempo"
+    },
+    {
+      "seed": 103701548,
+      "seat": "player-4",
+      "profile": "triple"
+    },
+    {
+      "seed": 103700568,
+      "seat": "player-5",
+      "profile": "powerLevel"
+    },
+    {
+      "seed": 103700258,
+      "seat": "player-6",
+      "profile": "economy"
+    },
+    {
+      "seed": 103701528,
+      "seat": "player-7",
+      "profile": "deathrattle"
+    },
+    {
+      "seed": 103701852,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "seed": 103700634,
+      "seat": "player-2",
+      "profile": "magnetic"
+    },
+    {
+      "seed": 103701638,
+      "seat": "player-3",
+      "profile": "tempo"
+    },
+    {
+      "seed": 103700851,
+      "seat": "player-4",
+      "profile": "triple"
+    },
+    {
+      "seed": 103701176,
+      "seat": "player-5",
+      "profile": "powerLevel"
+    },
+    {
+      "seed": 103701725,
+      "seat": "player-6",
+      "profile": "economy"
+    },
+    {
+      "seed": 103701998,
+      "seat": "player-7",
+      "profile": "deathrattle"
+    },
+    {
+      "seed": 103701386,
+      "seat": "player-1",
+      "profile": "balanced"
+    },
+    {
+      "seed": 103701458,
+      "seat": "player-2",
+      "profile": "magnetic"
+    },
+    {
+      "seed": 103701747,
+      "seat": "player-3",
+      "profile": "tempo"
+    },
+    {
+      "seed": 103701985,
+      "seat": "player-4",
+      "profile": "triple"
+    },
+    {
+      "seed": 103700336,
+      "seat": "player-5",
+      "profile": "powerLevel"
+    },
+    {
+      "seed": 103700747,
+      "seat": "player-6",
+      "profile": "economy"
+    },
+    {
+      "seed": 103701815,
+      "seat": "player-7",
+      "profile": "deathrattle"
+    }
+  ],
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v192",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v192",
+    "poolHash": "51fb604ae965b5bdef20414e6ad234675755efaa923f50ad55fc7c480efef1d0",
+    "initialHealth": 40
+  },
+  "sources": {
+    "./diagnose-ai-shield-magnetic-development-v1.ts": "42cbbeff74f873ae9aaa63c58187a069f70e144bbb00da50de25399edffa59c0",
+    "../lib/game/engine.ts": "1420052cc608f4a3dea0d3c1a723553056d6b1724af972cf0849a66c60b7d6b8"
+  },
+  "maxPhases": 80,
+  "selection": "First 28 hash-ordered initialization-only publicly Mech lobbies, fixed rotating seven formal seats, exactly four per profile; two complete same-seed games each, only the selected candidate seat overrides; no result-adaptive replacement.",
+  "gate": {
+    "minIndependentChangedGames": 12,
+    "all7Profiles": true,
+    "allCandidateActionsSafe": true,
+    "actualNextBattleRequired": true,
+    "rule": "R9+ tier4+ full board, pure permanent shield BG25_807t4 with no attachments/extra keywords/temporary buffs/triple reward/blood gems; baseline permanent shield, neither host combat-special or copies other magnetizations; alternative legal, unshielded, permanent attack and health each at least 80% of baseline, existing score >= baseline minus 8; choose highest existing score then stable ID. Detached cloned settlement only observes, never informs selection.",
+    "safe": "actual successful native settlement exact clone, same source consumed in both, same global/pool/own resource/hand/shop and RNG unchanged, same ordered physical board, same nonstat/nonshield metadata, same total attack/health and no shield lost, at least one additional permanent shield; explicitly retain individual body deltas and positions, no claim of individual stat dominance; actual subsequent battle required",
+    "outcomes": "Actual per-round combat result, opponent, ghost, settled dealt/received damage, shield-break events, and final placement/top4/win; first actual changed round paired with baseline only if same opponent/ghost; descriptive development only, no formal OOS, no promotion"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "sha256": "4002cc9d118091fa44b9cb9ffe7f39c219318a39ad64af53bed674db348bdb21",
+  "gzipSha256": "a6c8ba81b188e7eee72312e6df2e377bdfc6ba2128335495f594ceb7ebff0557",
+  "summary": {
+    "pairs": 28,
+    "baselinePhases": 996,
+    "candidatePhases": 996,
+    "baseWindows": 0,
+    "candidateWindows": 0,
+    "actualChanges": 0,
+    "safeChanges": 0,
+    "unsafeChanges": 0,
+    "changedGames": [],
+    "changedProfiles": [],
+    "firstPairedCombat": 0,
+    "firstBetter": 0,
+    "firstSame": 0,
+    "firstWorse": 0,
+    "placementDelta": 0,
+    "top4Delta": 0,
+    "winDelta": 0,
+    "damageReceivedDelta": 0,
+    "damageDealtDelta": 0,
+    "examples": [],
+    "developmentGate": false,
+    "formalPromotion": false
+  }
+}
