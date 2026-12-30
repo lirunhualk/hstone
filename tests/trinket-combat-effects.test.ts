@@ -1754,3 +1754,119 @@ test("native direct Anvil threshold creates one temporary growth pulse after the
     assert.ok(growth[0].index>cause.index);
   }finally{if(prior)definition.afterFriendlyGainsBonusKeyword=prior;else delete definition.afterFriendlyGainsBonusKeyword;}
 });
+
+import {S15_V209_ROSTER_VERSION as DEATH_OLD} from "../lib/game/s15-rotation-v209.ts";
+import {S15_V210_ROSTER_VERSION as DEATH_NEW,deathRewardTrinketRules,S15_LUCKY_TABBY_ID,S15_STORMCOIL_STICKER_ID} from "../lib/game/s15-rotation-v210.ts";
+import {FROSTLAMP_SEASON_ID as DEATH_SEASON} from "../lib/game/frostlamp-season.ts";
+import {getTrinketDefinition,getTrinketProgressText} from "../lib/game/engine.ts";
+import {normalizePersistedGameState} from "../lib/game/save.ts";
+
+function deathRewardGame(version:typeof DEATH_OLD|typeof DEATH_NEW){
+ for(let i=0;i<128;i++){
+  const state=createGame((0x242000+Math.imul(i,0x9e3779b1))>>>0,1000,DEATH_SEASON,version);
+  if(!state.activeTribes.includes("beast")||!state.activeTribes.includes("mech"))continue;
+  preparePlayers(state);
+  for(const p of state.players){p.heroPowerId=null;p.heroPowerCounters={};p.heroId=null;p.armor=0;p.health=p.alive?1000:0;}
+  state.systemEventId=null;state.round=10;return state;
+ }
+ throw Error("no fixed eligible lobby");
+}
+function deathRewardChoice(state:GameState,cardId:string,gold:number,additionalTrinketSourceId?:string){
+ const human=state.players[0],d=trinketsForTier("lesser").find(x=>x.cardId===cardId);assert.ok(d);
+ human.gold=gold;state.pendingInteraction={kind:"trinketChoice",interactionId:"r242-"+d.id,playerId:human.id,sourceInstanceId:"r242-choice",trinketTier:"lesser",optionIds:[d.id],...(additionalTrinketSourceId?{additionalTrinketSourceId}:{})};
+ const n=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:state.pendingInteraction.interactionId,optionInstanceId:d.id});
+ return {n,id:d.id};
+}
+function deathRewardBoard(s:GameState,count:number,prefix:string){
+ const [h,e]=s.players;h.board=sacrificialMinions(count,prefix);e.board=[passiveWall(prefix+"-wall",{attack:100,health:10000})];
+}
+function deathRewardRestore(s:GameState):GameState{
+ const n=normalizePersistedGameState(JSON.parse(JSON.stringify(s)));assert.ok(n);return n as GameState;
+}
+test("v210 actual fees, dynamic remaining, two separate battle death windows and real generated typed reward; v209 preserves reset",()=>{
+ for(const v of [DEATH_OLD,DEATH_NEW] as const)for(const cardId of [S15_LUCKY_TABBY_ID,S15_STORMCOIL_STICKER_ID]){
+  const rule=deathRewardTrinketRules(cardId,v);let s=deathRewardGame(v);const d=trinketsForTier("lesser").find(x=>x.cardId===cardId)!;
+  assert.equal(getTrinketDefinition(d.id,v).cost,rule.cost);assert.match(getTrinketDefinition(d.id,v).description,new RegExp(String(rule.threshold)));
+  if(rule.cost){const blocked=deathRewardChoice(s,cardId,rule.cost-1);assert.equal(blocked.n,s);assert.equal(s.players[0].trinketIds.length,0);}
+  const spent=s.players[0].goldSpentThisTurn,c=deathRewardChoice(s,cardId,rule.cost);s=c.n;const id=c.id;
+  assert.equal(s.players[0].gold,0);assert.equal(s.players[0].goldSpentThisTurn-spent,rule.cost);assert.equal(s.players[0].trinketCounters[id],0);assert.equal(s.pendingInteraction,null);
+  s.players[0].tavernTier=3;
+  deathRewardBoard(s,3,"r242-window-one");let f=fight(s);assert.equal(f.battle.events.filter(x=>x.type==="death"&&x.actorPlayerId===s.players[0].id).length,3);
+  assert.equal(f.battle.events.filter(x=>x.type==="cardGain"&&x.actorInstanceId===id).length,0);assert.equal(f.state.players[0].trinketCounters[id],v===DEATH_NEW?3:0);
+  if(v===DEATH_NEW)assert.match(getTrinketProgressText(f.state.players[0],id,v)!,new RegExp(String(rule.threshold-3)));else assert.equal(getTrinketProgressText(f.state.players[0],id,v),null);
+  s=deathRewardRestore(f.state);s=gameReducer(s,{type:"CONTINUE"});assert.equal(s.phase,"recruit");assert.equal(s.players[0].trinketCounters[id],v===DEATH_NEW?3:0);
+  deathRewardBoard(s,rule.threshold-3,"r242-window-two");const pool={...s.pool};f=fight(s);
+  const rewards=f.battle.events.filter(x=>x.type==="cardGain"&&x.actorInstanceId===id);
+  assert.equal(rewards.length,v===DEATH_NEW?1:0);assert.equal(f.state.players[0].trinketCounters[id],0);
+  if(v===DEATH_NEW){const m=rewards[0].minion;assert.ok(m?.tribes.includes(rule.tribe)||m?.tribes.includes("all"));assert.equal(m?.poolCopies,0);assert.equal(f.state.pool[m!.definitionId],pool[m!.definitionId]);if(rule.tribe==="mech")assert.ok(m!.tier<=3);}
+  deathRewardRestore(f.state);
+ }
+});
+test("v210 exact partial carry, full-hand burns each threshold, then legacy/new persistence stays separate",()=>{
+ for(const cardId of [S15_LUCKY_TABBY_ID,S15_STORMCOIL_STICKER_ID]){
+  let s=deathRewardChoice(deathRewardGame(DEATH_NEW),cardId,0).n;
+  const id=s.players[0].trinketIds[0],rule=deathRewardTrinketRules(cardId,DEATH_NEW);
+  s.players[0].hand=Array.from({length:10},(_,i)=>minion("murloc-tidehunter","r242-burn-"+i));
+  s.players[0].board=scallywagDeathChain("r242-burn-death");s.players[1].board=[passiveWall("r242-burn-wall",{attack:100,health:10000})];
+  const f=fight(s),deaths=f.battle.events.filter(x=>x.type==="death"&&x.actorPlayerId===s.players[0].id).length,rewards=f.battle.events.filter(x=>x.type==="cardGain"&&x.actorInstanceId===id);
+  assert.ok(deaths>=rule.threshold*2);assert.equal(rewards.length,Math.floor(deaths/rule.threshold));assert.ok(rewards.every(x=>x.cardGainResult==="handFull"&&x.amount===0));assert.equal(f.state.players[0].trinketCounters[id],deaths%rule.threshold);
+  deathRewardRestore(f.state);
+ }
+});
+test("v210 malformed persisted death progress rejects out-of-range, negative, fractional and absent values; old normalization unchanged",()=>{
+ for(const cardId of [S15_LUCKY_TABBY_ID,S15_STORMCOIL_STICKER_ID]){
+  const c=deathRewardChoice(deathRewardGame(DEATH_NEW),cardId,0),id=c.id,rule=deathRewardTrinketRules(cardId,DEATH_NEW);
+  for(const bad of [rule.threshold,-1,1.5,undefined]){
+   const x=structuredClone(c.n);if(bad===undefined)delete x.players[0].trinketCounters[id];else x.players[0].trinketCounters[id]=bad;
+   assert.equal(normalizePersistedGameState(x),null);
+  }
+  const good=structuredClone(c.n);good.players[0].trinketCounters[id]=rule.threshold-1;assert.equal(deathRewardRestore(good).players[0].trinketCounters[id],rule.threshold-1);
+ }
+});
+
+import {advanceHeadlessGame,advanceHeadlessGameWithDeathRewardDiagnostics,type DeathRewardReceipt} from "../lib/game/engine.ts";
+import {getTrinketAliasKind} from "../lib/game/lobby-systems.ts";
+test("v210 legal Mysterious Orb and Mystery Cube aliases independently preserve real progress",()=>{
+ for(const cardId of [S15_LUCKY_TABBY_ID,S15_STORMCOIL_STICKER_ID]){
+  const orb=deathRewardChoice(deathRewardGame(DEATH_NEW),"BG35_MagicItem_818",0),c=deathRewardChoice(orb.n,cardId,0,orb.id);
+  assert.ok(c.n.players[0].trinketIds.includes(c.id));assert.equal(c.n.players[0].trinketCounters[orb.id],2);
+  deathRewardBoard(c.n,3,"r242-orb-death");const f=fight(c.n);assert.equal(f.state.players[0].trinketCounters[c.id],3);assert.equal(f.state.players[0].trinketCounters[orb.id],2);deathRewardRestore(f.state);
+  let found:GameState|undefined;
+  const base=deathRewardGame(DEATH_NEW);
+  const type=deathRewardTrinketRules(cardId,DEATH_NEW).tribe;
+  base.players[0].board=Array.from({length:3},(_,i)=>minion(type==="beast"?"BG35_604":"BG29_611","r242-cube-typed-"+i,{tribe:type,tribes:[type]}));
+  for(let i=1;i<=256;i++){
+   const q=structuredClone(base);q.rngState=Math.imul(i,0x9e3779b1)>>>0;q.lobbySystemsEnabled=true;q.systemEventId="system-event-sandglass";
+   const n=deathRewardChoice(q,"BG30_MagicItem_703",10).n;
+   if(n.pendingInteraction?.kind==="trinketChoice"&&n.pendingInteraction.optionIds.includes(c.id)){found=n;break;}
+  }
+  assert.ok(found?.pendingInteraction?.kind==="trinketChoice");const before=found.players[0].gold;
+  const n=gameReducer(found,{type:"RESOLVE_INTERACTION",interactionId:found.pendingInteraction.interactionId,optionInstanceId:c.id});
+  assert.equal(n.players[0].gold,before);const alias=n.players[0].trinketIds.find(x=>getTrinketAliasKind(x)==="mysteryCubeReplacement");assert.ok(alias);assert.equal(getTrinketDefinition(alias,DEATH_NEW).cardId,cardId);assert.equal(n.players[0].trinketCounters[alias],0);
+  n.lobbySystemsEnabled=false;n.systemEventId=null;deathRewardBoard(n,3,"r242-cube-death");const battle=fight(n);assert.equal(battle.state.players[0].trinketCounters[alias],3);assert.equal(battle.state.players[0].trinketCounters[c.id],undefined);deathRewardRestore(battle.state);
+ }
+});
+test("v210 all seven formal seats perform native death reward; observer parity",()=>{
+ for(let i=1;i<=7;i++){
+  const cardId=i%2?S15_LUCKY_TABBY_ID:S15_STORMCOIL_STICKER_ID,rule=deathRewardTrinketRules(cardId,DEATH_NEW);
+  let s=deathRewardGame(DEATH_NEW);
+  for(const [j,p] of s.players.entries()){p.isHuman=false;p.alive=j===0||i===j;p.health=p.alive?1000:0;p.eliminatedRound=p.alive?undefined:1;p.gold=0;p.freeRefreshes=0;}
+  const ai=s.players[i];s.humanPlayerId=ai.id;s.pendingInteraction={kind:"trinketChoice",interactionId:"r242-ai-"+i,playerId:ai.id,sourceInstanceId:"r242-ai",trinketTier:"lesser",optionIds:[trinketsForTier("lesser").find(x=>x.cardId===cardId)!.id]};
+  s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:s.pendingInteraction.interactionId,optionInstanceId:s.pendingInteraction.optionIds[0]});
+  assert.equal(s.pendingInteraction,null);s.humanPlayerId=s.players[0].id;
+  const a=s.players[i];assert.ok(a.trinketIds.some(x=>getTrinketDefinition(x).cardId===cardId));a.tavernTier=3;a.board=sacrificialMinions(rule.threshold,"r242-ai-death-"+i);
+  s.players[0].board=[passiveWall("r242-ai-wall-"+i,{attack:100,health:10000})];
+  const rows:DeathRewardReceipt[]=[],n=advanceHeadlessGameWithDeathRewardDiagnostics(s,r=>rows.push(r));assert.deepEqual(n,advanceHeadlessGame(s));assert.equal(n.phase,"combat");
+  const dr=rows.filter(r=>r.kind==="death"&&r.seat===a.id),r=rows.find(r=>r.kind==="reward"&&r.seat===a.id);
+  assert.equal(dr.length,rule.threshold);assert.ok(r?.kind==="reward"&&r.result==="added"&&r.minion,String(i));assert.ok(r.minion.tribes.includes(rule.tribe)||r.minion.tribes.includes("all"));assert.equal(r.minion.poolCopies,0);assert.equal(r.minion.poolBefore,r.minion.poolAfter);assert.equal(n.players[i].trinketCounters[a.trinketIds[0]],0);assert.ok(n.players[i].hand.some(x=>x.instanceId===r.minion?.id));
+ }
+});
+test("v210 ghost combat never writes dead owner progress or generates reward",()=>{
+ const s=deathRewardGame(DEATH_NEW);
+ for(const p of s.players)p.isHuman=false;
+ for(let i=0;i<3;i++){s.players[i].alive=true;s.players[i].health=1000;s.players[i].eliminatedRound=undefined;s.players[i].board=[passiveWall("r242-live-wall-"+i,{attack:100,health:10000})];}
+ const ghost=s.players[3];ghost.eliminatedRound=9;ghost.board=scallywagDeathChain("r242-ghost-death");const id=trinketsForTier("lesser").find(d=>d.cardId===S15_STORMCOIL_STICKER_ID)!.id;
+ ghost.trinketIds=[id];ghost.trinketCounters={[id]:2};const before=structuredClone(ghost);
+ const rows:DeathRewardReceipt[]=[],n=advanceHeadlessGameWithDeathRewardDiagnostics(s,r=>rows.push(r));assert.deepEqual(n,advanceHeadlessGame(s));assert.equal(n.phase,"combat");
+ const death=rows.filter(r=>r.kind==="death"&&r.seat===ghost.id);assert.ok(death.length>=5);assert.ok(death.every(r=>r.kind==="death"&&r.ghost&&!r.persistent));const reward=rows.filter(r=>r.kind==="reward"&&r.seat===ghost.id);assert.ok(reward.length>0&&reward.every(r=>r.kind==="reward"&&r.ghost&&r.result==="noOwner"&&r.minion===null));assert.deepEqual(n.players[3].trinketCounters,before.trinketCounters);assert.deepEqual(n.players[3].hand,before.hand);
+});

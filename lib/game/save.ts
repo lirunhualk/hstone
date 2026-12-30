@@ -1,3 +1,4 @@
+import {hasV210Rules,isDeathRewardTrinket,deathRewardTrinketRules} from "./s15-rotation-v210.ts";
 import {hasV204Rules,S15_GREATER_BALLER_ID,greaterBallerThreshold} from "./s15-rotation-v204.ts";
 import {hasV202Rules,S15_NAZJATAR_POSTCARD_ID,nazjatarPostcardThreshold} from "./s15-rotation-v202.ts";
 import {hasV200Rules,S15_LAVA_LAMP_ID,lavaLampThreshold} from "./s15-rotation-v200.ts";
@@ -423,6 +424,15 @@ function repairTrinketSelections(
   for (const player of value.players) {
     if (!isRecord(player)) {
       return false;
+    }
+    if(hasV210Rules(value.contentVersion)&&Array.isArray(player.trinketIds)){
+      for(const id of player.trinketIds){
+        if(typeof id!=="string"||!isTrinketDefinitionId(id))continue;
+        const cardId=getTrinketDefinition(id).cardId;
+        if(!isDeathRewardTrinket(cardId))continue;
+        const counter=isRecord(player.trinketCounters)?player.trinketCounters[id]:undefined;
+        if(typeof counter!=="number"||!Number.isSafeInteger(counter)||counter<0||counter>=deathRewardTrinketRules(cardId,value.contentVersion).threshold)return false;
+      }
     }
     if(hasV204Rules(value.contentVersion)&&Array.isArray(player.trinketIds)){
       for(const id of player.trinketIds){

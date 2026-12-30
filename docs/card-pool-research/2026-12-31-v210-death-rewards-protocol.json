@@ -1,0 +1,24 @@
+{
+  "scope": "Frozen v210 natural rule validation; no formal AI strategy candidate. 20 new, 4 old, actual strata only. No replay; archive verification offline.",
+  "manifestSha256": "f23f8cb8ef3e651d03e24c83e0549c372889b18c3bdc4edd0c01c68d6bdadcce",
+  "baselineCommit": "32eeb77964c1ad909b073fca987bdb02018bb13e",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "a89a5f033e663b2e014d210ffb0978bfcc3304af9745d8aa4ff06d1c14528c22",
+    "lib/game/engine.ts": "1657e38c214c25a3c5edf04a597679b31408122842445710ffb14ce3bd893448",
+    "lib/game/lobby-systems.ts": "82e121b6968f1f7394f1135c6c9f21b7f09f10a424e5f370f79285a836481447",
+    "lib/game/s15-rotation-v209.ts": "081f173da41b52d398bf287071ac729b4f79eb2866c2635e9a6ca6b18d6393b4",
+    "lib/game/s15-rotation-v210.ts": "d15a6e1fe2355a3dcf86501414a83a8856e6edc35e943a2333fe3ce4dc323411",
+    "lib/game/save.ts": "4c6b140660f1bb45ccb594cc802468d40812390b6492e82512b4566b4e7555ff",
+    "scripts/smoke-s15-v210-death-rewards.ts": "91111a8522e2f8476ad7cf33ff1209d5ab7d94bf81315c3734eb6efac6629032",
+    "tests/trinket-combat-effects.test.ts": "6dab7ace801a2741e44886213725129fe7fbe1b318274da4d8e521d24426ee80"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "a62da4a83c89de8919fce1f119e5ec39ca985754fb24cd74b8e4f500868377a7",
+    "lib/game/engine.ts": "686b436432a430065e0f5d3b13c55bbcb89e35495613985292dc55de129f9104",
+    "lib/game/lobby-systems.ts": "9896287e223bdf46615567997d75f0d12c8eae0fd60c490d1eb1a690429e4e5b",
+    "lib/game/s15-rotation-v209.ts": "ec623795f13c5df1a45b31939247410318ade0641d4be1aa6a5102cb94ede350",
+    "lib/game/save.ts": "13be6d23ebd63683b01f93be9a37fbc2985c5ca9cb7d3c9bb8340fa271aa6243",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "bed744796802c1fa391bb6fcf2f93ed85501fe087466f3db7393e4f629315623"
+  }
+}

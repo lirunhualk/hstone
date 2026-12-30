@@ -1,3 +1,4 @@
+import {hasV210Rules,isDeathRewardTrinket,deathRewardTrinketRules,S15_LUCKY_TABBY_ID,S15_STORMCOIL_STICKER_ID} from "./s15-rotation-v210.ts";
 import {hasV209Rules,isPortableFactory,portableFactoryRules} from "./s15-rotation-v209.ts";
 import {hasV208Rules,isBootyBayBrew,bootyBayBrewRules} from "./s15-rotation-v208.ts";
 import {hasV207Rules,S15_TRUSTY_CROWBAR_ID,trustyCrowbarAmount} from "./s15-rotation-v207.ts";
@@ -723,6 +724,15 @@ export type SharkCannonReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
  | {kind:"spend";seat:PlayerId;profile:string;round:number;id:string;category:AiRecruitGoldCategory;amount:number;goldAfterPayment:number;goldSpentThisTurn:number;threshold:number;encodedBefore:number;encodedAfter:number;pulses:SharkCannonPulse[]};
+export type DeathRewardReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
+ | {kind:"death";seat:PlayerId;round:number;id:string;cardId:string;deathInstanceId:string;ghost:boolean;threshold:number;before:number;after:number;triggered:boolean;persistent:boolean}
+ | {kind:"reward";seat:PlayerId;round:number;id:string;cardId:string;ghost:boolean;result:"added"|"handFull"|"noCandidate"|"noOwner";handBefore:number;handAfter:number;ownerTier:number|null;activeTribes:readonly Tribe[];minion:{id:string;definitionId:string;tier:number;tribes:readonly Tribe[];golden:boolean;poolCopies:number;poolBefore:number;poolAfter:number}|null};
+const deathRewardObservers=new WeakMap<GameState,(r:DeathRewardReceipt)=>void>();
+function deathRewardAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isDeathRewardTrinket(cardId))deathRewardObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
+}
 export type PortableFactoryReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:"paid"|"tripPaid"|"orbPaid"|"free"|"souvenirCopy"|"mysteryCube";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
@@ -866,7 +876,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -2295,6 +2305,12 @@ export function getTrinketProgressText(
     Math.floor(player.trinketCounters[definition.id] ?? 0),
   );
   switch (definition.cardId) {
+    case S15_LUCKY_TABBY_ID:
+    case S15_STORMCOIL_STICKER_ID: {
+      if(!hasV210Rules(rosterVersion))return null;
+      const rule=deathRewardTrinketRules(definition.cardId,rosterVersion);
+      return `再有${rule.threshold-progress}个友方随从死亡后，随机获取一张${rule.tribe==="beast"?"野兽":"机械"}牌`;
+    }
     case S15_GREATER_BALLER_ID:
       return hasV204Rules(rosterVersion)?`再使用${greaterBallerThreshold(rosterVersion)-progress}张元素牌后，获取一张寒热骤变`:null;
     case S15_NAZJATAR_POSTCARD_ID:
@@ -4371,6 +4387,7 @@ function grantTrinketDefinitionWithoutCost(
   mamaBearStickerAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   trustyCrowbarAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   bootyBayBrewAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  deathRewardAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   portableFactoryAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
@@ -4431,6 +4448,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   mamaBearStickerAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   trustyCrowbarAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   bootyBayBrewAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  deathRewardAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   portableFactoryAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if(purchased.cardId===S15_GREATER_URN_ID)applyGreaterUrnAura(state,player,copyId,"souvenirCopy");
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
@@ -4468,7 +4486,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4527,6 +4545,7 @@ function replaceTripVouchersWithGreaterTrinket(
   mamaBearStickerAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   trustyCrowbarAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   bootyBayBrewAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
+  deathRewardAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   portableFactoryAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
@@ -4553,7 +4572,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -4650,6 +4669,7 @@ function replaceMysteryCubeWithLesserTrinket(
   mamaBearStickerAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   trustyCrowbarAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   bootyBayBrewAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
+  deathRewardAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   portableFactoryAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   return true;
 }
@@ -4855,6 +4875,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const deathRewardObserver=deathRewardObservers.get(state);
+    if(deathRewardObserver)for(const d of drawn.filter(d=>isDeathRewardTrinket(d.cardId)))deathRewardObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const factoryObserver=portableFactoryObservers.get(state);
     if(factoryObserver)for(const d of drawn.filter(d=>isPortableFactory(d.cardId)))factoryObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const brewObserver=bootyBayBrewObservers.get(state);
@@ -41287,9 +41309,11 @@ function advanceTrinketDeathThreshold(
   counter: string,
   threshold: number,
   eventType: "avenge" | "trigger",
+  persistentOwner?:PlayerState,
 ): boolean {
-  const progress =
-    trinketCombatCounter(context, ownerId, trinket, counter) + 1;
+  const before=persistentOwner?(persistentOwner.trinketCounters[trinket.id]??0):trinketCombatCounter(context,ownerId,trinket,counter);
+  const progress=before+1;
+  if(persistentOwner)persistentOwner.trinketCounters[trinket.id]=progress%threshold;
   if (progress < threshold) {
     setTrinketCombatCounter(
       context,
@@ -41330,6 +41354,15 @@ function advanceTrinketDeathThreshold(
   return true;
 }
 
+function advanceDeathRewardTrinket(context:CombatContext,death:DeadMinion,trinket:TrinketDefinition):boolean{
+ const ownerId=death.ownerId,threshold=deathRewardTrinketRules(trinket.cardId,context.state.contentVersion).threshold;
+ const owner=hasV210Rules(context.state.contentVersion)?persistentCombatOwner(context,ownerId):undefined;
+ const before=owner?(owner.trinketCounters[trinket.id]??0):trinketCombatCounter(context,ownerId,trinket,"deaths");
+ const triggered=advanceTrinketDeathThreshold(context,ownerId,trinket,"deaths",threshold,"trigger",owner);
+ deathRewardObservers.get(context.state)?.({kind:"death",seat:ownerId,round:context.state.round,id:trinket.id,cardId:trinket.cardId,deathInstanceId:death.minion.instanceId,ghost:context.ghostOwnerId===ownerId,threshold,before,after:owner?owner.trinketCounters[trinket.id]:trinketCombatCounter(context,ownerId,trinket,"deaths"),triggered,persistent:!!owner});
+ return triggered;
+}
+
 function gainRandomGeneratedMinionFromTrinket(
   context: CombatContext,
   ownerId: PlayerId,
@@ -41341,7 +41374,11 @@ function gainRandomGeneratedMinionFromTrinket(
   rewardDescription: string,
 ): void {
   const owner = persistentCombatOwner(context, ownerId);
+  const observe=isDeathRewardTrinket(trinket.cardId)?deathRewardObservers.get(context.state):undefined;
+  const handBefore=owner?.hand.length??0;
+  const emit=(result:Extract<DeathRewardReceipt,{kind:"reward"}>["result"],minion:Extract<DeathRewardReceipt,{kind:"reward"}>["minion"]=null)=>observe?.({kind:"reward",seat:ownerId,round:context.state.round,id:trinket.id,cardId:trinket.cardId,ghost:context.ghostOwnerId===ownerId,result,handBefore,handAfter:owner?.hand.length??0,ownerTier:owner?.tavernTier??null,activeTribes:[...context.state.activeTribes],minion});
   if (!owner) {
+    emit("noOwner");
     return;
   }
   if (owner.hand.length >= MAX_HAND_SIZE) {
@@ -41357,6 +41394,7 @@ function gainRandomGeneratedMinionFromTrinket(
         ? `手牌已满，${trinket.name}未能使你获得${rewardDescription}。`
         : `${trinket.name}未能使${owner.name}获得${rewardDescription}。`,
     });
+    emit("handFull");
     return;
   }
 
@@ -41376,11 +41414,13 @@ function gainRandomGeneratedMinionFromTrinket(
       cardGainResult: "noCandidate",
       message: `${trinket.name}没有找到可获取的${rewardDescription}。`,
     });
+    emit("noCandidate");
     return;
   }
 
   const definition =
     candidates[randomIndex(context.state, candidates.length)];
+  const poolBefore=context.state.pool[definition.id]??0;
   const gained = createMinionInstance(context.state, definition.id, 0);
   applyOwnedUndeadArmyBonus(owner, gained);
   applyOwnedBeetleBonus(owner, gained);
@@ -41413,6 +41453,7 @@ function gainRandomGeneratedMinionFromTrinket(
     },
   });
   resolveTriples(context.state, owner, context);
+  if(observe)emit("added",{id:gainedSnapshot.instanceId,definitionId:gainedSnapshot.definitionId,tier:gainedSnapshot.tier,tribes:[...gainedSnapshot.tribes],golden:gainedSnapshot.golden,poolCopies:gainedSnapshot.poolCopies,poolBefore,poolAfter:context.state.pool[definition.id]??0});
 }
 
 function gainRandomTavernSpellFromTrinket(
@@ -41963,14 +42004,7 @@ function advanceCombatDeathTrinkets(
   )) {
     if (
       luckyTabby &&
-      advanceTrinketDeathThreshold(
-        context,
-        ownerId,
-        luckyTabby,
-        "deaths",
-        7,
-        "trigger",
-      )
+      advanceDeathRewardTrinket(context,death,luckyTabby)
     ) {
       gainRandomGeneratedMinionFromTrinket(
         context,
@@ -42009,14 +42043,7 @@ function advanceCombatDeathTrinkets(
   )) {
     if (
       stormcoilSticker &&
-      advanceTrinketDeathThreshold(
-        context,
-        ownerId,
-        stormcoilSticker,
-        "deaths",
-        8,
-        "trigger",
-      )
+      advanceDeathRewardTrinket(context,death,stormcoilSticker)
     ) {
       gainRandomGeneratedMinionFromTrinket(
         context,
@@ -46809,6 +46836,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Actual death windows, persistent progress, legal reward delivery and acquisition receipts. */
+export function advanceHeadlessGameWithDeathRewardDiagnostics(state:GameState,observe:(r:DeathRewardReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:DeathRewardReceipt[]=[];deathRewardObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{deathRewardObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Actual Factory purchase, typed Discover reservation and plain generated-copy receipts and native purchase provenance. */
 export function advanceHeadlessGameWithPortableFactoryDiagnostics(state:GameState,observe:(r:PortableFactoryReceipt)=>void):GameState{
