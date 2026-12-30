@@ -1,0 +1,52 @@
+name: R220 exact v189 Forest Bounty and taunt-order evidence validation
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 14005716ddb84d8e4c5ad5134789d82e6a3f3256
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "14005716ddb84d8e4c5ad5134789d82e6a3f3256"
+          test "$(git rev-parse HEAD^{tree})" = "446b6434fdeaf1d16f12e7003ee685cfdab54fac"
+          test "$(git rev-parse HEAD^)" = "eadc1141851bf674b3558c303d1c25e5518c484f"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build:pages
+      - name: Verify both immutable natural archives without gameplay
+        run: |
+          mkdir -p /tmp/r220-frozen-parent /tmp/r220-frozen-verifier
+          git archive HEAD^ | tar -x -C /tmp/r220-frozen-parent
+          git archive HEAD | tar -x -C /tmp/r220-frozen-verifier
+          ln -s "$PWD/node_modules" /tmp/r220-frozen-parent/node_modules
+          ln -s "$PWD/node_modules" /tmp/r220-frozen-verifier/node_modules
+          D="$PWD/docs/card-pool-research/2026-12-30-v189-forest-bounty"
+          sed 's/version as typeof NEW | typeof OLD),phases=/version),phases=/' scripts/smoke-s15-v189-forest-bounty.ts | cmp - "$D-frozen-script.ts.txt"
+          cp "$D-frozen-script.ts.txt" /tmp/r220-frozen-verifier/scripts/smoke-s15-v189-forest-bounty.ts
+          node --experimental-strip-types /tmp/r220-frozen-verifier/scripts/smoke-s15-v189-forest-bounty.ts --baseline-dir /tmp/r220-frozen-parent --manifest "$D-protocol.json" --archive "$D-raw.jsonl.gz" --report "$D-report.json" --verify
+          node scripts/verify-taunt-attack-order-v188-archive.mjs
+      - name: Install pinned real-browser dependencies and exact card portrait
+        run: |
+          npm install --prefix /tmp/hstone-r220-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+          npm run assets:sync -- --card-id BG31_886
+      - name: Actual Chromium new and old Forest Bounty choice
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r220-browser
+        run: node --experimental-strip-types scripts/verify-v189-forest-bounty-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
