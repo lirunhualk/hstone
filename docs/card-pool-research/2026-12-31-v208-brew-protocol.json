@@ -1,0 +1,23 @@
+{
+  "round": "R240",
+  "parentCommit": "a0817bdef10e3df50c2641c4b0253883507b2145",
+  "manifestSha256": "7b915f61ae9ddff0f100af27a42f0040877886209c7c646bf56d68d6f9e3eb99",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "2ba129d5c771d828d00932f2ea67d3f62d08453fa2bdc05ba526cb3213903bd5",
+    "lib/game/content.ts": "36f0eff1e775533c88d838b174639dfde31c87771b3f70ba3171daac36f7ae7e",
+    "lib/game/lobby-systems.ts": "40717162a6c5939c47d44f532a975447dca67ec4b70a3fa07a61b880ab491488",
+    "lib/game/s15-rotation-v207.ts": "dc5e3958e591d18ecdefb2aa87298cae84b44c2221d52f2d91633bad67279ea3",
+    "lib/game/s15-rotation-v208.ts": "6428460e798d782b2aa1a7601f7a17dd386753f8017999cebc51396108b33a26",
+    "scripts/smoke-s15-v208-brew.ts": "a73d11ed8c6f16792f17b156774d541abb863f791447b3c8cba1cb78bc91e0ff",
+    "tests/brew-v208.test.ts": "ab493c4a3e680ee7e64ff0ff505a747544c0279cd06c8a7fb88d2ef7facc2981",
+    "scripts/ai-seed-ledger.ts": "67250b77c8a29f426470e3d4253bae448e7960fbd50a88fd724f6f5eda300946"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "d357cdfbeadde16db949287a5aa334a8363bf345cd170ac7bfd3ffd1ca581235",
+    "lib/game/content.ts": "52087ac8af32cbea7bb52305e700b1e1074233b81b1b01f13c1167c03b16b641",
+    "lib/game/lobby-systems.ts": "c56022c0142e10250b08529b848e2ae48eafe6427b9e6d195fb3c94bd4e4b4b2",
+    "lib/game/s15-rotation-v207.ts": "a608560b89bc70e65a1fc8eed1e28f3359e095c4dd30fd7c4cd688580483f179",
+    "scripts/ai-seed-ledger.ts": "a4dd069f01912325cce271e284cbebfffb91063a57b002e58c28baae17476fb6"
+  },
+  "rule": "Frozen 24 games independent, 20 new with 4 unconditional and 16 initial Pirate, 4 historical. One positive-spend route and distinct targets; no reselection or AI promotion."
+}
