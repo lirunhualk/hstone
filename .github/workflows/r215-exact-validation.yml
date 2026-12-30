@@ -1,0 +1,60 @@
+name: R222 exact v191 Mrrglton retirement and Forest Bounty audit
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 7f72f49b665e1919f1d9ff8831ff51a169f22d2d
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "7f72f49b665e1919f1d9ff8831ff51a169f22d2d"
+          test "$(git rev-parse HEAD^{tree})" = "05cff8264097a5de10f20006fc630a7f0fb7615a"
+          test "$(git rev-parse HEAD^)" = "537a2af76bc489dfafc239ae6b4ea44bca7d4a75"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build:pages
+      - name: Verify both immutable native archives without gameplay
+        run: |
+          mkdir -p /tmp/r222-frozen-parent /tmp/r222-frozen-observer
+          git archive HEAD^ | tar -x -C /tmp/r222-frozen-parent
+          git archive HEAD^ | tar -x -C /tmp/r222-frozen-observer
+          ln -s "$PWD/node_modules" /tmp/r222-frozen-parent/node_modules
+          ln -s "$PWD/node_modules" /tmp/r222-frozen-observer/node_modules
+          D="$PWD/docs/ai-late-game-research/2026-12-30-v190-forest-bounty-native-choice-v1"
+          (cd /tmp/r222-frozen-observer && gzip -dc "$D-frozen-engine.patch.gz" | git apply)
+          cp "$D-frozen-script.ts.txt" /tmp/r222-frozen-observer/scripts/diagnose-ai-forest-bounty-choice-v1.ts
+          node --experimental-strip-types /tmp/r222-frozen-observer/scripts/diagnose-ai-forest-bounty-choice-v1.ts --baseline-dir /tmp/r222-frozen-parent --manifest "$D-protocol.json" --archive "$D-raw.jsonl.gz" --report "$D-report.json" --verify
+          node --input-type=module - <<'JS'
+          import ts from 'typescript';import fs from 'node:fs';import assert from 'node:assert/strict';
+          const original=fs.readFileSync('/tmp/r222-frozen-observer/lib/game/engine.ts','utf8');
+          const corrected=original.replace('seat:PlayerId;round:number;tier:TavernTier;profile:string;spellId:string;baselineTarget:string|null;', 'seat:PlayerId;round:number;tier:MinionTier;profile:string;spellId:string;baselineTarget:string|null;');
+          assert.notEqual(original,corrected);const js=s=>ts.transpileModule(s,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}}).outputText;
+          assert.equal(js(original),js(corrected));console.log('TavernTier to MinionTier annotation erases to identical JS');
+          JS
+          node --experimental-strip-types scripts/verify-v191-mrrglton-retirement-archive.mjs
+      - name: Install pinned real-browser dependencies and family card portraits
+        run: |
+          npm install --prefix /tmp/hstone-r222-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+          npm run assets:sync -- --card-id BG35_140
+          npm run assets:sync -- --card-id BG35_141
+      - name: Actual Chromium new generated parents and old owned stock
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r222-browser
+        run: node --experimental-strip-types scripts/verify-v191-mrrglton-retirement-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
