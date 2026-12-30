@@ -1,3 +1,4 @@
+import {hasV204Rules,S15_WATER_WHEEL_ID,S15_GREATER_BALLER_ID,waterWheelCost,greaterBallerThreshold} from "./s15-rotation-v204.ts";
 import {hasV203Rules,isNomiSticker,nomiStickerCost,nomiStickerBuff} from "./s15-rotation-v203.ts";
 import {hasV202Rules,S15_NAZJATAR_POSTCARD_ID,nazjatarPostcardCost} from "./s15-rotation-v202.ts";
 import {hasV201Rules,S15_GREATER_URN_ID} from "./s15-rotation-v201.ts";
@@ -709,6 +710,8 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV204Rules(rosterVersion)&&definition.cardId===S15_WATER_WHEEL_ID)return {...definition,cost:waterWheelCost(rosterVersion),description:"在你使用一张元素牌后，随机获取一张酒馆法术牌。（每回合两次。）"};
+  if(hasV204Rules(rosterVersion)&&definition.cardId===S15_GREATER_BALLER_ID)return {...definition,description:`获取一张寒热骤变。在你使用${greaterBallerThreshold(rosterVersion)}张元素牌后，重复此效果。`};
   if(hasV203Rules(rosterVersion)&&isNomiSticker(definition.cardId)){
     const buff=nomiStickerBuff(definition.cardId,rosterVersion);
     return {...definition,cost:nomiStickerCost(definition.cardId,rosterVersion),description:`在你使用一张元素牌后，使酒馆中的元素在本局对战中获得+${buff.attack}/+${buff.health}。`};
