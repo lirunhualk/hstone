@@ -1,0 +1,62 @@
+{
+  "identity": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v186",
+    "poolHash": "09754e9b3e1b94a3aa03240b48e889600ffce77c8c04cd001aa3ceff1df03bc8",
+    "initialHealth": 40
+  },
+  "manifestSha256": "71894ee8e973aae2f4fa7308b29afbc773aa8b65c12f03452f0de186856233e6",
+  "rawSha256": "9f6c3a679cc8eeb0dbe327d3826bdc7621dbc17a57df281b5a342e42bbb42319",
+  "summary": {
+    "games": 24,
+    "dragonGames": 20,
+    "phases": 852,
+    "parity": 852,
+    "saveChecks": 852,
+    "coreWindows": 58,
+    "coreOfferEpisodes": 54,
+    "coreOfferGames": 17,
+    "coreOfferBought": 4,
+    "coreOfferRetained": 4,
+    "coreBoardTurns": 12,
+    "coreBoardGames": 4,
+    "watcherProfiles": [
+      "balanced",
+      "economy",
+      "powerLevel",
+      "triple"
+    ],
+    "corePurchases": 4,
+    "corePlays": 4,
+    "coreSales": 3,
+    "watcherPulses": 0,
+    "directPulses": 0,
+    "unattributedPulses": 0,
+    "goldenPulses": 0,
+    "pulseGames": 0,
+    "directGames": 0,
+    "pulseProfiles": [],
+    "targets": 0,
+    "exactTargets": 0,
+    "printedStats": 0,
+    "actualStats": 0,
+    "battlecryOfferEpisodes": 31,
+    "legalBattlecryEpisodes": 25,
+    "legalProfiles": {
+      "economy": 1,
+      "balanced": 5,
+      "powerLevel": 2,
+      "triple": 17
+    },
+    "legalBought": 1,
+    "legalBoughtPlays": 1,
+    "legalBoughtDirectPulse": 0,
+    "legalBoughtRetained": 0,
+    "strictExamples": [],
+    "strictGames": 0,
+    "strictProfiles": [],
+    "exposureEntryGate": false,
+    "promotion": false
+  }
+}

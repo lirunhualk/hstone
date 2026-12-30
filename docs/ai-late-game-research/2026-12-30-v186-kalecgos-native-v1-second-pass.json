@@ -1,0 +1,428 @@
+{
+  "rawSha256": "9f6c3a679cc8eeb0dbe327d3826bdc7621dbc17a57df281b5a342e42bbb42319",
+  "games": 24,
+  "coreOfferEpisodes": 54,
+  "legalGoldEpisodes": 46,
+  "legalGoldGames": 15,
+  "legalGoldProfiles": {
+    "tempo": 7,
+    "economy": 4,
+    "balanced": 6,
+    "triple": 14,
+    "powerLevel": 6,
+    "deathrattle": 5,
+    "magnetic": 4
+  },
+  "legalGoldBought": 4,
+  "legalGoldRankFinite": 7,
+  "dragon3LegalEpisodes": 5,
+  "dragon3LegalGames": 3,
+  "dragon3LegalProfiles": {
+    "economy": 1,
+    "tempo": 1,
+    "powerLevel": 1,
+    "deathrattle": 1,
+    "triple": 1
+  },
+  "dragon3LegalBought": 0,
+  "dragon3LegalRankFinite": 0,
+  "dragon3Examples": [
+    {
+      "seed": 103551190,
+      "seat": "player-6",
+      "profile": "economy",
+      "round": 12,
+      "id": "minion-1166",
+      "bought": false,
+      "legal": true,
+      "legalRankFinite": false,
+      "dragon3": [
+        {
+          "dragons": 6,
+          "gold": 10,
+          "cost": 3,
+          "rank": null,
+          "nativeReplacement": {
+            "soldId": "minion-763",
+            "gain": -9.559999999999995,
+            "growthLoss": 0,
+            "refund": 1,
+            "statsDelta": -12
+          }
+        },
+        {
+          "dragons": 6,
+          "gold": 5,
+          "cost": 3,
+          "rank": null,
+          "nativeReplacement": {
+            "soldId": "minion-763",
+            "gain": -9.559999999999995,
+            "growthLoss": 0,
+            "refund": 1,
+            "statsDelta": -12
+          }
+        }
+      ]
+    },
+    {
+      "seed": 103551275,
+      "seat": "player-3",
+      "profile": "tempo",
+      "round": 11,
+      "id": "minion-833",
+      "bought": false,
+      "legal": true,
+      "legalRankFinite": false,
+      "dragon3": [
+        {
+          "dragons": 3,
+          "gold": 4,
+          "cost": 3,
+          "rank": null,
+          "nativeReplacement": {
+            "soldId": "minion-75",
+            "gain": -9.659999999999997,
+            "growthLoss": 0,
+            "refund": 1,
+            "statsDelta": -12
+          }
+        },
+        {
+          "dragons": 3,
+          "gold": 3,
+          "cost": 3,
+          "rank": null,
+          "nativeReplacement": {
+            "soldId": "minion-75",
+            "gain": -9.659999999999997,
+            "growthLoss": 0,
+            "refund": 1,
+            "statsDelta": -12
+          }
+        }
+      ]
+    },
+    {
+      "seed": 103551169,
+      "seat": "player-5",
+      "profile": "powerLevel",
+      "round": 11,
+      "id": "minion-921",
+      "bought": false,
+      "legal": true,
+      "legalRankFinite": false,
+      "dragon3": [
+        {
+          "dragons": 6,
+          "gold": 8,
+          "cost": 3,
+          "rank": null,
+          "nativeReplacement": {
+            "soldId": "minion-402",
+            "gain": -13.899999999999999,
+            "growthLoss": 0,
+            "refund": 1,
+            "statsDelta": -19
+          }
+        },
+        {
+          "dragons": 6,
+          "gold": 6,
+          "cost": 3,
+          "rank": null,
+          "nativeReplacement": {
+            "soldId": "minion-736",
+            "gain": -20.4,
+            "growthLoss": 2.4,
+            "refund": 1,
+            "statsDelta": -18
+          }
+        }
+      ]
+    },
+    {
+      "seed": 103551169,
+      "seat": "player-7",
+      "profile": "deathrattle",
+      "round": 16,
+      "id": "minion-1761",
+      "bought": false,
+      "legal": true,
+      "legalRankFinite": false,
+      "dragon3": [
+        {
+          "dragons": 3,
+          "gold": 6,
+          "cost": 3,
+          "rank": null,
+          "nativeReplacement": {
+            "soldId": "minion-1714",
+            "gain": -9.2,
+            "growthLoss": 0,
+            "refund": 1,
+            "statsDelta": 4
+          }
+        },
+        {
+          "dragons": 3,
+          "gold": 3,
+          "cost": 3,
+          "rank": null,
+          "nativeReplacement": {
+            "soldId": "minion-1714",
+            "gain": -9.2,
+            "growthLoss": 0,
+            "refund": 1,
+            "statsDelta": 4
+          }
+        }
+      ]
+    },
+    {
+      "seed": 103551169,
+      "seat": "player-4",
+      "profile": "triple",
+      "round": 16,
+      "id": "minion-1772",
+      "bought": false,
+      "legal": true,
+      "legalRankFinite": false,
+      "dragon3": [
+        {
+          "dragons": 4,
+          "gold": 12,
+          "cost": 3,
+          "rank": null,
+          "nativeReplacement": {
+            "soldId": "minion-615",
+            "gain": -58.95000000000001,
+            "growthLoss": 0,
+            "refund": 1,
+            "statsDelta": -69
+          }
+        }
+      ]
+    }
+  ],
+  "coreLifetimes": [
+    {
+      "seed": 103550141,
+      "seat": "player-6",
+      "profile": "economy",
+      "id": "minion-831",
+      "turns": [
+        {
+          "round": 11,
+          "beforeBoard": false,
+          "afterEndBoard": true,
+          "buys": [
+            {
+              "kind": "minion",
+              "definitionId": "s15-BGS_041",
+              "instanceId": "minion-831",
+              "currency": "gold",
+              "cost": 3
+            }
+          ],
+          "sales": [],
+          "watcherPulses": 0
+        },
+        {
+          "round": 12,
+          "beforeBoard": true,
+          "afterEndBoard": true,
+          "buys": [],
+          "sales": [],
+          "watcherPulses": 0
+        },
+        {
+          "round": 13,
+          "beforeBoard": true,
+          "afterEndBoard": false,
+          "buys": [],
+          "sales": [
+            {
+              "definitionId": "s15-BGS_041",
+              "instanceId": "minion-831",
+              "stats": 128,
+              "recurring": false,
+              "refund": 1
+            }
+          ],
+          "watcherPulses": 0
+        }
+      ]
+    },
+    {
+      "seed": 103551314,
+      "seat": "player-1",
+      "profile": "balanced",
+      "id": "minion-1255",
+      "turns": [
+        {
+          "round": 12,
+          "beforeBoard": false,
+          "afterEndBoard": true,
+          "buys": [
+            {
+              "kind": "minion",
+              "definitionId": "s15-BGS_041",
+              "instanceId": "minion-1255",
+              "currency": "gold",
+              "cost": 1
+            }
+          ],
+          "sales": [],
+          "watcherPulses": 0
+        },
+        {
+          "round": 13,
+          "beforeBoard": true,
+          "afterEndBoard": false,
+          "buys": [],
+          "sales": [
+            {
+              "definitionId": "s15-BGS_041",
+              "instanceId": "minion-1255",
+              "stats": 64,
+              "recurring": false,
+              "refund": 0
+            }
+          ],
+          "watcherPulses": 0
+        }
+      ]
+    },
+    {
+      "seed": 103551502,
+      "seat": "player-5",
+      "profile": "powerLevel",
+      "id": "minion-918",
+      "turns": [
+        {
+          "round": 10,
+          "beforeBoard": false,
+          "afterEndBoard": true,
+          "buys": [
+            {
+              "kind": "minion",
+              "definitionId": "s15-BGS_041",
+              "instanceId": "minion-918",
+              "currency": "gold",
+              "cost": 3
+            }
+          ],
+          "sales": [],
+          "watcherPulses": 0
+        },
+        {
+          "round": 11,
+          "beforeBoard": true,
+          "afterEndBoard": false,
+          "buys": [],
+          "sales": [
+            {
+              "definitionId": "s15-BGS_041",
+              "instanceId": "minion-918",
+              "stats": 20,
+              "recurring": false,
+              "refund": 1
+            }
+          ],
+          "watcherPulses": 0
+        }
+      ]
+    },
+    {
+      "seed": 103551129,
+      "seat": "player-4",
+      "profile": "triple",
+      "id": "minion-1225",
+      "turns": [
+        {
+          "round": 13,
+          "beforeBoard": false,
+          "afterEndBoard": true,
+          "buys": [
+            {
+              "kind": "minion",
+              "definitionId": "s15-BGS_041",
+              "instanceId": "minion-1225",
+              "currency": "gold",
+              "cost": 1
+            }
+          ],
+          "sales": [],
+          "watcherPulses": 0
+        },
+        {
+          "round": 14,
+          "beforeBoard": true,
+          "afterEndBoard": true,
+          "buys": [],
+          "sales": [],
+          "watcherPulses": 0
+        },
+        {
+          "round": 15,
+          "beforeBoard": true,
+          "afterEndBoard": true,
+          "buys": [],
+          "sales": [],
+          "watcherPulses": 0
+        },
+        {
+          "round": 16,
+          "beforeBoard": true,
+          "afterEndBoard": true,
+          "buys": [],
+          "sales": [],
+          "watcherPulses": 0
+        },
+        {
+          "round": 17,
+          "beforeBoard": true,
+          "afterEndBoard": true,
+          "buys": [],
+          "sales": [],
+          "watcherPulses": 0
+        }
+      ]
+    }
+  ],
+  "boughtBattlecryAfterWatcherAbsentWithNativeSale": [
+    {
+      "seed": 103551314,
+      "seat": "player-1",
+      "profile": "balanced",
+      "round": 13,
+      "actualSaleReceipts": [
+        {
+          "definitionId": "s15-BGS_041",
+          "instanceId": "minion-1255",
+          "stats": 64,
+          "recurring": false,
+          "refund": 0
+        }
+      ],
+      "actualPhysicalBattlecryPurchase": {
+        "kind": "minion",
+        "definitionId": "BG34_633",
+        "instanceId": "minion-1281",
+        "currency": "gold",
+        "cost": 1
+      },
+      "actualPlay": {
+        "id": "minion-1281",
+        "definitionId": "BG34_633",
+        "golden": false,
+        "triggerCount": 1,
+        "boardWatcherIds": []
+      },
+      "samePhysicalDirectPulses": []
+    }
+  ],
+  "causalImprovementClaim": false,
+  "promotion": false
+}

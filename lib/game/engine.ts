@@ -9012,6 +9012,7 @@ export interface AiDreamAcquisitionState {
 }
 type AiRecruitFlowTracker = {
   shopDecisionWindows?:AiShopDecisionWindow[];
+  kalecgos?:{windows:AiKalecgosWindow[];plays:AiKalecgosPlay[];pulses:AiKalecgosPulse[]};
   squirkyShopWindows?:AiSquirkyShopWindow[];
   squirkyCasts?:AiSquirkyCastReceipt[];
   healthWindows?:AiHealthResourceWindow[];
@@ -16331,10 +16332,16 @@ function playMinion(
   // Only the effect's repetitions are capped: one sacrificed Undead, no free extra Discover.
   const triggerCount = definition.id===S15_MAW_CASTER_ID?Math.min(1,printedTriggerCount):printedTriggerCount;
   recordBattlecriesTriggered(player, triggerCount);
+  const flowTracker=aiRecruitFlowTrackers.get(state);
+  const kalecgos=flowTracker?.player===player?flowTracker.kalecgos:undefined;
+  if(kalecgos&&(triggerCount>0||isKalecgosWatcher(minion))){
+    kalecgos.plays.push({id:minion.instanceId,definitionId:minion.definitionId,golden:minion.golden,
+      triggerCount,boardWatcherIds:player.board.filter(isKalecgosWatcher).map(c=>c.instanceId)});
+  }
   for (let count = 0; count < triggerCount; count += 1) {
     applyRecruitEffects(state, player, minion, battlecry);
     if (battlecry && battlecry.length > 0) {
-      observeRecruitBattlecryTriggered(player);
+      observeRecruitBattlecryTriggered(player,minion.instanceId);
     }
   }
   const taughtSpellInteractionStarted =
@@ -16356,7 +16363,7 @@ function playMinion(
     definition.interactiveBattlecry === undefined
   ) {
     for (let trigger = 0; trigger < triggerCount; trigger += 1) {
-      observeRecruitBattlecryTriggered(player);
+      observeRecruitBattlecryTriggered(player,minion.instanceId);
     }
   }
   if (state.pendingInteraction === null) {
@@ -17138,6 +17145,7 @@ function observeRecruitFriendlyAttackGain(
 
 function observeRecruitBattlecryTriggered(
   player: PlayerState,
+  playedSourceId?:string,
 ): void {
   const watchers = [...player.board];
   for (const watcher of watchers) {
@@ -17158,16 +17166,13 @@ function observeRecruitBattlecryTriggered(
       }
       const scale =
         component.golden && trigger.goldenMode === "doubleStats" ? 2 : 1;
-      buffMinions(
-        player.board.filter(
-          (target) =>
-            target.health > 0 && minionHasTribe(target, trigger.tribe),
-        ),
-        trigger.attack * scale,
-        trigger.health * scale,
-        player.board,
-        player,
-      );
+      const targets=player.board.filter(target=>target.health>0&&minionHasTribe(target,trigger.tribe));
+      const observed=KALECGOS_WATCHER_IDS.has(component.definitionId)?kalecgosPulseObservers.get(player):undefined;
+      const before=observed?targets.map(c=>({id:c.instanceId,definitionId:c.definitionId,attack:c.attack,health:c.health})):undefined;
+      buffMinions(targets,trigger.attack*scale,trigger.health*scale,player.board,player);
+      if(observed&&before)observed.push({watcherId:watcher.instanceId,componentId:component.definitionId,
+        golden:component.golden,playedSourceId:playedSourceId??null,attackPerTarget:trigger.attack*scale,healthPerTarget:trigger.health*scale,
+        targets:before.map((v,i)=>({...v,afterAttack:targets[i].attack,afterHealth:targets[i].health,stillOnBoard:player.board.includes(targets[i])}))});
     }
   }
 }
@@ -29356,6 +29361,68 @@ export interface AiShopDecisionWindow{
   protectedShopId:string|null;purchasesBefore:number;salesBefore:number;refreshesBefore:number;
   offers:AiShopDecisionOffer[];spells:AiShopDecisionSpell[];
 }
+/** Native Kalecgos diagnostic. The optional observer receives only actual
+ * physical shop decisions and real direct Recruit battlecry receipts.
+ * All hypothetical numbers are printed one-trigger projections, never policy.
+ * Non-direct (Trinket, triggered, interactive) battlecries may have null source. */
+const KALECGOS_WATCHER_IDS=new Set(["s15-BGS_041","BGS_041"]);
+function isKalecgosWatcher(card:MinionInstance):boolean{
+  return card.health>0&&minionEffectSources(card).some(c=>KALECGOS_WATCHER_IDS.has(c.definitionId));
+}
+const kalecgosPulseObservers=new WeakMap<PlayerState,AiKalecgosPulse[]>();
+const KALECGOS_SIMPLE_BATTLECRY_KINDS=new Set(["buff","gainBloodGems","gainTavernSpell","discountNextTavernSpell",
+  "improveUndeadArmy","improveBloodGems","gainGeneratedSpell","queueDemonFodder","buffOtherFriendlyTribeByFamilyPlayed",
+  "gainMissingHealth","buffTavernType","installTavernRefreshBuff","buffTavernTier","buffPerDistinctBonusKeyword","buffTavern"]);
+export interface AiKalecgosPulse{
+  watcherId:string;componentId:string;golden:boolean;playedSourceId:string|null;
+  attackPerTarget:number;healthPerTarget:number;
+  targets:Array<{id:string;definitionId:string;attack:number;health:number;afterAttack:number;afterHealth:number;stillOnBoard:boolean}>;
+}
+export interface AiKalecgosPlay{
+  id:string;definitionId:string;golden:boolean;triggerCount:number;boardWatcherIds:string[];
+}
+export interface AiKalecgosWindow extends AiShopDecisionWindow{
+  watcherIds:string[];heldWatchers:string[];dragonIds:string[];coreOffers:string[];
+  board:Array<{id:string;definitionId:string;golden:boolean;dragon:boolean;stats:number}>;
+  battlecries:Array<{id:string;definitionId:string;interactive:boolean;simple:boolean;printedEffectKinds:string[];
+    replacementAlternatives:Array<{soldId:string;gain:number;growthLoss:number;statsDelta:number;refund:number;
+      retainedWatcherIds:string[];retainedDragonIds:string[];oneTriggerPrintedStats:number}>;
+    openSlotOneTriggerPrintedStats:number}>;
+}
+function observeKalecgosWindow(state:GameState,player:PlayerState,window:AiShopDecisionWindow):AiKalecgosWindow{
+  const watcherIds=player.board.filter(isKalecgosWatcher).map(c=>c.instanceId);
+  const printed=(board:readonly BoardMinionInstance[])=>{
+    const targets=board.filter(c=>c.health>0&&minionHasTribe(c,"dragon")).length;
+    return board.filter(isKalecgosWatcher).reduce((n,c)=>n+minionEffectSources(c).reduce((v,component)=>{
+      if(!KALECGOS_WATCHER_IDS.has(component.definitionId))return v;
+      const trigger=getMinionDefinition(component.definitionId).afterBattlecryTriggered;
+      return v+(trigger?(trigger.attack+trigger.health)*targets*(component.golden&&trigger.goldenMode==="doubleStats"?2:1):0);
+    },0),0);
+  };
+  const battlecries=player.shop.flatMap((offer,index)=>{
+    if(!minionHasPrintedBattlecry(offer)&&!getMinionDefinition(offer.definitionId).battlecryCastsTaughtTavernSpell)return [];
+    const observed=window.offers[index],def=getMinionDefinition(offer.definitionId);
+    const kinds=(def.battlecry??[]).map(e=>e.kind);
+    const interactive=Boolean(def.interactiveBattlecry||def.battlecryCastsTaughtTavernSpell);
+    const simple=!interactive&&kinds.length>0&&kinds.every(k=>KALECGOS_SIMPLE_BATTLECRY_KINDS.has(k));
+    const replacementAlternatives=observed.canBuy&&!observed.excluded&&observed.safeToPlay===true&&observed.copies<2&&!observed.magnetic
+      ?aiReplacementOptions(player,offer).map(option=>{
+        const sold=player.board[option.boardIndex],board=[...player.board.filter((_,i)=>i!==option.boardIndex),offer];
+        return {soldId:sold.instanceId,gain:option.gain,growthLoss:option.growthLoss,
+          statsDelta:(observed.acquiredStats??flowStats(offer))-flowStats(sold),refund:getMinionSellValue(state,player.id,sold),
+          retainedWatcherIds:board.filter(isKalecgosWatcher).map(c=>c.instanceId),
+          retainedDragonIds:board.filter(c=>c.health>0&&minionHasTribe(c,"dragon")).map(c=>c.instanceId),
+          oneTriggerPrintedStats:printed(board)};
+      }):[];
+    return [{id:offer.instanceId,definitionId:offer.definitionId,interactive,simple,printedEffectKinds:kinds,replacementAlternatives,
+      openSlotOneTriggerPrintedStats:player.board.length<MAX_BOARD_SIZE?printed([...player.board,offer]):0}];
+  });
+  return {...window,watcherIds,heldWatchers:player.hand.filter(c=>c.kind==="minion"&&isKalecgosWatcher(c)).map(c=>c.instanceId),
+    dragonIds:player.board.filter(c=>c.health>0&&minionHasTribe(c,"dragon")).map(c=>c.instanceId),
+    coreOffers:player.shop.filter(isKalecgosWatcher).map(c=>c.instanceId),
+    board:player.board.map(c=>({id:c.instanceId,definitionId:c.definitionId,golden:c.golden,dragon:minionHasTribe(c,"dragon"),stats:flowStats(c)})),
+    battlecries};
+}
 /** Narrow native decision window: only core offers or existing core boards.
  * No unowned/hidden pool rolls or counterfactual purchases are executed. */
 function observeNeutralDraftDecision(state:GameState,player:PlayerState,actions:number,refreshes:number,
@@ -29429,7 +29496,9 @@ function observeNeutralDraftDecision(state:GameState,player:PlayerState,actions:
 function observeAiShopDecisionWindow(state:GameState,player:PlayerState,actions:number,refreshes:number,
   bestMinionId:string|null,bestSpellId:string|null,plannedActivationId:string|null,protectedShopId:string|null):void{
   const tracker=aiRecruitFlowTrackers.get(state);
-  if(tracker?.player!==player||!tracker.shopDecisionWindows||state.round<6||player.id==="player-0")return;
+  if(tracker?.player!==player||(!tracker.shopDecisionWindows&&!tracker.kalecgos)||state.round<6||player.id==="player-0")return;
+  const kalecgosRelevant=Boolean(tracker.kalecgos&&(player.board.some(isKalecgosWatcher)||player.shop.some(isKalecgosWatcher)||player.hand.some(c=>c.kind==="minion"&&isKalecgosWatcher(c))));
+  if(!tracker.shopDecisionWindows&&!kalecgosRelevant)return;
   const profile=getAiStrategyProfile(player.id),margin=profile.replacementMargin;
   const finite=(value:number):number|null=>Number.isFinite(value)?value:null;
   const offers=player.shop.map((offer,index):AiShopDecisionOffer=>{
@@ -29469,10 +29538,12 @@ function observeAiShopDecisionWindow(state:GameState,player:PlayerState,actions:
     return {id:spell.instanceId,definitionId:spell.definitionId,currency:quote?.currency??null,cost:quote?.cost??null,
       affordable:quote?.affordable===true,canBuy,score:canBuy?finite(tavernSpellShopAiScore(state,player,spell)):null};
   });
-  tracker.shopDecisionWindows.push({actions,refreshes,gold:player.gold,health:player.health,armor:player.armor,tier:player.tavernTier,
+  const window:AiShopDecisionWindow={actions,refreshes,gold:player.gold,health:player.health,armor:player.armor,tier:player.tavernTier,
     handSize:player.hand.length,boardSize:player.board.length,boardStats:player.board.reduce((n,c)=>n+flowStats(c),0),
     targetBoardSize:aiTargetBoardSize(state.round),replacementMargin:margin,bestMinionId,bestSpellId,plannedActivationId,protectedShopId,
-    purchasesBefore:tracker.freshPurchases.length,salesBefore:tracker.sales.length,refreshesBefore:tracker.refreshes.length,offers,spells});
+    purchasesBefore:tracker.freshPurchases.length,salesBefore:tracker.sales.length,refreshesBefore:tracker.refreshes.length,offers,spells};
+  tracker.shopDecisionWindows?.push(window);
+  if(kalecgosRelevant)tracker.kalecgos!.windows.push(observeKalecgosWindow(state,player,window));
 }
 
 /** Research-only R9+ full-board final-budget tradeoff. The native shop
@@ -46697,6 +46768,38 @@ export function advanceHeadlessGameWithShopFunnelDiagnostics(state:GameState,obs
   else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
+}
+
+export interface AiKalecgosRow{
+  seat:PlayerId;profile:ReturnType<typeof getAiStrategyProfile>["id"];round:number;
+  before:AiRecruitFlowSnapshot;afterActions:AiRecruitFlowSnapshot;afterEndTurn:AiRecruitFlowSnapshot;
+  windows:AiKalecgosWindow[];plays:AiKalecgosPlay[];pulses:AiKalecgosPulse[];
+  purchases:RecruitCardPurchase[];sales:AiRecruitFlowTracker["sales"];refreshes:AiRecruitFlowTracker["refreshes"];
+  stop:AiRecruitStopDiagnostic;afterEndHandIds:string[];afterEndShopIds:string[];frozen:boolean;
+}
+/** Actual R6+ engine opportunities and settled direct native battlecries,
+ * independent of broad historical shop-funnel observations. */
+export function advanceHeadlessGameWithKalecgosDiagnostics(state:GameState,observe:(row:AiKalecgosRow)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state);
+  if(next.phase==="recruit")endTurn(next,(current,player)=>{
+    if(player.id==="player-0"||current.round<6){runAiRecruit(current,player);finishPlayerRecruit(current,player);return;}
+    const details={windows:[] as AiKalecgosWindow[],plays:[] as AiKalecgosPlay[],pulses:[] as AiKalecgosPulse[]};
+    const tracker:AiRecruitFlowTracker={player,gold:{minion:0,spell:0,refresh:0,upgrade:0,trinket:0},freshPurchases:[],sales:[],refreshes:[],kalecgos:details};
+    const before=flowSnapshot(player);let stop:AiRecruitStopDiagnostic|undefined;
+    aiRecruitFlowTrackers.set(current,tracker);kalecgosPulseObservers.set(player,details.pulses);
+    try{
+      runAiRecruit(current,player,row=>{stop=row;});
+      if(!stop)throw Error("missing native Kalecgos shop stop");
+      const afterActions=flowSnapshot(player);finishPlayerRecruit(current,player);
+      if(details.windows.length||details.pulses.length||before.board.some(c=>KALECGOS_WATCHER_IDS.has(c.definitionId))||
+        tracker.freshPurchases.some(c=>KALECGOS_WATCHER_IDS.has(c.definitionId))||details.plays.some(c=>KALECGOS_WATCHER_IDS.has(c.definitionId)))
+        observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:current.round,before,afterActions,afterEndTurn:flowSnapshot(player),
+          ...details,purchases:tracker.freshPurchases.map(c=>({...c})),sales:tracker.sales.map(c=>({...c})),refreshes:tracker.refreshes.map(c=>({...c})),
+          stop,afterEndHandIds:player.hand.map(c=>c.instanceId),afterEndShopIds:[...player.shop,...tavernSpellShopOffers(player)].map(c=>c.instanceId),frozen:player.frozen});
+    }finally{aiRecruitFlowTrackers.delete(current);kalecgosPulseObservers.delete(player);}
+  });
+  else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");return next;
 }
 
 /** Actual R6+ neutral drafting/settlement (default). Explicit on-ramp audit

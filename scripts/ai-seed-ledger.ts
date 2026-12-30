@@ -3565,6 +3565,13 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103542000,
       retirementReason: "predeclared-independent-five-confirmed-ordinary-demon-retirees-new-legacy",
     }),
+    Object.freeze({
+      id: "frostlamp-v186-103550001-kalecgos-native",
+      disposition: "consumed",
+      startSeed: 103550001,
+      endSeed: 103552000,
+      retirementReason: "predeclared-native-kalecgos-core-offers-retention-direct-battlecry-diagnostics-no-policy-promotion",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

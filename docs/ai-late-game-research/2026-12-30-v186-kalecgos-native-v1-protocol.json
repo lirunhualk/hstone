@@ -1,0 +1,27 @@
+{
+  "parent": "f6f63102e42f743979226c59fac8d4d1dd89a43d",
+  "poolHash": "09754e9b3e1b94a3aa03240b48e889600ffce77c8c04cd001aa3ceff1df03bc8",
+  "manifestSha256": "71894ee8e973aae2f4fa7308b29afbc773aa8b65c12f03452f0de186856233e6",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "8149f117a14cda71332b928095c86d67679a4540990352b97922651fe17772f9",
+    "lib/game/ai-composition.ts": "a443cec15e30216c0789c41b0b69119679fd3461504d3a239a1fd3ed55bfc304",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/content.ts": "8063ccab35b53a5cbb094349ff9e0ff3b21d1eb43b5685e46462b86a2d0a3176",
+    "lib/game/save.ts": "7ae3edd997f3ae1c97478769b5d77bd521fd7b3822d2c432d34fad08a01336c0",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "3abf14d50adf9097efddb86445e62d3929a9a92d95d3746be8fdb9c1d7a8ca5e",
+    "scripts/diagnose-ai-kalecgos-v1.ts": "a50ad9108ae1cb883b78d7e4b110949e0976906c8874cac30c0bf8c0ec041901",
+    "tests/ai-kalecgos-observation.test.ts": "affa47e483a591de6f67c8b8e59970450c0878d09d2f21c8f65d9e4601ec2acf"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "ccb45f1bd3966f57c275b96373194ad496a9534adb704ad0c0b1732870e9c952",
+    "lib/game/ai-composition.ts": "a443cec15e30216c0789c41b0b69119679fd3461504d3a239a1fd3ed55bfc304",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/content.ts": "8063ccab35b53a5cbb094349ff9e0ff3b21d1eb43b5685e46462b86a2d0a3176",
+    "lib/game/save.ts": "7ae3edd997f3ae1c97478769b5d77bd521fd7b3822d2c432d34fad08a01336c0",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-seed-ledger.ts": "3abf14d50adf9097efddb86445e62d3929a9a92d95d3746be8fdb9c1d7a8ca5e"
+  },
+  "purpose": "Native 24 actual games (8 unconditional, 16 initial Dragon lobbies), formal AI v6 unchanged; exact observed/unobserved/frozen-parent native phase trajectory, no lookahead, no policy, no candidate win result.",
+  "strictEntry": "R9+ tavern4+ live health+armor>=15, full board, existing Kalecgos watcher(s), >=3 live Dragons, current hand <=7, ordinary non-golden physically available legal gold price1..3 Battlecry, no pair/magnetic/protected/raw play damage or interactive/complex battlecry, no native minion/spell/activation choice, actual subsequent paid refresh or genuine final stop with current quote still present and affordable, no purchase/sale in interval, actual never bought same print+entity that round. Proposed replacement retains every watcher, no golden source, native growth loss<=1e-6, one printed trigger>=18 stat points, positive direct stat net, native gain below margin but gain+profile statWeight*one printed trigger>=margin. No counterfactual action execution. No claimed causal gain or outcome. Entry only >=12 independent strict games and 7 real profiles; otherwise reject entry. Even entry requires separately preregistered candidate and independent same-pool full seven profiles OOS; not promotion."
+}
