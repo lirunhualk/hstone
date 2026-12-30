@@ -1,0 +1,51 @@
+/** R223 native actual magnetic host decision audit. No policy candidate. */
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {gunzipSync} from 'node:zlib';
+import {advanceHeadlessGameWithMagneticHostObservation,type AiMagneticHostObservation} from '../lib/game/engine.ts';
+import {createAiLateGameBenchmarkGame,aiLateGamePoolIdentity} from './benchmark-ai-late-game.ts';
+import {LIVE_ROSTER_VERSION} from '../lib/game/content.ts';
+import {normalizePersistedGameState} from '../lib/game/save.ts';
+const spec={blockStart:103680001,blockSize:2000,salt:'r223-v191-magnetic-host-v1',candidateCount:2000,selectCount:24};
+const sha=(x:string|Buffer)=>createHash('sha256').update(x).digest('hex'),hash=(x:unknown)=>sha(JSON.stringify(x));
+const arg=(key:string)=>{const at=process.argv.indexOf(key);assert.ok(at>=0&&process.argv[at+1]);return process.argv[at+1]};
+const base=resolve(arg('--baseline-dir')),selector=await import(pathToFileURL(resolve(base,'scripts/select-balanced-tribe-seeds.ts')).href),ledger=await import(pathToFileURL(resolve(base,'scripts/ai-seed-ledger.ts')).href);
+ledger.assertAiBenchmarkSeedAccess({startSeed:spec.blockStart,seeds:spec.blockSize});
+const schedule:number[]=[];for(const seed of selector.hashedCandidateSeeds(spec) as number[]){if(createAiLateGameBenchmarkGame('frostlamp',seed,LIVE_ROSTER_VERSION).activeTribes.includes('mech'))schedule.push(seed);if(schedule.length===24)break;}
+assert.equal(schedule.length,24);
+const sources=Object.fromEntries(['./diagnose-ai-magnetic-host-v1.ts','../lib/game/engine.ts'].map(p=>[p,sha(readFileSync(new URL(p,import.meta.url)))]));
+const protocol={spec,schedule,version:LIVE_ROSTER_VERSION,pool:aiLateGamePoolIdentity('frostlamp',LIVE_ROSTER_VERSION),sources,maxPhases:80,selection:'first 24 hashed seeds whose initialization-only public lobby tribes contain mech; no future recruit/combat/outcome, no replacements',gate:{minGames:12,all7Profiles:true,roundMin:9,tierMin:4,minAttackGain:4,minHealthGain:4,copyType:'actual baseline target has copyOtherMagnetization>0, legal alternative target has none; all original board identities/order; all board body attack/health individually nondecreasing vs actual; total at least +4 attack and +4 health; all baseline attachment multisets preserved; same non-stat/non-shield metadata, source consumption, hand/shop/own/hidden/pool state, no RNG/pending changes; no current shield lost',shieldType:'separate descriptive only; actual source has permanent shield, chosen host already permanent shield, alternate legal unshielded host, actual gains a new permanent shield with none lost; equal total board stats, resources, entities, non-stat non-shield metadata, no RNG/pending difference; never combined with copy gate'}};
+type Row=AiMagneticHostObservation;type Alt=Row['alternatives'][number];type Snap=Row['before'];type Game={seed:number;phases:number;hashes:string[];saveChecks:number;parityChecks:number;rows:{phase:number;row:Row}[]};
+const eq=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b),ids=(s:Snap)=>s.board.map(c=>c.id),sum=(s:Snap)=>s.board.reduce((n,c)=>({a:n.a+c.attack,h:n.h+c.health,shields:n.shields+Number(c.permanentShield)}),{a:0,h:0,shields:0});
+function containsAll(a:string[],b:string[]){const rest=[...b];for(const v of a){const i=rest.indexOf(v);if(i<0)return false;rest.splice(i,1);}return true;}
+function evaluate(row:Row,alt:Alt){
+ const {before,baseline,sourceId}=row,after=alt.settled,b=sum(baseline),s=sum(after),attackGain=s.a-b.a,healthGain=s.h-b.h;
+ const original=before.board.find(c=>c.id===row.baselineTarget)!,target=before.board.find(c=>c.id===alt.target)!;
+ const common=alt.accepted&&alt.globalEqual&&before.rng===baseline.rng&&before.rng===after.rng&&!before.pending&&!baseline.pending&&!after.pending&&eq(ids(before),ids(baseline))&&eq(ids(before),ids(after))&&eq(baseline.handIds,after.handIds)&&eq(before.handIds.filter(id=>id!==sourceId),baseline.handIds)&&baseline.ownMeta===after.ownMeta&&baseline.otherCards===after.otherCards&&baseline.board.every((c,i)=>c.meta===after.board[i].meta&&(!c.shield||after.board[i].shield)&&(!c.permanentShield||after.board[i].permanentShield));
+ const strictCopy=common&&original.copies>0&&target.copies===0&&baseline.board.every((c,i)=>after.board[i].attack>=c.attack&&after.board[i].health>=c.health&&containsAll(c.attachments,after.board[i].attachments))&&attackGain>=4&&healthGain>=4;
+ const strictShield=common&&row.sourcePermanentShield&&original.permanentShield&&!target.shield&&after.board.find(c=>c.id===alt.target)?.permanentShield===true&&s.shields>b.shields&&attackGain===0&&healthGain===0;
+ return {target:alt.target,common,attackGain,healthGain,strictCopy,strictShield};
+}
+function summarize(games:Game[]){assert.equal(games.length,24);assert.deepEqual(games.map(g=>g.seed),schedule);
+ const strictGames=new Set<number>(),strictProfiles=new Set<string>(),shieldGames=new Set<number>(),shieldProfiles=new Set<string>(),profiles:Record<string,number>={};let windows=0,copyWindows=0,shieldWindows=0,alternatives=0,accepted=0,common=0,strictCopy=0,strictShield=0;const examples:unknown[]=[];
+ for(const g of games){assert.equal(g.hashes.length,g.phases);assert.equal(g.saveChecks,g.phases);assert.equal(g.parityChecks,g.phases);assert.ok(g.hashes.every(h=>/^[a-f0-9]{64}$/.test(h)));
+ for(const {phase,row} of g.rows){assert.ok(phase>=1&&phase<=g.phases&&row.seat!=='player-0'&&row.round>=9&&row.tier>=4&&row.before.board.length===7);assert.ok(row.before.handIds.includes(row.sourceId));assert.ok(!row.baseline.handIds.includes(row.sourceId));assert.ok(row.legalTargets.includes(row.baselineTarget));assert.deepEqual(row.alternatives.map(a=>a.target),row.legalTargets.filter(id=>id!==row.baselineTarget));assert.equal(new Set(row.legalTargets).size,row.legalTargets.length);
+  const host=row.before.board.find(c=>c.id===row.baselineTarget)!;windows++;if(host.copies>0)copyWindows++;if(row.sourcePermanentShield&&host.permanentShield)shieldWindows++;profiles[row.profile]=(profiles[row.profile]??0)+1;
+  const evaluated=row.alternatives.map(a=>{alternatives++;if(a.accepted)accepted++;const v=evaluate(row,a);if(v.common)common++;return v;});
+  if(evaluated.some(v=>v.strictCopy)){strictCopy++;strictGames.add(g.seed);strictProfiles.add(row.profile);examples.push({kind:'copy',seed:g.seed,phase,seat:row.seat,source:row.sourceDefinitionId,baselineTarget:row.baselineTarget,alternatives:evaluated.filter(v=>v.strictCopy)});}
+  if(evaluated.some(v=>v.strictShield)){strictShield++;shieldGames.add(g.seed);shieldProfiles.add(row.profile);examples.push({kind:'shield',seed:g.seed,phase,seat:row.seat,source:row.sourceDefinitionId,baselineTarget:row.baselineTarget,alternatives:evaluated.filter(v=>v.strictShield)});}
+ }}
+ return {games:games.length,phases:games.reduce((n,g)=>n+g.phases,0),windows,copyWindows,shieldWindows,profiles,alternatives,accepted,common,strictCopy,strictCopyGames:[...strictGames],strictCopyProfiles:[...strictProfiles].sort(),strictShield,strictShieldGames:[...shieldGames],strictShieldProfiles:[...shieldProfiles].sort(),examples,copyGate:strictGames.size>=12&&strictProfiles.size===7,formalPromotion:false};
+}
+if(process.argv.includes('--select')){writeFileSync(arg('--manifest'),JSON.stringify(protocol,null,2)+'\n',{flag:'wx'});process.exit(0);}
+assert.deepEqual(JSON.parse(readFileSync(arg('--manifest'),'utf8')),protocol);
+if(process.argv.includes('--verify')){const gz=readFileSync(arg('--archive')),raw=gunzipSync(gz),report=JSON.parse(readFileSync(arg('--report'),'utf8')),games=raw.toString().trim().split('\n').map(x=>JSON.parse(x) as Game);assert.equal(report.sha256,sha(raw));assert.equal(report.gzipSha256,sha(gz));assert.deepEqual(report.summary,summarize(games));console.log('R223 immutable magnetic host observation verified without replay');process.exit(0);}
+const ref=await import(pathToFileURL(resolve(base,'lib/game/engine.ts')).href),journal=arg('--journal');writeFileSync(journal,'',{flag:'wx'});
+for(const seed of schedule){let s=createAiLateGameBenchmarkGame('frostlamp',seed,LIVE_ROSTER_VERSION),phases=0,saveChecks=0,parityChecks=0;const hashes:string[]=[],rows:Game['rows']=[];
+ while(s.phase!=='gameOver'&&phases<protocol.maxPhases){const before=hash(s),next=advanceHeadlessGameWithMagneticHostObservation(s,row=>rows.push({phase:phases+1,row}));assert.equal(hash(next),hash(ref.advanceHeadlessGame(s)),`native parity ${seed}/${phases}`);parityChecks++;assert.equal(hash(s),before);assert.ok(normalizePersistedGameState(structuredClone(next)),`save ${seed}/${phases}`);saveChecks++;s=next;phases++;hashes.push(hash(s));}
+ assert.equal(s.phase,'gameOver');const g:Game={seed,phases,hashes,saveChecks,parityChecks,rows};appendFileSync(journal,JSON.stringify(g)+'\n');console.error(seed,phases,rows.length,rows.filter(x=>x.row.alternatives.some(a=>evaluate(x.row,a).strictCopy)).length);
+}
+const raw=readFileSync(journal),games=raw.toString().trim().split('\n').map(x=>JSON.parse(x) as Game);console.log(JSON.stringify(summarize(games),null,2));

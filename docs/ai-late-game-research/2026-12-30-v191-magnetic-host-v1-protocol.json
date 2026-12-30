@@ -1,0 +1,59 @@
+{
+  "spec": {
+    "blockStart": 103680001,
+    "blockSize": 2000,
+    "salt": "r223-v191-magnetic-host-v1",
+    "candidateCount": 2000,
+    "selectCount": 24
+  },
+  "schedule": [
+    103681521,
+    103681990,
+    103681150,
+    103681899,
+    103681853,
+    103681376,
+    103681675,
+    103681983,
+    103681322,
+    103681654,
+    103681139,
+    103681303,
+    103681854,
+    103681640,
+    103681674,
+    103681835,
+    103681377,
+    103681225,
+    103681955,
+    103680930,
+    103681328,
+    103681356,
+    103681295,
+    103681586
+  ],
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v191",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v191",
+    "poolHash": "3da60a98dbe05c132593cf6125a312fd684e79896ce1257ac1e3b8711d7def82",
+    "initialHealth": 40
+  },
+  "sources": {
+    "./diagnose-ai-magnetic-host-v1.ts": "c54496826ffc9848f6332198a811b2c9bc01326686113b20e409ddb6a51ce656",
+    "../lib/game/engine.ts": "17f8268da17c7ba853142e0da328e2464bc9d7065dc86c90f7c195aefb034281"
+  },
+  "maxPhases": 80,
+  "selection": "first 24 hashed seeds whose initialization-only public lobby tribes contain mech; no future recruit/combat/outcome, no replacements",
+  "gate": {
+    "minGames": 12,
+    "all7Profiles": true,
+    "roundMin": 9,
+    "tierMin": 4,
+    "minAttackGain": 4,
+    "minHealthGain": 4,
+    "copyType": "actual baseline target has copyOtherMagnetization>0, legal alternative target has none; all original board identities/order; all board body attack/health individually nondecreasing vs actual; total at least +4 attack and +4 health; all baseline attachment multisets preserved; same non-stat/non-shield metadata, source consumption, hand/shop/own/hidden/pool state, no RNG/pending changes; no current shield lost",
+    "shieldType": "separate descriptive only; actual source has permanent shield, chosen host already permanent shield, alternate legal unshielded host, actual gains a new permanent shield with none lost; equal total board stats, resources, entities, non-stat non-shield metadata, no RNG/pending difference; never combined with copy gate"
+  }
+}
