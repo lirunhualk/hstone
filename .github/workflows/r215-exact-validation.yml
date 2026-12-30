@@ -1,0 +1,58 @@
+name: R231 exact v199 Shark Cannon native archive and real Chromium
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: c6d871e39a83bb177c7e3e317744108ed5a7a373
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "c6d871e39a83bb177c7e3e317744108ed5a7a373"
+          test "$(git rev-parse HEAD^{tree})" = "de432841abfd7ab6e695a03cb85bb88e88c8aabb"
+          test "$(git rev-parse HEAD^)" = "eb6298ad5567795068183a6c3b6e251b5ac34054"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - name: Obtain exact official Shark Cannon artwork
+        run: npm run assets:sync -- --card-id BG32_MagicItem_232
+      - run: npm run build:pages
+      - name: Exact reverse static UI suffix restores original frozen source SHA
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          f=pathlib.Path("lib/game/lobby-systems.ts").read_bytes()
+          old='description:"在你花掉7枚铸币后，使你的海盗获得+1/+1并提升此效果。（还剩7枚！）"'.encode()
+          new='description:"在你花掉7枚铸币后，使你的海盗获得+1/+1并提升此效果。"'.encode()
+          assert f.count(new)==1 and old not in f
+          protocol=json.loads(pathlib.Path("docs/card-pool-research/2026-12-30-v199-shark-cannon-protocol.json").read_text())
+          assert hashlib.sha256(f.replace(new,old)).hexdigest()==protocol["candidateFilesSha256"]["lib/game/lobby-systems.ts"]
+          PY
+      - name: Verify original complete native archive without replay
+        run: |
+          mkdir -p /tmp/r231-parent
+          git archive HEAD^ | tar -x -C /tmp/r231-parent
+          ln -s "$PWD/node_modules" /tmp/r231-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-30-v199-shark-cannon"
+          node --experimental-strip-types scripts/smoke-s15-v199-shark-cannon.ts --baseline-dir /tmp/r231-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r231-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Actual Chromium three viewports new and old zero-cost cannon, 7 or 10 real paid refreshes and saved progress
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r231-browser
+        run: node --experimental-strip-types scripts/verify-v199-shark-cannon-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
