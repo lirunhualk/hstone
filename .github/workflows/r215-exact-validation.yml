@@ -1,0 +1,53 @@
+name: R223 exact v192 Pirate retirement and native magnetic audit
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 0616f9c4777ae741533200bfcb3717c1c2b5186a
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "0616f9c4777ae741533200bfcb3717c1c2b5186a"
+          test "$(git rev-parse HEAD^{tree})" = "da5673b5657ac84a6f6e5046662b448c03b51bc4"
+          test "$(git rev-parse HEAD^)" = "9f9f1a2b8aeb6a07e5100da0893c59c8674f1e97"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: npm run build:pages
+      - name: Verify both immutable native archives without replay
+        run: |
+          mkdir -p /tmp/r223-parent /tmp/r223-observer
+          git archive HEAD^ | tar -x -C /tmp/r223-parent
+          git archive HEAD^ | tar -x -C /tmp/r223-observer
+          ln -s "$PWD/node_modules" /tmp/r223-parent/node_modules
+          ln -s "$PWD/node_modules" /tmp/r223-observer/node_modules
+          D="$PWD/docs/ai-late-game-research/2026-12-30-v191-magnetic-host-v1"
+          (cd /tmp/r223-observer && gzip -dc "$D-frozen-engine.patch.gz" | git apply)
+          cp "$D-frozen-script.ts.txt" /tmp/r223-observer/scripts/diagnose-ai-magnetic-host-v1.ts
+          node --experimental-strip-types /tmp/r223-observer/scripts/diagnose-ai-magnetic-host-v1.ts --baseline-dir /tmp/r223-parent --manifest "$D-protocol.json" --archive "$D-raw.jsonl.gz" --report "$D-report.json" --verify
+          P="$PWD/docs/card-pool-research/2026-12-30-v192-pirate-retirement"
+          node --experimental-strip-types scripts/smoke-s15-v192-pirate-retirement.ts --baseline-dir /tmp/r223-parent --manifest "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies and card portrait
+        run: |
+          npm install --prefix /tmp/hstone-r223-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+          npm run assets:sync -- --card-id BG33_821
+      - name: Actual Chromium old Golden and new Bounty Pirate
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r223-browser
+        run: node --experimental-strip-types scripts/verify-v192-pirate-retirement-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
