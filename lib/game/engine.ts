@@ -1,3 +1,4 @@
+import {hasV198Rules,S15_MINIATURE_SHIP_ID,miniatureShipAmount} from "./s15-rotation-v198.ts";
 import {hasV197Rules,S15_NEUTRAL_ANVIL_ID,S15_NEUTRAL_EYE_ID} from "./s15-rotation-v197.ts";
 import {hasV196Rules,heartOfForestThreshold} from "./s15-rotation-v196.ts";
 import {taethelanPurchaseInterval,TAE_THELAN_POWER} from "./s15-rotation-v195.ts";
@@ -704,6 +705,15 @@ export type NeutralTrinketPriceReceipt=
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;cardId:string;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;neutralCount:number}
  | {kind:"anvil";seat:PlayerId;profile:string;round:number;id:string;targetId:string;tribes:readonly Tribe[];attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number;ghost:boolean}
  | {kind:"eye";seat:PlayerId;profile:string;round:number;id:string;targetId:string;tribes:readonly Tribe[];result:"added"|"handFull"|"noCandidate"|"noOwner";handBefore:number;handAfter:number;ghost:boolean};
+export type MiniatureShipReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;pirateCount:number}
+ | {kind:"cast";seat:PlayerId;profile:string;round:number;id:string;spellDefinitionId:string;fromHand:boolean;castByPlayer:boolean;amount:number;board:readonly {id:string;tribes:readonly Tribe[];golden:boolean;attack:number;health:number}[];targets:readonly {id:string;attackAfter:number;healthAfter:number;stillOnBoard:boolean}[]};
+const miniatureShipObservers=new WeakMap<GameState,(r:MiniatureShipReceipt)=>void>();
+function miniatureShipAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:Extract<MiniatureShipReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(cardId!==S15_MINIATURE_SHIP_ID)return;
+ miniatureShipObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,source,cost,goldBefore,goldAfter,goldSpentDelta,pirateCount:player.board.filter(m=>minionHasTribe(m,"pirate")).length});
+}
 const neutralTrinketPriceObservers=new WeakMap<GameState,(r:NeutralTrinketPriceReceipt)=>void>();
 /** Offline diagnostic only: all information is from the active seat before the
  * standard native Trinket choice. The intervention has no policy call site. */
@@ -739,7 +749,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId)))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -4224,6 +4234,7 @@ function grantTrinketDefinitionWithoutCost(
   applyTrinketDefinitionEffects(state, player, definition);
   if(forest)forestAcquireReceipt(state,player,definition.id,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0,attackBefore,healthBefore);
   neutralPriceAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  miniatureShipAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
 
@@ -4269,6 +4280,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   player.trinketCounters[copyId] = 0;
   // These are ongoing Tavern auras rather than one-shot purchase rewards.
   neutralPriceAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  miniatureShipAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
   }
@@ -4303,7 +4315,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4351,6 +4363,7 @@ function replaceTripVouchersWithGreaterTrinket(
   );
   if(definition.cardId===HEART_OF_THE_FOREST_CARD_ID)forestAcquireReceipt(state,player,replacementId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore,attackBefore,healthBefore);
   neutralPriceAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
+  miniatureShipAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
 }
@@ -4671,6 +4684,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const ship=drawn.find(d=>d.cardId===S15_MINIATURE_SHIP_ID);
+    if(ship)miniatureShipObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:ship.id,source:options.source,cost:ship.cost,affordable:ship.cost<=player.gold,chosen:choice?.id===ship.id});
     const forest=drawn.find(d=>d.cardId===HEART_OF_THE_FOREST_CARD_ID);
     if(forest)heartForestObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,source:options.source,cost:forest.cost,affordable:forest.cost<=player.gold,chosen:choice?.id===forest.id});
     const compare=standard&&comparison?.candidateSeats.has(player.id);
@@ -8649,17 +8664,16 @@ function applyAfterTavernSpellCastTrinkets(
       buffMinions([leftmostHandMinion], value.attack, value.health);
     }
   }
-  for (const { value } of configuredOwnedTrinkets(
+  for (const { definition } of configuredOwnedTrinkets(
     player,
     MINIATURE_SHIP_BUFF_BY_CARD_ID,
   )) {
-    buffMinions(
-      player.board.filter((minion) => minionHasTribe(minion, "pirate")),
-      value.attack,
-      value.health,
-      player.board,
-      player,
-    );
+    const amount=miniatureShipAmount(state.contentVersion);
+    const targets=player.board.filter(minion=>minionHasTribe(minion,"pirate"));
+    const observe=miniatureShipObservers.get(state);
+    const before=observe?player.board.map(m=>({id:m.instanceId,tribes:[...m.tribes],golden:m.golden,attack:m.attack,health:m.health})):undefined;
+    buffMinions(targets,amount,amount,player.board,player);
+    if(observe&&before)observe({kind:"cast",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,spellDefinitionId,fromHand,castByPlayer,amount,board:before,targets:targets.map(m=>({id:m.instanceId,attackAfter:m.attack,healthAfter:m.health,stillOnBoard:player.board.includes(m)}))});
   }
   const observer=heartForestObservers.get(state);
   if(fromHand||observer){
@@ -46637,6 +46651,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Actual Miniature Ship paid/copy/free receipt and native per-target pulses. */
+export function advanceHeadlessGameWithMiniatureShipDiagnostics(state:GameState,observe:(r:MiniatureShipReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:MiniatureShipReceipt[]=[];miniatureShipObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{miniatureShipObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Actual trinket offer, acquisition and each native spell-source receipt. */
 export function advanceHeadlessGameWithHeartForestDiagnostics(state:GameState,observe:(r:HeartForestReceipt)=>void):GameState{

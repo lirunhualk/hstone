@@ -1,0 +1,20 @@
+{
+  "manifestSha256": "fa9c1301942cca68fc121c643cd6ede3e664a55acdd3cdc2b5d79e1190f21785",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "0b891bbe54b7422ef6b011234ecb9bf6b9a5ffacefb89794257a0326325d0647",
+    "lib/game/engine.ts": "617b4414f1301a132cdc84cc3ba11035a243c1c015c775acf337786d7b348e76",
+    "lib/game/lobby-systems.ts": "d7bef46464185705dc6ab21a795aa04f41f9af9cd8f7c353e397d3c6b2526c3e",
+    "lib/game/s15-rotation-v197.ts": "8212163da9626d27db0e95a08404b49a3272f31c70b70c823f49f53554870f55",
+    "lib/game/s15-rotation-v198.ts": "e38491933d84ec0a8fdb11fd1497ad130670379b8e9ac9d02402ae56f0db92e7",
+    "scripts/smoke-s15-v198-miniature-ship.ts": "a8d756a80d26e295693696a8d46a144e2af23019b1b472bd0acb99e231b64952"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "584dc1130a0d22630f26640d246da3cb31d7f6451394eb706d9ea3d4775f2261",
+    "lib/game/engine.ts": "88b2216861634e7a8b0d6f2ecd426a2cddd3f48f14870fa48e31f33e9ef4f7bf",
+    "lib/game/lobby-systems.ts": "09536f2ea9571c7fa77278c47e1f03d51d32d45ff3d2144f157e156c1d2fd4fa",
+    "lib/game/s15-rotation-v197.ts": "e58efe1ee89741eff45dd9f398df9c9020e484c85bb26a6959386bdedbb3872a",
+    "lib/game/save.ts": "a9feacee9b916a9a384eb98b837eb21c464c1da1c54f650ba533d5382257e2cc",
+    "scripts/ai-seed-ledger.ts": "e42a5177e101f7151e09ce33fbed545b28e23fb009e3cac47b733b720da0f6d7",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  }
+}
