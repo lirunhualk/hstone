@@ -1,0 +1,55 @@
+name: R230 frozen fresh v198 Miniature Ship native audit
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  native-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 555e10395cfc31e0c551be97844f08ef600adb4a
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert frozen candidate and parent
+        run: |
+          test "$(git rev-parse HEAD)" = "555e10395cfc31e0c551be97844f08ef600adb4a"
+          test "$(git rev-parse HEAD^{tree})" = "3d2f6b4ec50ac2a3b861a259ea1459ed1a1a14de"
+          test "$(git rev-parse HEAD^)" = "8c2062cbbd2a7524790582ba10fc7bcad90b3fc3"
+      - run: npm ci --no-audit --no-fund
+      - name: Frozen independent 20 new and 4 legacy native games
+        run: |
+          mkdir -p /tmp/r230-parent
+          git archive HEAD^ | tar -x -C /tmp/r230-parent
+          ln -s "$PWD/node_modules" /tmp/r230-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-30-v198-miniature-ship"
+          node --experimental-strip-types scripts/smoke-s15-v198-miniature-ship.ts --baseline-dir /tmp/r230-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r230-raw.jsonl --report /tmp/r230-report.json
+      - name: Preserve actual original raw and report including failure prefix
+        if: always()
+        run: |
+          if test -f /tmp/r230-raw.jsonl; then
+            gzip -n -c /tmp/r230-raw.jsonl >/tmp/r230-raw.jsonl.gz
+            wc -l /tmp/r230-raw.jsonl
+            sha256sum /tmp/r230-raw.jsonl /tmp/r230-raw.jsonl.gz
+            echo R230_RAW_GZ_BASE64_BEGIN
+            base64 -w 120 /tmp/r230-raw.jsonl.gz
+            echo R230_RAW_GZ_BASE64_END
+          fi
+          if test -f /tmp/r230-report.json; then
+            echo R230_REPORT_BASE64_BEGIN
+            base64 -w 120 /tmp/r230-report.json
+            echo R230_REPORT_BASE64_END
+          fi
+      - name: Verify original complete archive without replay
+        run: |
+          P="$PWD/docs/card-pool-research/2026-12-30-v198-miniature-ship"
+          node --experimental-strip-types scripts/smoke-s15-v198-miniature-ship.ts --baseline-dir /tmp/r230-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r230-raw.jsonl.gz --report /tmp/r230-report.json --verify
+          git diff --exit-code
