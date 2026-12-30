@@ -1,3 +1,4 @@
+import {hasV207Rules,S15_TRUSTY_CROWBAR_ID,trustyCrowbarAmount} from "./s15-rotation-v207.ts";
 import {S15_MAMA_BEAR_STICKER_ID,mamaBearStickerAmount} from "./s15-rotation-v206.ts";
 import {hasV205Rules,isPhrasebook,phrasebookAmount} from "./s15-rotation-v205.ts";
 import {hasV204Rules,S15_WATER_WHEEL_ID,S15_GREATER_BALLER_ID,isElementalTrinket204,greaterBallerThreshold} from "./s15-rotation-v204.ts";
@@ -719,6 +720,14 @@ export type SharkCannonReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
  | {kind:"spend";seat:PlayerId;profile:string;round:number;id:string;category:AiRecruitGoldCategory;amount:number;goldAfterPayment:number;goldSpentThisTurn:number;threshold:number;encodedBefore:number;encodedAfter:number;pulses:SharkCannonPulse[]};
+export type TrustyCrowbarReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"orbPaid"|"free"|"souvenirCopy"|"mysteryCube";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
+ | {kind:"gain";seat:PlayerId;profile:string;round:number;id:string;phase:"recruit"|"combat";origin:string;ghost:boolean;sourceInstanceId:string;definitionId:string;tribes:readonly Tribe[];golden:boolean;poolCopies:number;targetId:string|null;targetGolden:boolean;leftmostId:string|null;targetAttackBefore:number;targetHealthBefore:number;targetAttackAfter:number;targetHealthAfter:number;amount:number;extraAttackHealth:number;retentionMultiplier:number};
+const trustyCrowbarObservers=new WeakMap<GameState,(r:TrustyCrowbarReceipt)=>void>();
+function trustyCrowbarAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:Extract<TrustyCrowbarReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(cardId===S15_TRUSTY_CROWBAR_ID)trustyCrowbarObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,source,cost,goldBefore,goldAfter,goldSpentDelta});
+}
 export type MamaBearStickerReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"orbPaid"|"free"|"souvenirCopy"|"mysteryCube";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
@@ -4339,6 +4348,7 @@ function grantTrinketDefinitionWithoutCost(
   elementalTrinketAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   phrasebookAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   mamaBearStickerAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  trustyCrowbarAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
 
@@ -4396,6 +4406,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   elementalTrinketAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   phrasebookAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   mamaBearStickerAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  trustyCrowbarAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if(purchased.cardId===S15_GREATER_URN_ID)applyGreaterUrnAura(state,player,copyId,"souvenirCopy");
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
@@ -4432,7 +4443,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4489,6 +4500,7 @@ function replaceTripVouchersWithGreaterTrinket(
   elementalTrinketAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   phrasebookAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   mamaBearStickerAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
+  trustyCrowbarAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
 }
@@ -4514,7 +4526,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -4609,6 +4621,7 @@ function replaceMysteryCubeWithLesserTrinket(
   elementalTrinketAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   phrasebookAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   mamaBearStickerAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
+  trustyCrowbarAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   return true;
 }
 
@@ -4813,6 +4826,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const crowbarObserver=trustyCrowbarObservers.get(state);
+    if(crowbarObserver)for(const d of drawn.filter(d=>d.cardId===S15_TRUSTY_CROWBAR_ID))crowbarObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const mamaObserver=mamaBearStickerObservers.get(state);
     if(mamaObserver)for(const d of drawn.filter(d=>d.cardId===S15_MAMA_BEAR_STICKER_ID))mamaObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const phrasebookObserver=phrasebookObservers.get(state);
@@ -6320,6 +6335,7 @@ function observeRecruitCardAddedToHand(
   state: GameState,
   player: PlayerState,
   card: HandCardInstance,
+  origin:string,
 ): void {
   for (const watcher of [...player.board]) {
     for (const component of minionEffectSources(watcher)) {
@@ -6396,14 +6412,13 @@ function observeRecruitCardAddedToHand(
       }
     }
   }
-  if (
-    card.kind === "minion" &&
-    minionHasTribe(card, "pirate") &&
-    playerOwnsTrinketCardId(player, TRUSTY_CROWBAR_CARD_ID)
-  ) {
-    const leftmost = player.board[0];
-    if (leftmost) {
-      buffMinions([leftmost], 12, 12, player.board, player);
+  if(card.kind==="minion"&&minionHasTribe(card,"pirate")){
+    const owners=playerTrinkets(player).filter(t=>t.cardId===TRUSTY_CROWBAR_CARD_ID);
+    for(const crowbar of hasV207Rules(state.contentVersion)?owners:owners.slice(0,1)){
+      const leftmost=player.board[0],amount=trustyCrowbarAmount(state.contentVersion),observer=trustyCrowbarObservers.get(state);
+      const attackBefore=leftmost?.attack??0,healthBefore=leftmost?.health??0,extraAttackHealth=observer&&leftmost?healthGainedFromExternalAttack(leftmost,amount):0;
+      if(leftmost)buffMinions([leftmost],amount,amount,player.board,player);
+      observer?.({kind:"gain",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:crowbar.id,phase:"recruit",origin,ghost:false,sourceInstanceId:card.instanceId,definitionId:card.definitionId,tribes:[...card.tribes],golden:card.golden,poolCopies:card.poolCopies,targetId:leftmost?.instanceId??null,targetGolden:leftmost?.golden??false,leftmostId:player.board[0]?.instanceId??null,targetAttackBefore:attackBefore,targetHealthBefore:healthBefore,targetAttackAfter:leftmost?.attack??0,targetHealthAfter:leftmost?.health??0,amount,extraAttackHealth,retentionMultiplier:leftmost?1:0});
     }
   }
 }
@@ -6483,6 +6498,7 @@ function trackedAiMinionResource(state:GameState,player:PlayerState,instanceId:s
 }
 
 interface AddCardToHandOptions {
+  crowbarOrigin?:"shopPurchase"|"tripleMerge";
   /** Opt-in explicit acquisition path; ordinary shop purchases are not tagged. */
   aiResourceOrigin?: AiMinionResourceOrigin;
   combatContext?: CombatContext;
@@ -6545,9 +6561,10 @@ function addCardToHand(
       options.combatContext,
       options.combatOwnerId,
       card,
+      options.crowbarOrigin??options.aiResourceOrigin??"combatGrant",
     );
   } else if (state.phase === "recruit") {
-    observeRecruitCardAddedToHand(state, player, card);
+    observeRecruitCardAddedToHand(state, player, card,options.crowbarOrigin??options.aiResourceOrigin??"unclassified");
   }
   return true;
 }
@@ -15133,7 +15150,7 @@ function resolveTriples(
           }
         }
       }
-      const addedGolden=addCardToHand(state, player, golden);
+      const addedGolden=addCardToHand(state, player, golden,{crowbarOrigin:"tripleMerge"});
       if(addedGolden&&neutralCoreReceipts.has(state))recordCoreCard(state,player,golden,"triple","native-merge",null,{consumed:[...consumedIds]});
       combined = true;
       break;
@@ -15457,7 +15474,7 @@ function buyMinion(
   refreshDynamicMinionDescription(minion, player);
   const purchased=aiPaidMinionJourneyTrackers.get(state)?.get(player.id);
   const handBefore=player.hand.length,boardBefore=player.board.length;
-  const added=addCardToHand(state, player, minion);
+  const added=addCardToHand(state, player, minion,{crowbarOrigin:"shopPurchase"});
   if(purchased&&added){
     if(purchased.has(minion.instanceId))throw Error("duplicate physical purchased minion");
     purchased.set(minion.instanceId,{seat:player.id,profile:getAiStrategyProfile(player.id).id,
@@ -32248,6 +32265,7 @@ function observeCombatCardAddedToHand(
   context: CombatContext,
   ownerId: PlayerId,
   card: HandCardInstance,
+  origin:string,
 ): void {
   const board = context.boards[ownerId];
   for (const watcher of [...board]) {
@@ -32373,39 +32391,16 @@ function observeCombatCardAddedToHand(
       }
     }
   }
-  const crowbar = combatTrinketByCardId(
-    context,
-    ownerId,
-    COMBAT_TRINKET_CARD_IDS.trustyCrowbar,
-  );
-  const leftmost = board.find((minion) => minion.health > 0);
-  if (
-    crowbar &&
-    leftmost &&
-    card.kind === "minion" &&
-    minionHasTribe(card, "pirate")
-  ) {
-    const gain = applyCombatEnchantingGain(
-      context,
-      ownerId,
-      leftmost,
-      { attack: 12, health: 12 },
-    );
-    pushBattleEvent(context.events, {
-      type: "buff",
-      actorPlayerId: ownerId,
-      actorInstanceId: crowbar.id,
-      targetPlayerId: ownerId,
-      targetInstanceId: leftmost.instanceId,
-      attackDelta: 12,
-      healthDelta: 12 + gain.attackGainHealth,
-      minion: cloneMinion(leftmost),
-      retained: gain.retentionMultiplier > 0,
-      ...(gain.retentionMultiplier > 0
-        ? { retentionMultiplier: gain.retentionMultiplier }
-        : {}),
-      message: `${crowbar.name}在你获取海盗牌后使最左边的${leftmost.name}获得+12/+12。`,
-    });
+  const crowbars=combatTrinketsByCardId(context,ownerId,COMBAT_TRINKET_CARD_IDS.trustyCrowbar);
+  if(card.kind==="minion"&&minionHasTribe(card,"pirate")){
+    for(const crowbar of hasV207Rules(context.state.contentVersion)?crowbars:crowbars.slice(0,1)){
+      const leftmost=board.find(m=>m.health>0),amount=trustyCrowbarAmount(context.state.contentVersion),attackBefore=leftmost?.attack??0,healthBefore=leftmost?.health??0;
+      const gain=leftmost?applyCombatEnchantingGain(context,ownerId,leftmost,{attack:amount,health:amount}):{attackGainHealth:0,retentionMultiplier:0};
+      trustyCrowbarObservers.get(context.state)?.({kind:"gain",seat:ownerId,profile:getAiStrategyProfile(ownerId).id,round:context.state.round,id:crowbar.id,phase:"combat",origin,ghost:context.ghostOwnerId===ownerId,sourceInstanceId:card.instanceId,definitionId:card.definitionId,tribes:[...card.tribes],golden:card.golden,poolCopies:card.poolCopies,targetId:leftmost?.instanceId??null,targetGolden:leftmost?.golden??false,leftmostId:board.find(m=>m.health>0)?.instanceId??null,targetAttackBefore:attackBefore,targetHealthBefore:healthBefore,targetAttackAfter:leftmost?.attack??0,targetHealthAfter:leftmost?.health??0,amount,extraAttackHealth:gain.attackGainHealth,retentionMultiplier:gain.retentionMultiplier});
+      if(leftmost)pushBattleEvent(context.events,{
+        type:"buff",actorPlayerId:ownerId,actorInstanceId:crowbar.id,targetPlayerId:ownerId,targetInstanceId:leftmost.instanceId,attackDelta:amount,healthDelta:amount+gain.attackGainHealth,minion:cloneMinion(leftmost),retained:gain.retentionMultiplier>0,...(gain.retentionMultiplier>0?{retentionMultiplier:gain.retentionMultiplier}:{}),message:`${crowbar.name}在你获取海盗牌后使最左边的${leftmost.name}获得+${amount}/+${amount}。`,
+      });
+    }
   }
 }
 
@@ -46773,6 +46768,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Actual recruit/combat Pirate acquisition receipts and native purchase provenance. */
+export function advanceHeadlessGameWithTrustyCrowbarDiagnostics(state:GameState,observe:(r:TrustyCrowbarReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:TrustyCrowbarReceipt[]=[];trustyCrowbarObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{trustyCrowbarObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Actual recruit/combat summon receipts and native purchase provenance. */
 export function advanceHeadlessGameWithMamaBearStickerDiagnostics(state:GameState,observe:(r:MamaBearStickerReceipt)=>void):GameState{
