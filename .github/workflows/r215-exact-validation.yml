@@ -1,54 +1,53 @@
-name: R238 exact v206 Mama Bear Sticker native archive and real Chromium
+name: R239 frozen v207 Trusty Crowbar native audit
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  natural:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 781b9dabb758083006b365225db829514e0da560
+          ref: a7df355cfd2bc7846b6c0f4577cb90fed9b52f1a
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Assert exact candidate tree
+      - name: exact frozen native candidate
         run: |
-          test "$(git rev-parse HEAD)" = "781b9dabb758083006b365225db829514e0da560"
-          test "$(git rev-parse HEAD^{tree})" = "11ee54d5373fed8f3f826aa702f7a88edf5137b7"
-          test "$(git rev-parse HEAD^)" = "6457dccf2652adb413220c6d417145a51fff3b69"
-          git show -s --format='%H %T %P' HEAD
+          test "$(git rev-parse HEAD)" = "a7df355cfd2bc7846b6c0f4577cb90fed9b52f1a"
+          test "$(git rev-parse HEAD^{tree})" = "089e8545cb67fee587953f8a027eea147bfbc596"
+          test "$(git rev-parse HEAD^)" = "781b9dabb758083006b365225db829514e0da560"
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      - name: Obtain actual Mama Bear Sticker artwork
-        run: npm run assets:sync -- --card-id BG35_MagicItem_871
-      - run: npm run build:pages
-      - name: Frozen native source digest and exact complete raw archive offline, no replay
+      - run: node --experimental-strip-types --test tests/crowbar-v207.test.ts
+      - name: Run one predeclared native 20+4 audit
         run: |
-          python - <<'PY'
-          import hashlib,json,pathlib
-          p=pathlib.Path("docs/card-pool-research/2026-12-31-v206-mama-bear-protocol.json")
-          protocol=json.loads(p.read_text())
-          for name,digest in protocol["candidateFilesSha256"].items():
-            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
-          PY
-          mkdir -p /tmp/r238-parent
-          git archive HEAD^ | tar -x -C /tmp/r238-parent
-          ln -s "$PWD/node_modules" /tmp/r238-parent/node_modules
-          P="$PWD/docs/card-pool-research/2026-12-31-v206-mama-bear"
-          node --experimental-strip-types scripts/smoke-s15-v206-mama-bear.ts --baseline-dir /tmp/r238-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r238-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Actual Chromium three viewports old/new Mama Bear actual Recruit and combat summon, no ghost retention, reload
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r238-browser
-        run: node --experimental-strip-types scripts/verify-v206-mama-bear-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
+          mkdir -p /tmp/r239-parent
+          git archive HEAD^ | tar -x -C /tmp/r239-parent
+          ln -s "$PWD/node_modules" /tmp/r239-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-31-v207-crowbar"
+          node --experimental-strip-types scripts/smoke-s15-v207-crowbar.ts --baseline-dir /tmp/r239-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r239-native.jsonl --report /tmp/r239-report.json
+          gzip -n -c /tmp/r239-native.jsonl > /tmp/r239-native.jsonl.gz
+          node --experimental-strip-types scripts/smoke-s15-v207-crowbar.ts --baseline-dir /tmp/r239-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r239-native.jsonl.gz --report /tmp/r239-report.json --verify
+      - name: Print complete raw native archive and report for durable capture
+        if: always()
+        run: |
+          if test -f /tmp/r239-native.jsonl; then
+            gzip -n -c /tmp/r239-native.jsonl > /tmp/r239-native.jsonl.gz
+            sha256sum /tmp/r239-native.jsonl /tmp/r239-native.jsonl.gz
+            echo RAW_BASE64_R239_BEGIN
+            base64 -w0 /tmp/r239-native.jsonl.gz; echo
+            echo RAW_BASE64_R239_END
+          fi
+          if test -f /tmp/r239-report.json; then
+            echo REPORT_BASE64_R239_BEGIN
+            base64 -w0 /tmp/r239-report.json; echo
+            echo REPORT_BASE64_R239_END
+          fi
+      - run: git diff --exit-code
