@@ -308,3 +308,40 @@ test("Mysterious Orb grants eight Gold and replaces the turn-nine Greater offer 
     ),
   );
 });
+
+import {FROSTLAMP_SEASON_ID as ECON_F} from "../lib/game/frostlamp-season.ts";
+import {S15_V211_ROSTER_VERSION as ECON_OLD} from "../lib/game/s15-rotation-v211.ts";
+import {S15_V212_ROSTER_VERSION as ECON_NEW,economyTrinketGold} from "../lib/game/s15-rotation-v212.ts";
+for(const v of [ECON_NEW,ECON_OLD]){
+ test("v212 native Orb payment, gold overflow, next Lesser and save "+v,()=>{
+  let s=createGame(123,undefined,ECON_F,v);
+  const orb=trinketForCard("BG35_MagicItem_818");
+  s.round=6;s.lobbySystemsEnabled=true;s.systemEventId="system-event-sandglass";
+  const p=humanPlayer(s);p.heroPowerId=null;p.heroPowerCounters={};
+  const spent=p.goldSpentThisTurn,maximum=p.maxGold;
+  s=resolveTrinket(s,orb);
+  assert.equal(humanPlayer(s).gold,100+economyTrinketGold(orb.cardId,v));assert.equal(humanPlayer(s).maxGold,maximum);assert.equal(humanPlayer(s).goldSpentThisTurn,spent);assert.equal(humanPlayer(s).trinketCounters[orb.id],1);
+  const restored=normalizePersistedGameState(JSON.parse(JSON.stringify(s)));assert.ok(restored);assert.equal(humanPlayer(restored).gold,humanPlayer(s).gold);
+  s=continueThroughCombat(restored);s=continueThroughCombat(s);s=continueThroughCombat(s);
+  const choice=s.pendingInteraction;assert.ok(choice?.kind==="trinketChoice");assert.equal(choice.trinketTier,"lesser");assert.equal(choice.additionalTrinketSourceId,orb.id);
+  const q=humanPlayer(s);q.gold=100;const id=choice.optionIds[0];const fee=getTrinketDefinition(id,v).cost;
+  s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:id});assert.equal(humanPlayer(s).trinketCounters[orb.id],2);assert.ok(humanPlayer(s).trinketIds.includes(id));assert.equal(humanPlayer(s).goldSpentThisTurn,q.goldSpentThisTurn+fee);
+ });
+ test("v212 paid five to six, no earlier or repeated award "+v,()=>{
+  let s=createGame(123,undefined,ECON_F,v);s.round=6;s.lobbySystemsEnabled=true;s.systemEventId="system-event-sandglass";
+  const purse=trinketForCard("BG35_MagicItem_814");s=resolveTrinket(s,purse);
+  let p=humanPlayer(s);p.heroPowerId=null;p.heroPowerCounters={};p.tavernTier=4;p.gold=100;
+  const expected=economyTrinketGold(purse.cardId,v),max=p.maxGold,fee4=getUpgradeCost(s,p.id);
+  s=gameReducer(s,{type:"UPGRADE_TAVERN"});p=humanPlayer(s);assert.equal(p.tavernTier,5);assert.equal(p.gold,100-fee4);
+  const fee5=getUpgradeCost(s,p.id);p.gold=fee5-1;const failed=gameReducer(s,{type:"UPGRADE_TAVERN"});assert.equal(humanPlayer(failed).tavernTier,5);assert.equal(humanPlayer(failed).gold,fee5-1);
+  p.gold=fee5;s=gameReducer(s,{type:"UPGRADE_TAVERN"});p=humanPlayer(s);assert.equal(p.tavernTier,6);assert.equal(p.gold,expected);assert.equal(p.maxGold,max);
+  const restored=normalizePersistedGameState(JSON.parse(JSON.stringify(s)));assert.ok(restored);assert.equal(humanPlayer(restored).gold,expected);s=gameReducer(restored,{type:"UPGRADE_TAVERN"});assert.equal(humanPlayer(s).gold,expected);
+ });
+ test("v212 automatic Mimiron five to six and no award next turn "+v,()=>{
+  let s=createGame(123,undefined,ECON_F,v);s.round=7;s.lobbySystemsEnabled=true;s.systemEventId="system-event-mimiron-clockwork";
+  s=resolveTrinket(s,trinketForCard("BG35_MagicItem_814"));let p=humanPlayer(s);p.heroPowerId=null;p.heroPowerCounters={};p.tavernTier=5;p.systemEventCounters.mimironTurns=2;p.gold=100;
+  const blocked=gameReducer(s,{type:"UPGRADE_TAVERN"});assert.equal(humanPlayer(blocked).tavernTier,5);
+  s=continueThroughCombat(s);p=humanPlayer(s);assert.equal(p.tavernTier,6);assert.equal(p.gold,p.maxGold+(v===ECON_NEW?14:0));
+  const restored=normalizePersistedGameState(JSON.parse(JSON.stringify(s)));assert.ok(restored);s=continueThroughCombat(restored);p=humanPlayer(s);assert.equal(p.tavernTier,6);assert.equal(p.gold,p.maxGold);
+ });
+}
