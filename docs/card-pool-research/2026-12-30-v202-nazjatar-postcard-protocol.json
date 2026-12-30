@@ -1,0 +1,25 @@
+{
+  "scope": "v202 Nazjatar Postcard 6->2 cost, actual Naga plays 1->2, new independent copy; old unchanged; 20 new+4 historical; no AI promotion",
+  "seedEnvelope": [
+    103850001,
+    103852000
+  ],
+  "manifestSha256": "dc4d04e7ea2989c11a456e6d837b78e2622693608a617bc7394417c8b6d314d8",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "6294d69fd48bece4dfde4b90f4c5379cbcdc21f30a023ae3abb9192f1b17338b",
+    "lib/game/engine.ts": "c1513144ba52737882c3c8b4047dfed9c7b51505908985a0741a6fc51c4b4983",
+    "lib/game/lobby-systems.ts": "7d4160255d629401466961cbd0f28211468780e8329b7e4cc0ddb8d39280ec33",
+    "lib/game/s15-rotation-v201.ts": "f8ce74a8620ba95a9ca05be5c59e679ffe71c1b1e20b79bf3b85cfba6548dc53",
+    "lib/game/s15-rotation-v202.ts": "ddd7c0a0b4c74bd9f7207c94ff420996f452a9ae1c5b2ff0f67443e44038d0c4",
+    "lib/game/save.ts": "da1b3a51b19529d875e81d58a57b766d23ea232ba0780876980c9b2acb9dfbc1",
+    "scripts/smoke-s15-v202-nazjatar-postcard.ts": "18f6b6e8495b294787752ee2ab4f95bc6546d9ad62d8460d7066c647576257b6"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "e284bec068d0c4a25aa7d159d99c0d7aaa2b8937b2775d5e42e8a544b07b5a15",
+    "lib/game/engine.ts": "b7a521e709a699168c26013e4296e5616d5bdb14faa8cf5906cb3f7f79afc57f",
+    "lib/game/lobby-systems.ts": "6bce715ffe5b0f929774fbfb7ee882960eb7ddf7475a57733ba4691c4eb1fe2d",
+    "lib/game/s15-rotation-v201.ts": "4cae499ff0534118fc3bd820afc7d181f5dfdbd3426a6983ff7cb391154a4d35",
+    "lib/game/save.ts": "ff991c82c5561a30914bf0a958bab0696d4c750d6f4c90eb273f2e63a345f56e"
+  },
+  "parent": "eebe1bfe4eb2425d6c38c3b4c52c9dec57806168"
+}
