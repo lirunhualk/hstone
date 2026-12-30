@@ -1,0 +1,141 @@
+{
+  "scope": "Fixed bilingual 247416→260747: Bubble Crown 0g 12→14 native spell casts then one permanent +4/+4; Archaic Scroll 3g 7→8 native spell casts repeated actual Naga shared-pool draw, old and existing other mechanics unchanged. No formal AI promotion.",
+  "official": [
+    {
+      "version": "36.4.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24296231",
+      "zh": "https://hs.blizzard.cn/news/24296231/index.html",
+      "observed": "Archaic Scroll native spells 7→8, Bubble Crown 12→14; both effect and fee otherwise unchanged."
+    }
+  ],
+  "fixedSources": [
+    {
+      "version": 247416,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_930",
+          "dbfId": 120610,
+          "name": "Archaic Scroll",
+          "cost": 3,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you cast 7 spells,\nget a random Naga.\n<i>(7 left!)</i>"
+        },
+        {
+          "id": "BG35_MagicItem_920",
+          "dbfId": 130898,
+          "name": "Bubble Crown",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]Once you cast 12 spells,\nyour Tavern spells give\nan extra +4/+4. <i>(12 left!)</i>"
+        }
+      ]
+    },
+    {
+      "version": 247416,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_930",
+          "dbfId": 120610,
+          "name": "古风卷轴",
+          "cost": 3,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你施放7个法术后，随机获取一张纳迦牌。<i>（还剩7个！）</i>"
+        },
+        {
+          "id": "BG35_MagicItem_920",
+          "dbfId": 130898,
+          "name": "泡泡王冠",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "一旦你施放了12个法术，你的酒馆法术使随从额外获得+4/+4。<i>（还剩12个！）</i>12一旦你施放了12个法术，你的酒馆法术使随从额外获得+4/+4。<i>（已完成！）</i>"
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_930",
+          "dbfId": 120610,
+          "name": "Archaic Scroll",
+          "cost": 3,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you cast 8 spells,\nget a random Naga.\n<i>(8 left!)</i>"
+        },
+        {
+          "id": "BG35_MagicItem_920",
+          "dbfId": 130898,
+          "name": "Bubble Crown",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]Once you cast 14 spells,\nyour Tavern spells give\nan extra +4/+4. <i>(14 left!)</i>"
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_930",
+          "dbfId": 120610,
+          "name": "古风卷轴",
+          "cost": 3,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你施放8个法术后，随机获取一张纳迦牌。<i>（还剩8个！）</i>"
+        },
+        {
+          "id": "BG35_MagicItem_920",
+          "dbfId": 130898,
+          "name": "泡泡王冠",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "一旦你施放了14个法术，你的酒馆法术使随从额外获得+4/+4。<i>（还剩14个！）</i>"
+        }
+      ]
+    }
+  ]
+}

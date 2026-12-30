@@ -1,0 +1,24 @@
+{
+  "scope": "Frozen independent v211 natural 20 new and 4 legacy, initial Naga only; all actual recruit/combat spell and pool receipts, strict parent and observer parity, no replay, no policy promotion.",
+  "manifestSha256": "944d0ba491d541c251273c3b47b38ee8d53b13a83f7df4e51914b513ce3a2681",
+  "baselineCommit": "ba110ace85c4e9d561f417a5be607a66cb66d9e7",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "94c06c2f9c8d63dc284ff23440d5f4b971069e7b75a21b69b2e6ac13741f176c",
+    "lib/game/engine.ts": "9e7edf9e3d594a59ca1130331600497c51c65728837a8ab16cd84c41218ab835",
+    "lib/game/lobby-systems.ts": "aab437cfa21574080702eb7ffd5bde4779cecbe3d33f71a341deb460d439042e",
+    "lib/game/s15-rotation-v210.ts": "450566dd5d1bace5d8112685113d989dccdcacec5f1e09b4a967dd157e08f6a3",
+    "lib/game/s15-rotation-v211.ts": "491a51428663d346c0272febc2bbab7b6dba4819b66f32f76aaca1e78eb7bf0f",
+    "lib/game/save.ts": "1f0b7be7d9b0bcb8d14be22c172af9cb7095a551beab5951695603ef0b5064b3",
+    "scripts/smoke-s15-v211-spell-thresholds.ts": "7a55080efe12a21e0dc5cad59483a8803830428dd61d77919fa3f2cc6fc6c459",
+    "tests/trinket-audit-group2.test.ts": "aef05a437f8674902fd913fb5de9fe2125a5e086997b85a7be450e1da10a984d"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "a89a5f033e663b2e014d210ffb0978bfcc3304af9745d8aa4ff06d1c14528c22",
+    "lib/game/engine.ts": "1657e38c214c25a3c5edf04a597679b31408122842445710ffb14ce3bd893448",
+    "lib/game/lobby-systems.ts": "82e121b6968f1f7394f1135c6c9f21b7f09f10a424e5f370f79285a836481447",
+    "lib/game/s15-rotation-v210.ts": "d15a6e1fe2355a3dcf86501414a83a8856e6edc35e943a2333fe3ce4dc323411",
+    "lib/game/save.ts": "4c6b140660f1bb45ccb594cc802468d40812390b6492e82512b4566b4e7555ff",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "47b52dbc61e951aae6a9f7b80e056ed455d60c52fc060e1ee1cb5d8323ffb186"
+  }
+}
