@@ -1,0 +1,134 @@
+{
+  "spec": {
+    "blockStart": 103920001,
+    "blockSize": 2000,
+    "salt": "r240-v208-brew-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "7b915f61ae9ddff0f100af27a42f0040877886209c7c646bf56d68d6f9e3eb99",
+  "rawSha256": "4ae09b7f3f8226250b6c6c0c348a319f0da5f2b28d8b9046e214adfb44bf6c5f",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 716,
+      "saves": 716,
+      "offers": 11,
+      "affordable": 11,
+      "chosen": 6,
+      "paid": 6,
+      "tripPaid": 0,
+      "orbPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "mysteryCube": 0,
+      "actualPaidGold": 1,
+      "spendReceipts": 245,
+      "distinctTransactions": 245,
+      "distinctGoldSpent": 539,
+      "zeroTarget": 0,
+      "oneTarget": 45,
+      "twoTargets": 200,
+      "goldenTargets": 237,
+      "dualTargets": 0,
+      "allTargets": 16,
+      "attackDirect": 1495,
+      "healthDirect": 1495,
+      "extraAttackHealth": 0,
+      "otherReactiveHealth": 0,
+      "untargetedObserved": 1247,
+      "untargetedChanged": 0,
+      "cardOffers": {
+        "BG30_MagicItem_924t": 4,
+        "BG30_MagicItem_924": 7
+      },
+      "cardBuys": {
+        "BG30_MagicItem_924": 5,
+        "BG30_MagicItem_924t": 1
+      },
+      "cardSpends": {
+        "BG30_MagicItem_924": 216,
+        "BG30_MagicItem_924t": 29
+      },
+      "categoryTransactions": {
+        "upgrade": 16,
+        "spell": 115,
+        "refresh": 77,
+        "minion": 34,
+        "trinket": 2,
+        "activation": 1
+      },
+      "categoryGold": {
+        "upgrade": 122,
+        "spell": 235,
+        "refresh": 77,
+        "minion": 93,
+        "trinket": 10,
+        "activation": 2
+      },
+      "acquisitionProfiles": {
+        "economy": 2,
+        "triple": 1,
+        "balanced": 1,
+        "powerLevel": 1,
+        "deathrattle": 1
+      },
+      "acquisitionSeats": {
+        "player-6": 2,
+        "player-4": 1,
+        "player-1": 1,
+        "player-5": 1,
+        "player-7": 1
+      },
+      "spendSeats": {
+        "player-6": 111,
+        "player-4": 28,
+        "player-1": 55,
+        "player-5": 19,
+        "player-7": 32
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 144,
+      "saves": 144,
+      "offers": 2,
+      "affordable": 2,
+      "chosen": 0,
+      "paid": 0,
+      "tripPaid": 0,
+      "orbPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "mysteryCube": 0,
+      "actualPaidGold": 0,
+      "spendReceipts": 0,
+      "distinctTransactions": 0,
+      "distinctGoldSpent": 0,
+      "zeroTarget": 0,
+      "oneTarget": 0,
+      "twoTargets": 0,
+      "goldenTargets": 0,
+      "dualTargets": 0,
+      "allTargets": 0,
+      "attackDirect": 0,
+      "healthDirect": 0,
+      "extraAttackHealth": 0,
+      "otherReactiveHealth": 0,
+      "untargetedObserved": 0,
+      "untargetedChanged": 0,
+      "cardOffers": {
+        "BG30_MagicItem_924": 1,
+        "BG30_MagicItem_924t": 1
+      },
+      "cardBuys": {},
+      "cardSpends": {},
+      "categoryTransactions": {},
+      "categoryGold": {},
+      "acquisitionProfiles": {},
+      "acquisitionSeats": {},
+      "spendSeats": {}
+    },
+    "parity": 860,
+    "promotion": false
+  }
+}
