@@ -5226,11 +5226,11 @@ export default function GameClient() {
   const systemEvent = game.systemEventId
     ? getSystemEventDefinition(game.systemEventId,game.contentVersion)
     : null;
-  const humanTrinkets = human.trinketIds.map(getTrinketDefinition);
+  const humanTrinkets = human.trinketIds.map(id=>getTrinketDefinition(id,game.contentVersion));
   const humanTrinketDescription = (
     definition: (typeof humanTrinkets)[number],
   ) => {
-    const progress = getTrinketProgressText(human, definition.id);
+    const progress = getTrinketProgressText(human, definition.id,game.contentVersion);
     return `${definition.description}${
       progress ? ` · 当前：${progress}` : ""
     }`;
@@ -5411,7 +5411,7 @@ export default function GameClient() {
   const selectedTrinketChoiceId =
     activeTrinketChoicePresentation?.selectedOptionId ?? null;
   const selectedTrinketChoice = selectedTrinketChoiceId
-    ? getTrinketDefinition(selectedTrinketChoiceId)
+    ? getTrinketDefinition(selectedTrinketChoiceId,game.contentVersion)
     : null;
   const trinketChoicesHidden =
     activeTrinketChoicePresentation?.hidden ?? false;
@@ -5426,7 +5426,7 @@ export default function GameClient() {
     trinketChoicePresentation?.selectedOptionId !== null &&
     trinketChoicePresentation?.selectedOptionId !== undefined
       ? getTrinketDefinition(
-          trinketChoicePresentation.selectedOptionId,
+          trinketChoicePresentation.selectedOptionId,game.contentVersion,
         )
       : null;
   const selectTrinketChoice = (optionId: string) => {
@@ -6595,7 +6595,7 @@ export default function GameClient() {
     discoverInteraction?.sourceDefinitionId !== undefined &&
     human.trinketIds.includes(discoverInteraction.sourceDefinitionId) &&
     isTrinketDefinitionId(discoverInteraction.sourceDefinitionId)
-      ? getTrinketDefinition(discoverInteraction.sourceDefinitionId)
+      ? getTrinketDefinition(discoverInteraction.sourceDefinitionId,game.contentVersion)
       : undefined;
   const discoverSourceHeroPower =
     discoverInteraction?.sourceDefinitionId !== undefined &&
@@ -12627,7 +12627,7 @@ export default function GameClient() {
             >
               {trinketChoiceInteraction.optionIds.map(
                 (optionId, index) => {
-                  const option = getTrinketDefinition(optionId);
+                  const option = getTrinketDefinition(optionId,game.contentVersion);
                   const affordable =
                     isMysteryCubeTrinketChoice || human.gold >= option.cost;
                   const selected = selectedTrinketChoiceId === option.id;

@@ -1,3 +1,4 @@
+import {hasV196Rules,heartOfForestThreshold,S15_HEART_OF_FOREST_ID} from "./s15-rotation-v196.ts";
 import {hasV195Rules,TAE_THELAN_POWER} from "./s15-rotation-v195.ts";
 import {hasV194Rules,SAURFANG_POWER,RAKANISHU_POWER} from "./s15-rotation-v194.ts";
 import {hasV193Rules,isV193RetiredTavernSpell} from "./s15-rotation-v193.ts";
@@ -418,6 +419,13 @@ function repairTrinketSelections(
   for (const player of value.players) {
     if (!isRecord(player)) {
       return false;
+    }
+    if(hasV196Rules(value.contentVersion)&&Array.isArray(player.trinketIds)){
+      for(const id of player.trinketIds){
+        if(typeof id!=="string"||!isTrinketDefinitionId(id)||getTrinketDefinition(id).cardId!==S15_HEART_OF_FOREST_ID)continue;
+        const counter=isRecord(player.trinketCounters)?player.trinketCounters[id]:undefined;
+        if(typeof counter!=="number"||!Number.isSafeInteger(counter)||counter<0||counter>=heartOfForestThreshold(value.contentVersion))return false;
+      }
     }
     if (player.trinketSelections === undefined) {
       player.trinketSelections = {};
