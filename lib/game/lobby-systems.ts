@@ -1,3 +1,4 @@
+import {hasV210Rules,isDeathRewardTrinket,deathRewardTrinketRules} from "./s15-rotation-v210.ts";
 import {hasV209Rules,isPortableFactory,portableFactoryRules} from "./s15-rotation-v209.ts";
 import {hasV208Rules,isBootyBayBrew,bootyBayBrewRules} from "./s15-rotation-v208.ts";
 import {hasV207Rules,S15_TRUSTY_CROWBAR_ID,trustyCrowbarAmount} from "./s15-rotation-v207.ts";
@@ -715,6 +716,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV210Rules(rosterVersion)&&isDeathRewardTrinket(definition.cardId)){const r=deathRewardTrinketRules(definition.cardId,rosterVersion);return {...definition,cost:r.cost,description:`在${r.threshold}个友方随从死亡后，随机获取一张${r.tribe==="beast"?"野兽":"机械"}牌。`};}
   if(hasV209Rules(rosterVersion)&&isPortableFactory(definition.cardId)){const rule=portableFactoryRules(definition.cardId,rosterVersion);return {...definition,cost:rule.cost,description:`发现一张等级${rule.tier}的具有类型的随从牌。在每个回合开始时，再获取一张它的复制。`};}
   if(hasV208Rules(rosterVersion)&&isBootyBayBrew(definition.cardId)){const r=bootyBayBrewRules(definition.cardId,rosterVersion);return {...definition,cost:r.cost,description:`每当你花费铸币，使两个友方海盗获得+${r.attack}/+${r.health}。`};}
   if(hasV207Rules(rosterVersion)&&definition.cardId===S15_TRUSTY_CROWBAR_ID)return {...definition,description:`每当你获取一张海盗牌，使你最左边的随从获得+${trustyCrowbarAmount(rosterVersion)}/+${trustyCrowbarAmount(rosterVersion)}。`};

@@ -1,0 +1,147 @@
+{
+  "scope": "Fixed 247416→260747 bilingual current Lesser Lucky Tabby 1→0 gold, 7→6 deaths; Stormcoil Sticker 0 gold stays, 8→5 deaths. Versioned repeat counter across battles, old reset retained. Existing reward pool scope retained. No AI promotion.",
+  "official": [
+    {
+      "version": "36.4.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24296231",
+      "zh": "https://hs.blizzard.cn/news/24296231/index.html",
+      "observed": "Lucky Tabby cost 1→0; Stormcoil intermediate 0→1 and 8→6 deaths."
+    },
+    {
+      "version": "37.0.2",
+      "en": "https://hearthstone.blizzard.com/en-us/news/24307311",
+      "zh": "https://hs.blizzard.cn/news/24307311/index.html",
+      "observed": "Lucky Tabby death threshold 7→6; Stormcoil 6→5."
+    }
+  ],
+  "fixedSources": [
+    {
+      "version": 247416,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_931",
+          "dbfId": 111408,
+          "name": "Lucky Tabby",
+          "cost": 1,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "After 7 friendly minions die, get a random Beast. <i>(7 left!)</i>"
+        },
+        {
+          "id": "BG35_MagicItem_302",
+          "dbfId": 130880,
+          "name": "Stormcoil Sticker",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "After 8 friendly minions die, get a random Mech. <i>(8 left!)</i>"
+        }
+      ]
+    },
+    {
+      "version": 247416,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_931",
+          "dbfId": 111408,
+          "name": "幸运猫咪",
+          "cost": 1,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在7个友方随从死亡后，\n随机获取一张野兽牌。<i>（还剩7个！）</i>"
+        },
+        {
+          "id": "BG35_MagicItem_302",
+          "dbfId": 130880,
+          "name": "积雷标签",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在8个友方随从\n死亡后，随机获取一张机械牌。<i>（还剩8个！）</i>"
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "enUS",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_931",
+          "dbfId": 111408,
+          "name": "Lucky Tabby",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "After 6 friendly minions die, get a random Beast. <i>(6 left!)</i>"
+        },
+        {
+          "id": "BG35_MagicItem_302",
+          "dbfId": 130880,
+          "name": "Stormcoil Sticker",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "After 5 friendly minions die, get a random Mech. <i>(5 left!)</i>"
+        }
+      ]
+    },
+    {
+      "version": 260747,
+      "language": "zhCN",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_931",
+          "dbfId": 111408,
+          "name": "幸运猫咪",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在6个友方随从死亡后，\n随机获取一张野兽牌。<i>（还剩6个！）</i>"
+        },
+        {
+          "id": "BG35_MagicItem_302",
+          "dbfId": 130880,
+          "name": "积雷标签",
+          "cost": 0,
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在5个友方随从\n死亡后，随机获取一张机械牌。<i>（还剩5个！）</i>"
+        }
+      ]
+    }
+  ]
+}
