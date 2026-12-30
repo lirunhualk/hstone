@@ -3572,6 +3572,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103552000,
       retirementReason: "predeclared-native-kalecgos-core-offers-retention-direct-battlecry-diagnostics-no-policy-promotion",
     }),
+    Object.freeze({
+      id: "frostlamp-v186-103560001-kalecgos-retain-battlecry-screen",
+      disposition: "consumed",
+      startSeed: 103560001,
+      endSeed: 103562000,
+      retirementReason: "predeclared-24-game-development-screen-zero-eligible-or-changed-actions-no-policy-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v187-103570001-undead-retirement",
+      disposition: "consumed",
+      startSeed: 103570001,
+      endSeed: 103572000,
+      retirementReason: "predeclared-independent-eight-confirmed-ordinary-undead-retirees-new-legacy",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

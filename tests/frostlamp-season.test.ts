@@ -1,3 +1,4 @@
+import {S15_V187_ROSTER_VERSION,S15_V187_RETIRED_MINION_IDS,isV187RetiredMinion} from "../lib/game/s15-rotation-v187.ts";
 import {S15_V186_ROSTER_VERSION,S15_V186_RETIRED_MINION_IDS,isV186RetiredMinion} from "../lib/game/s15-rotation-v186.ts";
 import {S15_V185_ROSTER_VERSION} from "../lib/game/s15-rotation-v185.ts";
 import {S15_V181_ROSTER_VERSION,S15_V181_RETIRED_MINION_IDS,isV181RetiredMinion,S15_V181_RETIRED_TRINKET_CARD_ID,isV181TrinketAvailable} from "../lib/game/s15-rotation-v181.ts";
@@ -80,7 +81,7 @@ import { tierSevenDefinitionsForRosterVersion } from "../lib/game/content.ts";
 import { S15_V118_ROSTER_VERSION, S15_GHASTCOILER_ID } from "../lib/game/s15-rotation-v118.ts";
 import { S15_V117_ROSTER_VERSION, S15_BRUTAL_BRISTLETHORN_ID } from "../lib/game/s15-rotation-v117.ts";
 import {S15_V116_ROSTER_VERSION,S15_V115_ROSTER_VERSION,S15_V114_ROSTER_VERSION,S15_V113_ROSTER_VERSION,S15_V112_ROSTER_VERSION,S15_V111_ROSTER_VERSION,S15_V110_ROSTER_VERSION,S15_V109_ROSTER_VERSION,S15_V108_ROSTER_VERSION,S15_V107_ROSTER_VERSION,S15_V106_ROSTER_VERSION,S15_V105_ROSTER_VERSION,S15_V104_ROSTER_VERSION,S15_V103_ROSTER_VERSION,S15_V102_ROSTER_VERSION,S15_V101_ROSTER_VERSION,S15_V100_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V95_ROSTER_VERSION,S15_V94_ROSTER_VERSION,S15_V93_ROSTER_VERSION,S15_V92_ROSTER_VERSION,S15_V91_ROSTER_VERSION,S15_V90_ROSTER_VERSION,S15_V81_ROSTER_VERSION, S15_V82_ROSTER_VERSION, S15_V83_ROSTER_VERSION, S15_V84_ROSTER_VERSION, S15_V85_ROSTER_VERSION, S15_V86_ROSTER_VERSION, S15_V87_ROSTER_VERSION, S15_V88_ROSTER_VERSION, S15_V89_ROSTER_VERSION, type PlayableRosterVersion} from "../lib/game/content.ts";
-import { TRINKET_DEFINITIONS } from "../lib/game/lobby-systems.ts";
+import { TRINKET_DEFINITIONS, getTrinketDefinition } from "../lib/game/lobby-systems.ts";
 import { isS15MigrationCandidateAvailable, S15_SERVICE_AVAILABILITY } from "../lib/game/s15-availability.ts";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -668,7 +669,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V186_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V187_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -13038,5 +13039,56 @@ test("v186 retains both legal Defiler Portraits, their native grant and Fodder r
     const bonus=tier==="lesser"?4:15;
     assert.deepEqual([after.attack,after.health],[stats[0]+2+bonus,stats[1]+2+bonus]);
     assert.deepEqual(s.players[0].demonFodderRefreshQueue,[1,1]);restoreSave(s);
+  }
+});
+
+test("v187 retires eight ordinary Undead from new modes but preserves old v186 definitions and tiers",()=>{
+  for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
+    const old=createGame(0x18101,undefined,season,S15_V186_ROSTER_VERSION),now=createGame(0x18101,undefined,season,S15_V187_ROSTER_VERSION);
+    assert.deepEqual(Object.keys(old.pool).filter(k=>!Object.hasOwn(now.pool,k)).sort(),[...S15_V187_RETIRED_MINION_IDS].sort());
+    assert.deepEqual(Object.keys(now.pool).filter(k=>!Object.hasOwn(old.pool,k)),[]);
+    assert.ok(Object.hasOwn(now.pool,"BG25_008"),"Eternal Portrait's native generated identity retained");
+    assert.equal(now.pool["BG_ICC_026t"],undefined,"Skeleton token stays generated only");
+    assert.deepEqual(tierSevenDefinitionsForRosterVersion(S15_V186_ROSTER_VERSION),tierSevenDefinitionsForRosterVersion(S15_V187_ROSTER_VERSION));
+    for(const id of S15_V187_RETIRED_MINION_IDS){assert.ok(getMinionDefinition(id));const forged=structuredClone(now);forged.pool[id]=0;assert.equal(normalizePersistedGameState(forged),null);}
+    restoreSave(old);restoreSave(now);
+  }
+});
+test("v187 old eight Undead native ordinary and golden triples / frozen shop restore; forged migrated identities rejected",()=>{
+  for(const id of S15_V187_RETIRED_MINION_IDS)for(const copies of [1,3]){
+    let old=Array.from({length:12},(_,i)=>createGame(0x18100+i*65537,undefined,FROSTLAMP_SEASON_ID,S15_V186_ROSTER_VERSION)).find(s=>s.pool[id]>0);
+    assert.ok(old);old.players[0].heroPowerId=null;old.players[0].trinketIds=[];old.lobbySystemsEnabled=false;old.systemEventId=null;
+    old=engineerAdd(old,id,copies);const owned=[...old.players[0].board,...old.players[0].hand].filter(c=>c.kind==="minion"&&c.definitionId===id);
+    assert.equal(owned.length,1);assert.equal(owned[0].kind==="minion"&&owned[0].golden,copies===3);
+    old=refreshOnly(old,id,1,6);old=gameReducer(old,{type:"TOGGLE_FREEZE"});
+    assert.ok(old.players[0].frozen&&old.players[0].shop.some(c=>c.definitionId===id));restoreSave(old);
+    const forged=structuredClone(old);forged.contentVersion=S15_V187_ROSTER_VERSION;for(const retired of S15_V187_RETIRED_MINION_IDS)delete forged.pool[retired];
+    assert.equal(normalizePersistedGameState(forged),null);
+  }
+});
+test("v187 current Undead lobbies retain positive stock throughout all six tiers and never draw retired identities",()=>{
+  const n=Array.from({length:60},(_,i)=>createLobbyGame(1000003+i*7919,undefined,FROSTLAMP_SEASON_ID,S15_V187_ROSTER_VERSION)).find(s=>s.activeTribes.includes("undead")&&s.activeTribes.length===5);
+  assert.ok(n);const choice=n.pendingInteraction;assert.ok(choice?.kind==="heroChoice");let s=gameReducer(n,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:choice.optionIds[0]});
+  const positive=Object.entries(s.pool).filter(([id,count])=>count>0&&getMinionDefinition(id).tribes?.includes("undead"));for(let tier=1;tier<=6;tier++)assert.ok(positive.some(([id])=>getMinionDefinition(id).tier===tier),"empty Undead tier "+tier);
+  restoreSave(s);s.players[0].tavernTier=6;
+  for(let i=0;i<30;i++){s.players[0].gold=10;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(s.players[0].shop.length>0&&!s.players[0].shop.some(c=>isV187RetiredMinion(c.definitionId)));}
+  restoreSave(s);
+});
+test("v187 retained Eternal Portrait grants real Knight and activates taunt/reborn, including old saves",()=>{
+  for(const version of [S15_V186_ROSTER_VERSION,S15_V187_ROSTER_VERSION] as const){
+    let s=createGame(294916,undefined,FROSTLAMP_SEASON_ID,version);const p=s.players[0],id="lesser-trinket-bg30-magicitem-301";
+    s.round=6;p.gold=30;
+    s.pendingInteraction={kind:"trinketChoice",interactionId:"v187-eternal",playerId:p.id,sourceInstanceId:"v187-eternal-source",trinketTier:"lesser",optionIds:[id]};
+    s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"v187-eternal",optionInstanceId:id});
+    assert.ok(s.players[0].trinketIds.includes(id));const acquired=s.players[0].hand.find(c=>c.definitionId==="BG25_008");assert.ok(acquired);
+    s=gameReducer(s,{type:"PLAY_HAND_CARD",cardInstanceId:acquired.instanceId});assert.ok(s.players[0].board.some(c=>c.definitionId==="BG25_008"));
+    restoreSave(s);
+    assert.equal(getTrinketDefinition(id).cardId,"BG30_MagicItem_301");
+    s.players[0].heroPowerId=null;s.lobbySystemsEnabled=false;s.systemEventId=null;
+    s=gameReducer(s,{type:"END_TURN"});
+    assert.equal(s.phase,"combat");
+    const buff=s.lastBattle?.events.find(event=>event.type==="buff"&&event.actorInstanceId===id&&event.targetInstanceId===acquired.instanceId);
+    assert.equal(buff?.minion?.taunt,true);assert.equal(buff?.minion?.reborn,true);
+    restoreSave(s);
   }
 });
