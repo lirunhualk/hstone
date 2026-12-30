@@ -1,0 +1,17 @@
+{
+  "rawGzipSha256": "190112f366c499f639f059af604f9572073f58d9e2fe5efb5bf616dd5a9a4f8f",
+  "rawSha256": "a2e10e39c82b25152d603d8a3328502ca467dfa50d635bbd5740b0e7a04f42f1",
+  "retainedGames": 3,
+  "retainedPhases": 112,
+  "seeds": [
+    103761053,
+    103761253,
+    103761169
+  ],
+  "completeAudit": false,
+  "formalPromotion": false,
+  "observedActualGamesAtLeast": 3,
+  "retainedWindows": 5,
+  "observedStrictWindowsInFirst3": 0,
+  "scope": "Original interrupted 103760001\u2013103762000. First3 complete raw, five native windows zero strict observed; incomplete, no formal rejection or development, no re-draw. Whole envelope retired."
+}

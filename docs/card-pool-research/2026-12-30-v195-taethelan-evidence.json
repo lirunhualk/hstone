@@ -1,0 +1,51 @@
+{
+  "scope": "Only currently playable BG28_HERO_800p third purchased spell; armor unchanged 18; official 36.2 EN explicitly confirms, fixed EN/ZH old and new match. Chinese 36.2 page lacks hero change section, do not claim Chinese patch text includes it.",
+  "officialEn": "https://hearthstone.blizzard.com/en-us/news/24290432/36-2-patch-notes",
+  "officialZh": "https://hs.blizzard.cn/news/24290432/index.html",
+  "cards": {
+    "hero": "BG28_HERO_800",
+    "power": "BG28_HERO_800p",
+    "localHero": "hero-taethelan-bloodwatcher",
+    "localPower": "hero-power-reliquary-research",
+    "oldArmor": 18,
+    "newArmor": 18
+  },
+  "fixedSources": [
+    {
+      "version": 247416,
+      "language": "enUS",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "heroName": "Tae'thelan Bloodwatcher",
+      "powerName": "Reliquary Research",
+      "text": "[x]Every fourth Tavern spell\nyou buy costs (0).",
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json"
+    },
+    {
+      "version": 247416,
+      "language": "zhCN",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "heroName": "泰瑟兰·血望者",
+      "powerName": "神圣遗物学会研究",
+      "text": "你每购买四张酒馆法术牌，第四张消耗的铸币为（0）枚。",
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json"
+    },
+    {
+      "version": 260747,
+      "language": "enUS",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "heroName": "Tae'thelan Bloodwatcher",
+      "powerName": "Reliquary Research",
+      "text": "[x]Every third Tavern spell\nyou buy costs (0).\n<i>(2 left!)</i>",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json"
+    },
+    {
+      "version": 260747,
+      "language": "zhCN",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "heroName": "泰瑟兰·血望者",
+      "powerName": "神圣遗物学会研究",
+      "text": "你每购买三张酒馆法术牌，第三张消耗的铸币为（0）枚。<i>（还剩2张！）</i>",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json"
+    }
+  ]
+}

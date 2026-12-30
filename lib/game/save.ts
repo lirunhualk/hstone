@@ -1,3 +1,4 @@
+import {hasV195Rules,TAE_THELAN_POWER} from "./s15-rotation-v195.ts";
 import {hasV194Rules,SAURFANG_POWER,RAKANISHU_POWER} from "./s15-rotation-v194.ts";
 import {hasV193Rules,isV193RetiredTavernSpell} from "./s15-rotation-v193.ts";
 import {hasV191Rules,isV191RetiredMinion} from "./s15-rotation-v191.ts";
@@ -530,6 +531,10 @@ function repairHeroPowerCounters(
     }
     if (hasV183Rules(value.contentVersion) && player.heroPowerId===S15_RENO_POWER_ID &&
       (!isRecord(player.heroPowerCounters) || (player.heroPowerCounters.renoUsed!==0 && player.heroPowerCounters.renoUsed!==1))) return false;
+    if(hasV195Rules(value.contentVersion)&&player.heroPowerId===TAE_THELAN_POWER){
+      const c=player.heroPowerCounters;
+      if(!isRecord(c)||c.taethelanInterval!==3||typeof c.taethelanSpells!=="number"||!Number.isSafeInteger(c.taethelanSpells)||c.taethelanSpells<0||c.taethelanSpells>2)return false;
+    }
     if(hasV194Rules(value.contentVersion)&&(player.heroPowerId===SAURFANG_POWER||player.heroPowerId===RAKANISHU_POWER)){
       const c=player.heroPowerCounters;
       if(!isRecord(c))return false;

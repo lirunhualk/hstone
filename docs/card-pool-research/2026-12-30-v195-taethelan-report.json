@@ -1,0 +1,108 @@
+{
+  "spec": {
+    "blockStart": 103770001,
+    "blockSize": 2000,
+    "salt": "r226-v195-taethelan-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "2736d62105ae579c8b89fa0bd0daae3319b1e7aa365580907cebfae81aea3b17",
+  "rawSha256": "ad425fcbb19a96cca67f6a2e717d0cb6edcf42d3ddabed8b48c884a9b80d5b37",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 714,
+      "saves": 714,
+      "assigns": 4,
+      "buys": 476,
+      "freeByHero": 152,
+      "freePositiveMarginal": 147,
+      "coinsSaved": 288,
+      "healthSaved": 8,
+      "zeroFromOther": 7,
+      "healthBuys": 14,
+      "sharedFreeOverlap": 0,
+      "sharedDiscountOverlap": 7,
+      "midLateBuys": 291,
+      "midLateDue": 95,
+      "profiles": {
+        "deathrattle": 113,
+        "triple": 106,
+        "balanced": 57,
+        "economy": 31,
+        "magnetic": 55,
+        "tempo": 70,
+        "powerLevel": 44
+      },
+      "dueProfiles": {
+        "deathrattle": 37,
+        "triple": 32,
+        "balanced": 18,
+        "economy": 10,
+        "magnetic": 18,
+        "tempo": 23,
+        "powerLevel": 14
+      },
+      "aiSeats": {
+        "player-7": 113,
+        "player-4": 106,
+        "player-1": 57,
+        "player-6": 31,
+        "player-2": 55,
+        "player-3": 70,
+        "player-5": 44
+      },
+      "dueAiSeats": {
+        "player-7": 37,
+        "player-4": 32,
+        "player-1": 18,
+        "player-6": 10,
+        "player-2": 18,
+        "player-3": 23,
+        "player-5": 14
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 150,
+      "saves": 150,
+      "assigns": 1,
+      "buys": 91,
+      "freeByHero": 21,
+      "freePositiveMarginal": 21,
+      "coinsSaved": 41,
+      "healthSaved": 7,
+      "zeroFromOther": 0,
+      "healthBuys": 8,
+      "sharedFreeOverlap": 0,
+      "sharedDiscountOverlap": 0,
+      "midLateBuys": 56,
+      "midLateDue": 14,
+      "profiles": {
+        "balanced": 10,
+        "tempo": 37,
+        "powerLevel": 24,
+        "deathrattle": 20
+      },
+      "dueProfiles": {
+        "balanced": 2,
+        "tempo": 9,
+        "powerLevel": 5,
+        "deathrattle": 5
+      },
+      "aiSeats": {
+        "player-1": 10,
+        "player-3": 37,
+        "player-5": 24,
+        "player-7": 20
+      },
+      "dueAiSeats": {
+        "player-1": 2,
+        "player-3": 9,
+        "player-5": 5,
+        "player-7": 5
+      }
+    },
+    "parity": 864,
+    "promotion": false
+  }
+}

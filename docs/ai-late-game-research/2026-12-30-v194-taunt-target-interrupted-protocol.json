@@ -1,0 +1,58 @@
+{
+  "spec": {
+    "blockStart": 103760001,
+    "blockSize": 2000,
+    "salt": "r226-v194-taunt-target-native-v1",
+    "candidateCount": 2000,
+    "selectCount": 24
+  },
+  "schedule": [
+    103761053,
+    103761253,
+    103761169,
+    103761745,
+    103760033,
+    103760694,
+    103760178,
+    103760567,
+    103760657,
+    103760242,
+    103760708,
+    103760086,
+    103761660,
+    103760451,
+    103760646,
+    103761891,
+    103760780,
+    103760458,
+    103760996,
+    103760321,
+    103761263,
+    103761222,
+    103761560,
+    103761788
+  ],
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v194",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v194",
+    "poolHash": "cd135785dbd729e9211b822eb260cb3216665f5203c6590ea3ac9e55a4fcdf5a",
+    "initialHealth": 40
+  },
+  "sources": {
+    "./diagnose-ai-taunt-target-v1.ts": "14df32059b608f19bb35b8e1d758a99ccab21c111cc343e913d373724c4cddc4",
+    "../lib/game/engine.ts": "aab39c61d2e3701056c928a0dc943c040d22d2b63891ac24129ec09b96a31f0a"
+  },
+  "maxPhases": 80,
+  "selection": "first 24 hash ordered seeds, no outcome or lobby conditioning; no replacements",
+  "gate": {
+    "combinedMinIndependentGames": 12,
+    "combinedAll7Profiles": true,
+    "eachEffectMinIndependentGames": 4,
+    "eachEffectMinProfiles": 3,
+    "roundMin": 9,
+    "tierMin": 4,
+    "rule": "Both native Fortify and Defenders Rites have the shared fixed vector plus permanent Taunt and same bonus-keyword path; separate effect safety and counts. Actual successful own-board legal hand cast, original new-Taunt recurring engine without deliberate death/attachments, alt existing permanent safe nonrecurring no-death tank with pre-health >= chosen. No bonus-keyword watchers; exact board IDs and global state excluding board (own hand/shop/resources, pools, RNG, other players); every body's nonstat not-taunt metadata equal; actual new Taunt true and alternate chosen protected, alt tank still taunted, only expected target stats differ, equal total A and H, exact actual target-vector equivalence, no pending. Both original engine and alternate tank appear in actual subsequent combat. No hidden opponent/future information used as runtime feature; no replay, no policy promotion."
+  }
+}

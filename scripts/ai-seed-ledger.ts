@@ -3687,6 +3687,9 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
     Object.freeze({id:"frostlamp-v193-103720001-sale-transfer-observation",disposition:"consumed",startSeed:103720001,endSeed:103722000,retirementReason:"24-real-native-games-rejected-both-effects-cloud-loss-last-nine-raw-no-replay"}),
     Object.freeze({id:"frostlamp-v194-103730001-interrupted-hero-growth-smoke",disposition:"consumed",startSeed:103730001,endSeed:103732000,retirementReason:"independent-frozen-hero-growth-run-interrupted-cloud-loss-no-replay"}),
     Object.freeze({id:"frostlamp-v194-103740001-hero-growth-smoke",disposition:"consumed",startSeed:103740001,endSeed:103742000,retirementReason:"independent-20-new-4-legacy-native-hero-growth-smoke"}),
+    Object.freeze({id:"frostlamp-v195-103750001-interrupted-taethelan",disposition:"consumed",startSeed:103750001,endSeed:103752000,retirementReason:"frozen-native-hero-cycle-smoke-cloud-loss-16-raw-preserved-no-replay"}),
+    Object.freeze({id:"frostlamp-v194-103760001-interrupted-taunt-target",disposition:"consumed",startSeed:103760001,endSeed:103762000,retirementReason:"frozen-native-taunt-observation-cloud-loss-3-raw-preserved-incomplete-no-replay"}),
+    Object.freeze({id:"frostlamp-v195-103770001-taethelan-native-smoke",disposition:"consumed",startSeed:103770001,endSeed:103772000,retirementReason:"fresh-independent-public-CI-20-new-4-legacy-native-hero-cycle-smoke"}),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
