@@ -705,6 +705,38 @@ export type NeutralTrinketPriceReceipt=
  | {kind:"anvil";seat:PlayerId;profile:string;round:number;id:string;targetId:string;tribes:readonly Tribe[];attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number;ghost:boolean}
  | {kind:"eye";seat:PlayerId;profile:string;round:number;id:string;targetId:string;tribes:readonly Tribe[];result:"added"|"handFull"|"noCandidate"|"noOwner";handBefore:number;handAfter:number;ghost:boolean};
 const neutralTrinketPriceObservers=new WeakMap<GameState,(r:NeutralTrinketPriceReceipt)=>void>();
+/** Offline diagnostic only: all information is from the active seat before the
+ * standard native Trinket choice. The intervention has no policy call site. */
+export interface NeutralTrinketOpportunity {
+ readonly seat:PlayerId;readonly profile:string;readonly round:number;readonly tier:TrinketTier;readonly source:string;
+ readonly gold:number;readonly healthWithArmor:number;readonly tavernTier:number;readonly handSize:number;
+ readonly board:readonly {id:string;definitionId:string;tribes:readonly Tribe[];attack:number;health:number;golden:boolean;taunt:boolean;divineShield:boolean;reborn:boolean}[];
+ readonly options:readonly {id:string;cardId:string;cost:number;affordable:boolean;score:number;matchingMinions:number}[];
+ readonly baselineChosenId:string|null;
+ readonly actualChosenId:string|null;
+ readonly acquired:boolean;
+ readonly chargedCost:number;
+ readonly goldSpentDelta:number;
+ readonly goldAfter:number;
+}
+export interface NeutralTrinketOpportunityIntervention {
+ readonly seat:PlayerId;readonly round:number;readonly source:string;readonly optionId:string;readonly baselineChosenId:string;
+}
+interface NeutralTrinketOpportunitySession {
+ readonly rows:NeutralTrinketOpportunity[];
+ readonly intervention?:NeutralTrinketOpportunityIntervention;
+ interventions:number;
+}
+const neutralTrinketOpportunitySessions=new WeakMap<GameState,NeutralTrinketOpportunitySession>();
+/** Frozen independent development admission, evaluated solely on visible state. */
+export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOpportunity,"seat"|"source"|"board"|"handSize"|"options"|"baselineChosenId">,optionId:string):boolean{
+ if(offer.seat==="player-0"||(offer.source!=="lesser-trinket-offer"&&offer.source!=="greater-trinket-offer"))return false;
+ const option=offer.options.find(d=>d.id===optionId);
+ if(!option||!option.affordable||!isNeutralPriceTrinket(option.cardId)||!offer.baselineChosenId||offer.baselineChosenId===optionId)return false;
+ if(!offer.options.some(d=>d.id===offer.baselineChosenId&&d.affordable))return false;
+ if(offer.board.filter(m=>m.tribes.length===0).length<2)return false;
+ return option.cardId!==S15_NEUTRAL_EYE_ID||offer.handSize<=8;
+}
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
  if((hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId)))return getTrinketDefinition(definition.id,state.contentVersion);
@@ -4617,7 +4649,26 @@ function offerTrinkets(
     const choose=(generation?:AiPolicyGeneration)=>drawn
       .filter(definition=>definition.cost<=player.gold)
       .sort((left,right)=>score(right,generation)-score(left,generation)||left.id.localeCompare(right.id))[0];
-    const choice=choose();
+    const originalChoice=choose();
+    let choice:TrinketDefinition|undefined=originalChoice;
+    const opportunitySession=neutralTrinketOpportunitySessions.get(state);
+    const interesting=opportunitySession&&drawn.some(d=>isNeutralPriceTrinket(d.cardId));
+    const opportunity=interesting?{
+      seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier,source:options.source,
+      gold:player.gold,healthWithArmor:player.health+player.armor,tavernTier:player.tavernTier,handSize:player.hand.length,
+      board:player.board.map(m=>({id:m.instanceId,definitionId:m.definitionId,tribes:[...m.tribes],attack:m.attack,health:m.health,golden:m.golden,taunt:m.taunt,divineShield:m.divineShield,reborn:m.reborn})),
+      options:drawn.map(d=>({id:d.id,cardId:d.cardId,cost:d.cost,affordable:d.cost<=player.gold,score:score(d),matchingMinions:player.board.filter(m=>d.associatedTribes.some(tribe=>minionHasTribe(m,tribe))).length})),
+      baselineChosenId:originalChoice?.id??null,
+    }:null;
+    const intervention=opportunitySession?.intervention;
+    if(opportunity&&opportunitySession&&intervention&&intervention.seat===player.id&&intervention.round===state.round&&intervention.source===options.source){
+      if(opportunitySession.interventions!==0||intervention.baselineChosenId!==opportunity.baselineChosenId||!qualifiesNeutralTrinketOpportunity(opportunity,intervention.optionId))throw Error("neutral trinket diagnostic intervention did not match a frozen real eligible offer");
+      choice=drawn.find(d=>d.id===intervention.optionId);
+      if(!choice)throw Error("missing native diagnostic option");
+      opportunitySession.interventions++;
+    }
+    const goldSpentBefore=opportunity?player.goldSpentThisTurn:0;
+    let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
     const forest=drawn.find(d=>d.cardId===HEART_OF_THE_FOREST_CARD_ID);
@@ -4644,14 +4695,14 @@ function offerTrinkets(
       const additionalTrinketSourceId =
         options.additionalTrinketSourceId?.(player) ?? null;
       if (replaceTrinketId) {
-        replaceTripVouchersWithGreaterTrinket(
+        acquired=replaceTripVouchersWithGreaterTrinket(
           state,
           player,
           replaceTrinketId,
           choice,
         );
       } else if (additionalTrinketSourceId) {
-        grantAdditionalLesserFromMysteriousOrb(
+        acquired=grantAdditionalLesserFromMysteriousOrb(
           state,
           player,
           additionalTrinketSourceId,
@@ -4659,9 +4710,11 @@ function offerTrinkets(
         );
       } else {
         const granted=applyTrinketDefinition(state, player, choice);
+        acquired=granted;
         if(compare) comparison?.onCompared(player.id,granted&&choice.id!==reference?.id,"trinket");
       }
     }
+    if(opportunity&&opportunitySession)opportunitySession.rows.push({...opportunity,actualChosenId:choice?.id??null,acquired,chargedCost:acquired?choice?.cost??0:0,goldSpentDelta:player.goldSpentThisTurn-goldSpentBefore,goldAfter:player.gold});
   }
   if (!humanCanChoose) {
     return false;
@@ -46598,6 +46651,17 @@ export function advanceHeadlessGameWithNeutralTrinketPriceDiagnostics(state:Game
  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
  finally{neutralTrinketPriceObservers.delete(next);}
  for(const row of rows)observe(row);return next;
+}
+/** Isolated one-phase native counterfactual; disabled by default and cannot
+ * alter the supplied state. A requested override must match exactly once. */
+export function advanceHeadlessGameWithNeutralTrinketOpportunityDiagnostics(state:GameState,intervention?:NeutralTrinketOpportunityIntervention):{next:GameState;offers:NeutralTrinketOpportunity[];receipts:NeutralTrinketPriceReceipt[];interventions:number}{
+ assertHeadlessInvariant(state,"input");
+ const next=cloneState(state),session:NeutralTrinketOpportunitySession={rows:[],intervention,interventions:0},receipts:NeutralTrinketPriceReceipt[]=[];
+ neutralTrinketOpportunitySessions.set(next,session);neutralTrinketPriceObservers.set(next,r=>receipts.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{neutralTrinketOpportunitySessions.delete(next);neutralTrinketPriceObservers.delete(next);}
+ if(intervention&&session.interventions!==1)throw Error("neutral trinket diagnostic requires exactly one matched native intervention");
+ return {next,offers:session.rows,receipts,interventions:session.interventions};
 }
 /** Identical ordinary advance; deliver native neutral receipts after invariants. */
 export function advanceHeadlessGameWithNeutralCoreSourceDiagnostics(state:GameState,observe:(r:AiNeutralCoreReceipt)=>void):GameState{

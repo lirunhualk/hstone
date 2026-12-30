@@ -1,0 +1,246 @@
+{
+  "spec": {
+    "blockStart": 103800001,
+    "blockSize": 2000,
+    "salt": "r229-v197-neutral-trinket-opportunities-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "b7084f216f72849638904be4367f12748b06841698c79eb34e0dc8fc098f7227",
+  "rawSha256": "77090724b31503cccca7d839601fa49295f87d94478ce48c4c37eb9c5b84c63c",
+  "summary": {
+    "games": 96,
+    "phases": 3444,
+    "saves": 3444,
+    "anvil": {
+      "offers": 64,
+      "affordable": 64,
+      "actualChosen": 0,
+      "actualAcquired": 0,
+      "atLeastTwoNeutral": 11,
+      "eligible": 9,
+      "branches": 9,
+      "bothBattle": 9,
+      "sameOpponent": 9,
+      "betterBattle": 4,
+      "equalBattle": 5,
+      "worseBattle": 0,
+      "damageReceivedReduction": 36,
+      "damageDealtChange": 61,
+      "immediateGoldChange": 5,
+      "anvilTriggers": 22,
+      "anvilAttackGain": 856,
+      "anvilHealthGain": 872,
+      "eyeAdded": 0,
+      "eyeHandFull": 0,
+      "eyeNoCandidate": 0,
+      "eyeNoOwner": 0,
+      "baselineNativeAnvilTriggers": 0,
+      "baselineNativeEyeAdded": 0,
+      "independentGames": 9,
+      "profiles": [
+        "balanced",
+        "deathrattle",
+        "magnetic",
+        "powerLevel",
+        "tempo"
+      ],
+      "seats": [
+        "player-1",
+        "player-2",
+        "player-3",
+        "player-5",
+        "player-7"
+      ],
+      "qualifying": [
+        {
+          "seed": 103801142,
+          "seat": "player-2",
+          "profile": "magnetic",
+          "round": 9,
+          "option": "greater-trinket-bg30-magicitem-403"
+        },
+        {
+          "seed": 103800280,
+          "seat": "player-2",
+          "profile": "magnetic",
+          "round": 9,
+          "option": "greater-trinket-bg30-magicitem-403"
+        },
+        {
+          "seed": 103801493,
+          "seat": "player-1",
+          "profile": "balanced",
+          "round": 9,
+          "option": "greater-trinket-bg30-magicitem-403"
+        },
+        {
+          "seed": 103801694,
+          "seat": "player-5",
+          "profile": "powerLevel",
+          "round": 9,
+          "option": "greater-trinket-bg30-magicitem-403"
+        },
+        {
+          "seed": 103801416,
+          "seat": "player-7",
+          "profile": "deathrattle",
+          "round": 9,
+          "option": "greater-trinket-bg30-magicitem-403"
+        },
+        {
+          "seed": 103800312,
+          "seat": "player-5",
+          "profile": "powerLevel",
+          "round": 9,
+          "option": "greater-trinket-bg30-magicitem-403"
+        },
+        {
+          "seed": 103800597,
+          "seat": "player-2",
+          "profile": "magnetic",
+          "round": 9,
+          "option": "greater-trinket-bg30-magicitem-403"
+        },
+        {
+          "seed": 103800732,
+          "seat": "player-3",
+          "profile": "tempo",
+          "round": 9,
+          "option": "greater-trinket-bg30-magicitem-403"
+        },
+        {
+          "seed": 103801649,
+          "seat": "player-1",
+          "profile": "balanced",
+          "round": 9,
+          "option": "greater-trinket-bg30-magicitem-403"
+        }
+      ],
+      "canInvestigateLater": false
+    },
+    "eye": {
+      "offers": 48,
+      "affordable": 48,
+      "actualChosen": 0,
+      "actualAcquired": 0,
+      "atLeastTwoNeutral": 11,
+      "eligible": 11,
+      "branches": 11,
+      "bothBattle": 11,
+      "sameOpponent": 11,
+      "betterBattle": 0,
+      "equalBattle": 8,
+      "worseBattle": 3,
+      "damageReceivedReduction": -17,
+      "damageDealtChange": -14,
+      "immediateGoldChange": -7,
+      "anvilTriggers": 0,
+      "anvilAttackGain": 0,
+      "anvilHealthGain": 0,
+      "eyeAdded": 18,
+      "eyeHandFull": 0,
+      "eyeNoCandidate": 0,
+      "eyeNoOwner": 0,
+      "baselineNativeAnvilTriggers": 0,
+      "baselineNativeEyeAdded": 0,
+      "independentGames": 11,
+      "profiles": [
+        "balanced",
+        "deathrattle",
+        "economy",
+        "magnetic",
+        "powerLevel",
+        "tempo"
+      ],
+      "seats": [
+        "player-1",
+        "player-2",
+        "player-3",
+        "player-5",
+        "player-6",
+        "player-7"
+      ],
+      "qualifying": [
+        {
+          "seed": 103801985,
+          "seat": "player-6",
+          "profile": "economy",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        },
+        {
+          "seed": 103800429,
+          "seat": "player-1",
+          "profile": "balanced",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        },
+        {
+          "seed": 103801902,
+          "seat": "player-7",
+          "profile": "deathrattle",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        },
+        {
+          "seed": 103800990,
+          "seat": "player-5",
+          "profile": "powerLevel",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        },
+        {
+          "seed": 103801426,
+          "seat": "player-7",
+          "profile": "deathrattle",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        },
+        {
+          "seed": 103801526,
+          "seat": "player-3",
+          "profile": "tempo",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        },
+        {
+          "seed": 103801416,
+          "seat": "player-7",
+          "profile": "deathrattle",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        },
+        {
+          "seed": 103800597,
+          "seat": "player-2",
+          "profile": "magnetic",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        },
+        {
+          "seed": 103800700,
+          "seat": "player-1",
+          "profile": "balanced",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        },
+        {
+          "seed": 103801671,
+          "seat": "player-2",
+          "profile": "magnetic",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        },
+        {
+          "seed": 103800398,
+          "seat": "player-5",
+          "profile": "powerLevel",
+          "round": 6,
+          "option": "lesser-trinket-bg30-magicitem-981"
+        }
+      ],
+      "canInvestigateLater": false
+    },
+    "promotion": false
+  }
+}
