@@ -1,0 +1,55 @@
+name: R227 frozen fresh native v196 Heart of the Forest rules audit only
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  native-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 5f3ae637a800da19a6dc20101072d83d7f32b014
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert frozen candidate and parent
+        run: |
+          test "$(git rev-parse HEAD)" = "5f3ae637a800da19a6dc20101072d83d7f32b014"
+          test "$(git rev-parse HEAD^{tree})" = "14de627569877c1f989416f0fefbca8073339f2b"
+          test "$(git rev-parse HEAD^)" = "b421162227e50f81ada327a04cdec2d0c72369c6"
+      - run: npm ci --no-audit --no-fund
+      - name: Frozen independent 20 new and 4 legacy native games
+        run: |
+          mkdir -p /tmp/r227-parent
+          git archive HEAD^ | tar -x -C /tmp/r227-parent
+          ln -s "$PWD/node_modules" /tmp/r227-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-30-v196-heart-forest"
+          node --experimental-strip-types scripts/smoke-s15-v196-heart-forest.ts --baseline-dir /tmp/r227-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r227-run-raw.jsonl --report /tmp/r227-run-report.json
+      - name: Preserve exact original raw and report in downloadable public job log
+        if: always()
+        run: |
+          if test -f /tmp/r227-run-raw.jsonl; then
+            gzip -n -c /tmp/r227-run-raw.jsonl >/tmp/r227-run-raw.jsonl.gz
+            wc -l /tmp/r227-run-raw.jsonl
+            sha256sum /tmp/r227-run-raw.jsonl /tmp/r227-run-raw.jsonl.gz
+            echo R227_RAW_GZ_BASE64_BEGIN
+            base64 -w 120 /tmp/r227-run-raw.jsonl.gz
+            echo R227_RAW_GZ_BASE64_END
+          fi
+          if test -f /tmp/r227-run-report.json; then
+            echo R227_REPORT_BASE64_BEGIN
+            base64 -w 120 /tmp/r227-run-report.json
+            echo R227_REPORT_BASE64_END
+          fi
+      - name: Verify original complete archive without replay
+        run: |
+          P="$PWD/docs/card-pool-research/2026-12-30-v196-heart-forest"
+          node --experimental-strip-types scripts/smoke-s15-v196-heart-forest.ts --baseline-dir /tmp/r227-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r227-run-raw.jsonl.gz --report /tmp/r227-run-report.json --verify
+          git diff --exit-code
