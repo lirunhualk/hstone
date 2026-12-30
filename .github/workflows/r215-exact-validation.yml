@@ -1,0 +1,47 @@
+name: R227 exact v196 Heart of the Forest cost, independent evidence and genuine browser
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 565bfb07600cb9d3d0a6cc54ac9707ae0f3e5233
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "565bfb07600cb9d3d0a6cc54ac9707ae0f3e5233"
+          test "$(git rev-parse HEAD^{tree})" = "ca4b075b0baeb47f2a25f4f0c3aed99eccf80658"
+          test "$(git rev-parse HEAD^)" = "b421162227e50f81ada327a04cdec2d0c72369c6"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - name: Obtain exact official trinket artwork
+        run: npm run assets:sync -- --card-id BG32_MagicItem_801t
+      - run: npm run build:pages
+      - name: Verify original complete fresh archive without replay
+        run: |
+          mkdir -p /tmp/r227-parent
+          git archive HEAD^ | tar -x -C /tmp/r227-parent
+          ln -s "$PWD/node_modules" /tmp/r227-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-30-v196-heart-forest"
+          node --experimental-strip-types scripts/smoke-s15-v196-heart-forest.ts --baseline-dir /tmp/r227-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r227-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Actual Chromium three viewport new and legacy cost, artwork, native hand casts and reload
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r227-browser
+        run: node --experimental-strip-types scripts/verify-v196-heart-forest-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
