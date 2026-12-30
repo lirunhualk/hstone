@@ -3635,6 +3635,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103642000,
       retirementReason: "predeclared-independent-20-new-4-legacy-reviewed-native-rule-smoke",
     }),
+    Object.freeze({
+      id: "frostlamp-v190-103650001-forest-bounty-choice",
+      disposition: "consumed",
+      startSeed: 103650001,
+      endSeed: 103652000,
+      retirementReason: "predeclared-24-game-native-choice-observation-zero-positive-owned-no-policy-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v191-103660001-mrrglton-ordinary-retirement",
+      disposition: "consumed",
+      startSeed: 103660001,
+      endSeed: 103662000,
+      retirementReason: "predeclared-independent-20-new-4-legacy-mrrglton-ordinary-retirement-and-explicit-generated-source-smoke",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

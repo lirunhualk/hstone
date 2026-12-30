@@ -17,6 +17,7 @@ import {hasV161Rules,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
 import {addWinnersBread,pendingWinnersBread,takeWinnersBread,winnersBreadRound} from "./winners-bread.ts";
 import {hasV159Rules,S15_CORRUPTED_COIN_ID} from "./s15-rotation-v159.ts";
 import {hasV158Rules,S15_MANGLED_BANDIT_ID} from "./s15-rotation-v158.ts";
+import {hasV191Rules,isV191GeneratedParent,isV191RetiredMinion} from "./s15-rotation-v191.ts";
 import {hasV190Rules,S15_TUMULTUOUS_GROWTH_ID} from "./s15-rotation-v190.ts";
 import {hasV189Rules,S15_FOREST_BOUNTY_ID,FOREST_BOUNTY_ALL,forestBountyTargetId,forestBountyTargetOption} from "./s15-rotation-v189.ts";
 import {hasV157Rules,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "./s15-rotation-v157.ts";
@@ -2446,17 +2447,20 @@ function addRandomSharedPoolMinionToHand(
   return true;
 }
 
+export type AiMrrgltonRetirementReceipt=
+ | {kind:"sticker";seat:PlayerId;round:number;definitionId:string;handBefore:number;handAfter:number;accepted:boolean;parentsAfter:{id:string;definitionId:string;golden:boolean;poolCopies:number}[]}
+ | {kind:"explicitShopCopy";round:number;definitionId:string;id:string;poolCopies:number;poolCopiesOnPurchase:number}
+ | {kind:"purchase";seat:PlayerId;round:number;definitionId:string;id:string;currency:"gold"|"health";cost:number;poolCopies:number;lastHelpfulRefreshKind:PlayerState["lastHelpfulRefreshKind"]};
+const aiMrrgltonRetirementObservers=new WeakMap<GameState,(r:AiMrrgltonRetirementReceipt)=>void>();
 function addRandomMrrgltonToHand(
   state: GameState,
   player: PlayerState,
 ): void {
-  addGeneratedMinionCopyToHand(
-    state,
-    player,
-    MRRGLTON_PORTRAIT_DEFINITION_IDS[
-      randomIndex(state, MRRGLTON_PORTRAIT_DEFINITION_IDS.length)
-    ],
-  );
+  const definitionId=MRRGLTON_PORTRAIT_DEFINITION_IDS[randomIndex(state,MRRGLTON_PORTRAIT_DEFINITION_IDS.length)];
+  const observer=aiMrrgltonRetirementObservers.get(state),handBefore=player.hand.length,instanceBefore=state.nextInstanceId;
+  addGeneratedMinionCopyToHand(state,player,definitionId);
+  observer?.({kind:"sticker",seat:player.id,round:state.round,definitionId,handBefore,handAfter:player.hand.length,accepted:state.nextInstanceId>instanceBefore,
+    parentsAfter:[...player.board,...player.hand].flatMap(c=>c.kind==="minion"&&isV191GeneratedParent(c.definitionId)?[{id:c.instanceId,definitionId:c.definitionId,golden:c.golden,poolCopies:c.poolCopies}]:[])});
 }
 
 function addRandomWarbandTypeMinionToHand(
@@ -15220,6 +15224,9 @@ function buyMinion(
     currency: quote.currency, cost: quote.cost,
     ...(quote.bankerGoldSaved?{bankerGoldSaved:quote.bankerGoldSaved}:{}),
   });
+  if(minionHasTribe(minion,"murloc")||isV191RetiredMinion(minion.definitionId))aiMrrgltonRetirementObservers.get(state)?.({
+    kind:"purchase",seat:player.id,round:state.round,definitionId:minion.definitionId,id:minion.instanceId,
+    currency:quote.currency,cost:quote.cost,poolCopies:minion.poolCopies,lastHelpfulRefreshKind:player.lastHelpfulRefreshKind});
   applyAfterCardPurchaseTrinkets(state, player);
   applyAfterMinionPurchasedTrinkets(
     state,
@@ -19356,15 +19363,20 @@ function drawOrGenerateSpecificWisdomballCopy(
           definition.tier,
           (candidate) => candidate.id === definitionId,
         );
+  const recordCopy=(m:BoardMinionInstance)=>{if(isV191RetiredMinion(definitionId))aiMrrgltonRetirementObservers.get(state)?.({
+    kind:"explicitShopCopy",round:state.round,definitionId,id:m.instanceId,poolCopies:m.poolCopies,poolCopiesOnPurchase:m.poolCopiesOnPurchase??0});};
   if (pooled) {
+    recordCopy(pooled);
     return pooled;
   }
   const generated = createMinionInstance(state, definitionId, 0);
-  if (!(hasV165Rules(state.contentVersion)&&definitionId===S15_GENERATED_SURPRISE_ID) &&
+  if (!(hasV191Rules(state.contentVersion)&&isV191GeneratedParent(definitionId)) &&
+      !(hasV165Rules(state.contentVersion)&&definitionId===S15_GENERATED_SURPRISE_ID) &&
       definition.collectible !== false &&
       ((state.contentVersion !== S15_V108_ROSTER_VERSION && (state.contentVersion !== S15_V109_ROSTER_VERSION && (state.contentVersion !== S15_V110_ROSTER_VERSION && (state.contentVersion !== S15_V111_ROSTER_VERSION && (state.contentVersion !== S15_V112_ROSTER_VERSION && (state.contentVersion !== S15_V113_ROSTER_VERSION && (state.contentVersion !== S15_V114_ROSTER_VERSION && (state.contentVersion !== S15_V115_ROSTER_VERSION && (state.contentVersion !== S15_V116_ROSTER_VERSION && (state.contentVersion !== S15_V117_ROSTER_VERSION && (state.contentVersion !== S15_V118_ROSTER_VERSION && (state.contentVersion !== S15_V119_ROSTER_VERSION && (state.contentVersion !== S15_V120_ROSTER_VERSION && (state.contentVersion !== S15_V121_ROSTER_VERSION && (state.contentVersion !== S15_V122_ROSTER_VERSION && (state.contentVersion !== S15_V123_ROSTER_VERSION && (state.contentVersion !== S15_V124_ROSTER_VERSION && (state.contentVersion !== S15_V125_ROSTER_VERSION && (state.contentVersion !== S15_V126_ROSTER_VERSION && (state.contentVersion !== S15_V127_ROSTER_VERSION && (state.contentVersion !== S15_V128_ROSTER_VERSION && (state.contentVersion !== S15_V129_ROSTER_VERSION && (state.contentVersion !== S15_V130_ROSTER_VERSION && (state.contentVersion !== S15_V131_ROSTER_VERSION && (state.contentVersion !== S15_V132_ROSTER_VERSION && (state.contentVersion !== S15_V133_ROSTER_VERSION && (state.contentVersion !== S15_V134_ROSTER_VERSION && (state.contentVersion !== S15_V135_ROSTER_VERSION && (state.contentVersion !== S15_V136_ROSTER_VERSION && (state.contentVersion !== S15_V137_ROSTER_VERSION && (state.contentVersion !== S15_V138_ROSTER_VERSION && (state.contentVersion !== S15_V139_ROSTER_VERSION && (state.contentVersion !== S15_V140_ROSTER_VERSION && (state.contentVersion !== S15_V141_ROSTER_VERSION && (state.contentVersion !== S15_V142_ROSTER_VERSION && !hasV143Rules(state.contentVersion)))))))))))))))))))))))))))))))))))) || !S15_CHROMADRAKE_IDS.includes(definitionId))) {
     generated.poolCopiesOnPurchase = 1;
   }
+  recordCopy(generated);
   return generated;
 }
 
@@ -19873,6 +19885,62 @@ export type AiForestBountyReceipt=
  | {kind:"pulse";seat:PlayerId;round:number;spellId:string;origin:"hand"|"automatic";branch:"single"|"all";pulse:number;expectedAttack:number;expectedHealth:number;
     targets:Array<{id:string;zone:"board"|"shop";golden:boolean;attackDelta:number;healthDelta:number}>};
 const aiForestBountyObservers=new WeakMap<GameState,(r:AiForestBountyReceipt)=>void>();
+type ForestChoiceBody={id:string;definitionId:string;golden:boolean;attack:number;health:number};
+type ForestChoiceSnapshot={
+  board:ForestChoiceBody[];hand:ForestChoiceBody[];shop:ForestChoiceBody[];
+  handIds:string[];resources:Record<string,number>;ownMeta:string;cardMeta:string[];
+  rng:number;pending:boolean;globalUnchanged:boolean;
+};
+export type AiForestBountyChoiceObservation={
+  seat:PlayerId;round:number;tier:MinionTier;profile:string;spellId:string;baselineTarget:string|null;
+  visibleTargets:{id:string;zone:"board"|"shop";definitionId:string;golden:boolean}[];
+  before:ForestChoiceSnapshot;baseline:ForestChoiceSnapshot;
+  alternatives:{target:string|null;accepted:boolean;settled:ForestChoiceSnapshot}[];
+};
+const aiForestBountyChoiceObservers=new WeakMap<GameState,(r:AiForestBountyChoiceObservation)=>void>();
+
+// The comparison's only allowed numerical differences are known monotonic
+// resources or persistent buff counters. Any unmodeled difference fails
+// closed in the independent archive. No policy reads this observer.
+const forestChoiceResourceKeys=[
+  "gold","health","armor","freeRefreshes","maxGold","tavernSpellsCast","tavernSpellsCastThisTurn",
+  "beastArmyAttackBonus","beastArmyHealthBonus","bloodGemAttack","bloodGemHealth",
+  "tavernMinionAttackBonus","tavernMinionHealthBonus","tavernMinionAttackBonusThisTurn","tavernMinionHealthBonusThisTurn",
+] as const satisfies readonly (keyof PlayerState)[];
+function forestChoiceGlobal(state:GameState,player:PlayerState):string{
+  // Other players and shared state are only compared for equality; no
+  // hidden value is exported, inspected by a policy, or used as a feature.
+  return JSON.stringify({...state,players:state.players.filter(p=>p.id!==player.id)});
+}
+function forestChoiceSnapshot(state:GameState,player:PlayerState,globalBefore:string):ForestChoiceSnapshot{
+  const body=(c:BoardMinionInstance)=>({id:c.instanceId,definitionId:c.definitionId,golden:c.golden,attack:c.attack,health:c.health});
+  const cards=[...player.board,...player.hand,...player.shop];
+  const cardMeta=cards.map(c=>{
+    if(c.kind!=="minion")return JSON.stringify(c);
+    const metadata:Record<string,unknown>={...c};
+    delete metadata.attack;delete metadata.health;delete metadata.description;
+    return JSON.stringify(metadata);
+  });
+  const ownMeta:Record<string,unknown>={...player};delete ownMeta.board;delete ownMeta.hand;delete ownMeta.shop;
+  const resources:Record<string,number>={};
+  for(const key of forestChoiceResourceKeys){const value=player[key];resources[key]=typeof value==="number"?value:0;delete ownMeta[key];}
+  return {board:player.board.map(body),hand:player.hand.filter((c):c is BoardMinionInstance=>c.kind==="minion").map(body),shop:player.shop.map(body),
+    handIds:player.hand.map(c=>c.instanceId),resources,ownMeta:JSON.stringify(ownMeta),cardMeta,
+    rng:state.rngState,pending:state.pendingInteraction!==null,globalUnchanged:forestChoiceGlobal(state,player)===globalBefore};
+}
+function prepareForestChoiceObservation(state:GameState,player:PlayerState,card:TavernSpellInstance,target:BoardMinionInstance|undefined):(()=>void)|undefined{
+  const observe=aiForestBountyChoiceObservers.get(state);
+  if(!observe||player.isHuman||player.id==="player-0"||state.round<9||player.tavernTier<4||player.board.length===0)return;
+  const visibleTargets=forestBountyLegalTargets(player).map(c=>({id:c.instanceId,zone:player.board.includes(c)?"board" as const:"shop" as const,definitionId:c.definitionId,golden:c.golden}));
+  const globalBefore=forestChoiceGlobal(state,player),before=forestChoiceSnapshot(state,player,globalBefore),baselineTarget=target?.instanceId??null;
+  const alternatives=([null,...visibleTargets.map(c=>c.id)]).filter(id=>id!==baselineTarget).map(id=>{
+    const clone=cloneState(state),owner=findPlayer(clone,player.id)!;
+    const accepted=castTavernSpell(clone,owner,card.instanceId,undefined,{targetId:id});
+    return {target:id,accepted,settled:forestChoiceSnapshot(clone,owner,globalBefore)};
+  });
+  return ()=>observe({seat:player.id,round:state.round,tier:player.tavernTier,profile:getAiStrategyProfile(player.id).id,spellId:card.instanceId,baselineTarget,visibleTargets,before,
+    baseline:forestChoiceSnapshot(state,player,globalBefore),alternatives});
+}
 function forestBountyLegalTargets(player:PlayerState):BoardMinionInstance[]{
   // Same "a minion" scope as ordinary neutral direct Tavern stat buffs.
   return [...player.board,...player.shop].filter(c=>c.health>0);
@@ -20965,6 +21033,7 @@ function castTavernSpell(
   player: PlayerState,
   cardInstanceId: string,
   targetInstanceId?: string,
+  forestObservationOverride?: {targetId:string|null},
 ): boolean {
   const handIndex = player.hand.findIndex(
     (card) => card.instanceId === cardInstanceId,
@@ -20989,8 +21058,14 @@ function castTavernSpell(
   if(definition.effect==="tumultuousGrowth"&&(!hasV190Rules(state.contentVersion)||!target||!liveSpellTarget(player,definition,target)))return false;
   if(definition.effect==="forestBounty"){
     if(!hasV189Rules(state.contentVersion))return false;
-    if(!player.isHuman)target=chooseAiForestBountyTarget(player,addSquirkyStatBonus(recruitTavernSpellBuffBonus(player),card.squirkyStatBonus??0));
+    if(!player.isHuman){
+      if(forestObservationOverride){
+        target=forestObservationOverride.targetId===null?undefined:forestBountyLegalTargets(player).find(c=>c.instanceId===forestObservationOverride.targetId);
+        if(forestObservationOverride.targetId!==null&&!target)return false;
+      }else target=chooseAiForestBountyTarget(player,addSquirkyStatBonus(recruitTavernSpellBuffBonus(player),card.squirkyStatBonus??0));
+    }
   }
+  const finishForestObservation=definition.effect==="forestBounty"&&!forestObservationOverride?prepareForestChoiceObservation(state,player,card,target):undefined;
   const scholarTiming=aiBloodfinTimingObservers.get(state);
   if(scholarTiming&&(state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || (state.contentVersion === S15_V135_ROSTER_VERSION || (state.contentVersion === S15_V136_ROSTER_VERSION || (state.contentVersion === S15_V137_ROSTER_VERSION || (state.contentVersion === S15_V138_ROSTER_VERSION || (state.contentVersion === S15_V139_ROSTER_VERSION || (state.contentVersion === S15_V140_ROSTER_VERSION || (state.contentVersion === S15_V141_ROSTER_VERSION || (state.contentVersion === S15_V142_ROSTER_VERSION || hasV143Rules(state.contentVersion)))))))))))))&&
     card===leftmostCopyableTavernSpell(player)&&bloodfinReservableSpell(card)){
@@ -21131,6 +21206,7 @@ function castTavernSpell(
   for(const row of aiMarginalSpellDevelopment.get(state)?.rows??[]){
     if(row.seat===player.id&&row.round===state.round&&row.spellId===card.instanceId)row.spellCast=true;
   }
+  finishForestObservation?.();
   return true;
 }
 
@@ -46427,6 +46503,18 @@ export function advanceHeadlessGameWithTumultuousDiagnostics(state:GameState,obs
   const next=cloneState(state);aiTumultuousObservers.set(next,observe);
   try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
   finally{aiTumultuousObservers.delete(next);}
+}
+export function advanceHeadlessGameWithMrrgltonRetirementDiagnostics(state:GameState,observe:(r:AiMrrgltonRetirementReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);aiMrrgltonRetirementObservers.set(next,observe);
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
+  finally{aiMrrgltonRetirementObservers.delete(next);}
+}
+export function advanceHeadlessGameWithForestBountyChoiceObservation(state:GameState,observe:(r:AiForestBountyChoiceObservation)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);aiForestBountyChoiceObservers.set(next,observe);
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
+  finally{aiForestBountyChoiceObservers.delete(next);}
 }
 export function advanceHeadlessGameWithForestBountyDiagnostics(state:GameState,observe:(r:AiForestBountyReceipt)=>void):GameState{
   assertHeadlessInvariant(state,"input");

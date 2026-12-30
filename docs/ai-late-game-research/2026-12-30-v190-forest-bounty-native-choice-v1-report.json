@@ -1,0 +1,29 @@
+{
+  "sha256": "e747a90aabaf0e6cf96c81dd4b353119f03c85f88d40e7aa6ba437117a04cb15",
+  "gzipSha256": "3b3a620c31e2fa5c717d3f963463c65df3ecb9ddfe758c3aa43ccd3df9f92381",
+  "summary": {
+    "games": 24,
+    "phases": 832,
+    "windows": 17,
+    "group": 17,
+    "single": 0,
+    "profiles": {
+      "powerLevel": 3,
+      "magnetic": 3,
+      "triple": 2,
+      "balanced": 6,
+      "tempo": 1,
+      "economy": 2
+    },
+    "alternatives": 194,
+    "accepted": 194,
+    "norng": 181,
+    "positiveOwned": 0,
+    "strict": 0,
+    "strictGames": [],
+    "strictProfiles": [],
+    "bestExamples": [],
+    "gate": false,
+    "formalPromotion": false
+  }
+}
