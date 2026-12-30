@@ -1,0 +1,97 @@
+{
+  "spec": {
+    "blockStart": 103910001,
+    "blockSize": 2000,
+    "salt": "r239-v207-crowbar-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "441dbe63c4495b3cfe3240885d762e938e0ffaee2cf0a89222a0ef4de9f0583c",
+  "rawSha256": "9aaf7a826d9d6b6e6fee28c596eb4b6a6969f89128c56b5f5de322198c3376fa",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 738,
+      "saves": 738,
+      "offers": 5,
+      "affordable": 5,
+      "chosen": 1,
+      "paid": 1,
+      "tripPaid": 0,
+      "orbPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "mysteryCube": 0,
+      "recruitGains": 0,
+      "combatGains": 0,
+      "noTarget": 0,
+      "retainedCombat": 0,
+      "ghostCombat": 0,
+      "goldenSources": 0,
+      "goldenTargets": 0,
+      "dualSources": 0,
+      "allSources": 0,
+      "actualPaidGold": 0,
+      "directRecruitAttack": 0,
+      "directRecruitHealth": 0,
+      "directCombatAttack": 0,
+      "directCombatHealth": 0,
+      "extraAttackHealth": 0,
+      "otherReactiveHealth": 0,
+      "duplicatePulses": 0,
+      "origins": {},
+      "acquisitionProfiles": {
+        "tempo": 1
+      },
+      "acquisitionSeats": {
+        "player-3": 1
+      },
+      "gainSeats": {}
+    },
+    "old": {
+      "games": 4,
+      "phases": 132,
+      "saves": 132,
+      "offers": 3,
+      "affordable": 3,
+      "chosen": 1,
+      "paid": 1,
+      "tripPaid": 0,
+      "orbPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "mysteryCube": 0,
+      "recruitGains": 3,
+      "combatGains": 0,
+      "noTarget": 0,
+      "retainedCombat": 0,
+      "ghostCombat": 0,
+      "goldenSources": 1,
+      "goldenTargets": 0,
+      "dualSources": 0,
+      "allSources": 0,
+      "actualPaidGold": 0,
+      "directRecruitAttack": 36,
+      "directRecruitHealth": 36,
+      "directCombatAttack": 0,
+      "directCombatHealth": 0,
+      "extraAttackHealth": 0,
+      "otherReactiveHealth": 0,
+      "duplicatePulses": 0,
+      "origins": {
+        "shopPurchase": 2,
+        "tripleMerge": 1
+      },
+      "acquisitionProfiles": {
+        "triple": 1
+      },
+      "acquisitionSeats": {
+        "player-4": 1
+      },
+      "gainSeats": {
+        "player-4": 3
+      }
+    },
+    "parity": 870,
+    "promotion": false
+  }
+}

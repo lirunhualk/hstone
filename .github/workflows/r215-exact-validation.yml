@@ -1,53 +1,70 @@
-name: R239 frozen v207 Trusty Crowbar native audit
+name: R239 exact v207 Trusty Crowbar native archive and real Chromium
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  natural:
+  exact-candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: a7df355cfd2bc7846b6c0f4577cb90fed9b52f1a
+          ref: 193e8887e05a787681731b491886aaa3dff06fe9
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: exact frozen native candidate
+      - name: Assert exact candidate tree
         run: |
-          test "$(git rev-parse HEAD)" = "a7df355cfd2bc7846b6c0f4577cb90fed9b52f1a"
-          test "$(git rev-parse HEAD^{tree})" = "089e8545cb67fee587953f8a027eea147bfbc596"
+          test "$(git rev-parse HEAD)" = "193e8887e05a787681731b491886aaa3dff06fe9"
+          test "$(git rev-parse HEAD^{tree})" = "93653c5481afc50d7fba42b7904a90e5ca501628"
           test "$(git rev-parse HEAD^)" = "781b9dabb758083006b365225db829514e0da560"
+          git show -s --format='%H %T %P' HEAD
       - run: npm ci --no-audit --no-fund
-      - run: node --experimental-strip-types --test tests/crowbar-v207.test.ts
-      - name: Run one predeclared native 20+4 audit
+      - run: npm run check
+      - name: Obtain actual Trusty Crowbar artwork
+        run: npm run assets:sync -- --card-id BG35_MagicItem_713
+      - run: npm run build:pages
+      - name: Frozen native source digest and exact complete raw archive offline, no replay
         run: |
+          git fetch --no-tags --depth=1 origin a7df355cfd2bc7846b6c0f4577cb90fed9b52f1a
+          python - <<'PY'
+          import hashlib,json,pathlib,subprocess
+          p=pathlib.Path("docs/card-pool-research/2026-12-31-v207-crowbar-protocol.json")
+          protocol=json.loads(p.read_text())
+          amendment=json.loads(pathlib.Path("docs/card-pool-research/2026-12-31-v207-crowbar-amendment.json").read_text())
+          commit=amendment["frozenCandidateCommit"]
+          assert subprocess.check_output(["git","rev-parse",commit+"^{tree}"],text=True).strip()==amendment["frozenCandidateTree"]
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          for name,digest in protocol["candidateFilesSha256"].items():
+            original=subprocess.check_output(["git","show",commit+":"+name])
+            assert sha(original)==digest,name
+            final=pathlib.Path(name).read_bytes()
+            assert sha(final)==amendment["amendedFilesSha256"].get(name,digest),name
+            if name=="lib/game/engine.ts":
+              assert final.replace(b"const gain:CombatEnchantingGainResult=leftmost?",b"const gain=leftmost?",1)==original
+            if name=="scripts/ai-seed-ledger.ts":
+              assert sorted(final.splitlines())==sorted(original.splitlines())
+          PY
+          node --experimental-strip-types --input-type=module - <<'JS'
+          import assert from "node:assert/strict";import {readFileSync} from "node:fs";import {stripTypeScriptTypes} from "node:module";import {createHash} from "node:crypto";
+          const s=readFileSync("lib/game/engine.ts","utf8"),old=s.replace("const gain:CombatEnchantingGainResult=leftmost?","const gain=leftmost?");const a=stripTypeScriptTypes(old,{mode:"transform"}),b=stripTypeScriptTypes(s,{mode:"transform"});assert.equal(a,b);assert.equal(createHash("sha256").update(a).digest("hex"),"64c54cce5261e12db1516c9bc12f2242ba7b0c7e54d40407747ad3ba4de73502");
+          JS
           mkdir -p /tmp/r239-parent
           git archive HEAD^ | tar -x -C /tmp/r239-parent
           ln -s "$PWD/node_modules" /tmp/r239-parent/node_modules
           P="$PWD/docs/card-pool-research/2026-12-31-v207-crowbar"
-          node --experimental-strip-types scripts/smoke-s15-v207-crowbar.ts --baseline-dir /tmp/r239-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r239-native.jsonl --report /tmp/r239-report.json
-          gzip -n -c /tmp/r239-native.jsonl > /tmp/r239-native.jsonl.gz
-          node --experimental-strip-types scripts/smoke-s15-v207-crowbar.ts --baseline-dir /tmp/r239-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r239-native.jsonl.gz --report /tmp/r239-report.json --verify
-      - name: Print complete raw native archive and report for durable capture
-        if: always()
-        run: |
-          if test -f /tmp/r239-native.jsonl; then
-            gzip -n -c /tmp/r239-native.jsonl > /tmp/r239-native.jsonl.gz
-            sha256sum /tmp/r239-native.jsonl /tmp/r239-native.jsonl.gz
-            echo RAW_BASE64_R239_BEGIN
-            base64 -w0 /tmp/r239-native.jsonl.gz; echo
-            echo RAW_BASE64_R239_END
-          fi
-          if test -f /tmp/r239-report.json; then
-            echo REPORT_BASE64_R239_BEGIN
-            base64 -w0 /tmp/r239-report.json; echo
-            echo REPORT_BASE64_R239_END
-          fi
-      - run: git diff --exit-code
+          node --experimental-strip-types scripts/smoke-s15-v207-crowbar.ts --baseline-dir /tmp/r239-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r239-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Actual Chromium three viewports old/new Crowbar actual Recruit and combat Pirate acquisition, copies and reload
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r239-browser
+        run: node --experimental-strip-types scripts/verify-v207-crowbar-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
