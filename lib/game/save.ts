@@ -1,3 +1,4 @@
+import {hasV189Rules,S15_FOREST_BOUNTY_ID,FOREST_BOUNTY_ALL,forestBountyTargetOption} from "./s15-rotation-v189.ts";
 import {hasV185Rules,S15_OTHAAR_POWER_ID} from "./s15-rotation-v185.ts";
 import {hasV184Rules,S15_KRAGG_POWER_ID} from "./s15-rotation-v184.ts";
 import {hasV183Rules,S15_RENO_POWER_ID} from "./s15-rotation-v183.ts";
@@ -2881,6 +2882,7 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   const validSquirkyBonus=(n:unknown):boolean=>typeof n==="number"&&Number.isSafeInteger(n)&&n>0&&n%3===0;
   const invalidVersionedSpellCard=(card:unknown,hand:boolean):boolean=> {
     if(!isRecord(card))return false;
+    if(card.definitionId===S15_FOREST_BOUNTY_ID&&!hasV189Rules(value.contentVersion))return true;
     if(card.definitionId===S15_WINNERS_BREAD_ID&&!hasV161Rules(value.contentVersion))return true;
     if(card.squirkyStatBonus!==undefined){
       if(!hand||!hasV157Rules(value.contentVersion)||card.kind!=="tavernSpell"||
@@ -2895,7 +2897,19 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   if(isRecord(pending)){
     if(Array.isArray(pending.options)&&pending.options.some(c=>invalidVersionedSpellCard(c,false)))return false;
     if(pending.squirkyStatBonus!==undefined&&(!hasV157Rules(value.contentVersion)||pending.kind!=="tavernSpellChoice"||
-      pending.definitionId!=="tavern-spell-time-management"||!validSquirkyBonus(pending.squirkyStatBonus)))return false;
+      (pending.definitionId!=="tavern-spell-time-management"&&pending.definitionId!==S15_FOREST_BOUNTY_ID)||!validSquirkyBonus(pending.squirkyStatBonus)))return false;
+    if(pending.definitionId===S15_FOREST_BOUNTY_ID||pending.forestBountyCast!==undefined){
+      if(!hasV189Rules(value.contentVersion)||pending.kind!=="tavernSpellChoice"||pending.definitionId!==S15_FOREST_BOUNTY_ID||
+        value.phase!=="recruit"||!Array.isArray(value.players)||!isRecord(pending.forestBountyCast))return false;
+      const owner=value.players.find(p=>isRecord(p)&&p.id===pending.playerId),f=pending.forestBountyCast;
+      if(!isRecord(owner)||owner.isHuman!==true||!Array.isArray(owner.board)||!Array.isArray(owner.shop)||!Array.isArray(owner.hand)||!Array.isArray(owner.trinketIds)||
+        owner.pendingTavernSpellDefinitionId!==S15_FOREST_BOUNTY_ID||!isRecord(owner.pendingCardPlayed)||owner.pendingCardPlayed.sourceInstanceId!==pending.sourceInstanceId||
+        owner.hand.some(c=>isRecord(c)&&c.instanceId===pending.sourceInstanceId))return false;
+      if(typeof f.extraCasts!=="number"||!Number.isSafeInteger(f.extraCasts)||f.extraCasts<0||f.extraCasts>owner.trinketIds.length||
+        ![f.bonusAttack,f.bonusHealth].every(n=>typeof n==="number"&&Number.isSafeInteger(n)&&n>=0))return false;
+      const expected=[FOREST_BOUNTY_ALL,...[...owner.board,...owner.shop].flatMap(c=>isRecord(c)&&typeof c.health==="number"&&c.health>0&&typeof c.instanceId==="string"?[forestBountyTargetOption(c.instanceId)]:[])];
+      if(!Array.isArray(pending.optionIds)||new Set(expected).size!==expected.length||JSON.stringify(pending.optionIds)!==JSON.stringify(expected))return false;
+    }
   }
 
   // The new Discover criterion is source-bound and cannot be injected into

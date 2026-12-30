@@ -227,6 +227,7 @@ export type AiTrainingDiscoverDestinationObservation =
  */
 export interface AiTrainingPendingInteractionObservation {
   squirkyStatBonus?: number;
+  forestBountyCast?: {extraCasts:number;bonusAttack:number;bonusHealth:number};
   kind: PendingInteraction["kind"];
   source: AiTrainingCardReference | null;
   optionReferences: Array<AiTrainingCardReference | null>;
@@ -854,6 +855,7 @@ function observePendingInteraction(
       return observation;
     case "tavernSpellChoice":
       if(interaction.squirkyStatBonus!==undefined)observation.squirkyStatBonus=interaction.squirkyStatBonus;
+      if(interaction.forestBountyCast!==undefined)observation.forestBountyCast={...interaction.forestBountyCast};
       observation.definitionId = interaction.definitionId;
       observation.optionIds = [...interaction.optionIds];
       return observation;

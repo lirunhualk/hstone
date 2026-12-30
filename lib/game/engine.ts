@@ -17,6 +17,7 @@ import {hasV161Rules,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
 import {addWinnersBread,pendingWinnersBread,takeWinnersBread,winnersBreadRound} from "./winners-bread.ts";
 import {hasV159Rules,S15_CORRUPTED_COIN_ID} from "./s15-rotation-v159.ts";
 import {hasV158Rules,S15_MANGLED_BANDIT_ID} from "./s15-rotation-v158.ts";
+import {hasV189Rules,S15_FOREST_BOUNTY_ID,FOREST_BOUNTY_ALL,forestBountyTargetId,forestBountyTargetOption} from "./s15-rotation-v189.ts";
 import {hasV157Rules,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "./s15-rotation-v157.ts";
 import { hasV156Rules, S15_PAIN_PROMOTER_ID } from "./s15-rotation-v156.ts";
 import { hasV154Rules, S15_DREAM_INQUISITOR_ID } from "./s15-rotation-v154.ts";
@@ -13529,13 +13530,13 @@ function resolveBloodfinEndTurnCopies(state:GameState,player:PlayerState,source:
         if(!target&&legal.length)target=legal[randomIndex(state,legal.length)];
       }
       if(!requiresTarget||target){
-        const copies=isBountyTavernSpellDefinitionId(definition.id)?bountyCastMultiplier(player.board):
+        const copies=definition.effect==="forestBounty"?1:isBountyTavernSpellDefinitionId(definition.id)?bountyCastMultiplier(player.board):
           target&&player.board.includes(target)?friendlyTargetSpellCastMultiplier(player.board):1;
         for(let copy=0;copy<copies;copy++){
           // A real effect may remove or transform its target. Do not spend an
           // extra cast on a stale target that is no longer legal.
-          if(target&&!tavernSpellLegalTargets(player,definition).some(c=>c===target&&c.health>0))break;
-          resolveTaughtTavernSpellBattlecryCast(state,player,definition,target,held);
+          if(target&&definition.effect!=="forestBounty"&&!tavernSpellLegalTargets(player,definition).some(c=>c===target&&c.health>0))break;
+          resolveTaughtTavernSpellBattlecryCast(state,player,definition,definition.effect==="forestBounty"?source:target,held);
         }
       }
     }
@@ -15407,6 +15408,7 @@ function buyTavernSpell(
   if(paidMinionResource)minionTracker?.paidSpells.set(spell.instanceId,paidMinionResource);
   if(isV180GemConfiscationPrint(spell.definitionId))aiGemConfiscationObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,definitionId:spell.definitionId,spellId:spell.instanceId,currency,cost});
   if(isV179UpdatedSpell(spell.definitionId))aiV179SpellObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,definitionId:spell.definitionId,spellId:spell.instanceId,currency,cost});
+  if(spell.definitionId===S15_FOREST_BOUNTY_ID)aiForestBountyObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,spellId:spell.instanceId,currency,cost});
   if(spell.definitionId===S15_WINNERS_BREAD_ID)aiWinnersBreadObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,spellId:spell.instanceId,currency,cost});
   if(observed)tracker?.purchases.set(spell.instanceId,observed);
   if (!player.isHuman) flushPendingArtisanDiscoveries(state, player);
@@ -18767,6 +18769,7 @@ function recordRecruitTavernSpellCast(
   player.lastTavernSpellDefinitionId = definitionId;
   player.tavernSpellsCastThisTurn += 1;
   player.tavernSpellsCast = (player.tavernSpellsCast ?? 0) + 1;
+  if(definitionId===S15_FOREST_BOUNTY_ID)aiForestBountyObservers.get(state)?.({kind:"completed",seat:player.id,round:state.round,fromHand,castByPlayer,count:player.tavernSpellsCastThisTurn});
   observeTimewarpRecruitTavernSpell(state, player, definitionId);
   reconcileOwnedWhereverMinions(player);
   applyAfterTavernSpellCastTrinkets(player, fromHand);
@@ -19806,6 +19809,38 @@ function addSquirkyStatBonus(bonus:CombatStatBuff,extra:number):CombatStatBuff {
   return extra?{attack:bonus.attack+extra,health:bonus.health+extra}:bonus;
 }
 
+export type AiForestBountyReceipt=
+ | {kind:"purchase";seat:PlayerId;round:number;spellId:string;currency:"gold"|"health";cost:number}
+ | {kind:"completed";seat:PlayerId;round:number;fromHand:boolean;castByPlayer:boolean;count:number}
+ | {kind:"pulse";seat:PlayerId;round:number;spellId:string;origin:"hand"|"automatic";branch:"single"|"all";pulse:number;expectedAttack:number;expectedHealth:number;
+    targets:Array<{id:string;zone:"board"|"shop";golden:boolean;attackDelta:number;healthDelta:number}>};
+const aiForestBountyObservers=new WeakMap<GameState,(r:AiForestBountyReceipt)=>void>();
+function forestBountyLegalTargets(player:PlayerState):BoardMinionInstance[]{
+  // Same "a minion" scope as ordinary neutral direct Tavern stat buffs.
+  return [...player.board,...player.shop].filter(c=>c.health>0);
+}
+function forestBountyOptions(player:PlayerState):TavernSpellChoiceId[]{
+  return [FOREST_BOUNTY_ALL,...forestBountyLegalTargets(player).map(c=>forestBountyTargetOption(c.instanceId))];
+}
+function chooseAiForestBountyTarget(player:PlayerState,bonus:CombatStatBuff):BoardMinionInstance|undefined{
+  const board=player.board.filter(c=>c.health>0);
+  const single=board.length>0?bestMinionByScore(player,board):bestMinionByScore(player,forestBountyLegalTargets(player));
+  if(!single)return undefined;
+  const copies=player.board.includes(single)?friendlyTargetSpellCastMultiplier(player.board):1;
+  return 2*(12+bonus.attack+bonus.health)*copies >= board.length*(4+bonus.attack+bonus.health)?single:undefined;
+}
+function applyForestBountyBuff(state:GameState,player:PlayerState,target:BoardMinionInstance|undefined,bonus:CombatStatBuff,spellId:string,origin:"hand"|"automatic"):void{
+  const observer=aiForestBountyObservers.get(state);
+  const minions=target?[target]:player.board.filter(c=>c.health>0),base=target?6:2;
+  for(let pulse=1;pulse<=(target?2:1);pulse++){
+    const before=observer?minions.map(c=>({attack:c.attack,health:c.health})):undefined;
+    buffMinionsFromTavernSpell(player,minions,base,base,1,bonus);
+    if(before&&observer)observer({kind:"pulse",seat:player.id,round:state.round,spellId,origin,branch:target?"single":"all",pulse,
+      expectedAttack:base+bonus.attack,expectedHealth:base+bonus.health,
+      targets:minions.map((c,i)=>({id:c.instanceId,zone:player.board.includes(c)?"board":"shop",golden:c.golden,attackDelta:c.attack-before[i].attack,healthDelta:c.health-before[i].health}))});
+  }
+}
+
 function applyTavernSpellEffect(
   state: GameState,
   player: PlayerState,
@@ -20090,6 +20125,9 @@ function applyTavernSpellEffect(
       if (target) {
         transformMinionKeepingStats(state, player, target);
       }
+      break;
+    case "forestBounty":
+      applyForestBountyBuff(state,player,target,bonusAtCast,spell.instanceId,"hand");
       break;
     case "timeManagement":
       if (player.isHuman) {
@@ -20756,6 +20794,22 @@ function resolveTaughtTavernSpellBattlecryCast(
   target: BoardMinionInstance | undefined,
   originalHeldSpell?:TavernSpellInstance,
 ): boolean {
+  if(definition.effect==="forestBounty"){
+    if(!hasV189Rules(state.contentVersion))return false;
+    const generated=createTavernSpell(state,definition);
+    const legal=forestBountyLegalTargets(player);
+    const chosen=legal.length&&randomIndex(state,2)===0
+      ?(target&&legal.includes(target)?target:legal[randomIndex(state,legal.length)]):undefined;
+    const copies=chosen&&player.board.includes(chosen)?friendlyTargetSpellCastMultiplier(player.board):1;
+    const bonus=addSquirkyStatBonus(recruitTavernSpellBuffBonus(player),originalHeldSpell?.squirkyStatBonus??0);
+    for(let i=0;i<copies;i++){
+      if(chosen&&!forestBountyLegalTargets(player).includes(chosen))break;
+      applyForestBountyBuff(state,player,chosen,bonus,generated.instanceId,"automatic");
+      if(chosen)triggerRecruitTargetedSpellCast(state,player,chosen);
+      recordRecruitTavernSpellCast(state,player,definition.id);
+    }
+    return true;
+  }
   const spell = createTavernSpell(state, definition);
   if(originalHeldSpell?.squirkyStatBonus)spell.squirkyStatBonus=originalHeldSpell.squirkyStatBonus;
   const previousHumanFlag = player.isHuman;
@@ -20851,7 +20905,7 @@ function castTavernSpell(
   }
   const definition = getTavernSpellDefinition(card.definitionId);
   const legalTargets = tavernSpellLegalTargets(player, definition);
-  const target = targetInstanceId
+  let target = targetInstanceId
     ? legalTargets.find(
         (minion) => minion.instanceId === targetInstanceId,
       )
@@ -20861,6 +20915,10 @@ function castTavernSpell(
     (!tavernSpellNeedsTarget(definition) && targetInstanceId !== undefined)
   ) {
     return false;
+  }
+  if(definition.effect==="forestBounty"){
+    if(!hasV189Rules(state.contentVersion))return false;
+    if(!player.isHuman)target=chooseAiForestBountyTarget(player,addSquirkyStatBonus(recruitTavernSpellBuffBonus(player),card.squirkyStatBonus??0));
   }
   const scholarTiming=aiBloodfinTimingObservers.get(state);
   if(scholarTiming&&(state.contentVersion === S15_V131_ROSTER_VERSION || (state.contentVersion === S15_V132_ROSTER_VERSION || (state.contentVersion === S15_V133_ROSTER_VERSION || (state.contentVersion === S15_V134_ROSTER_VERSION || (state.contentVersion === S15_V135_ROSTER_VERSION || (state.contentVersion === S15_V136_ROSTER_VERSION || (state.contentVersion === S15_V137_ROSTER_VERSION || (state.contentVersion === S15_V138_ROSTER_VERSION || (state.contentVersion === S15_V139_ROSTER_VERSION || (state.contentVersion === S15_V140_ROSTER_VERSION || (state.contentVersion === S15_V141_ROSTER_VERSION || (state.contentVersion === S15_V142_ROSTER_VERSION || hasV143Rules(state.contentVersion)))))))))))))&&
@@ -20925,6 +20983,13 @@ function castTavernSpell(
   const bonusAtCast = isSystemSpell
     ? { attack: 0, health: 0 }
     : recruitTavernSpellBuffBonus(player);
+  if(definition.effect==="forestBounty"&&player.isHuman){
+    state.pendingInteraction={kind:"tavernSpellChoice",interactionId:nextInteractionId(state),playerId:player.id,
+      sourceInstanceId:card.instanceId,definitionId:definition.id,optionIds:forestBountyOptions(player),
+      ...(card.squirkyStatBonus?{squirkyStatBonus:card.squirkyStatBonus}:{}),
+      forestBountyCast:{extraCasts,bonusAttack:bonusAtCast.attack,bonusHealth:bonusAtCast.health}};
+    return true;
+  }
   // The held card has already been committed, but the real random target
   // has not been drawn. Project only each currently visible outcome in a
   // detached own-shop view; never advance the live RNG or choose a target.
@@ -23180,6 +23245,12 @@ export function visibleAiRecruitChoiceIndex(
     const index = pending.optionIds.indexOf(immediate ? "timeManagementNow" : "timeManagementNextTurn");
     return index < 0 ? null : index;
   }
+  if(pending.kind==="tavernSpellChoice"&&pending.definitionId===S15_FOREST_BOUNTY_ID&&pending.forestBountyCast){
+    const f=pending.forestBountyCast,b=addSquirkyStatBonus({attack:f.bonusAttack,health:f.bonusHealth},pending.squirkyStatBonus??0);
+    const target=chooseAiForestBountyTarget(player,b);
+    const index=pending.optionIds.indexOf(target?forestBountyTargetOption(target.instanceId):FOREST_BOUNTY_ALL);
+    return index<0?null:index;
+  }
   // Hand-only, non-damaging Discover: no unimplemented transform or targeting
   // effects and no selection-dependent payment hidden behind a legal mask.
   if (pending.kind === "discover" && pending.destination.kind === "hand" &&
@@ -24868,6 +24939,26 @@ function resolvePendingInteraction(
     ) {
       return state;
     }
+    if(nextPending.definitionId===S15_FOREST_BOUNTY_ID){
+      const frozen=nextPending.forestBountyCast;
+      if(!hasV189Rules(next.contentVersion)||!frozen||nextPlayer.pendingTavernSpellDefinitionId!==S15_FOREST_BOUNTY_ID||
+        nextPlayer.pendingCardPlayed?.sourceInstanceId!==nextPending.sourceInstanceId)return state;
+      const chosenId=forestBountyTargetId(action.optionInstanceId);
+      const target=chosenId?forestBountyLegalTargets(nextPlayer).find(c=>c.instanceId===chosenId):undefined;
+      if(action.optionInstanceId!==FOREST_BOUNTY_ALL&&!target)return state;
+      const bonus=addSquirkyStatBonus({attack:frozen.bonusAttack,health:frozen.bonusHealth},nextPending.squirkyStatBonus??0);
+      const casts=(target&&nextPlayer.board.includes(target)?friendlyTargetSpellCastMultiplier(nextPlayer.board):1)+frozen.extraCasts;
+      next.pendingInteraction=null;
+      for(let i=0;i<casts;i++){
+        if(target&&!forestBountyLegalTargets(nextPlayer).includes(target))break;
+        applyForestBountyBuff(next,nextPlayer,target,bonus,nextPending.sourceInstanceId,"hand");
+        if(target)triggerRecruitTargetedSpellCast(next,nextPlayer,target);
+        recordRecruitTavernSpellCast(next,nextPlayer,S15_FOREST_BOUNTY_ID,i===0,true);
+      }
+      nextPlayer.pendingTavernSpellDefinitionId=null;
+      finishCardPlayed(next,nextPlayer);
+      return next;
+    }
     const extra=nextPending.squirkyStatBonus??0;
     const choiceBonus=addSquirkyStatBonus(recruitTavernSpellBuffBonus(nextPlayer),extra);
     if (action.optionInstanceId === "timeManagementNow") {
@@ -25964,6 +26055,7 @@ function squirkyAiTargetValue(player:PlayerState,spell:TavernSpellInstance):numb
     return t?1:0;
   }
   if(d.effect==="seafoodStew")return 1+countS15DistinctBonusKeywords(living);
+  if(d.effect==="forestBounty")return Math.max(living.length,2*friendlyTargetSpellCastMultiplier(player.board));
   if(d.effect==="azeriteEmpowerment")return living.length*2;
   if(["shinyRing","queensCommand","waveOfGold","misplacedTeaSet","fleetingVigor","timeManagement","healthyBounty","hostileBounty","mightOfStormwind"].includes(d.effect))return living.length;
   if(d.effect==="staffOfEnrichment"||d.effect==="themApples"||d.effect==="rideTheWind")return Math.max(1,player.shop.length);
@@ -27289,6 +27381,10 @@ function baseTavernSpellAiScore(
       return 4;
     case "carefulMutation":
       return targetCount > 0 ? 8 : 0;
+    case "forestBounty": {
+      const b=addSquirkyStatBonus(recruitTavernSpellBuffBonus(player),spell.squirkyStatBonus??0);
+      return boardSize>0?Math.max((12+b.attack+b.health)*friendlyTargetSpellCastMultiplier(player.board),boardSize*(2+(b.attack+b.health)/2)):0;
+    }
     case "timeManagement":
       return boardSize * 5;
     case "stackedAvalanche":
@@ -45110,7 +45206,7 @@ function endTurn(
 function finishRecruitCombat(
   state: GameState,
   preserveBoardOrderPlayerId?: PlayerId,
-  offlineAfterOrder?: (player:PlayerState,round:number)=>void,
+  offlineAfterOrder?: (player:PlayerState,round:number,observedOpponent?:PlayerState)=>void,
 ): void {
   if (state.phase === "gameOver") return;
   const previousRoundBattles = state.lastRoundBattles;
@@ -45144,8 +45240,8 @@ function finishRecruitCombat(
       arrangeAiBoard(pairing.playerB, playerBObservation);
     }
     if(offlineAfterOrder){
-      if(!pairing.playerA.isHuman)offlineAfterOrder(pairing.playerA,state.round);
-      if(!pairing.isGhost&&!pairing.playerB.isHuman)offlineAfterOrder(pairing.playerB,state.round);
+      if(!pairing.playerA.isHuman)offlineAfterOrder(pairing.playerA,state.round,playerAObservation);
+      if(!pairing.isGhost&&!pairing.playerB.isHuman)offlineAfterOrder(pairing.playerB,state.round,playerBObservation);
     }
     pairing.playerA.lastOpponentId = pairing.playerB.id;
     if (!pairing.isGhost) {
@@ -46237,6 +46333,12 @@ export function advanceHeadlessGameWithWinnersBreadDiagnostics(state:GameState,o
   finally{aiWinnersBreadObservers.delete(next);}
 }
 
+export function advanceHeadlessGameWithForestBountyDiagnostics(state:GameState,observe:(r:AiForestBountyReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);aiForestBountyObservers.set(next,observe);
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
+  finally{aiForestBountyObservers.delete(next);}
+}
 export function advanceHeadlessGameWithV179SpellDiagnostics(state:GameState,observe:(r:AiV179SpellReceipt)=>void):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);aiV179SpellObservers.set(next,observe);
@@ -46333,6 +46435,22 @@ export function advanceHeadlessGameWithResourceRallyLead(
       observe({playerId:player.id,round,definitionId:player.board[index-1].definitionId,fromIndex:index});
     }));
   }else if(next.phase==="combat")beginNextRecruit(next);
+  assertHeadlessInvariant(next,"output");
+  return next;
+}
+
+/** Offline only: exact own native finalized combat order, and solely the
+ * previously observed same opponent already available to the live policy.
+ * Never expose current opponent or RNG to the observational caller. */
+export function advanceHeadlessGameWithFinalOrderObservation(
+  state:GameState,observe:(row:{round:number;player:PlayerState;priorCleave:boolean})=>void,
+):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);
+  if(next.phase==="recruit")endTurn(next,undefined,current=>finishRecruitCombat(current,undefined,(player,round,prior)=>{
+    if(player.id!=="player-0")observe({round,player:structuredClone(player),priorCleave:prior?.board.some(c=>c.cleave)??false});
+  }));
+  else if(next.phase==="combat")beginNextRecruit(next);
   assertHeadlessInvariant(next,"output");
   return next;
 }

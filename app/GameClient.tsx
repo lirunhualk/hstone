@@ -1,5 +1,6 @@
 "use client";
 
+import {S15_FOREST_BOUNTY_ID,FOREST_BOUNTY_ALL,forestBountyTargetId} from "../lib/game/s15-rotation-v189.ts";
 import { hasV154Rules } from "../lib/game/s15-rotation-v154.ts";
 
 import {
@@ -1221,6 +1222,8 @@ function isPendingInteraction(
     );
   }
   if (value.kind === "tavernSpellChoice") {
+    if(value.definitionId===S15_FOREST_BOUNTY_ID)return Array.isArray(value.optionIds)&&value.optionIds[0]===FOREST_BOUNTY_ALL&&
+      new Set(value.optionIds).size===value.optionIds.length&&value.optionIds.slice(1).every(id=>forestBountyTargetId(id)!==null)&&isRecord(value.forestBountyCast);
     return (
       typeof value.definitionId === "string" &&
       Array.isArray(value.optionIds) &&
@@ -1590,6 +1593,10 @@ function pendingInteractionMatchesPlayer(
     );
   }
   if (interaction.kind === "tavernSpellChoice") {
+    if(interaction.definitionId===S15_FOREST_BOUNTY_ID)return player.pendingTavernSpellDefinitionId===S15_FOREST_BOUNTY_ID&&
+      interaction.optionIds[0]===FOREST_BOUNTY_ALL&&interaction.optionIds.slice(1).every(option=>{
+        const id=forestBountyTargetId(option);return id!==null&&(boardIds.has(id)||shopIds.has(id));
+      });
     return (
       interaction.definitionId === "tavern-spell-time-management" &&
       interaction.optionIds.length === 2
@@ -5790,7 +5797,7 @@ export default function GameClient() {
                 )
             : humanInteraction.kind === "tavernSpellChoice"
               ? document.querySelector<HTMLElement>(
-                  '[data-testid="time-management-now"]',
+                  humanInteraction.definitionId===S15_FOREST_BOUNTY_ID?'[data-testid="forest-bounty-all"]':'[data-testid="time-management-now"]',
                 )
             : humanInteraction.kind === "spellcraftChoice"
               ? document.querySelector<HTMLElement>(
@@ -13067,7 +13074,28 @@ export default function GameClient() {
         </div>
       )}
 
-      {tavernSpellChoiceInteraction && (
+      {tavernSpellChoiceInteraction?.definitionId===S15_FOREST_BOUNTY_ID&&(
+        <div className="overlay interaction-overlay" role="dialog" aria-modal="true" aria-labelledby="forest-bounty-title" data-testid="forest-bounty-dialog" onKeyDown={trapModalFocus}>
+          <div className="modal tavern-spell-choice-modal forest-bounty-modal">
+            <span className="discover-kicker">抉择</span>
+            <h2 className="discover-title" id="forest-bounty-title">森林秘宝 · 选择全体或单体</h2>
+            <p className="discover-copy">全体只强化己方战场。单体可以选择己方或酒馆中一个随从，强化两次。</p>
+            <button type="button" className="tavern-spell-choice forest-bounty-all" data-testid="forest-bounty-all" onClick={()=>send({type:"RESOLVE_INTERACTION",interactionId:tavernSpellChoiceInteraction.interactionId,optionInstanceId:FOREST_BOUNTY_ALL})}>
+              <strong>一为众数 · 全体友方随从</strong><span>每个随从 +{2+(tavernSpellChoiceInteraction.forestBountyCast?.bonusAttack??0)+(tavernSpellChoiceInteraction.squirkyStatBonus??0)}/+{2+(tavernSpellChoiceInteraction.forestBountyCast?.bonusHealth??0)+(tavernSpellChoiceInteraction.squirkyStatBonus??0)}</span>
+            </button>
+            <p className="discover-copy">众数为一 · 选择一个目标，每次 +{6+(tavernSpellChoiceInteraction.forestBountyCast?.bonusAttack??0)+(tavernSpellChoiceInteraction.squirkyStatBonus??0)}/+{6+(tavernSpellChoiceInteraction.forestBountyCast?.bonusHealth??0)+(tavernSpellChoiceInteraction.squirkyStatBonus??0)}，触发两次。</p>
+            <div className="forest-bounty-targets">
+              {tavernSpellChoiceInteraction.optionIds.slice(1).map(option=>{
+                const id=forestBountyTargetId(option),target=[...human.board,...human.shop].find(c=>c.instanceId===id);
+                return target?<button type="button" className="tavern-spell-choice forest-bounty-target" key={option} data-testid={`forest-bounty-target-${target.instanceId}`} onClick={()=>send({type:"RESOLVE_INTERACTION",interactionId:tavernSpellChoiceInteraction.interactionId,optionInstanceId:option})}>
+                  <strong>{target.golden?"金色·":""}{target.name}</strong><span>{human.board.includes(target)?"战场":"酒馆"} · {target.attack}/{target.health}</span>
+                </button>:null;
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+      {tavernSpellChoiceInteraction && tavernSpellChoiceInteraction.definitionId!==S15_FOREST_BOUNTY_ID && (
         <div
           className="overlay interaction-overlay"
           role="dialog"

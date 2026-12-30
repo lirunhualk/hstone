@@ -1,3 +1,5 @@
+import {advanceHeadlessGameWithForestBountyDiagnostics} from "../lib/game/engine.ts";
+import {S15_V189_ROSTER_VERSION,S15_FOREST_BOUNTY_ID,FOREST_BOUNTY_ALL,forestBountyTargetOption} from "../lib/game/s15-rotation-v189.ts";
 import {S15_V188_ROSTER_VERSION} from "../lib/game/s15-rotation-v188.ts";
 import {S15_V187_ROSTER_VERSION,S15_V187_RETIRED_MINION_IDS,isV187RetiredMinion} from "../lib/game/s15-rotation-v187.ts";
 import {S15_V186_ROSTER_VERSION,S15_V186_RETIRED_MINION_IDS,isV186RetiredMinion} from "../lib/game/s15-rotation-v186.ts";
@@ -670,7 +672,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V188_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V189_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -13092,4 +13094,98 @@ test("v187 retained Eternal Portrait grants real Knight and activates taunt/rebo
     assert.equal(buff?.minion?.taunt,true);assert.equal(buff?.minion?.reborn,true);
     restoreSave(s);
   }
+});
+
+// R220: complete independent current Forest's Bounty, not an AI policy promotion.
+function forestFixture():GameState{
+  const initial=v179Fixture(S15_V189_ROSTER_VERSION);
+  return engineerAdd(engineerAdd(initial,"BG24_500"),"BG35_801");
+}
+function forestBuy(s:GameState):GameState{
+  s=spellOnly(s,S15_FOREST_BOUNTY_ID,5);const offer=s.players[0].spellShop!;
+  assert.equal(offer.definitionId,S15_FOREST_BOUNTY_ID);const before=s.players[0].gold;
+  s=gameReducer(s,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+  assert.equal(s.players[0].gold,before-2);return s;
+}
+function forestStart(s:GameState):GameState{
+  const spell=s.players[0].hand.find(c=>c.definitionId===S15_FOREST_BOUNTY_ID)!;
+  const next=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId});
+  assert.equal(next.pendingInteraction?.kind,"tavernSpellChoice");return next;
+}
+function forestResolve(s:GameState,option:string):GameState{
+  assert.equal(s.pendingInteraction?.kind,"tavernSpellChoice");return gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:s.pendingInteraction!.interactionId,optionInstanceId:option});
+}
+test("v189 Forest Bounty is a sole versioned Tier5 cost2 Tavern spell, historical pool/save and armor intact",()=>{
+  const d=getTavernSpellDefinition(S15_FOREST_BOUNTY_ID);assert.deepEqual([d.cardId,d.tier,d.cost,d.effect,d.target,d.effectSupport],["BG31_886",5,2,"forestBounty","none","complete"]);assert.ok(tavernSpellGrantsStats(d));
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(0x22019,undefined,season,S15_V188_ROSTER_VERSION),now=createGame(0x22019,undefined,season,S15_V189_ROSTER_VERSION);
+    assert.deepEqual(now.pool,old.pool);assert.deepEqual(Object.keys(now.spellPool).filter(id=>!Object.hasOwn(old.spellPool,id)),[S15_FOREST_BOUNTY_ID]);
+    assert.deepEqual(Object.keys(old.spellPool).filter(id=>!Object.hasOwn(now.spellPool,id)),[]);
+    assert.deepEqual(restoreSave(old).spellPool,old.spellPool);assert.deepEqual(restoreSave(now).spellPool,now.spellPool);
+    const invalid=structuredClone(old);invalid.spellPool[S15_FOREST_BOUNTY_ID]=1;assert.equal(normalizePersistedGameState(invalid),null);
+    const absent=structuredClone(now);delete absent.spellPool[S15_FOREST_BOUNTY_ID];assert.equal(normalizePersistedGameState(absent),null);
+    assert.equal(spellOnly(now,S15_FOREST_BOUNTY_ID,4).players[0].spellShop,null);
+  }
+});
+test("v189 Forest Bounty human choice survives save, identifies physical board/shop, blocks invalid stale actions, and settles exactly two pulses or current board only",()=>{
+  let s=forestFixture();s=engineerAdd(s,S15_SQUIRKY_ID);s=forestBuy(s);
+  const spell=s.players[0].hand.find(c=>c.definitionId===S15_FOREST_BOUNTY_ID)!;s=activateSquirky(s,spell.instanceId);
+  s=refreshOnly(s,"BG24_500",1,6);const p=s.players[0];p.tavernSpellAttackBonus=2;p.tavernSpellHealthBonus=1;
+  const before=structuredClone(p),target=p.board.find(c=>c.definitionId==="BG24_500")!,shop=p.shop[0];assert.ok(shop);
+  s=forestStart(s);const f=s.pendingInteraction;assert.ok(f?.kind==="tavernSpellChoice");
+  assert.equal(f.squirkyStatBonus,3);assert.deepEqual(f.forestBountyCast,{extraCasts:0,bonusAttack:2,bonusHealth:1});
+  assert.deepEqual(f.optionIds,[FOREST_BOUNTY_ALL,...[...p.board,...p.shop].map(c=>forestBountyTargetOption(c.instanceId))]);
+  assert.equal(s.players[0].tavernSpellsCastThisTurn,before.tavernSpellsCastThisTurn);assert.ok(!s.players[0].hand.some(c=>c.instanceId===spell.instanceId));
+  assert.deepEqual(forestResolve(s,forestBountyTargetOption("player-7-unowned")),s);assert.deepEqual(gameReducer(s,{type:"REFRESH_SHOP"}),s);
+  const spoiled=structuredClone(s);assert.ok(spoiled.pendingInteraction?.kind==="tavernSpellChoice");spoiled.pendingInteraction.optionIds.push(forestBountyTargetOption("fake"));assert.equal(normalizePersistedGameState(spoiled),null);
+  const restored=restoreSave(s);assert.deepEqual(restored.pendingInteraction,s.pendingInteraction);
+  const single=forestResolve(restored,forestBountyTargetOption(target.instanceId));const sp=single.players[0];
+  assert.equal(single.pendingInteraction,null);assert.equal(sp.tavernSpellsCastThisTurn-before.tavernSpellsCastThisTurn,1);
+  for(const c of sp.board){const prev=before.board.find(x=>x.instanceId===c.instanceId)!;assert.deepEqual([c.attack-prev.attack,c.health-prev.health],c.instanceId===target.instanceId?[22,20]:[0,0]);}
+  const atShop=forestResolve(restored,forestBountyTargetOption(shop.instanceId));assert.deepEqual([atShop.players[0].shop[0].attack-shop.attack,atShop.players[0].shop[0].health-shop.health],[22,20]);
+  assert.deepEqual(atShop.players[0].board.map(c=>[c.attack,c.health]),before.board.map(c=>[c.attack,c.health]));
+  const all=forestResolve(restored,FOREST_BOUNTY_ALL);assert.equal(all.players[0].tavernSpellsCastThisTurn-before.tavernSpellsCastThisTurn,1);
+  assert.deepEqual(all.players[0].board.map((c,i)=>[c.attack-before.board[i].attack,c.health-before.board[i].health]),before.board.map(()=>[7,6]));
+  assert.deepEqual(all.players[0].shop.map(c=>[c.attack,c.health]),before.shop.map(c=>[c.attack,c.health]));restoreSave(all);
+});
+test("v189 Forest Bounty actual friendly targeted duplicate and Replica extra cast apply separate complete casts; group branch is not targeted",()=>{
+  for(const copies of [1,3]){
+    let s=forestFixture();s=engineerAdd(s,"BG35_883",copies);s=forestBuy(s);
+    const p=s.players[0];p.trinketIds=["lesser-trinket-bg30-magicitem-434"];const target=p.board.find(c=>c.definitionId==="BG24_500")!;const before=p.tavernSpellsCastThisTurn;
+    s=forestStart(s);assert.ok(s.pendingInteraction?.kind==="tavernSpellChoice");assert.equal(s.pendingInteraction.forestBountyCast?.extraCasts,1);
+    const one=forestResolve(s,forestBountyTargetOption(target.instanceId));const count=(copies===3?3:2)+1;
+    const after=one.players[0].board.find(c=>c.instanceId===target.instanceId)!;assert.deepEqual([after.attack-target.attack,after.health-target.health],[12*count,12*count]);
+    assert.equal(one.players[0].tavernSpellsCastThisTurn-before,count);
+    const group=forestResolve(s,FOREST_BOUNTY_ALL);assert.equal(group.players[0].tavernSpellsCastThisTurn-before,2);
+    assert.deepEqual(group.players[0].board.map((c,i)=>[c.attack-p.board[i].attack,c.health-p.board[i].health]),p.board.map(()=>[4,4]));
+  }
+});
+test("v189 Forest Bounty native seven physical AI seats use a legitimate held card, detached receipts match native game, no choice blocks",()=>{
+  for(let seat=1;seat<=7;seat++){
+    let s=forestFixture();s=forestBuy(s);const human=s.players[0],ai=s.players[seat],held=human.hand.find(c=>c.definitionId===S15_FOREST_BOUNTY_ID)!;
+    ai.board=[...human.board];ai.hand=[held];ai.tavernTier=5;ai.gold=0;ai.freeRefreshes=0;ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];
+    human.board=[];human.hand=[];human.shop=[];human.spellShop=null;human.additionalSpellShop=[];human.gold=0;
+    for(const p of s.players){p.isHuman=false;p.heroPowerId=null;p.trinketIds=[];if(p!==ai){p.gold=0;p.freeRefreshes=0;}}
+    const rows:import("../lib/game/engine.ts").AiForestBountyReceipt[]=[];
+    const next=advanceHeadlessGameWithForestBountyDiagnostics(s,r=>rows.push(r));assert.deepEqual(next,advanceHeadlessGame(s));
+    const pulses=rows.filter(r=>r.kind==="pulse"&&r.seat===ai.id&&r.spellId===held.instanceId);assert.equal(pulses.length,2);
+    for(const pulse of pulses){assert.equal(pulse.kind,"pulse");assert.equal(pulse.branch,"single");assert.equal(pulse.targets.length,1);assert.deepEqual([pulse.targets[0].attackDelta,pulse.targets[0].healthDelta],[6,6]);}
+    assert.ok(!next.players[seat].hand.some(c=>c.instanceId===held.instanceId));assert.equal(next.pendingInteraction,null);
+  }
+});
+test("v189 Forest Bounty true ordinary and golden Bloodfin auto copies select actual single or warband, retain original and no human pending",()=>{
+  const branches=new Set<string>();
+  for(const copies of [1,3])for(const rng of [1,2,3,4,0x12345678,0xdeadbeef]){
+    let s=forestFixture();s=engineerAdd(s,S15_BLOODFIN_SCHOLAR_ID,copies);s=forestBuy(s);
+    const p=s.players[0],enemy=s.players[1],source=p.board.find(c=>c.definitionId===S15_BLOODFIN_SCHOLAR_ID)!;
+    enemy.board=[p.board.shift()!];prepareTravelFight(s,100,100);s.rngState=rng;
+    const held=p.hand.find(c=>c.definitionId===S15_FOREST_BOUNTY_ID)!;
+    const before=[source.attack,source.health],castCount=p.tavernSpellsCastThisTurn;
+    const next=gameReducer(s,{type:"END_TURN"}),end=next.players[0],after=end.board.find(c=>c.instanceId===source.instanceId)!;
+    const expected=copies===3?2:1,delta=after.attack-before[0];assert.equal(delta,after.health-before[1]);
+    const permitted=expected===1?[2,12]:[4,14,24];assert.ok(permitted.includes(delta),`actual copy stats ${delta}`);
+    if(delta===2||delta===4)branches.add("all");if(delta===12||delta===24)branches.add("single");if(delta===14) {branches.add("all");branches.add("single");}
+    assert.equal(end.tavernSpellsCastThisTurn-castCount,expected);assert.ok(end.hand.some(c=>c.instanceId===held.instanceId));assert.equal(next.pendingInteraction,null);restoreSave(next);
+  }
+  assert.deepEqual([...branches].sort(),["all","single"]);
 });

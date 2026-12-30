@@ -23,7 +23,7 @@ const statSpellEffects:ReadonlySet<TavernSpellDefinition["effect"]>=new Set([
   "misplacedTeaSet","naturalBlessing","shiftingTide","rideTheWind","blazingInferno","arcaneAbsorption",
   "eonarsFavor","invokeTheDevourer","queensCommand","sanctify","waveOfGold","azeriteEmpowerment",
   "perfectVision","goldrinnBlessing","repairJob","seafoodStew","invocationEarth","invocationWater",
-  "invocationFire","invocationAir","echoingRoar","dragonstorm","winnersBread",
+  "invocationFire","invocationAir","echoingRoar","dragonstorm","winnersBread","forestBounty",
 ]);
 export function squirkyCanImproveSpell(definition:Pick<TavernSpellDefinition,"effect">):boolean {
   return statSpellEffects.has(definition.effect);

@@ -1784,6 +1784,7 @@ export type TavernSpellEffect =
   | "hubris"
   | "carefulMutation"
   | "timeManagement"
+  | "forestBounty"
   | "stackedAvalanche"
   | "bloodGemBarrage"
   | "cloneHorn"
@@ -2446,7 +2447,9 @@ export interface PendingTavernSpellDiscoverInteraction
 
 export type TavernSpellChoiceId =
   | "timeManagementNow"
-  | "timeManagementNextTurn";
+  | "timeManagementNextTurn"
+  | "forestBountyAll"
+  | `forestBountyTarget:${string}`;
 
 export interface PendingTavernSpellChoiceInteraction
   extends PendingInteractionBase {
@@ -2454,6 +2457,8 @@ export interface PendingTavernSpellChoiceInteraction
   definitionId: string;
   squirkyStatBonus?: number;
   optionIds: TavernSpellChoiceId[];
+  /** Committed Forest Bounty hand cast, deferred until an actual legal branch. */
+  forestBountyCast?: {extraCasts:number;bonusAttack:number;bonusHealth:number};
 }
 
 export type SpellcraftChoiceId =

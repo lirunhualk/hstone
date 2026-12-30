@@ -1,0 +1,51 @@
+{
+  "spec": {
+    "blockStart": 103600001,
+    "blockSize": 2000,
+    "salt": "r220-v188-taunt-attack-order-v1",
+    "candidateCount": 2000,
+    "selectCount": 24
+  },
+  "schedule": [
+    103600879,
+    103600997,
+    103601776,
+    103601061,
+    103601798,
+    103601150,
+    103600623,
+    103600338,
+    103600665,
+    103601679,
+    103601028,
+    103601577,
+    103600088,
+    103601709,
+    103600811,
+    103600780,
+    103601923,
+    103601448,
+    103601931,
+    103601218,
+    103601424,
+    103601487,
+    103601622,
+    103601446
+  ],
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v188",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v188",
+    "poolHash": "fa4d012d566226c7d3ceb287d61995bac782fc734a69574db0ef69811de0e3bf",
+    "initialHealth": 40
+  },
+  "gate": {
+    "minGames": 12,
+    "all7Profiles": true,
+    "criterion": "strict native opportunity; source died before first attack and actual passed ordinary attacker attacked earlier"
+  },
+  "scriptSha": "9488e5ce8edc7a4caedc718f5d733d6132b99f2fefcd7c561c9d45bc21761d32",
+  "engineSha": "f60897452d31957e4f7ebdd86cc67e7f897383f9e3538a5fded0450bff75bdb5",
+  "maxPhases": 80
+}

@@ -3600,6 +3600,20 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
       endSeed: 103592000,
       retirementReason: "predeclared-independent-96-initial-deals-and-12-actual-paired-hero-armor-games-new-legacy",
     }),
+    Object.freeze({
+      id: "frostlamp-v188-103600001-taunt-attack-order-observation",
+      disposition: "consumed",
+      startSeed: 103600001,
+      endSeed: 103602000,
+      retirementReason: "predeclared-24-game-native-final-order-observation-zero-strict-safe-opportunities-no-policy-promotion",
+    }),
+    Object.freeze({
+      id: "frostlamp-v189-103610001-forest-bounty-rule",
+      disposition: "consumed",
+      startSeed: 103610001,
+      endSeed: 103612000,
+      retirementReason: "predeclared-independent-20-new-4-legacy-natural-forest-bounty-rule-smoke",
+    }),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

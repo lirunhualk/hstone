@@ -1,0 +1,85 @@
+{
+  "build": 260747,
+  "officialCurrentCard": "https://hearthstone.blizzard.com/en-us/battlegrounds/117584-forests-bounty/",
+  "officialSeason": "https://hearthstone.blizzard.com/en-us/news/24290432/36-2-patch-notes",
+  "officialSeasonZh": "https://hs.blizzard.cn/news/24290432/index.html",
+  "fixedXmlSha256": "623229b8f621ad073089fd011dcfbc505f709e812798c91e95482bacb62c6d07",
+  "fixedXmlScriptData": [
+    6,
+    6,
+    2,
+    2
+  ],
+  "fixedXmlTargetArrowEn": "Give +{0}/+{1} twice.",
+  "fixedXmlTargetArrowZh": "获得+{0}/+{1}，触发两次。",
+  "snapshot": {
+    "en": {
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG31_886",
+          "dbfId": 117584,
+          "name": "Forest's Bounty",
+          "text": "<b>Choose One</b> - Give a\nminion +6/+6 twice; or Give your minions +2/+2.",
+          "type": "BATTLEGROUND_SPELL",
+          "techLevel": 5,
+          "cost": 2,
+          "mechanics": [
+            "CHOOSE_ONE"
+          ],
+          "isBattlegroundsPoolSpell": true
+        },
+        {
+          "id": "BG31_886t",
+          "dbfId": 117585,
+          "name": "All For One",
+          "text": "Give a minion +6/+6 twice.",
+          "type": "SPELL",
+          "cost": 0
+        },
+        {
+          "id": "BG31_886t2",
+          "dbfId": 117586,
+          "name": "One For All",
+          "text": "Give your minions +2/+2.",
+          "type": "SPELL",
+          "cost": 0
+        }
+      ]
+    },
+    "zh": {
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG31_886",
+          "dbfId": 117584,
+          "name": "森林秘宝",
+          "text": "<b>抉择：</b>使一个随从获得+6/+6，触发两次；或者使你的随从获得+2/+2。",
+          "type": "BATTLEGROUND_SPELL",
+          "techLevel": 5,
+          "cost": 2,
+          "mechanics": [
+            "CHOOSE_ONE"
+          ],
+          "isBattlegroundsPoolSpell": true
+        },
+        {
+          "id": "BG31_886t",
+          "dbfId": 117585,
+          "name": "众数为一",
+          "text": "使一个随从获得+6/+6，触发\n两次。",
+          "type": "SPELL",
+          "cost": 0
+        },
+        {
+          "id": "BG31_886t2",
+          "dbfId": 117586,
+          "name": "一为众数",
+          "text": "使你的随从获得+2/+2。",
+          "type": "SPELL",
+          "cost": 0
+        }
+      ]
+    }
+  }
+}

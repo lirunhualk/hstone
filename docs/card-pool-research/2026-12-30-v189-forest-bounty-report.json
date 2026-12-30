@@ -1,0 +1,49 @@
+{
+  "sha256": "4ba3538d6f9c0e041e0f797f7d2f7a95efb4c48673a439b2c0bc7befb83e9985",
+  "gzipSha256": "b7283323a4c7e17a979f246531e876bdb56064a69f7849906eb5a935db4ff430",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 754,
+      "saveChecks": 754,
+      "parityChecks": 754
+    },
+    "old": {
+      "games": 4,
+      "phases": 144,
+      "saveChecks": 144,
+      "parityChecks": 144
+    },
+    "purchases": 27,
+    "paidGold": 54,
+    "purchaseFormalSeats": [
+      "player-1",
+      "player-2",
+      "player-4",
+      "player-6",
+      "player-7"
+    ],
+    "completionFormalSeats": [
+      "player-1",
+      "player-2",
+      "player-3",
+      "player-4",
+      "player-6",
+      "player-7"
+    ],
+    "completedCasts": 31,
+    "actualHandCards": 31,
+    "automaticCasts": 0,
+    "singleCasts": 0,
+    "allCasts": 31,
+    "pulses": 31,
+    "targetApplications": 217,
+    "shopApplications": 0,
+    "goldenApplications": 48,
+    "exactApplications": 215,
+    "otherApplications": 2,
+    "independentGamesWithActualCast": 16,
+    "round9Plus": 30,
+    "formalPromotion": false
+  }
+}

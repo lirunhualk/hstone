@@ -1,0 +1,24 @@
+{
+  "games": 24,
+  "phases": 904,
+  "nativeRows": 1097,
+  "broad": 127,
+  "strict": 0,
+  "strictLost": 0,
+  "broadLostBeforeAttack": 81,
+  "broadPositional": 90,
+  "broadPriorCleave": 0,
+  "broadProfiles": {
+    "deathrattle": 2,
+    "powerLevel": 32,
+    "economy": 8,
+    "tempo": 22,
+    "triple": 17,
+    "balanced": 21,
+    "magnetic": 25
+  },
+  "gate": false,
+  "formalPromotion": false,
+  "sha256": "32bdbed2ecbf075a313fa4e6dbfd69c638d87ba2b42f633866c8839385f98617",
+  "gzipSha256": "f107b4c9012d51a96de753a6f41015645357782e01ff0c9609bcfa58a1cc3513"
+}
