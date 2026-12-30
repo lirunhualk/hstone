@@ -1,3 +1,4 @@
+import {hasV211Rules,isSpellThresholdTrinket,spellThresholdTrinketRules,S15_ARCHAIC_SCROLL_ID} from "./s15-rotation-v211.ts";
 import {hasV210Rules,isDeathRewardTrinket,deathRewardTrinketRules,S15_LUCKY_TABBY_ID,S15_STORMCOIL_STICKER_ID} from "./s15-rotation-v210.ts";
 import {hasV209Rules,isPortableFactory,portableFactoryRules} from "./s15-rotation-v209.ts";
 import {hasV208Rules,isBootyBayBrew,bootyBayBrewRules} from "./s15-rotation-v208.ts";
@@ -724,6 +725,17 @@ export type SharkCannonReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
  | {kind:"spend";seat:PlayerId;profile:string;round:number;id:string;category:AiRecruitGoldCategory;amount:number;goldAfterPayment:number;goldSpentThisTurn:number;threshold:number;encodedBefore:number;encodedAfter:number;pulses:SharkCannonPulse[]};
+type NativeSpellThresholdSource={spellDefinitionId:string;fromHand:boolean};
+export type SpellThresholdReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
+ | {kind:"cast";seat:PlayerId;round:number;id:string;cardId:string;phase:"recruit"|"combat";spellDefinitionId:string|null;fromHand:boolean|null;castByPlayer:boolean|null;threshold:number;before:number;after:number;triggered:boolean;attackBefore:number;attackAfter:number;healthBefore:number;healthAfter:number}
+ | {kind:"reward";seat:PlayerId;round:number;id:string;cardId:string;phase:"recruit"|"combat";result:"added"|"handFull"|"noCandidate";handBefore:number;handAfter:number;ownerTier:number;activeTribes:readonly Tribe[];minion:{id:string;definitionId:string;tier:number;tribes:readonly Tribe[];golden:boolean;poolCopies:number;poolBefore:number;poolAfter:number}|null}
+ | {kind:"ghost";seat:PlayerId;round:number;id:string;cardId:string;spellDefinitionId:string|null};
+const spellThresholdObservers=new WeakMap<GameState,(r:SpellThresholdReceipt)=>void>();
+function spellThresholdAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isSpellThresholdTrinket(cardId))spellThresholdObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
+}
 export type DeathRewardReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
@@ -876,7 +888,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -2305,6 +2317,12 @@ export function getTrinketProgressText(
     Math.floor(player.trinketCounters[definition.id] ?? 0),
   );
   switch (definition.cardId) {
+    case BUBBLE_CROWN_CARD_ID:
+    case S15_ARCHAIC_SCROLL_ID: {
+      if(!hasV211Rules(rosterVersion))return null;
+      const r=spellThresholdTrinketRules(definition.cardId,rosterVersion);
+      return r.once?(progress===r.threshold?"已完成：酒馆法术额外+4/+4":`再施放${r.threshold-progress}个法术后解锁酒馆法术额外+4/+4`):`再施放${r.threshold-progress}个法术后，随机获取一张纳迦牌`;
+    }
     case S15_LUCKY_TABBY_ID:
     case S15_STORMCOIL_STICKER_ID: {
       if(!hasV210Rules(rosterVersion))return null;
@@ -4387,6 +4405,7 @@ function grantTrinketDefinitionWithoutCost(
   mamaBearStickerAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   trustyCrowbarAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   bootyBayBrewAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  spellThresholdAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   deathRewardAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   portableFactoryAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
@@ -4448,6 +4467,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   mamaBearStickerAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   trustyCrowbarAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   bootyBayBrewAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  spellThresholdAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   deathRewardAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   portableFactoryAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if(purchased.cardId===S15_GREATER_URN_ID)applyGreaterUrnAura(state,player,copyId,"souvenirCopy");
@@ -4486,7 +4506,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4545,6 +4565,7 @@ function replaceTripVouchersWithGreaterTrinket(
   mamaBearStickerAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   trustyCrowbarAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   bootyBayBrewAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
+  spellThresholdAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   deathRewardAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   portableFactoryAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4572,7 +4593,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -4669,6 +4690,7 @@ function replaceMysteryCubeWithLesserTrinket(
   mamaBearStickerAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   trustyCrowbarAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   bootyBayBrewAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
+  spellThresholdAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   deathRewardAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   portableFactoryAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   return true;
@@ -4875,6 +4897,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const spellThresholdObserver=spellThresholdObservers.get(state);
+    if(spellThresholdObserver)for(const d of drawn.filter(d=>isSpellThresholdTrinket(d.cardId)))spellThresholdObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const deathRewardObserver=deathRewardObservers.get(state);
     if(deathRewardObserver)for(const d of drawn.filter(d=>isDeathRewardTrinket(d.cardId)))deathRewardObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const factoryObserver=portableFactoryObservers.get(state);
@@ -8882,9 +8906,29 @@ function applyAfterTavernSpellCastTrinkets(
   }
 }
 
+function advanceSpellThresholdTrinket(state:GameState,player:PlayerState,definition:TrinketDefinition,phase:"recruit"|"combat",castByPlayer:boolean|null,source?:NativeSpellThresholdSource):boolean{
+ const rule=spellThresholdTrinketRules(definition.cardId,state.contentVersion),before=player.trinketCounters[definition.id]??0;
+ const attackBefore=player.tavernSpellAttackBonus,healthBefore=player.tavernSpellHealthBonus;
+ let triggered=false;
+ if(rule.once){
+  if(before<rule.threshold){
+   player.trinketCounters[definition.id]=before+1;
+   triggered=before+1===rule.threshold;
+   if(triggered){player.tavernSpellAttackBonus+=4;player.tavernSpellHealthBonus+=4;}
+  }
+ }else triggered=advanceTrinketCounter(player,definition,rule.threshold);
+ spellThresholdObservers.get(state)?.({kind:"cast",seat:player.id,round:state.round,id:definition.id,cardId:definition.cardId,phase,spellDefinitionId:source?.spellDefinitionId??null,fromHand:source?.fromHand??null,castByPlayer,threshold:rule.threshold,before,after:player.trinketCounters[definition.id]??0,triggered,attackBefore,attackAfter:player.tavernSpellAttackBonus,healthBefore,healthAfter:player.tavernSpellHealthBonus});
+ return triggered;
+}
+function observeArchaicReward(state:GameState,player:PlayerState,definition:TrinketDefinition,phase:"recruit"|"combat",result:Extract<SpellThresholdReceipt,{kind:"reward"}>["result"],handBefore:number,gained:BoardMinionInstance|null,poolBefore:number):void{
+ const observe=spellThresholdObservers.get(state);if(!observe)return;
+ observe({kind:"reward",seat:player.id,round:state.round,id:definition.id,cardId:definition.cardId,phase,result,handBefore,handAfter:player.hand.length,ownerTier:player.tavernTier,activeTribes:[...state.activeTribes],minion:gained?{id:gained.instanceId,definitionId:gained.definitionId,tier:gained.tier,tribes:[...gained.tribes],golden:gained.golden,poolCopies:gained.poolCopies,poolBefore,poolAfter:state.pool[gained.definitionId]??0}:null});
+}
 function applyAfterRecruitSpellCastTrinkets(
   state: GameState,
   player: PlayerState,
+  castByPlayer:boolean,
+  source?:NativeSpellThresholdSource,
 ): void {
   for (const { definition, value } of configuredOwnedTrinkets(
     player,
@@ -8901,39 +8945,15 @@ function applyAfterRecruitSpellCastTrinkets(
       }
     });
   }
-  for (const { definition, value: threshold } of configuredOwnedTrinkets(
-    player,
-    ARCHAIC_SCROLL_THRESHOLD_BY_CARD_ID,
-  )) {
-    if (!advanceTrinketCounter(player, definition, threshold)) {
-      continue;
-    }
-    addDrawnMinionToHand(
-      state,
-      player,
-      drawMatchingFromPool(
-        state,
-        player.tavernTier,
-        (candidate) => definitionHasTribe(candidate, "naga"),
-      ),
-    );
+  for (const { definition } of configuredOwnedTrinkets(player,ARCHAIC_SCROLL_THRESHOLD_BY_CARD_ID)) {
+    if(!advanceSpellThresholdTrinket(state,player,definition,"recruit",castByPlayer,source))continue;
+    // Preserve recruit's existing draw-then-return behavior on full hand.
+    const handBefore=player.hand.length,gained=drawMatchingFromPool(state,player.tavernTier,candidate=>definitionHasTribe(candidate,"naga")),poolBefore=gained?(state.pool[gained.definitionId]??0)+1:0;
+    const snapshot=spellThresholdObservers.has(state)&&gained?cloneMinion(gained):null;
+    addDrawnMinionToHand(state,player,gained);
+    observeArchaicReward(state,player,definition,"recruit",!gained?"noCandidate":handBefore>=MAX_HAND_SIZE?"handFull":"added",handBefore,snapshot,poolBefore);
   }
-  for (const definitionId of player.trinketIds) {
-    const definition = getTrinketDefinition(definitionId);
-    const progress = player.trinketCounters[definition.id] ?? 0;
-    if (
-      definition.cardId !== BUBBLE_CROWN_CARD_ID ||
-      progress >= 12
-    ) {
-      continue;
-    }
-    const nextProgress = progress + 1;
-    player.trinketCounters[definition.id] = nextProgress;
-    if (nextProgress === 12) {
-      player.tavernSpellAttackBonus += 4;
-      player.tavernSpellHealthBonus += 4;
-    }
-  }
+  for(const definition of playerTrinkets(player))if(definition.cardId===BUBBLE_CROWN_CARD_ID)advanceSpellThresholdTrinket(state,player,definition,"recruit",castByPlayer,source);
   for (const trinket of playerTrinkets(player)) {
     if (trinket.cardId === BEWITCHED_RIBBON_CARD_ID) {
       buffMinions(player.board, 1, 1, player.board, player);
@@ -17721,6 +17741,7 @@ function triggerRecruitAfterSpellCast(
   state: GameState,
   player: PlayerState,
   castByPlayer = true,
+  spellSource?:NativeSpellThresholdSource,
 ): void {
   if (castByPlayer) {
     player.playerSpellsCast = (player.playerSpellsCast ?? 0) + 1;
@@ -17792,7 +17813,7 @@ function triggerRecruitAfterSpellCast(
       refreshDynamicMinionDescription(minion, player);
     }
   }
-  applyAfterRecruitSpellCastTrinkets(state, player);
+  applyAfterRecruitSpellCastTrinkets(state,player,castByPlayer,spellSource);
 }
 
 function reconcileOwnedWhereverMinions(player: PlayerState): void {
@@ -19149,7 +19170,7 @@ function recordRecruitTavernSpellCast(
   observeTimewarpRecruitTavernSpell(state, player, definitionId);
   reconcileOwnedWhereverMinions(player);
   applyAfterTavernSpellCastTrinkets(state,player, fromHand,definitionId,castByPlayer);
-  triggerRecruitAfterSpellCast(state, player, castByPlayer);
+  triggerRecruitAfterSpellCast(state,player,castByPlayer,{spellDefinitionId:definitionId,fromHand});
   applyAfterTavernSpellCastTriggers(
     state,
     player,
@@ -39568,6 +39589,7 @@ function observeTimewarpCombatTavernSpell(context: CombatContext, ownerId: Playe
 function triggerCombatAfterSpellCast(
   context: CombatContext,
   ownerId: PlayerId,
+  spellDefinitionId:string,
 ): void {
   const board = context.boards[ownerId];
   for (const source of [...board].filter((m) => m.health > 0)) {
@@ -39590,8 +39612,9 @@ function triggerCombatAfterSpellCast(
         }
       });
     }
-    for (const { definition, value: threshold } of configuredOwnedTrinkets(owner, ARCHAIC_SCROLL_THRESHOLD_BY_CARD_ID)) {
-      if (advanceTrinketCounter(owner, definition, threshold)) {
+    for (const { definition } of configuredOwnedTrinkets(owner, ARCHAIC_SCROLL_THRESHOLD_BY_CARD_ID)) {
+      if (advanceSpellThresholdTrinket(context.state,owner,definition,"combat",null,{spellDefinitionId,fromHand:false})) {
+        const handBefore=owner.hand.length;
         if (owner.hand.length >= MAX_HAND_SIZE) {
           pushBattleEvent(context.events, {
             type: "cardGain",
@@ -39603,6 +39626,7 @@ function triggerCombatAfterSpellCast(
             cardGainResult: "handFull",
             message: `${definition.name}未能使${owner.name}获得纳迦牌：手牌已满。`,
           });
+          observeArchaicReward(context.state,owner,definition,"combat","handFull",handBefore,null,0);
           continue;
         }
         const gained = drawMatchingFromPool(
@@ -39621,8 +39645,10 @@ function triggerCombatAfterSpellCast(
             cardGainResult: "noCandidate",
             message: `${definition.name}没有找到可获取的纳迦牌。`,
           });
+          observeArchaicReward(context.state,owner,definition,"combat","noCandidate",handBefore,null,0);
           continue;
         }
+        const poolBefore=(context.state.pool[gained.definitionId]??0)+1,snapshot=spellThresholdObservers.has(context.state)?cloneMinion(gained):null;
         addDrawnMinionToHand(context.state, owner, gained, {
           combatContext: context,
           combatOwnerId: ownerId,
@@ -39640,21 +39666,19 @@ function triggerCombatAfterSpellCast(
               : `${definition.name}使${owner.name}获得了一张纳迦牌。`,
           },
         });
+        observeArchaicReward(context.state,owner,definition,"combat","added",handBefore,snapshot,poolBefore);
       }
     }
     for (const trinket of playerTrinkets(owner)) {
       const progress = owner.trinketCounters[trinket.id] ?? 0;
-      if (trinket.cardId === BUBBLE_CROWN_CARD_ID && progress < 12) {
-        owner.trinketCounters[trinket.id] = progress + 1;
-        if (progress + 1 === 12) {
-          owner.tavernSpellAttackBonus += 4;
-          owner.tavernSpellHealthBonus += 4;
-        }
-      }
+      if(trinket.cardId===BUBBLE_CROWN_CARD_ID)advanceSpellThresholdTrinket(context.state,owner,trinket,"combat",null,{spellDefinitionId,fromHand:false});
       if (trinket.cardId === PANPIPES_CARD_ID) {
         owner.trinketCounters[trinket.id] = progress + 1;
       }
     }
+  } else if(context.ghostOwnerId===ownerId){
+    const observe=spellThresholdObservers.get(context.state),ghost=findPlayer(context.state,ownerId);
+    if(observe&&ghost)for(const trinket of playerTrinkets(ghost))if(isSpellThresholdTrinket(trinket.cardId))observe({kind:"ghost",seat:ownerId,round:context.state.round,id:trinket.id,cardId:trinket.cardId,spellDefinitionId});
   }
   for (const source of [...board]) {
     if (source.health <= 0) {
@@ -39718,6 +39742,7 @@ function recordCombatTavernSpellCast(
   context: CombatContext,
   ownerId: PlayerId,
   actorInstanceId: string,
+  spellDefinitionId:string,
 ): void {
   context.tavernSpellsCast[ownerId] =
     (context.tavernSpellsCast[ownerId] ?? 0) + 1;
@@ -39732,7 +39757,7 @@ function recordCombatTavernSpellCast(
     actorInstanceId,
     "酒馆法术使深渊打手的本局属性成长。",
   );
-  triggerCombatAfterSpellCast(context, ownerId);
+  triggerCombatAfterSpellCast(context,ownerId,spellDefinitionId);
 }
 
 function triggerCombatAfterTavernSpellCast(
@@ -39741,7 +39766,7 @@ function triggerCombatAfterTavernSpellCast(
   actorInstanceId: string,
   tavernSpellDefinitionId: string,
 ): void {
-  recordCombatTavernSpellCast(context, ownerId, actorInstanceId);
+  recordCombatTavernSpellCast(context,ownerId,actorInstanceId,tavernSpellDefinitionId);
   observeTimewarpCombatTavernSpell(context, ownerId, tavernSpellDefinitionId);
   const board = context.boards[ownerId];
   for (const source of [...board]) {
@@ -46836,6 +46861,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Actual native spells, versioned repeat/cap thresholds and shared-pool rewards. */
+export function advanceHeadlessGameWithSpellThresholdDiagnostics(state:GameState,observe:(r:SpellThresholdReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:SpellThresholdReceipt[]=[];spellThresholdObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{spellThresholdObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Actual death windows, persistent progress, legal reward delivery and acquisition receipts. */
 export function advanceHeadlessGameWithDeathRewardDiagnostics(state:GameState,observe:(r:DeathRewardReceipt)=>void):GameState{

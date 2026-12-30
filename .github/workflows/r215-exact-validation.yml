@@ -1,76 +1,53 @@
-name: R242 exact v210 death rewards native archive and real Chromium
+name: R243 independent frozen native spell thresholds
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  native-frozen:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ba110ace85c4e9d561f417a5be607a66cb66d9e7
+          ref: 700236e4eed4eb4663073f07d8e063bddb1937e1
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Assert exact candidate tree
+      - name: Verify exact source and parent
         run: |
-          test "$(git rev-parse HEAD)" = "ba110ace85c4e9d561f417a5be607a66cb66d9e7"
-          test "$(git rev-parse HEAD^{tree})" = "1fe1a3749fd6ef7f632245905fe6f80569362914"
-          test "$(git rev-parse HEAD^)" = "32eeb77964c1ad909b073fca987bdb02018bb13e"
-          git show -s --format='%H %T %P' HEAD
+          test "$(git rev-parse HEAD)" = "700236e4eed4eb4663073f07d8e063bddb1937e1"
+          test "$(git rev-parse HEAD^{tree})" = "138a331035867cb46edc461d44848e381cb56a0f"
+          test "$(git rev-parse HEAD^)" = "ba110ace85c4e9d561f417a5be607a66cb66d9e7"
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      - name: Obtain both actual death reward artworks
-        run: npm run assets:sync -- --card-id BG30_MagicItem_931 --card-id BG35_MagicItem_302
-      - run: npm run build:pages
-      - name: Frozen native source digest and exact complete raw archive offline, no replay
+      - name: Actual 9 native controlled groups
+        run: node --experimental-strip-types --test --test-name-pattern 'v211 ' tests/trinket-audit-group2.test.ts
+      - name: Frozen 20 new and 4 old natural Naga lobby games
         run: |
-          python - <<'PY'
-          import hashlib,json,pathlib
-          p=pathlib.Path("docs/card-pool-research/2026-12-31-v210-death-rewards-protocol.json")
-          protocol=json.loads(p.read_text())
-          amendment=json.loads(pathlib.Path("docs/card-pool-research/2026-12-31-v210-death-rewards-amendment.json").read_text())
-          mapping=amendment["oneExactReverseMapping"]
-          for name,digest in protocol["candidateFilesSha256"].items():
-            data=pathlib.Path(name).read_bytes()
-            assert hashlib.sha256(data).hexdigest()==amendment["amendedFilesSha256"].get(name,digest),name
-            if name==mapping["path"]:
-              new=mapping["new"].encode(); old=mapping["old"].encode()
-              assert data.count(new)==1 and mapping["originalDigest"]==digest
-              assert hashlib.sha256(data.replace(new,old,1)).hexdigest()==digest
-
-          assert hashlib.sha256(pathlib.Path("docs/card-pool-research/2026-12-31-v210-death-rewards-raw.jsonl.gz").read_bytes()).hexdigest()=="bcc001e70792f193bb6ee4489a7d654983187db72fd52d77b78b46f84d8dae7a"
-          PY
-          mkdir -p /tmp/r242-parent
-          git archive HEAD^ | tar -x -C /tmp/r242-parent
-          ln -s "$PWD/node_modules" /tmp/r242-parent/node_modules
-          P="$PWD/docs/card-pool-research/2026-12-31-v210-death-rewards"
-          node --experimental-strip-types scripts/smoke-s15-v210-death-rewards.ts --baseline-dir /tmp/r242-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r242-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Check normal system fonts for real Chinese screenshot evidence
+          mkdir -p /tmp/r243-parent
+          git archive HEAD^ | tar -x -C /tmp/r243-parent
+          ln -s "$PWD/node_modules" /tmp/r243-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-31-v211-spell-thresholds"
+          node --experimental-strip-types scripts/smoke-s15-v211-spell-thresholds.ts --baseline-dir /tmp/r243-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r243-raw.jsonl --report /tmp/r243-report.json
+      - name: Archive actual raw evidence even if natural gate fails
+        if: always()
         run: |
-          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
-            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
-              fc-cache -f
-            else
-              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
-            fi
+          if test -f /tmp/r243-raw.jsonl; then
+            echo R243_RAW_ROWS $(wc -l </tmp/r243-raw.jsonl)
+            sha256sum /tmp/r243-raw.jsonl
+            gzip -n -c /tmp/r243-raw.jsonl >/tmp/r243-raw.jsonl.gz
+            sha256sum /tmp/r243-raw.jsonl.gz
+            echo R243_RAW_BEGIN
+            base64 -w 10000 /tmp/r243-raw.jsonl.gz
+            echo R243_RAW_END
           fi
-          fc-list :lang=zh family | sort -u
-          fc-match :lang=zh
-      - name: Actual Chromium three viewports old/new actual death reward fees, two real battles, progress and reload
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r242-browser
-          FONTCONFIG_PATH: /etc/fonts
-          FONTCONFIG_FILE: /etc/fonts/fonts.conf
-        run: node --experimental-strip-types scripts/verify-v210-death-rewards-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
+          if test -f /tmp/r243-report.json; then
+            echo R243_REPORT_BEGIN
+            cat /tmp/r243-report.json
+            echo R243_REPORT_END
+          fi

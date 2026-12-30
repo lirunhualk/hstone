@@ -589,3 +589,149 @@ test("audit: Ancient Wishbone repeats Elise's Discover without charging or incre
   assert.equal(state.players[0].gold, 9);
   assert.equal(state.players[0].heroPowerCounters.eliseUses, 1);
 });
+
+import {S15_V210_ROSTER_VERSION as SPELL_OLD} from "../lib/game/s15-rotation-v210.ts";
+import {S15_V211_ROSTER_VERSION as SPELL_NEW,S15_BUBBLE_CROWN_ID,S15_ARCHAIC_SCROLL_ID,spellThresholdTrinketRules} from "../lib/game/s15-rotation-v211.ts";
+import {FROSTLAMP_SEASON_ID as SPELL_SEASON} from "../lib/game/frostlamp-season.ts";
+import {getTrinketProgressText,advanceHeadlessGame,advanceHeadlessGameWithSpellThresholdDiagnostics,type SpellThresholdReceipt} from "../lib/game/engine.ts";
+import {normalizePersistedGameState} from "../lib/game/save.ts";
+import {getTrinketAliasKind} from "../lib/game/lobby-systems.ts";
+
+function spellThresholdGame(v:typeof SPELL_OLD|typeof SPELL_NEW){
+ const s=createGame(123,1000,SPELL_SEASON,v);assert.ok(s.activeTribes.includes("naga"));
+ s.players[0].heroPowerId=null;s.players[0].heroPowerCounters={};s.systemEventId=null;return s;
+}
+function restoreSpellThreshold(s:GameState):GameState{
+ const n=normalizePersistedGameState(JSON.parse(JSON.stringify(s)));assert.ok(n);return n as GameState;
+}
+function castThresholdCoin(s:GameState,key:string){
+ const c=spell("tavern-spell-tavern-coin",key);s.players[0].hand.push(c);return gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:key});
+}
+function spellThresholdCombatSetup(s:GameState,full=false){
+ const [human,enemy]=prepareCombat(s);human.tavernTier=6;
+ human.board=[minion("BG34_920","r243-native-caster",{attack:0,health:1,taunt:true}),minion("murloc-tidehunter","r243-native-survivor",{attack:0,health:1000})];
+ enemy.board=[minion("murloc-tidehunter","r243-native-wall",{attack:100,health:10000})];
+ if(full)human.hand=Array.from({length:10},(_,i)=>spell("tavern-spell-tavern-coin","r243-held-"+i));
+}
+function spellThresholdNagaPool(s:GameState,count:number){
+ assert.ok(Object.hasOwn(s.pool,"BG30_117"));
+ for(const k of Object.keys(s.pool))s.pool[k]=0;s.pool.BG30_117=count;s.players[0].tavernTier=6;
+}
+test("v211 Bubble Crown real 13+combat spell unlocks once; old 11+combat and real subsequent +5 ring, exact reload",()=>{
+ for(const v of [SPELL_OLD,SPELL_NEW] as const){
+  const rule=spellThresholdTrinketRules(S15_BUBBLE_CROWN_ID,v);
+  let s=acquire(spellThresholdGame(v),S15_BUBBLE_CROWN_ID);
+  const id=s.players[0].trinketIds[0];assert.equal(s.players[0].gold,100);assert.equal(getTrinketDefinition(id,v).cost,0);assert.ok(getTrinketDefinition(id,v).description.includes(String(rule.threshold)));
+  s.players[0].board=[minion("murloc-tidehunter","r243-gem-target")];
+  s.players[0].hand=[{kind:"bloodGem",instanceId:"r243-gem",definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"}];
+  const beforeTavern=s.players[0].tavernSpellsCast??0;
+  s=gameReducer(s,{type:"CAST_BLOOD_GEM",cardInstanceId:"r243-gem",targetInstanceId:"r243-gem-target"});assert.equal(s.players[0].trinketCounters[id],1);assert.equal(s.players[0].tavernSpellsCast??0,beforeTavern);
+  s=castCoins(s,rule.threshold-2);assert.equal(s.players[0].trinketCounters[id],rule.threshold-1);assert.equal(s.players[0].tavernSpellAttackBonus,0);assert.equal(s.players[0].tavernSpellHealthBonus,0);
+  if(v===SPELL_NEW)assert.match(getTrinketProgressText(s.players[0],id,v)!,/再施放1个/);else assert.equal(getTrinketProgressText(s.players[0],id,v),null);
+  s=restoreSpellThreshold(s);s=singleCombatSpell(s);assert.equal(s.phase,"combat");assert.equal(s.players[0].trinketCounters[id],rule.threshold);assert.deepEqual([s.players[0].tavernSpellAttackBonus,s.players[0].tavernSpellHealthBonus],[4,4]);
+  s=restoreSpellThreshold(s);s=gameReducer(s,{type:"CONTINUE"});assert.equal(s.phase,"recruit");
+  if(v===SPELL_NEW)assert.match(getTrinketProgressText(s.players[0],id,v)!,/已完成/);
+  s=castThresholdCoin(s,"r243-after-unlock");assert.equal(s.players[0].trinketCounters[id],rule.threshold);
+  const before=s.players[0].board.map(x=>[x.attack,x.health]);s.players[0].hand.push(spell("tavern-spell-shiny-ring","r243-ring"));
+  s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:"r243-ring"});assert.deepEqual(s.players[0].board.map(x=>[x.attack,x.health]),before.map(x=>x.map(a=>a+5)));
+  assert.deepEqual([s.players[0].tavernSpellAttackBonus,s.players[0].tavernSpellHealthBonus],[4,4]);assert.equal(s.players[0].trinketCounters[id],rule.threshold);restoreSpellThreshold(s);
+ }
+});
+test("v211 Archaic Scroll counts real actual mixed spell casts; repeat exact shared-pool Naga 8 vs old 7",()=>{
+ for(const v of [SPELL_OLD,SPELL_NEW] as const){
+  const r=spellThresholdTrinketRules(S15_ARCHAIC_SCROLL_ID,v);let s=acquire(spellThresholdGame(v),S15_ARCHAIC_SCROLL_ID);const id=s.players[0].trinketIds[0];assert.equal(s.players[0].gold,97);assert.equal(getTrinketDefinition(id,v).cost,3);assert.ok(getTrinketDefinition(id,v).description.includes(String(r.threshold)));
+  spellThresholdNagaPool(s,2);
+  s.players[0].board=[minion("murloc-tidehunter","r243-scroll-gem-target")];
+  s.players[0].hand=[{kind:"bloodGem",instanceId:"r243-scroll-gem",definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"使一个友方随从获得+1/+1。",spellFamily:"bloodGem"}];
+  s=gameReducer(s,{type:"CAST_BLOOD_GEM",cardInstanceId:"r243-scroll-gem",targetInstanceId:"r243-scroll-gem-target"});assert.equal(s.players[0].trinketCounters[id],1);
+  s=castCoins(s,r.threshold-2);assert.equal(s.players[0].trinketCounters[id],r.threshold-1);assert.equal(s.pool.BG30_117,2);
+  s=castThresholdCoin(s,"r243-scroll-first");assert.equal(s.players[0].trinketCounters[id],0);assert.equal(s.pool.BG30_117,1);
+  const first=s.players[0].hand.find(x=>x.kind==="minion"&&x.definitionId==="BG30_117");assert.ok(first?.kind==="minion"&&first.poolCopies===1&&!first.golden);
+  for(let i=0;i<r.threshold;i++)s=castThresholdCoin(s,"r243-scroll-next-"+i);
+  const h=s.players[0].hand.filter(x=>x.kind==="minion"&&x.definitionId==="BG30_117");assert.equal(h.length,2);assert.ok(h.every(x=>x.kind==="minion"&&x.poolCopies===1&&!x.golden));assert.equal(s.pool.BG30_117,0);assert.equal(s.players[0].trinketCounters[id],0);
+  for(let i=0;i<r.threshold;i++)s=castThresholdCoin(s,"r243-scroll-empty-"+i);
+  assert.equal(s.players[0].hand.filter(x=>x.kind==="minion").length,2);assert.equal(s.players[0].trinketCounters[id],0);assert.equal(s.pool.BG30_117,0);restoreSpellThreshold(s);
+ }
+});
+test("v211 Archaic Scroll real combat crossing with reward, full-hand burn and empty pool",()=>{
+ for(const v of [SPELL_OLD,SPELL_NEW] as const)for(const result of ["added","handFull","noCandidate"] as const){
+  const r=spellThresholdTrinketRules(S15_ARCHAIC_SCROLL_ID,v);let s=acquire(spellThresholdGame(v),S15_ARCHAIC_SCROLL_ID);const id=s.players[0].trinketIds[0];
+  s=castCoins(s,r.threshold-1);spellThresholdCombatSetup(s,result==="handFull");spellThresholdNagaPool(s,result==="noCandidate"?0:1);
+  const n=gameReducer(s,{type:"END_TURN"});assert.equal(n.phase,"combat");assert.equal(n.players[0].trinketCounters[id],0);
+  const rewards=n.lastBattle!.events.filter(x=>x.type==="cardGain"&&x.actorInstanceId===id);assert.equal(rewards.length,1);assert.equal(rewards[0].cardGainResult,result);
+  if(result==="added"){assert.equal(rewards[0].minion?.definitionId,"BG30_117");assert.equal(rewards[0].minion?.poolCopies,1);assert.equal(n.pool.BG30_117,0);}
+  else{assert.equal(n.pool.BG30_117,result==="handFull"?1:0);assert.equal(n.players[0].hand.length,result==="handFull"?10:0);}
+  restoreSpellThreshold(n);
+ }
+});
+test("v211 real recruit automatic Pocket Cyclone casts consume exact spell counters, return full-hand drawn Naga to the pool",()=>{
+ for(const v of [SPELL_OLD,SPELL_NEW] as const){
+  const r=spellThresholdTrinketRules(S15_ARCHAIC_SCROLL_ID,v);let s=acquire(spellThresholdGame(v),S15_ARCHAIC_SCROLL_ID);const id=s.players[0].trinketIds[0];
+  s=castCoins(s,r.threshold-1);spellThresholdNagaPool(s,1);s.players[0].hand=Array.from({length:10},(_,i)=>spell("tavern-spell-tavern-coin","r243-full-auto-"+i));
+  const casts=s.players[0].tavernSpellsCast??0;s=acquire(s,"BG35_MagicItem_850t");assert.equal((s.players[0].tavernSpellsCast??0)-casts,1);assert.equal(s.players[0].trinketCounters[id],0);assert.equal(s.players[0].hand.length,10);assert.equal(s.pool.BG30_117,1);
+  // Acquisition is four effect pulses but one actual native cast; next turn casts twice separately.
+  const preTurn=s.players[0].tavernSpellsCast??0;s=gameReducer(s,{type:"END_TURN"});assert.equal(s.phase,"combat");s=gameReducer(s,{type:"CONTINUE"});assert.equal(s.phase,"recruit");assert.equal((s.players[0].tavernSpellsCast??0)-preTurn,2);assert.equal(s.players[0].trinketCounters[id],2);assert.equal(s.players[0].hand.length,10);
+  restoreSpellThreshold(s);
+ }
+});
+test("v211 save rejects missing, negative, fractional and out-of-range counters; one-time cap is valid",()=>{
+ for(const cardId of [S15_BUBBLE_CROWN_ID,S15_ARCHAIC_SCROLL_ID]){
+  const r=spellThresholdTrinketRules(cardId,SPELL_NEW),s=acquire(spellThresholdGame(SPELL_NEW),cardId),id=s.players[0].trinketIds[0];
+  for(const bad of [undefined,-1,1.5,r.threshold+1]){
+   const x=structuredClone(s);if(bad===undefined)delete x.players[0].trinketCounters[id];else x.players[0].trinketCounters[id]=bad;
+   assert.equal(normalizePersistedGameState(x),null);
+  }
+  const end=structuredClone(s);end.players[0].trinketCounters[id]=r.threshold;
+  if(r.once){end.players[0].tavernSpellAttackBonus=4;end.players[0].tavernSpellHealthBonus=4;assert.equal(restoreSpellThreshold(end).players[0].trinketCounters[id],r.threshold);}else assert.equal(normalizePersistedGameState(end),null);
+ }
+});
+test("v211 actual Orb additional and actual Mystery Cube alias keep independent progress",()=>{
+ for(const cardId of [S15_BUBBLE_CROWN_ID,S15_ARCHAIC_SCROLL_ID]){
+  const d=ACTIVE_TRINKET_DEFINITIONS.find(x=>x.cardId===cardId)!;
+  let s=acquire(spellThresholdGame(SPELL_NEW),"BG35_MagicItem_818");const orb=s.players[0].trinketIds[0],before=s.players[0].gold,rule=spellThresholdTrinketRules(cardId,SPELL_NEW);
+  s.pendingInteraction={kind:"trinketChoice",interactionId:"r243-orb",playerId:s.players[0].id,sourceInstanceId:"r243-orb",trinketTier:"lesser",optionIds:[d.id],additionalTrinketSourceId:orb};
+  s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:"r243-orb",optionInstanceId:d.id});assert.equal(s.players[0].gold,before-rule.cost);assert.equal(s.players[0].trinketCounters[orb],2);
+  s=castThresholdCoin(s,"r243-orb-coin");assert.equal(s.players[0].trinketCounters[d.id],1);assert.equal(s.players[0].trinketCounters[orb],2);restoreSpellThreshold(s);
+  const base=spellThresholdGame(SPELL_NEW);base.players[0].board=[minion("BG34_920","r243-cube-naga"),minion("BG30_117","r243-cube-naga2")];
+  let found:GameState|undefined;
+  for(let i=1;i<=256;i++){
+   const q=structuredClone(base);q.rngState=Math.imul(i,0x9e3779b1)>>>0;q.lobbySystemsEnabled=true;q.systemEventId="system-event-sandglass";
+   const n=acquire(q,"BG30_MagicItem_703");if(n.pendingInteraction?.kind==="trinketChoice"&&n.pendingInteraction.optionIds.includes(d.id)){found=n;break;}
+  }
+  assert.ok(found?.pendingInteraction?.kind==="trinketChoice");
+  const gold=found.players[0].gold;let n=gameReducer(found,{type:"RESOLVE_INTERACTION",interactionId:found.pendingInteraction.interactionId,optionInstanceId:d.id});assert.equal(n.players[0].gold,gold);
+  const alias=n.players[0].trinketIds.find(id=>getTrinketAliasKind(id)==="mysteryCubeReplacement");assert.ok(alias);assert.equal(getTrinketDefinition(alias,SPELL_NEW).cardId,cardId);n=castThresholdCoin(n,"r243-cube-coin");assert.equal(n.players[0].trinketCounters[alias],1);assert.equal(n.players[0].trinketCounters[d.id],undefined);restoreSpellThreshold(n);
+ }
+});
+test("v211 all seven formal seats actual pre-casts and real combat threshold with observer parity",()=>{
+ for(let seat=1;seat<=7;seat++){
+  const cardId=seat%2?S15_BUBBLE_CROWN_ID:S15_ARCHAIC_SCROLL_ID,rule=spellThresholdTrinketRules(cardId,SPELL_NEW),d=ACTIVE_TRINKET_DEFINITIONS.find(x=>x.cardId===cardId)!;
+  let s=spellThresholdGame(SPELL_NEW);for(const p of s.players)p.isHuman=false;s.humanPlayerId=s.players[seat].id;
+  const initial=s.players[seat];initial.gold=rule.cost;s.pendingInteraction={kind:"trinketChoice",interactionId:"r243-ai-"+seat,playerId:initial.id,sourceInstanceId:"r243-ai",trinketTier:"lesser",optionIds:[d.id]};
+  s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:s.pendingInteraction.interactionId,optionInstanceId:d.id});assert.ok(s.players[seat].trinketIds.includes(d.id));
+  for(let i=0;i<rule.threshold-1;i++){const key="r243-seat-"+seat+"-cast-"+i;s.players[seat].hand=[spell("tavern-spell-tavern-coin",key)];s=gameReducer(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:key});}
+  assert.equal(s.players[seat].trinketCounters[d.id],rule.threshold-1);
+  s.humanPlayerId=s.players[0].id;s.round=10;s.lobbySystemsEnabled=false;s.systemEventId=null;spellThresholdNagaPool(s,1);
+  for(const [i,p] of s.players.entries()){p.alive=i===0||i===seat;p.health=p.alive?1000:0;p.eliminatedRound=p.alive?undefined:1;p.gold=0;p.freeRefreshes=0;p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.board=[];p.hand=[];p.heroPowerId=null;p.heroPowerCounters={};}
+  const ai=s.players[seat];ai.tavernTier=6;ai.board=[minion("BG34_920","r243-seat-caster-"+seat,{attack:0,health:1,taunt:true}),minion("murloc-tidehunter","r243-seat-survivor-"+seat,{attack:0,health:1000})];s.players[0].board=[minion("murloc-tidehunter","r243-seat-wall-"+seat,{attack:100,health:10000})];
+  const rows:SpellThresholdReceipt[]=[],n=advanceHeadlessGameWithSpellThresholdDiagnostics(s,r=>rows.push(r));assert.deepEqual(n,advanceHeadlessGame(s));assert.equal(n.phase,"combat");
+  const crossing=rows.find(r=>r.kind==="cast"&&r.seat===ai.id&&r.triggered);assert.ok(crossing?.kind==="cast",String(seat));assert.equal(crossing.phase,"combat");assert.equal(crossing.before,rule.threshold-1);assert.equal(crossing.after,rule.once?rule.threshold:0);
+  if(rule.once){assert.equal(crossing.attackAfter-crossing.attackBefore,4);assert.equal(crossing.healthAfter-crossing.healthBefore,4);}else{const reward=rows.find(r=>r.kind==="reward"&&r.seat===ai.id);assert.ok(reward?.kind==="reward"&&reward.result==="added"&&reward.minion);assert.equal(reward.minion.definitionId,"BG30_117");assert.equal(reward.minion.poolCopies,1);assert.equal(reward.minion.poolBefore-reward.minion.poolAfter,1);}
+ }
+});
+test("v211 Archaic Scroll real three ordinary shared-pool draws merge into exactly one golden with all three copies",()=>{
+ let s=acquire(spellThresholdGame(SPELL_NEW),S15_ARCHAIC_SCROLL_ID);const id=s.players[0].trinketIds[0];spellThresholdNagaPool(s,3);
+ for(let i=0;i<24;i++)s=castThresholdCoin(s,"r243-triple-coin-"+i);
+ const h=s.players[0].hand.filter(x=>x.kind==="minion"&&x.definitionId==="BG30_117");assert.equal(h.length,1);assert.ok(h[0].kind==="minion"&&h[0].golden&&h[0].poolCopies===3&&h[0].grantsTripleReward);assert.equal(s.pool.BG30_117,0);assert.equal(s.players[0].trinketCounters[id],0);restoreSpellThreshold(s);
+});
+test("v211 ghost actual combat spell does not charge either persistent trinket or consume pool",()=>{
+ const s=spellThresholdGame(SPELL_NEW);s.round=10;s.lobbySystemsEnabled=false;s.systemEventId=null;spellThresholdNagaPool(s,1);
+ for(const [i,p] of s.players.entries()){
+  p.isHuman=false;p.alive=i<3;p.health=p.alive?1000:0;p.eliminatedRound=p.alive?undefined:i===3?9:1;p.heroPowerId=null;p.heroPowerCounters={};p.gold=0;p.freeRefreshes=0;p.hand=[];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.board=i<3?[minion("murloc-tidehunter","r243-ghost-wall-"+i,{attack:100,health:10000})]:[];
+ }
+ const g=s.players[3],c=ACTIVE_TRINKET_DEFINITIONS.find(x=>x.cardId===S15_BUBBLE_CROWN_ID)!,a=ACTIVE_TRINKET_DEFINITIONS.find(x=>x.cardId===S15_ARCHAIC_SCROLL_ID)!;
+ // Deliberate isolated two-effect ghost control, not a claim that two specific lesser holdings are naturally obtainable.
+ g.trinketIds=[c.id,a.id];g.trinketCounters={[c.id]:13,[a.id]:7};g.board=[minion("BG34_920","r243-ghost-caster",{attack:0,health:1,taunt:true}),minion("murloc-tidehunter","r243-ghost-survivor",{attack:0,health:1000})];
+ const before=structuredClone(g),rows:SpellThresholdReceipt[]=[],n=advanceHeadlessGameWithSpellThresholdDiagnostics(s,r=>rows.push(r));assert.deepEqual(n,advanceHeadlessGame(s));assert.equal(n.phase,"combat");
+ const ghost=rows.filter(r=>r.kind==="ghost"&&r.seat===g.id);assert.equal(ghost.length,2);assert.equal(rows.filter(r=>r.kind!=="ghost"&&r.seat===g.id).length,0);assert.deepEqual(n.players[3].trinketCounters,before.trinketCounters);assert.deepEqual(n.players[3].hand,before.hand);assert.equal(n.players[3].tavernSpellAttackBonus,before.tavernSpellAttackBonus);assert.equal(n.pool.BG30_117,1);
+});
