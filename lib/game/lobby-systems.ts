@@ -1,3 +1,4 @@
+import {hasV199Rules,S15_SHARK_CANNON_ID} from "./s15-rotation-v199.ts";
 import {hasV198Rules,miniatureShipCost,S15_MINIATURE_SHIP_ID} from "./s15-rotation-v198.ts";
 import {neutralTrinketVersionedCost} from "./s15-rotation-v197.ts";
 import {hasV196Rules,heartOfForestCost,S15_HEART_OF_FOREST_ID} from "./s15-rotation-v196.ts";
@@ -704,6 +705,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV199Rules(rosterVersion)&&definition.cardId===S15_SHARK_CANNON_ID)return {...definition,description:"在你花掉7枚铸币后，使你的海盗获得+1/+1并提升此效果。"};
   if(hasV198Rules(rosterVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID)return {...definition,cost:miniatureShipCost(rosterVersion),description:"在你施放一个酒馆法术后，使你的海盗获得+4/+4。"};
   const neutralCost=neutralTrinketVersionedCost(definition.cardId,rosterVersion);
   if(neutralCost!==undefined)return {...definition,cost:neutralCost};

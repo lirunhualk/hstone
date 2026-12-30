@@ -1,0 +1,120 @@
+{
+  "spec": {
+    "blockStart": 103820001,
+    "blockSize": 2000,
+    "salt": "r231-v199-shark-cannon-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "33ffec162ff656264ced96120bda4305c248baa46c1854d648f5393aae55daed",
+  "rawSha256": "ff813e93ba6d1742d931a9f288b4d0e9fa97ef52bdb8d6dc1d78b15910c87479",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 758,
+      "saves": 758,
+      "offers": 6,
+      "affordable": 6,
+      "chosen": 2,
+      "paid": 2,
+      "tripPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "spendReceipts": 62,
+      "goldCounted": 149,
+      "thresholdPulses": 20,
+      "zeroTargetPulses": 0,
+      "multipleTriggers": 2,
+      "maxTriggersPerPayment": 2,
+      "maxBuff": 17,
+      "targets": 43,
+      "targetSinglePirate": 43,
+      "targetDual": 0,
+      "targetAll": 0,
+      "targetGolden": 15,
+      "directAttack": 315,
+      "directHealth": 315,
+      "actualAttackGain": 315,
+      "actualHealthGain": 315,
+      "extraAttackTargets": 0,
+      "extraHealthTargets": 0,
+      "acquisitionProfiles": {
+        "deathrattle": 1,
+        "powerLevel": 1
+      },
+      "offerSeats": {
+        "player-2": 1,
+        "player-1": 1,
+        "player-4": 1,
+        "player-7": 1,
+        "player-5": 2
+      },
+      "spendSeats": {
+        "player-7": 54,
+        "player-5": 8
+      },
+      "paidSeats": {
+        "player-7": 1,
+        "player-5": 1
+      },
+      "goldByCategory": {
+        "minion": 27,
+        "spell": 82,
+        "upgrade": 36,
+        "refresh": 4
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 148,
+      "saves": 148,
+      "offers": 2,
+      "affordable": 2,
+      "chosen": 2,
+      "paid": 2,
+      "tripPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "spendReceipts": 52,
+      "goldCounted": 118,
+      "thresholdPulses": 11,
+      "zeroTargetPulses": 3,
+      "multipleTriggers": 0,
+      "maxTriggersPerPayment": 1,
+      "maxBuff": 8,
+      "targets": 24,
+      "targetSinglePirate": 16,
+      "targetDual": 8,
+      "targetAll": 0,
+      "targetGolden": 8,
+      "directAttack": 108,
+      "directHealth": 108,
+      "actualAttackGain": 108,
+      "actualHealthGain": 108,
+      "extraAttackTargets": 0,
+      "extraHealthTargets": 0,
+      "acquisitionProfiles": {
+        "balanced": 2
+      },
+      "offerSeats": {
+        "player-0": 1,
+        "player-1": 1
+      },
+      "spendSeats": {
+        "player-0": 8,
+        "player-1": 44
+      },
+      "paidSeats": {
+        "player-0": 1,
+        "player-1": 1
+      },
+      "goldByCategory": {
+        "upgrade": 37,
+        "spell": 37,
+        "refresh": 17,
+        "minion": 27
+      }
+    },
+    "parity": 906,
+    "promotion": false
+  }
+}
