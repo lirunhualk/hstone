@@ -50,6 +50,20 @@ function normalizedReload(before){
  assert.deepEqual(normalized.players[0],withoutEmptyLearned(before.players[0]));
  return normalized;
 }
+async function drawerState(ctx){
+ const page=ctx.page,panel=page.locator(".info-panel"),close=panel.getByRole("button",{name:"关闭详情面板"});
+ const open=(await panel.getAttribute("data-open"))==="true";
+ await page.waitForFunction(open=>{const e=document.querySelector(".info-panel"),s=getComputedStyle(e);return e.dataset.open===String(open)&&s.opacity===(open?"1":"0")&&s.pointerEvents===(open?"auto":"none");},open,{timeout:10000});
+ const visible=await close.isVisible();
+ const state=await close.evaluate(e=>{const panel=e.closest(".info-panel"),s=getComputedStyle(panel),r=e.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,hit=document.elementFromPoint(x,y);return {open:panel.dataset.open,aria:e.getAttribute("aria-label"),panelAria:panel.getAttribute("aria-label"),opacity:s.opacity,pointerEvents:s.pointerEvents,transform:s.transform,rect:{x:r.x,y:r.y,width:r.width,height:r.height},viewport:{width:innerWidth,height:innerHeight},hit:hit?.tagName??null,hitClass:typeof hit?.className==="string"?hit.className:null,hitClose:!!hit&&e.contains(hit),centerOutside:x<0||x>=innerWidth||y<0||y>=innerHeight};});
+ assert.equal(state.aria,"关闭详情面板");assert.equal(state.panelAria,"随从详情、侦察与战报");assert.equal(state.open,String(open));assert.equal(state.opacity,open?"1":"0");assert.equal(state.pointerEvents,open?"auto":"none");
+ assert.equal(state.hitClose,open);if(!open){assert.ok(visible,"closed drawer remains CSS-box visible");assert.ok(state.centerOutside,"closed drawer button is outside viewport");}
+ console.log("R241_TOUCH_DRAWER "+JSON.stringify({visible,...state}));return {open,close};
+}
+async function closeActualDrawer(ctx){
+ const state=await drawerState(ctx);
+ if(state.open){await ctx.press(state.close);await ctx.page.locator('.info-panel[data-open="false"]').waitFor();const closed=await drawerState(ctx);assert.equal(closed.open,false);}
+}
 try{
  browser=await playwright.launch({executablePath:await chromium.executablePath(),args:chromium.args,headless:true});const start=Date.now();while(!log.includes("Game ready at "+GAME_URL)){if(child.exitCode!==null||child.signalCode!==null||Date.now()-start>125000)throw Error(log);await new Promise(r=>setTimeout(r,150));}
  for(const viewport of [{width:1368,height:900},{width:1024,height:768},{width:390,height:844}]){
@@ -75,9 +89,9 @@ try{
    await ctx.press(disc.getByTestId("discover-option-1"));await page.waitForFunction(({key,id})=>{const s=JSON.parse(localStorage.getItem(key));return s.pendingInteraction===null&&s.players[0].hand.some(x=>x.instanceId===id);},{key,id:f.selected.instanceId},{timeout:30000});
    await page.getByTestId("skip-discover-choice-presentation").waitFor({state:"hidden",timeout:20000});const settled=await ctx.saved();const modelSettled=gameReducer(normalized,{type:"RESOLVE_INTERACTION",interactionId:normalized.pendingInteraction.interactionId,optionInstanceId:f.selected.instanceId});assert.deepEqual(settled.players[0],modelSettled.players[0]);for(const x of normalized.pendingInteraction.options)assert.equal(settled.pool[x.definitionId],f.model.pool[x.definitionId]-Number(x.instanceId===f.selected.instanceId));assert.equal(settled.players[0].trinketSelections[f.ID],f.selected.definitionId);
    await ctx.press(page.getByTestId("trinket-hud"));const overview=page.getByTestId("lobby-overview-dialog");await overview.waitFor({timeout:20000});assert.ok((await overview.innerText()).includes(f.description));await ctx.press(page.getByTestId("close-lobby-overview"));
-   if(touch){const close=page.getByRole("button",{name:"关闭详情面板"});if(await close.isVisible())await ctx.press(close);}
+   if(touch){const closed=await drawerState(ctx);assert.equal(closed.open,false);const hand=page.locator('[data-unit-instance-id="'+f.selected.instanceId+'"][data-testid^="hand-card-"]');await ctx.press(hand);await page.locator('.info-panel[data-open="true"]').waitFor();const opened=await drawerState(ctx);assert.equal(opened.open,true);await closeActualDrawer(ctx);assert.deepEqual((await ctx.saved()).players[0],settled.players[0]);}
    await ctx.press(page.getByTestId("end-turn"));let model=gameReducer(modelSettled,{type:"END_TURN"});assert.equal(model.phase,"combat");await page.waitForFunction(k=>JSON.parse(localStorage.getItem(k))?.phase==="combat",key,{timeout:30000});const result=page.getByTestId("continue-after-combat");await result.waitFor({timeout:45000});assert.deepEqual((await ctx.saved()).players[0],model.players[0]);
-   if(touch){const close=page.getByRole("button",{name:"关闭详情面板"});if(await close.isVisible())await ctx.press(close);}
+   if(touch)await closeActualDrawer(ctx);
    await ctx.press(result);model=gameReducer(model,{type:"CONTINUE"});assert.equal(model.phase,"recruit");await page.waitForFunction(({key,id})=>{const s=JSON.parse(localStorage.getItem(key));return s.phase==="recruit"&&s.players[0].hand.filter(x=>x.definitionId===id).length===2;},{key,id:f.selected.definitionId},{timeout:30000});const post=await ctx.saved();assert.deepEqual(post.players[0],model.players[0]);assertCopies(post,f);
    const postNormalized=normalizedReload(post);await page.reload({waitUntil:"domcontentloaded"});await page.locator('[data-unit-instance-id="'+f.selected.instanceId+'"][data-testid^="hand-card-"]').waitFor({timeout:30000});assert.deepEqual((await ctx.saved()).players[0],postNormalized.players[0]);assert.equal(await page.evaluate(()=>location.origin),"http://localhost:3000");assert.deepEqual(ctx.errors,[]);await ctx.context.close();
    results.push({viewport,version:f.version,id:f.ID,actualPrice:f.cost,actualDiscoverTier:f.rule.tier,actualTypedOptions:3,actualSelected:1,actualPoolClaim:1,actualReturned:2,actualGeneratedCopy:1,actualGeneratedPoolCopies:0,actualCombatAndContinue:true,copied:f.copied,copiedSelectionUnchangedLegacy:f.copied,actualArtwork:true,pendingAndFinalReload:true});
