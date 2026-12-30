@@ -1,3 +1,4 @@
+import {S15_MAMA_BEAR_STICKER_ID,mamaBearStickerAmount} from "./s15-rotation-v206.ts";
 import {hasV205Rules,isPhrasebook,phrasebookAmount} from "./s15-rotation-v205.ts";
 import {hasV204Rules,S15_WATER_WHEEL_ID,S15_GREATER_BALLER_ID,isElementalTrinket204,greaterBallerThreshold} from "./s15-rotation-v204.ts";
 import {hasV203Rules,isNomiSticker,nomiStickerBuff} from "./s15-rotation-v203.ts";
@@ -718,6 +719,14 @@ export type SharkCannonReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
  | {kind:"spend";seat:PlayerId;profile:string;round:number;id:string;category:AiRecruitGoldCategory;amount:number;goldAfterPayment:number;goldSpentThisTurn:number;threshold:number;encodedBefore:number;encodedAfter:number;pulses:SharkCannonPulse[]};
+export type MamaBearStickerReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"orbPaid"|"free"|"souvenirCopy"|"mysteryCube";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
+ | {kind:"summon";seat:PlayerId;profile:string;round:number;id:string;phase:"recruit"|"combat";summonReason:string|null;ghost:boolean;sourceInstanceId:string;definitionId:string;tribes:readonly Tribe[];golden:boolean;poolCopies:number;onBoard:boolean;existingWarbandEntity:boolean;amount:number;attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number;extraAttackHealth:number;retentionMultiplier:number};
+const mamaBearStickerObservers=new WeakMap<GameState,(r:MamaBearStickerReceipt)=>void>();
+function mamaBearStickerAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:Extract<MamaBearStickerReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(cardId===S15_MAMA_BEAR_STICKER_ID)mamaBearStickerObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,source,cost,goldBefore,goldAfter,goldSpentDelta});
+}
 type PhrasebookHandCard={id:string;definitionId:string;kind:string;attack?:number;health?:number;golden?:boolean;tribes?:readonly Tribe[]};
 export type PhrasebookReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
@@ -4329,6 +4338,7 @@ function grantTrinketDefinitionWithoutCost(
   nomiStickerAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   elementalTrinketAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   phrasebookAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  mamaBearStickerAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
 
@@ -4385,6 +4395,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   nomiStickerAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   elementalTrinketAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   phrasebookAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  mamaBearStickerAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if(purchased.cardId===S15_GREATER_URN_ID)applyGreaterUrnAura(state,player,copyId,"souvenirCopy");
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
@@ -4421,7 +4432,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4477,6 +4488,7 @@ function replaceTripVouchersWithGreaterTrinket(
   nomiStickerAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   elementalTrinketAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   phrasebookAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
+  mamaBearStickerAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
 }
@@ -4502,7 +4514,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -4596,6 +4608,7 @@ function replaceMysteryCubeWithLesserTrinket(
   nomiStickerAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   elementalTrinketAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   phrasebookAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
+  mamaBearStickerAcquired(state,player,replacementId,definition.cardId,"mysteryCube",0,player.gold,player.gold,0);
   return true;
 }
 
@@ -4800,6 +4813,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const mamaObserver=mamaBearStickerObservers.get(state);
+    if(mamaObserver)for(const d of drawn.filter(d=>d.cardId===S15_MAMA_BEAR_STICKER_ID))mamaObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const phrasebookObserver=phrasebookObservers.get(state);
     if(phrasebookObserver)for(const d of drawn.filter(d=>isPhrasebook(d.cardId)))phrasebookObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const elementalObserver=elementalTrinketObservers.get(state);
@@ -12446,8 +12461,11 @@ function applyRecruitSummonTriggers(
   }
   const recruited = summoned as BoardMinionInstance;
   improveFangAnklet(player);
-  if (playerOwnsTrinketCardId(player, MAMA_BEAR_STICKER_CARD_ID)) {
-    buffMinions([recruited], 5, 5, player.board, player);
+  const mama=playerTrinkets(player).find(t=>t.cardId===MAMA_BEAR_STICKER_CARD_ID);
+  if(mama){
+    const amount=mamaBearStickerAmount(state.contentVersion),observe=mamaBearStickerObservers.get(state),attackBefore=recruited.attack,healthBefore=recruited.health,extraAttackHealth=observe?healthGainedFromExternalAttack(recruited,amount):0;
+    buffMinions([recruited],amount,amount,player.board,player);
+    if(observe)observe({kind:"summon",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:mama.id,phase:"recruit",summonReason:null,ghost:false,sourceInstanceId:recruited.instanceId,definitionId:recruited.definitionId,tribes:[...recruited.tribes],golden:recruited.golden,poolCopies:recruited.poolCopies,onBoard:player.board.includes(recruited),existingWarbandEntity:player.board.includes(recruited),amount,attackBefore,healthBefore,attackAfter:recruited.attack,healthAfter:recruited.health,extraAttackHealth,retentionMultiplier:1});
   }
   for (const definition of playerTrinkets(player)) {
     if (
@@ -33930,26 +33948,24 @@ function triggerCombatSummonTrinkets(
     COMBAT_TRINKET_CARD_IDS.mamaBearSticker,
   )) {
     if (mamaBearSticker && minionHasTribe(summoned, "beast")) {
-      const gain = applyCombatEnchantingGain(
-        context,
-        ownerId,
-        summoned,
-        { attack: 5, health: 5 },
-      );
+      const amount=mamaBearStickerAmount(context.state.contentVersion),observe=mamaBearStickerObservers.get(context.state),attackBefore=summoned.attack,healthBefore=summoned.health;
+      const gain = applyCombatEnchantingGain(context,ownerId,summoned,{attack:amount,health:amount});
+      if(observe){const owner=findPlayer(context.state,ownerId);observe({kind:"summon",seat:ownerId,profile:getAiStrategyProfile(ownerId).id,round:context.state.round,id:mamaBearSticker.id,phase:"combat",summonReason:context.events.findLast(e=>e.type==="summon"&&e.targetInstanceId===summoned.instanceId)?.summonReason??null,ghost:context.ghostOwnerId===ownerId,sourceInstanceId:summoned.instanceId,definitionId:summoned.definitionId,tribes:[...summoned.tribes],golden:summoned.golden,poolCopies:summoned.poolCopies,onBoard:context.boards[ownerId].includes(summoned),existingWarbandEntity:owner?.board.some(m=>m.instanceId===summoned.instanceId)??false,amount,attackBefore,healthBefore,attackAfter:summoned.attack,healthAfter:summoned.health,extraAttackHealth:gain.attackGainHealth,retentionMultiplier:gain.retentionMultiplier});}
+
       pushBattleEvent(context.events, {
         type: "buff",
         actorPlayerId: ownerId,
         actorInstanceId: mamaBearSticker.id,
         targetPlayerId: ownerId,
         targetInstanceId: summoned.instanceId,
-        attackDelta: 5,
-        healthDelta: 5 + gain.attackGainHealth,
+        attackDelta: amount,
+        healthDelta: amount + gain.attackGainHealth,
         minion: cloneMinion(summoned),
         retained: gain.retentionMultiplier > 0,
         ...(gain.retentionMultiplier > 0
           ? { retentionMultiplier: gain.retentionMultiplier }
           : {}),
-        message: `${mamaBearSticker.name}使新召唤的${summoned.name}获得+5/+5。`,
+        message: `${mamaBearSticker.name}使新召唤的${summoned.name}获得+${amount}/+${amount}。`,
       });
     }
   }
@@ -46757,6 +46773,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Actual recruit/combat summon receipts and native purchase provenance. */
+export function advanceHeadlessGameWithMamaBearStickerDiagnostics(state:GameState,observe:(r:MamaBearStickerReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:MamaBearStickerReceipt[]=[];mamaBearStickerObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{mamaBearStickerObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Actual leftmost remaining hand minion receipt, including no-target hand plays. */
 export function advanceHeadlessGameWithPhrasebookDiagnostics(state:GameState,observe:(r:PhrasebookReceipt)=>void):GameState{
