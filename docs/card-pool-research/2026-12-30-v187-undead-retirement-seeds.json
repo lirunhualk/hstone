@@ -1,0 +1,183 @@
+{
+  "spec": {
+    "blockStart": 103570001,
+    "blockSize": 2000,
+    "salt": "r218-v187-undead-retirement-v1",
+    "candidateCount": 2000
+  },
+  "unconditionalCount": 12,
+  "targetedCount": 8,
+  "oldCount": 4,
+  "schedule": [
+    {
+      "seed": 103571744,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": true,
+      "undead": false
+    },
+    {
+      "seed": 103571548,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103571364,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": true,
+      "undead": true
+    },
+    {
+      "seed": 103571391,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": true,
+      "undead": true
+    },
+    {
+      "seed": 103571068,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": true,
+      "undead": false
+    },
+    {
+      "seed": 103570197,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": true,
+      "undead": false
+    },
+    {
+      "seed": 103570264,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": true,
+      "undead": true
+    },
+    {
+      "seed": 103571876,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": false,
+      "undead": false
+    },
+    {
+      "seed": 103571348,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": false,
+      "undead": false
+    },
+    {
+      "seed": 103571085,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103570408,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": false,
+      "undead": false
+    },
+    {
+      "seed": 103570921,
+      "arm": "new",
+      "stratum": "unconditional",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103570137,
+      "arm": "new",
+      "stratum": "undead",
+      "demon": true,
+      "undead": true
+    },
+    {
+      "seed": 103571443,
+      "arm": "new",
+      "stratum": "undead",
+      "demon": true,
+      "undead": true
+    },
+    {
+      "seed": 103571261,
+      "arm": "new",
+      "stratum": "undead",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103570811,
+      "arm": "new",
+      "stratum": "undead",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103570980,
+      "arm": "new",
+      "stratum": "undead",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103570492,
+      "arm": "new",
+      "stratum": "undead",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103570347,
+      "arm": "new",
+      "stratum": "undead",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103571529,
+      "arm": "new",
+      "stratum": "undead",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103571731,
+      "arm": "old",
+      "stratum": "undead",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103570750,
+      "arm": "old",
+      "stratum": "undead",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103570151,
+      "arm": "old",
+      "stratum": "undead",
+      "demon": false,
+      "undead": true
+    },
+    {
+      "seed": 103570597,
+      "arm": "old",
+      "stratum": "undead",
+      "demon": true,
+      "undead": true
+    }
+  ],
+  "playedGames": 0,
+  "maxPhases": 80
+}

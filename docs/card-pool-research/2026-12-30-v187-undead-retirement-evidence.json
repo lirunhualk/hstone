@@ -1,0 +1,1348 @@
+{
+  "purpose": "Eight confirmed ordinary Undead retirees; retained Eternal Knight native local portrait dependency. No claim of current official portrait eligibility or complete season recreation. Dauntless Adventurer deferred because published increment is not numerically explicit.",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "balancePatch": "https://hearthstone.blizzard.com/en-us/news/24323167/3722-patch-notes",
+  "officialZhBalancePatch": "https://hs.blizzard.cn/news/24323167/index.html",
+  "retiredOrdinaryIds": [
+    "BG25_009",
+    "BG28_308",
+    "BG30_125",
+    "BG32_880",
+    "BG34_231",
+    "BG34_403",
+    "BG34_765",
+    "BG35_334"
+  ],
+  "retainedCoupledId": "BG25_008",
+  "retainedLocalPortrait": "BG30_MagicItem_301",
+  "source": {
+    "247416-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG25_009",
+          "dbfId": 95263,
+          "name": "Eternal Summoner",
+          "techLevel": 6,
+          "attack": 8,
+          "health": 1,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 95264,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "9c608c4f418db6f2cad524c92ebe0bc1a3b1b5ac45f2bc434c0839f21ffda5b2"
+        },
+        {
+          "id": "BG25_009_G",
+          "dbfId": 95264,
+          "name": "Eternal Summoner",
+          "techLevel": 6,
+          "attack": 16,
+          "health": 2,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 95263,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "651352f0c95b6446b84fc5eda68b3ec62d742adb04c5f6ff97375840ea5498ed"
+        },
+        {
+          "id": "BG28_308",
+          "dbfId": 105518,
+          "name": "Archlich Kel'Thuzad",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 105520,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "ccc96a5ce6bbee6ca6bae885210fde55af186b65b8dd69a03f7db8b46638035c"
+        },
+        {
+          "id": "BG28_308_G",
+          "dbfId": 105520,
+          "name": "Archlich Kel'Thuzad",
+          "techLevel": 5,
+          "attack": 20,
+          "health": 16,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 105518,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "1b6a55bf731f6b9f04b1c2cfaad0c105926d368bf26e21bcfdcea676f75f477d"
+        },
+        {
+          "id": "BG30_125",
+          "dbfId": 113158,
+          "name": "Cadaver Caretaker",
+          "techLevel": 3,
+          "attack": 3,
+          "health": 3,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 113159,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "0c41423e25dce33045ec4facedb7112737c04fa486500779ea02e521f04c0b3e"
+        },
+        {
+          "id": "BG30_125_G",
+          "dbfId": 113159,
+          "name": "Cadaver Caretaker",
+          "techLevel": 3,
+          "attack": 6,
+          "health": 6,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 113158,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "7e725f868f3f0b03968bad42031d769b440e1d30aa5fa4b9cb2b54098e44a137"
+        },
+        {
+          "id": "BG32_880",
+          "dbfId": 120219,
+          "name": "Friendly Geist",
+          "techLevel": 4,
+          "attack": 6,
+          "health": 3,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 120221,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "0a2b123eabb00ba003926b3ebd87f74c8228bb21aa3e363de2014743b4cd56f9"
+        },
+        {
+          "id": "BG32_880_G",
+          "dbfId": 120221,
+          "name": "Friendly Geist",
+          "techLevel": 4,
+          "attack": 12,
+          "health": 6,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 120219,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "ddaee2af42ba4bcaefa18a173a116597c8a1ea8a43e975152bb9a29f426aff9c"
+        },
+        {
+          "id": "BG34_231",
+          "dbfId": 126802,
+          "name": "Old Soul",
+          "techLevel": 2,
+          "attack": 3,
+          "health": 4,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 126803,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "85f6d5a1ccf0bef53ac806d226d34c0497dac4dc048ce216230c94b43494ec08"
+        },
+        {
+          "id": "BG34_231_G",
+          "dbfId": 126803,
+          "name": "Old Soul",
+          "techLevel": 2,
+          "attack": 6,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 126802,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "6b360e9a57db48cc165f6e55f0c2d03a52dd90d52335d098db096d072cc68c6a"
+        },
+        {
+          "id": "BG34_403",
+          "dbfId": 129263,
+          "name": "Eternal Tycoon",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 129264,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "6e869b8ec9d50f0074d65849619d2f58ea6ed00e9ed52bda87e8535a19e32b51"
+        },
+        {
+          "id": "BG34_403_G",
+          "dbfId": 129264,
+          "name": "Eternal Tycoon",
+          "techLevel": 5,
+          "attack": 8,
+          "health": 16,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 129263,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "b7c3feb1317ecde9db47dc46420bb73c92a73c947757a0a78b26bd405f512c29"
+        },
+        {
+          "id": "BG34_765",
+          "dbfId": 127240,
+          "name": "Dead Sea Ravager",
+          "techLevel": 6,
+          "attack": 4,
+          "health": 5,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD",
+            "PIRATE"
+          ],
+          "battlegroundsPremiumDbfId": 127241,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "490e621f54b3dd30fadb6e418eb46a7aec79d0668c9f2a4a7fda3dbe314bc549"
+        },
+        {
+          "id": "BG34_765_G",
+          "dbfId": 127241,
+          "name": "Dead Sea Ravager",
+          "techLevel": 6,
+          "attack": 8,
+          "health": 10,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD",
+            "PIRATE"
+          ],
+          "battlegroundsNormalDbfId": 127240,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "125776c000e5029bafb8a6fc0a8b359f267ebf158a62e70ea77691ad5c63b94b"
+        },
+        {
+          "id": "BG35_334",
+          "dbfId": 130552,
+          "name": "Skeletal Strafer",
+          "techLevel": 5,
+          "attack": 5,
+          "health": 5,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 130553,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "3ebe93cdc5c0f481a5929030124060f0c4cc4ac7129012c071a8c5b08cbf32a5"
+        },
+        {
+          "id": "BG35_334_G",
+          "dbfId": 130553,
+          "name": "Skeletal Strafer",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 10,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 130552,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "f1769a4fd99b6efe648443f3980baee809d82db0541c30fb772e0b1206f57f9e"
+        },
+        {
+          "id": "BG25_008",
+          "dbfId": 95261,
+          "name": "Eternal Knight",
+          "techLevel": 2,
+          "attack": 4,
+          "health": 2,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 95262,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "e746256124fac7a99d95933a9930bd8cc3074c331812ccca2c007b8d1205f590"
+        },
+        {
+          "id": "BG25_008_G",
+          "dbfId": 95262,
+          "name": "Eternal Knight",
+          "techLevel": 2,
+          "attack": 8,
+          "health": 4,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 95261,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "0b9a3556f6c616f5a9ccd7a109356c0ae89bdd0fe768bc9c1a1ab428e8c13ec7"
+        },
+        {
+          "id": "BG30_MagicItem_301",
+          "dbfId": 111388,
+          "name": "Eternal Portrait",
+          "cost": 6,
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsRelatedCard": 95261,
+          "textSha256": "164da0f4ad1881102a6b390f312f69b46d3cc090c420b1b155bf41d661c1503e"
+        }
+      ]
+    },
+    "247416-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG25_009",
+          "dbfId": 95263,
+          "name": "永恒召唤者",
+          "techLevel": 6,
+          "attack": 8,
+          "health": 1,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 95264,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "63dbb4d0cad1b59d99c1c541cbb3e433de8b6311599e838c7f1d349162a6fcf4"
+        },
+        {
+          "id": "BG25_009_G",
+          "dbfId": 95264,
+          "name": "永恒召唤者",
+          "techLevel": 6,
+          "attack": 16,
+          "health": 2,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 95263,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "0eaf517b40c74d60e982e39b0b98def1b2e8c9e643d4811436f5e922a1c0a089"
+        },
+        {
+          "id": "BG28_308",
+          "dbfId": 105518,
+          "name": "大巫妖克尔苏加德",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 105520,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "4dc69935205e3869877491467ce623c0d2bf06ce2dc87d0ebf411a9ed885a504"
+        },
+        {
+          "id": "BG28_308_G",
+          "dbfId": 105520,
+          "name": "大巫妖克尔苏加德",
+          "techLevel": 5,
+          "attack": 20,
+          "health": 16,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 105518,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "7618905c9d8d322c0bc83fe9ae0d2c3485bf3ff268d2937cc8a9ac0998e58eff"
+        },
+        {
+          "id": "BG30_125",
+          "dbfId": 113158,
+          "name": "遗骸看管者",
+          "techLevel": 3,
+          "attack": 3,
+          "health": 3,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 113159,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "0f349943091993024ede31cc3365f9a6c7248d98aaefad03a3c87902dfa7f95d"
+        },
+        {
+          "id": "BG30_125_G",
+          "dbfId": 113159,
+          "name": "遗骸看管者",
+          "techLevel": 3,
+          "attack": 6,
+          "health": 6,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 113158,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "bdcc6987b9a167ffc843090d9f5a84e605284ee56bb8b4ba24655a6c8a7dd820"
+        },
+        {
+          "id": "BG32_880",
+          "dbfId": 120219,
+          "name": "友善的恶鬼",
+          "techLevel": 4,
+          "attack": 6,
+          "health": 3,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 120221,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "166c99d3241786f06c565f8b5ad152d80a0d7dbb3ad1a174aa0202587eea05f8"
+        },
+        {
+          "id": "BG32_880_G",
+          "dbfId": 120221,
+          "name": "友善的恶鬼",
+          "techLevel": 4,
+          "attack": 12,
+          "health": 6,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 120219,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "e97c135c3004e88ff6f183d50dccd3f6712bd99f61032332ae67db68a5459653"
+        },
+        {
+          "id": "BG34_231",
+          "dbfId": 126802,
+          "name": "古老之魂",
+          "techLevel": 2,
+          "attack": 3,
+          "health": 4,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 126803,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "82416319f71d6f188623230c655fa201c9a107cec6fcbb244bf8e6e43d59eb3b"
+        },
+        {
+          "id": "BG34_231_G",
+          "dbfId": 126803,
+          "name": "古老之魂",
+          "techLevel": 2,
+          "attack": 6,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 126802,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "55d3ae3e880586423f98e11422f6fb9b9189112390a1843c9efedb25dca4d271"
+        },
+        {
+          "id": "BG34_403",
+          "dbfId": 129263,
+          "name": "永恒大亨",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 129264,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "28c6901e8233fdf43ac33b5b7c807b477d2935af16a65481232b7998a16f3a4d"
+        },
+        {
+          "id": "BG34_403_G",
+          "dbfId": 129264,
+          "name": "永恒大亨",
+          "techLevel": 5,
+          "attack": 8,
+          "health": 16,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 129263,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "523ee5a6538569c692d33a62a83ac8c9088881ece03dcb34fac129943f4c2a4d"
+        },
+        {
+          "id": "BG34_765",
+          "dbfId": 127240,
+          "name": "死海破坏者",
+          "techLevel": 6,
+          "attack": 4,
+          "health": 5,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD",
+            "PIRATE"
+          ],
+          "battlegroundsPremiumDbfId": 127241,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "ce2a4b03e0dcce0f246accb2330151c2f56016a5c079ef1f522a9de881abe315"
+        },
+        {
+          "id": "BG34_765_G",
+          "dbfId": 127241,
+          "name": "死海破坏者",
+          "techLevel": 6,
+          "attack": 8,
+          "health": 10,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD",
+            "PIRATE"
+          ],
+          "battlegroundsNormalDbfId": 127240,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "0b8fb9ce4d123f4d72eff5fb658f85eb273a0b1fec245f0bce646260c6d5b8ed"
+        },
+        {
+          "id": "BG35_334",
+          "dbfId": 130552,
+          "name": "骷髅狂射手",
+          "techLevel": 5,
+          "attack": 5,
+          "health": 5,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 130553,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "a9fba5d7a35a380bc02140fa57a11b95c0f09a39212ab78a604a266773a36288"
+        },
+        {
+          "id": "BG35_334_G",
+          "dbfId": 130553,
+          "name": "骷髅狂射手",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 10,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 130552,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "84da90573e338a53492042ed8e0c6e94536cbd9a5c51a9c19140a899ae17e518"
+        },
+        {
+          "id": "BG25_008",
+          "dbfId": 95261,
+          "name": "永恒骑士",
+          "techLevel": 2,
+          "attack": 4,
+          "health": 2,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 95262,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "41f4883dad41c1b0b82d53c7976386f5ea9b2650854eabcc8f946db132770105"
+        },
+        {
+          "id": "BG25_008_G",
+          "dbfId": 95262,
+          "name": "永恒骑士",
+          "techLevel": 2,
+          "attack": 8,
+          "health": 4,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 95261,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "9327956548489a77c095606076c99efc36a503e5f0106e2dfb0035f63e8a6615"
+        },
+        {
+          "id": "BG30_MagicItem_301",
+          "dbfId": 111388,
+          "name": "永恒肖像",
+          "cost": 6,
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsRelatedCard": 95261,
+          "textSha256": "53e67b39fd120ca96989046ffafefd0323b97052193f4c5ab84bc92c9c458058"
+        }
+      ]
+    },
+    "260747-enUS": {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG25_009",
+          "dbfId": 95263,
+          "name": "Eternal Summoner",
+          "techLevel": 5,
+          "attack": 8,
+          "health": 1,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 95264,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "9c608c4f418db6f2cad524c92ebe0bc1a3b1b5ac45f2bc434c0839f21ffda5b2"
+        },
+        {
+          "id": "BG25_009_G",
+          "dbfId": 95264,
+          "name": "Eternal Summoner",
+          "techLevel": 5,
+          "attack": 16,
+          "health": 2,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 95263,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "651352f0c95b6446b84fc5eda68b3ec62d742adb04c5f6ff97375840ea5498ed"
+        },
+        {
+          "id": "BG28_308",
+          "dbfId": 105518,
+          "name": "Archlich Kel'Thuzad",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 105520,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "ccc96a5ce6bbee6ca6bae885210fde55af186b65b8dd69a03f7db8b46638035c"
+        },
+        {
+          "id": "BG28_308_G",
+          "dbfId": 105520,
+          "name": "Archlich Kel'Thuzad",
+          "techLevel": 5,
+          "attack": 20,
+          "health": 16,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 105518,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "1b6a55bf731f6b9f04b1c2cfaad0c105926d368bf26e21bcfdcea676f75f477d"
+        },
+        {
+          "id": "BG30_125",
+          "dbfId": 113158,
+          "name": "Cadaver Caretaker",
+          "techLevel": 3,
+          "attack": 3,
+          "health": 3,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 113159,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "0c41423e25dce33045ec4facedb7112737c04fa486500779ea02e521f04c0b3e"
+        },
+        {
+          "id": "BG30_125_G",
+          "dbfId": 113159,
+          "name": "Cadaver Caretaker",
+          "techLevel": 3,
+          "attack": 6,
+          "health": 6,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 113158,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "7e725f868f3f0b03968bad42031d769b440e1d30aa5fa4b9cb2b54098e44a137"
+        },
+        {
+          "id": "BG32_880",
+          "dbfId": 120219,
+          "name": "Friendly Geist",
+          "techLevel": 4,
+          "attack": 6,
+          "health": 3,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 120221,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "0a2b123eabb00ba003926b3ebd87f74c8228bb21aa3e363de2014743b4cd56f9"
+        },
+        {
+          "id": "BG32_880_G",
+          "dbfId": 120221,
+          "name": "Friendly Geist",
+          "techLevel": 4,
+          "attack": 12,
+          "health": 6,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 120219,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "ddaee2af42ba4bcaefa18a173a116597c8a1ea8a43e975152bb9a29f426aff9c"
+        },
+        {
+          "id": "BG34_231",
+          "dbfId": 126802,
+          "name": "Old Soul",
+          "techLevel": 2,
+          "attack": 3,
+          "health": 4,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 126803,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "85f6d5a1ccf0bef53ac806d226d34c0497dac4dc048ce216230c94b43494ec08"
+        },
+        {
+          "id": "BG34_231_G",
+          "dbfId": 126803,
+          "name": "Old Soul",
+          "techLevel": 2,
+          "attack": 6,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 126802,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "6b360e9a57db48cc165f6e55f0c2d03a52dd90d52335d098db096d072cc68c6a"
+        },
+        {
+          "id": "BG34_403",
+          "dbfId": 129263,
+          "name": "Eternal Tycoon",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 129264,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "6e869b8ec9d50f0074d65849619d2f58ea6ed00e9ed52bda87e8535a19e32b51"
+        },
+        {
+          "id": "BG34_403_G",
+          "dbfId": 129264,
+          "name": "Eternal Tycoon",
+          "techLevel": 5,
+          "attack": 8,
+          "health": 16,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 129263,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "b7c3feb1317ecde9db47dc46420bb73c92a73c947757a0a78b26bd405f512c29"
+        },
+        {
+          "id": "BG34_765",
+          "dbfId": 127240,
+          "name": "Dead Sea Ravager",
+          "techLevel": 6,
+          "attack": 4,
+          "health": 5,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD",
+            "PIRATE"
+          ],
+          "battlegroundsPremiumDbfId": 127241,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "490e621f54b3dd30fadb6e418eb46a7aec79d0668c9f2a4a7fda3dbe314bc549"
+        },
+        {
+          "id": "BG34_765_G",
+          "dbfId": 127241,
+          "name": "Dead Sea Ravager",
+          "techLevel": 6,
+          "attack": 8,
+          "health": 10,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD",
+            "PIRATE"
+          ],
+          "battlegroundsNormalDbfId": 127240,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "125776c000e5029bafb8a6fc0a8b359f267ebf158a62e70ea77691ad5c63b94b"
+        },
+        {
+          "id": "BG35_334",
+          "dbfId": 130552,
+          "name": "Skeletal Strafer",
+          "techLevel": 5,
+          "attack": 5,
+          "health": 5,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 130553,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "3ebe93cdc5c0f481a5929030124060f0c4cc4ac7129012c071a8c5b08cbf32a5"
+        },
+        {
+          "id": "BG35_334_G",
+          "dbfId": 130553,
+          "name": "Skeletal Strafer",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 10,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 130552,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "f1769a4fd99b6efe648443f3980baee809d82db0541c30fb772e0b1206f57f9e"
+        },
+        {
+          "id": "BG25_008",
+          "dbfId": 95261,
+          "name": "Eternal Knight",
+          "techLevel": 2,
+          "attack": 4,
+          "health": 2,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 95262,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "e746256124fac7a99d95933a9930bd8cc3074c331812ccca2c007b8d1205f590"
+        },
+        {
+          "id": "BG25_008_G",
+          "dbfId": 95262,
+          "name": "Eternal Knight",
+          "techLevel": 2,
+          "attack": 8,
+          "health": 4,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 95261,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "0b9a3556f6c616f5a9ccd7a109356c0ae89bdd0fe768bc9c1a1ab428e8c13ec7"
+        },
+        {
+          "id": "BG37_035",
+          "dbfId": 134581,
+          "name": "Dauntless Adventurer",
+          "techLevel": 4,
+          "attack": 5,
+          "health": 5,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 134582,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "482b47581daa499a768c9339cf21b0c96dbc3f0356534aca26d721a37b24fa59"
+        },
+        {
+          "id": "BG37_035_G",
+          "dbfId": 134582,
+          "name": "Dauntless Adventurer",
+          "techLevel": 4,
+          "attack": 10,
+          "health": 10,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsNormalDbfId": 134581,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "3b49b4f4f5b8fb21c6950fa10ac7a3492ee6cb8df5874d8edcf097ec8b83d368"
+        },
+        {
+          "id": "BG30_MagicItem_301",
+          "dbfId": 111388,
+          "name": "Eternal Portrait",
+          "cost": 6,
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsRelatedCard": 95261,
+          "textSha256": "164da0f4ad1881102a6b390f312f69b46d3cc090c420b1b155bf41d661c1503e"
+        }
+      ]
+    },
+    "260747-zhCN": {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG25_009",
+          "dbfId": 95263,
+          "name": "永恒召唤者",
+          "techLevel": 5,
+          "attack": 8,
+          "health": 1,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 95264,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "63dbb4d0cad1b59d99c1c541cbb3e433de8b6311599e838c7f1d349162a6fcf4"
+        },
+        {
+          "id": "BG25_009_G",
+          "dbfId": 95264,
+          "name": "永恒召唤者",
+          "techLevel": 5,
+          "attack": 16,
+          "health": 2,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 95263,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "0eaf517b40c74d60e982e39b0b98def1b2e8c9e643d4811436f5e922a1c0a089"
+        },
+        {
+          "id": "BG28_308",
+          "dbfId": 105518,
+          "name": "大巫妖克尔苏加德",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 105520,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "4dc69935205e3869877491467ce623c0d2bf06ce2dc87d0ebf411a9ed885a504"
+        },
+        {
+          "id": "BG28_308_G",
+          "dbfId": 105520,
+          "name": "大巫妖克尔苏加德",
+          "techLevel": 5,
+          "attack": 20,
+          "health": 16,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 105518,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "7618905c9d8d322c0bc83fe9ae0d2c3485bf3ff268d2937cc8a9ac0998e58eff"
+        },
+        {
+          "id": "BG30_125",
+          "dbfId": 113158,
+          "name": "遗骸看管者",
+          "techLevel": 3,
+          "attack": 3,
+          "health": 3,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 113159,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "0f349943091993024ede31cc3365f9a6c7248d98aaefad03a3c87902dfa7f95d"
+        },
+        {
+          "id": "BG30_125_G",
+          "dbfId": 113159,
+          "name": "遗骸看管者",
+          "techLevel": 3,
+          "attack": 6,
+          "health": 6,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 113158,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "bdcc6987b9a167ffc843090d9f5a84e605284ee56bb8b4ba24655a6c8a7dd820"
+        },
+        {
+          "id": "BG32_880",
+          "dbfId": 120219,
+          "name": "友善的恶鬼",
+          "techLevel": 4,
+          "attack": 6,
+          "health": 3,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 120221,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "166c99d3241786f06c565f8b5ad152d80a0d7dbb3ad1a174aa0202587eea05f8"
+        },
+        {
+          "id": "BG32_880_G",
+          "dbfId": 120221,
+          "name": "友善的恶鬼",
+          "techLevel": 4,
+          "attack": 12,
+          "health": 6,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 120219,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "e97c135c3004e88ff6f183d50dccd3f6712bd99f61032332ae67db68a5459653"
+        },
+        {
+          "id": "BG34_231",
+          "dbfId": 126802,
+          "name": "古老之魂",
+          "techLevel": 2,
+          "attack": 3,
+          "health": 4,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 126803,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "82416319f71d6f188623230c655fa201c9a107cec6fcbb244bf8e6e43d59eb3b"
+        },
+        {
+          "id": "BG34_231_G",
+          "dbfId": 126803,
+          "name": "古老之魂",
+          "techLevel": 2,
+          "attack": 6,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 126802,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "55d3ae3e880586423f98e11422f6fb9b9189112390a1843c9efedb25dca4d271"
+        },
+        {
+          "id": "BG34_403",
+          "dbfId": 129263,
+          "name": "永恒大亨",
+          "techLevel": 5,
+          "attack": 4,
+          "health": 8,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 129264,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "28c6901e8233fdf43ac33b5b7c807b477d2935af16a65481232b7998a16f3a4d"
+        },
+        {
+          "id": "BG34_403_G",
+          "dbfId": 129264,
+          "name": "永恒大亨",
+          "techLevel": 5,
+          "attack": 8,
+          "health": 16,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 129263,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "523ee5a6538569c692d33a62a83ac8c9088881ece03dcb34fac129943f4c2a4d"
+        },
+        {
+          "id": "BG34_765",
+          "dbfId": 127240,
+          "name": "死海破坏者",
+          "techLevel": 6,
+          "attack": 4,
+          "health": 5,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD",
+            "PIRATE"
+          ],
+          "battlegroundsPremiumDbfId": 127241,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "ce2a4b03e0dcce0f246accb2330151c2f56016a5c079ef1f522a9de881abe315"
+        },
+        {
+          "id": "BG34_765_G",
+          "dbfId": 127241,
+          "name": "死海破坏者",
+          "techLevel": 6,
+          "attack": 8,
+          "health": 10,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD",
+            "PIRATE"
+          ],
+          "battlegroundsNormalDbfId": 127240,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "0b8fb9ce4d123f4d72eff5fb658f85eb273a0b1fec245f0bce646260c6d5b8ed"
+        },
+        {
+          "id": "BG35_334",
+          "dbfId": 130552,
+          "name": "骷髅狂射手",
+          "techLevel": 5,
+          "attack": 5,
+          "health": 5,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 130553,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "a9fba5d7a35a380bc02140fa57a11b95c0f09a39212ab78a604a266773a36288"
+        },
+        {
+          "id": "BG35_334_G",
+          "dbfId": 130553,
+          "name": "骷髅狂射手",
+          "techLevel": 5,
+          "attack": 10,
+          "health": 10,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 130552,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "84da90573e338a53492042ed8e0c6e94536cbd9a5c51a9c19140a899ae17e518"
+        },
+        {
+          "id": "BG25_008",
+          "dbfId": 95261,
+          "name": "永恒骑士",
+          "techLevel": 2,
+          "attack": 4,
+          "health": 2,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsPremiumDbfId": 95262,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "41f4883dad41c1b0b82d53c7976386f5ea9b2650854eabcc8f946db132770105"
+        },
+        {
+          "id": "BG25_008_G",
+          "dbfId": 95262,
+          "name": "永恒骑士",
+          "techLevel": 2,
+          "attack": 8,
+          "health": 4,
+          "race": "UNDEAD",
+          "races": [
+            "UNDEAD"
+          ],
+          "battlegroundsNormalDbfId": 95261,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "9327956548489a77c095606076c99efc36a503e5f0106e2dfb0035f63e8a6615"
+        },
+        {
+          "id": "BG37_035",
+          "dbfId": 134581,
+          "name": "无畏的冒险者",
+          "techLevel": 4,
+          "attack": 5,
+          "health": 5,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsPremiumDbfId": 134582,
+          "isBattlegroundsPoolMinion": true,
+          "textSha256": "451522c63fc9e5d1b450c6b07a27ce1c265f9e00757318a8191892e8e3cb70c6"
+        },
+        {
+          "id": "BG37_035_G",
+          "dbfId": 134582,
+          "name": "无畏的冒险者",
+          "techLevel": 4,
+          "attack": 10,
+          "health": 10,
+          "race": "QUILBOAR",
+          "races": [
+            "QUILBOAR"
+          ],
+          "battlegroundsNormalDbfId": 134581,
+          "isBattlegroundsPoolMinion": null,
+          "textSha256": "64e9074cc80bb0032a31c66f0cc134546cf62a71e0130ee563b9907feabb55f8"
+        },
+        {
+          "id": "BG30_MagicItem_301",
+          "dbfId": 111388,
+          "name": "永恒肖像",
+          "cost": 6,
+          "spellSchool": "LESSER_TRINKET",
+          "battlegroundsRelatedCard": 95261,
+          "textSha256": "53e67b39fd120ca96989046ffafefd0323b97052193f4c5ab84bc92c9c458058"
+        }
+      ]
+    }
+  },
+  "clientXml": {
+    "url": "https://raw.githubusercontent.com/HearthSim/hsdata/e9389836730b60d586118d05b5081493187ea1e3/CardDefs.Bacon.xml",
+    "sha256": "eeae45c0301923e2585548198561f8fb3be1936d24800f89dc48e609c16cecbc",
+    "records": [
+      {
+        "id": "BG25_008",
+        "dbfId": 95261,
+        "numericTags": {
+          "TAG_SCRIPT_DATA_NUM_1": 4,
+          "TAG_SCRIPT_DATA_NUM_2": 2,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 95262,
+          "TECH_LEVEL": 2
+        }
+      },
+      {
+        "id": "BG25_009",
+        "dbfId": 95263,
+        "numericTags": {
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 95264,
+          "TECH_LEVEL": 5,
+          "BACON_EVOLUTION_CARD_ID": 95261
+        }
+      },
+      {
+        "id": "BG28_308",
+        "dbfId": 105518,
+        "numericTags": {
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 105520,
+          "TECH_LEVEL": 5
+        }
+      },
+      {
+        "id": "BG30_125",
+        "dbfId": 113158,
+        "numericTags": {
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 113159,
+          "TECH_LEVEL": 3
+        }
+      },
+      {
+        "id": "BG30_MagicItem_301",
+        "dbfId": 111388,
+        "numericTags": {
+          "BACON_EVOLUTION_CARD_ID": 95261
+        }
+      },
+      {
+        "id": "BG32_880",
+        "dbfId": 120219,
+        "numericTags": {
+          "TAG_SCRIPT_DATA_NUM_1": 1,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 120221,
+          "TECH_LEVEL": 4
+        }
+      },
+      {
+        "id": "BG34_231",
+        "dbfId": 126802,
+        "numericTags": {
+          "TAG_SCRIPT_DATA_NUM_1": 15,
+          "TAG_SCRIPT_DATA_NUM_2": 15,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 126803,
+          "TECH_LEVEL": 2
+        }
+      },
+      {
+        "id": "BG34_403",
+        "dbfId": 129263,
+        "numericTags": {
+          "TAG_SCRIPT_DATA_NUM_1": 5,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 129264,
+          "TECH_LEVEL": 5,
+          "BACON_EVOLUTION_CARD_ID": 95261
+        }
+      },
+      {
+        "id": "BG34_765",
+        "dbfId": 127240,
+        "numericTags": {
+          "TAG_SCRIPT_DATA_NUM_1": 4,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 127241,
+          "TECH_LEVEL": 6
+        }
+      },
+      {
+        "id": "BG35_334",
+        "dbfId": 130552,
+        "numericTags": {
+          "TAG_SCRIPT_DATA_NUM_1": 1,
+          "TAG_SCRIPT_DATA_NUM_2": 1,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 130553,
+          "TECH_LEVEL": 5
+        }
+      },
+      {
+        "id": "BG37_035",
+        "dbfId": 134581,
+        "numericTags": {
+          "TAG_SCRIPT_DATA_NUM_1": 2,
+          "TAG_SCRIPT_DATA_NUM_2": 1,
+          "BACON_TRIPLE_UPGRADE_MINION_ID": 134582,
+          "TECH_LEVEL": 4,
+          "IS_BACON_POOL_MINION": 1,
+          "INTERACTABLE_OBJECT_COST": 1
+        }
+      },
+      {
+        "id": "BG37_035_G",
+        "dbfId": 134582,
+        "numericTags": {
+          "TAG_SCRIPT_DATA_NUM_1": 4,
+          "TAG_SCRIPT_DATA_NUM_2": 1,
+          "TECH_LEVEL": 4,
+          "BACON_TRIPLED_BASE_MINION_ID": 134581,
+          "INTERACTABLE_OBJECT_COST": 1
+        }
+      }
+    ],
+    "limitation": "Dauntless NUM1=2/4, NUM2=1/1 and cost=1 are client fields, not independent proof of server-side golden increment."
+  }
+}

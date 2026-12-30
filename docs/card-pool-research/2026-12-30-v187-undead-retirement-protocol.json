@@ -1,0 +1,27 @@
+{
+  "round": "R218",
+  "parent": "1d9cd4caa7407785f90169f0a0f91e7b4d8450cf",
+  "poolHash": "fa4d012d566226c7d3ceb287d61995bac782fc734a69574db0ef69811de0e3bf",
+  "oldPoolHash": "09754e9b3e1b94a3aa03240b48e889600ffce77c8c04cd001aa3ceff1df03bc8",
+  "manifestSha256": "2576356914b26dc3b217ca8f5cec65f8d6ace9998e1d387fbf19fed0e9521219",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "46766cf5d1465d392cff8923c15afa886c6e9b21e63224888f62eda752e46799",
+    "lib/game/s15-rotation-v186.ts": "5cb8709202c9c69fb5c09d2a498dd07854be6cc7966ff624c73ac4fc5338ce44",
+    "lib/game/s15-rotation-v187.ts": "a2515fc08c1d034c09c799575d8c20c07f35a0f799433e4241b97fe9fe49a9a1",
+    "scripts/smoke-s15-v187-undead-retirement.ts": "a019cc51d58d34dc8055ab33bf52c92d861b80e9797944fc2dd1160ee07223e4"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "8063ccab35b53a5cbb094349ff9e0ff3b21d1eb43b5685e46462b86a2d0a3176",
+    "lib/game/s15-rotation-v186.ts": "4a9bea6aee517ddd75d120a3d2a21b97ad59f60d21c3cb525a0ce7d832b154af",
+    "scripts/ai-seed-ledger.ts": "3caa9345df5a518dfa4cd6f40bea44bc06f352ec41576143c61907ba66f7a2e6",
+    "lib/game/engine.ts": "8149f117a14cda71332b928095c86d67679a4540990352b97922651fe17772f9",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922"
+  },
+  "sourceSha256": {
+    "247416-enUS.json": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+    "247416-zhCN.json": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+    "260747-enUS.json": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "260747-zhCN.json": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+  },
+  "purpose": "Independent pool compatibility, no AI policy promotion; 12 unconditional new, 8 initial Undead new, 4 initial Undead old; exact parent replay old, native receipt parity all, save boundaries; consume full envelope at launch."
+}

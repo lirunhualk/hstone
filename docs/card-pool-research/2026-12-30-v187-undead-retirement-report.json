@@ -1,0 +1,60 @@
+{
+  "spec": {
+    "blockStart": 103570001,
+    "blockSize": 2000,
+    "salt": "r218-v187-undead-retirement-v1",
+    "candidateCount": 2000
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v187",
+    "poolHash": "fa4d012d566226c7d3ceb287d61995bac782fc734a69574db0ef69811de0e3bf",
+    "initialHealth": 40
+  },
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v186",
+    "poolHash": "09754e9b3e1b94a3aa03240b48e889600ffce77c8c04cd001aa3ceff1df03bc8",
+    "initialHealth": 40
+  },
+  "manifestSha256": "2576356914b26dc3b217ca8f5cec65f8d6ace9998e1d387fbf19fed0e9521219",
+  "rawSha256": "fa2fcb355d960c0b74d489c8242670a506d4aab9dd44a7e739328bfb67b1ff68",
+  "summary": {
+    "newGames": 20,
+    "oldGames": 4,
+    "newPhases": 724,
+    "oldPhases": 146,
+    "newSaveChecks": 724,
+    "oldSaveChecks": 146,
+    "newDemonGames": 8,
+    "newUndeadGames": 14,
+    "newUndeadOnlyGames": 9,
+    "promotion": false,
+    "demonPurchasesBySeat": {
+      "player-2": 15,
+      "player-3": 29,
+      "player-4": 31,
+      "player-7": 18,
+      "player-0": 28,
+      "player-5": 13,
+      "player-1": 19,
+      "player-6": 25
+    },
+    "undeadPurchasesBySeat": {
+      "player-5": 33,
+      "player-1": 52,
+      "player-0": 35,
+      "player-3": 64,
+      "player-4": 52,
+      "player-2": 39,
+      "player-6": 43,
+      "player-7": 39
+    },
+    "undeadBoardPhases": 1868,
+    "historicalRetiredSeen": 412,
+    "historicalEternalPortraitSeen": 0,
+    "newRetainedEternalPortraitSeen": 0
+  }
+}
