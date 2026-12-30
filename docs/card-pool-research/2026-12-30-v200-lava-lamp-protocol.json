@@ -1,0 +1,25 @@
+{
+  "scope": "v200 exact Lava Lamp fee3->2, native sale5->6, official Souvenir exclusion; 20 new+4 historical; no policy promotion",
+  "seedEnvelope": [
+    103830001,
+    103832000
+  ],
+  "manifestSha256": "d8f075823164cd14709ceede3ef00decfa2edb589dc242d3a80e44ee2e135849",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "cb312c98aecddb9cb349e4a466ca6225641618031d58a4185637dcef53e8fb45",
+    "lib/game/engine.ts": "d09e3a9f814e3561907c5f947b8f73916d575413292d094f090f095afc8e8736",
+    "lib/game/lobby-systems.ts": "90cee99b3e0844a8a924101324a620dbd95fbf38c8c760bc43b848fc26a135ba",
+    "lib/game/s15-rotation-v199.ts": "b4b33d9698521309bc5523b351137e359c554344ffa373210231db4b980120ca",
+    "lib/game/s15-rotation-v200.ts": "e4523f7fbfce92c114563b16ba1959f0d62e0469423ce930a4b613730301fdb3",
+    "lib/game/save.ts": "ff991c82c5561a30914bf0a958bab0696d4c750d6f4c90eb273f2e63a345f56e",
+    "scripts/smoke-s15-v200-lava-lamp.ts": "585da8445f3d5cb0970961ae9e92b37ba8d2837670609331349cd8ca62d66d7f"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "a036c9b3ce0eafc2e7ba079c5cc1eaea55b509d77eee89edd3f54b309cba674b",
+    "lib/game/engine.ts": "ed369866ec2644d3054a43d4f2f2d91442201773aefc18bfd4d0bec6f027115d",
+    "lib/game/lobby-systems.ts": "fe2a3c4f59b17f396792a9847db40ef411cf35b5691605193d8d9f224f5813e9",
+    "lib/game/s15-rotation-v199.ts": "607ff103ed6aba6e8b054cf28b212fae952ab77ca92d6b0ee9fb965a9279c476",
+    "lib/game/save.ts": "5b428f7d59cd256105017cb3314672152c1f17999124141f3a583f2ddc843c7b"
+  },
+  "parent": "bbc656f8fda348a519d7869c46047c1681006c3d"
+}

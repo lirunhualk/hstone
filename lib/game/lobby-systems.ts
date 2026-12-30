@@ -1,3 +1,4 @@
+import {hasV200Rules,S15_LAVA_LAMP_ID,lavaLampCost} from "./s15-rotation-v200.ts";
 import {hasV199Rules,S15_SHARK_CANNON_ID} from "./s15-rotation-v199.ts";
 import {hasV198Rules,miniatureShipCost,S15_MINIATURE_SHIP_ID} from "./s15-rotation-v198.ts";
 import {neutralTrinketVersionedCost} from "./s15-rotation-v197.ts";
@@ -705,6 +706,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV200Rules(rosterVersion)&&definition.cardId===S15_LAVA_LAMP_ID)return {...definition,cost:lavaLampCost(rosterVersion),description:"在你出售6个随从后，随机获取一张元素牌。"};
   if(hasV199Rules(rosterVersion)&&definition.cardId===S15_SHARK_CANNON_ID)return {...definition,description:"在你花掉7枚铸币后，使你的海盗获得+1/+1并提升此效果。"};
   if(hasV198Rules(rosterVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID)return {...definition,cost:miniatureShipCost(rosterVersion),description:"在你施放一个酒馆法术后，使你的海盗获得+4/+4。"};
   const neutralCost=neutralTrinketVersionedCost(definition.cardId,rosterVersion);

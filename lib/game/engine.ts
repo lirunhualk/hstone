@@ -1,3 +1,4 @@
+import {hasV200Rules,S15_LAVA_LAMP_ID,lavaLampThreshold} from "./s15-rotation-v200.ts";
 import {hasV199Rules,S15_SHARK_CANNON_ID,sharkCannonThreshold} from "./s15-rotation-v199.ts";
 import {hasV198Rules,S15_MINIATURE_SHIP_ID,miniatureShipAmount} from "./s15-rotation-v198.ts";
 import {hasV197Rules,S15_NEUTRAL_ANVIL_ID,S15_NEUTRAL_EYE_ID} from "./s15-rotation-v197.ts";
@@ -680,9 +681,6 @@ const WATER_WHEEL_LIMIT_BY_CARD_ID: Readonly<Record<string, number>> = {
 const UPSTART_EMBERS_BY_CARD_ID: Readonly<Record<string, true>> = {
   BG35_MagicItem_862: true,
 };
-const LAVA_LAMP_THRESHOLD_BY_CARD_ID: Readonly<Record<string, number>> = {
-  BG30_MagicItem_951: 5,
-};
 const MINIATURE_SHIP_BUFF_BY_CARD_ID: Readonly<
   Record<string, { attack: number; health: number }>
 > = {
@@ -715,6 +713,15 @@ export type SharkCannonReceipt=
  | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
  | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
  | {kind:"spend";seat:PlayerId;profile:string;round:number;id:string;category:AiRecruitGoldCategory;amount:number;goldAfterPayment:number;goldSpentThisTurn:number;threshold:number;encodedBefore:number;encodedAfter:number;pulses:SharkCannonPulse[]};
+export type LavaLampReceipt=
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;id:string;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"tripPaid"|"free"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;counter:number}
+ | {kind:"sale";seat:PlayerId;profile:string;round:number;id:string;soldId:string;soldDefinitionId:string;threshold:number;counterBefore:number;counterAfter:number;triggered:boolean;handBefore:number;handAfter:number;tavernTier:number;reward:{id:string;definitionId:string;tier:number;tribes:readonly Tribe[];poolAfterDraw:number;poolAfterResolution:number;resolution:"handFull"|"added"|"resolvedTriple"}|null};
+const lavaLampObservers=new WeakMap<GameState,(r:LavaLampReceipt)=>void>();
+function lavaLampAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:Extract<LavaLampReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(cardId!==S15_LAVA_LAMP_ID)return;
+ lavaLampObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,source,cost,goldBefore,goldAfter,goldSpentDelta,counter:player.trinketCounters[id]??0});
+}
 const sharkCannonObservers=new WeakMap<GameState,(r:SharkCannonReceipt)=>void>();
 function sharkCannonAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:Extract<SharkCannonReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
  if(cardId!==S15_SHARK_CANNON_ID)return;
@@ -760,7 +767,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -2189,6 +2196,8 @@ export function getTrinketProgressText(
     Math.floor(player.trinketCounters[definition.id] ?? 0),
   );
   switch (definition.cardId) {
+    case S15_LAVA_LAMP_ID:
+      return hasV200Rules(rosterVersion)?`再出售${lavaLampThreshold(rosterVersion)-progress}个随从后，随机获取一张元素牌`:null;
     case SHARK_CANNON_CARD_ID: {
       if(!hasV199Rules(rosterVersion))return null;
       const buff=Math.floor(progress/10)+1;
@@ -4252,6 +4261,7 @@ function grantTrinketDefinitionWithoutCost(
   neutralPriceAcquired(state,player,definition.id,definition.cardId,paid?paid.neutralSource??"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   miniatureShipAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   sharkCannonAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
+  lavaLampAcquired(state,player,definition.id,definition.cardId,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0);
   return true;
 }
 
@@ -4270,6 +4280,10 @@ function playerHasRawTrinketOfTier(
   );
 }
 
+/** Official 35.6.2 forbids Lava Lamp when Souvenir Stand would duplicate it. */
+function lavaLampAllowedForPlayer(state:GameState,player:PlayerState,definition:TrinketDefinition):boolean{
+ return !hasV200Rules(state.contentVersion)||definition.cardId!==S15_LAVA_LAMP_ID||!playerOwnsTrinketCardId(player,SOUVENIR_STAND_CARD_ID);
+}
 function transformSouvenirStandAfterGreaterPurchase(
   state:GameState,
   player: PlayerState,
@@ -4299,6 +4313,7 @@ function transformSouvenirStandAfterGreaterPurchase(
   neutralPriceAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   miniatureShipAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   sharkCannonAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
+  lavaLampAcquired(state,player,copyId,purchased.cardId,"souvenirCopy",0,player.gold,player.gold,0);
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
   }
@@ -4322,6 +4337,7 @@ function applyTrinketDefinition(
   const goldBefore=player.gold,spentBefore=player.goldSpentThisTurn;
   if (
     !isV170TrinketAvailable(state.contentVersion,definition.cardId) ||
+    !lavaLampAllowedForPlayer(state,player,definition) ||
     player.trinketIds.includes(definition.id) ||
     playerHasRawTrinketOfTier(player, definition.tier) ||
     player.gold < definition.cost ||
@@ -4333,7 +4349,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4352,6 +4368,7 @@ function replaceTripVouchersWithGreaterTrinket(
   const replaceIndex = player.trinketIds.indexOf(replaceTrinketId);
   if (
     !isV170TrinketAvailable(state.contentVersion,definition.cardId) ||
+    !lavaLampAllowedForPlayer(state,player,definition) ||
     replaceIndex < 0 ||
     getTrinketDefinition(replaceTrinketId).cardId !==
       TRIP_VOUCHERS_CARD_ID ||
@@ -4383,6 +4400,7 @@ function replaceTripVouchersWithGreaterTrinket(
   neutralPriceAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   miniatureShipAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   sharkCannonAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
+  lavaLampAcquired(state,player,replacementId,definition.cardId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore);
   transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
 }
@@ -4653,7 +4671,7 @@ function offerTrinkets(
   const human = humanPlayer(state);
   const isEligible = options.eligible ?? (() => true);
   const drawOptions = (player: PlayerState): TrinketDefinition[] => {
-    const candidates = trinketsForTier(tier, player.heroPowerId).filter(definition=>isV170TrinketAvailable(state.contentVersion,definition.cardId)).map(definition=>getTrinketDefinition(definition.id,state.contentVersion));
+    const candidates = trinketsForTier(tier, player.heroPowerId).filter(definition=>isV170TrinketAvailable(state.contentVersion,definition.cardId)&&lavaLampAllowedForPlayer(state,player,definition)).map(definition=>getTrinketDefinition(definition.id,state.contentVersion));
     return selectTrinketOffers({
       tier,
       candidates: options.candidateEligible
@@ -4703,6 +4721,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const lamp=drawn.find(d=>d.cardId===S15_LAVA_LAMP_ID);
+    if(lamp)lavaLampObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:lamp.id,source:options.source,cost:lamp.cost,affordable:lamp.cost<=player.gold,chosen:choice?.id===lamp.id});
     const cannon=drawn.find(d=>d.cardId===S15_SHARK_CANNON_ID);
     if(cannon)sharkCannonObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:cannon.id,source:options.source,cost:cannon.cost,affordable:cannon.cost<=player.gold,chosen:choice?.id===cannon.id});
     const ship=drawn.find(d=>d.cardId===S15_MINIATURE_SHIP_ID);
@@ -8855,23 +8875,16 @@ function applyAfterManualRefreshTrinkets(
 function applyAfterMinionSoldTrinkets(
   state: GameState,
   player: PlayerState,
+  sold: BoardMinionInstance,
 ): void {
-  for (const { definition, value: threshold } of configuredOwnedTrinkets(
-    player,
-    LAVA_LAMP_THRESHOLD_BY_CARD_ID,
-  )) {
-    if (!advanceTrinketCounter(player, definition, threshold)) {
-      continue;
-    }
-    addDrawnMinionToHand(
-      state,
-      player,
-      drawMatchingFromPool(
-        state,
-        player.tavernTier,
-        (candidate) => definitionHasTribe(candidate, "elemental"),
-      ),
-    );
+  for (const definition of playerTrinkets(player).filter(d=>d.cardId===S15_LAVA_LAMP_ID)) {
+    const threshold=lavaLampThreshold(state.contentVersion),counterBefore=player.trinketCounters[definition.id]??0;
+    const triggered=advanceTrinketCounter(player,definition,threshold),observer=lavaLampObservers.get(state);
+    const handBefore=player.hand.length;
+    const drawn=triggered?drawMatchingFromPool(state,player.tavernTier,candidate=>definitionHasTribe(candidate,"elemental")):null;
+    const poolAfterDraw=drawn?state.pool[drawn.definitionId]:null;
+    if(triggered)addDrawnMinionToHand(state,player,drawn);
+    if(observer)observer({kind:"sale",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,soldId:sold.instanceId,soldDefinitionId:sold.definitionId,threshold,counterBefore,counterAfter:player.trinketCounters[definition.id],triggered,handBefore,handAfter:player.hand.length,tavernTier:player.tavernTier,reward:drawn?{id:drawn.instanceId,definitionId:drawn.definitionId,tier:drawn.tier,tribes:[...drawn.tribes],poolAfterDraw:poolAfterDraw!,poolAfterResolution:state.pool[drawn.definitionId]??0,resolution:handBefore>=MAX_HAND_SIZE?"handFull":player.hand.some(c=>c.instanceId===drawn.instanceId)?"added":"resolvedTriple"}:null});
   }
   for (const definition of playerTrinkets(player)) {
     if (
@@ -15806,7 +15819,7 @@ function sellMinionTransaction(
   if (playerHasHeroPower(player, "swapNonGoldenWithTavern")) {
     // TODO: active UI - swap a non-golden friendly with random tavern minion
   }
-  applyAfterMinionSoldTrinkets(state, player);
+  applyAfterMinionSoldTrinkets(state, player,minion);
   if(recordCycle){const blocked=state.lobbySystemsEnabled&&state.systemEventId&&getSystemEventDefinition(state.systemEventId).effect==="refundTrick";recordCycle(blocked?0:sellValue);}
   return minion;
 }
@@ -46672,6 +46685,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Lava Lamp native sales, acquired reward and actual payment. */
+export function advanceHeadlessGameWithLavaLampDiagnostics(state:GameState,observe:(r:LavaLampReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:LavaLampReceipt[]=[];lavaLampObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{lavaLampObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Shark Cannon actual paid/copy/free receipt, actual positive Gold and each native pulse. */
 export function advanceHeadlessGameWithSharkCannonDiagnostics(state:GameState,observe:(r:SharkCannonReceipt)=>void):GameState{
