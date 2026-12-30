@@ -1,0 +1,134 @@
+{
+  "spec": {
+    "blockStart": 103870001,
+    "blockSize": 2000,
+    "salt": "r235-v203-nomi-sticker-payment-receipt-v2",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "f24e118a23d4fa0211e4a4e368d88c7e7e8fc5227f276d3bf356e6394dcc0d37",
+  "rawSha256": "4800ceb2a3e2292052a6bbd4752e0423e245d2b03f1ad6fd606a55ba29559fed",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 738,
+      "saves": 738,
+      "offers": 32,
+      "affordable": 32,
+      "chosen": 28,
+      "paid": 28,
+      "tripPaid": 0,
+      "orbPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "mysteryCube": 0,
+      "plays": 177,
+      "dualPlays": 18,
+      "allPlays": 4,
+      "actualPaidGold": 8,
+      "ledgerAttackGrowth": 591,
+      "ledgerHealthGrowth": 444,
+      "shopTargets": 133,
+      "shopAttackGrowth": 435,
+      "shopHealthGrowth": 320,
+      "nonTargets": 2153,
+      "goldenTargets": 0,
+      "acquisitionProfiles": {
+        "deathrattle": 3,
+        "tempo": 3,
+        "magnetic": 5,
+        "powerLevel": 5,
+        "balanced": 8,
+        "triple": 2,
+        "economy": 2
+      },
+      "acquisitionSeats": {
+        "player-7": 3,
+        "player-3": 3,
+        "player-2": 5,
+        "player-5": 5,
+        "player-1": 5,
+        "player-0": 3,
+        "player-4": 2,
+        "player-6": 2
+      },
+      "playSeats": {
+        "player-7": 21,
+        "player-3": 24,
+        "player-5": 23,
+        "player-2": 34,
+        "player-1": 43,
+        "player-0": 13,
+        "player-6": 12,
+        "player-4": 7
+      },
+      "byCard": {
+        "BG30_MagicItem_544": {
+          "offers": 23,
+          "chosen": 20,
+          "paid": 20,
+          "plays": 147
+        },
+        "BG30_MagicItem_544t": {
+          "offers": 9,
+          "chosen": 8,
+          "paid": 8,
+          "plays": 30
+        }
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 144,
+      "saves": 144,
+      "offers": 6,
+      "affordable": 6,
+      "chosen": 4,
+      "paid": 4,
+      "tripPaid": 0,
+      "orbPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "mysteryCube": 0,
+      "plays": 33,
+      "dualPlays": 3,
+      "allPlays": 0,
+      "actualPaidGold": 7,
+      "ledgerAttackGrowth": 96,
+      "ledgerHealthGrowth": 96,
+      "shopTargets": 28,
+      "shopAttackGrowth": 83,
+      "shopHealthGrowth": 83,
+      "nonTargets": 529,
+      "goldenTargets": 0,
+      "acquisitionProfiles": {
+        "balanced": 3,
+        "tempo": 1
+      },
+      "acquisitionSeats": {
+        "player-1": 2,
+        "player-3": 1,
+        "player-0": 1
+      },
+      "playSeats": {
+        "player-1": 27,
+        "player-3": 6
+      },
+      "byCard": {
+        "BG30_MagicItem_544": {
+          "offers": 4,
+          "chosen": 3,
+          "paid": 3,
+          "plays": 23
+        },
+        "BG30_MagicItem_544t": {
+          "offers": 2,
+          "chosen": 1,
+          "paid": 1,
+          "plays": 10
+        }
+      }
+    },
+    "parity": 882,
+    "promotion": false
+  }
+}
