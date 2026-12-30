@@ -1,0 +1,58 @@
+name: R228 exact v197 neutral trinket prices and genuine browser
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: e983a6281c83ff0f19756d8e9d68169318083264
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert exact candidate tree
+        run: |
+          test "$(git rev-parse HEAD)" = "e983a6281c83ff0f19756d8e9d68169318083264"
+          test "$(git rev-parse HEAD^{tree})" = "86f61fd8ef1ef1e0f1157000f17c3d9a0670428c"
+          test "$(git rev-parse HEAD^)" = "565bfb07600cb9d3d0a6cc54ac9707ae0f3e5233"
+          git show -s --format='%H %T %P' HEAD
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - name: Obtain both exact official trinket artworks
+        run: npm run assets:sync -- --card-id BG30_MagicItem_403 --card-id BG30_MagicItem_981
+      - run: npm run build:pages
+      - name: Exact reverse pure function rename restores frozen native source SHA
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib
+          p=pathlib.Path("lib/game/engine.ts").read_bytes()
+          old=b"useVersionedTrinketPrice"
+          new=b"resolveVersionedTrinketPrice"
+          assert p.count(new)==5 and old not in p
+          protocol=json.loads(pathlib.Path("docs/card-pool-research/2026-12-30-v197-neutral-trinket-price-protocol.json").read_text())
+          assert hashlib.sha256(p.replace(new,old)).hexdigest()==protocol["candidateFilesSha256"]["lib/game/engine.ts"]
+          PY
+      - name: Verify original complete fresh archive without replay
+        run: |
+          mkdir -p /tmp/r228-parent
+          git archive HEAD^ | tar -x -C /tmp/r228-parent
+          ln -s "$PWD/node_modules" /tmp/r228-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-30-v197-neutral-trinket-price"
+          node --experimental-strip-types scripts/smoke-s15-v197-neutral-trinket-price.ts --baseline-dir /tmp/r228-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r228-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Actual Chromium three viewport both neutral trinkets new and legacy real prices, artwork, legal purchase and reload
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r228-browser
+        run: node --experimental-strip-types scripts/verify-v197-neutral-trinket-prices-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
