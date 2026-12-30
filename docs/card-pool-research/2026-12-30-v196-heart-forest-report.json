@@ -1,0 +1,71 @@
+{
+  "spec": {
+    "blockStart": 103780001,
+    "blockSize": 2000,
+    "salt": "r227-v196-heart-forest-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "a61d358e7f79c6192908a89e1a6b56499db30fbf622694aa4a578b7fd8cd17c3",
+  "rawSha256": "91d200aa47be743caff048cdc3fd1fd337872461d43eab45bcf6116d348a0191",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 714,
+      "saves": 714,
+      "offers": 6,
+      "affordable": 6,
+      "chosen": 1,
+      "paid": 1,
+      "tripPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "treasureCost": 3,
+      "handCasts": 11,
+      "automaticCasts": 0,
+      "improvements": 2,
+      "progressByProfile": {
+        "economy": 2
+      },
+      "acquisitionProfiles": {
+        "economy": 1
+      },
+      "offerSeats": {
+        "player-2": 1,
+        "player-0": 3,
+        "player-1": 1,
+        "player-6": 1
+      },
+      "castSeats": {
+        "player-6": 11
+      },
+      "paidSeats": {
+        "player-6": 1
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 152,
+      "saves": 152,
+      "offers": 1,
+      "affordable": 1,
+      "chosen": 0,
+      "paid": 0,
+      "tripPaid": 0,
+      "free": 0,
+      "souvenirCopies": 0,
+      "treasureCost": 0,
+      "handCasts": 0,
+      "automaticCasts": 0,
+      "improvements": 0,
+      "progressByProfile": {},
+      "acquisitionProfiles": {},
+      "offerSeats": {
+        "player-3": 1
+      },
+      "castSeats": {},
+      "paidSeats": {}
+    },
+    "parity": 866,
+    "promotion": false
+  }
+}

@@ -1,3 +1,4 @@
+import {hasV196Rules,heartOfForestThreshold} from "./s15-rotation-v196.ts";
 import {taethelanPurchaseInterval,TAE_THELAN_POWER} from "./s15-rotation-v195.ts";
 import {heroGrowthInterval} from "./s15-rotation-v194.ts";
 import {isV193RetiredTavernSpell} from "./s15-rotation-v193.ts";
@@ -692,6 +693,15 @@ const REDEEMER_PORTRAIT_CARD_ID = "BG30_MagicItem_944" as const;
 const FANCY_SPELLBOOK_CARD_ID = "BG30_MagicItem_999" as const;
 const WAR_DRUM_CARD_ID = "BG32_MagicItem_416" as const;
 const HEART_OF_THE_FOREST_CARD_ID = "BG32_MagicItem_801t" as const;
+export type HeartForestReceipt =
+ | {kind:"offer";seat:PlayerId;profile:string;round:number;source:string;cost:number;affordable:boolean;chosen:boolean}
+ | {kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:"paid"|"free"|"tripPaid"|"souvenirCopy";cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number;attackBefore:number;attackAfter:number;healthBefore:number;healthAfter:number;counter:number}
+ | {kind:"cast";seat:PlayerId;profile:string;round:number;id:string;spellDefinitionId:string;fromHand:boolean;castByPlayer:boolean;threshold:number;progressBefore:number;progressAfter:number;attackBefore:number;attackAfter:number;healthBefore:number;healthAfter:number};
+const heartForestObservers=new WeakMap<GameState,(r:HeartForestReceipt)=>void>();
+function forestAcquireReceipt(state:GameState,player:PlayerState,id:string,source:Extract<HeartForestReceipt,{kind:"acquire"}>["source"],cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number,attackBefore:number,healthBefore:number):void{
+ heartForestObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,source,cost,goldBefore,goldAfter,goldSpentDelta,attackBefore,attackAfter:player.tavernSpellAttackBonus,healthBefore,healthAfter:player.tavernSpellHealthBonus,counter:player.trinketCounters[id]??0});
+}
+
 const BUBBLE_CROWN_CARD_ID = "BG35_MagicItem_920" as const;
 const CORAL_SPEAR_CARD_ID = "BG35_MagicItem_925" as const;
 const CHROMATIC_TEAR_CARD_ID = "BG35_MagicItem_840t" as const;
@@ -2097,16 +2107,19 @@ function recordFirstPirateFreeTrinketProgress(
 export function getTrinketProgressText(
   player: PlayerState,
   definitionId: string,
+  rosterVersion?:unknown,
 ): string | null {
   if (!player.trinketIds.includes(definitionId)) {
     return null;
   }
-  const definition = getTrinketDefinition(definitionId);
+  const definition = getTrinketDefinition(definitionId,rosterVersion);
   const progress = Math.max(
     0,
     Math.floor(player.trinketCounters[definition.id] ?? 0),
   );
   switch (definition.cardId) {
+    case HEART_OF_THE_FOREST_CARD_ID:
+      return `再从手牌施放${heartOfForestThreshold(rosterVersion)-(progress%heartOfForestThreshold(rosterVersion))}个酒馆法术后提升`;
     case PILGRIMP_STICKER_CARD_ID:
       return progress >= 1
         ? "本回合的恶魔生命购买已使用"
@@ -4149,13 +4162,17 @@ function grantTrinketDefinitionWithoutCost(
   state: GameState,
   player: PlayerState,
   definition: TrinketDefinition,
+  paid?:{cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number},
 ): boolean {
   if (!isV170TrinketAvailable(state.contentVersion,definition.cardId)||player.trinketIds.includes(definition.id)) {
     return false;
   }
+  const forest=definition.cardId===HEART_OF_THE_FOREST_CARD_ID;
+  const goldBefore=player.gold,attackBefore=player.tavernSpellAttackBonus,healthBefore=player.tavernSpellHealthBonus;
   player.trinketIds.push(definition.id);
   player.trinketCounters[definition.id] = 0;
   applyTrinketDefinitionEffects(state, player, definition);
+  if(forest)forestAcquireReceipt(state,player,definition.id,paid?"paid":"free",paid?.cost??0,paid?.goldBefore??goldBefore,paid?.goldAfter??player.gold,paid?.goldSpentDelta??0,attackBefore,healthBefore);
   return true;
 }
 
@@ -4175,6 +4192,7 @@ function playerHasRawTrinketOfTier(
 }
 
 function transformSouvenirStandAfterGreaterPurchase(
+  state:GameState,
   player: PlayerState,
   purchased: TrinketDefinition,
 ): void {
@@ -4202,6 +4220,15 @@ function transformSouvenirStandAfterGreaterPurchase(
   if (purchased.cardId === NETHER_PENDANT_CARD_ID || purchased.cardId === MUTATING_CHEESE_WHEEL_CARD_ID) {
     buffTavernMinionsPermanently(player, 2, 2);
   }
+  if(purchased.cardId===HEART_OF_THE_FOREST_CARD_ID){
+    const attackBefore=player.tavernSpellAttackBonus,healthBefore=player.tavernSpellHealthBonus;
+    if(hasV196Rules(state.contentVersion)){
+      // A copied continuing aura has its own initial bonus and remains a
+      // separately keyed owner and counter; no other purchase effects replay.
+      player.tavernSpellAttackBonus+=1;player.tavernSpellHealthBonus+=1;
+    }
+    forestAcquireReceipt(state,player,copyId,"souvenirCopy",0,player.gold,player.gold,0,attackBefore,healthBefore);
+  }
 }
 
 function applyTrinketDefinition(
@@ -4209,6 +4236,8 @@ function applyTrinketDefinition(
   player: PlayerState,
   definition: TrinketDefinition,
 ): boolean {
+  if(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)definition=getTrinketDefinition(definition.id,state.contentVersion);
+  const goldBefore=player.gold,spentBefore=player.goldSpentThisTurn;
   if (
     !isV170TrinketAvailable(state.contentVersion,definition.cardId) ||
     player.trinketIds.includes(definition.id) ||
@@ -4222,9 +4251,10 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
+    definition.cardId===HEART_OF_THE_FOREST_CARD_ID?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
-    transformSouvenirStandAfterGreaterPurchase(player, definition);
+    transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   }
   return granted;
 }
@@ -4235,6 +4265,8 @@ function replaceTripVouchersWithGreaterTrinket(
   replaceTrinketId: string,
   definition: TrinketDefinition,
 ): boolean {
+  if(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)definition=getTrinketDefinition(definition.id,state.contentVersion);
+  const goldBefore=player.gold,spentBefore=player.goldSpentThisTurn;
   const replaceIndex = player.trinketIds.indexOf(replaceTrinketId);
   if (
     !isV170TrinketAvailable(state.contentVersion,definition.cardId) ||
@@ -4256,15 +4288,17 @@ function replaceTripVouchersWithGreaterTrinket(
   ) {
     return false;
   }
+  const goldAfter=player.gold,attackBefore=player.tavernSpellAttackBonus,healthBefore=player.tavernSpellHealthBonus;
   player.trinketIds[replaceIndex] = replacementId;
   delete player.trinketCounters[replaceTrinketId];
   player.trinketCounters[replacementId] = 0;
   applyTrinketDefinitionEffects(
     state,
     player,
-    getTrinketDefinition(replacementId),
+    getTrinketDefinition(replacementId,state.contentVersion),
   );
-  transformSouvenirStandAfterGreaterPurchase(player, definition);
+  if(definition.cardId===HEART_OF_THE_FOREST_CARD_ID)forestAcquireReceipt(state,player,replacementId,"tripPaid",definition.cost,goldBefore,goldAfter,player.goldSpentThisTurn-spentBefore,attackBefore,healthBefore);
+  transformSouvenirStandAfterGreaterPurchase(state,player, definition);
   return true;
 }
 
@@ -4437,6 +4471,7 @@ export function getTrinketAiScore(
   player: PlayerState,
   definition: TrinketDefinition,
 ): number {
+  if(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)definition=getTrinketDefinition(definition.id,state.contentVersion);
   switch (definition.effect) {
     case "repeatUpgradeDiscount":
       return player.tavernTier < getMaximumTavernTier(state)
@@ -4530,7 +4565,7 @@ function offerTrinkets(
   const human = humanPlayer(state);
   const isEligible = options.eligible ?? (() => true);
   const drawOptions = (player: PlayerState): TrinketDefinition[] => {
-    const candidates = trinketsForTier(tier, player.heroPowerId).filter(definition=>isV170TrinketAvailable(state.contentVersion,definition.cardId));
+    const candidates = trinketsForTier(tier, player.heroPowerId).filter(definition=>isV170TrinketAvailable(state.contentVersion,definition.cardId)).map(definition=>getTrinketDefinition(definition.id,state.contentVersion));
     return selectTrinketOffers({
       tier,
       candidates: options.candidateEligible
@@ -4559,6 +4594,8 @@ function offerTrinkets(
       .filter(definition=>definition.cost<=player.gold)
       .sort((left,right)=>score(right,generation)-score(left,generation)||left.id.localeCompare(right.id))[0];
     const choice=choose();
+    const forest=drawn.find(d=>d.cardId===HEART_OF_THE_FOREST_CARD_ID);
+    if(forest)heartForestObservers.get(state)?.({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,source:options.source,cost:forest.cost,affordable:forest.cost<=player.gold,chosen:choice?.id===forest.id});
     const compare=standard&&comparison?.candidateSeats.has(player.id);
     const reference=compare?choose(comparison?.baseline):undefined;
     if (observe) {
@@ -8488,8 +8525,11 @@ function applyAfterTargetedSpellCastTrinkets(
 }
 
 function applyAfterTavernSpellCastTrinkets(
+  state:GameState,
   player: PlayerState,
   fromHand: boolean,
+  spellDefinitionId:string,
+  castByPlayer:boolean,
 ): void {
   for (const { value: attack } of configuredOwnedTrinkets(
     player,
@@ -8542,16 +8582,16 @@ function applyAfterTavernSpellCastTrinkets(
       player,
     );
   }
-  if (fromHand) {
+  const observer=heartForestObservers.get(state);
+  if(fromHand||observer){
     for (const definitionId of player.trinketIds) {
-      const definition = getTrinketDefinition(definitionId);
-      if (
-        definition.cardId === HEART_OF_THE_FOREST_CARD_ID &&
-        advanceTrinketCounter(player, definition, 6)
-      ) {
-        player.tavernSpellAttackBonus += 1;
-        player.tavernSpellHealthBonus += 1;
+      const definition = getTrinketDefinition(definitionId,state.contentVersion);
+      if(definition.cardId!==HEART_OF_THE_FOREST_CARD_ID)continue;
+      const threshold=heartOfForestThreshold(state.contentVersion),progressBefore=player.trinketCounters[definition.id]??0,attackBefore=player.tavernSpellAttackBonus,healthBefore=player.tavernSpellHealthBonus;
+      if(fromHand&&advanceTrinketCounter(player,definition,threshold)){
+        player.tavernSpellAttackBonus+=1;player.tavernSpellHealthBonus+=1;
       }
+      observer?.({kind:"cast",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,spellDefinitionId,fromHand,castByPlayer,threshold,progressBefore,progressAfter:player.trinketCounters[definition.id]??0,attackBefore,attackAfter:player.tavernSpellAttackBonus,healthBefore,healthAfter:player.tavernSpellHealthBonus});
     }
   }
 }
@@ -18826,7 +18866,7 @@ function recordRecruitTavernSpellCast(
   if(definitionId===S15_FOREST_BOUNTY_ID)aiForestBountyObservers.get(state)?.({kind:"completed",seat:player.id,round:state.round,fromHand,castByPlayer,count:player.tavernSpellsCastThisTurn});
   observeTimewarpRecruitTavernSpell(state, player, definitionId);
   reconcileOwnedWhereverMinions(player);
-  applyAfterTavernSpellCastTrinkets(player, fromHand);
+  applyAfterTavernSpellCastTrinkets(state,player, fromHand,definitionId,castByPlayer);
   triggerRecruitAfterSpellCast(state, player, castByPlayer);
   applyAfterTavernSpellCastTriggers(
     state,
@@ -25295,7 +25335,7 @@ function resolvePendingInteraction(
     }
     let definition;
     try {
-      definition = getTrinketDefinition(action.optionInstanceId);
+      definition = getTrinketDefinition(action.optionInstanceId,state.contentVersion);
     } catch {
       return state;
     }
@@ -46508,6 +46548,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Actual trinket offer, acquisition and each native spell-source receipt. */
+export function advanceHeadlessGameWithHeartForestDiagnostics(state:GameState,observe:(r:HeartForestReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:HeartForestReceipt[]=[];heartForestObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{heartForestObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Identical ordinary advance; deliver native neutral receipts after invariants. */
 export function advanceHeadlessGameWithNeutralCoreSourceDiagnostics(state:GameState,observe:(r:AiNeutralCoreReceipt)=>void):GameState{

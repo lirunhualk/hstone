@@ -1,0 +1,23 @@
+{
+  "manifestSha256": "a61d358e7f79c6192908a89e1a6b56499db30fbf622694aa4a578b7fd8cd17c3",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "d1a785ee4576f8f6f8f685182c53f0372bf2754f856ccae25b39d11de4ea2032",
+    "lib/game/engine.ts": "a5cd9a84a5a5f680fbf3576c8efff916b5e0184b2133bae05d0131e98c03caef",
+    "lib/game/lobby-systems.ts": "8cfb0c1a158ae84063ff014c9a9604d07a9bcb89a4cbeb76faad6562b636f82c",
+    "lib/game/save.ts": "a9feacee9b916a9a384eb98b837eb21c464c1da1c54f650ba533d5382257e2cc",
+    "lib/game/s15-rotation-v195.ts": "a75fe31b2e5d570247ebe906956fdf53c50d974b48441f4257623f6e1edbc04e",
+    "lib/game/s15-rotation-v196.ts": "9c4e359cae67f387af2bba515bb63ee8b5b031fe315daa9dee02254984800da3",
+    "app/GameClient.tsx": "b0ae4adcf0b638154b9b69e94e7050cdce2f2482f28fd32ed87a1f6b6b2eb090",
+    "scripts/smoke-s15-v196-heart-forest.ts": "ecc160b2358f5e771111bf597305e14e2f880e67115c300e60fd8b60d59bbc1f"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "dac2d1bd28f1107642514c6ae1698eded7b2de689156f32d8985bb292900ad87",
+    "lib/game/engine.ts": "8b77031ad0c97768e86c6e5fb060a3e6620cb7ba4b6456c884731f74a6913f40",
+    "lib/game/lobby-systems.ts": "ae383a26f7b91c44736553aa766648ed3cd15a06819b340d55b2de2779d9b57a",
+    "lib/game/save.ts": "b47413ea25c30294ed4768bfe601559c7db9473ffd5761b38cabc56e5ce79c68",
+    "lib/game/s15-rotation-v195.ts": "f30c1cd4e276b85c45a05c57a21818531e0981e78f52748d2c4462669d52e2da",
+    "app/GameClient.tsx": "6e82870daa94e2f08c512fc7b36bc989c8d4b734459380162c75b5304bcc6fde",
+    "scripts/ai-seed-ledger.ts": "55aa8b7b0e91b78b2dbf0bf2cd86859a692c68606a162c5daf52998e8d00a995",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647"
+  }
+}
