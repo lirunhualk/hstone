@@ -1,0 +1,55 @@
+name: R231 frozen fresh v199 Shark Cannon native Gold audit
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  native-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 9f3138a8b1553d7ff862e8f5813e0f2115e4e805
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Assert frozen candidate and parent
+        run: |
+          test "$(git rev-parse HEAD)" = "9f3138a8b1553d7ff862e8f5813e0f2115e4e805"
+          test "$(git rev-parse HEAD^{tree})" = "125518507eeb0dd86ff124e358f3d7e6b5899df6"
+          test "$(git rev-parse HEAD^)" = "eb6298ad5567795068183a6c3b6e251b5ac34054"
+      - run: npm ci --no-audit --no-fund
+      - name: Frozen independent 20 new and 4 legacy native games
+        run: |
+          mkdir -p /tmp/r231-parent
+          git archive HEAD^ | tar -x -C /tmp/r231-parent
+          ln -s "$PWD/node_modules" /tmp/r231-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-30-v199-shark-cannon"
+          node --experimental-strip-types scripts/smoke-s15-v199-shark-cannon.ts --baseline-dir /tmp/r231-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r231-raw.jsonl --report /tmp/r231-report.json
+      - name: Preserve actual original raw and report including failure prefix
+        if: always()
+        run: |
+          if test -f /tmp/r231-raw.jsonl; then
+            gzip -n -c /tmp/r231-raw.jsonl >/tmp/r231-raw.jsonl.gz
+            wc -l /tmp/r231-raw.jsonl
+            sha256sum /tmp/r231-raw.jsonl /tmp/r231-raw.jsonl.gz
+            echo R231_RAW_GZ_BASE64_BEGIN
+            base64 -w 120 /tmp/r231-raw.jsonl.gz
+            echo R231_RAW_GZ_BASE64_END
+          fi
+          if test -f /tmp/r231-report.json; then
+            echo R231_REPORT_BASE64_BEGIN
+            base64 -w 120 /tmp/r231-report.json
+            echo R231_REPORT_BASE64_END
+          fi
+      - name: Verify original complete archive without replay
+        run: |
+          P="$PWD/docs/card-pool-research/2026-12-30-v199-shark-cannon"
+          node --experimental-strip-types scripts/smoke-s15-v199-shark-cannon.ts --baseline-dir /tmp/r231-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive /tmp/r231-raw.jsonl.gz --report /tmp/r231-report.json --verify
+          git diff --exit-code
