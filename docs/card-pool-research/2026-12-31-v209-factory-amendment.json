@@ -1,0 +1,10 @@
+{
+  "frozenCandidateCommit": "10b488b116695b6fc7325f2a36a98f259d3c6f02",
+  "frozenCandidateTree": "00045dfc1a2959a775f2f6bce849273c1dfec821",
+  "amendedFilesSha256": {
+    "lib/game/lobby-systems.ts": "9896287e223bdf46615567997d75f0d12c8eae0fd60c490d1eb1a690429e4e5b"
+  },
+  "amendments": {
+    "lib/game/lobby-systems.ts": "Only remove literal <b> and </b> around 发现 in the new Factory card description; fixed card source contains markup, local snapshot and GameClient plain strings do not render HTML. Exact reverse replacement restores frozen original digest. No cost/tier/trigger, pool, AI effect/price/tribe scoring, or native observation state changed."
+  }
+}

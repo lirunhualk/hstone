@@ -1,0 +1,23 @@
+{
+  "round": "R241",
+  "parentCommit": "4ba3c6907e7eca967924418f6451378f3514e36a",
+  "manifestSha256": "3cbfb1b791298c7e29023abac1ed21516724a72b8749b5d559a7639e3662c8ad",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "686b436432a430065e0f5d3b13c55bbcb89e35495613985292dc55de129f9104",
+    "lib/game/content.ts": "a62da4a83c89de8919fce1f119e5ec39ca985754fb24cd74b8e4f500868377a7",
+    "lib/game/lobby-systems.ts": "de9e412cb90a69ce1339b93f18b8f72259a5374ee9738cd14ad77b3ae294b31d",
+    "lib/game/s15-rotation-v208.ts": "000a896e659cb90725db4d239e069d25dbffc7accc5486c9fdae9e947b4c2ea3",
+    "lib/game/s15-rotation-v209.ts": "ec623795f13c5df1a45b31939247410318ade0641d4be1aa6a5102cb94ede350",
+    "scripts/smoke-s15-v209-factory.ts": "58be118acbfe775923ee1e1fb30e8995d8ee9c08ec3ad8681c20188b11216dce",
+    "tests/factory-v209.test.ts": "7474b74030cf78ead1bdda1a8348b831f357050e0e7885139133153be3167d93",
+    "scripts/ai-seed-ledger.ts": "bed744796802c1fa391bb6fcf2f93ed85501fe087466f3db7393e4f629315623"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "2ba129d5c771d828d00932f2ea67d3f62d08453fa2bdc05ba526cb3213903bd5",
+    "lib/game/content.ts": "36f0eff1e775533c88d838b174639dfde31c87771b3f70ba3171daac36f7ae7e",
+    "lib/game/lobby-systems.ts": "40717162a6c5939c47d44f532a975447dca67ec4b70a3fa07a61b880ab491488",
+    "lib/game/s15-rotation-v208.ts": "6428460e798d782b2aa1a7601f7a17dd386753f8017999cebc51396108b33a26",
+    "scripts/ai-seed-ledger.ts": "67250b77c8a29f426470e3d4253bae448e7960fbd50a88fd724f6f5eda300946"
+  },
+  "rule": "Neutral Factory identities; frozen 24 unconditional games first 20 new then 4 old, actual typed Discover reservations, selection and created copy receipts. No reselection or AI promotion. Preserve unresolved Souvenir selected memory behavior."
+}
