@@ -1,0 +1,71 @@
+{
+  "sha256": "a3e425be9b9080f0bde971f3aa4cd3b60c3d13c01f2781066b3a4e7a2e6290ce",
+  "gzipSha256": "641b38c13a3e07fb4a3d2e7aec6f7c1ccced5a0e11cc5ef3bc35b63c7c0d029f",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 744,
+      "saveChecks": 744,
+      "parityChecks": 744
+    },
+    "old": {
+      "games": 4,
+      "phases": 148,
+      "saveChecks": 148,
+      "parityChecks": 148
+    },
+    "purchases": 39,
+    "goldPurchases": 38,
+    "paidGold": 73,
+    "healthPurchases": 1,
+    "paidHealth": 2,
+    "healthReceipts": [
+      {
+        "seed": 103641109,
+        "phase": 17,
+        "kind": "purchase",
+        "seat": "player-6",
+        "round": 9,
+        "spellId": "card-640",
+        "currency": "health",
+        "cost": 2
+      }
+    ],
+    "purchaseFormalSeats": [
+      "player-1",
+      "player-2",
+      "player-3",
+      "player-4",
+      "player-5",
+      "player-6",
+      "player-7"
+    ],
+    "completionFormalSeats": [
+      "player-1",
+      "player-2",
+      "player-3",
+      "player-4",
+      "player-5",
+      "player-6",
+      "player-7"
+    ],
+    "completedCasts": 40,
+    "actualHandCards": 40,
+    "automaticCasts": 0,
+    "round9Plus": 24,
+    "draws": 80,
+    "uniqueChildSpells": 49,
+    "childCasts": 79,
+    "preferred": 29,
+    "fallback": 1,
+    "untargeted": 49,
+    "removed": 1,
+    "failed": 1,
+    "multiChild": 0,
+    "randomCastSelections": 80,
+    "randomGenerationSelections": 103,
+    "randomGeneratedParent": 1,
+    "independentGamesWithActualCast": 18,
+    "formalPromotion": false
+  }
+}

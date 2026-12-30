@@ -1,0 +1,57 @@
+{
+  "diagnosticOnly": true,
+  "sha256": "924a440303c2d712995fc57f33df351765325544488288bc80e61836cfbba219",
+  "gzipSha256": "a70507c915be92402d53d76e6bf528d535217752fba10d9f5fa5e5e88aea01aa",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 722,
+      "saveChecks": 722,
+      "parityChecks": 722
+    },
+    "old": {
+      "games": 4,
+      "phases": 138,
+      "saveChecks": 138,
+      "parityChecks": 138
+    },
+    "purchases": 49,
+    "paidGold": 91,
+    "purchaseFormalSeats": [
+      "player-1",
+      "player-2",
+      "player-3",
+      "player-4",
+      "player-5",
+      "player-6",
+      "player-7"
+    ],
+    "completionFormalSeats": [
+      "player-1",
+      "player-2",
+      "player-3",
+      "player-4",
+      "player-5",
+      "player-6",
+      "player-7"
+    ],
+    "completedCasts": 50,
+    "actualHandCards": 50,
+    "automaticCasts": 0,
+    "round9Plus": 35,
+    "draws": 100,
+    "uniqueChildSpells": 49,
+    "childCasts": 99,
+    "preferred": 41,
+    "fallback": 2,
+    "untargeted": 56,
+    "removed": 6,
+    "failed": 1,
+    "multiChild": 0,
+    "randomCastSelections": 100,
+    "randomGenerationSelections": 230,
+    "randomGeneratedParent": 1,
+    "independentGamesWithActualCast": 18,
+    "formalPromotion": false
+  }
+}

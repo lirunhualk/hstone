@@ -1,3 +1,5 @@
+import {advanceHeadlessGameWithTumultuousDiagnostics,gameTransitionWithTumultuousDiagnostics,type AiTumultuousReceipt} from "../lib/game/engine.ts";
+import {S15_V190_ROSTER_VERSION,S15_TUMULTUOUS_GROWTH_ID} from "../lib/game/s15-rotation-v190.ts";
 import {advanceHeadlessGameWithForestBountyDiagnostics} from "../lib/game/engine.ts";
 import {S15_V189_ROSTER_VERSION,S15_FOREST_BOUNTY_ID,FOREST_BOUNTY_ALL,forestBountyTargetOption} from "../lib/game/s15-rotation-v189.ts";
 import {S15_V188_ROSTER_VERSION} from "../lib/game/s15-rotation-v188.ts";
@@ -672,7 +674,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V189_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V190_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -13188,4 +13190,217 @@ test("v189 Forest Bounty true ordinary and golden Bloodfin auto copies select ac
     assert.equal(end.tavernSpellsCastThisTurn-castCount,expected);assert.ok(end.hand.some(c=>c.instanceId===held.instanceId));assert.equal(next.pendingInteraction,null);restoreSave(next);
   }
   assert.deepEqual([...branches].sort(),["all","single"]);
+});
+
+// R221: official hotfix excludes random casting, never random generation.
+function tumultuousFixture():GameState{
+  return engineerAdd(engineerAdd(v179Fixture(S15_V190_ROSTER_VERSION),"BG24_500"),"BG35_801");
+}
+function tumultuousBuy(s:GameState):GameState{
+  s=spellOnly(s,S15_TUMULTUOUS_GROWTH_ID,4);const offer=s.players[0].spellShop!;
+  assert.equal(offer.definitionId,S15_TUMULTUOUS_GROWTH_ID);const gold=s.players[0].gold;
+  s=gameReducer(s,{type:"BUY_TAVERN_SPELL",spellInstanceId:offer.instanceId});
+  assert.equal(s.players[0].gold,gold-2);return s;
+}
+function checkTumultuousRows(rows:AiTumultuousReceipt[]){
+  for(const row of rows){
+    if(row.kind==="selection"){
+      if(row.randomCast)assert.ok(!row.eligibleIds.includes(S15_TUMULTUOUS_GROWTH_ID));
+      if(row.definitionId)assert.ok(row.eligibleIds.includes(row.definitionId));
+    }
+    if(row.kind==="draw"){
+      assert.ok(row.definitionId!==S15_TUMULTUOUS_GROWTH_ID);
+      assert.equal(row.actualTargets.length,row.finishedCasts);
+      assert.ok(row.actualTargets.every(t=>t===null||row.legalIds.includes(t)));
+      if(row.legalIds.includes(row.preferredId))assert.ok(row.actualTargets.every(t=>t===null||t===row.preferredId));
+    }
+  }
+}
+test("v190 Tumultuous Growth is the only new ordinary Tier4 cost2 card, no direct stat tag, old three-mode save and pool exact",()=>{
+  const d=getTavernSpellDefinition(S15_TUMULTUOUS_GROWTH_ID);
+  assert.deepEqual([d.cardId,d.tier,d.cost,d.effect,d.target,d.effectSupport],["BG37_901",4,2,"tumultuousGrowth","anyMinion","complete"]);
+  assert.equal(tavernSpellGrantsStats(d),false);
+  for(const season of [undefined,FROSTLAMP_V1_SEASON_ID,FROSTLAMP_SEASON_ID]){
+    const old=createGame(0x22119,undefined,season,S15_V189_ROSTER_VERSION),now=createGame(0x22119,undefined,season,S15_V190_ROSTER_VERSION);
+    assert.deepEqual(now.pool,old.pool);
+    assert.deepEqual(Object.keys(now.spellPool).filter(id=>!Object.hasOwn(old.spellPool,id)),[S15_TUMULTUOUS_GROWTH_ID]);
+    assert.deepEqual(Object.keys(old.spellPool).filter(id=>!Object.hasOwn(now.spellPool,id)),[]);
+    assert.deepEqual(restoreSave(old).spellPool,old.spellPool);assert.deepEqual(restoreSave(now).spellPool,now.spellPool);
+    const invalid=structuredClone(old);invalid.spellPool[S15_TUMULTUOUS_GROWTH_ID]=1;assert.equal(normalizePersistedGameState(invalid),null);
+    const currentPhysical=tumultuousBuy(tumultuousFixture()).players[0].hand.find(c=>c.definitionId===S15_TUMULTUOUS_GROWTH_ID)!;
+    const invalidHand=structuredClone(old);invalidHand.players[0].hand.push(structuredClone(currentPhysical));assert.equal(normalizePersistedGameState(invalidHand),null);
+    const invalidOffer=structuredClone(old);assert.ok(currentPhysical.kind==="tavernSpell");invalidOffer.players[0].spellShop=structuredClone(currentPhysical);assert.equal(normalizePersistedGameState(invalidOffer),null);
+    assert.equal(spellOnly(now,S15_TUMULTUOUS_GROWTH_ID,3).players[0].spellShop,null);
+  }
+});
+test("v190 human Tumultuous native two random selections, target board/shop, fallback, actual cast histories, no recursive random cast or pending choice",()=>{
+  const base=refreshOnly(tumultuousBuy(tumultuousFixture()),"BG24_500",2,4);
+  const held=base.players[0].hand.find((c):c is import("../lib/game/types.ts").TavernSpellInstance=>c.kind==="tavernSpell"&&c.definitionId===S15_TUMULTUOUS_GROWTH_ID)!;
+  assert.ok(base.players[0].shop.length>0);
+  const coverage=new Set<string>(),selectedDefs=new Set<string>();
+  for(let i=1;i<=96;i++){
+    const s=structuredClone(base),p=s.players[0];s.rngState=Math.imul(i,0x9e3779b1)>>>0;
+    const target=i%2?p.board[0]:p.shop[0],before=p.tavernSpellsCastThisTurn;
+    assert.ok(breadLegalTargets(s,p.id,held).includes(target.instanceId));
+    const invalid=gameTransition(s,{type:"CAST_TAVERN_SPELL",cardInstanceId:held.instanceId,targetInstanceId:"unowned"});assert.equal(invalid.accepted,false);
+    const action={type:"CAST_TAVERN_SPELL" as const,cardInstanceId:held.instanceId,targetInstanceId:target.instanceId};
+    const rows:AiTumultuousReceipt[]=[];
+    const result=gameTransitionWithTumultuousDiagnostics(s,action,r=>rows.push(r));
+    assert.equal(result.accepted,true);assert.deepEqual(result.state,gameReducer(s,action));checkTumultuousRows(rows);
+    const draws=rows.filter(r=>r.kind==="draw");
+    assert.deepEqual(draws.map(d=>d.pulse),[1,2]);assert.ok(draws.every(d=>d.spellId===held.instanceId&&d.preferredId===target.instanceId));
+    const childCasts=draws.reduce((n,d)=>n+d.finishedCasts,0);
+    assert.ok(result.state.players[0].tavernSpellsCastThisTurn-before>=1+childCasts);
+    assert.equal(rows.filter(r=>r.kind==="completed").length,1);
+    assert.equal(result.state.pendingInteraction,null);assert.ok(!result.state.players[0].hand.some(c=>c.instanceId===held.instanceId));
+    for(const d of draws){
+      if(d.definitionId)selectedDefs.add(d.definitionId);
+      if(d.actualTargets.some(t=>t===target.instanceId))coverage.add("preferred");
+      if(d.actualTargets.some(t=>t!==null&&t!==target.instanceId))coverage.add("fallback");
+      if(d.actualTargets.includes(null))coverage.add("untargeted");
+      if(d.failedCasts)coverage.add("failed");
+    }
+    if(i<=8)restoreSave(result.state);
+  }
+  assert.ok(selectedDefs.size>=12);assert.ok(coverage.has("preferred")&&coverage.has("fallback")&&coverage.has("untargeted")&&coverage.has("failed"),JSON.stringify([...coverage]));
+});
+test("v190 actual seven AI seats consume a held legal Tumultuous Growth without opening choice UI",()=>{
+  for(let seat=1;seat<=7;seat++){
+    const s=tumultuousBuy(tumultuousFixture()),human=s.players[0],ai=s.players[seat],held=human.hand.find(c=>c.definitionId===S15_TUMULTUOUS_GROWTH_ID)!;
+    ai.board=[...human.board];ai.hand=[held];ai.tavernTier=4;ai.gold=0;ai.freeRefreshes=0;ai.shop=[];ai.spellShop=null;ai.additionalSpellShop=[];
+    human.board=[];human.hand=[];human.shop=[];human.spellShop=null;human.additionalSpellShop=[];human.gold=0;
+    for(const p of s.players){p.isHuman=false;p.heroPowerId=null;p.trinketIds=[];if(p!==ai){p.gold=0;p.freeRefreshes=0;}}
+    const rows:AiTumultuousReceipt[]=[];
+    const next=advanceHeadlessGameWithTumultuousDiagnostics(s,r=>rows.push(r));assert.deepEqual(next,advanceHeadlessGame(s));checkTumultuousRows(rows);
+    const draws=rows.filter((r):r is Extract<AiTumultuousReceipt,{kind:"draw"}>=>r.kind==="draw"&&r.seat===ai.id&&r.spellId===held.instanceId);
+    assert.deepEqual(draws.map(d=>d.pulse),[1,2]);assert.equal(rows.filter(r=>r.kind==="completed"&&r.seat===ai.id).length,1);
+    assert.equal(next.pendingInteraction,null);assert.ok(!next.players[seat].hand.some(c=>c.instanceId===held.instanceId));
+  }
+});
+test("v190 random child can remove the preferred entity; the second draw still settles legally and extra parent copies never use stale targets",()=>{
+  const base=refreshOnly(tumultuousBuy(engineerAdd(tumultuousFixture(),"BG35_883")),"BG24_500",2,4);
+  // Buying the parent refreshes shop; an ordinary Balinda plus replica gives
+  // three potential parent casts. Actual target loss must stop the extras.
+  base.players[0].trinketIds=["lesser-trinket-bg30-magicitem-434"];
+  const held=base.players[0].hand.find((c):c is import("../lib/game/types.ts").TavernSpellInstance=>c.kind==="tavernSpell"&&c.definitionId===S15_TUMULTUOUS_GROWTH_ID)!;
+  let disappearance=false,repeat=false,extraChild=false;
+  for(let i=1;i<=128;i++){
+    const s=structuredClone(base);s.rngState=Math.imul(i,0xc2b2ae35)>>>0;
+    const target=s.players[0].board[0],rows:AiTumultuousReceipt[]=[];
+    const a={type:"CAST_TAVERN_SPELL" as const,cardInstanceId:held.instanceId,targetInstanceId:target.instanceId};
+    const next=gameTransitionWithTumultuousDiagnostics(s,a,r=>rows.push(r));assert.ok(next.accepted);assert.deepEqual(next.state,gameReducer(s,a));checkTumultuousRows(rows);
+    const draws=rows.filter(r=>r.kind==="draw");const done=rows.filter(r=>r.kind==="completed");
+    assert.equal(draws.length,2*done.length);assert.ok(done.length>=1&&done.length<=3);
+    if(done.length===3)repeat=true;
+    if(draws.some(d=>d.finishedCasts>1))extraChild=true;
+    for(let j=0;j<draws.length;j+=2){
+      assert.equal(draws[j].pulse,1);assert.equal(draws[j+1].pulse,2);
+      if(draws[j].preferredPresentBefore&&!draws[j].preferredPresentAfter){
+        disappearance=true;assert.equal(draws[j+1].preferredPresentBefore,false);
+        assert.ok(!draws[j+1].actualTargets.includes(target.instanceId));
+        assert.equal(j+2,draws.length);
+      }
+    }
+  }
+  assert.ok(disappearance&&repeat&&extraChild,JSON.stringify({disappearance,repeat,extraChild}));
+});
+test("v190 real Yogg wheel random-casting pool excludes Tumultuous; regular random generation can physically grant it",()=>{
+  const base=tumultuousFixture();const generationBase=engineerAdd(tumultuousFixture(),"s15-BG28_595");const trinket="lesser-trinket-bg30-magicitem-994";
+  let yogg=false;
+  for(let i=1;i<=80&&!yogg;i++){
+    const s=structuredClone(base);s.rngState=Math.imul(i,0x9e3779b1)>>>0;
+    s.pendingInteraction={kind:"trinketChoice",interactionId:"v190-yogg",playerId:s.players[0].id,sourceInstanceId:"v190-yogg-offer",trinketTier:getTrinketDefinition(trinket).tier,optionIds:[trinket]};
+    const a={type:"RESOLVE_INTERACTION" as const,interactionId:"v190-yogg",optionInstanceId:trinket};
+    const rows:AiTumultuousReceipt[]=[];const result=gameTransitionWithTumultuousDiagnostics(s,a,r=>rows.push(r));
+    assert.ok(result.accepted);assert.deepEqual(result.state,gameReducer(s,a));checkTumultuousRows(rows);
+    const selections=rows.filter((r):r is Extract<AiTumultuousReceipt,{kind:"selection"}>=>r.kind==="selection"&&r.randomCast);
+    if(selections.length){assert.equal(selections.length,4);assert.ok(selections.every(r=>!r.eligibleIds.includes(S15_TUMULTUOUS_GROWTH_ID)));yogg=true;}
+  }
+  assert.ok(yogg);
+  let generated=false;
+  for(let i=1;i<=160&&!generated;i++){
+    const s=structuredClone(generationBase);s.rngState=Math.imul(i,0x9e3779b1)>>>0;
+    s.players[1].board=[s.players[0].board.shift()!];prepareTravelFight(s,100,100);
+    const a={type:"END_TURN" as const},rows:AiTumultuousReceipt[]=[];
+    const result=gameTransitionWithTumultuousDiagnostics(s,a,r=>rows.push(r));assert.ok(result.accepted);assert.deepEqual(result.state,gameReducer(s,a));checkTumultuousRows(rows);
+    const found=rows.filter(r=>r.kind==="selection"&&!r.randomCast&&r.definitionId===S15_TUMULTUOUS_GROWTH_ID);
+    if(found.length){assert.ok(result.state.players[0].hand.some(c=>c.definitionId===S15_TUMULTUOUS_GROWTH_ID));generated=true;}
+  }
+  assert.ok(generated);
+});
+test("v190 explicit ordinary/golden Bloodfin copies really cast the parent, retain the physical held card and never recursively draw it",()=>{
+  for(const copies of [1,3]){
+    const base=tumultuousBuy(engineerAdd(tumultuousFixture(),S15_BLOODFIN_SCHOLAR_ID,copies));
+    const p=base.players[0];base.players[1].board=[p.board.shift()!];prepareTravelFight(base,100,100);
+    const held=p.hand.find(c=>c.definitionId===S15_TUMULTUOUS_GROWTH_ID)!;
+    let witnessed=false;
+    for(let i=1;i<=32&&!witnessed;i++){
+      const s=structuredClone(base);s.rngState=Math.imul(i,0x9e3779b1)>>>0;
+      const rows:AiTumultuousReceipt[]=[];const a={type:"END_TURN" as const},result=gameTransitionWithTumultuousDiagnostics(s,a,r=>rows.push(r));
+      assert.deepEqual(result.state,gameReducer(s,a));checkTumultuousRows(rows);
+      const done=rows.filter((r):r is Extract<AiTumultuousReceipt,{kind:"completed"}>=>r.kind==="completed"&&r.seat===p.id),draws=rows.filter(r=>r.kind==="draw"&&r.seat===p.id);
+      if(done.length!==(copies===3?2:1))continue; // a real random spell may destroy the copy source
+      assert.ok(done.every(r=>!r.fromHand&&!r.castByPlayer));assert.equal(draws.length,2*done.length);
+      assert.ok(result.state.players[0].hand.some(c=>c.instanceId===held.instanceId));assert.equal(result.state.pendingInteraction,null);restoreSave(result.state);witnessed=true;
+    }
+    assert.ok(witnessed);
+  }
+});
+test("v190 random Discover/choice child is automatically resolved, actual full hand stays bounded and no human queue is lost",()=>{
+  let base=tumultuousBuy(tumultuousFixture());
+  for(let i=0;i<9;i++)base=buyMissionSpell(base,"tavern-spell-tavern-coin");
+  const p=base.players[0],held=p.hand.find(c=>c.definitionId===S15_TUMULTUOUS_GROWTH_ID)!;assert.equal(p.hand.length,10);
+  // Restore an actual eligible shared Tier 1 pool for the controlled Discover.
+  base.pool.BG35_801=3;
+  let discover=false,choice=false;
+  for(let i=1;i<=192&&!(discover&&choice);i++){
+    const s=structuredClone(base);s.rngState=Math.imul(i,0x9e3779b1)>>>0;
+    const rows:AiTumultuousReceipt[]=[];const a={type:"CAST_TAVERN_SPELL" as const,cardInstanceId:held.instanceId,targetInstanceId:p.board[0].instanceId};
+    const result=gameTransitionWithTumultuousDiagnostics(s,a,r=>rows.push(r));assert.ok(result.accepted);assert.deepEqual(result.state,gameReducer(s,a));checkTumultuousRows(rows);
+    const draws=rows.filter(r=>r.kind==="draw");
+    assert.equal(draws.length,2);assert.equal(result.state.pendingInteraction,null);assert.equal(result.state.players[0].pendingTavernSpellDefinitionId,null);assert.ok(result.state.players[0].hand.length<=10);
+    if(draws[0].definitionId&&getTavernSpellDefinition(draws[0].definitionId).effect==="discoverTierOne"){
+      assert.equal(draws[0].finishedCasts,1);assert.ok(result.state.players[0].hand.some(c=>c.kind==="minion"&&c.definitionId==="BG35_801"));discover=true;
+    }
+    if(draws.some(d=>d.definitionId&&["timeManagement","forestBounty","unmaskedIdentity"].includes(getTavernSpellDefinition(d.definitionId).effect)))choice=true;
+  }
+  assert.ok(discover&&choice,JSON.stringify({discover,choice}));
+});
+test("v190 already-cast Eyes of the Earth Mother credits same-entity Thorn Witch mission after becoming golden; its extra copy is illegal",()=>{
+  let base=createGame(294916,undefined,FROSTLAMP_SEASON_ID,S15_V190_ROSTER_VERSION);base.round=9;base.lobbySystemsEnabled=false;base.systemEventId=null;base.pendingInteraction=null;
+  for(const p of base.players){p.heroPowerId=null;p.trinketIds=[];}
+  assert.ok(base.pool[S15_THORN_WITCH_ID]>0&&base.pool.BG35_883>0);
+  base=tumultuousBuy(engineerAdd(engineerAdd(base,S15_THORN_WITCH_ID),"BG35_883"));
+  const initial=thornWitch(base),held=base.players[0].hand.find(c=>c.definitionId===S15_TUMULTUOUS_GROWTH_ID)!;
+  assert.equal(initial.golden,false);assert.equal(witchProgress(base),0);
+  let witness=false;
+  for(let i=1;i<=512&&!witness;i++){
+    const s=structuredClone(base);s.rngState=Math.imul(i,0x9e3779b1)>>>0;
+    const rows:AiTumultuousReceipt[]=[];const a={type:"CAST_TAVERN_SPELL" as const,cardInstanceId:held.instanceId,targetInstanceId:initial.instanceId};
+    const result=gameTransitionWithTumultuousDiagnostics(s,a,r=>rows.push(r));assert.ok(result.accepted);checkTumultuousRows(rows);
+    const draws=rows.filter(r=>r.kind==="draw"),done=rows.filter(r=>r.kind==="completed");
+    if(draws[0]?.definitionId!==S15_EYES_OF_EARTH_MOTHER_ID||!draws.every(r=>r.preferredPresentAfter))continue;
+    const target=result.state.players[0].board.find(c=>c.instanceId===initial.instanceId);
+    if(target?.definitionId!==S15_THORN_WITCH_ID||!target.golden)continue;
+    assert.equal(draws[0].finishedCasts,1);assert.equal(draws[0].failedCasts,1);
+    const earned=done.length+draws.reduce((n,d)=>n+d.actualTargets.filter(t=>t===initial.instanceId).length,0);
+    assert.ok(earned<8);assert.equal(witchProgress(result.state),earned);assert.equal(target.instanceId,initial.instanceId);
+    assert.deepEqual(result.state,gameReducer(s,a));restoreSave(result.state);witness=true;
+  }
+  assert.ok(witness,"No fixed controlled Eyes-of-Earth-Mother target transformation receipt");
+});
+test("v190 real two-health purchase of ordinary Tumultuous Growth through each existing dynamic currency trinket settles health not gold",()=>{
+  for(const [id,progress] of [["lesser-trinket-bg32-magicitem-822",0],["greater-trinket-bg30-magicitem-701",3]] as const){
+    let s=spellOnly(tumultuousFixture(),S15_TUMULTUOUS_GROWTH_ID,4);const p=s.players[0],offer=p.spellShop!;assert.ok(offer);
+    p.trinketIds=[id];p.trinketCounters[id]=progress;p.gold=0;p.health=20;p.armor=0;
+    const quote=getTavernSpellPurchaseQuote(s,p.id,offer.instanceId);assert.deepEqual(quote,{currency:"health",cost:2,affordable:true});
+    const insufficient=structuredClone(s);insufficient.players[0].health=1;
+    const a={type:"BUY_TAVERN_SPELL" as const,spellInstanceId:offer.instanceId};assert.equal(getTavernSpellPurchaseQuote(insufficient,p.id,offer.instanceId)?.affordable,false);
+    assert.equal(gameTransition(insufficient,a).accepted,false);assert.deepEqual(gameReducer(insufficient,a),insufficient);
+    const rows:AiTumultuousReceipt[]=[];const result=gameTransitionWithTumultuousDiagnostics(s,a,r=>rows.push(r));assert.ok(result.accepted);assert.deepEqual(result.state,gameReducer(s,a));
+    const next=result.state.players[0];assert.equal(next.health,18);assert.equal(next.armor,0);assert.equal(next.gold,0);assert.ok(next.hand.some(c=>c.instanceId===offer.instanceId));
+    assert.deepEqual(rows.filter(r=>r.kind==="purchase"),[{kind:"purchase",seat:p.id,round:s.round,spellId:offer.instanceId,currency:"health",cost:2}]);
+    const updated=next.trinketCounters[id];s=spellOnly(result.state,S15_TUMULTUOUS_GROWTH_ID,4);s.players[0].trinketIds=[id];s.players[0].trinketCounters[id]=updated;
+    assert.equal(getTavernSpellPurchaseQuote(s,p.id,s.players[0].spellShop!.instanceId)?.currency,"gold");
+  }
 });

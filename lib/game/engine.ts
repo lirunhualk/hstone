@@ -17,6 +17,7 @@ import {hasV161Rules,S15_WINNERS_BREAD_ID} from "./s15-rotation-v161.ts";
 import {addWinnersBread,pendingWinnersBread,takeWinnersBread,winnersBreadRound} from "./winners-bread.ts";
 import {hasV159Rules,S15_CORRUPTED_COIN_ID} from "./s15-rotation-v159.ts";
 import {hasV158Rules,S15_MANGLED_BANDIT_ID} from "./s15-rotation-v158.ts";
+import {hasV190Rules,S15_TUMULTUOUS_GROWTH_ID} from "./s15-rotation-v190.ts";
 import {hasV189Rules,S15_FOREST_BOUNTY_ID,FOREST_BOUNTY_ALL,forestBountyTargetId,forestBountyTargetOption} from "./s15-rotation-v189.ts";
 import {hasV157Rules,S15_SQUIRKY_ID,squirkyCanImproveSpell} from "./s15-rotation-v157.ts";
 import { hasV156Rules, S15_PAIN_PROMOTER_ID } from "./s15-rotation-v156.ts";
@@ -3237,7 +3238,7 @@ function applyYoggMindflayerGoggles(
       kind: "gainRandomTavernSpell",
       count: 1,
       filter: {},
-    });
+    }, true);
     if (!definition) {
       return;
     }
@@ -6348,9 +6349,12 @@ function reserveTavernSpellDiscoverOptions(
 function randomGeneratedTavernSpellDefinition(
   state: GameState,
   effect: GainRandomTavernSpellEffect,
+  randomCast = false,
 ): TavernSpellDefinition | null {
   const eligible = tavernSpellDefinitionsForSeason(state.season,state.contentVersion).filter(
     (definition) =>
+      // 37.2.1 excludes this card only from random casting, not generation.
+      (!randomCast || definition.id !== S15_TUMULTUOUS_GROWTH_ID) &&
       (effect.filter.definitionIds === undefined ||
         effect.filter.definitionIds.some(id=>tavernSpellIdForRoster(id,state.contentVersion)===definition.id)) &&
       (effect.filter.cost === undefined ||
@@ -6361,9 +6365,10 @@ function randomGeneratedTavernSpellDefinition(
         definition.tier === effect.filter.exactTier) &&
       tavernSpellIsAvailable(definition, state.activeTribes),
   );
-  return eligible.length === 0
-    ? null
-    : eligible[randomIndex(state, eligible.length)];
+  const selected=eligible.length===0?null:eligible[randomIndex(state,eligible.length)];
+  if(hasV190Rules(state.contentVersion))aiTumultuousObservers.get(state)?.({kind:"selection",randomCast,definitionId:selected?.id??null,
+    eligibleIds:eligible.map(d=>d.id)});
+  return selected;
 }
 
 function addBloodGems(
@@ -6655,6 +6660,8 @@ let activeBonusKeywordObservation:{state:GameState;observe:(row:AiBonusKeywordGa
  * scope. Generic cloneState remains uninstrumented (quotes and AI projections). */
 function cloneHumanActionState(state:GameState):GameState {
   const next=cloneState(state);
+  const tumultuous=aiTumultuousObservers.get(state);
+  if(tumultuous)aiTumultuousObservers.set(next,tumultuous);
   const tracker=activeBonusKeywordObservation;
   if(tracker?.humanInput===state&&tracker.state===state)tracker.state=next;
   const permanent=activePermanentDeathrattleObservation;
@@ -15408,6 +15415,7 @@ function buyTavernSpell(
   if(paidMinionResource)minionTracker?.paidSpells.set(spell.instanceId,paidMinionResource);
   if(isV180GemConfiscationPrint(spell.definitionId))aiGemConfiscationObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,definitionId:spell.definitionId,spellId:spell.instanceId,currency,cost});
   if(isV179UpdatedSpell(spell.definitionId))aiV179SpellObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,definitionId:spell.definitionId,spellId:spell.instanceId,currency,cost});
+  if(spell.definitionId===S15_TUMULTUOUS_GROWTH_ID)aiTumultuousObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,spellId:spell.instanceId,currency,cost});
   if(spell.definitionId===S15_FOREST_BOUNTY_ID)aiForestBountyObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,spellId:spell.instanceId,currency,cost});
   if(spell.definitionId===S15_WINNERS_BREAD_ID)aiWinnersBreadObservers.get(state)?.({kind:"purchase",seat:player.id,round:state.round,spellId:spell.instanceId,currency,cost});
   if(observed)tracker?.purchases.set(spell.instanceId,observed);
@@ -18769,6 +18777,7 @@ function recordRecruitTavernSpellCast(
   player.lastTavernSpellDefinitionId = definitionId;
   player.tavernSpellsCastThisTurn += 1;
   player.tavernSpellsCast = (player.tavernSpellsCast ?? 0) + 1;
+  if(definitionId===S15_TUMULTUOUS_GROWTH_ID)aiTumultuousObservers.get(state)?.({kind:"completed",seat:player.id,round:state.round,fromHand,castByPlayer,count:player.tavernSpellsCastThisTurn});
   if(definitionId===S15_FOREST_BOUNTY_ID)aiForestBountyObservers.get(state)?.({kind:"completed",seat:player.id,round:state.round,fromHand,castByPlayer,count:player.tavernSpellsCastThisTurn});
   observeTimewarpRecruitTavernSpell(state, player, definitionId);
   reconcileOwnedWhereverMinions(player);
@@ -19809,6 +19818,55 @@ function addSquirkyStatBonus(bonus:CombatStatBuff,extra:number):CombatStatBuff {
   return extra?{attack:bonus.attack+extra,health:bonus.health+extra}:bonus;
 }
 
+export type AiTumultuousReceipt=
+ | {kind:"selection";randomCast:boolean;definitionId:string|null;eligibleIds:string[]}
+ | {kind:"purchase";seat:PlayerId;round:number;spellId:string;currency:"gold"|"health";cost:number}
+ | {kind:"completed";seat:PlayerId;round:number;fromHand:boolean;castByPlayer:boolean;count:number}
+ | {kind:"draw";seat:PlayerId;round:number;spellId:string;pulse:number;preferredId:string;definitionId:string|null;
+    legalIds:string[];actualTargets:(string|null)[];finishedCasts:number;failedCasts:number;preferredPresentBefore:boolean;preferredPresentAfter:boolean};
+const aiTumultuousObservers=new WeakMap<GameState,(r:AiTumultuousReceipt)=>void>();
+
+function liveSpellTarget(player:PlayerState,definition:TavernSpellDefinition,target:BoardMinionInstance):boolean{
+  return target.health>0&&tavernSpellLegalTargets(player,definition).includes(target);
+}
+
+/** Each random selection is from the existing available Tavern spell registry
+ * (not held cards or the finite refresh stock). The next selection and legal
+ * targets are computed after the previous cast actually settles. */
+function applyTumultuousGrowth(state:GameState,player:PlayerState,spell:TavernSpellInstance,preferredId:string):void{
+  const present=()=>[...player.board,...player.shop].some(c=>c.health>0&&c.instanceId===preferredId);
+  for(let pulse=1;pulse<=2;pulse++){
+    const preferredPresentBefore=present();
+    const definition=randomGeneratedTavernSpellDefinition(state,{kind:"gainRandomTavernSpell",count:1,filter:{}},true);
+    const observer=aiTumultuousObservers.get(state);
+    const legal=definition?(definition.effect==="forestBounty"?forestBountyLegalTargets(player):
+      tavernSpellLegalTargets(player,definition).filter(c=>c.health>0)):[];
+    const preferred=legal.find(c=>c.instanceId===preferredId);
+    const target=definition&&tavernSpellNeedsTarget(definition)
+      ?preferred??(legal.length?legal[randomIndex(state,legal.length)]:undefined):undefined;
+    const actualTargets:(string|null)[]=[];
+    let finishedCasts=0,failedCasts=0;
+    if(definition){
+      if(tavernSpellNeedsTarget(definition)&&!target){
+        // No legal target: the random selection fizzles, not a settled cast.
+        failedCasts++;
+      }else{
+        const copies=definition.effect==="forestBounty"?1:isBountyTavernSpellDefinitionId(definition.id)?bountyCastMultiplier(player.board):
+          target&&player.board.includes(target)?friendlyTargetSpellCastMultiplier(player.board):1;
+        for(let i=0;i<copies;i++){
+          if(target&&!liveSpellTarget(player,definition,target)){failedCasts+=copies-i;break;}
+          const completed=resolveTaughtTavernSpellBattlecryCast(state,player,definition,
+            definition.effect==="forestBounty"?preferred:target,undefined,
+            actuallyTargeted=>{finishedCasts++;actualTargets.push(actuallyTargeted?.instanceId??null);});
+          if(!completed)failedCasts++;
+        }
+      }
+    }
+    observer?.({kind:"draw",seat:player.id,round:state.round,spellId:spell.instanceId,pulse,preferredId,definitionId:definition?.id??null,
+      legalIds:legal.map(c=>c.instanceId),actualTargets,finishedCasts,failedCasts,preferredPresentBefore,preferredPresentAfter:present()});
+  }
+}
+
 export type AiForestBountyReceipt=
  | {kind:"purchase";seat:PlayerId;round:number;spellId:string;currency:"gold"|"health";cost:number}
  | {kind:"completed";seat:PlayerId;round:number;fromHand:boolean;castByPlayer:boolean;count:number}
@@ -20125,6 +20183,10 @@ function applyTavernSpellEffect(
       if (target) {
         transformMinionKeepingStats(state, player, target);
       }
+      break;
+    case "tumultuousGrowth":
+      if(hasV190Rules(state.contentVersion)&&target&&liveSpellTarget(player,definition,target))
+        applyTumultuousGrowth(state,player,spell,target.instanceId);
       break;
     case "forestBounty":
       applyForestBountyBuff(state,player,target,bonusAtCast,spell.instanceId,"hand");
@@ -20793,6 +20855,7 @@ function resolveTaughtTavernSpellBattlecryCast(
   definition: TavernSpellDefinition,
   target: BoardMinionInstance | undefined,
   originalHeldSpell?:TavernSpellInstance,
+  afterActualCast?:(target:BoardMinionInstance|undefined)=>void,
 ): boolean {
   if(definition.effect==="forestBounty"){
     if(!hasV189Rules(state.contentVersion))return false;
@@ -20807,9 +20870,11 @@ function resolveTaughtTavernSpellBattlecryCast(
       applyForestBountyBuff(state,player,chosen,bonus,generated.instanceId,"automatic");
       if(chosen)triggerRecruitTargetedSpellCast(state,player,chosen);
       recordRecruitTavernSpellCast(state,player,definition.id);
+      afterActualCast?.(chosen);
     }
     return true;
   }
+  if(definition.effect==="tumultuousGrowth"&&(!hasV190Rules(state.contentVersion)||!target||!liveSpellTarget(player,definition,target)))return false;
   const spell = createTavernSpell(state, definition);
   if(originalHeldSpell?.squirkyStatBonus)spell.squirkyStatBonus=originalHeldSpell.squirkyStatBonus;
   const previousHumanFlag = player.isHuman;
@@ -20835,7 +20900,11 @@ function resolveTaughtTavernSpellBattlecryCast(
     state.pendingInteraction = previousPendingInteraction;
     return false;
   }
-  if (target) {
+  // A successful cast can change eligibility (e.g. a normal minion is now
+  // golden). Its already-earned target trigger still applies to the same
+  // living physical entity. Only the next extra cast rechecks eligibility.
+  const retainedTarget=target&&target.health>0&&(player.board.includes(target)||player.shop.includes(target));
+  if (target&&((definition.effect!=="tumultuousGrowth"&&!afterActualCast)||retainedTarget)) {
     triggerRecruitTargetedSpellCast(state, player, target);
   }
   const historyBefore=player.tavernSpellsCastThisTurn;
@@ -20846,6 +20915,7 @@ function resolveTaughtTavernSpellBattlecryCast(
     false,
     false,
   );
+  afterActualCast?.(target);
   const track=aiRecruitFlowTrackers.get(state);
   if(track?.player===player&&originalHeldSpell?.squirkyStatBonus)
     (track.squirkyCasts??=[]).push({physicalHeldId:originalHeldSpell.instanceId,definitionId:definition.id,
@@ -20916,6 +20986,7 @@ function castTavernSpell(
   ) {
     return false;
   }
+  if(definition.effect==="tumultuousGrowth"&&(!hasV190Rules(state.contentVersion)||!target||!liveSpellTarget(player,definition,target)))return false;
   if(definition.effect==="forestBounty"){
     if(!hasV189Rules(state.contentVersion))return false;
     if(!player.isHuman)target=chooseAiForestBountyTarget(player,addSquirkyStatBonus(recruitTavernSpellBuffBonus(player),card.squirkyStatBonus??0));
@@ -20995,6 +21066,7 @@ function castTavernSpell(
   // detached own-shop view; never advance the live RNG or choose a target.
   const timingProjections=timingBefore?projectGoldenTouchOffers(state,player):undefined;
   for (let cast = 0; cast < castCount; cast += 1) {
+    if(definition.effect==="tumultuousGrowth"&&(!target||!liveSpellTarget(player,definition,target)))break;
     const minionTracker=aiMinionResourceTrackers.get(state);
     const previousPaid=minionTracker?.activePaidSpell??null;
     if(minionTracker?.player===player)minionTracker.activePaidSpell=minionTracker.paidSpells.get(card.instanceId)??null;
@@ -21015,7 +21087,7 @@ function castTavernSpell(
       }
       return true;
     }
-    if (target) {
+    if (target&&(definition.effect!=="tumultuousGrowth"||liveSpellTarget(player,definition,target))) {
       triggerRecruitTargetedSpellCast(state, player, target);
     }
     if (!isSystemSpell) {
@@ -26145,6 +26217,11 @@ function playBestAiTavernSpell(
     if (!aiDreamSpellSafe(player, definition)) continue;
     if(definition.effect==="dragonstorm"&&!player.board.some(c=>minionHasTribe(c,"dragon")))continue;
     if (tavernSpellNeedsTarget(definition)) {
+      if(definition.effect==="tumultuousGrowth"){
+        const target=aiTumultuousTarget(player);
+        if(target)return castTavernSpell(state,player,spell.instanceId,target.instanceId);
+        continue;
+      }
       const legalTargets = tavernSpellLegalTargets(player, definition).filter(target => aiDreamSpellSafe(player, definition, target));
       if(definition.id===S15_PERFECT_VISION_ID){
         const target=bestNewPerfectVisionTarget(player,spell.squirkyStatBonus??0);
@@ -26560,6 +26637,7 @@ const AI_DREAM_REMOVING_SPELLS = new Set<TavernSpellDefinition["effect"]>([
 ]);
 function aiDreamSpellSafe(player: PlayerState, definition: TavernSpellDefinition, target?: BoardMinionInstance): boolean {
   if (!aiDreamPulses(player.board)) return true;
+  if(definition.effect==="tumultuousGrowth")return false;
   if (target && AI_DREAM_REMOVING_SPELLS.has(definition.effect) && aiDreamProtectRemoval(player, target)) return false;
   if (isSystemTavernSpellDefinitionId(definition.id)) return true;
   return player.board.some(aiLivingRewinder) && aiDreamHealthBuffer(player, aiDreamPulses(player.board));
@@ -27241,12 +27319,21 @@ function canAiPurchaseMinion(
     : quote.affordable;
 }
 
+// No hidden spell outcomes: prefer a lower-investment friendly body over
+// risking a developed engine. Shop targets remain legal for the player.
+function aiTumultuousTarget(player:PlayerState):BoardMinionInstance|undefined{
+  return player.board.filter(c=>c.health>0&&c.attack+c.health<=40&&
+    !c.golden&&!c.attachments.length&&!aiLivingRewinder(c))
+    .sort((a,b)=>(a.attack+a.health)-(b.attack+b.health)||a.instanceId.localeCompare(b.instanceId))[0];
+}
+
 function canAiPurchaseTavernSpell(
   state: GameState,
   player: PlayerState,
   spell: TavernSpellInstance,
 ): boolean {
   const definition = getTavernSpellDefinition(spell.definitionId);
+  if(definition.effect==="tumultuousGrowth"&&!aiTumultuousTarget(player))return false;
   if (aiDreamPulses(player.board) && (!aiDreamSpellSafe(player, definition) ||
     (tavernSpellNeedsTarget(definition) && !tavernSpellLegalTargets(player, definition).some(t => aiDreamSpellSafe(player, definition, t)))))
     return false;
@@ -27381,6 +27468,8 @@ function baseTavernSpellAiScore(
       return 4;
     case "carefulMutation":
       return targetCount > 0 ? 8 : 0;
+    case "tumultuousGrowth":
+      return aiTumultuousTarget(player)&&!aiDreamPulses(player.board)?6:0;
     case "forestBounty": {
       const b=addSquirkyStatBonus(recruitTavernSpellBuffBonus(player),spell.squirkyStatBonus??0);
       return boardSize>0?Math.max((12+b.attack+b.health)*friendlyTargetSpellCastMultiplier(player.board),boardSize*(2+(b.attack+b.health)/2)):0;
@@ -46333,6 +46422,12 @@ export function advanceHeadlessGameWithWinnersBreadDiagnostics(state:GameState,o
   finally{aiWinnersBreadObservers.delete(next);}
 }
 
+export function advanceHeadlessGameWithTumultuousDiagnostics(state:GameState,observe:(r:AiTumultuousReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");
+  const next=cloneState(state);aiTumultuousObservers.set(next,observe);
+  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");return next;}
+  finally{aiTumultuousObservers.delete(next);}
+}
 export function advanceHeadlessGameWithForestBountyDiagnostics(state:GameState,observe:(r:AiForestBountyReceipt)=>void):GameState{
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);aiForestBountyObservers.set(next,observe);
@@ -50083,6 +50178,17 @@ export function gameTransitionWithBonusKeywordGainDiagnostics(state:GameState,ac
   }finally{activeBonusKeywordObservation=null;}
 }
 
+export function gameTransitionWithTumultuousDiagnostics(state:GameState,action:GameAction,observe:(r:AiTumultuousReceipt)=>void):ReturnType<typeof gameTransition>{
+  if(aiTumultuousObservers.has(state))throw Error("Tumultuous observation cannot nest");
+  const rows:AiTumultuousReceipt[]=[];
+  aiTumultuousObservers.set(state,r=>rows.push(r));
+  try{
+    const result=gameTransition(state,action);
+    aiTumultuousObservers.delete(result.state);
+    if(result.accepted)for(const row of rows)observe(row);
+    return result;
+  }finally{aiTumultuousObservers.delete(state);}
+}
 export function gameReducer(state: GameState, action: GameAction): GameState {
   return reduceGame(state, action);
 }

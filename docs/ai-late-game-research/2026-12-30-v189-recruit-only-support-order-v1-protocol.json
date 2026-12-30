@@ -1,0 +1,51 @@
+{
+  "spec": {
+    "blockStart": 103620001,
+    "blockSize": 2000,
+    "salt": "r221-v189-recruit-only-support-order-v1",
+    "candidateCount": 2000,
+    "selectCount": 24
+  },
+  "schedule": [
+    103621998,
+    103621065,
+    103620039,
+    103620449,
+    103620998,
+    103620518,
+    103620233,
+    103621872,
+    103621132,
+    103620553,
+    103620731,
+    103620501,
+    103620125,
+    103620618,
+    103621129,
+    103620051,
+    103621670,
+    103621045,
+    103621884,
+    103621566,
+    103621227,
+    103621482,
+    103620136,
+    103621037
+  ],
+  "version": "battlegrounds-36.0.3-247416-s15-mix-v189",
+  "pool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v189",
+    "poolHash": "6784e963eee24258c5476f3e8c5528ae2fdc458802175d49d14d1099717689d8",
+    "initialHealth": 40
+  },
+  "gate": {
+    "minGames": 12,
+    "all7Profiles": true,
+    "criterion": "first strict legal local non-taunt adjacent recruit-only source died before any attack, actual delayed ordinary attacker attacked earlier"
+  },
+  "scriptSha": "a6ecf0b7d0d65694317b0ce446da603ef79c6aa6a519a04d788ee6f6be1b3017",
+  "engineSha": "eea39db6ed9cb98b1e0ef5c1d057d6a23c05759ac04d6d694887a882c22de047",
+  "maxPhases": 80
+}

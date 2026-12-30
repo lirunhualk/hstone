@@ -1,0 +1,7 @@
+# R221 recruit-only support ordering (v189, observation only)
+
+A newly frozen adjacent-pair rule considered moving a right-hand recruit-only support in front of an ordinary body, never the first slot, never taunt positions, excluding attachment or learned/deathrattle mechanics, positional dependencies, prior visible cleave, lower health/shield protection and other native combat mechanics. The observational loss needs the actual source to die without attacking while the displaced left body attacks before its death. To advance to a policy experiment, first qualifying strict losses must occur in at least 12 independent games and all seven formal profiles. This is not a win-rate test.
+
+24/24 complete games, 912 native phases, 1,112 eligible battle seats; every transition matches the frozen parent 14005716 exactly, and physical initial board and actual attacks/deaths are checked. 30 broad pairs, all BGS_004 (愤怒编织者), in four profiles; 21 have a positional dependency and only one broad pair actually lost an attack opportunity. Zero strict legal pairs or strict losses. The gate fails; no policy arm, OOS, strength claim, or formal AI v6 change. The entire 103620001–103622000 block was consumed and must not be replayed. This is limited exposure, not proof that support ordering is optimal.
+
+The frozen protocol and compressed native receipt archive permit offline arithmetic verification without consuming seeds. The diagnostic script pins the original v189 source/version/hash.

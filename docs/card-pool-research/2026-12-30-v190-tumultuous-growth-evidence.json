@@ -1,0 +1,48 @@
+{
+  "build": 260747,
+  "officialSeason": "https://hearthstone.blizzard.com/en-us/news/24316976/an-early-look-at-patch-372-battlegrounds-season-15-2v2-tavern-brawl-and-more",
+  "officialSeasonZh": "https://hs.blizzard.cn/news/24316976/index.html",
+  "officialHotfix": "https://us.forums.blizzard.com/en/hearthstone/t/3721-hotfix-patch/168963",
+  "hotfixText": "Tumultuous Growth can no longer be cast by effects that cast random Tavern spells.",
+  "hotfixEffective": "2026-12-07",
+  "fixedXmlSha256": "623229b8f621ad073089fd011dcfbc505f709e812798c91e95482bacb62c6d07",
+  "fixedXmlScriptData": [
+    2
+  ],
+  "snapshot": {
+    "en": {
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "card": {
+        "cardClass": "NEUTRAL",
+        "cost": 2,
+        "dbfId": 136070,
+        "id": "BG37_901",
+        "isBattlegroundsPoolSpell": true,
+        "name": "Tumultuous Growth",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "targetingArrowText": "Cast {0} random Tavern spells on this.",
+        "techLevel": 4,
+        "text": "Choose a minion. Cast 2 random Tavern spells <i>(targeting it if possible).</i>",
+        "type": "BATTLEGROUND_SPELL"
+      }
+    },
+    "zh": {
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "card": {
+        "cardClass": "NEUTRAL",
+        "cost": 2,
+        "dbfId": 136070,
+        "id": "BG37_901",
+        "isBattlegroundsPoolSpell": true,
+        "name": "剧烈生长",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "targetingArrowText": "对该随从施放{0}个酒馆法术。",
+        "techLevel": 4,
+        "text": "选择一个随从。随机施放2个酒馆法术<i>（尽可能以其为目标）。</i>",
+        "type": "BATTLEGROUND_SPELL"
+      }
+    }
+  }
+}

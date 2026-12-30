@@ -1785,6 +1785,7 @@ export type TavernSpellEffect =
   | "carefulMutation"
   | "timeManagement"
   | "forestBounty"
+  | "tumultuousGrowth"
   | "stackedAvalanche"
   | "bloodGemBarrage"
   | "cloneHorn"

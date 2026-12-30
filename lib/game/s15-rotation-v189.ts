@@ -1,3 +1,4 @@
+import {hasV190Rules} from "./s15-rotation-v190.ts";
 import type {TavernSpellDefinition} from "./types.ts";
 export const S15_V189_ROSTER_VERSION="battlegrounds-36.0.3-247416-s15-mix-v189";
 export const S15_FOREST_BOUNTY_ID="tavern-spell-forest-bounty-v189";
@@ -6,7 +7,7 @@ export const S15_FOREST_BOUNTY:Readonly<TavernSpellDefinition>=Object.freeze({
   description:"抉择：使一个随从获得+6/+6，触发两次；或者使你的随从获得+2/+2。",
   effect:"forestBounty",target:"none",effectSupport:"complete",
 });
-export function hasV189Rules(version:unknown):boolean{return version===S15_V189_ROSTER_VERSION;}
+export function hasV189Rules(version:unknown):boolean{return version===S15_V189_ROSTER_VERSION||hasV190Rules(version);}
 export const FOREST_BOUNTY_ALL="forestBountyAll";
 export const FOREST_BOUNTY_TARGET_PREFIX="forestBountyTarget:";
 export function forestBountyTargetOption(id:string):`forestBountyTarget:${string}`{return `forestBountyTarget:${id}`;}

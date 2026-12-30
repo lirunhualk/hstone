@@ -1,0 +1,131 @@
+{
+  "spec": {
+    "blockStart": 103630001,
+    "blockSize": 2000,
+    "salt": "r221-v190-tumultuous-growth-v1",
+    "candidateCount": 2000,
+    "selectCount": 24
+  },
+  "schedule": [
+    {
+      "seed": 103630749,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631827,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631313,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631391,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103630915,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631307,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631668,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103630221,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103630951,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631126,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103630126,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103630982,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103630736,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103630189,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631756,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631598,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631286,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103630356,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103630998,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631054,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v190"
+    },
+    {
+      "seed": 103631034,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v189"
+    },
+    {
+      "seed": 103631587,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v189"
+    },
+    {
+      "seed": 103631352,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v189"
+    },
+    {
+      "seed": 103630574,
+      "version": "battlegrounds-36.0.3-247416-s15-mix-v189"
+    }
+  ],
+  "playedGames": 0,
+  "maxPhases": 80,
+  "oldPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v189",
+    "poolHash": "6784e963eee24258c5476f3e8c5528ae2fdc458802175d49d14d1099717689d8",
+    "initialHealth": 40
+  },
+  "newPool": {
+    "mode": "frostlamp",
+    "season": "frostlamp-v2",
+    "rosterVersion": "battlegrounds-36.0.3-247416-s15-mix-v190",
+    "poolHash": "c1a537071446f21b8c8780b3b2954d821f36702518aac06f766bb1cfba0c9693",
+    "initialHealth": 40
+  },
+  "sources": {
+    "./smoke-s15-v190-tumultuous-growth.ts": "81b3f5fdd59d2b57d0a4dc3447ba9a07969e9690520869dcdc031a9b801a6261",
+    "../lib/game/engine.ts": "4b00f2ba20e0178d35c837ce1f8bc29438d9ff3350c5518472b75ea3ab97e49d",
+    "../lib/game/s15-rotation-v190.ts": "1feec0fc9435f02ac076f3b7c038d4b53e0e1cb9c67946b978f8b45b5a88093e",
+    "../lib/game/s15-rotation-v189.ts": "01aebca2632f8f115500d38c367fa4cb515a75fd245a5c5ebd716fc11055c951",
+    "../lib/game/tavern-spells.ts": "914893157b2af08730e513a21938035128ea316f6f93b4f1e7284c75bcd5d87d",
+    "../lib/game/save.ts": "1962213937750c9acaecf7850afb9b459248ac63415db73a5c72d1bd0998575c"
+  }
+}
