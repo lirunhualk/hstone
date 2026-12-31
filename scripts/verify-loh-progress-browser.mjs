@@ -68,8 +68,10 @@ try{
     await press(close);await page.locator('.info-panel[data-open="false"]').waitFor();await page.waitForFunction(()=>{const p=document.querySelector('.info-panel[data-open="false"]');return p&&getComputedStyle(p).pointerEvents==="none"&&getComputedStyle(p).opacity==="0";},null,{timeout:10000});
     console.log("R257_MOBILE_BATTLE_DRAWER "+JSON.stringify({version:f.v,round:battle.round,actualCloseTap:true,...open,closed:true}));
    }
-   const skip=page.getByTestId("skip-battle-animation");if(await skip.isVisible())await press(skip);
-   const next=gameReducer(battle,{type:"CONTINUE"});await press(page.getByTestId("continue-after-combat"));await exact(next);
+   // Let the real playback finish; its optional skip button can unmount between visibility and pointer action.
+   const result=page.getByTestId("continue-after-combat");await result.waitFor({timeout:45000});await result.scrollIntoViewIfNeeded();
+   await page.waitForFunction(()=>{const e=document.querySelector('[data-testid="continue-after-combat"]');if(!e)return false;const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.width>0&&r.height>0&&!!hit&&e.contains(hit);},null,{timeout:15000});
+   const next=gameReducer(battle,{type:"CONTINUE"});await press(result);await exact(next);
    return {next,own,opp};
   }
   let native=f.model;await page.locator('[data-testid="game-shell"][data-loaded="true"]').waitFor({timeout:30000});await exact(native);await progress(native,"initial",true);
