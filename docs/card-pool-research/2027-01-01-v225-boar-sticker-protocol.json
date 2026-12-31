@@ -1,0 +1,27 @@
+{
+  "baseCommit": "31fdb2890bd3fd1b21fd9f07148b79c775af42f7",
+  "baseTree": "461aba4b51a46371e02ef47109038f3096ade355",
+  "seedEnvelope": [
+    104170001,
+    104172000
+  ],
+  "manifestSha256": "f8e20f2064e1e6d62b441ddffb0fd05b9d5024da30081fdda76feefa5b809d08",
+  "evidenceSha256": "73f0aec3a648093c36e87de11fa2b11e3829289101879512efefc46e5babd99e",
+  "sources": {
+    "lib/game/s15-rotation-v224.ts": "b874e684dbcd6aad7fa7d242c6d6b6152771d138029ff32a1971d898bdd3e4a9",
+    "lib/game/s15-rotation-v225.ts": "2d7ae4d40fedd4a43d63c9d30fb76b5b594b5addcb57e61a0d550f84b695c61f",
+    "lib/game/content.ts": "c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76",
+    "lib/game/engine.ts": "c9f1c479694a8116bb4a95d810e25d0e79d52f5b02b5c60c2a94279a905b54a3",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f",
+    "scripts/smoke-s15-v225-boar-sticker.ts": "a58388468cabb8bb96d71ba5a1a7741ec12151a384f9d3a8cd2927e5299ab93d",
+    "tests/boar-sticker-prices-v225.test.ts": "104e37c0458151181f56178bf469744ee3ae00bee29c5407b1e7d4ddbe29e30d",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "8ab5ca03d5aa54a955fa781da969f11cbbfc4d8c902c03af982e52e30359714f"
+  },
+  "gates": [
+    "Frozen unconditional independent 20 new +4 exact old parent; per-phase parity/save; no replay or AI promotion",
+    "Actual core grant requests 3/5, actual hand capacity and IDs, exact permanent +2/+1 or +3/+3; actual successful direct hand Blood Gem pulse provenance and native accounting separately; no duplicate overlap total",
+    "All four native controls pass; failed assumption about Souvenir copy replay was corrected using actual frozen parent old five/4+4 base. Genuine two tier purchases stack, normal actual free Mystery Cube, old saves and full/partial hand permanent buff unchanged."
+  ]
+}

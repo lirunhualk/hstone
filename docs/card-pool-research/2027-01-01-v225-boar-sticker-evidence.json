@@ -1,0 +1,109 @@
+{
+  "scope": "Current active Quilboar Great Boar Sticker Lesser and Greater, 1→0 and 2→0 Gold, fixed bilingual unchanged three/five Blood Gems and +2/+1 or +3/+3. Specific patch not located. Existing one-shot grant, copy boundary and permanent gem buffs preserved.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_988",
+          "dbfId": 112013,
+          "name": "Great Boar Sticker",
+          "cost": 1,
+          "text": "[x]Get 3 <b>Blood Gems</b>.\nYour <b>Blood Gems</b> give\nan extra +2/+1.",
+          "mechanics": [
+            "AURA"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_988t",
+          "dbfId": 115225,
+          "name": "Great Boar Sticker",
+          "cost": 2,
+          "text": "[x]Get 5 <b>Blood Gems</b>.\nYour <b>Blood Gems</b> give\nan extra +3/+3.",
+          "mechanics": [
+            "AURA"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_988",
+          "dbfId": 112013,
+          "name": "野猪之神标签",
+          "cost": 1,
+          "text": "获取3张<b>鲜血宝石</b>。你的<b>鲜血宝石</b>使随从额外获得+2/+1。",
+          "mechanics": [
+            "AURA"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_988t",
+          "dbfId": 115225,
+          "name": "野猪之神标签",
+          "cost": 2,
+          "text": "获取5张<b>鲜血宝石</b>。你的<b>鲜血宝石</b>使随从额外获得+3/+3。",
+          "mechanics": [
+            "AURA"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_988",
+          "dbfId": 112013,
+          "name": "Great Boar Sticker",
+          "cost": 0,
+          "text": "[x]Get 3 <b>Blood Gems</b>.\nYour <b>Blood Gems</b> give\nan extra +2/+1.",
+          "mechanics": [
+            "AURA"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_988t",
+          "dbfId": 115225,
+          "name": "Great Boar Sticker",
+          "cost": 0,
+          "text": "[x]Get 5 <b>Blood Gems</b>.\nYour <b>Blood Gems</b> give\nan extra +3/+3.",
+          "mechanics": [
+            "AURA"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_988",
+          "dbfId": 112013,
+          "name": "野猪之神标签",
+          "cost": 0,
+          "text": "获取3张<b>鲜血宝石</b>。你的<b>鲜血宝石</b>使随从额外获得+2/+1。",
+          "mechanics": [
+            "AURA"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_988t",
+          "dbfId": 115225,
+          "name": "野猪之神标签",
+          "cost": 0,
+          "text": "获取5张<b>鲜血宝石</b>。你的<b>鲜血宝石</b>使随从额外获得+3/+3。",
+          "mechanics": [
+            "AURA"
+          ]
+        }
+      ]
+    }
+  ]
+}
