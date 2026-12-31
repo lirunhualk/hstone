@@ -1,0 +1,193 @@
+{
+  "scope": "Only active Lesser generated-resource prices: Explorer Telescope1→0, Sellemental Portrait5→3 in v222. Fixed old/current bilingual print and explicit BGS_115 identity. Native existing generated zero-copy stock and exact Tier4 eligibility unchanged; latest specific fee patch not independently located.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_831",
+          "dbfId": 120800,
+          "name": "Sellemental Portrait",
+          "cost": 5,
+          "techLevel": null,
+          "text": "[x]Get a Sellemental.\nAt the start of each turn,\nget another.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": null,
+          "attack": null,
+          "health": null
+        },
+        {
+          "id": "BG32_MagicItem_858",
+          "dbfId": 120139,
+          "name": "Explorer's Binoculars",
+          "cost": 1,
+          "techLevel": null,
+          "text": "Get three random\nTier 4 minions.",
+          "mechanics": null,
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": null,
+          "attack": null,
+          "health": null
+        },
+        {
+          "id": "BGS_115",
+          "dbfId": 64038,
+          "name": "Sellemental",
+          "cost": 0,
+          "techLevel": 2,
+          "text": "[x]When you sell this,\nget a 3/3 Elemental.",
+          "mechanics": null,
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": true,
+          "attack": 3,
+          "health": 3
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_831",
+          "dbfId": 120800,
+          "name": "商贩元素肖像",
+          "cost": 5,
+          "techLevel": null,
+          "text": "获取一张商贩元素。在每个回合开始时，再获取一张。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": null,
+          "attack": null,
+          "health": null
+        },
+        {
+          "id": "BG32_MagicItem_858",
+          "dbfId": 120139,
+          "name": "探险者的望远镜",
+          "cost": 1,
+          "techLevel": null,
+          "text": "随机获取三张等级4的随从牌。",
+          "mechanics": null,
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": null,
+          "attack": null,
+          "health": null
+        },
+        {
+          "id": "BGS_115",
+          "dbfId": 64038,
+          "name": "商贩元素",
+          "cost": 0,
+          "techLevel": 2,
+          "text": "当你出售\n本随从时，获取一张3/3的元素牌。",
+          "mechanics": null,
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": true,
+          "attack": 3,
+          "health": 3
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_831",
+          "dbfId": 120800,
+          "name": "Sellemental Portrait",
+          "cost": 3,
+          "techLevel": null,
+          "text": "[x]Get a Sellemental.\nAt the start of each turn,\nget another.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": null,
+          "attack": null,
+          "health": null
+        },
+        {
+          "id": "BG32_MagicItem_858",
+          "dbfId": 120139,
+          "name": "Explorer's Binoculars",
+          "cost": 0,
+          "techLevel": null,
+          "text": "Get three random\nTier 4 minions.",
+          "mechanics": null,
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": null,
+          "attack": null,
+          "health": null
+        },
+        {
+          "id": "BGS_115",
+          "dbfId": 64038,
+          "name": "Sellemental",
+          "cost": 0,
+          "techLevel": 2,
+          "text": "[x]When you sell this,\nget a 3/3 Elemental.",
+          "mechanics": null,
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": true,
+          "attack": 3,
+          "health": 3
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_831",
+          "dbfId": 120800,
+          "name": "商贩元素肖像",
+          "cost": 3,
+          "techLevel": null,
+          "text": "获取一张商贩元素。在每个回合开始时，再获取一张。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": null,
+          "attack": null,
+          "health": null
+        },
+        {
+          "id": "BG32_MagicItem_858",
+          "dbfId": 120139,
+          "name": "探险者的望远镜",
+          "cost": 0,
+          "techLevel": null,
+          "text": "随机获取三张等级4的随从牌。",
+          "mechanics": null,
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": null,
+          "attack": null,
+          "health": null
+        },
+        {
+          "id": "BGS_115",
+          "dbfId": 64038,
+          "name": "商贩元素",
+          "cost": 0,
+          "techLevel": 2,
+          "text": "当你出售\n本随从时，获取一张3/3的元素牌。",
+          "mechanics": null,
+          "battlegroundsTrinketType": null,
+          "isBattlegroundsPoolMinion": true,
+          "attack": 3,
+          "health": 3
+        }
+      ]
+    }
+  ]
+}
