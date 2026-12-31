@@ -1,0 +1,126 @@
+diff --git a/lib/game/ai.ts b/lib/game/ai.ts
+index 3ff58c8..1c76e96 100644
+--- a/lib/game/ai.ts
++++ b/lib/game/ai.ts
+@@ -21,7 +21,7 @@ export const AI_POLICY_VERSION = "late-game-v6-slot-tier";
+  * previous generation stays reachable only through scoped headless overrides
+  * so mixed-lobby benchmarks can compare both under identical rules.
+  */
+-export type AiPolicyGeneration = "composition-v5" | "late-game-v6";
++export type AiPolicyGeneration = "composition-v5" | "late-game-v6" | "pendant-visible-v7";
+ 
+ export const AI_LIVE_POLICY_GENERATION: AiPolicyGeneration = "late-game-v6";
+ 
+@@ -324,7 +324,7 @@ export function withAiPolicyGenerationOverrides<T>(
+     if (!/^player-[0-7]$/.test(playerId)) {
+       throw new Error(`AI policy generation override has unknown seat ${playerId}`);
+     }
+-    if (generation !== "composition-v5" && generation !== "late-game-v6") {
++    if (generation !== "composition-v5" && generation !== "late-game-v6" && generation !== "pendant-visible-v7") {
+       throw new Error(
+         `${playerId} has unknown AI policy generation ${String(generation)}`,
+       );
+@@ -358,7 +358,7 @@ export function getAiPolicyGeneration(playerId: PlayerId): AiPolicyGeneration {
+ 
+ /** True when the seat runs the late-game slot and curve logic. */
+ export function usesLateGameAiPolicy(playerId: PlayerId): boolean {
+-  return getAiPolicyGeneration(playerId) === "late-game-v6";
++  return getAiPolicyGeneration(playerId) !== "composition-v5";
+ }
+ 
+ /**
+diff --git a/lib/game/engine.ts b/lib/game/engine.ts
+index 6267ddb..6d068ce 100644
+--- a/lib/game/engine.ts
++++ b/lib/game/engine.ts
+@@ -1,4 +1,4 @@
+-import {hasV217Rules,isRecruitEconomyTrinket,bobBleheadGold} from "./s15-rotation-v217.ts";
++import {hasV217Rules,isRecruitEconomyTrinket,bobBleheadGold,S15_REFLECTIVE_PENDANT_ID} from "./s15-rotation-v217.ts";
+ import {hasV216Rules,S15_JAR_O_GEMS_ID} from "./s15-rotation-v216.ts";
+ import {hasV215Rules,isMagneticEconomyTrinket} from "./s15-rotation-v215.ts";
+ import {hasV214Rules,isRefreshEconomyTrinket,cursedCrystalValue} from "./s15-rotation-v214.ts";
+@@ -4885,6 +4885,28 @@ export function getTrinketAiScore(
+   }
+ }
+ 
++/** Frozen R251 experimental visible-only Pendant heuristic, never live by
++ * default. Each physical board body is a uniform source of a plain copy. */
++export function aiVisiblePendantEstimate(state:GameState,player:PlayerState,raw:TrinketDefinition){
++ const definition=resolveVersionedTrinketPrice(state,raw);
++ const owned=ownedTripleMinions(player);
++ if(!hasV217Rules(state.contentVersion)||state.round!==6||definition.tier!=="lesser"||
++    definition.cardId!==S15_REFLECTIVE_PENDANT_ID||definition.cost!==5||
++    player.gold-definition.cost<3||player.board.length===0||player.hand.length>=MAX_HAND_SIZE||
++    state.deferredTriplePlayerIds.includes(player.id)||
++    owned.some(m=>getMinionDefinition(m.definitionId).tripleWildcardFor!==undefined||
++      tripleCopiesRequiredForDefinition(player,m.definitionId)!==3))return null;
++ let pair=0,triple=0;
++ for(const source of player.board){
++   if(getMinionDefinition(source.definitionId).canTriple===false)continue;
++   const count=owned.filter(m=>m.definitionId===source.definitionId&&!m.golden).length;
++   pair+=Number(count===1);triple+=Number(count===2);
++ }
++ const pPair=pair/player.board.length,pTriple=triple/player.board.length;
++ const bonus=3*(1+0.75+0.5)+pPair+3*pTriple-Math.max(0,definition.cost-4);
++ return {pPair,pTriple,bonus,remainingGold:player.gold-definition.cost,score:getTrinketAiScore(state,player,definition)+bonus};
++}
++
+ /** Standard offer scoring accepts an explicit generation so the offline
+  * comparison can evaluate the same visible options without nested overrides.
+  * Both retained live/historical generations intentionally use the old score. */
+@@ -4896,6 +4918,8 @@ function scoreStandardTrinketOffer(
+     case "composition-v5":
+     case "late-game-v6":
+       return getTrinketAiScore(state,player,definition);
++    case "pendant-visible-v7":
++      return aiVisiblePendantEstimate(state,player,definition)?.score??getTrinketAiScore(state,player,definition);
+   }
+ }
+ 
+@@ -4938,6 +4962,7 @@ type RecruitChoiceBranch={id:string;cardId:string;affordable:boolean;accepted:bo
+ export type RecruitEconomyChoiceDiagnostic={
+  seat:PlayerId;profile:string;round:number;tier:TrinketTier;source:string;healthWithArmor:number;activeTribes:readonly Tribe[];tierMatchOnly:boolean;
+  before:RecruitChoiceSnapshot;pool:{low:number;high:number;battlecry:number};
++ pendantEstimate?:ReturnType<typeof aiVisiblePendantEstimate>;
+  options:{id:string;cardId:string;cost:number;affordable:boolean;score:number;matchingMinions:number;effect:TrinketDefinition["effect"]}[];
+  chosenId:string|null;branches:RecruitChoiceBranch[];actualAccepted:boolean;actualAfter:RecruitChoiceSnapshot;liveUntouched:boolean;chosenParity:boolean;
+ };
+@@ -4959,6 +4984,8 @@ function prepareRecruitEconomyChoice(state:GameState,player:PlayerState,drawn:re
+   if(d.battlecry||d.interactiveBattlecry||d.printedMechanics?.includes("BATTLECRY"))pool.battlecry+=count;
+  }
+  const options=drawn.map(d=>({id:d.id,cardId:d.cardId,cost:d.cost,affordable:d.cost<=player.gold,score:score(d),matchingMinions:player.board.filter(m=>d.associatedTribes.some(t=>minionHasTribe(m,t))).length,effect:d.effect}));
++ const pendant=drawn.find(d=>d.cardId===S15_REFLECTIVE_PENDANT_ID);
++ const pendantEstimate=pendant?aiVisiblePendantEstimate(state,player,pendant):null;
+  const branches:RecruitChoiceBranch[]=[];let chosenJson:string|undefined;
+  // Clone every interesting option and the actual competing choice, not just
+  // successes. Unaffordable branches have an explicit nonexecution record.
+@@ -4977,7 +5004,7 @@ function prepareRecruitEconomyChoice(state:GameState,player:PlayerState,drawn:re
+  return (actualAccepted:boolean)=>{
+   const chosenParity=JSON.stringify(state)===(choice?chosenJson:beforeJson);
+   if(!chosenParity)throw Error("real baseline choice differs from exact isolated clone");
+-  observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier,source,healthWithArmor,activeTribes,tierMatchOnly,before,pool,options,chosenId:choice?.id??null,branches,actualAccepted,actualAfter:recruitChoiceSnapshot(state,player),liveUntouched,chosenParity});
++  observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier,source,healthWithArmor,activeTribes,tierMatchOnly,before,pool,pendantEstimate,options,chosenId:choice?.id??null,branches,actualAccepted,actualAfter:recruitChoiceSnapshot(state,player),liveUntouched,chosenParity});
+  };
+ }
+ 
+@@ -49225,9 +49252,12 @@ export function advanceHeadlessGameWithPolicyComparison(
+   candidateSeats: ReadonlySet<PlayerId>,
+   baseline: AiPolicyGeneration,
+   onCompared: (playerId: PlayerId, diverged: boolean, source?: "recruit" | "trinket") => void,
++  recruitChoices?:(row:RecruitEconomyChoiceDiagnostic)=>void,
+ ): GameState {
+   assertHeadlessInvariant(state, "input");
+   const next = cloneState(state);
++  if(recruitChoices)recruitChoiceObservers.set(next,recruitChoices);
++  try {
+   if (next.phase === "recruit") {
+     endTurn(next, (current, player) => {
+       const compare = current.round >= 4 && candidateSeats.has(player.id);
+@@ -49261,6 +49291,7 @@ export function advanceHeadlessGameWithPolicyComparison(
+   }
+   assertHeadlessInvariant(next, "output");
+   return next;
++  }finally{if(recruitChoices)recruitChoiceObservers.delete(next);}
+ }
+ 
+ /** Private-to-the-harness continuation, never part of a model observation. */

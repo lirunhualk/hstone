@@ -1,0 +1,60 @@
+{
+  "method": "exact hosted CI 4 original gzip members, no recompression",
+  "run": 52913402173,
+  "ciCommit": "e3ca1e005b13b5c878e7c72f1e37a9e3d1ee6754",
+  "candidateCommit": "a15d11571c997af1720859b61f2f7e462aca2707",
+  "candidateTree": "eb0713fe25efab787513ee5d74c38326f757b031",
+  "rawSha256": "a304ea4763bd12cc3598711983067427a4daa254080e4c1e680d25a1ec9393e4",
+  "gzipSha256": "062eaeceaa27f3410b27404b52aeca4f5a410fdc07be8ac547fc3e00685ab51a",
+  "members": [
+    {
+      "shard": 0,
+      "job": 163816007793,
+      "offset": 0,
+      "bytes": 46027,
+      "gzipSha256": "866c9c9459f731fdef73bb8a33005c03d97bbf955bf0e8c6ad8fa81a9ffe9464",
+      "rawBytes": 626085,
+      "rawSha256": "a3b61fd3e7a8e6791a2898165db1da1614ca5f80ad51f89b6421fe68c9c66fed",
+      "rows": 25
+    },
+    {
+      "shard": 1,
+      "job": 163816007841,
+      "offset": 46027,
+      "bytes": 46301,
+      "gzipSha256": "c1155263edf7911d9183fbac87cc4c92bc0da665e01eb307c1150ba6c798b9fd",
+      "rawBytes": 621605,
+      "rawSha256": "1c78353d8b893afb80fe07bbd5bc0331d60455fb637ef6b260f0312eab34edc0",
+      "rows": 25
+    },
+    {
+      "shard": 2,
+      "job": 163816007932,
+      "offset": 92328,
+      "bytes": 44851,
+      "gzipSha256": "3110f6453f5e106cf243cc3a7f7ad298b77d4bc0074c7f72ff295c72b353efb4",
+      "rawBytes": 618803,
+      "rawSha256": "232e7beb817b41cab8a41d1bace300d5bda29a1c1a8b4791d5dee4996fc00ef7",
+      "rows": 25
+    },
+    {
+      "shard": 3,
+      "job": 163816007458,
+      "offset": 137179,
+      "bytes": 53636,
+      "gzipSha256": "c266559fae20ec9a0977689159ecab4f0b70f3a09400887424722a2e7b5b19b3",
+      "rawBytes": 660714,
+      "rawSha256": "abe75cd6f6099aea4a06487b2a7763165f8f5a09d1aa2c3155c5090bf1c52975",
+      "rows": 25
+    }
+  ],
+  "files": {
+    "docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-candidate.patch.txt": "65867fbce5bdcdee6fc2ac8a967f6dfcadc3d76610c54948faa6e1c81f7e295c",
+    "docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-frozen-runner.ts.txt": "bc4842495b46e28e67f8610eec14dd871347907bdaffca069b0de95062ceb6a3",
+    "docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-frozen-controls.ts.txt": "95edf86e639a2351e8ace59ae45fded61917aecec3e22a4cb08c59a1cc2bcd91",
+    "docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-dev-report.json": "0998ce7f3ff5519222b50052d8cb661c017e9dfea1919068fb14df353103ee62",
+    "docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-protocol.json": "7f5f0235065a61a2145de4d0cdb0910dc9df1d6dd2a2e65fe78e8c2c437db51f",
+    "docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-dev-seeds.json": "265a5a83703d958abb3415fd5da52f5ca031c4c8a029b3d10274db52f30c8bd3",
+    "docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-oos-seeds.json": "0a44eefb5e3ee49395fe7937b9aee2179680f2724867c09789d25762707dc2ed"
+  }
+}
