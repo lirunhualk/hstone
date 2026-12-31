@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: f4ccc522fe3252ceab322adf2376868a08ff34a0
+          ref: 9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f
           fetch-depth: 7
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -21,15 +21,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, no changes to native engine, AI, save or content
         run: |
-          test "$(git rev-parse HEAD)" = "f4ccc522fe3252ceab322adf2376868a08ff34a0"
-          test "$(git rev-parse HEAD^{tree})" = "e6f60517ca9704a23cc5aa43b31df3dd5ec81413"
+          test "$(git rev-parse HEAD)" = "9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f"
+          test "$(git rev-parse HEAD^{tree})" = "5edf2bd898277f02240c8708646c731007e03435"
           test "$(git rev-parse HEAD^)" = "e7c239df4fefc986893c57bc78ae9c8e71cbd8dc"
           git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"2dead989ef87c563b4e7bdc5f798d394a2d1e9b2a642abef6b38882777a5460c","lib/game/hero-powers.ts":"7d2c17424118c6b684f2a7598e567d7e78eb68a24659d7c2f93b6f94783e1a84","package.json":"eb87f730c20374c8c980fa4fdbfa914b28f85ef3f837dded232b261aea7720e6","docs/card-pool-research/2026-12-31-aranna-progress-display.md":"8f0603626e5efbf85c821a3b43f2dce2601646c5321844cc0f6293438105fbd8","scripts/verify-aranna-presentation-scope.mjs":"7730112ae13fede8acecaa6b0eb38051a035b31b4305c32c6cc341a3bda79c63","scripts/verify-aranna-progress-browser.mjs":"6425279cb1c697adbfaeb7da965b828ed9d5e15aa6c5c95e40045bf6b244d57d","tests/aranna-attack-progress.test.ts":"18de69f3201a75dc679caba204994799cdd5b92d51ed0aa51a9e0324d016c41e"}''')
+          expected=json.loads(r'''{"app/GameClient.tsx":"2dead989ef87c563b4e7bdc5f798d394a2d1e9b2a642abef6b38882777a5460c","lib/game/hero-powers.ts":"7d2c17424118c6b684f2a7598e567d7e78eb68a24659d7c2f93b6f94783e1a84","package.json":"eb87f730c20374c8c980fa4fdbfa914b28f85ef3f837dded232b261aea7720e6","docs/card-pool-research/2026-12-31-aranna-progress-display.md":"8f0603626e5efbf85c821a3b43f2dce2601646c5321844cc0f6293438105fbd8","scripts/verify-aranna-presentation-scope.mjs":"7730112ae13fede8acecaa6b0eb38051a035b31b4305c32c6cc341a3bda79c63","scripts/verify-aranna-progress-browser.mjs":"32f9c6eff01023a5f3df88f76189142bf1118dc91237d3c373420cd1d7f50457","tests/aranna-attack-progress.test.ts":"18de69f3201a75dc679caba204994799cdd5b92d51ed0aa51a9e0324d016c41e"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -107,7 +107,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: f4ccc522fe3252ceab322adf2376868a08ff34a0
+          ref: 9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f
           fetch-depth: 7
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -115,15 +115,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, no changes to native engine, AI, save or content
         run: |
-          test "$(git rev-parse HEAD)" = "f4ccc522fe3252ceab322adf2376868a08ff34a0"
-          test "$(git rev-parse HEAD^{tree})" = "e6f60517ca9704a23cc5aa43b31df3dd5ec81413"
+          test "$(git rev-parse HEAD)" = "9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f"
+          test "$(git rev-parse HEAD^{tree})" = "5edf2bd898277f02240c8708646c731007e03435"
           test "$(git rev-parse HEAD^)" = "e7c239df4fefc986893c57bc78ae9c8e71cbd8dc"
           git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"2dead989ef87c563b4e7bdc5f798d394a2d1e9b2a642abef6b38882777a5460c","lib/game/hero-powers.ts":"7d2c17424118c6b684f2a7598e567d7e78eb68a24659d7c2f93b6f94783e1a84","package.json":"eb87f730c20374c8c980fa4fdbfa914b28f85ef3f837dded232b261aea7720e6","docs/card-pool-research/2026-12-31-aranna-progress-display.md":"8f0603626e5efbf85c821a3b43f2dce2601646c5321844cc0f6293438105fbd8","scripts/verify-aranna-presentation-scope.mjs":"7730112ae13fede8acecaa6b0eb38051a035b31b4305c32c6cc341a3bda79c63","scripts/verify-aranna-progress-browser.mjs":"6425279cb1c697adbfaeb7da965b828ed9d5e15aa6c5c95e40045bf6b244d57d","tests/aranna-attack-progress.test.ts":"18de69f3201a75dc679caba204994799cdd5b92d51ed0aa51a9e0324d016c41e"}''')
+          expected=json.loads(r'''{"app/GameClient.tsx":"2dead989ef87c563b4e7bdc5f798d394a2d1e9b2a642abef6b38882777a5460c","lib/game/hero-powers.ts":"7d2c17424118c6b684f2a7598e567d7e78eb68a24659d7c2f93b6f94783e1a84","package.json":"eb87f730c20374c8c980fa4fdbfa914b28f85ef3f837dded232b261aea7720e6","docs/card-pool-research/2026-12-31-aranna-progress-display.md":"8f0603626e5efbf85c821a3b43f2dce2601646c5321844cc0f6293438105fbd8","scripts/verify-aranna-presentation-scope.mjs":"7730112ae13fede8acecaa6b0eb38051a035b31b4305c32c6cc341a3bda79c63","scripts/verify-aranna-progress-browser.mjs":"32f9c6eff01023a5f3df88f76189142bf1118dc91237d3c373420cd1d7f50457","tests/aranna-attack-progress.test.ts":"18de69f3201a75dc679caba204994799cdd5b92d51ed0aa51a9e0324d016c41e"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)

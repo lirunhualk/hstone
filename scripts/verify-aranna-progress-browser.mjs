@@ -59,6 +59,15 @@ try{
    await closeDetails();const battle=gameReducer(native,{type:"END_TURN"});assert.equal(count(battle),postCount);assert.ok(battle.lastBattle);
    const own=battle.lastBattle.events.filter(e=>e.type==="attack"&&e.actorPlayerId==="player-0").length,opp=battle.lastBattle.events.filter(e=>e.type==="attack"&&e.actorPlayerId!=="player-0").length;
    assert.equal(count(battle),Math.max(0,count(native)-own));await press(page.getByTestId("end-turn"));await exact(battle);await progress(battle,tag+"-combat",false);
+   if(touch){
+    const panel=page.locator('.info-panel[data-open="true"]'),close=panel.getByRole("button",{name:"关闭详情面板"});
+    await panel.waitFor({timeout:15000});await close.waitFor({timeout:15000});await close.scrollIntoViewIfNeeded();
+    await page.waitForFunction(()=>{const e=document.querySelector('.info-panel[data-open="true"] .mobile-info-close');if(!e)return false;const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),style=getComputedStyle(e.closest(".info-panel"));return style.opacity==="1"&&style.pointerEvents==="auto"&&!!hit&&e.contains(hit);},null,{timeout:10000});
+    const open=await close.evaluate(e=>{const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2),p=e.closest(".info-panel"),style=getComputedStyle(p);return {open:p.dataset.open,opacity:style.opacity,pointerEvents:style.pointerEvents,actualHit:!!hit&&e.contains(hit)};});
+    assert.deepEqual(open,{open:"true",opacity:"1",pointerEvents:"auto",actualHit:true});
+    await press(close);await page.locator('.info-panel[data-open="false"]').waitFor();await page.waitForFunction(()=>{const p=document.querySelector('.info-panel[data-open="false"]');return p&&getComputedStyle(p).pointerEvents==="none"&&getComputedStyle(p).opacity==="0";},null,{timeout:10000});
+    console.log("R256_MOBILE_BATTLE_DRAWER "+JSON.stringify({version:f.v,round:battle.round,actualCloseTap:true,...open,closed:true}));
+   }
    const skip=page.getByTestId("skip-battle-animation");if(await skip.isVisible())await press(skip);
    const next=gameReducer(battle,{type:"CONTINUE"});await press(page.getByTestId("continue-after-combat"));await exact(next);
    return {next,own,opp};
