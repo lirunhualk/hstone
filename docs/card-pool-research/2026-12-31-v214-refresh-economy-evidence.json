@@ -1,0 +1,169 @@
+{
+  "247416-enUS": {
+    "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+    "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+    "cards": [
+      {
+        "id": "BG30_MagicItem_423",
+        "dbfId": 111999,
+        "name": "Innkeeper's Stein",
+        "cost": 2,
+        "text": "[x]The Tavern offers an extra\nminion of a higher Tier\nwhenever it is <b>Refreshed</b>.",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "LESSER_TRINKET",
+        "battlegroundsAssociatedRaces": null
+      },
+      {
+        "id": "BG30_MagicItem_879t",
+        "dbfId": 115236,
+        "name": "Dalaran Cheese Wheel",
+        "cost": 1,
+        "text": "Minions in the Tavern have +2/+2. Improves every 4 times you <b>Refresh</b>. <i>(4 left!)</i>",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "DEMON"
+        ]
+      },
+      {
+        "id": "BG35_MagicItem_150",
+        "dbfId": 131276,
+        "name": "Cursed Crystal",
+        "cost": 2,
+        "text": "[x]After the Tavern is\n<b>Refreshed</b>, give its\nminions +3/+3 this turn.",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "LESSER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "DEMON"
+        ]
+      }
+    ]
+  },
+  "247416-zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+    "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+    "cards": [
+      {
+        "id": "BG30_MagicItem_423",
+        "dbfId": 111999,
+        "name": "旅店老板的酒杯",
+        "cost": 2,
+        "text": "每当酒馆<b>刷新</b>时，会额外提供一个更高等级的随从。",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "LESSER_TRINKET",
+        "battlegroundsAssociatedRaces": null
+      },
+      {
+        "id": "BG30_MagicItem_879t",
+        "dbfId": 115236,
+        "name": "达拉然奶酪轮",
+        "cost": 1,
+        "text": "酒馆中的随从拥有+2/+2。你每<b>刷新</b>4次后提升。<i>（还剩4次！）</i>",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "DEMON"
+        ]
+      },
+      {
+        "id": "BG35_MagicItem_150",
+        "dbfId": 131276,
+        "name": "被诅咒的水晶",
+        "cost": 2,
+        "text": "在酒馆<b>刷新</b>后，在本回合中使酒馆中的随从获得+3/+3。",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "LESSER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "DEMON"
+        ]
+      }
+    ]
+  },
+  "260747-enUS": {
+    "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "id": "BG30_MagicItem_423",
+        "dbfId": 111999,
+        "name": "Innkeeper's Stein",
+        "cost": 0,
+        "text": "[x]The Tavern offers an extra\nminion of a higher Tier\nwhenever it is <b>Refreshed</b>.",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "LESSER_TRINKET",
+        "battlegroundsAssociatedRaces": null
+      },
+      {
+        "id": "BG30_MagicItem_879t",
+        "dbfId": 115236,
+        "name": "Dalaran Cheese Wheel",
+        "cost": 0,
+        "text": "Minions in the Tavern have +2/+2. Improves every 4 times you <b>Refresh</b>. <i>(4 left!)</i>",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "DEMON"
+        ]
+      },
+      {
+        "id": "BG35_MagicItem_150",
+        "dbfId": 131276,
+        "name": "Cursed Crystal",
+        "cost": 0,
+        "text": "[x]After the Tavern is\n<b>Refreshed</b>, give its\nminions +2/+2 this turn.",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "LESSER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "DEMON"
+        ]
+      }
+    ]
+  },
+  "260747-zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "id": "BG30_MagicItem_423",
+        "dbfId": 111999,
+        "name": "旅店老板的酒杯",
+        "cost": 0,
+        "text": "每当酒馆<b>刷新</b>时，会额外提供一个更高等级的随从。",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "LESSER_TRINKET",
+        "battlegroundsAssociatedRaces": null
+      },
+      {
+        "id": "BG30_MagicItem_879t",
+        "dbfId": 115236,
+        "name": "达拉然奶酪轮",
+        "cost": 0,
+        "text": "酒馆中的随从拥有+2/+2。你每<b>刷新</b>4次后提升。<i>（还剩4次！）</i>",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "GREATER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "DEMON"
+        ]
+      },
+      {
+        "id": "BG35_MagicItem_150",
+        "dbfId": 131276,
+        "name": "被诅咒的水晶",
+        "cost": 0,
+        "text": "在酒馆<b>刷新</b>后，在本回合中使酒馆中的随从获得+2/+2。",
+        "type": "BATTLEGROUND_TRINKET",
+        "spellSchool": "LESSER_TRINKET",
+        "battlegroundsAssociatedRaces": [
+          "DEMON"
+        ]
+      }
+    ]
+  },
+  "patches": [
+    "https://news.blizzard.com/en-us/article/24293284/36-2-2-patch-notes",
+    "https://news.blizzard.com/en-us/article/24303864/36-6-3-patch-notes",
+    "https://news.blizzard.com/en-us/article/24296231/36-4-2-patch-notes",
+    "https://news.blizzard.com/en-us/article/24307311/37-0-2-patch-notes"
+  ],
+  "scope": "Three fixed current prices zero; Crystal temporary +2/+2 per actual refresh confirmed official 37.0.2 (intermediate cost 2, current fixed source 0). Existing maximum-tier Stein cap, manual-only Cheese wheel, acquisition/copy behavior preserved; no assumed current official top-tier edge."
+}
