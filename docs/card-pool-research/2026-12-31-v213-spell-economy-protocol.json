@@ -1,0 +1,23 @@
+{
+  "scope": "Frozen 20 new and 4 old, initial Naga and Elemental, true offers/fees, unchanged cast effects and threshold, strict parent/observer parity; no promotion.",
+  "manifestSha256": "d4c9d04a8e43e89a244b4e22dd1893aa8a3cd17db29700c72e648ff215d910d6",
+  "baselineCommit": "cb8edcda1450fbe264f0dfb60911b24b1a1950ed",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "d7018428d851eb2a798e94b2aceb4cfccf66f01efb4282f9419cef29e3a74535",
+    "lib/game/engine.ts": "e2c3a080425dd550f44f11fecc08a62cac3bfe44841440fe9e84fb73a1bbf369",
+    "lib/game/lobby-systems.ts": "b67956205600bf35b9e70ec447287440e712dda4bd88bce8200b63f88f8abf77",
+    "lib/game/s15-rotation-v212.ts": "c4f75c130a38f60b5696cec016f23737cbcfca5ab6567ce2d28ee4ae7880f92d",
+    "lib/game/s15-rotation-v213.ts": "afd742aa2797f041e5045a4150bdd0281c8a08d10775825019d24550472009ab",
+    "tests/trinket-audit-group2.test.ts": "b51b168c223a9da0f190711d79a43076b6867cf92e6435213a9a54adf1ee621f",
+    "scripts/smoke-s15-v213-spell-economy.ts": "ffe57454e936051ae7e231bea62250d587a0992dab5a262312fd25e5fb1f7cf9"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "226b6e4330619e72c356cc9d49dd12be232b41b3e54e21334cd9c539ef7c58cc",
+    "lib/game/engine.ts": "095177a1404a9e83c45264faa1613057e05946f2087fb93305cce8eeb77fead6",
+    "lib/game/lobby-systems.ts": "dd8dbfc4b493d88e14b56b91d90b61751965a2f2939b625f9440c68751e8cce5",
+    "lib/game/s15-rotation-v212.ts": "e708ea7b9966d9d354b563ca72b52fbc16625bb391435d7c281cb402666bf800",
+    "tests/trinket-audit-group2.test.ts": "aef05a437f8674902fd913fb5de9fe2125a5e086997b85a7be450e1da10a984d",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "3229c8a884a8638b6b3df9396c1f7d1577a4b91fed5ce1289d72af0f3e58ac5f"
+  }
+}

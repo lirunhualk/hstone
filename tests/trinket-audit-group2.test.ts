@@ -735,3 +735,78 @@ test("v211 ghost actual combat spell does not charge either persistent trinket o
  const before=structuredClone(g),rows:SpellThresholdReceipt[]=[],n=advanceHeadlessGameWithSpellThresholdDiagnostics(s,r=>rows.push(r));assert.deepEqual(n,advanceHeadlessGame(s));assert.equal(n.phase,"combat");
  const ghost=rows.filter(r=>r.kind==="ghost"&&r.seat===g.id);assert.equal(ghost.length,2);assert.equal(rows.filter(r=>r.kind!=="ghost"&&r.seat===g.id).length,0);assert.deepEqual(n.players[3].trinketCounters,before.trinketCounters);assert.deepEqual(n.players[3].hand,before.hand);assert.equal(n.players[3].tavernSpellAttackBonus,before.tavernSpellAttackBonus);assert.equal(n.pool.BG30_117,1);
 });
+
+import {S15_V212_ROSTER_VERSION as ECONOMY_OLD} from "../lib/game/s15-rotation-v212.ts";
+import {S15_V213_ROSTER_VERSION as ECONOMY_NEW,S15_GREATER_CYCLONE_ID as CYCLONE,S15_FANCY_SPELLBOOK_ID as SPELLBOOK,spellEconomyPrice} from "../lib/game/s15-rotation-v213.ts";
+function economySpellGame(v:typeof ECONOMY_OLD|typeof ECONOMY_NEW):GameState{
+ const s=createGame(123,1000,SPELL_SEASON,v);s.round=9;s.lobbySystemsEnabled=false;s.systemEventId=null;
+ for(const p of s.players){p.heroPowerId=null;p.heroPowerCounters={};p.freeRefreshes=0;p.trinketIds=[];p.trinketCounters={};p.board=[];p.hand=[];}
+ s.players[0].board=[minion("murloc-tidehunter","v213-ring-target")];return s;
+}
+function buySpellEconomy(s:GameState,cardId:string,gold:number,replaceTrinketId?:string):GameState{
+ const d=ACTIVE_TRINKET_DEFINITIONS.find(x=>x.cardId===cardId);assert.ok(d);
+ const p=s.players[0];p.gold=gold;
+ s.pendingInteraction={kind:"trinketChoice",interactionId:"v213-"+cardId,playerId:p.id,sourceInstanceId:"v213",trinketTier:d.tier,optionIds:[d.id],...(replaceTrinketId?{replaceTrinketId}:{})};
+ return gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:s.pendingInteraction.interactionId,optionInstanceId:d.id});
+}
+test("v213 Greater Cyclone new zero fee, old one fee, actual 4 pulses/1 record and next turn 2 pulses/2 records",()=>{
+ for(const v of [ECONOMY_NEW,ECONOMY_OLD] as const){
+  const cost=spellEconomyPrice(CYCLONE,v),d=ACTIVE_TRINKET_DEFINITIONS.find(x=>x.cardId===CYCLONE)!;
+  let s=economySpellGame(v);s.players[0].tavernSpellAttackBonus=2;s.players[0].tavernSpellHealthBonus=3;
+  const castBefore=s.players[0].tavernSpellsCast??0,spentBefore=s.players[0].goldSpentThisTurn;
+  if(cost){const denied=buySpellEconomy(structuredClone(s),CYCLONE,cost-1);assert.ok(!denied.players[0].trinketIds.includes(d.id));}
+  s=buySpellEconomy(s,CYCLONE,cost);let p=s.players[0];
+  assert.ok(p.trinketIds.includes(d.id));assert.equal(p.gold,0);assert.equal(p.goldSpentThisTurn-spentBefore,cost);assert.equal(getTrinketDefinition(d.id,v).cost,cost);
+  assert.deepEqual(p.rideTheWindBuffs,Array.from({length:4},()=>({attack:12,health:13})));assert.equal((p.tavernSpellsCast??0)-castBefore,1);
+  s=restoreSpellThreshold(s);p=s.players[0];p.gold=1;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.equal(s.players[0].rideTheWindBuffs.length,4);
+  const before=s.players[0].tavernSpellsCast??0;s=gameReducer(s,{type:"END_TURN"});assert.equal(s.phase,"combat");s=gameReducer(s,{type:"CONTINUE"});assert.equal(s.phase,"recruit");
+  p=s.players[0];assert.equal(p.rideTheWindBuffs.length,6);assert.equal((p.tavernSpellsCast??0)-before,2);assert.deepEqual(p.rideTheWindBuffs.slice(4),[{attack:12,health:13},{attack:12,health:13}]);restoreSpellThreshold(s);
+ }
+});
+test("v213 Fancy Spellbook precise price and actual 7 gold paid refresh threshold across reload, zero/failed purchases excluded",()=>{
+ for(const v of [ECONOMY_NEW,ECONOMY_OLD] as const){
+  const d=ACTIVE_TRINKET_DEFINITIONS.find(x=>x.cardId===SPELLBOOK)!,cost=spellEconomyPrice(SPELLBOOK,v);
+  let s=economySpellGame(v);if(cost){const denied=buySpellEconomy(structuredClone(s),SPELLBOOK,cost-1);assert.ok(!denied.players[0].trinketIds.includes(d.id));}
+  s=buySpellEconomy(s,SPELLBOOK,cost);let p=s.players[0];assert.equal(p.gold,0);assert.equal(p.trinketCounters[d.id],0);assert.equal(p.goldSpentThisTurn,cost);
+  const start=p.tavernSpellsCast??0,stats=[p.board[0].attack,p.board[0].health];
+  s=gameReducer(s,{type:"REFRESH_SHOP"});assert.equal(s.players[0].trinketCounters[d.id],0);s.players[0].freeRefreshes=1;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.equal(s.players[0].trinketCounters[d.id],0);
+  s.players[0].gold=7;for(let i=0;i<6;i++)s=gameReducer(s,{type:"REFRESH_SHOP"});assert.equal(s.players[0].trinketCounters[d.id],6);assert.equal(s.players[0].tavernSpellsCast,start);
+  s=restoreSpellThreshold(s);s=gameReducer(s,{type:"REFRESH_SHOP"});p=s.players[0];assert.equal(p.trinketCounters[d.id],0);assert.equal(p.tavernSpellsCast,start+1);assert.deepEqual([p.board[0].attack,p.board[0].health],[stats[0]+1,stats[1]+1]);assert.equal(p.gold,0);restoreSpellThreshold(s);
+ }
+});
+test("v213 native Souvenir copy independent Spellbook counters and Cyclone non-replayed initial four pulses",()=>{
+ for(const v of [ECONOMY_NEW,ECONOMY_OLD] as const)for(const card of [CYCLONE,SPELLBOOK]){
+  let s=acquire(economySpellGame(v),"BG30_MagicItem_888");s=buySpellEconomy(s,card,100);
+  let p=s.players[0];const owners=p.trinketIds.filter(id=>getTrinketDefinition(id,v).cardId===card);assert.equal(owners.length,2);assert.equal(owners.filter(id=>getTrinketAliasKind(id)==="souvenirCopy").length,1);
+  if(card===CYCLONE){
+   assert.equal(p.rideTheWindBuffs.length,4);const before=p.tavernSpellsCast??0;
+   s=gameReducer(s,{type:"END_TURN"});assert.equal(s.phase,"combat");s=gameReducer(s,{type:"CONTINUE"});assert.equal(s.phase,"recruit");p=s.players[0];
+   assert.equal(p.rideTheWindBuffs.length,8);assert.equal((p.tavernSpellsCast??0)-before,4);
+  }else{
+   const a=p.board[0].attack,h=p.board[0].health,cast=p.tavernSpellsCast??0;p.gold=7;
+   for(let i=0;i<7;i++)s=gameReducer(s,{type:"REFRESH_SHOP"});p=s.players[0];
+   assert.deepEqual(owners.map(id=>p.trinketCounters[id]),[0,0]);assert.equal((p.tavernSpellsCast??0)-cast,2);assert.equal(p.board[0].attack,a+2);assert.equal(p.board[0].health,h+2);
+  }
+  restoreSpellThreshold(s);
+ }
+});
+test("v213 actual Trip Voucher greater choice applies exact new/old costs",()=>{
+ for(const v of [ECONOMY_NEW,ECONOMY_OLD] as const)for(const card of [CYCLONE,SPELLBOOK]){
+  const voucher=ACTIVE_TRINKET_DEFINITIONS.find(x=>x.cardId==="BG30_MagicItem_891");
+  assert.ok(voucher);let s=acquire(economySpellGame(v),voucher.cardId);
+  s.players[0].trinketCounters[voucher.id]=2;
+  const cost=spellEconomyPrice(card,v);s=buySpellEconomy(s,card,cost,voucher.id);
+  const p=s.players[0];assert.equal(p.gold,0);assert.ok(!p.trinketIds.includes(voucher.id));const id=p.trinketIds.find(x=>getTrinketDefinition(x,v).cardId===card);assert.ok(id);assert.equal(getTrinketAliasKind(id),"tripVoucherReplacement");restoreSpellThreshold(s);
+ }
+});
+test("v213 all seven formal seats manual native greater purchase and legal cast/spend control; not autonomous policy comparison",()=>{
+ for(let seat=1;seat<=7;seat++){
+  const s=economySpellGame(ECONOMY_NEW);for(const p of s.players)p.isHuman=false;s.humanPlayerId=s.players[seat].id;const p=s.players[seat];
+  const card=seat%2?CYCLONE:SPELLBOOK,d=ACTIVE_TRINKET_DEFINITIONS.find(x=>x.cardId===card)!;p.gold=0;p.board=[minion("murloc-tidehunter","v213-seat-"+seat)];
+  s.pendingInteraction={kind:"trinketChoice",interactionId:"v213-seat-choice-"+seat,playerId:p.id,sourceInstanceId:"v213",trinketTier:"greater",optionIds:[d.id]};
+  let n=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:s.pendingInteraction.interactionId,optionInstanceId:d.id});assert.ok(n.players[seat].trinketIds.includes(d.id));assert.equal(n.players[seat].gold,0);
+  if(card===CYCLONE){assert.equal(n.players[seat].rideTheWindBuffs.length,4);assert.equal(n.players[seat].tavernSpellsCast,1);}
+  else{n.players[seat].gold=7;for(let i=0;i<7;i++)n=gameReducer(n,{type:"REFRESH_SHOP"});assert.equal(n.players[seat].trinketCounters[d.id],0);assert.equal(n.players[seat].tavernSpellsCast,1);}
+  restoreSpellThreshold(n);
+ }
+});

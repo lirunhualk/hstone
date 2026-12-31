@@ -1,0 +1,174 @@
+{
+  "247416-enUS": {
+    "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+    "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+    "cards": [
+      {
+        "id": "BG30_MagicItem_999",
+        "dbfId": 113102,
+        "name": "Fancy Spellbook",
+        "cost": 3,
+        "text": "After you spend 7 Gold, cast Shiny Ring. <i>(7 Gold left!)</i>",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG34_444",
+        "dbfId": 126909,
+        "name": "Easterly Winds",
+        "cost": 1,
+        "text": "[x]After the Tavern\nis <b>Refreshed</b> this game,\ngive a random minion\nin it +6/+6.",
+        "type": "BATTLEGROUND_SPELL",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_850",
+        "dbfId": 130888,
+        "name": "Pocket Cyclone",
+        "cost": 0,
+        "text": "Cast Easterly Winds.\nAt the start of each turn, cast it again.",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_850t",
+        "dbfId": 131329,
+        "name": "Pocket Cyclone",
+        "cost": 1,
+        "text": "[x]Cast Easterly Winds four\ntimes. At the start of each\nturn, cast it twice more.",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      }
+    ]
+  },
+  "247416-zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+    "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+    "cards": [
+      {
+        "id": "BG30_MagicItem_999",
+        "dbfId": 113102,
+        "name": "玄奥的法术书",
+        "cost": 3,
+        "text": "在你花掉7枚铸币后，施放闪亮的戒指。<i>（还剩7枚！）</i>",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG34_444",
+        "dbfId": 126909,
+        "name": "乘借东风",
+        "cost": 1,
+        "text": "在本局对战中，在酒馆<b>刷新</b>后，使酒馆中一个随机随从获得+6/+6。",
+        "type": "BATTLEGROUND_SPELL",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_850",
+        "dbfId": 130888,
+        "name": "袋中旋风",
+        "cost": 0,
+        "text": "施放乘借东风。在每个回合开始时，再施放一次。",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_850t",
+        "dbfId": 131329,
+        "name": "袋中旋风",
+        "cost": 1,
+        "text": "施放乘借东风，触发四次。在每个回合开始时，再施放\n两次。",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      }
+    ]
+  },
+  "260747-enUS": {
+    "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "id": "BG30_MagicItem_999",
+        "dbfId": 113102,
+        "name": "Fancy Spellbook",
+        "cost": 0,
+        "text": "[x]After you spend 7 Gold,\ncast Shiny Ring.\n<i>(7 Gold left!)</i>",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG34_444",
+        "dbfId": 126909,
+        "name": "Easterly Winds",
+        "cost": 1,
+        "text": "[x]After the Tavern\nis <b>Refreshed</b> this game,\ngive a random minion\nin it +10/+10.",
+        "type": "BATTLEGROUND_SPELL",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_850",
+        "dbfId": 130888,
+        "name": "Pocket Cyclone",
+        "cost": 0,
+        "text": "Cast Easterly Winds.\nAt the start of each turn, cast it again.",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_850t",
+        "dbfId": 131329,
+        "name": "Pocket Cyclone",
+        "cost": 0,
+        "text": "[x]Cast Easterly Winds four\ntimes. At the start of each\nturn, cast it twice more.",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      }
+    ]
+  },
+  "260747-zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "id": "BG30_MagicItem_999",
+        "dbfId": 113102,
+        "name": "玄奥的法术书",
+        "cost": 0,
+        "text": "在你花掉7枚铸币后，施放闪亮的戒指。<i>（还剩7枚！）</i>",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG34_444",
+        "dbfId": 126909,
+        "name": "乘借东风",
+        "cost": 1,
+        "text": "在本局对战中，在酒馆<b>刷新</b>后，使酒馆中一个随机随从获得+10/+10。",
+        "type": "BATTLEGROUND_SPELL",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_850",
+        "dbfId": 130888,
+        "name": "袋中旋风",
+        "cost": 0,
+        "text": "施放乘借东风。在每个回合开始时，再施放一次。",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_850t",
+        "dbfId": 131329,
+        "name": "袋中旋风",
+        "cost": 0,
+        "text": "施放乘借东风，触发四次。在每个回合开始时，再施放\n两次。",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      }
+    ]
+  },
+  "patches": [
+    "https://news.blizzard.com/en-us/article/24296231/36-4-2-patch-notes"
+  ],
+  "scope": "Official Chinese acquisition says cast Easterly Winds, trigger four times; English says cast four times. Preserve native one recorded acquisition cast/four effects and two independent next-turn records; only both Greater prices change."
+}
