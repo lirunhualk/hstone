@@ -1,0 +1,23 @@
+{
+  "scope": "Frozen 20 new +4 old initial Demon, exact native prices, pool, temporary/permanent, old parent and observer/save parity; no promotion.",
+  "manifestSha256": "af8093cad10385e5cc6b32ff13d82b3aa51af8bb55975fa5a37884157abc6a0a",
+  "baselineCommit": "1d61cb20e4261d30fa0a9c5511d5c74318201510",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "4579385cccc8ead05b16201ff60197a5c8d4a487c1146380c1d80403c0437455",
+    "lib/game/engine.ts": "0c710c8713ffefde1fd57687dc4459717f58d53aaf0cbcbfdf17bc2f345dfd7e",
+    "lib/game/lobby-systems.ts": "e20ac53c74c3f0118a5ddf1083ba83675c76f5d7fa61bf3bc201474fec2e5552",
+    "lib/game/s15-rotation-v213.ts": "7e51917f7c44e0993944b0f3ceabbf67de7505b15d52111404d30e86ddcecfac",
+    "lib/game/s15-rotation-v214.ts": "ea60f660baa5f50b0312a58f733a8ab249c824495ae748f8ce4b594b3751db52",
+    "tests/trinket-recruit-economy-effects-batch4.test.ts": "1ca653f73df4e420ee2a3a5a4833801e214414ca8091034bfa478a2275926cf8",
+    "scripts/smoke-s15-v214-refresh-economy.ts": "dc0bbe895d6b0d5908f8e9b7e9d963e00f6a95d2f60ae08434effa36695dafa3"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "d7018428d851eb2a798e94b2aceb4cfccf66f01efb4282f9419cef29e3a74535",
+    "lib/game/engine.ts": "e2c3a080425dd550f44f11fecc08a62cac3bfe44841440fe9e84fb73a1bbf369",
+    "lib/game/lobby-systems.ts": "b67956205600bf35b9e70ec447287440e712dda4bd88bce8200b63f88f8abf77",
+    "lib/game/s15-rotation-v213.ts": "afd742aa2797f041e5045a4150bdd0281c8a08d10775825019d24550472009ab",
+    "tests/trinket-recruit-economy-effects-batch4.test.ts": "73c9024c2713d35339ad01cea3e9a85f42256dce06d3da00218d4e2673503823",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "051a28ab3f6e09220a074907e5257962a96e9d579983a23a626503332d7416a6"
+  }
+}
