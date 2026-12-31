@@ -4929,6 +4929,59 @@ export interface AiTrinketOfferDiagnostic {
 }
 type AiTrinketOfferObserver = (observation: AiTrinketOfferDiagnostic) => void;
 
+/** Opt-in offline R6 recruit-economy counterfactuals. No state or live
+ * references are exposed, no interventions exist, and all branches are
+ * discarded before the normal choice is executed. */
+type RecruitChoiceCard={id:string;definitionId:string;kind:string;tier:number;poolCopies:number;golden:boolean;attack:number;health:number;tribes:readonly Tribe[];attachments:number;bloodGemAttack:number;bloodGemHealth:number;grantsTripleReward:boolean};
+type RecruitChoiceSnapshot={gold:number;goldSpent:number;maxGold:number;tavernTier:number;board:RecruitChoiceCard[];hand:RecruitChoiceCard[];owned:string[];pending:string|null;rng:number};
+type RecruitChoiceBranch={id:string;cardId:string;affordable:boolean;accepted:boolean;after:RecruitChoiceSnapshot|null;poolDelta:{id:string;before:number;after:number}[];receipts:RecruitEconomyReceipt[]};
+export type RecruitEconomyChoiceDiagnostic={
+ seat:PlayerId;profile:string;round:number;tier:TrinketTier;source:string;healthWithArmor:number;activeTribes:readonly Tribe[];tierMatchOnly:boolean;
+ before:RecruitChoiceSnapshot;pool:{low:number;high:number;battlecry:number};
+ options:{id:string;cardId:string;cost:number;affordable:boolean;score:number;matchingMinions:number;effect:TrinketDefinition["effect"]}[];
+ chosenId:string|null;branches:RecruitChoiceBranch[];actualAccepted:boolean;actualAfter:RecruitChoiceSnapshot;liveUntouched:boolean;chosenParity:boolean;
+};
+const recruitChoiceObservers=new WeakMap<GameState,(row:RecruitEconomyChoiceDiagnostic)=>void>();
+function recruitChoiceCard(c:PlayerState["hand"][number]):RecruitChoiceCard{
+ if(c.kind!=="minion")return {id:c.instanceId,definitionId:c.definitionId,kind:c.kind,tier:"tier" in c&&typeof c.tier==="number"?c.tier:0,poolCopies:0,golden:false,attack:0,health:0,tribes:[],attachments:0,bloodGemAttack:0,bloodGemHealth:0,grantsTripleReward:false};
+ return {id:c.instanceId,definitionId:c.definitionId,kind:c.kind,tier:c.tier,poolCopies:c.poolCopies,golden:c.golden,attack:c.attack,health:c.health,tribes:[...c.tribes],attachments:c.attachments.length,bloodGemAttack:c.bloodGemAttack,bloodGemHealth:c.bloodGemHealth,grantsTripleReward:c.grantsTripleReward};
+}
+function recruitChoiceSnapshot(state:GameState,player:PlayerState):RecruitChoiceSnapshot{
+ return {gold:player.gold,goldSpent:player.goldSpentThisTurn,maxGold:player.maxGold,tavernTier:player.tavernTier,board:player.board.map(recruitChoiceCard),hand:player.hand.map(recruitChoiceCard),owned:[...player.trinketIds],pending:state.pendingInteraction?.kind??null,rng:state.rngState};
+}
+function prepareRecruitEconomyChoice(state:GameState,player:PlayerState,drawn:readonly TrinketDefinition[],choice:TrinketDefinition|undefined,source:string,tier:TrinketTier,score:(definition:TrinketDefinition)=>number){
+ const observe=recruitChoiceObservers.get(state);
+ if(!observe||state.round!==6||tier!=="lesser"||source!=="lesser-trinket-offer"||!drawn.some(d=>isRecruitEconomyTrinket(d.cardId)))return undefined;
+ const beforeJson=JSON.stringify(state),before=recruitChoiceSnapshot(state,player),healthWithArmor=player.health+player.armor,tierMatchOnly=!!player.systemEventCounters.tierMatchOnly,activeTribes=[...state.activeTribes],pool={low:0,high:0,battlecry:0};
+ for(const d of minionDefinitionsForSeason(state.season,state.contentVersion)){
+  if(!definitionIsAvailableFromSharedPool(state,d)||d.tier>player.tavernTier)continue;
+  const count=state.pool[d.id]??0;if(d.tier<3)pool.low+=count;else pool.high+=count;
+  if(d.battlecry||d.interactiveBattlecry||d.printedMechanics?.includes("BATTLECRY"))pool.battlecry+=count;
+ }
+ const options=drawn.map(d=>({id:d.id,cardId:d.cardId,cost:d.cost,affordable:d.cost<=player.gold,score:score(d),matchingMinions:player.board.filter(m=>d.associatedTribes.some(t=>minionHasTribe(m,t))).length,effect:d.effect}));
+ const branches:RecruitChoiceBranch[]=[];let chosenJson:string|undefined;
+ // Clone every interesting option and the actual competing choice, not just
+ // successes. Unaffordable branches have an explicit nonexecution record.
+ for(const d of drawn.filter(d=>isRecruitEconomyTrinket(d.cardId)||d.id===choice?.id)){
+  if(d.cost>player.gold){branches.push({id:d.id,cardId:d.cardId,affordable:false,accepted:false,after:null,poolDelta:[],receipts:[]});continue;}
+  const copy=cloneState(state),p=findPlayer(copy,player.id);if(!p)throw Error("diagnostic clone owner missing");
+  const receipts:RecruitEconomyReceipt[]=[];recruitEconomyObservers.set(copy,r=>receipts.push(r));
+  let accepted=false;
+  try{accepted=applyTrinketDefinition(copy,p,d);}finally{recruitEconomyObservers.delete(copy);}
+  const after=recruitChoiceSnapshot(copy,p),poolDelta=Object.keys({...state.pool,...copy.pool}).flatMap(id=>(state.pool[id]??0)===(copy.pool[id]??0)?[]:[{id,before:state.pool[id]??0,after:copy.pool[id]??0}]);
+  branches.push({id:d.id,cardId:d.cardId,affordable:true,accepted,after,poolDelta,receipts});
+  if(d.id===choice?.id)chosenJson=JSON.stringify(copy);
+ }
+ const liveUntouched=JSON.stringify(state)===beforeJson;
+ if(!liveUntouched)throw Error("recruit economy clone mutated live state");
+ return (actualAccepted:boolean)=>{
+  const chosenParity=JSON.stringify(state)===(choice?chosenJson:beforeJson);
+  if(!chosenParity)throw Error("real baseline choice differs from exact isolated clone");
+  observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier,source,healthWithArmor,activeTribes,tierMatchOnly,before,pool,options,chosenId:choice?.id??null,branches,actualAccepted,actualAfter:recruitChoiceSnapshot(state,player),liveUntouched,chosenParity});
+ };
+}
+
+
 interface TrinketOfferOptions {
   eligible?: (player: PlayerState) => boolean;
   candidateEligible?: (
@@ -5059,6 +5112,7 @@ function offerTrinkets(
         }))),
       }));
     }
+    const finishRecruitChoice=prepareRecruitEconomyChoice(state,player,drawn,choice,options.source,tier,score);
     if (choice) {
       const replaceTrinketId = options.replaceTrinketId?.(player) ?? null;
       const additionalTrinketSourceId =
@@ -5084,6 +5138,7 @@ function offerTrinkets(
       }
     }
     if(opportunity&&opportunitySession)opportunitySession.rows.push({...opportunity,actualChosenId:choice?.id??null,acquired,chargedCost:acquired?choice?.cost??0:0,goldSpentDelta:player.goldSpentThisTurn-goldSpentBefore,goldAfter:player.gold});
+    finishRecruitChoice?.(acquired);
   }
   if (!humanCanChoose) {
     return false;
@@ -48874,12 +48929,16 @@ export function createAiPaidMinionJourneySession(observe:(row:AiPaidMinionJourne
 export function advanceHeadlessGameWithTrinketOfferDiagnostics(
   state: GameState,
   observe: AiTrinketOfferObserver,
+  recruitChoices?:(row:RecruitEconomyChoiceDiagnostic)=>void,
 ): GameState {
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
-  if (next.phase==="combat") beginNextRecruit(next,observe);
-  else advanceMutableHeadlessGame(next);
-  assertHeadlessInvariant(next,"output");
+  if(recruitChoices)recruitChoiceObservers.set(next,recruitChoices);
+  try{
+    if(next.phase==="combat")beginNextRecruit(next,observe);
+    else advanceMutableHeadlessGame(next);
+    assertHeadlessInvariant(next,"output");
+  }finally{if(recruitChoices)recruitChoiceObservers.delete(next);}
   return next;
 }
 
