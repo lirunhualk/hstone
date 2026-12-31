@@ -1,0 +1,102 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 756,
+    "saveChecks": 756,
+    "parityChecks": 756,
+    "elementalLobbies": 13,
+    "byCard": [
+      {
+        "cardId": "BG32_MagicItem_831",
+        "offers": 12,
+        "affordable": 12,
+        "chosen": 2,
+        "acquisitions": 2,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free"
+        ],
+        "attempts": 13,
+        "acquireGrants": 2,
+        "startGrants": 11,
+        "generated": 13,
+        "full": 0,
+        "noCandidate": 0,
+        "resolvedAway": 2,
+        "profiles": [
+          "tempo",
+          "balanced"
+        ]
+      },
+      {
+        "cardId": "BG32_MagicItem_858",
+        "offers": 10,
+        "affordable": 10,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "attempts": 0,
+        "acquireGrants": 0,
+        "startGrants": 0,
+        "generated": 0,
+        "full": 0,
+        "noCandidate": 0,
+        "resolvedAway": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 142,
+    "saveChecks": 142,
+    "parityChecks": 142,
+    "elementalLobbies": 2,
+    "byCard": [
+      {
+        "cardId": "BG32_MagicItem_831",
+        "offers": 4,
+        "affordable": 4,
+        "chosen": 2,
+        "acquisitions": 2,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free"
+        ],
+        "attempts": 11,
+        "acquireGrants": 2,
+        "startGrants": 9,
+        "generated": 11,
+        "full": 0,
+        "noCandidate": 0,
+        "resolvedAway": 3,
+        "profiles": [
+          "triple",
+          "tempo"
+        ]
+      },
+      {
+        "cardId": "BG32_MagicItem_858",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "attempts": 0,
+        "acquireGrants": 0,
+        "startGrants": 0,
+        "generated": 0,
+        "full": 0,
+        "noCandidate": 0,
+        "resolvedAway": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "70ec35c1d31fd642a7d7f22427be6c1f804ba71d8f6d40843cb794a99d94aeae",
+  "formalAiPromotion": false
+}
