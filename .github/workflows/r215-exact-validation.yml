@@ -1,4 +1,4 @@
-name: R256 Aranna direct display fix: full original regression and independent real browser
+name: "R256 Aranna direct display fix: full original regression and independent real browser"
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
