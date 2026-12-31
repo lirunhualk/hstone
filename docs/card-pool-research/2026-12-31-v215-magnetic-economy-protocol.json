@@ -1,0 +1,23 @@
+{
+  "scope": "Frozen 20 new +4 old initial Mech, exact native fees, true magnetic pool draws and edge attachments, old parent and observer/save parity; no promotion.",
+  "manifestSha256": "d4fb4c01bb2fbb19fe5a9ea784e3156224b72c831e4e4c0356956c9d7d0e1960",
+  "baselineCommit": "ddc623edc85720a4354f59e61b4b2b7336beea76",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "c6509e907832a2b4e0905d788585c971b20d16c17c256d1155f47d90a48d030b",
+    "lib/game/engine.ts": "a95c64087c22c08d482c2bea940df8534d695e5987bb7c450c9e42388cc0a7e1",
+    "lib/game/lobby-systems.ts": "0908b6462c76672c6a58316804cb9b629c406e89d38da2da6c1c7a8e46317bd1",
+    "lib/game/s15-rotation-v214.ts": "9c3a037dbdfbde6f43c962ed87aa4268abbe358dc77203e35a8d1a04059c752f",
+    "lib/game/s15-rotation-v215.ts": "ba41716057a2ac29d704b3ffdd853068865c59e1162f1e4efacf3b0549607020",
+    "tests/trinket-recruit-economy-effects-batch4.test.ts": "ff63ed59172eee0f374eb417e4eaf770f0810b469ad59e520b57ec7278c3238d",
+    "scripts/smoke-s15-v215-magnetic-economy.ts": "491ebebd81d8b7e6eaa1df445768b10b9693a29353df9553bf6f4d5537f99343"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "4579385cccc8ead05b16201ff60197a5c8d4a487c1146380c1d80403c0437455",
+    "lib/game/engine.ts": "0c710c8713ffefde1fd57687dc4459717f58d53aaf0cbcbfdf17bc2f345dfd7e",
+    "lib/game/lobby-systems.ts": "e20ac53c74c3f0118a5ddf1083ba83675c76f5d7fa61bf3bc201474fec2e5552",
+    "lib/game/s15-rotation-v214.ts": "ea60f660baa5f50b0312a58f733a8ab249c824495ae748f8ce4b594b3751db52",
+    "tests/trinket-recruit-economy-effects-batch4.test.ts": "1ca653f73df4e420ee2a3a5a4833801e214414ca8091034bfa478a2275926cf8",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "66a3260697cb44378096a41b9fac1a7a03ec9679697132106800155747224769"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24303864/36-6-3-patch-notes",
+  "scope": "Three active Mech Trinkets; 36.6.3 current prices 1,3,1; fixed bilingual card data retains effect text. Historical 247416 price 5,5,4. No other effects changed.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_743",
+          "dbfId": 131141,
+          "name": "Electrode Attractor",
+          "cost": 5,
+          "text": "[x]<b>Magnetic</b> Mechs cost (2).\nThe Tavern offers an\nextra one whenever it is\n<b>Refreshed</b>.",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_742",
+          "dbfId": 131140,
+          "name": "Accord-o-Tron Portrait",
+          "cost": 5,
+          "text": "[x]At the end of each turn,\n<b>Magnetize</b> an\nAccord-o-Tron to your left-\nand right-most Mechs.",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_301",
+          "dbfId": 130879,
+          "name": "Scraper Sticker",
+          "cost": 4,
+          "text": "Get a random <b>Magnetic</b> Mech. At the start of each turn, get another.",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_743",
+          "dbfId": 131141,
+          "name": "电极吸附器",
+          "cost": 5,
+          "text": "<b>磁力</b>机械牌消耗的铸币为（2）枚。每当酒馆<b>刷新</b>时，总会额外提供一个磁力机械。",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_742",
+          "dbfId": 131140,
+          "name": "手风琴机器人肖像",
+          "cost": 5,
+          "text": "在每个回合结束时，对你最左边和最右边的机械各<b>磁力吸附</b>一个手风琴机器人。",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_301",
+          "dbfId": 130879,
+          "name": "废铁回收机标签",
+          "cost": 4,
+          "text": "随机获取一张<b>磁力</b>机械牌。在每个回合开始时，再获取\n一张。",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_743",
+          "dbfId": 131141,
+          "name": "Electrode Attractor",
+          "cost": 1,
+          "text": "[x]<b>Magnetic</b> Mechs cost (2).\nThe Tavern offers an\nextra one whenever it is\n<b>Refreshed</b>.",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_742",
+          "dbfId": 131140,
+          "name": "Accord-o-Tron Portrait",
+          "cost": 3,
+          "text": "[x]At the end of each turn,\n<b>Magnetize</b> an\nAccord-o-Tron to your left-\nand right-most Mechs.",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_301",
+          "dbfId": 130879,
+          "name": "Scraper Sticker",
+          "cost": 1,
+          "text": "Get a random <b>Magnetic</b> Mech. At the start of each turn, get another.",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_743",
+          "dbfId": 131141,
+          "name": "电极吸附器",
+          "cost": 1,
+          "text": "<b>磁力</b>机械牌消耗的铸币为（2）枚。每当酒馆<b>刷新</b>时，总会额外提供一个磁力机械。",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_742",
+          "dbfId": 131140,
+          "name": "手风琴机器人肖像",
+          "cost": 3,
+          "text": "在每个回合结束时，对你最左边和最右边的机械各<b>磁力吸附</b>一个手风琴机器人。",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_301",
+          "dbfId": 130879,
+          "name": "废铁回收机标签",
+          "cost": 1,
+          "text": "随机获取一张<b>磁力</b>机械牌。在每个回合开始时，再获取\n一张。",
+          "battlegroundsAssociatedRaces": [
+            "MECHANICAL"
+          ]
+        }
+      ]
+    }
+  ]
+}

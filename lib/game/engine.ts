@@ -1,3 +1,4 @@
+import {hasV215Rules,isMagneticEconomyTrinket} from "./s15-rotation-v215.ts";
 import {hasV214Rules,isRefreshEconomyTrinket,cursedCrystalValue} from "./s15-rotation-v214.ts";
 import {hasV213Rules,isSpellEconomyPrice,S15_GREATER_CYCLONE_ID} from "./s15-rotation-v213.ts";
 import {hasV212Rules,isEconomyTrinket,economyTrinketGold,S15_COIN_PURSE_ID} from "./s15-rotation-v212.ts";
@@ -738,7 +739,19 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isMagneticEconomyTrinket(cardId))magneticEconomyObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isRefreshEconomyTrinket(cardId))refreshEconomyObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
+}
+type MagneticEconomyDraw={definitionId:string;id:string;magnetic:boolean;mech:boolean;tier:number;poolCopies:number;poolBefore:number;poolAfter:number};
+export type MagneticEconomyReceipt=
+ |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |{kind:"draw";seat:PlayerId;profile:string;round:number;id:string;cardId:string;zone:"hand"|"shop";maximumTier:number;draw:MagneticEconomyDraw|null}
+ |{kind:"attach";seat:PlayerId;profile:string;round:number;targetId:string;edgeIds:string[];definitionId:string;attachmentsBefore:number;attachmentsAfter:number};
+const magneticEconomyObservers=new WeakMap<GameState,(r:MagneticEconomyReceipt)=>void>();
+function magneticEconomyDraw(state:GameState,player:PlayerState,id:string,zone:"hand"|"shop",minion:BoardMinionInstance|null,poolBefore:Record<string,number>|undefined):void{
+ const observe=magneticEconomyObservers.get(state);if(!observe)return;
+ const d=minion?getMinionDefinition(minion.definitionId):null;
+ observe({kind:"draw",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId:getTrinketDefinition(id).cardId,zone,maximumTier:player.tavernTier,draw:minion&&d&&poolBefore?{definitionId:minion.definitionId,id:minion.instanceId,magnetic:d.magnetic!==undefined,mech:definitionHasTribe(d,"mech"),tier:minion.tier,poolCopies:minion.poolCopies,poolBefore:poolBefore[minion.definitionId],poolAfter:state.pool[minion.definitionId]}:null});
 }
 export type SpellEconomyReceipt=
  |{kind:"offer";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:string;cost:number;affordable:boolean;chosen:boolean}
@@ -921,7 +934,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -2716,18 +2729,23 @@ function addRandomSharedPoolMinionToHand(
   matches: (
     definition: (typeof MINION_DEFINITIONS)[number],
   ) => boolean,
+  magneticId?:string,
 ): boolean {
   if (player.hand.length >= MAX_HAND_SIZE) {
+    if(magneticId)magneticEconomyDraw(state,player,magneticId,"hand",null,undefined);
     return false;
   }
+  const before=magneticId&&magneticEconomyObservers.has(state)?{...state.pool}:undefined;
   const minion = drawMatchingFromPool(
     state,
     player.tavernTier,
     matches,
   );
   if (!minion) {
+    if(magneticId)magneticEconomyDraw(state,player,magneticId,"hand",null,undefined);
     return false;
   }
+  if(magneticId)magneticEconomyDraw(state,player,magneticId,"hand",minion,before);
   addDrawnMinionToHand(state, player, minion);
   return true;
 }
@@ -3043,6 +3061,7 @@ function applyRepeatableOfficialTrinketReward(
         (candidate) =>
           candidate.magnetic !== undefined &&
           definitionHasTribe(candidate, "mech"),
+        definition.id,
       );
       return true;
     case "BG35_MagicItem_305":
@@ -4272,7 +4291,9 @@ function magnetizeAccordOTronsFromPortrait(
       player.heroDamageTakenThisGame ?? 0,
     );
     refreshDynamicMinionDescription(accordOTron, player);
+    const before=target.attachments.length;
     fuseMinionIntoHost(state, player, accordOTron, target);
+    magneticEconomyObservers.get(state)?.({kind:"attach",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,targetId:target.instanceId,edgeIds:targets.map(t=>t.instanceId),definitionId:accordOTron.definitionId,attachmentsBefore:before,attachmentsAfter:target.attachments.length});
     applyAfterMagnetizedEffects(state, player);
   }
 }
@@ -4548,7 +4569,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4637,7 +4658,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -4942,6 +4963,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const magneticObserver=magneticEconomyObservers.get(state);
+    if(magneticObserver)for(const d of drawn.filter(d=>isMagneticEconomyTrinket(d.cardId)))magneticObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const refreshEconomyObserver=refreshEconomyObservers.get(state);
     if(refreshEconomyObserver)for(const d of drawn.filter(d=>isRefreshEconomyTrinket(d.cardId)))refreshEconomyObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const spellEconomyObserver=spellEconomyObservers.get(state);
@@ -8001,7 +8024,8 @@ function applyExtraTavernMinionTrinkets(
   }
   for (const trinket of playerTrinkets(player)) {
     if (trinket.cardId !== MAGNETIC_PRICE_TAG_CARD_ID) continue;
-    addExtraTavernMinion(
+    const before=magneticEconomyObservers.has(state)?{...state.pool}:undefined;
+    const added=addExtraTavernMinion(
       state,
       player,
       player.tavernTier,
@@ -8009,6 +8033,7 @@ function applyExtraTavernMinionTrinkets(
         definition.magnetic !== undefined &&
         definitionHasTribe(definition, "mech"),
     );
+    if(before)magneticEconomyDraw(state,player,trinket.id,"shop",added?player.shop[player.shop.length-1]:null,before);
   }
 }
 
@@ -46925,6 +46950,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Actual magnetic economy receipts, without modifying decisions. */
+export function advanceHeadlessGameWithMagneticEconomyDiagnostics(state:GameState,observe:(r:MagneticEconomyReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:MagneticEconomyReceipt[]=[];magneticEconomyObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{magneticEconomyObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Actual refresh economy grant, pool draw, temporary and permanent receipts. */
 export function advanceHeadlessGameWithRefreshEconomyDiagnostics(state:GameState,observe:(r:RefreshEconomyReceipt)=>void):GameState{

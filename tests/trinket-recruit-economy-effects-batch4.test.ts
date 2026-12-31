@@ -755,3 +755,53 @@ test("v214 controlled native legal zero-gold acquisition and refresh on each of 
   reloadRefreshEconomy(s);
  }
 });
+
+import {S15_V215_ROSTER_VERSION as MAG_NEW,magneticEconomyPrice,S15_ELECTRODE_ID as ELECTRODE,S15_ACCORD_PORTRAIT_ID as ACCORD,S15_SCRAPER_STICKER_ID as SCRAPER} from "../lib/game/s15-rotation-v215.ts";
+import {isV170TrinketAvailable} from "../lib/game/s15-rotation-v170.ts";
+function magneticGame(v:typeof MAG_NEW|typeof REFRESH_NEW):GameState{
+ const seed=gameWithActiveTribe("mech",9412).seed;
+ const s=createGame(seed,1000,REFRESH_F,v);assert.ok(s.activeTribes.includes("mech"));
+ s.round=6;s.lobbySystemsEnabled=false;s.systemEventId=null;
+ for(const p of s.players){p.heroPowerId=null;p.heroPowerCounters={};p.freeRefreshes=0;p.trinketIds=[];p.trinketCounters={};p.board=[];p.hand=[];}
+ const p=humanPlayer(s);p.tavernTier=6;return s;
+}
+function buyMagnetic(s:GameState,card:string,gold:number):GameState{
+ const d=trinketForCard(card);assert.ok(isV170TrinketAvailable(s.contentVersion,card));
+ s.round=d.tier==="greater"?9:6;return buyRefreshEconomy(s,card,gold);
+}
+test("v215 quoted and settled three fees, insufficient gold rejected, old save frozen; real seven seat acquisitions",()=>{
+ for(const v of [MAG_NEW,REFRESH_NEW] as const)for(const card of [ELECTRODE,ACCORD,SCRAPER]){
+  const fee=magneticEconomyPrice(card,v),d=trinketForCard(card);const s=magneticGame(v);
+  assert.equal(getTrinketDefinition(d.id,v).cost,fee);
+  const rejected=buyMagnetic(structuredClone(s),card,fee-1);assert.ok(!humanPlayer(rejected).trinketIds.includes(d.id));
+  const paid=buyMagnetic(s,card,fee);assert.equal(humanPlayer(paid).gold,0);assert.equal(humanPlayer(paid).goldSpentThisTurn,fee);assert.ok(humanPlayer(paid).trinketIds.includes(d.id));reloadRefreshEconomy(paid);
+ }
+ for(let seat=1;seat<8;seat++){
+  const s=magneticGame(MAG_NEW);for(const p of s.players)p.isHuman=false;s.humanPlayerId=s.players[seat].id;s.players[seat].tavernTier=6;
+  const card=[SCRAPER,ELECTRODE,ACCORD][seat%3],fee=magneticEconomyPrice(card,MAG_NEW),paid=buyMagnetic(s,card,fee);
+  assert.ok(humanPlayer(paid).trinketIds.includes(trinketForCard(card).id));assert.equal(humanPlayer(paid).goldSpentThisTurn,fee);reloadRefreshEconomy(paid);
+ }
+});
+test("v215 actual Electrode refresh extra true pooled magnetic Mech and 2g purchase; old behavior retained",()=>{
+ for(const v of [MAG_NEW,REFRESH_NEW] as const){
+  let s=buyMagnetic(magneticGame(v),ELECTRODE,magneticEconomyPrice(ELECTRODE,v));let p=humanPlayer(s);p.gold=3;
+  s=gameReducer(s,{type:"REFRESH_SHOP"});p=humanPlayer(s);const i=p.shop.length-1,m=p.shop[i];assert.equal(p.shop.length,7);assert.ok(getMinionDefinition(m.definitionId).magnetic);assert.equal(m.poolCopies,1);assert.equal(getMinionPurchaseCost(s,p.id,i),2);
+  s=gameReducer(s,{type:"BUY_MINION",shopIndex:i});p=humanPlayer(s);assert.equal(p.gold,0);assert.ok(p.hand.some(c=>c.instanceId===m.instanceId));reloadRefreshEconomy(s);
+ }
+});
+test("v215 actual Scraper initial and next turn pooled Magnetic reward, paid/free hand behavior",()=>{
+ for(const v of [MAG_NEW,REFRESH_NEW] as const){
+  let s=magneticGame(v);const before={...s.pool};s=buyMagnetic(s,SCRAPER,magneticEconomyPrice(SCRAPER,v));let p=humanPlayer(s);const m=p.hand[0];assert.ok(m?.kind==="minion"&&getMinionDefinition(m.definitionId).magnetic);assert.equal(m.poolCopies,1);assert.equal(before[m.definitionId]-s.pool[m.definitionId],1);
+  s=nextRefreshEconomyTurn(reloadRefreshEconomy(s));p=humanPlayer(s);const minions=p.hand.filter(x=>x.kind==="minion");assert.equal(minions.length,2);assert.ok(minions.every(x=>getMinionDefinition(x.definitionId).magnetic));assert.deepEqual(p.hand.filter(x=>x.kind!=="minion").map(x=>x.definitionId),["frostlamp-kindling"]);reloadRefreshEconomy(s);
+ }
+});
+test("v215 actual portrait pays only once for distinct edge Mechs; legitimate Souvenir copy repeats",()=>{
+ for(const v of [MAG_NEW,REFRESH_NEW] as const)for(const copy of [false,true]){
+  let s=magneticGame(v);if(copy){s=acquireTrinket(s,"BG30_MagicItem_888");humanPlayer(s).goldSpentThisTurn=0;}
+  s=buyMagnetic(s,ACCORD,magneticEconomyPrice(ACCORD,v));const p=humanPlayer(s),d=activeTribeDefinition(s,"mech",x=>x.tribe==="mech"&&!x.magnetic);
+  const one=definitionMinion(s,d.id,"r247-left"),two=definitionMinion(s,d.id,"r247-right");p.board=[one,two];assert.equal(p.gold,0);assert.equal(p.trinketIds.filter(id=>getTrinketDefinition(id,v).cardId===ACCORD).length,copy?2:1);
+  s=gameReducer(reloadRefreshEconomy(s),{type:"END_TURN"});assert.equal(s.phase,"combat");
+  for(const m of humanPlayer(s).board){assert.equal(m.attachments.filter(a=>a.definitionId==="BG26_147").length,copy?2:1);}
+  reloadRefreshEconomy(s);
+ }
+});
