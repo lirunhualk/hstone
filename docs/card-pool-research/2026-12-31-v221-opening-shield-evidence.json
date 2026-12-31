@@ -1,0 +1,130 @@
+{
+  "historicalHolyMalletRule": "https://hearthstone.blizzard.com/en-us/news/24122902",
+  "scope": "Only two active opening shield costs: Lesser Holy Mallet1→0, Greater Protective Ring3→2 in v221. Existing start targets unchanged. Fixed old/current bilingual print; latest specific cost patch not independently located, do not claim it.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_902",
+          "dbfId": 111401,
+          "name": "Holy Mallet",
+          "cost": 1,
+          "techLevel": null,
+          "text": "[x]<b>Start of Combat:</b> Give\nyour left and right-most\nminions <b>Divine Shield</b>.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG35_MagicItem_711",
+          "dbfId": 130893,
+          "name": "Protective Ring",
+          "cost": 3,
+          "techLevel": null,
+          "text": "<b>Start of Combat:</b> Give 4 random friendly Pirates <b>Divine Shield</b>.",
+          "mechanics": [
+            "START_OF_COMBAT",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_902",
+          "dbfId": 111401,
+          "name": "神圣重槌",
+          "cost": 1,
+          "techLevel": null,
+          "text": "<b>战斗开始时：</b>使你最左边和最右边的随从获得<b>圣盾</b>。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG35_MagicItem_711",
+          "dbfId": 130893,
+          "name": "防护戒指",
+          "cost": 3,
+          "techLevel": null,
+          "text": "<b>战斗开始时：</b>随机使4个友方海盗获得<b>圣盾</b>。",
+          "mechanics": [
+            "START_OF_COMBAT",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_902",
+          "dbfId": 111401,
+          "name": "Holy Mallet",
+          "cost": 0,
+          "techLevel": null,
+          "text": "[x]<b>Start of Combat:</b> Give\nyour left and right-most\nminions <b>Divine Shield</b>.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG35_MagicItem_711",
+          "dbfId": 130893,
+          "name": "Protective Ring",
+          "cost": 2,
+          "techLevel": null,
+          "text": "<b>Start of Combat:</b> Give 4 random friendly Pirates <b>Divine Shield</b>.",
+          "mechanics": [
+            "START_OF_COMBAT",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_902",
+          "dbfId": 111401,
+          "name": "神圣重槌",
+          "cost": 0,
+          "techLevel": null,
+          "text": "<b>战斗开始时：</b>使你最左边和最右边的随从获得<b>圣盾</b>。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG35_MagicItem_711",
+          "dbfId": 130893,
+          "name": "防护戒指",
+          "cost": 2,
+          "techLevel": null,
+          "text": "<b>战斗开始时：</b>随机使4个友方海盗获得<b>圣盾</b>。",
+          "mechanics": [
+            "START_OF_COMBAT",
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        }
+      ]
+    }
+  ]
+}
