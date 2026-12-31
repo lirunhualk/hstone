@@ -1,3 +1,4 @@
+import {hasV225Rules,isBoarStickerPriceTrinket} from "./s15-rotation-v225.ts";
 import {hasV224Rules,isLorewalkerPriceTrinket} from "./s15-rotation-v224.ts";
 import {hasV223Rules,isHealthPurchasePriceTrinket} from "./s15-rotation-v223.ts";
 import {hasV222Rules,isGeneratedResourcePriceTrinket,S15_SELLEMENTAL_PORTRAIT_ID,S15_EXPLORER_TELESCOPE_ID} from "./s15-rotation-v222.ts";
@@ -747,6 +748,7 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isBoarStickerPriceTrinket(cardId))boarStickerObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isLorewalkerPriceTrinket(cardId))lorewalkerObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isHealthPurchasePriceTrinket(cardId))healthPurchaseObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isGeneratedResourcePriceTrinket(cardId))generatedResourceObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
@@ -769,6 +771,17 @@ export type GroundbreakerReceipt=
  |{kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
  |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;handBefore:number;draw:RecruitDraw|null}
  |{kind:"growth";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;golden:boolean;spellCount:number;threshold:number;attack:number;health:number;sourceBefore:{attack:number;health:number};sourceAfter:{attack:number;health:number};left:null|{id:string;before:{attack:number;health:number};after:{attack:number;health:number}};hasPortrait:boolean;sourceIndex:number};
+export type BoarStickerReceipt=
+ |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;cardId:string;requested:number;added:number;handBefore:number;handAfter:number;gemIds:string[];attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number}
+ |{kind:"handPulse";seat:PlayerId;profile:string;round:number;owners:{id:string;cardId:string}[];sourceId:string;targetId:string;baseAttack:number;baseHealth:number;otherAttack:number;otherHealth:number;gemAttackDelta:number;gemHealthDelta:number;actualAttackDelta:number;actualHealthDelta:number};
+const boarStickerObservers=new WeakMap<GameState,(r:BoarStickerReceipt)=>void>();
+function recordBoarStickerGrant(state:GameState,player:PlayerState,definition:TrinketDefinition,attack:number,health:number,count:number){
+ const observer=boarStickerObservers.get(state),before=observer?{handBefore:player.hand.length,ids:new Set(player.hand.map(c=>c.instanceId)),attackBefore:player.bloodGemAttack,healthBefore:player.bloodGemHealth}:undefined;
+ player.bloodGemAttack+=attack;player.bloodGemHealth+=health;
+ const added=addBloodGems(state,player,count);
+ if(observer&&before)observer({kind:"grant",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,requested:count,added,handBefore:before.handBefore,handAfter:player.hand.length,gemIds:player.hand.filter(c=>c.kind==="bloodGem"&&!before.ids.has(c.instanceId)).map(c=>c.instanceId),attackBefore:before.attackBefore,healthBefore:before.healthBefore,attackAfter:player.bloodGemAttack,healthAfter:player.bloodGemHealth});
+}
 export type LorewalkerReceipt=
  |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
  |{kind:"pulse";seat:PlayerId;profile:string;round:number;id:string;cardId:string;targetId:string;definitionId:string;zone:"board"|"shop"|"other";attack:number;health:number;beforeAttack:number;beforeHealth:number;afterAttack:number;afterHealth:number};
@@ -1031,7 +1044,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV224Rules(state.contentVersion)&&isLorewalkerPriceTrinket(definition.cardId))||(hasV223Rules(state.contentVersion)&&isHealthPurchasePriceTrinket(definition.cardId))||(hasV222Rules(state.contentVersion)&&isGeneratedResourcePriceTrinket(definition.cardId))||(hasV221Rules(state.contentVersion)&&isOpeningShieldPriceTrinket(definition.cardId))||(hasV220Rules(state.contentVersion)&&isUndeadAuraPriceTrinket(definition.cardId))||(hasV219Rules(state.contentVersion)&&definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)||(hasV217Rules(state.contentVersion)&&isRecruitEconomyTrinket(definition.cardId))||(hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV225Rules(state.contentVersion)&&isBoarStickerPriceTrinket(definition.cardId))||(hasV224Rules(state.contentVersion)&&isLorewalkerPriceTrinket(definition.cardId))||(hasV223Rules(state.contentVersion)&&isHealthPurchasePriceTrinket(definition.cardId))||(hasV222Rules(state.contentVersion)&&isGeneratedResourcePriceTrinket(definition.cardId))||(hasV221Rules(state.contentVersion)&&isOpeningShieldPriceTrinket(definition.cardId))||(hasV220Rules(state.contentVersion)&&isUndeadAuraPriceTrinket(definition.cardId))||(hasV219Rules(state.contentVersion)&&definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)||(hasV217Rules(state.contentVersion)&&isRecruitEconomyTrinket(definition.cardId))||(hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -4116,14 +4129,10 @@ function applyOfficialTrinketOnAcquire(
       addGeneratedMinionCopyToHand(state, player, "BG28_551");
       break;
     case "BG30_MagicItem_988":
-      player.bloodGemAttack += 2;
-      player.bloodGemHealth += 1;
-      addBloodGems(state, player, 3);
+      recordBoarStickerGrant(state,player,definition,2,1,3);
       break;
     case "BG30_MagicItem_988t":
-      player.bloodGemAttack += 3;
-      player.bloodGemHealth += 3;
-      addBloodGems(state, player, 5);
+      recordBoarStickerGrant(state,player,definition,3,3,5);
       break;
     case S15_GREATER_URN_ID:
       applyGreaterUrnAura(state,player,definition.id,"native");
@@ -5131,6 +5140,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const boarObserver=boarStickerObservers.get(state);
+    if(boarObserver)for(const d of drawn.filter(d=>isBoarStickerPriceTrinket(d.cardId)))boarObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const lorewalkerObserver=lorewalkerObservers.get(state);
     if(lorewalkerObserver)for(const d of drawn.filter(d=>isLorewalkerPriceTrinket(d.cardId)))lorewalkerObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const healthcareObserver=healthPurchaseObservers.get(state);
@@ -7737,12 +7748,16 @@ function applyRecruitBloodGemPulse(
     trace && options.origin && options.sourceInstanceId
       ? cloneMinion(target)
       : null;
+  const boarObserve=options.origin==="hand"&&options.sourceInstanceId?boarStickerObservers.get(state):undefined;
+  const boarOwners=boarObserve?playerTrinkets(player).filter(d=>isBoarStickerPriceTrinket(d.cardId)).map(d=>({id:d.id,cardId:d.cardId})):[];
+  const boarBefore=boarOwners.length?{attack:target.attack,health:target.health,gemAttack:target.bloodGemAttack,gemHealth:target.bloodGemHealth,baseAttack:player.bloodGemAttack,baseHealth:player.bloodGemHealth}:undefined;
   const triggeredHealth = applyBloodGemStats(
     target,
     player.bloodGemAttack + attackBonus,
     player.bloodGemHealth + healthBonus,
     player,
   );
+  if(boarBefore&&boarObserve&&options.sourceInstanceId)boarObserve({kind:"handPulse",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,owners:boarOwners,sourceId:options.sourceInstanceId,targetId:target.instanceId,baseAttack:boarBefore.baseAttack,baseHealth:boarBefore.baseHealth,otherAttack:attackBonus,otherHealth:healthBonus,gemAttackDelta:target.bloodGemAttack-boarBefore.gemAttack,gemHealthDelta:target.bloodGemHealth-boarBefore.gemHealth,actualAttackDelta:target.attack-boarBefore.attack,actualHealthDelta:target.health-boarBefore.health});
   observeRecruitFriendlyHealthGain(
     player,
     target,
@@ -47131,6 +47146,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Detached actual Great Boar grants and whole hand-gem pulse receipts. */
+export function advanceHeadlessGameWithBoarStickerDiagnostics(state:GameState,observe:(r:BoarStickerReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:BoarStickerReceipt[]=[];boarStickerObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{boarStickerObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Detached observations of each existing Lorewalker targeted-spell pulse. */
 export function advanceHeadlessGameWithLorewalkerDiagnostics(state:GameState,observe:(r:LorewalkerReceipt)=>void):GameState{
