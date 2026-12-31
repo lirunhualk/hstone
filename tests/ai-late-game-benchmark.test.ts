@@ -14,7 +14,7 @@ import {
 } from "../scripts/benchmark-ai-late-game.ts";
 
 import { LIVE_ROSTER_VERSION, getMinionDefinition } from "../lib/game/content.ts";
-import { advanceHeadlessGame, advanceHeadlessGameWithHandPressureDiagnostics, advanceHeadlessGameWithHeroPowerStopDiagnostics, advanceHeadlessGameWithTrinketOfferDiagnostics, advanceHeadlessGameWithRecruitStopDiagnostics, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
+import { advanceHeadlessGame, advanceHeadlessGameWithHandPressureDiagnostics, advanceHeadlessGameWithHeroPowerStopDiagnostics, advanceHeadlessGameWithTrinketOfferDiagnostics, type RecruitEconomyChoiceDiagnostic, advanceHeadlessGameWithRecruitStopDiagnostics, advanceHeadlessGameWithPolicyComparison, createLobbyGame, gameReducer } from "../lib/game/engine.ts";
 import { withAiPolicyGenerationOverrides } from "../lib/game/ai.ts";
 import { FROSTLAMP_SEASON_ID, FROSTLAMP_KINDLING_SPELL_ID } from "../lib/game/frostlamp-season.ts";
 import { assessAiLateGamePromotion } from "../scripts/ai-late-game-promotion.ts";
@@ -314,6 +314,7 @@ test("comparison harness equals ordinary mixed-policy transitions across combat 
 test("actual trinket offer diagnostics preserve the normal transition and record the paid legal selection",()=>{
   let state=createAiLateGameBenchmarkGame("frostlamp",0x77a34);
   let observations=0;
+  const recruitRows:RecruitEconomyChoiceDiagnostic[]=[];
   while(state.phase!=="gameOver" && state.round<=9){
     const before=JSON.stringify(state);
     const measured=advanceHeadlessGameWithTrinketOfferDiagnostics(state,obs=>{
@@ -326,12 +327,23 @@ test("actual trinket offer diagnostics preserve the normal transition and record
       assert.equal(obs.chosenId,affordable[0]?.id??null);
       assert.ok(obs.options.every(option=>option.affordable===(option.cost<=obs.gold)));
       if(obs.chosenId) observations++;
-    });
+    },row=>recruitRows.push(row));
     assert.deepEqual(measured,advanceHeadlessGame(state));
     assert.equal(JSON.stringify(state),before);
     state=measured;
   }
   assert.ok(observations>=8);
+  assert.ok(recruitRows.length>0,"fixed control must expose a real R6 target offer");
+  for(const row of recruitRows){
+    assert.ok(row.liveUntouched&&row.chosenParity);
+    assert.equal(row.round,6);assert.equal(row.source,"lesser-trinket-offer");assert.ok(row.options.length<=4);
+    assert.equal(row.chosenId,[...row.options].filter(o=>o.affordable).sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id))[0]?.id??null);
+    for(const branch of row.branches){
+      const o=row.options.find(x=>x.id===branch.id);assert.ok(o);assert.equal(branch.affordable,o.affordable);
+      if(!branch.affordable){assert.equal(branch.after,null);assert.equal(branch.accepted,false);}
+      else if(branch.id===row.chosenId){assert.deepEqual(branch.after,row.actualAfter);assert.equal(branch.accepted,row.actualAccepted);}
+    }
+  }
 });
 
 test("trinket comparisons count separately and unchanged live scoring has no divergence",()=>{

@@ -1,0 +1,17 @@
+{
+  "scope": "Predeclared fresh 96 exact v217 games, four disjoint shards of 24; all real R6 candidate offers and choices, independent isolated native clones, no policy modifications or live RNG changes. Each card individually requires >=12 distinct games across all seven official profiles, anchor excluded, for future single candidate consideration. No claims of strength; no reruns or adaptive sampling.",
+  "manifestSha256": "1300217b296f5a0ddd572cfd13551bfa514a4a811fe05cc1817675c9b6f65263",
+  "baselineCommit": "b2c26373258e0fc585a6874dcfe86a08ebdd41cd",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "0025a385b53349cf3c96fc6d4e742f6fbba4ac3756a21877b4fade83a7acb55b",
+    "tests/ai-late-game-benchmark.test.ts": "d96d1f74325423fb73baf90085f24381eb54cb646deb8afc49ef06f06bd36386",
+    "scripts/smoke-s15-v217-recruit-choice-opportunities.ts": "4baba8d50fe80c4a214179e99225f9bf427ef0960e36a7d9ae50fbf7fb905d22"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "57e40fa4ce16368a87c157cb583461ec18ab9db93383ddd1cc10cd3aef14956e",
+    "tests/ai-late-game-benchmark.test.ts": "91dd74c651669cd425dd3ed2468c4897011244b3c10a231f8bb16ee590109bb3",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "495983ace8b979635237c75a305b91dddb1704fadccec721b906f2fe58a8b4ab",
+    "lib/game/s15-rotation-v217.ts": "807722b832fb8eea0a69c737df9a0a21cb152c78f48a233ba7f36985b715ff45"
+  }
+}
