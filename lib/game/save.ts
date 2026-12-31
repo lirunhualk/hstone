@@ -1,3 +1,4 @@
+import {hasV219Rules,S15_GROUNDBREAKER_ID,S15_GROUNDBREAKER_OLD_ID} from "./s15-rotation-v219.ts";
 import {hasV211Rules,isSpellThresholdTrinket,spellThresholdTrinketRules} from "./s15-rotation-v211.ts";
 import {hasV210Rules,isDeathRewardTrinket,deathRewardTrinketRules} from "./s15-rotation-v210.ts";
 import {hasV204Rules,S15_GREATER_BALLER_ID,greaterBallerThreshold} from "./s15-rotation-v204.ts";
@@ -2840,6 +2841,24 @@ function repairTimewarpMetadata(value: Record<string, unknown>): boolean {
   return true;
 }
 
+/** New portrait print is never ordinary stock, including Wisdomball or mixed triples. */
+function invalidGroundbreakerVersionedOwnership(value:unknown,newVersion:boolean):boolean{
+ const pending:unknown[]=[value];
+ while(pending.length){
+  const row=pending.pop();
+  if(Array.isArray(row)){pending.push(...row);continue;}
+  if(!isRecord(row))continue;
+  const ownership=row.poolCopiesByDefinitionId;
+  if(row.definitionId===(newVersion?S15_GROUNDBREAKER_OLD_ID:S15_GROUNDBREAKER_ID))return true;
+  if(isRecord(ownership)&&Object.entries(ownership).some(([id,copies])=>
+     (id===S15_GROUNDBREAKER_ID||(newVersion&&id===S15_GROUNDBREAKER_OLD_ID))&&copies!==0))return true;
+  if(newVersion&&row.definitionId===S15_GROUNDBREAKER_ID&&
+     ((typeof row.poolCopies==="number"&&row.poolCopies>0&&!isRecord(ownership))||
+      (typeof row.poolCopiesOnPurchase==="number"&&row.poolCopiesOnPurchase>0)))return true;
+  pending.push(...Object.values(row));
+ }
+ return false;
+}
 function hasRetiredMrrgltonPoolOwnership(value:unknown):boolean{
   const pending:unknown[]=[value];
   while(pending.length){
@@ -2931,6 +2950,7 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   // rather than assuming every copy belongs to the resulting definition.
   if(hasV165Rules(value.contentVersion)&&hasGeneratedSurprisePoolOwnership(value))return false;
   if(hasV191Rules(value.contentVersion)&&hasRetiredMrrgltonPoolOwnership(value))return false;
+  if(invalidGroundbreakerVersionedOwnership(value,hasV219Rules(value.contentVersion)))return false;
   if(Array.isArray(value.players)&&value.players.some(p=>isRecord(p)&&p.slabPurchaseBuffs!==undefined&&
     (!hasV167Rules(value.contentVersion)||!isRecord(p.slabPurchaseBuffs)||p.slabPurchaseBuffs.round!==value.round||
       !Array.isArray(p.slabPurchaseBuffs.multipliers)||p.slabPurchaseBuffs.multipliers.length===0||

@@ -1,0 +1,296 @@
+{
+  "patch36_2_2": "https://hearthstone.blizzard.com/en-us/news/24293284",
+  "patch36_4_2": "https://hearthstone.blizzard.com/en-us/news/24296231",
+  "currentPatch": "https://hearthstone.blizzard.com/en-us/news/24323167",
+  "scope": "Fixed 260747 bilingual ordinary pool flag gone; explicit existing mixed-mode Portrait generation and left share retained. Current actual printed normal base6/4 +1/+1 and golden12/8 +2/+2, upgrades every3 player spells. Earlier 36.2.2 announcement differs (+2/+2 ordinary); fixed current bilingual authority for present print. Portrait greater 3→5→6 Gold (36.2.2 and 36.4.2), no other trinket alteration. No new shared inventory.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG31_035",
+          "dbfId": 114816,
+          "name": "Groundbreaker",
+          "techLevel": 6,
+          "attack": 5,
+          "health": 4,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you play a Naga, gain\n+1/+1. <i>(Improved by\nevery 4 spells you've cast\nthis game!)</i>",
+          "battlegroundsPremiumDbfId": 114817,
+          "battlegroundsRelatedCard": null,
+          "isBattlegroundsPoolMinion": true,
+          "cost": 0,
+          "spellSchool": null,
+          "battlegroundsAssociatedRaces": null
+        },
+        {
+          "id": "BG31_035_G",
+          "dbfId": 114817,
+          "name": "Groundbreaker",
+          "techLevel": 6,
+          "attack": 10,
+          "health": 8,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you play a Naga, gain\n+2/+2. <i>(Improved by\nevery 4 spells you've cast\nthis game!)</i>",
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsRelatedCard": null,
+          "isBattlegroundsPoolMinion": null,
+          "cost": 0,
+          "spellSchool": null,
+          "battlegroundsAssociatedRaces": null
+        },
+        {
+          "id": "BG35_MagicItem_924",
+          "dbfId": 130907,
+          "name": "Groundbreaker Portrait",
+          "techLevel": null,
+          "attack": null,
+          "health": null,
+          "race": null,
+          "races": null,
+          "mechanics": [
+            "AURA"
+          ],
+          "text": "[x]Get a Groundbreaker.\nYour Groundbreakers also\ngive stats to the minion\nto their left.",
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsRelatedCard": 114816,
+          "isBattlegroundsPoolMinion": null,
+          "cost": 3,
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "NAGA"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG31_035",
+          "dbfId": 114816,
+          "name": "碎地者",
+          "techLevel": 6,
+          "attack": 5,
+          "health": 4,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张纳迦牌后，获得+1/+1。<i>（在本局对战中，你每施放4个法术都会提升！）</i>4在你使用一张纳迦牌后，获得+1/+1。<i>（施放0/4个法术即可提升！）</i>",
+          "battlegroundsPremiumDbfId": 114817,
+          "battlegroundsRelatedCard": null,
+          "isBattlegroundsPoolMinion": true,
+          "cost": 0,
+          "spellSchool": null,
+          "battlegroundsAssociatedRaces": null
+        },
+        {
+          "id": "BG31_035_G",
+          "dbfId": 114817,
+          "name": "碎地者",
+          "techLevel": 6,
+          "attack": 10,
+          "health": 8,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张纳迦牌后，获得+2/+2。<i>（在本局对战中，你每施放4个法术都会提升！）</i>4在你使用一张纳迦牌后，获得+2/+2。<i>（施放0/4个法术即可提升！）</i>",
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsRelatedCard": null,
+          "isBattlegroundsPoolMinion": null,
+          "cost": 0,
+          "spellSchool": null,
+          "battlegroundsAssociatedRaces": null
+        },
+        {
+          "id": "BG35_MagicItem_924",
+          "dbfId": 130907,
+          "name": "碎地者肖像",
+          "techLevel": null,
+          "attack": null,
+          "health": null,
+          "race": null,
+          "races": null,
+          "mechanics": [
+            "AURA"
+          ],
+          "text": "获取一张碎地者。你的碎地者还会使其左边的随从获得属性值。",
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsRelatedCard": 114816,
+          "isBattlegroundsPoolMinion": null,
+          "cost": 3,
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "NAGA"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG31_035",
+          "dbfId": 114816,
+          "name": "Groundbreaker",
+          "techLevel": 6,
+          "attack": 6,
+          "health": 4,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you play a Naga, gain\n+1/+1. <i>(Improved by\nevery 3 spells you've cast\nthis game!)</i>",
+          "battlegroundsPremiumDbfId": 114817,
+          "battlegroundsRelatedCard": null,
+          "isBattlegroundsPoolMinion": null,
+          "cost": 0,
+          "spellSchool": null,
+          "battlegroundsAssociatedRaces": null
+        },
+        {
+          "id": "BG31_035_G",
+          "dbfId": 114817,
+          "name": "Groundbreaker",
+          "techLevel": 6,
+          "attack": 12,
+          "health": 8,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "[x]After you play a Naga, gain\n+2/+2. <i>(Improved by\nevery 3 spells you've cast\nthis game!)</i>",
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsRelatedCard": null,
+          "isBattlegroundsPoolMinion": null,
+          "cost": 0,
+          "spellSchool": null,
+          "battlegroundsAssociatedRaces": null
+        },
+        {
+          "id": "BG35_MagicItem_924",
+          "dbfId": 130907,
+          "name": "Groundbreaker Portrait",
+          "techLevel": null,
+          "attack": null,
+          "health": null,
+          "race": null,
+          "races": null,
+          "mechanics": [
+            "AURA"
+          ],
+          "text": "[x]Get a Groundbreaker.\nYour Groundbreakers also\ngive stats to the minion\nto their left.",
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsRelatedCard": 114816,
+          "isBattlegroundsPoolMinion": null,
+          "cost": 6,
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "NAGA"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG31_035",
+          "dbfId": 114816,
+          "name": "碎地者",
+          "techLevel": 6,
+          "attack": 6,
+          "health": 4,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张纳迦牌后，获得+1/+1。<i>（在本局对战中，你每施放3个法术都会提升！）</i>",
+          "battlegroundsPremiumDbfId": 114817,
+          "battlegroundsRelatedCard": null,
+          "isBattlegroundsPoolMinion": null,
+          "cost": 0,
+          "spellSchool": null,
+          "battlegroundsAssociatedRaces": null
+        },
+        {
+          "id": "BG31_035_G",
+          "dbfId": 114817,
+          "name": "碎地者",
+          "techLevel": 6,
+          "attack": 12,
+          "health": 8,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "text": "在你使用一张纳迦牌后，获得+2/+2。<i>（在本局对战中，你每施放3个法术都会提升！）</i>",
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsRelatedCard": null,
+          "isBattlegroundsPoolMinion": null,
+          "cost": 0,
+          "spellSchool": null,
+          "battlegroundsAssociatedRaces": null
+        },
+        {
+          "id": "BG35_MagicItem_924",
+          "dbfId": 130907,
+          "name": "碎地者肖像",
+          "techLevel": null,
+          "attack": null,
+          "health": null,
+          "race": null,
+          "races": null,
+          "mechanics": [
+            "AURA"
+          ],
+          "text": "获取一张碎地者。你的碎地者还会使其左边的随从获得属性值。",
+          "battlegroundsPremiumDbfId": null,
+          "battlegroundsRelatedCard": 114816,
+          "isBattlegroundsPoolMinion": null,
+          "cost": 6,
+          "spellSchool": "GREATER_TRINKET",
+          "battlegroundsAssociatedRaces": [
+            "NAGA"
+          ]
+        }
+      ]
+    }
+  ]
+}

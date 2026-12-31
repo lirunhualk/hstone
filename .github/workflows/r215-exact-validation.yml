@@ -1,4 +1,4 @@
-name: R254 exact Abyssal Bruiser v218, original full regression and three real widths
+name: R255 exact Groundbreaker v219 generation, old saves and three real widths
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
@@ -13,23 +13,23 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: e351ea5ffcbb78fb8b61ca049f6f434891fb3a27
-          fetch-depth: 5
+          ref: e7c239df4fefc986893c57bc78ae9c8e71cbd8dc
+          fetch-depth: 6
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Exact parent and tree, no changes to engine, AI, save or GameClient
+      - name: Exact parent and tree, no changes to AI or GameClient
         run: |
-          test "$(git rev-parse HEAD)" = "e351ea5ffcbb78fb8b61ca049f6f434891fb3a27"
-          test "$(git rev-parse HEAD^{tree})" = "08f86f5ba1fb09f7a9971d35c48d4f4c016bd670"
-          test "$(git rev-parse HEAD^)" = "ccca0c29d40ce7521c6085d1fbcdb56871cc159a"
-          git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts app/GameClient.tsx
+          test "$(git rev-parse HEAD)" = "e7c239df4fefc986893c57bc78ae9c8e71cbd8dc"
+          test "$(git rev-parse HEAD^{tree})" = "4e8e5931b17673135fc712f7153f50d435231f47"
+          test "$(git rev-parse HEAD^)" = "e351ea5ffcbb78fb8b61ca049f6f434891fb3a27"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts app/GameClient.tsx
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v218-bruiser-evidence.json":"80fc9239d6c61ed55cf1efcf926947b73cfb51adae0cc6c40ba86612a3535af2","docs/card-pool-research/2026-12-31-v218-bruiser-protocol.json":"850d30c085ee0b4d6088ff54fd396dfef634a71b2520559bb35c35e3b6c09848","docs/card-pool-research/2026-12-31-v218-bruiser-raw.jsonl.gz":"ffe6a65b317dadf5d38ed2d2dbe7ba4b9ba89a45406e00f579828333cdcda8dd","docs/card-pool-research/2026-12-31-v218-bruiser-report.json":"ecfb203e0c8fdc96e752afc6f7b9e068863ffa9e35db1d241de6cab17c3bb638","docs/card-pool-research/2026-12-31-v218-bruiser-seeds.json":"5114f7abdfb2ddadabeae6478cccd26ad2419053a2a357879b8df13da9644d57","docs/card-pool-research/2026-12-31-v218-bruiser.md":"9f5b28e11554560c57141986153c61b6c6b50939b41e1e4344e0cab709bb20e7","lib/game/content.ts":"23f4a29e0d5144ff8f5e638e5df4995304e5dee83dfd56cd6ee6fce29e336070","lib/game/s15-rotation-v217.ts":"4675db1e89e0934615129724ede951735d40c163cea085b30e746df9233f64a8","lib/game/s15-rotation-v218.ts":"995f49b58dd570aad2fbfc8f02d7655e011454c748f10a71bc06d5f268635057","package.json":"1875a37de26b2ef54d29cf6ec33a44594dfaefae283fbebaec546bec09c4c57f","scripts/ai-seed-ledger.ts":"ebb60b31694ffbacb61f75b12796f71225e205410c9b346eaa61f17f50a73db0","scripts/smoke-s15-v218-bruiser.ts":"9e4fea67d18a772ca425c13a6db4ab33f13bef297666e8c548924312551339a5","scripts/verify-v218-bruiser-archive.mjs":"3c56248a1d54ac5262715523c0e9a68703fe8f03a4290afb9763b4d84c5d2c7e","scripts/verify-v218-bruiser-browser.mjs":"d5aac89c1a76bf682590f130578396134993b48e0eb39a76bf42fdb41a63cd2e","tests/aberration-deity-foundation.test.ts":"922c5fbb317339ea31b76f595113e857b66ac6c2da87f7ac394bb040dec859a1","tests/abyssal-bruiser-discover-v218.test.ts":"dbec84f4ad4551fb85639d2040bc6a994759ad827c26ab254722fc99838facb2","tests/abyssal-bruiser-v218.test.ts":"086bd4a97d193b9fd6c703238beb513731fc3c21a0a8842a63a835ff63e20237","tests/ai-strategy.test.ts":"86de720ca5d95255e8009b8a40cec9aa604c77a57e0ab5804b368377cc7327ce","tests/frostlamp-season.test.ts":"18ec091b08580ee97b39e6ae87229cdc938582bb9f09df1067dd0054be2406f6"}''')
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v219-groundbreaker-evidence.json":"96659953410aa087145d5909bcf6cd977f4444b7458872ec8f24a9b46d351ffe","docs/card-pool-research/2026-12-31-v219-groundbreaker-protocol.json":"7cc5587ec3da72b5aeed529f65fb3adb0e7200e9ab4cb67a1186dec182ebe62f","docs/card-pool-research/2026-12-31-v219-groundbreaker-raw.jsonl.gz":"ce9d4274c01e515c68e1069d6f09d4cae3e270573a5a7d668fff3b8a65a6d407","docs/card-pool-research/2026-12-31-v219-groundbreaker-report.json":"63569fa1fbd9b2eac1f52d96c538db300bb3aadbf8dc214717bb9d410d25c82a","docs/card-pool-research/2026-12-31-v219-groundbreaker-seeds.json":"bc61f4e2bdbbf943dd3823b02ae94a56c5a50eaca6adde30937f9ead15d22692","docs/card-pool-research/2026-12-31-v219-groundbreaker.md":"1eddc13414c489a024b451f46ab7af8e717f332c13c4a02f9cbb1cd56f0c1397","lib/game/content.ts":"75285a4a0723050afef31f89b48e10072699e7a45dd319e938129b6d6e6d4cb7","lib/game/engine.ts":"048e473b035bc89e6df7776b29ade970b8fbdec01d1d48158c13bf424b657365","lib/game/lobby-systems.ts":"77fe6f78d9299ba4ad04961a2856cddd2dc9bb77c51b1e187a8c31a522fc8477","lib/game/s15-rotation-v218.ts":"70aff106e6c0ff22e015e376a1495c9f678c051619b29d75c75ff38eef241749","lib/game/s15-rotation-v219.ts":"421f16cad2f7d7edb831c508592ed2bc0825fbd449f6f8e23d342c644c2eb51c","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","package.json":"33e7179fd0e1963115b843f264e37f103f4e7789ae74df169c237d5622628502","scripts/ai-seed-ledger.ts":"24aa9346964fb06b2683ca14b2541e07901b7c7c371d90b664b5507466d0ec1b","scripts/smoke-s15-v219-groundbreaker.ts":"c0762430cda06984cc3bf8a597aba170980aa2e3a57e8de9c5f9eaad5a6d20e5","scripts/verify-v219-groundbreaker-archive.mjs":"f8be53109233fbedd282d5144711ee40f56e6aa81379183fd82342535c823a3b","scripts/verify-v219-groundbreaker-browser.mjs":"6c301a5ec49347deac6697d15898258bba6e59a07d9148a0e5cb86028d9bb411","tests/aberration-deity-foundation.test.ts":"d6acb46e6067d0231aca68beb9de223646826735dbb61ec6b16a09d7c6812584","tests/ai-strategy.test.ts":"c41eff13a1252e80cd5c4450216a6c18616fbc44f8c261e61175494618f78c14","tests/frostlamp-season.test.ts":"f78c73f91bed1b957943df3257d29fbc92335a908597072c821836dd67f65ab9","tests/groundbreaker-v219.test.ts":"bef337ba0199075823a00bf36db4070f11a1084dfbe1b7e66fb3a17e3ee0d4b1"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -46,19 +46,25 @@ jobs:
           ./node_modules/.bin/eslint app/GameClient.tsx
       - run: npm run check
       - name: Obtain prior three and current ordinary/golden actual artworks
-        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924
       - run: npm run build:pages
       - name: Three exact frozen research candidates reconstructed and prior and current original journals verified without replay
         run: |
           node scripts/verify-ai-pendant-visible-v7-archive.mjs
           node scripts/verify-ai-music-visible-v7-archive.mjs
           node scripts/verify-ai-bob-visible-v7-archive.mjs
-          node scripts/verify-v218-bruiser-archive.mjs
+          git worktree add --detach /tmp/r255-parent HEAD^
           mkdir -p /tmp/r254-parent
-          git archive HEAD^ | tar -xf - -C /tmp/r254-parent
-          node --experimental-strip-types scripts/smoke-s15-v218-bruiser.ts --baseline-dir /tmp/r254-parent --manifest docs/card-pool-research/2026-12-31-v218-bruiser-seeds.json --protocol docs/card-pool-research/2026-12-31-v218-bruiser-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v218-bruiser-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v218-bruiser-report.json
+          git archive HEAD^^ | tar -xf - -C /tmp/r254-parent
+          (
+            cd /tmp/r255-parent
+            node scripts/verify-v218-bruiser-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v218-bruiser.ts --baseline-dir /tmp/r254-parent --manifest docs/card-pool-research/2026-12-31-v218-bruiser-seeds.json --protocol docs/card-pool-research/2026-12-31-v218-bruiser-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v218-bruiser-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v218-bruiser-report.json
+          )
+          node scripts/verify-v219-groundbreaker-archive.mjs
+          node --experimental-strip-types scripts/smoke-s15-v219-groundbreaker.ts --baseline-dir /tmp/r255-parent --manifest docs/card-pool-research/2026-12-31-v219-groundbreaker-seeds.json --protocol docs/card-pool-research/2026-12-31-v219-groundbreaker-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v219-groundbreaker-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v219-groundbreaker-report.json
       - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r254-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+        run: npm install --prefix /tmp/hstone-r255-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
       - name: Check normal system fonts for real Chinese screenshot evidence
         run: |
           if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
@@ -72,15 +78,21 @@ jobs:
           fc-match :lang=zh
       - name: All 18 real v217/v216 flows at three viewports plus every actual lock and handoff
         env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r254-browser
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r255-browser
           FONTCONFIG_PATH: /etc/fonts
           FONTCONFIG_FILE: /etc/fonts/fonts.conf
         run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
       - name: Actual new and old Abyssal Bruiser gold, real user cast, frozen save and reload in three widths
         env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r254-browser
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r255-browser
           FONTCONFIG_PATH: /etc/fonts
           FONTCONFIG_FILE: /etc/fonts/fonts.conf
         run: node --experimental-strip-types scripts/verify-v218-bruiser-browser.mjs
+      - name: Actual six new and old Groundbreaker Portrait choices, payment, real play, and two full-state reloads at each width
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r255-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v219-groundbreaker-browser.mjs
       - name: Exact tree remains unchanged
         run: git diff --exit-code
