@@ -60,6 +60,7 @@ try{
   const cardShot=await option.screenshot({type:"jpeg",quality:72});await press(option);await press(page.getByTestId("confirm-trinket-choice"));
   await page.waitForFunction(({key,ID})=>JSON.parse(localStorage.getItem(key))?.players[0]?.trinketIds.includes(ID),{key,ID},{timeout:20000});await page.getByTestId("skip-trinket-choice-presentation").waitFor({state:"hidden",timeout:20000});
   await exact(f.acquired);await reload(f.acquired);
+  const hud=page.getByTestId("trinket-hud");assert.match(await hud.getAttribute("title"),/本回合还可用生命购买1张/);assert.match(await hud.getAttribute("aria-label"),/本回合还可用生命购买1张/);
 
 
 
@@ -68,9 +69,10 @@ try{
   const purchase={type:isDemon?"BUY_MINION":"BUY_TAVERN_SPELL",...(isDemon?{shopIndex:0}:{spellInstanceId:offer.instanceId})};
   const bought=gameReducer(native,purchase);assert.equal(bought.players[0].gold,human.gold);assert.equal(bought.players[0].health,human.health-quote.cost);assert.equal(bought.players[0].trinketCounters[ID],1);
   const market=page.getByTestId(isDemon?"shop-card-0":"tavern-spell-offer-0");await press(market);const buyButton=page.getByTestId(isDemon?"buy-selected":"buy-selected-tavern-spell");await buyButton.waitFor();assert.match(await buyButton.innerText(),new RegExp("购买 · "+quote.cost+" 生命"));assert.ok(await buyButton.isEnabled());
+  await page.waitForFunction(({testId,cardId})=>{const img=document.querySelector('[data-testid="'+testId+'"] .card-art img');return img?.complete&&img.naturalWidth>0&&img.src.includes(cardId);},{testId:isDemon?"shop-card-0":"tavern-spell-offer-0",cardId:offer.cardId},{timeout:30000});
   const offerShot=await market.screenshot({type:"jpeg",quality:72});await press(buyButton);await exact(bought);
   if(touch){const panel=page.locator(".info-panel");if(await panel.getAttribute("data-open")==="true"){await press(panel.getByRole("button",{name:"关闭详情面板"}));await page.locator('.info-panel[data-open="false"]').waitFor();}}
-  await reload(bought);native=normalizePersistedGameState(clean(bought));assert.equal(native.players[0].trinketCounters[ID],1);
+  await reload(bought);assert.match(await hud.getAttribute("title"),/生命购买已使用/);assert.match(await hud.getAttribute("aria-label"),/生命购买已使用/);native=normalizePersistedGameState(clean(bought));assert.equal(native.players[0].trinketCounters[ID],1);
   const battle=gameReducer(native,{type:"END_TURN"});assert.equal(battle.phase,"combat");
   await press(page.getByTestId("end-turn"));await exact(battle);
   if(touch){const panel=page.locator(".info-panel");await page.locator('.info-panel[data-open="true"]').waitFor({timeout:30000});const close=panel.getByRole("button",{name:"关闭详情面板"});await close.waitFor();
@@ -79,7 +81,7 @@ try{
   const result=page.getByTestId("continue-after-combat");await result.waitFor({timeout:45000});await result.scrollIntoViewIfNeeded();await page.waitForFunction(()=>{const e=document.querySelector('[data-testid="continue-after-combat"]');if(!e)return false;const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.width>0&&r.height>0&&!!hit&&e.contains(hit);},null,{timeout:15000});
 
 
-  const next=gameReducer(battle,{type:"CONTINUE"});await press(result);await exact(next);assert.equal(next.phase,"recruit");assert.equal(next.players[0].trinketCounters[ID],0);await reload(next);
+  const next=gameReducer(battle,{type:"CONTINUE"});await press(result);await exact(next);assert.equal(next.phase,"recruit");assert.equal(next.players[0].trinketCounters[ID],0);await reload(next);assert.match(await hud.getAttribute("title"),/本回合还可用生命购买1张/);assert.match(await hud.getAttribute("aria-label"),/本回合还可用生命购买1张/);
   assert.equal(await page.evaluate(()=>location.origin),"http://localhost:3000");assert.deepEqual(errors,[]);
   console.log("R262_CARD "+JSON.stringify({width:viewport.width,version:f.v,cardId:f.cardId,actualChoice:true,actualEndTurn:true,actualGold:f.cost,actualHealthQuote:quote.cost,healthBefore:human.health,healthAfter:bought.players[0].health,progress:1,nextProgress:0,exactWholeStateReloads:4,cardSha:createHash("sha256").update(cardShot).digest("hex"),offerSha:createHash("sha256").update(offerShot).digest("hex"),actualWrites:await page.evaluate(()=>window.__r262Writes.length)}));await context.close();
  }

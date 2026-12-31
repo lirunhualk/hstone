@@ -1,0 +1,90 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 738,
+    "saveChecks": 738,
+    "parityChecks": 738,
+    "demonLobbies": 13,
+    "byCard": [
+      {
+        "cardId": "BG32_MagicItem_821",
+        "offers": 4,
+        "affordable": 4,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 0,
+        "sources": [
+          "free"
+        ],
+        "payments": 2,
+        "positiveQuotedHealth": 2,
+        "zeroQuote": 0,
+        "quotedHealth": 4,
+        "netHealthArmor": 4,
+        "restored": 0,
+        "profiles": [
+          "deathrattle"
+        ]
+      },
+      {
+        "cardId": "BG32_MagicItem_822",
+        "offers": 3,
+        "affordable": 3,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "payments": 0,
+        "positiveQuotedHealth": 0,
+        "zeroQuote": 0,
+        "quotedHealth": 0,
+        "netHealthArmor": 0,
+        "restored": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 128,
+    "saveChecks": 128,
+    "parityChecks": 128,
+    "demonLobbies": 2,
+    "byCard": [
+      {
+        "cardId": "BG32_MagicItem_821",
+        "offers": 2,
+        "affordable": 2,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "payments": 0,
+        "positiveQuotedHealth": 0,
+        "zeroQuote": 0,
+        "quotedHealth": 0,
+        "netHealthArmor": 0,
+        "restored": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG32_MagicItem_822",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "payments": 0,
+        "positiveQuotedHealth": 0,
+        "zeroQuote": 0,
+        "quotedHealth": 0,
+        "netHealthArmor": 0,
+        "restored": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "fd41e646c7550c94c0d3808e222efe8b97a34ba4ad3e6ab28f19823f51b93fa7",
+  "formalAiPromotion": false
+}
