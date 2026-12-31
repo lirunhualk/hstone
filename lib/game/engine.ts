@@ -1,3 +1,4 @@
+import {hasV216Rules,S15_JAR_O_GEMS_ID} from "./s15-rotation-v216.ts";
 import {hasV215Rules,isMagneticEconomyTrinket} from "./s15-rotation-v215.ts";
 import {hasV214Rules,isRefreshEconomyTrinket,cursedCrystalValue} from "./s15-rotation-v214.ts";
 import {hasV213Rules,isSpellEconomyPrice,S15_GREATER_CYCLONE_ID} from "./s15-rotation-v213.ts";
@@ -739,9 +740,17 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(cardId===S15_JAR_O_GEMS_ID)jarObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isMagneticEconomyTrinket(cardId))magneticEconomyObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isRefreshEconomyTrinket(cardId))refreshEconomyObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
 }
+type JarTarget={id:string;tribes:readonly Tribe[];golden:boolean;health:number};
+type JarPulse={id:string;eventIndex:number;expectedAttack:number;expectedHealth:number;attackDelta:number;healthDelta:number;gemAttackDelta:number;gemHealthDelta:number;retentionMultiplier:number};
+export type JarReceipt=
+ |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |{kind:"attack";seat:PlayerId;profile:string;round:number;opponent:PlayerId;id:string;ghost:boolean;eventIndex:number;attackerId:string;attackerTribes:readonly Tribe[];attackerAlive:boolean;attackAmount:number;counterBefore:number;counterAfter:number;triggered:boolean;gemAttack:number;gemHealth:number;targets:JarTarget[];pulses:JarPulse[]}
+ |{kind:"settle";seat:PlayerId;profile:string;round:number;opponent:PlayerId;ghost:boolean;eventIndex:number;attackerId:string;targetId:string;attackDamage:number;defenderDamage:number;actualDamage:number;shieldBroken:boolean;cancelled:boolean};
+const jarObservers=new WeakMap<GameState,(r:JarReceipt)=>void>();
 type MagneticEconomyDraw={definitionId:string;id:string;magnetic:boolean;mech:boolean;tier:number;poolCopies:number;poolBefore:number;poolAfter:number};
 export type MagneticEconomyReceipt=
  |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
@@ -934,7 +943,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -4569,7 +4578,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId)||definition.cardId===S15_JAR_O_GEMS_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4658,7 +4667,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId))?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId)||definition.cardId===S15_JAR_O_GEMS_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -4963,6 +4972,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const jarObserver=jarObservers.get(state);
+    if(jarObserver)for(const d of drawn.filter(d=>d.cardId===S15_JAR_O_GEMS_ID))jarObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const magneticObserver=magneticEconomyObservers.get(state);
     if(magneticObserver)for(const d of drawn.filter(d=>isMagneticEconomyTrinket(d.cardId)))magneticObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const refreshEconomyObserver=refreshEconomyObservers.get(state);
@@ -33861,6 +33872,7 @@ function triggerCombatAttackTrinkets(
   context: CombatContext,
   ownerId: PlayerId,
   attacker: MinionInstance,
+  attackEventIndex:number,
 ): void {
   for (const kibble of combatTrinketsByCardId(
     context,
@@ -33953,40 +33965,28 @@ function triggerCombatAttackTrinkets(
     }
   }
 
-  trinketCopiesjar: for (const jar of combatTrinketsByCardId(
-    context,
-    ownerId,
-    COMBAT_TRINKET_CARD_IDS.jarOfGems,
-  )) {
-    const attacks =
-      trinketCombatCounter(context, ownerId, jar, "attacks") + 1;
-    if (attacks < 2) {
-      setTrinketCombatCounter(
-        context,
-        ownerId,
-        jar,
-        "attacks",
-        attacks,
-      );
-      continue trinketCopiesjar;
+  for (const jar of combatTrinketsByCardId(context,ownerId,COMBAT_TRINKET_CARD_IDS.jarOfGems)) {
+    const newRule=hasV216Rules(context.state.contentVersion),before=trinketCombatCounter(context,ownerId,jar,"attacks");
+    const attackerAlive=attacker.health>0,attackerTribes=[...attacker.tribes],qualifies=attackerAlive&&minionHasTribe(attacker,"quilboar");
+    const triggered=newRule?qualifies:before+1>=2,after=newRule?before:triggered?0:before+1;
+    if(!newRule)setTrinketCombatCounter(context,ownerId,jar,"attacks",after);
+    const observe=jarObservers.get(context.state),owner=findPlayer(context.state,ownerId);
+    const targets=triggered?context.boards[ownerId].filter(m=>m.health>0&&minionHasTribe(m,"quilboar")):[];
+    const snapshots:JarTarget[]=observe?targets.map(m=>({id:m.instanceId,tribes:[...m.tribes],golden:m.golden,health:m.health})):[];
+    const pulses:JarPulse[]=[];
+    if(triggered){
+      pushBattleEvent(context.events,{type:"trigger",actorPlayerId:ownerId,actorInstanceId:jar.id,targetPlayerId:ownerId,
+        message:newRule?`${jar.name}在友方野猪人攻击后对所有友方野猪人各使用一张鲜血宝石。`:`${jar.name}在两次友方攻击后对所有友方野猪人使用鲜血宝石。`});
+      for(const target of targets){
+        const start=context.events.length,gemAttackBefore=target.bloodGemAttack,gemHealthBefore=target.bloodGemHealth,expectedAttack=owner?.bloodGemAttack??0,expectedHealth=owner?.bloodGemHealth??0;
+        applyCombatBloodGemPulse(context,ownerId,target,{actorInstanceId:jar.id,sourceLabel:jar.name});
+        if(observe){
+          const e=context.events.slice(start).find(e=>e.type==="buff"&&e.actorInstanceId===jar.id&&e.targetInstanceId===target.instanceId);
+          if(e?.minion?.kind==="minion")pulses.push({id:target.instanceId,eventIndex:e.index,expectedAttack,expectedHealth,attackDelta:e.attackDelta??0,healthDelta:e.healthDelta??0,gemAttackDelta:e.minion.bloodGemAttack-gemAttackBefore,gemHealthDelta:e.minion.bloodGemHealth-gemHealthBefore,retentionMultiplier:e.retentionMultiplier??0});
+        }
+      }
     }
-    setTrinketCombatCounter(context, ownerId, jar, "attacks", 0);
-    const targets = context.boards[ownerId].filter(
-      (minion) => minion.health > 0 && minionHasTribe(minion, "quilboar"),
-    );
-    pushBattleEvent(context.events, {
-      type: "trigger",
-      actorPlayerId: ownerId,
-      actorInstanceId: jar.id,
-      targetPlayerId: ownerId,
-      message: `${jar.name}在两次友方攻击后对所有友方野猪人使用鲜血宝石。`,
-    });
-    for (const target of targets) {
-      applyCombatBloodGemPulse(context, ownerId, target, {
-        actorInstanceId: jar.id,
-        sourceLabel: jar.name,
-      });
-    }
+    if(observe)observe({kind:"attack",seat:ownerId,profile:getAiStrategyProfile(ownerId).id,round:context.state.round,opponent:opponentId(context,ownerId),id:jar.id,ghost:context.ghostOwnerId===ownerId,eventIndex:attackEventIndex,attackerId:attacker.instanceId,attackerTribes,attackerAlive,attackAmount:context.events[attackEventIndex]?.amount??0,counterBefore:before,counterAfter:after,triggered,gemAttack:owner?.bloodGemAttack??0,gemHealth:owner?.bloodGemHealth??0,targets:snapshots,pulses});
   }
 }
 
@@ -40900,6 +40900,8 @@ function performAttackStrike(
       )
     : [];
 
+  const attackEventIndex=context.events.length;
+  const observe=jarObservers.get(context.state),observeJar=observe&&combatTrinketsByCardId(context,ownerId,S15_JAR_O_GEMS_ID).length>0?observe:undefined;
   pushBattleEvent(context.events, {
     type: "attack",
     actorPlayerId: ownerId,
@@ -40948,7 +40950,7 @@ function performAttackStrike(
       message: `${attacker.name}发动攻击后失去了潜行。`,
     });
   }
-  triggerCombatAttackTrinkets(context, ownerId, attacker);
+  triggerCombatAttackTrinkets(context, ownerId, attacker,attackEventIndex);
   triggerAfterFriendlyAttacks(context, ownerId, attacker);
   // Hero power: count friendly attacks for arannaAttacks / luoAttacks
   const attackOwner = persistentCombatOwner(context, ownerId);
@@ -40982,6 +40984,7 @@ function performAttackStrike(
       (minion) => minion.instanceId === target.instanceId,
     )
   ) {
+    observeJar?.({kind:"settle",seat:ownerId,profile:getAiStrategyProfile(ownerId).id,round:context.state.round,opponent:enemyId,ghost:context.ghostOwnerId===ownerId,eventIndex:attackEventIndex,attackerId:attacker.instanceId,targetId:target.instanceId,attackDamage:0,defenderDamage:0,actualDamage:0,shieldBroken:false,cancelled:true});
     resolveCombatDeaths(context);
     return true;
   }
@@ -40996,6 +40999,7 @@ function performAttackStrike(
   const targetPoisonous = target.poisonous;
   const damageObservations: CombatDamageObservation[] = [];
   const finishDefenderReceipt=beginResilientExchangeReceipt(context,enemyId,attacker,target,"defender",attackDamage,defenderDamage,attackerPoisonous);
+  const targetEventIndex=context.events.length;
   const targetObservation = dealCombatDamage(
     context,
     ownerId,
@@ -41007,6 +41011,7 @@ function performAttackStrike(
     true,
   );
   finishDefenderReceipt?.(targetObservation);
+  if(observeJar)observeJar({kind:"settle",seat:ownerId,profile:getAiStrategyProfile(ownerId).id,round:context.state.round,opponent:enemyId,ghost:context.ghostOwnerId===ownerId,eventIndex:attackEventIndex,attackerId:attacker.instanceId,targetId:target.instanceId,attackDamage,defenderDamage,actualDamage:targetObservation?.amount??0,shieldBroken:context.events.slice(targetEventIndex).some(e=>e.type==="shieldBroken"&&e.targetInstanceId===target.instanceId&&e.actorInstanceId===attacker.instanceId),cancelled:false});
   if (targetObservation) {
     damageObservations.push(targetObservation);
   }
@@ -46950,6 +46955,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Native Jar attack declarations, actual gem pulses and settled strike damage. */
+export function advanceHeadlessGameWithJarDiagnostics(state:GameState,observe:(r:JarReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:JarReceipt[]=[];jarObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{jarObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Actual magnetic economy receipts, without modifying decisions. */
 export function advanceHeadlessGameWithMagneticEconomyDiagnostics(state:GameState,observe:(r:MagneticEconomyReceipt)=>void):GameState{

@@ -1,0 +1,70 @@
+{
+  "officialPatch": "https://hearthstone.blizzard.com/en-gb/news/24307311/3702-patch-notes",
+  "scope": "Official 37.0.2 0 to 3 Gold, every friendly Quilboar attack, one Blood Gem on each friendly Quilboar. Fixed 260747 EN has grammatical plural “Blood Gems” but official patch and ZH clearly one. Preserve native attack declaration hook timing (before strike damage), existing combat gem retention and ghost guard; no other event timing modified.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_546",
+          "dbfId": 112398,
+          "name": "Jar o' Gems",
+          "cost": 0,
+          "text": "[x]After 2 friendly minions\nattack each combat, this\nplays a <b>Blood Gem</b> on all\n    your Quilboar. <i>(2 left!)</i>",
+          "battlegroundsAssociatedRaces": [
+            "QUILBOAR"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_546",
+          "dbfId": 112398,
+          "name": "罐装宝石",
+          "cost": 0,
+          "text": "每场战斗中，在2个友方随从攻击后，本饰品对你的所有野猪人各使用一张<b>鲜血宝石</b>。<i>（还剩2个！）</i>",
+          "battlegroundsAssociatedRaces": [
+            "QUILBOAR"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_546",
+          "dbfId": 112398,
+          "name": "Jar o' Gems",
+          "cost": 3,
+          "text": "After a friendly Quilboar attacks each combat, this plays a <b>Blood Gem</b>s on all your Quilboar.",
+          "battlegroundsAssociatedRaces": [
+            "QUILBOAR"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_546",
+          "dbfId": 112398,
+          "name": "罐装宝石",
+          "cost": 3,
+          "text": "每场战斗中，在一个友方野猪人攻击后，本饰品对你的所有野猪人各使用一张<b>鲜血宝石</b>。",
+          "battlegroundsAssociatedRaces": [
+            "QUILBOAR"
+          ]
+        }
+      ]
+    }
+  ]
+}
