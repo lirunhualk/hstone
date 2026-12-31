@@ -1,0 +1,114 @@
+{
+  "officialPatch": "https://hearthstone.blizzard.com/en-gb/news/24307311/3702-patch-notes",
+  "scope": "Bob-blehead zero Gold gives 2→3 Gold; other existing effects unchanged. Rockin Music Box 1→0; Reflective Pendant 6→5. Fixed bilingual current values and official 37.0.2. Preserve existing native lower-tier filter and explicit custom system tier-match precedence; do not enable absent Reusable Batteries.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_998",
+          "dbfId": 113101,
+          "name": "Bob-blehead",
+          "cost": 0,
+          "text": "[x]Gain 2 Gold.\nThe Tavern no longer offers\ncards from Tier 1 or Tier 2."
+        },
+        {
+          "id": "BG30_MagicItem_430",
+          "dbfId": 112079,
+          "name": "Rockin' Music Box",
+          "cost": 1,
+          "text": "[x]Get a random <b>Battlecry</b>\nminion. At the start of\neach turn, get another."
+        },
+        {
+          "id": "BG30_MagicItem_706",
+          "dbfId": 117857,
+          "name": "Reflective Pendant",
+          "cost": 6,
+          "text": "[x]Get a plain copy of a\nrandom friendly minion.\nAt the start of each turn,\nrepeat this."
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_998",
+          "dbfId": 113101,
+          "name": "鲍勃摇头玩偶",
+          "cost": 0,
+          "text": "获得2枚铸币。酒馆中不会再提供等级1和等级2的牌。"
+        },
+        {
+          "id": "BG30_MagicItem_430",
+          "dbfId": 112079,
+          "name": "摇滚音乐盒",
+          "cost": 1,
+          "text": "随机获取一张\n<b>战吼</b>随从牌。在每个回合开始时，再获取一张。"
+        },
+        {
+          "id": "BG30_MagicItem_706",
+          "dbfId": 117857,
+          "name": "映像吊坠",
+          "cost": 6,
+          "text": "获取一个随机友方随从的一张原始版复制。在每个回合开始时，重复此效果。"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_998",
+          "dbfId": 113101,
+          "name": "Bob-blehead",
+          "cost": 0,
+          "text": "[x]Gain 3 Gold.\nThe Tavern no longer offers\ncards from Tier 1 or Tier 2."
+        },
+        {
+          "id": "BG30_MagicItem_430",
+          "dbfId": 112079,
+          "name": "Rockin' Music Box",
+          "cost": 0,
+          "text": "[x]Get a random <b>Battlecry</b>\nminion. At the start of\neach turn, get another."
+        },
+        {
+          "id": "BG30_MagicItem_706",
+          "dbfId": 117857,
+          "name": "Reflective Pendant",
+          "cost": 5,
+          "text": "[x]Get a plain copy of a\nrandom friendly minion.\nAt the start of each turn,\nrepeat this."
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_998",
+          "dbfId": 113101,
+          "name": "鲍勃摇头玩偶",
+          "cost": 0,
+          "text": "获得3枚铸币。酒馆中不会再提供等级1和等级2的牌。"
+        },
+        {
+          "id": "BG30_MagicItem_430",
+          "dbfId": 112079,
+          "name": "摇滚音乐盒",
+          "cost": 0,
+          "text": "随机获取一张\n<b>战吼</b>随从牌。在每个回合开始时，再获取一张。"
+        },
+        {
+          "id": "BG30_MagicItem_706",
+          "dbfId": 117857,
+          "name": "映像吊坠",
+          "cost": 5,
+          "text": "获取一个随机友方随从的一张原始版复制。在每个回合开始时，重复此效果。"
+        }
+      ]
+    }
+  ]
+}
