@@ -1,0 +1,129 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 720,
+    "saveChecks": 720,
+    "parityChecks": 720,
+    "undeadLobbies": 10,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_547",
+        "offers": 10,
+        "affordable": 10,
+        "chosen": 8,
+        "acquisitions": 8,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free",
+          "free",
+          "free",
+          "free",
+          "free",
+          "free",
+          "free"
+        ],
+        "pulses": 266,
+        "attack": 266,
+        "targets": 1627,
+        "profiles": [
+          "deathrattle",
+          "magnetic",
+          "triple"
+        ]
+      },
+      {
+        "cardId": "BG32_MagicItem_276",
+        "offers": 5,
+        "affordable": 5,
+        "chosen": 3,
+        "acquisitions": 3,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free",
+          "free"
+        ],
+        "pulses": 32,
+        "attack": 64,
+        "targets": 249,
+        "profiles": [
+          "balanced",
+          "triple",
+          "deathrattle"
+        ]
+      },
+      {
+        "cardId": "BG30_MagicItem_547t",
+        "offers": 3,
+        "affordable": 3,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 0,
+        "sources": [
+          "free"
+        ],
+        "pulses": 6,
+        "attack": 12,
+        "targets": 12,
+        "profiles": [
+          "tempo"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 152,
+    "saveChecks": 152,
+    "parityChecks": 152,
+    "undeadLobbies": 1,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_547",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "pulses": 0,
+        "attack": 0,
+        "targets": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG32_MagicItem_276",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "pulses": 0,
+        "attack": 0,
+        "targets": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG30_MagicItem_547t",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 0,
+        "sources": [
+          "free"
+        ],
+        "pulses": 40,
+        "attack": 80,
+        "targets": 303,
+        "profiles": [
+          "economy"
+        ]
+      }
+    ]
+  },
+  "rawSha256": "79d7ba55095de60709f33bb88552c92f94811b4df61a4bb2a5190ac62eea8437",
+  "formalAiPromotion": false
+}

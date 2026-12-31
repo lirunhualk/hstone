@@ -1,74 +1,370 @@
-name: "R259 frozen second natural sample (validation only, no deploy)"
+name: "R259 v220 Undead trinket price: complete historical plus all actual three-width scenarios"
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-natural:
+  exact-candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 0c605aa138a26e2dce7bc64d52468fcaef686ad5
-          fetch-depth: 2
+          ref: 842668c4bdedb13f3839d514a9b0c787bbc21a92
+          fetch-depth: 10
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Exact staging tree, parent, frozen source and first partial archive
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "0c605aa138a26e2dce7bc64d52468fcaef686ad5"
-          test "$(git rev-parse HEAD^{tree})" = "eb54b478660a87c85ec1ed3873bf3b614b29a022"
+          test "$(git rev-parse HEAD)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          test "$(git rev-parse HEAD^{tree})" = "2b4792c3dd270603a9b4fbbf6d27319b7b34b5fb"
           test "$(git rev-parse HEAD^)" = "7e10bcc5b2286fdac613fde7b3eac694d6506e29"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
           python - <<'PY'
-          import pathlib,hashlib,json,subprocess,gzip
-          p="docs/card-pool-research/2026-12-31-v220-undead-aura"
-          read=lambda f:pathlib.Path(f).read_bytes()
-          sha=lambda b:hashlib.sha256(b).hexdigest()
-          protocol=json.loads(read(p+"-protocol.json"))
-          assert sha(read(p+"-protocol.json"))=="7e6cde40e647611fb6a45dfbb446b502422b361cb3950b31194ae90bc95e07a8"
-          assert sha(read(p+"-seeds.json"))==protocol["manifestSha256"]
-          assert sha(read(p+"-evidence.json"))==protocol["evidenceSha256"]
-          for f,h in protocol["sources"].items():
-              b=subprocess.check_output(["git","show","HEAD^:"+f]) if f=="scripts/ai-seed-ledger.ts" else read(f)
-              assert sha(b)==h,f
-          old=json.loads(read(p+"-interrupted-protocol.json"))
-          assert sha(read(p+"-interrupted-protocol.json"))=="e111cad314906482338e97505e45f08f96a810f012e8bc570df5884fd6d5746f"
-          assert sha(read(p+"-interrupted-seeds.json"))==old["manifestSha256"]
-          assert sha(read("scripts/smoke-s15-v220-undead-aura-interrupted.ts"))==old["sources"]["scripts/smoke-s15-v220-undead-aura.ts"]
-          raw=gzip.decompress(read(p+"-interrupted-raw.jsonl.gz"))
-          assert sha(raw)=="c2baad3fe4fa946378efd447e7f1438ab3d46fbbdcdfde60c89719c5abcb4a8d"
-          rows=[json.loads(line) for line in raw.splitlines()]
-          assert len(rows)==14 and all(r["status"]=="gameOver" and not r["old"] and r["phases"]==r["saves"]==r["parity"] for r in rows)
-          assert sum(r["phases"] for r in rows)==484
-          print("EXACT_NATURAL_PREFLIGHT_OK",len(protocol["sources"]),"14 prior rows kept separately")
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v220-undead-aura-evidence.json":"dbcbd57a57e696e2df1130cbcec6b27747607f6d3105cfe953be1f36748db038","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-protocol.json":"e111cad314906482338e97505e45f08f96a810f012e8bc570df5884fd6d5746f","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-raw.jsonl.gz":"ad6a3cbc25d96b7f2c106e19f76ddca77c41de7bb012a9d1c84f4bd3c4130676","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-seeds.json":"2ab173f524fa6e897f5dd19602cf9ca55a4e2c0189b79b93d12629c6eaa8e190","docs/card-pool-research/2026-12-31-v220-undead-aura-protocol.json":"7e6cde40e647611fb6a45dfbb446b502422b361cb3950b31194ae90bc95e07a8","docs/card-pool-research/2026-12-31-v220-undead-aura-raw.jsonl.gz":"310ce7921bddfe9ab0abc49f263dc5e56b82896376ad940fb764124f28da0526","docs/card-pool-research/2026-12-31-v220-undead-aura-report.json":"18cc926e7d36ac6e2ab7b8c718e25927cdeb830770d1ec01058e2acf8d6ef15a","docs/card-pool-research/2026-12-31-v220-undead-aura-seeds.json":"dcb5d69e558e8198ef1d34c73b2773b1da809018018f46f649e158fc0b420490","docs/card-pool-research/2026-12-31-v220-undead-aura.md":"e606cb2b64f664e1b0c70a54571ccb95fe117a460ad5bbde6dab762c191b4951","lib/game/content.ts":"66624ba80992259050bfcb0c7e5999e8eae383be3a8dbc29f2768eab8e0af1b4","lib/game/engine.ts":"e2fd54d42965ab980dad712e8ade04968a50443e7000b88a800db1af97065609","lib/game/lobby-systems.ts":"c9b82e3caff5c738dae7fa31649e75796b470d95e3a0a207b0cbad1c22c92fa8","lib/game/s15-rotation-v219.ts":"b203fc6ff0d71754a9d5c0303c7a59e3dbc8a9b00eb2e3d62ffab6012df5aeb4","lib/game/s15-rotation-v220.ts":"114de1cfdb45da2008a1cc7f12407cef1aaa47ae2b4172b588915d879798e1cd","package.json":"1282869939f313b7567fb5c6348e76d696530f7fc2d37b4bb0b813181c9ef1c8","scripts/ai-seed-ledger.ts":"45ebafcb033a7620311039e694b93356421fed981da0bd549ec5499820eb8e09","scripts/smoke-s15-v220-undead-aura-interrupted.ts":"b487935cd912c56b1d8e7d3e90b65a6151b74bb496972b80b2cf893edfeeff5e","scripts/smoke-s15-v220-undead-aura.ts":"c7f8239a3a27d7f9844267e3b178ff045220ef8e8e041a99fd5239fe5ce4f4df","scripts/verify-v220-undead-aura-archive.mjs":"a60645dd66860d2687d68452724bbc037be55b6c73e044c503ed195f7de39d23","scripts/verify-v220-undead-aura-browser.mjs":"a5844c182eb77b41e04e84f114b119df0ae4d5ccdcaef8985e6b766be9d2d537","tests/aberration-deity-foundation.test.ts":"7ba1e9edefbe1b523b874852e77e8ac60ee71bd2d980cfd96c3cbff90c399624","tests/ai-strategy.test.ts":"0be2f05fb0b90bc175372c51b847580d2b707f97985cd165ec6e5cf8cdd95f85","tests/frostlamp-season.test.ts":"568b4e9c477b4ef037565d3919caee71d404f9f9928fc70f270789b187182b26","tests/undead-aura-prices-v220.test.ts":"8f43e678a1ddb683f246cf0793e64022d4a0274e8471f4e693b37b3c386e7fc7"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
           PY
       - run: npm ci --no-audit --no-fund
-      - name: Native controls and TypeScript
+      - name: Exact AST nine-operand short-circuit proof and same-rule targeted GameClient lint
+        run: |
+          git worktree add --detach /tmp/r258-prior HEAD^
+          git worktree add --detach /tmp/r257-prior HEAD^^
+          git worktree add --detach /tmp/r256-prior HEAD^^^
+          git worktree add --detach /tmp/r255-prior HEAD^^^^
+          ln -s "$PWD/node_modules" /tmp/r256-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r257-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r258-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r255-prior/node_modules
+          (cd /tmp/r255-prior && node scripts/verify-interaction-lock-boolean.mjs)
+          (cd /tmp/r256-prior && node scripts/verify-aranna-presentation-scope.mjs)
+          (cd /tmp/r257-prior && node scripts/verify-loh-presentation-scope.mjs)
+          (cd /tmp/r258-prior && node scripts/verify-gallywix-presentation-scope.mjs)
+          ./node_modules/.bin/eslint app/GameClient.tsx lib/game/hero-powers.ts
+      - run: npm run check
+      - name: Obtain prior three and current ordinary/golden actual artworks
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276
+      - run: npm run build:pages
+      - name: Three exact frozen research candidates reconstructed and prior and current original journals verified without replay
+        run: |
+          node scripts/verify-ai-pendant-visible-v7-archive.mjs
+          node scripts/verify-ai-music-visible-v7-archive.mjs
+          node scripts/verify-ai-bob-visible-v7-archive.mjs
+          git worktree add --detach /tmp/r254-prior HEAD^^^^^
+          mkdir -p /tmp/r253-parent /tmp/r259-parent
+          git archive HEAD^^^^^^ | tar -xf - -C /tmp/r253-parent
+          git archive HEAD^ | tar -xf - -C /tmp/r259-parent
+          (
+            cd /tmp/r254-prior
+            node scripts/verify-v218-bruiser-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v218-bruiser.ts --baseline-dir /tmp/r253-parent --manifest docs/card-pool-research/2026-12-31-v218-bruiser-seeds.json --protocol docs/card-pool-research/2026-12-31-v218-bruiser-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v218-bruiser-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v218-bruiser-report.json
+          )
+          (
+            cd /tmp/r255-prior
+            node scripts/verify-v219-groundbreaker-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v219-groundbreaker.ts --baseline-dir /tmp/r254-prior --manifest docs/card-pool-research/2026-12-31-v219-groundbreaker-seeds.json --protocol docs/card-pool-research/2026-12-31-v219-groundbreaker-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v219-groundbreaker-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v219-groundbreaker-report.json
+          )
+          node scripts/verify-v220-undead-aura-archive.mjs
+          node --experimental-strip-types scripts/smoke-s15-v220-undead-aura.ts --baseline-dir /tmp/r259-parent --manifest docs/card-pool-research/2026-12-31-v220-undead-aura-seeds.json --protocol docs/card-pool-research/2026-12-31-v220-undead-aura-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v220-undead-aura-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v220-undead-aura-report.json
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r259-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: All 18 real v217/v216 flows at three viewports plus every actual lock and handoff
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r259-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
+      - name: Actual new and old Abyssal Bruiser gold, real user cast, frozen save and reload in three widths
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r259-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v218-bruiser-browser.mjs
+      - name: Actual six new and old Groundbreaker Portrait choices, payment, real play, and two full-state reloads at each width
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r259-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v219-groundbreaker-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
+  aranna-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 842668c4bdedb13f3839d514a9b0c787bbc21a92
+          fetch-depth: 10
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          test "$(git rev-parse HEAD^{tree})" = "2b4792c3dd270603a9b4fbbf6d27319b7b34b5fb"
+          test "$(git rev-parse HEAD^)" = "7e10bcc5b2286fdac613fde7b3eac694d6506e29"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v220-undead-aura-evidence.json":"dbcbd57a57e696e2df1130cbcec6b27747607f6d3105cfe953be1f36748db038","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-protocol.json":"e111cad314906482338e97505e45f08f96a810f012e8bc570df5884fd6d5746f","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-raw.jsonl.gz":"ad6a3cbc25d96b7f2c106e19f76ddca77c41de7bb012a9d1c84f4bd3c4130676","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-seeds.json":"2ab173f524fa6e897f5dd19602cf9ca55a4e2c0189b79b93d12629c6eaa8e190","docs/card-pool-research/2026-12-31-v220-undead-aura-protocol.json":"7e6cde40e647611fb6a45dfbb446b502422b361cb3950b31194ae90bc95e07a8","docs/card-pool-research/2026-12-31-v220-undead-aura-raw.jsonl.gz":"310ce7921bddfe9ab0abc49f263dc5e56b82896376ad940fb764124f28da0526","docs/card-pool-research/2026-12-31-v220-undead-aura-report.json":"18cc926e7d36ac6e2ab7b8c718e25927cdeb830770d1ec01058e2acf8d6ef15a","docs/card-pool-research/2026-12-31-v220-undead-aura-seeds.json":"dcb5d69e558e8198ef1d34c73b2773b1da809018018f46f649e158fc0b420490","docs/card-pool-research/2026-12-31-v220-undead-aura.md":"e606cb2b64f664e1b0c70a54571ccb95fe117a460ad5bbde6dab762c191b4951","lib/game/content.ts":"66624ba80992259050bfcb0c7e5999e8eae383be3a8dbc29f2768eab8e0af1b4","lib/game/engine.ts":"e2fd54d42965ab980dad712e8ade04968a50443e7000b88a800db1af97065609","lib/game/lobby-systems.ts":"c9b82e3caff5c738dae7fa31649e75796b470d95e3a0a207b0cbad1c22c92fa8","lib/game/s15-rotation-v219.ts":"b203fc6ff0d71754a9d5c0303c7a59e3dbc8a9b00eb2e3d62ffab6012df5aeb4","lib/game/s15-rotation-v220.ts":"114de1cfdb45da2008a1cc7f12407cef1aaa47ae2b4172b588915d879798e1cd","package.json":"1282869939f313b7567fb5c6348e76d696530f7fc2d37b4bb0b813181c9ef1c8","scripts/ai-seed-ledger.ts":"45ebafcb033a7620311039e694b93356421fed981da0bd549ec5499820eb8e09","scripts/smoke-s15-v220-undead-aura-interrupted.ts":"b487935cd912c56b1d8e7d3e90b65a6151b74bb496972b80b2cf893edfeeff5e","scripts/smoke-s15-v220-undead-aura.ts":"c7f8239a3a27d7f9844267e3b178ff045220ef8e8e041a99fd5239fe5ce4f4df","scripts/verify-v220-undead-aura-archive.mjs":"a60645dd66860d2687d68452724bbc037be55b6c73e044c503ed195f7de39d23","scripts/verify-v220-undead-aura-browser.mjs":"a5844c182eb77b41e04e84f114b119df0ae4d5ccdcaef8985e6b766be9d2d537","tests/aberration-deity-foundation.test.ts":"7ba1e9edefbe1b523b874852e77e8ac60ee71bd2d980cfd96c3cbff90c399624","tests/ai-strategy.test.ts":"0be2f05fb0b90bc175372c51b847580d2b707f97985cd165ec6e5cf8cdd95f85","tests/frostlamp-season.test.ts":"568b4e9c477b4ef037565d3919caee71d404f9f9928fc70f270789b187182b26","tests/undead-aura-prices-v220.test.ts":"8f43e678a1ddb683f246cf0793e64022d4a0274e8471f4e693b37b3c386e7fc7"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and unchanged Aranna true native regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/aranna-attack-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r259-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real uninterrupted Aranna old/current UI contexts and persistent attack countdown
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r259-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-aranna-progress-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  loh-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 842668c4bdedb13f3839d514a9b0c787bbc21a92
+          fetch-depth: 10
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          test "$(git rev-parse HEAD^{tree})" = "2b4792c3dd270603a9b4fbbf6d27319b7b34b5fb"
+          test "$(git rev-parse HEAD^)" = "7e10bcc5b2286fdac613fde7b3eac694d6506e29"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v220-undead-aura-evidence.json":"dbcbd57a57e696e2df1130cbcec6b27747607f6d3105cfe953be1f36748db038","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-protocol.json":"e111cad314906482338e97505e45f08f96a810f012e8bc570df5884fd6d5746f","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-raw.jsonl.gz":"ad6a3cbc25d96b7f2c106e19f76ddca77c41de7bb012a9d1c84f4bd3c4130676","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-seeds.json":"2ab173f524fa6e897f5dd19602cf9ca55a4e2c0189b79b93d12629c6eaa8e190","docs/card-pool-research/2026-12-31-v220-undead-aura-protocol.json":"7e6cde40e647611fb6a45dfbb446b502422b361cb3950b31194ae90bc95e07a8","docs/card-pool-research/2026-12-31-v220-undead-aura-raw.jsonl.gz":"310ce7921bddfe9ab0abc49f263dc5e56b82896376ad940fb764124f28da0526","docs/card-pool-research/2026-12-31-v220-undead-aura-report.json":"18cc926e7d36ac6e2ab7b8c718e25927cdeb830770d1ec01058e2acf8d6ef15a","docs/card-pool-research/2026-12-31-v220-undead-aura-seeds.json":"dcb5d69e558e8198ef1d34c73b2773b1da809018018f46f649e158fc0b420490","docs/card-pool-research/2026-12-31-v220-undead-aura.md":"e606cb2b64f664e1b0c70a54571ccb95fe117a460ad5bbde6dab762c191b4951","lib/game/content.ts":"66624ba80992259050bfcb0c7e5999e8eae383be3a8dbc29f2768eab8e0af1b4","lib/game/engine.ts":"e2fd54d42965ab980dad712e8ade04968a50443e7000b88a800db1af97065609","lib/game/lobby-systems.ts":"c9b82e3caff5c738dae7fa31649e75796b470d95e3a0a207b0cbad1c22c92fa8","lib/game/s15-rotation-v219.ts":"b203fc6ff0d71754a9d5c0303c7a59e3dbc8a9b00eb2e3d62ffab6012df5aeb4","lib/game/s15-rotation-v220.ts":"114de1cfdb45da2008a1cc7f12407cef1aaa47ae2b4172b588915d879798e1cd","package.json":"1282869939f313b7567fb5c6348e76d696530f7fc2d37b4bb0b813181c9ef1c8","scripts/ai-seed-ledger.ts":"45ebafcb033a7620311039e694b93356421fed981da0bd549ec5499820eb8e09","scripts/smoke-s15-v220-undead-aura-interrupted.ts":"b487935cd912c56b1d8e7d3e90b65a6151b74bb496972b80b2cf893edfeeff5e","scripts/smoke-s15-v220-undead-aura.ts":"c7f8239a3a27d7f9844267e3b178ff045220ef8e8e041a99fd5239fe5ce4f4df","scripts/verify-v220-undead-aura-archive.mjs":"a60645dd66860d2687d68452724bbc037be55b6c73e044c503ed195f7de39d23","scripts/verify-v220-undead-aura-browser.mjs":"a5844c182eb77b41e04e84f114b119df0ae4d5ccdcaef8985e6b766be9d2d537","tests/aberration-deity-foundation.test.ts":"7ba1e9edefbe1b523b874852e77e8ac60ee71bd2d980cfd96c3cbff90c399624","tests/ai-strategy.test.ts":"0be2f05fb0b90bc175372c51b847580d2b707f97985cd165ec6e5cf8cdd95f85","tests/frostlamp-season.test.ts":"568b4e9c477b4ef037565d3919caee71d404f9f9928fc70f270789b187182b26","tests/undead-aura-prices-v220.test.ts":"8f43e678a1ddb683f246cf0793e64022d4a0274e8471f4e693b37b3c386e7fc7"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and unchanged Loh true native reward regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/loh-attack-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r259-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real uninterrupted Loh old/current UI contexts, true triple reward Discover and no repeat
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r259-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-loh-progress-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  gallywix-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 842668c4bdedb13f3839d514a9b0c787bbc21a92
+          fetch-depth: 10
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          test "$(git rev-parse HEAD^{tree})" = "2b4792c3dd270603a9b4fbbf6d27319b7b34b5fb"
+          test "$(git rev-parse HEAD^)" = "7e10bcc5b2286fdac613fde7b3eac694d6506e29"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v220-undead-aura-evidence.json":"dbcbd57a57e696e2df1130cbcec6b27747607f6d3105cfe953be1f36748db038","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-protocol.json":"e111cad314906482338e97505e45f08f96a810f012e8bc570df5884fd6d5746f","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-raw.jsonl.gz":"ad6a3cbc25d96b7f2c106e19f76ddca77c41de7bb012a9d1c84f4bd3c4130676","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-seeds.json":"2ab173f524fa6e897f5dd19602cf9ca55a4e2c0189b79b93d12629c6eaa8e190","docs/card-pool-research/2026-12-31-v220-undead-aura-protocol.json":"7e6cde40e647611fb6a45dfbb446b502422b361cb3950b31194ae90bc95e07a8","docs/card-pool-research/2026-12-31-v220-undead-aura-raw.jsonl.gz":"310ce7921bddfe9ab0abc49f263dc5e56b82896376ad940fb764124f28da0526","docs/card-pool-research/2026-12-31-v220-undead-aura-report.json":"18cc926e7d36ac6e2ab7b8c718e25927cdeb830770d1ec01058e2acf8d6ef15a","docs/card-pool-research/2026-12-31-v220-undead-aura-seeds.json":"dcb5d69e558e8198ef1d34c73b2773b1da809018018f46f649e158fc0b420490","docs/card-pool-research/2026-12-31-v220-undead-aura.md":"e606cb2b64f664e1b0c70a54571ccb95fe117a460ad5bbde6dab762c191b4951","lib/game/content.ts":"66624ba80992259050bfcb0c7e5999e8eae383be3a8dbc29f2768eab8e0af1b4","lib/game/engine.ts":"e2fd54d42965ab980dad712e8ade04968a50443e7000b88a800db1af97065609","lib/game/lobby-systems.ts":"c9b82e3caff5c738dae7fa31649e75796b470d95e3a0a207b0cbad1c22c92fa8","lib/game/s15-rotation-v219.ts":"b203fc6ff0d71754a9d5c0303c7a59e3dbc8a9b00eb2e3d62ffab6012df5aeb4","lib/game/s15-rotation-v220.ts":"114de1cfdb45da2008a1cc7f12407cef1aaa47ae2b4172b588915d879798e1cd","package.json":"1282869939f313b7567fb5c6348e76d696530f7fc2d37b4bb0b813181c9ef1c8","scripts/ai-seed-ledger.ts":"45ebafcb033a7620311039e694b93356421fed981da0bd549ec5499820eb8e09","scripts/smoke-s15-v220-undead-aura-interrupted.ts":"b487935cd912c56b1d8e7d3e90b65a6151b74bb496972b80b2cf893edfeeff5e","scripts/smoke-s15-v220-undead-aura.ts":"c7f8239a3a27d7f9844267e3b178ff045220ef8e8e041a99fd5239fe5ce4f4df","scripts/verify-v220-undead-aura-archive.mjs":"a60645dd66860d2687d68452724bbc037be55b6c73e044c503ed195f7de39d23","scripts/verify-v220-undead-aura-browser.mjs":"a5844c182eb77b41e04e84f114b119df0ae4d5ccdcaef8985e6b766be9d2d537","tests/aberration-deity-foundation.test.ts":"7ba1e9edefbe1b523b874852e77e8ac60ee71bd2d980cfd96c3cbff90c399624","tests/ai-strategy.test.ts":"0be2f05fb0b90bc175372c51b847580d2b707f97985cd165ec6e5cf8cdd95f85","tests/frostlamp-season.test.ts":"568b4e9c477b4ef037565d3919caee71d404f9f9928fc70f270789b187182b26","tests/undead-aura-prices-v220.test.ts":"8f43e678a1ddb683f246cf0793e64022d4a0274e8471f4e693b37b3c386e7fc7"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and true native sale and payout regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/gallywix-savings-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r259-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real Gallywix old/current UI contexts, separate investment, sale, payout and reset
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r259-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-gallywix-savings-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  undead-aura-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 842668c4bdedb13f3839d514a9b0c787bbc21a92
+          fetch-depth: 10
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          test "$(git rev-parse HEAD^{tree})" = "2b4792c3dd270603a9b4fbbf6d27319b7b34b5fb"
+          test "$(git rev-parse HEAD^)" = "7e10bcc5b2286fdac613fde7b3eac694d6506e29"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v220-undead-aura-evidence.json":"dbcbd57a57e696e2df1130cbcec6b27747607f6d3105cfe953be1f36748db038","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-protocol.json":"e111cad314906482338e97505e45f08f96a810f012e8bc570df5884fd6d5746f","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-raw.jsonl.gz":"ad6a3cbc25d96b7f2c106e19f76ddca77c41de7bb012a9d1c84f4bd3c4130676","docs/card-pool-research/2026-12-31-v220-undead-aura-interrupted-seeds.json":"2ab173f524fa6e897f5dd19602cf9ca55a4e2c0189b79b93d12629c6eaa8e190","docs/card-pool-research/2026-12-31-v220-undead-aura-protocol.json":"7e6cde40e647611fb6a45dfbb446b502422b361cb3950b31194ae90bc95e07a8","docs/card-pool-research/2026-12-31-v220-undead-aura-raw.jsonl.gz":"310ce7921bddfe9ab0abc49f263dc5e56b82896376ad940fb764124f28da0526","docs/card-pool-research/2026-12-31-v220-undead-aura-report.json":"18cc926e7d36ac6e2ab7b8c718e25927cdeb830770d1ec01058e2acf8d6ef15a","docs/card-pool-research/2026-12-31-v220-undead-aura-seeds.json":"dcb5d69e558e8198ef1d34c73b2773b1da809018018f46f649e158fc0b420490","docs/card-pool-research/2026-12-31-v220-undead-aura.md":"e606cb2b64f664e1b0c70a54571ccb95fe117a460ad5bbde6dab762c191b4951","lib/game/content.ts":"66624ba80992259050bfcb0c7e5999e8eae383be3a8dbc29f2768eab8e0af1b4","lib/game/engine.ts":"e2fd54d42965ab980dad712e8ade04968a50443e7000b88a800db1af97065609","lib/game/lobby-systems.ts":"c9b82e3caff5c738dae7fa31649e75796b470d95e3a0a207b0cbad1c22c92fa8","lib/game/s15-rotation-v219.ts":"b203fc6ff0d71754a9d5c0303c7a59e3dbc8a9b00eb2e3d62ffab6012df5aeb4","lib/game/s15-rotation-v220.ts":"114de1cfdb45da2008a1cc7f12407cef1aaa47ae2b4172b588915d879798e1cd","package.json":"1282869939f313b7567fb5c6348e76d696530f7fc2d37b4bb0b813181c9ef1c8","scripts/ai-seed-ledger.ts":"45ebafcb033a7620311039e694b93356421fed981da0bd549ec5499820eb8e09","scripts/smoke-s15-v220-undead-aura-interrupted.ts":"b487935cd912c56b1d8e7d3e90b65a6151b74bb496972b80b2cf893edfeeff5e","scripts/smoke-s15-v220-undead-aura.ts":"c7f8239a3a27d7f9844267e3b178ff045220ef8e8e041a99fd5239fe5ce4f4df","scripts/verify-v220-undead-aura-archive.mjs":"a60645dd66860d2687d68452724bbc037be55b6c73e044c503ed195f7de39d23","scripts/verify-v220-undead-aura-browser.mjs":"a5844c182eb77b41e04e84f114b119df0ae4d5ccdcaef8985e6b766be9d2d537","tests/aberration-deity-foundation.test.ts":"7ba1e9edefbe1b523b874852e77e8ac60ee71bd2d980cfd96c3cbff90c399624","tests/ai-strategy.test.ts":"0be2f05fb0b90bc175372c51b847580d2b707f97985cd165ec6e5cf8cdd95f85","tests/frostlamp-season.test.ts":"568b4e9c477b4ef037565d3919caee71d404f9f9928fc70f270789b187182b26","tests/undead-aura-prices-v220.test.ts":"8f43e678a1ddb683f246cf0793e64022d4a0274e8471f4e693b37b3c386e7fc7"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v220 Undead price and actual pulse controls
         run: |
           node --experimental-strip-types --test tests/undead-aura-prices-v220.test.ts
-          npm run typecheck
-      - name: Frozen independent complete natural new block, no replay
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r259-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
         run: |
-          mkdir -p /tmp/r259-parent /tmp/r259-natural
-          git archive HEAD^ | tar -xf - -C /tmp/r259-parent
-          P=docs/card-pool-research/2026-12-31-v220-undead-aura
-          echo "R259_NEW_BLOCK_STARTED 104120001 104122000"
-          node --experimental-strip-types scripts/smoke-s15-v220-undead-aura.ts --baseline-dir /tmp/r259-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --raw /tmp/r259-natural/raw.jsonl --report /tmp/r259-natural/report.json
-      - name: Always emit unaltered original raw and report bytes without replay
-        if: always()
-        run: |
-          if test -f /tmp/r259-natural/raw.jsonl; then
-            wc -l /tmp/r259-natural/raw.jsonl
-            sha256sum /tmp/r259-natural/raw.jsonl
-            gzip -n -c /tmp/r259-natural/raw.jsonl | base64 -w 1000 | sed 's/^/R259_RAW_B64 /'
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
           fi
-          if test -f /tmp/r259-natural/report.json; then
-            sha256sum /tmp/r259-natural/report.json
-            base64 -w 1000 /tmp/r259-natural/report.json | sed 's/^/R259_REPORT_B64 /'
-            cat /tmp/r259-natural/report.json
-          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new two-trinket choices, actual spell and end-turn, three widths and three full-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r259-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v220-undead-aura-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
