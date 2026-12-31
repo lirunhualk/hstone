@@ -1,3 +1,4 @@
+import {hasV222Rules,isGeneratedResourcePriceTrinket,generatedResourceTrinketPrice} from "./s15-rotation-v222.ts";
 import {hasV221Rules,isOpeningShieldPriceTrinket,openingShieldTrinketPrice} from "./s15-rotation-v221.ts";
 import {hasV220Rules,isUndeadAuraPriceTrinket,undeadAuraTrinketPrice} from "./s15-rotation-v220.ts";
 import {hasV219Rules,S15_GROUNDBREAKER_PORTRAIT_ID,groundbreakerPortraitPrice} from "./s15-rotation-v219.ts";
@@ -726,6 +727,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV222Rules(rosterVersion)&&isGeneratedResourcePriceTrinket(definition.cardId))return {...definition,cost:generatedResourceTrinketPrice(definition.cardId,rosterVersion)};
   if(hasV221Rules(rosterVersion)&&isOpeningShieldPriceTrinket(definition.cardId))return {...definition,cost:openingShieldTrinketPrice(definition.cardId,rosterVersion)};
   if(hasV220Rules(rosterVersion)&&isUndeadAuraPriceTrinket(definition.cardId))return {...definition,cost:undeadAuraTrinketPrice(definition.cardId,rosterVersion)};
   if(hasV219Rules(rosterVersion)&&definition.cardId===S15_GROUNDBREAKER_PORTRAIT_ID)return {...definition,cost:groundbreakerPortraitPrice(rosterVersion)};

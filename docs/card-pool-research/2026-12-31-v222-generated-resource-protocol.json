@@ -1,0 +1,27 @@
+{
+  "baseCommit": "71b7e962be0c878196161c862d94d7240cef5367",
+  "baseTree": "2b118b9f51fc88b475f24bac2d0df1e8b4f6073d",
+  "seedEnvelope": [
+    104140001,
+    104142000
+  ],
+  "manifestSha256": "744eb7740465f6d80acd287db5a91b8d2d3ce57fc06da4ddd781fc0005fcb0dd",
+  "evidenceSha256": "0ac0c38af4209df3a7c4449a7639397ac7f0e33fa87699a3ac08ad991d70738c",
+  "sources": {
+    "lib/game/s15-rotation-v221.ts": "6ae062906c581281f84fb9222f45f8e965ee20997ec362899281f6c16f59dbdc",
+    "lib/game/s15-rotation-v222.ts": "807674d9ee7e498d852503d63b3784d27741431252c64d3bb01842c2b9710e17",
+    "lib/game/content.ts": "0a24160e33caf85dca3fd626c8ee0a0bcb890aac607e772cf7aab16c95b490ef",
+    "lib/game/engine.ts": "031a15c6937762aac5cf438c20dbcb834ae8beda3de6c3bb64e0ac29f7287762",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "fac6865e1c54c27e454b3e3bd798a48db9fabfe703264a8474c259bf52b581cb",
+    "scripts/smoke-s15-v222-generated-resource.ts": "479adf0b016670c91030ecf37ff5fdfc7bba677a751d3aa18f57c14208b23558",
+    "tests/generated-resource-prices-v222.test.ts": "aecb523984ffba82288a25884bb4c863aecdabbe62f09bf0574d530d8d4d3577",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "3df5b98c62984d0e386c2d848f1d97e1c85d429978c0942f8e1e216db22c5126"
+  },
+  "gates": [
+    "Frozen 20new+4old unconditional hashed initial lobbies; every completed phase exact native observer parity, legal save, old exact parent",
+    "Actual generated receipt available printed Tier4 or exact BGS_115, zero poolCopies, direct pool identity before/create/resolve equal, full hand/empty pool distinct, true acquisition/source",
+    "No AI change, no replay/selection; prelaunch controls corrected raw across-turn stock to actual stock+ordinary physical claims while direct generated sell remains exact; production unchanged; all 6 pass."
+  ]
+}
