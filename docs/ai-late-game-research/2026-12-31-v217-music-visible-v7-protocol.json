@@ -1,0 +1,43 @@
+{
+  "baseCommit": "c366ef5b858c05390ab526098c75e8e9f5290409",
+  "baseTree": "0ce5c31ca6739ae4e8c0c73d19e1bf0ad948fd8a",
+  "candidate": "music-visible-v7",
+  "baseline": "late-game-v6",
+  "scope": "Only current v217 R6 standard lesser Music Box BG30_MagicItem_430, price0, hand<10, legal public print set nonempty; exclude deferred or special two-copy and wildcard owned/eligible situations. Actual printed eligible Battlecry tier<=own tavern tier, active tribes/official public event. Initial per-tier copies [15,15,13,11,9,7,5] as public prior weights, NOT remaining shared pool. No access to state.pool, RNG, opponents, cloned outcomes or future game data.",
+  "formula": "D=min(1,eligiblePrints/8); H=min(1,(10-handSize)/3); B=min(1,(7-boardSize)/2); V=0.5+2.5*B; pPair/pTriple = mutually exclusive prior weighted eligible printed ID with exactly one/two current ordinary owned board+hand physical matching IDs, canTriple and required3; score=baseline14 + D*(V+pPair+3*pTriple+(0.75+0.5)*H*V). Fixed proxy, no future survival/stock claim. Actual same-batch affordable competitors scores and existing ID tie-break unchanged, no forced choice.",
+  "development": {
+    "envelope": [
+      104050001,
+      104052000
+    ],
+    "n": 96,
+    "armsPerSeed": 8,
+    "source": "first96 unconditional hashed seeds",
+    "manifestSha256": "63cc0a95a23c1bb2d8b28a732797687380b7b3810d98fd9b713d1b6611eef846",
+    "shards": 4,
+    "gate": ">=12 distinct changed seeds; all7 actual changes; every actual changed purchase accepted with actual matching live native receipt, zero fee, real shared debit1 and physical direct or true triple, genuine R6 next battle; all768 finished/no truncation; tie-aware rank upper<=-0.05, top4 lower>=0, win lower>=0, each seat rank upper<=0.10. Failures/no candidate/full hand retained; no local replay or resampling. Actual future receipt and physical after-state descriptive, not policy input."
+  },
+  "confirmation": {
+    "envelope": [
+      104060001,
+      104062000
+    ],
+    "n": 100,
+    "armsPerSeed": 8,
+    "source": "first100 unconditional hashed seeds, only public initial tribe manifest locked before any actual games, no match unless all dev passes",
+    "manifestSha256": "4bf1a575dc6c4edd9ac3c40ff6b2b96fe4f361b2fc9b2c8b01aedeb121b0d798",
+    "shards": 4,
+    "gate": "all800 finished/no truncation; >=12 distinct changed seeds; all native changed selections safe and actual R6 battle; exact assessTieAwareDeployment mathematical gate: n>=100; rank upper<=-0.05 and approx95 upper<0; top4 & win lower>=0 and approx95 lower>=-0.03; each7 actual change and rank upper<=0.10, approx95 upper<=0.35. No policy promotion from dev, no reuse R250/R251 data."
+  },
+  "sources": {
+    "lib/game/ai.ts": "d7d3cd3dc98b964d4a249964e399ebd201fd74ce77f4d5ae6df831af26268702",
+    "lib/game/engine.ts": "12726c778c80b82e616e57480b39a986e08f35b80e58e16c0e909685e1012e3d",
+    "scripts/run-ai-music-visible-v7.ts": "8bdd7c69b5c61fe83c7d8faa63e80972f9fba88aa0faa60dc7fd93c19243dbf7",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-tie-rank-bounds.ts": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "scripts/ai-seed-ledger.ts": "3faad9f9747d7037df5e36576eb8ca374166d5ee5195bb08c22acb3e91b79737",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "tests/ai-music-visible-v7.test.ts": "55b8c8dfec8f14013d08b9d5af4475188a933056deac839ae9cfbcd9d80a7321"
+  },
+  "prior": "R250 42 real feasible Music Box returns/35 independent games/all7 only motivation; earlier Pendant rejected; neither sample is dev/OOS, no combined cards or retuning."
+}

@@ -1,4 +1,4 @@
-import {hasV217Rules,isRecruitEconomyTrinket,bobBleheadGold} from "./s15-rotation-v217.ts";
+import {hasV217Rules,isRecruitEconomyTrinket,bobBleheadGold,S15_MUSIC_BOX_ID} from "./s15-rotation-v217.ts";
 import {hasV216Rules,S15_JAR_O_GEMS_ID} from "./s15-rotation-v216.ts";
 import {hasV215Rules,isMagneticEconomyTrinket} from "./s15-rotation-v215.ts";
 import {hasV214Rules,isRefreshEconomyTrinket,cursedCrystalValue} from "./s15-rotation-v214.ts";
@@ -4885,6 +4885,32 @@ export function getTrinketAiScore(
   }
 }
 
+/** R252 frozen public print-distribution prior; not actual remaining stock.
+ * No pool, RNG, other player, private shop or prospective clone is consulted. */
+export function aiVisibleMusicEstimate(state:GameState,player:PlayerState,raw:TrinketDefinition){
+ const definition=resolveVersionedTrinketPrice(state,raw),owned=ownedTripleMinions(player);
+ if(!hasV217Rules(state.contentVersion)||state.round!==6||definition.tier!=="lesser"||
+    definition.cardId!==S15_MUSIC_BOX_ID||definition.cost!==0||
+    player.hand.length>=MAX_HAND_SIZE||state.deferredTriplePlayerIds.includes(player.id)||
+    owned.some(m=>getMinionDefinition(m.definitionId).tripleWildcardFor!==undefined||
+      tripleCopiesRequiredForDefinition(player,m.definitionId)!==3))return null;
+ const eligible=minionDefinitionsForSeason(state.season,state.contentVersion).filter(d=>
+   definitionIsAvailableFromSharedPool(state,d)&&d.tier<=player.tavernTier&&
+   (d.battlecry!==undefined||d.interactiveBattlecry!==undefined||d.printedMechanics?.includes("BATTLECRY")===true));
+ if(!eligible.length||eligible.some(d=>d.tripleWildcardFor!==undefined||tripleCopiesRequiredForDefinition(player,d.id)!==3))return null;
+ let total=0,pair=0,triple=0;
+ for(const d of eligible){
+   const weight=POOL_COPIES_BY_TIER[d.tier];total+=weight;
+   if(d.canTriple===false||d.tripleWildcardFor!==undefined)continue;
+   const count=owned.filter(m=>m.definitionId===d.id&&!m.golden).length;
+   pair+=weight*Number(count===1);triple+=weight*Number(count===2);
+ }
+ if(!total)return null;
+ const pPair=pair/total,pTriple=triple/total,D=Math.min(1,eligible.length/8),H=Math.min(1,(MAX_HAND_SIZE-player.hand.length)/3),B=Math.min(1,(MAX_BOARD_SIZE-player.board.length)/2),V=0.5+2.5*B;
+ const bonus=D*(V+pPair+3*pTriple+(0.75+0.5)*H*V);
+ return {eligiblePrints:eligible.length,priorWeight:total,pPair,pTriple,D,H,B,V,bonus,remainingGold:player.gold,score:getTrinketAiScore(state,player,definition)+bonus};
+}
+
 /** Standard offer scoring accepts an explicit generation so the offline
  * comparison can evaluate the same visible options without nested overrides.
  * Both retained live/historical generations intentionally use the old score. */
@@ -4896,6 +4922,8 @@ function scoreStandardTrinketOffer(
     case "composition-v5":
     case "late-game-v6":
       return getTrinketAiScore(state,player,definition);
+    case "music-visible-v7":
+      return aiVisibleMusicEstimate(state,player,definition)?.score??getTrinketAiScore(state,player,definition);
   }
 }
 
@@ -4938,6 +4966,7 @@ type RecruitChoiceBranch={id:string;cardId:string;affordable:boolean;accepted:bo
 export type RecruitEconomyChoiceDiagnostic={
  seat:PlayerId;profile:string;round:number;tier:TrinketTier;source:string;healthWithArmor:number;activeTribes:readonly Tribe[];tierMatchOnly:boolean;
  before:RecruitChoiceSnapshot;pool:{low:number;high:number;battlecry:number};
+ musicEstimate?:ReturnType<typeof aiVisibleMusicEstimate>;
  options:{id:string;cardId:string;cost:number;affordable:boolean;score:number;matchingMinions:number;effect:TrinketDefinition["effect"]}[];
  chosenId:string|null;branches:RecruitChoiceBranch[];actualAccepted:boolean;actualAfter:RecruitChoiceSnapshot;liveUntouched:boolean;chosenParity:boolean;
 };
@@ -4959,6 +4988,8 @@ function prepareRecruitEconomyChoice(state:GameState,player:PlayerState,drawn:re
   if(d.battlecry||d.interactiveBattlecry||d.printedMechanics?.includes("BATTLECRY"))pool.battlecry+=count;
  }
  const options=drawn.map(d=>({id:d.id,cardId:d.cardId,cost:d.cost,affordable:d.cost<=player.gold,score:score(d),matchingMinions:player.board.filter(m=>d.associatedTribes.some(t=>minionHasTribe(m,t))).length,effect:d.effect}));
+ const music=drawn.find(d=>d.cardId===S15_MUSIC_BOX_ID);
+ const musicEstimate=music?aiVisibleMusicEstimate(state,player,music):null;
  const branches:RecruitChoiceBranch[]=[];let chosenJson:string|undefined;
  // Clone every interesting option and the actual competing choice, not just
  // successes. Unaffordable branches have an explicit nonexecution record.
@@ -4977,7 +5008,7 @@ function prepareRecruitEconomyChoice(state:GameState,player:PlayerState,drawn:re
  return (actualAccepted:boolean)=>{
   const chosenParity=JSON.stringify(state)===(choice?chosenJson:beforeJson);
   if(!chosenParity)throw Error("real baseline choice differs from exact isolated clone");
-  observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier,source,healthWithArmor,activeTribes,tierMatchOnly,before,pool,options,chosenId:choice?.id??null,branches,actualAccepted,actualAfter:recruitChoiceSnapshot(state,player),liveUntouched,chosenParity});
+  observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier,source,healthWithArmor,activeTribes,tierMatchOnly,before,pool,musicEstimate,options,chosenId:choice?.id??null,branches,actualAccepted,actualAfter:recruitChoiceSnapshot(state,player),liveUntouched,chosenParity});
  };
 }
 
@@ -48930,15 +48961,17 @@ export function advanceHeadlessGameWithTrinketOfferDiagnostics(
   state: GameState,
   observe: AiTrinketOfferObserver,
   recruitChoices?:(row:RecruitEconomyChoiceDiagnostic)=>void,
+  recruitReceipts?:(row:RecruitEconomyReceipt)=>void,
 ): GameState {
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(recruitChoices)recruitChoiceObservers.set(next,recruitChoices);
+  if(recruitReceipts)recruitEconomyObservers.set(next,recruitReceipts);
   try{
     if(next.phase==="combat")beginNextRecruit(next,observe);
     else advanceMutableHeadlessGame(next);
     assertHeadlessInvariant(next,"output");
-  }finally{if(recruitChoices)recruitChoiceObservers.delete(next);}
+  }finally{if(recruitChoices)recruitChoiceObservers.delete(next);if(recruitReceipts)recruitEconomyObservers.delete(next);}
   return next;
 }
 
@@ -49225,9 +49258,14 @@ export function advanceHeadlessGameWithPolicyComparison(
   candidateSeats: ReadonlySet<PlayerId>,
   baseline: AiPolicyGeneration,
   onCompared: (playerId: PlayerId, diverged: boolean, source?: "recruit" | "trinket") => void,
+  recruitChoices?:(row:RecruitEconomyChoiceDiagnostic)=>void,
+  recruitReceipts?:(row:RecruitEconomyReceipt)=>void,
 ): GameState {
   assertHeadlessInvariant(state, "input");
   const next = cloneState(state);
+  if(recruitChoices)recruitChoiceObservers.set(next,recruitChoices);
+  if(recruitReceipts)recruitEconomyObservers.set(next,recruitReceipts);
+  try {
   if (next.phase === "recruit") {
     endTurn(next, (current, player) => {
       const compare = current.round >= 4 && candidateSeats.has(player.id);
@@ -49261,6 +49299,7 @@ export function advanceHeadlessGameWithPolicyComparison(
   }
   assertHeadlessInvariant(next, "output");
   return next;
+  }finally{if(recruitChoices)recruitChoiceObservers.delete(next);if(recruitReceipts)recruitEconomyObservers.delete(next);}
 }
 
 /** Private-to-the-harness continuation, never part of a model observation. */
