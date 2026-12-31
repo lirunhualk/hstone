@@ -57,7 +57,14 @@ try{
    const p=native.players[0],offer=p.shop[0],quote=getMinionPurchaseQuote(native,p.id,0);assert.equal(quote.cost,3);
    const shop=page.locator('[data-unit-instance-id="'+offer.instanceId+'"][data-testid^="shop-card-"]');await press(shop);const buy=page.getByTestId("buy-selected");
    await buy.waitFor({timeout:15000});assert.match(await buy.innerText(),/购买 · 3 金币/);const picked=gameReducer(native,{type:"BUY_MINION",shopIndex:0});await press(buy);await exact(picked);
-   const hand=page.locator('[data-unit-instance-id="'+offer.instanceId+'"][data-testid^="hand-card-"]');await press(hand);const played=gameReducer(picked,{type:"PLAY_HAND_CARD",cardInstanceId:offer.instanceId});
+   const hand=page.locator('[data-unit-instance-id="'+offer.instanceId+'"][data-testid^="hand-card-"]');
+   if(touch){
+    // The previous hand-to-board presentation may begin between a trusted
+    // touchend and click. Wait for the actual queue and input lock to settle.
+    await hand.waitFor({timeout:30000});await hand.scrollIntoViewIfNeeded();await page.getByTestId("recruit-feedback").waitFor({state:"hidden",timeout:20000});
+    await page.waitForFunction(id=>{const e=document.querySelector('[data-unit-instance-id="'+id+'"][data-testid^="hand-card-"]'),zone=document.querySelector('[data-testid="buy-drop-zone"]'),panel=document.querySelector('.info-panel');if(!e||!zone||!panel)return false;const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !document.querySelector('[data-testid="recruit-feedback"]')&&!zone.inert&&e.getAttribute('aria-disabled')==='false'&&panel.dataset.open==='false'&&getComputedStyle(panel).pointerEvents==='none'&&!!hit&&e.contains(hit);},offer.instanceId,{timeout:15000});
+   }
+   await press(hand);const played=gameReducer(picked,{type:"PLAY_HAND_CARD",cardInstanceId:offer.instanceId});
    await press(page.getByTestId("play-selected"));await exact(played);assert.ok(played.players[0].board.some(c=>c.instanceId===offer.instanceId));assert.equal(savings(played),0);purchases.push(offer.instanceId);native=played;await closeDetails();await progress(native,"bought-played-"+(i+1));
   }
   const held=page.locator('[data-card-instance-id="'+INVEST+'"][data-testid^="tavern-spell-card-"]');await press(held);
