@@ -1,0 +1,23 @@
+{
+  "scope": "Frozen 20 new and 4 old initial unfiltered hashed seeds, actual economy gold awards, no policy promotion.",
+  "manifestSha256": "19423255e19c21827a285f9a396e7a3e89495febcf2793e66b1d805b148b2f80",
+  "baselineCommit": "8d7499eeadd1121f80f61744286504cda044a398",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "226b6e4330619e72c356cc9d49dd12be232b41b3e54e21334cd9c539ef7c58cc",
+    "lib/game/engine.ts": "095177a1404a9e83c45264faa1613057e05946f2087fb93305cce8eeb77fead6",
+    "lib/game/lobby-systems.ts": "dd8dbfc4b493d88e14b56b91d90b61751965a2f2939b625f9440c68751e8cce5",
+    "lib/game/s15-rotation-v211.ts": "284e502a185deaa94a568a175f909d74f8911a85e96f5295bbf48761c50cefcd",
+    "lib/game/s15-rotation-v212.ts": "e708ea7b9966d9d354b563ca72b52fbc16625bb391435d7c281cb402666bf800",
+    "tests/trinket-high-coupling-effects.test.ts": "373e47cb0b296cacc7e31d38ebdfb7b1274d88585393b226548e4edd8d8015d1",
+    "scripts/smoke-s15-v212-economy.ts": "6a7eb2e9d68a5d168357f1019c63c0e00cf46d971a2f0001e166f862066962eb"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "94c06c2f9c8d63dc284ff23440d5f4b971069e7b75a21b69b2e6ac13741f176c",
+    "lib/game/engine.ts": "9e7edf9e3d594a59ca1130331600497c51c65728837a8ab16cd84c41218ab835",
+    "lib/game/lobby-systems.ts": "aab437cfa21574080702eb7ffd5bde4779cecbe3d33f71a341deb460d439042e",
+    "lib/game/s15-rotation-v211.ts": "491a51428663d346c0272febc2bbab7b6dba4819b66f32f76aaca1e78eb7bf0f",
+    "tests/trinket-high-coupling-effects.test.ts": "b0da40c26b68b9b1f0b737c1a5a008907db0cc8c261a267f9b8964ed85d9e117",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "a35bd014cbd88a3e0e97d9976ff332a318cfde03a080413db7d23dd69d4b1ebd"
+  }
+}

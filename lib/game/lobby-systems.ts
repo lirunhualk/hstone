@@ -1,3 +1,4 @@
+import {hasV212Rules,isEconomyTrinket,economyTrinketGold,S15_COIN_PURSE_ID} from "./s15-rotation-v212.ts";
 import {hasV211Rules,isSpellThresholdTrinket,spellThresholdTrinketRules} from "./s15-rotation-v211.ts";
 import {hasV210Rules,isDeathRewardTrinket,deathRewardTrinketRules} from "./s15-rotation-v210.ts";
 import {hasV209Rules,isPortableFactory,portableFactoryRules} from "./s15-rotation-v209.ts";
@@ -717,6 +718,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV212Rules(rosterVersion)&&isEconomyTrinket(definition.cardId)){const gold=economyTrinketGold(definition.cardId,rosterVersion);return {...definition,description:definition.cardId===S15_COIN_PURSE_ID?`当你升至等级6时，获得${gold}枚铸币。`:`获得${gold}枚铸币。你的下一件饰品为小型饰品。`};}
   if(hasV211Rules(rosterVersion)&&isSpellThresholdTrinket(definition.cardId)){const r=spellThresholdTrinketRules(definition.cardId,rosterVersion);return {...definition,cost:r.cost,description:r.once?`一旦你施放了${r.threshold}个法术，你的酒馆法术使随从额外获得+4/+4。`:`在你施放${r.threshold}个法术后，随机获取一张纳迦牌。`};}
   if(hasV210Rules(rosterVersion)&&isDeathRewardTrinket(definition.cardId)){const r=deathRewardTrinketRules(definition.cardId,rosterVersion);return {...definition,cost:r.cost,description:`在${r.threshold}个友方随从死亡后，随机获取一张${r.tribe==="beast"?"野兽":"机械"}牌。`};}
   if(hasV209Rules(rosterVersion)&&isPortableFactory(definition.cardId)){const rule=portableFactoryRules(definition.cardId,rosterVersion);return {...definition,cost:rule.cost,description:`发现一张等级${rule.tier}的具有类型的随从牌。在每个回合开始时，再获取一张它的复制。`};}
