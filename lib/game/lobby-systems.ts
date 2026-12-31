@@ -1,3 +1,4 @@
+import {hasV219Rules,S15_GROUNDBREAKER_PORTRAIT_ID,groundbreakerPortraitPrice} from "./s15-rotation-v219.ts";
 import {hasV217Rules,isRecruitEconomyTrinket,recruitEconomyPrice,bobBleheadGold,S15_BOB_BLEHEAD_ID} from "./s15-rotation-v217.ts";
 import {hasV216Rules,S15_JAR_O_GEMS_ID,jarOGemsPrice} from "./s15-rotation-v216.ts";
 import {hasV215Rules,isMagneticEconomyTrinket,magneticEconomyPrice} from "./s15-rotation-v215.ts";
@@ -723,6 +724,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV219Rules(rosterVersion)&&definition.cardId===S15_GROUNDBREAKER_PORTRAIT_ID)return {...definition,cost:groundbreakerPortraitPrice(rosterVersion)};
   if(hasV217Rules(rosterVersion)&&isRecruitEconomyTrinket(definition.cardId))return {...definition,cost:recruitEconomyPrice(definition.cardId,rosterVersion),...(definition.cardId===S15_BOB_BLEHEAD_ID?{description:`获得${bobBleheadGold(rosterVersion)}枚铸币。酒馆中不会再提供等级1和等级2的牌。`}:{})};
   if(hasV216Rules(rosterVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)return {...definition,cost:jarOGemsPrice(rosterVersion),description:"每场战斗中，在一个友方野猪人攻击后，本饰品对你的所有野猪人各使用一张鲜血宝石。"};
   if(hasV215Rules(rosterVersion)&&isMagneticEconomyTrinket(definition.cardId))return {...definition,cost:magneticEconomyPrice(definition.cardId,rosterVersion)};

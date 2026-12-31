@@ -1,0 +1,29 @@
+{
+  "baseCommit": "e351ea5ffcbb78fb8b61ca049f6f434891fb3a27",
+  "baseTree": "08f86f5ba1fb09f7a9971d35c48d4f4c016bd670",
+  "seedEnvelope": [
+    104100001,
+    104102000
+  ],
+  "manifestSha256": "bc61f4e2bdbbf943dd3823b02ae94a56c5a50eaca6adde30937f9ead15d22692",
+  "evidenceSha256": "96659953410aa087145d5909bcf6cd977f4444b7458872ec8f24a9b46d351ffe",
+  "sources": {
+    "lib/game/s15-rotation-v218.ts": "70aff106e6c0ff22e015e376a1495c9f678c051619b29d75c75ff38eef241749",
+    "lib/game/s15-rotation-v219.ts": "421f16cad2f7d7edb831c508592ed2bc0825fbd449f6f8e23d342c644c2eb51c",
+    "lib/game/content.ts": "75285a4a0723050afef31f89b48e10072699e7a45dd319e938129b6d6e6d4cb7",
+    "lib/game/engine.ts": "048e473b035bc89e6df7776b29ade970b8fbdec01d1d48158c13bf424b657365",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "77fe6f78d9299ba4ad04961a2856cddd2dc9bb77c51b1e187a8c31a522fc8477",
+    "scripts/smoke-s15-v219-groundbreaker.ts": "c0762430cda06984cc3bf8a597aba170980aa2e3a57e8de9c5f9eaad5a6d20e5",
+    "tests/groundbreaker-v219.test.ts": "bef337ba0199075823a00bf36db4070f11a1084dfbe1b7e66fb3a17e3ee0d4b1",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "ebb60b31694ffbacb61f75b12796f71225e205410c9b346eaa61f17f50a73db0"
+  },
+  "gates": [
+    "20 new +4 old fresh initial-only unchanged selection; all complete native phase parity and full legal save, old frozen parent exact",
+    "native offers/acquisition real fees 6/3 vs free alias; generated body correct definition and zero stock delta or full-hand block",
+    "native actual source and left pulse 1+floor(player casts/3 or 4) ×ordinary/gold; exact attack, health at least amount (other intrinsic health from attack allowed); no left if source first/no Portrait",
+    "new never owns incompatible old IDs, no ordinary pool entry or generated stock claim; actual zone observations and seven formal profiles honest; no AI policy promotion",
+    "prelaunch native Wisdomball fixture first failed because no gold after portrait; fix actual available gold, unchanged native assertions; rerun passed, no natural seed used"
+  ]
+}
