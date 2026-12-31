@@ -1,4 +1,4 @@
-name: "R256 Aranna direct display fix: full original regression and independent real browser"
+name: "R257 Loh hero countdown and native reward: full original, Aranna and new Loh actual browser gates"
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
@@ -13,23 +13,23 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f
-          fetch-depth: 7
+          ref: 8e85fdd231d2849c3ba0b033e4ae05a05a4056cf
+          fetch-depth: 8
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: Exact parent and tree, no changes to native engine, AI, save or content
         run: |
-          test "$(git rev-parse HEAD)" = "9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f"
-          test "$(git rev-parse HEAD^{tree})" = "5edf2bd898277f02240c8708646c731007e03435"
-          test "$(git rev-parse HEAD^)" = "e7c239df4fefc986893c57bc78ae9c8e71cbd8dc"
+          test "$(git rev-parse HEAD)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
+          test "$(git rev-parse HEAD^{tree})" = "9289e9e272735a3cf089802db072e45ec73a5a8d"
+          test "$(git rev-parse HEAD^)" = "9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f"
           git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"2dead989ef87c563b4e7bdc5f798d394a2d1e9b2a642abef6b38882777a5460c","lib/game/hero-powers.ts":"7d2c17424118c6b684f2a7598e567d7e78eb68a24659d7c2f93b6f94783e1a84","package.json":"eb87f730c20374c8c980fa4fdbfa914b28f85ef3f837dded232b261aea7720e6","docs/card-pool-research/2026-12-31-aranna-progress-display.md":"8f0603626e5efbf85c821a3b43f2dce2601646c5321844cc0f6293438105fbd8","scripts/verify-aranna-presentation-scope.mjs":"7730112ae13fede8acecaa6b0eb38051a035b31b4305c32c6cc341a3bda79c63","scripts/verify-aranna-progress-browser.mjs":"32f9c6eff01023a5f3df88f76189142bf1118dc91237d3c373420cd1d7f50457","tests/aranna-attack-progress.test.ts":"18de69f3201a75dc679caba204994799cdd5b92d51ed0aa51a9e0324d016c41e"}''')
+          expected=json.loads(r'''{"app/GameClient.tsx":"d729b101fde3989f01677f27d643f535f3efdf5a28dd510863d83781f50b2acb","lib/game/hero-powers.ts":"dd9d0321b198b340808968c42b2bbbe3ef31335b4fb60aa6ea604bad42f1ae78","package.json":"2d33168eba35209a7b354325b07ceedbf8019725b72d8eb3201c60b038e184d1","docs/card-pool-research/2026-12-31-loh-progress-display.md":"e588c55b895bad839c4cb4d61baeffe9e20bffe4433562cdeea2c28228f3fb0a","scripts/verify-loh-presentation-scope.mjs":"5be1ee88ce5d35ad137d85eddc8360d7f0f1cd68aa5edd620ac2975c4c06a8a4","scripts/verify-loh-progress-browser.mjs":"268102aaa41ddebc0510065763f2b87274c574f95083b2f83f1f4e6c6536e76e","tests/loh-attack-progress.test.ts":"2e84f3a4ec47a09f71d737f540594c951607a55dc532755d4c6f18cc7c97aab6"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -42,10 +42,13 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Exact AST nine-operand short-circuit proof and same-rule targeted GameClient lint
         run: |
-          git worktree add --detach /tmp/r256-prior HEAD^
+          git worktree add --detach /tmp/r257-prior HEAD^
+          git worktree add --detach /tmp/r256-prior HEAD^^
           ln -s "$PWD/node_modules" /tmp/r256-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r257-prior/node_modules
           (cd /tmp/r256-prior && node scripts/verify-interaction-lock-boolean.mjs)
-          node scripts/verify-aranna-presentation-scope.mjs
+          (cd /tmp/r257-prior && node scripts/verify-aranna-presentation-scope.mjs)
+          node scripts/verify-loh-presentation-scope.mjs
           ./node_modules/.bin/eslint app/GameClient.tsx lib/game/hero-powers.ts
       - run: npm run check
       - name: Obtain prior three and current ordinary/golden actual artworks
@@ -56,9 +59,9 @@ jobs:
           node scripts/verify-ai-pendant-visible-v7-archive.mjs
           node scripts/verify-ai-music-visible-v7-archive.mjs
           node scripts/verify-ai-bob-visible-v7-archive.mjs
-          git worktree add --detach /tmp/r255-parent HEAD^^
+          git worktree add --detach /tmp/r255-parent HEAD^^^
           mkdir -p /tmp/r254-parent
-          git archive HEAD^^^ | tar -xf - -C /tmp/r254-parent
+          git archive HEAD^^^^ | tar -xf - -C /tmp/r254-parent
           (
             cd /tmp/r255-parent
             node scripts/verify-v218-bruiser-archive.mjs
@@ -67,7 +70,7 @@ jobs:
           node scripts/verify-v219-groundbreaker-archive.mjs
           node --experimental-strip-types scripts/smoke-s15-v219-groundbreaker.ts --baseline-dir /tmp/r255-parent --manifest docs/card-pool-research/2026-12-31-v219-groundbreaker-seeds.json --protocol docs/card-pool-research/2026-12-31-v219-groundbreaker-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v219-groundbreaker-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v219-groundbreaker-report.json
       - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r256-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+        run: npm install --prefix /tmp/hstone-r257-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
       - name: Check normal system fonts for real Chinese screenshot evidence
         run: |
           if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
@@ -81,19 +84,19 @@ jobs:
           fc-match :lang=zh
       - name: All 18 real v217/v216 flows at three viewports plus every actual lock and handoff
         env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r256-browser
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r257-browser
           FONTCONFIG_PATH: /etc/fonts
           FONTCONFIG_FILE: /etc/fonts/fonts.conf
         run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
       - name: Actual new and old Abyssal Bruiser gold, real user cast, frozen save and reload in three widths
         env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r256-browser
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r257-browser
           FONTCONFIG_PATH: /etc/fonts
           FONTCONFIG_FILE: /etc/fonts/fonts.conf
         run: node --experimental-strip-types scripts/verify-v218-bruiser-browser.mjs
       - name: Actual six new and old Groundbreaker Portrait choices, payment, real play, and two full-state reloads at each width
         env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r256-browser
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r257-browser
           FONTCONFIG_PATH: /etc/fonts
           FONTCONFIG_FILE: /etc/fonts/fonts.conf
         run: node --experimental-strip-types scripts/verify-v219-groundbreaker-browser.mjs
@@ -107,23 +110,23 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f
-          fetch-depth: 7
+          ref: 8e85fdd231d2849c3ba0b033e4ae05a05a4056cf
+          fetch-depth: 8
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: Exact parent and tree, no changes to native engine, AI, save or content
         run: |
-          test "$(git rev-parse HEAD)" = "9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f"
-          test "$(git rev-parse HEAD^{tree})" = "5edf2bd898277f02240c8708646c731007e03435"
-          test "$(git rev-parse HEAD^)" = "e7c239df4fefc986893c57bc78ae9c8e71cbd8dc"
+          test "$(git rev-parse HEAD)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
+          test "$(git rev-parse HEAD^{tree})" = "9289e9e272735a3cf089802db072e45ec73a5a8d"
+          test "$(git rev-parse HEAD^)" = "9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f"
           git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"2dead989ef87c563b4e7bdc5f798d394a2d1e9b2a642abef6b38882777a5460c","lib/game/hero-powers.ts":"7d2c17424118c6b684f2a7598e567d7e78eb68a24659d7c2f93b6f94783e1a84","package.json":"eb87f730c20374c8c980fa4fdbfa914b28f85ef3f837dded232b261aea7720e6","docs/card-pool-research/2026-12-31-aranna-progress-display.md":"8f0603626e5efbf85c821a3b43f2dce2601646c5321844cc0f6293438105fbd8","scripts/verify-aranna-presentation-scope.mjs":"7730112ae13fede8acecaa6b0eb38051a035b31b4305c32c6cc341a3bda79c63","scripts/verify-aranna-progress-browser.mjs":"32f9c6eff01023a5f3df88f76189142bf1118dc91237d3c373420cd1d7f50457","tests/aranna-attack-progress.test.ts":"18de69f3201a75dc679caba204994799cdd5b92d51ed0aa51a9e0324d016c41e"}''')
+          expected=json.loads(r'''{"app/GameClient.tsx":"d729b101fde3989f01677f27d643f535f3efdf5a28dd510863d83781f50b2acb","lib/game/hero-powers.ts":"dd9d0321b198b340808968c42b2bbbe3ef31335b4fb60aa6ea604bad42f1ae78","package.json":"2d33168eba35209a7b354325b07ceedbf8019725b72d8eb3201c60b038e184d1","docs/card-pool-research/2026-12-31-loh-progress-display.md":"e588c55b895bad839c4cb4d61baeffe9e20bffe4433562cdeea2c28228f3fb0a","scripts/verify-loh-presentation-scope.mjs":"5be1ee88ce5d35ad137d85eddc8360d7f0f1cd68aa5edd620ac2975c4c06a8a4","scripts/verify-loh-progress-browser.mjs":"268102aaa41ddebc0510065763f2b87274c574f95083b2f83f1f4e6c6536e76e","tests/loh-attack-progress.test.ts":"2e84f3a4ec47a09f71d737f540594c951607a55dc532755d4c6f18cc7c97aab6"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -134,15 +137,15 @@ jobs:
           print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
           PY
       - run: npm ci --no-audit --no-fund
-      - name: Exact Aranna-only scope and targeted true native regression
+      - name: Exact Loh-only scope and unchanged Aranna true native regression
         run: |
-          node scripts/verify-aranna-presentation-scope.mjs
+          node scripts/verify-loh-presentation-scope.mjs
           node --experimental-strip-types --test tests/aranna-attack-progress.test.ts
       - name: Obtain original supported card artworks and actual Pages build
         run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924
       - run: npm run build:pages
       - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r256-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+        run: npm install --prefix /tmp/hstone-r257-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
       - name: Check normal system fonts for real Chinese screenshot evidence
         run: |
           if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
@@ -156,9 +159,72 @@ jobs:
           fc-match :lang=zh
       - name: Six real uninterrupted Aranna old/current UI contexts and persistent attack countdown
         env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r256-browser
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r257-browser
           FONTCONFIG_PATH: /etc/fonts
           FONTCONFIG_FILE: /etc/fonts/fonts.conf
         run: node --experimental-strip-types scripts/verify-aranna-progress-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  loh-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 8e85fdd231d2849c3ba0b033e4ae05a05a4056cf
+          fetch-depth: 8
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, no changes to native engine, AI, save or content
+        run: |
+          test "$(git rev-parse HEAD)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
+          test "$(git rev-parse HEAD^{tree})" = "9289e9e272735a3cf089802db072e45ec73a5a8d"
+          test "$(git rev-parse HEAD^)" = "9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f"
+          git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"app/GameClient.tsx":"d729b101fde3989f01677f27d643f535f3efdf5a28dd510863d83781f50b2acb","lib/game/hero-powers.ts":"dd9d0321b198b340808968c42b2bbbe3ef31335b4fb60aa6ea604bad42f1ae78","package.json":"2d33168eba35209a7b354325b07ceedbf8019725b72d8eb3201c60b038e184d1","docs/card-pool-research/2026-12-31-loh-progress-display.md":"e588c55b895bad839c4cb4d61baeffe9e20bffe4433562cdeea2c28228f3fb0a","scripts/verify-loh-presentation-scope.mjs":"5be1ee88ce5d35ad137d85eddc8360d7f0f1cd68aa5edd620ac2975c4c06a8a4","scripts/verify-loh-progress-browser.mjs":"268102aaa41ddebc0510065763f2b87274c574f95083b2f83f1f4e6c6536e76e","tests/loh-attack-progress.test.ts":"2e84f3a4ec47a09f71d737f540594c951607a55dc532755d4c6f18cc7c97aab6"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact Loh-only scope and true native reward regression
+        run: |
+          node scripts/verify-loh-presentation-scope.mjs
+          node --experimental-strip-types --test tests/loh-attack-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r257-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real uninterrupted Loh old/current UI contexts, true triple reward Discover and no repeat
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r257-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-loh-progress-browser.mjs
       - name: Exact candidate tree remains unchanged
         run: git diff --exit-code
