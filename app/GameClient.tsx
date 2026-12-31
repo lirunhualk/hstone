@@ -9200,7 +9200,8 @@ export default function GameClient() {
             <strong>{humanHeroPower?.name ?? "无"}</strong>
             <span className="hero-power-description">
               {(humanHeroPower?.effect === "attacksForFirstFreeBuy" ||
-                humanHeroPower?.effect === "attacksForTriple") && humanHeroPowerProgress
+                humanHeroPower?.effect === "attacksForTriple" ||
+                humanHeroPower?.effect === "goldAfterSellNextTurn") && humanHeroPowerProgress
                 ? humanHeroPowerProgress
                 : humanHeroPowerStatus ??
                   (game.lobbySystemsEnabled
