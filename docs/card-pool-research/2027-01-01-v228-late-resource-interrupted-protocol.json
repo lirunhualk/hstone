@@ -1,0 +1,29 @@
+{
+  "baseCommit": "150721d8c36eb19ed10b823350951a35ebfc7f8f",
+  "baseTree": "5e2d0cfd0a55f215bdfe291ee7e0c24c47c31f0f",
+  "seedEnvelope": [
+    104220001,
+    104222000
+  ],
+  "manifestSha256": "1787cf9e9cf45aff1db116465c0d2b114b0244e241b23848a559ef7489e16cf5",
+  "evidenceSha256": "0dd952fe0d6530547eb203b35cd6591c3821949d9b83d3874317f33736bc1d54",
+  "sources": {
+    "lib/game/s15-rotation-v227.ts": "f3ad29ece8603ff18a2e2a64d80d856afed6722a355e8c47620829c7db0be88a",
+    "lib/game/s15-rotation-v228.ts": "929cafebde6ae3510b4c84d01f205a3f3782346402dbab91ec750118f17fe9f4",
+    "lib/game/content.ts": "f53ad1249c42dc408617e00c73cde27dbca4cb93468dbedf11c06bc9d883be01",
+    "lib/game/engine.ts": "e3ddfc34094750db2ee6afac2886be67c9b5591bbc78e38bf54e1c95d7470a4d",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "9961311c62c9a0e3c298dea810ff9cd216e82d6a6d6433fba9730df19e9029ed",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/smoke-s15-v228-late-resource.ts": "40b46c1210f51e4242f2e6894750c9cf76c50bb672a0b979884ea0b59d947a24",
+    "tests/late-resource-prices-v228.test.ts": "9478c28289326a19eb3f5bb711941241419b4145fa517efe09ae71327b9946a2",
+    "tests/frostlamp-season.test.ts": "d108334cdcd3a0a5c5f3ec92531e39cc3d276e438c68a06aee4463f97872f50d",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "0e2de35d5455a544feb7b1497109c9a0af29f48163e41ec33d015d7839dd7069"
+  },
+  "gates": [
+    "Independent 20 new +4 fixed released v227 parent old unconditional native, strict complete per-phase JSON save/observer and historical exact parent parity, fresh nonreuse, no policy promotion.",
+    "Only two greater prices; native actual Discover two copy limits, full hand, independent counters/shared pool; real Tier7 generation now and turn-start, full hand and legitimate copies, preserve source timing.",
+    "156 original actual historical plus 12 new real browser contexts, all required."
+  ]
+}
