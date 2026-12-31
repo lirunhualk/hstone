@@ -1,0 +1,44 @@
+{
+  "baseCommit": "ede7b980448eb5cace6943ffd9c05a34043f6be1",
+  "baseTree": "52efa91ed7c490ef8ebae2afe15295415c32ba2f",
+  "candidate": "pendant-visible-v7",
+  "baseline": "late-game-v6",
+  "enable": "Only v217 round6 standard Lesser Pendant BG30_MagicItem_706 cost5; physical board nonempty, hand<10, remaining gold>=3, no deferred triple, no wildcard in board/hand, no special required count other than3; source denominator all physical board bodies; ordinary matching owned counts exactly1/2 give disjoint pair/triple probabilities, canTriple=false contributes neither; golden source still yields ordinary copy.",
+  "formula": "score = baseline10 + 3*(1+0.75+0.5) + pPair + 3*pTriple - max(0,cost-4); fixed heuristic not a gold EV or predicted survival. Compare actual affordable native options by baseline scores unchanged and stable ID tie-break. No hidden information/RNG/clone outcome in policy.",
+  "development": {
+    "envelope": [
+      104030001,
+      104032000
+    ],
+    "n": 48,
+    "armsPerSeed": 8,
+    "source": "first48 unconditional hashed seeds",
+    "manifestSha256": "265a5a83703d958abb3415fd5da52f5ca031c4c8a029b3d10274db52f30c8bd3",
+    "shards": 4,
+    "gate": ">=12 distinct changed seeds; all7 actual changes; all native changed purchases safe and delivered; actual R6 post-choice battle; all 384 finished/no truncation; tie-aware rank upper<=-0.05, top4 lower>=0, win lower>=0, each seat rank upper<=0.10"
+  },
+  "confirmation": {
+    "envelope": [
+      104040001,
+      104042000
+    ],
+    "n": 100,
+    "armsPerSeed": 8,
+    "source": "first100 unconditional hashed seeds; no initialization of any match unless dev passes; manifest generated using only initial public tribes",
+    "manifestSha256": "0a44eefb5e3ee49395fe7937b9aee2179680f2724867c09789d25762707dc2ed",
+    "shards": 4,
+    "gate": "all 800 finished/no truncation; >=12 distinct changed seeds; all native changed buys safe; actual R6 battle; assessTieAwareDeployment exact mathematicalGatePass: n>=100, rank upper<=-0.05 and approximate 95 upper<0; top4 & win lower>=0 and approximate 95 lower>=-0.03; all7 actual changes; each seat rank upper<=0.10 and approx95 upper<=0.35; no live approval from this script."
+  },
+  "sources": {
+    "lib/game/ai.ts": "abff395f8fb754310b9a26e503afbaa62c8df73307fe347bc368e3d7b9615700",
+    "lib/game/engine.ts": "5311fca357c78be9df40c1c8d785819bc83fdcfc57e085d8a338c96c582da0d9",
+    "scripts/run-ai-pendant-visible-v7.ts": "bc4842495b46e28e67f8610eec14dd871347907bdaffca069b0de95062ceb6a3",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-tie-rank-bounds.ts": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "scripts/ai-seed-ledger.ts": "0b29365cf12c37890453f2ac3c9108988d351f143e1cfb7f0423f5ea90fd97d1",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "tests/ai-pendant-visible-v7.test.ts": "95edf86e639a2351e8ace59ae45fded61917aecec3e22a4cb08c59a1cc2bcd91"
+  },
+  "prior": "R250 96 diagnostic games independent historical motivation only; not dev/OOS. No adaptive thresholds, no repeat, no fill, no policy promotion on immediate reward or development alone.",
+  "controlBootstrap": "Two initial controls failed because forced snow-courier absent in v217 ordinary shop; confirmed actual empty shop after refresh. Replaced fixture with first native current-version actual shop entity bought and played; both controls pass 2/2, no natural seeds started. Initial typecheck diagnosed TS7022 on a local inferred option type; explicit annotation only before natural launch."
+}
