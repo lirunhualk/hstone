@@ -1,0 +1,102 @@
+{
+  "spec": {
+    "blockStart": 103980001,
+    "blockSize": 2000,
+    "salt": "r246-v214-refresh-economy-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "af8093cad10385e5cc6b32ff13d82b3aa51af8bb55975fa5a37884157abc6a0a",
+  "rawSha256": "5b9d2c30b18e9996098ff5ca3fc83ff1bc9956189ac749c19028d6d88dca2325",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 734,
+      "saves": 734,
+      "offers": 37,
+      "affordable": 37,
+      "chosen": 15,
+      "paid": 15,
+      "free": 0,
+      "actualPaid": 0,
+      "manual": 146,
+      "manualGold": 148,
+      "manualHealth": 5,
+      "manualFree": 16,
+      "crystalPulses": 58,
+      "crystalTargets": 313,
+      "crystalTotalAttack": 626,
+      "crystalTotalHealth": 626,
+      "crystalNewRound": 29,
+      "wheelRefreshes": 73,
+      "wheelGrowth": 15,
+      "wheelCarries": 31,
+      "steinDraws": 73,
+      "steinEmpty": 0,
+      "steinCapped": 56,
+      "byCard": {
+        "BG30_MagicItem_879t": 9,
+        "BG30_MagicItem_423": 2,
+        "BG35_MagicItem_150": 4
+      },
+      "acquisitionProfiles": {
+        "balanced": 4,
+        "magnetic": 2,
+        "powerLevel": 2,
+        "tempo": 2,
+        "economy": 3,
+        "triple": 2
+      },
+      "acquisitionSources": {
+        "paid": 15
+      },
+      "effectProfiles": {
+        "balanced": 32,
+        "magnetic": 73,
+        "powerLevel": 14,
+        "tempo": 19,
+        "economy": 39,
+        "triple": 27
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 152,
+      "saves": 152,
+      "offers": 11,
+      "affordable": 11,
+      "chosen": 1,
+      "paid": 1,
+      "free": 0,
+      "actualPaid": 1,
+      "manual": 5,
+      "manualGold": 3,
+      "manualHealth": 0,
+      "manualFree": 2,
+      "crystalPulses": 0,
+      "crystalTargets": 0,
+      "crystalTotalAttack": 0,
+      "crystalTotalHealth": 0,
+      "crystalNewRound": 0,
+      "wheelRefreshes": 5,
+      "wheelGrowth": 1,
+      "wheelCarries": 3,
+      "steinDraws": 0,
+      "steinEmpty": 0,
+      "steinCapped": 0,
+      "byCard": {
+        "BG30_MagicItem_879t": 1
+      },
+      "acquisitionProfiles": {
+        "triple": 1
+      },
+      "acquisitionSources": {
+        "paid": 1
+      },
+      "effectProfiles": {
+        "triple": 5
+      }
+    },
+    "parity": 886,
+    "promotion": false
+  }
+}
