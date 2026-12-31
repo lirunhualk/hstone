@@ -1,53 +1,82 @@
-name: R249 independent frozen native economy Trinkets
+name: R249 exact v217 recruit economy native archive and real Chromium
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  native-frozen:
+  exact-candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 2b25c6ac873927a157e2e35d9570cc7f3fef56c5
+          ref: b2c26373258e0fc585a6874dcfe86a08ebdd41cd
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Verify exact source and parent
+      - name: Assert exact candidate tree
         run: |
-          test "$(git rev-parse HEAD)" = "2b25c6ac873927a157e2e35d9570cc7f3fef56c5"
-          test "$(git rev-parse HEAD^{tree})" = "89bc882dd7442743a6239d4179f699eb981d414f"
+          test "$(git rev-parse HEAD)" = "b2c26373258e0fc585a6874dcfe86a08ebdd41cd"
+          test "$(git rev-parse HEAD^{tree})" = "b31cc5fc74f620fb17fb1ec0a6d18dbaf6ba197e"
           test "$(git rev-parse HEAD^)" = "3c8afc206c5b15fce250975af1325749ab7c7758"
-      - run: npm ci --no-audit --no-fund
-      - name: Actual 5 native controlled groups
-        run: node --experimental-strip-types --test --test-name-pattern 'v217 ' tests/trinket-recruit-economy-effects-batch4.test.ts
-      - name: Frozen 20 new and 4 old natural unconditional lobby games
+          git show -s --format='%H %T %P' HEAD
+      - name: Fast exact bytes check before dependency install or heavy gates
         run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v217-recruit-economy-evidence.json":"228a4f3184f6f9548689754df34d82dd60489a55026294ff679e06c2a023cd41","docs/card-pool-research/2026-12-31-v217-recruit-economy-protocol.json":"c481e5681a55a6c4e10f43a95d46c5347f51ec9556dc85f70d8428338552aad4","docs/card-pool-research/2026-12-31-v217-recruit-economy-raw.jsonl.gz":"42a4f96214214cc83006a32233ff384a287e5c2d33ca0ce4712e1562ff7e0398","docs/card-pool-research/2026-12-31-v217-recruit-economy-report.json":"96fc79835926b3573e9e037107924d4c78e1824134e586cd44cde2de3f2d6d24","docs/card-pool-research/2026-12-31-v217-recruit-economy-seeds.json":"8a06d11019fd54394024bd6814c1267771bdad0b2a8b3222a2fdf6072b9cb1dc","docs/card-pool-research/2026-12-31-v217-recruit-economy.md":"bb2d33ded29cd000d2e296dd766d4fcb587dad896bedd9365f0577a65e254e5d","lib/game/content.ts":"99dbe502a71f66c1125ba2741fc8de889091d402c6c202609c16951c1a77a7d6","lib/game/engine.ts":"57e40fa4ce16368a87c157cb583461ec18ab9db93383ddd1cc10cd3aef14956e","lib/game/lobby-systems.ts":"28b7a932f9f3fb48e34b2d346b57c8738eabe340dcfbba6fa1f4c763ffaf0628","lib/game/s15-rotation-v216.ts":"d9adb588ff4c0d8b2e1e240cd8446b0fd5d77734f49b23a2229150ab24f1e0fb","lib/game/s15-rotation-v217.ts":"807722b832fb8eea0a69c737df9a0a21cb152c78f48a233ba7f36985b715ff45","scripts/ai-seed-ledger.ts":"495983ace8b979635237c75a305b91dddb1704fadccec721b906f2fe58a8b4ab","scripts/smoke-s15-v217-recruit-economy.ts":"dea44ff16decf1505444829acae9bbf3d7ca925c57972f1c73cf5e063d7d4980","scripts/verify-v217-recruit-economy-browser.mjs":"a9d88fc9ab4fa23c3951bb9052ae17078f26d166c6a166e0abe319a65da10d4c","tests/aberration-deity-foundation.test.ts":"a5206217476968c3c2fd3f0d635d6d586703f6e942cad5238e7008afe9d74f0a","tests/ai-strategy.test.ts":"d61a2bc099c664c0134c395b82cc59635408e6fe813a8655acb37e17830703d2","tests/frostlamp-season.test.ts":"c5a42eaaabec02beb42147a5852647f16e24ae934c184f9e4cef6e4d22637a02","tests/trinket-recruit-economy-effects-batch4.test.ts":"eaed6f847b2404ad52d13279b3886ba29c232849670f7250933424ea4117820b"}''')
+          bad=[]
+          for name,digest in expected.items():
+            path=pathlib.Path(name)
+            actual=hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "MISSING"
+            if actual!=digest: bad.append((name,digest,actual))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} mismatches in exact candidate files")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - name: Obtain actual three recruitment economy artworks
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706
+      - run: npm run build:pages
+      - name: Frozen native source digest and exact complete raw archive offline, no replay
+        run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("docs/card-pool-research/2026-12-31-v217-recruit-economy-protocol.json")
+          protocol=json.loads(p.read_text())
+          for name,digest in protocol["candidateFilesSha256"].items():
+            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+          assert hashlib.sha256(pathlib.Path("docs/card-pool-research/2026-12-31-v217-recruit-economy-raw.jsonl.gz").read_bytes()).hexdigest()=="42a4f96214214cc83006a32233ff384a287e5c2d33ca0ce4712e1562ff7e0398"
+          PY
           mkdir -p /tmp/r249-parent
           git archive HEAD^ | tar -x -C /tmp/r249-parent
           ln -s "$PWD/node_modules" /tmp/r249-parent/node_modules
           P="$PWD/docs/card-pool-research/2026-12-31-v217-recruit-economy"
-          node --experimental-strip-types scripts/smoke-s15-v217-recruit-economy.ts --baseline-dir /tmp/r249-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r249-raw.jsonl --report /tmp/r249-report.json
-      - name: Archive actual raw evidence even if natural gate fails
-        if: always()
+          node --experimental-strip-types scripts/smoke-s15-v217-recruit-economy.ts --baseline-dir /tmp/r249-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r249-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
         run: |
-          if test -f /tmp/r249-raw.jsonl; then
-            echo R249_RAW_ROWS $(wc -l </tmp/r249-raw.jsonl)
-            sha256sum /tmp/r249-raw.jsonl
-            gzip -n -c /tmp/r249-raw.jsonl >/tmp/r249-raw.jsonl.gz
-            sha256sum /tmp/r249-raw.jsonl.gz
-            echo R249_RAW_BEGIN
-            base64 -w 10000 /tmp/r249-raw.jsonl.gz
-            echo R249_RAW_END
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
           fi
-          if test -f /tmp/r249-report.json; then
-            echo R249_REPORT_BEGIN
-            cat /tmp/r249-report.json
-            echo R249_REPORT_END
-          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Actual Chromium three viewports old/new actual recruit economy fees, actual purchase, pool and next-turn effects, and entire-state reload
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r249-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
