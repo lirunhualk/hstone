@@ -1,0 +1,114 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 716,
+    "saveChecks": 716,
+    "parityChecks": 716,
+    "quilboarLobbies": 12,
+    "handPulses": 187,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_988",
+        "offers": 4,
+        "affordable": 4,
+        "chosen": 3,
+        "acquisitions": 3,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free",
+          "free"
+        ],
+        "grants": 3,
+        "requested": 9,
+        "added": 9,
+        "clipped": 0,
+        "attackIncrease": 6,
+        "healthIncrease": 3,
+        "handPulsesWhileHeld": 27,
+        "distinctGrantedGemsCast": 9,
+        "profiles": [
+          "triple",
+          "deathrattle"
+        ]
+      },
+      {
+        "cardId": "BG30_MagicItem_988t",
+        "offers": 6,
+        "affordable": 6,
+        "chosen": 5,
+        "acquisitions": 5,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free",
+          "free",
+          "free",
+          "free"
+        ],
+        "grants": 5,
+        "requested": 25,
+        "added": 25,
+        "clipped": 0,
+        "attackIncrease": 15,
+        "healthIncrease": 15,
+        "handPulsesWhileHeld": 160,
+        "distinctGrantedGemsCast": 25,
+        "profiles": [
+          "powerLevel",
+          "balanced",
+          "triple",
+          "economy"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 134,
+    "saveChecks": 134,
+    "parityChecks": 134,
+    "quilboarLobbies": 1,
+    "handPulses": 0,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_988",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "grants": 0,
+        "requested": 0,
+        "added": 0,
+        "clipped": 0,
+        "attackIncrease": 0,
+        "healthIncrease": 0,
+        "handPulsesWhileHeld": 0,
+        "distinctGrantedGemsCast": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG30_MagicItem_988t",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "grants": 0,
+        "requested": 0,
+        "added": 0,
+        "clipped": 0,
+        "attackIncrease": 0,
+        "healthIncrease": 0,
+        "handPulsesWhileHeld": 0,
+        "distinctGrantedGemsCast": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "66ef2b7090df4c00106d1f1dd8bbc36518f0f1d37fa9594444a8994781b66b25",
+  "formalAiPromotion": false
+}
