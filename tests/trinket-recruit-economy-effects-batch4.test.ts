@@ -805,3 +805,58 @@ test("v215 actual portrait pays only once for distinct edge Mechs; legitimate So
   reloadRefreshEconomy(s);
  }
 });
+
+import {S15_V217_ROSTER_VERSION as RECRUIT_NEW,recruitEconomyPrice,bobBleheadGold,S15_BOB_BLEHEAD_ID as BOB,S15_MUSIC_BOX_ID as MUSIC,S15_REFLECTIVE_PENDANT_ID as PENDANT} from "../lib/game/s15-rotation-v217.ts";
+import {S15_V216_ROSTER_VERSION as RECRUIT_OLD} from "../lib/game/s15-rotation-v216.ts";
+function recruitGame(v:typeof RECRUIT_NEW|typeof RECRUIT_OLD):GameState{
+ const s=createGame(2027817896,1000,REFRESH_F,v);
+ s.round=6;s.lobbySystemsEnabled=false;s.systemEventId=null;
+ for(const p of s.players){p.heroPowerId=null;p.heroPowerCounters={};p.freeRefreshes=0;p.trinketIds=[];p.trinketCounters={};p.board=[];p.hand=[];}
+ humanPlayer(s).tavernTier=4;return s;
+}
+test("v217 actual three recruitment fees, Bob reward and insufficient funds, historical and seven legal seats",()=>{
+ for(const v of [RECRUIT_NEW,RECRUIT_OLD] as const)for(const card of [BOB,MUSIC,PENDANT]){
+  const fee=recruitEconomyPrice(card,v),d=trinketForCard(card),s=recruitGame(v);
+  assert.ok(isV170TrinketAvailable(v,card));assert.equal(getTrinketDefinition(d.id,v).cost,fee);
+  if(fee){const rejected=buyRefreshEconomy(structuredClone(s),card,fee-1);assert.ok(!humanPlayer(rejected).trinketIds.includes(d.id));}
+  const paid=buyRefreshEconomy(s,card,fee);assert.equal(humanPlayer(paid).gold,card===BOB?bobBleheadGold(v):0);assert.equal(humanPlayer(paid).goldSpentThisTurn,fee);assert.ok(humanPlayer(paid).trinketIds.includes(d.id));reloadRefreshEconomy(paid);
+ }
+ for(let i=1;i<8;i++){const s=recruitGame(RECRUIT_NEW);for(const p of s.players)p.isHuman=false;s.humanPlayerId=s.players[i].id;
+  const card=[BOB,MUSIC,PENDANT][i%3],cost=recruitEconomyPrice(card,RECRUIT_NEW),n=buyRefreshEconomy(s,card,cost);assert.equal(humanPlayer(n).goldSpentThisTurn,cost);assert.equal(humanPlayer(n).gold,card===BOB?3:0);assert.ok(humanPlayer(n).trinketIds.includes(trinketForCard(card).id));reloadRefreshEconomy(n);}
+});
+test("v217 Bob actual reward once and pooled ordinary Tier3+ filter; custom tier-match exception unchanged",()=>{
+ for(const v of [RECRUIT_NEW,RECRUIT_OLD] as const){
+  let s=buyRefreshEconomy(recruitGame(v),BOB,0);let p=humanPlayer(s);assert.equal(p.gold,bobBleheadGold(v));assert.equal(p.goldSpentThisTurn,0);
+  s=gameReducer(s,{type:"REFRESH_SHOP"});p=humanPlayer(s);assert.ok(p.shop.length>0&&p.shop.every(m=>m.tier>=3&&m.tier<=4&&m.poolCopies===1));assert.equal(p.gold,bobBleheadGold(v)-1);
+  s=reloadRefreshEconomy(s);p=humanPlayer(s);p.tavernTier=2;p.freeRefreshes=1;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.equal(humanPlayer(s).shop.length,0);
+  p=humanPlayer(s);p.systemEventCounters.tierMatchOnly=1;p.freeRefreshes=1;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(humanPlayer(s).shop.length>0&&humanPlayer(s).shop.every(m=>m.tier===2));
+  reloadRefreshEconomy(s);
+ }
+});
+test("v217 Music Box actual pooled Battlecry initial/next turn and no phantom full hand or empty pool",()=>{
+ for(const v of [RECRUIT_NEW,RECRUIT_OLD] as const){
+  let s=recruitGame(v);const fee=recruitEconomyPrice(MUSIC,v),before={...s.pool};s=buyRefreshEconomy(s,MUSIC,fee);const m=humanPlayer(s).hand[0];assert.ok(m?.kind==="minion"&&m.poolCopies===1);assert.equal(before[m.definitionId]-s.pool[m.definitionId],1);
+  const d=getMinionDefinition(m.definitionId);assert.ok(d.battlecry||d.interactiveBattlecry||d.printedMechanics?.includes("BATTLECRY"));
+  s=nextRefreshEconomyTurn(reloadRefreshEconomy(s));const ms=humanPlayer(s).hand.filter(x=>x.kind==="minion");assert.equal(ms.length,2);assert.ok(ms.every(x=>x.poolCopies===1));reloadRefreshEconomy(s);
+  for(const full of [true,false]){const q=recruitGame(v),p=humanPlayer(q);if(full)p.hand=Array.from({length:10},(_,i)=>tavernSpell("tavern-spell-tavern-coin","r249-full"+i));else for(const id of Object.keys(q.pool))q.pool[id]=0;
+   const pool={...q.pool},hand=structuredClone(p.hand),n=buyRefreshEconomy(q,MUSIC,fee);assert.deepEqual(humanPlayer(n).hand,hand);assert.deepEqual(n.pool,pool);}
+ }
+});
+test("v217 actual Reflective Pendant plain generated copy, golden buffed source and no board/full hand",()=>{
+ for(const v of [RECRUIT_NEW,RECRUIT_OLD] as const){
+  const fee=recruitEconomyPrice(PENDANT,v);let s=recruitGame(v),p=humanPlayer(s);const d=activeTribeDefinition(s,"quilboar",x=>x.id==="BG20_100");
+  const source=definitionMinion(s,d.id,"r249-gold-source");source.golden=true;source.attack=99;source.health=88;source.bloodGemAttack=20;source.bloodGemHealth=30;p.board=[source];const pool={...s.pool};
+  s=buyRefreshEconomy(s,PENDANT,fee);p=humanPlayer(s);const m=p.hand[0];assert.ok(m?.kind==="minion");assert.equal(m.definitionId,source.definitionId);assert.equal(m.golden,false);assert.equal(m.attack,d.attack);assert.equal(m.health,d.health);assert.equal(m.poolCopies,0);assert.equal(m.bloodGemAttack,0);assert.equal(m.bloodGemHealth,0);assert.deepEqual(s.pool,pool);
+  s=nextRefreshEconomyTurn(reloadRefreshEconomy(s));const copies=humanPlayer(s).hand.filter(x=>x.kind==="minion");assert.equal(copies.length,2);assert.ok(copies.every(x=>x.definitionId===d.id&&!x.golden&&x.poolCopies===0&&x.attack===d.attack&&x.health===d.health));reloadRefreshEconomy(s);
+  for(const full of [true,false]){const q=recruitGame(v),p=humanPlayer(q);if(full){p.board=[definitionMinion(q,d.id,"r249-block-source")];p.hand=Array.from({length:10},(_,i)=>tavernSpell("tavern-spell-tavern-coin","r249-block"+i));}
+   const hand=structuredClone(p.hand),pool={...q.pool},n=buyRefreshEconomy(q,PENDANT,fee);assert.deepEqual(humanPlayer(n).hand,hand);assert.deepEqual(n.pool,pool);}
+ }
+});
+test("v217 actually offered Mystery Cube replacements acquire new/old recruitment economy effects for no additional fee",()=>{
+ for(const v of [RECRUIT_NEW,RECRUIT_OLD] as const)for(const card of [BOB,MUSIC,PENDANT]){
+  const d=trinketForCard(card);let found:GameState|undefined;
+  for(let i=1;i<=256;i++){const q=recruitGame(v);q.rngState=Math.imul(i,0x9e3779b1)>>>0;q.lobbySystemsEnabled=true;q.systemEventId="system-event-sandglass";humanPlayer(q).board=[definitionMinion(q,"BG20_100","r249-cube-source")];const n=acquireTrinket(q,"BG30_MagicItem_703");if(n.pendingInteraction?.kind==="trinketChoice"&&n.pendingInteraction.optionIds.includes(d.id)){found=n;break;}}
+  assert.ok(found?.pendingInteraction?.kind==="trinketChoice",card);const gold=humanPlayer(found).gold,spent=humanPlayer(found).goldSpentThisTurn;
+  const n=gameReducer(found,{type:"RESOLVE_INTERACTION",interactionId:found.pendingInteraction.interactionId,optionInstanceId:d.id}),p=humanPlayer(n);const alias=p.trinketIds.find(x=>getTrinketAliasKind(x)==="mysteryCubeReplacement");assert.ok(alias);assert.equal(getTrinketDefinition(alias,v).cardId,card);assert.equal(p.gold,gold+(card===BOB?bobBleheadGold(v):0));assert.equal(p.goldSpentThisTurn,spent);if(card!==BOB)assert.ok(p.hand.some(x=>x.kind==="minion"&&x.poolCopies===(card===MUSIC?1:0)));reloadRefreshEconomy(n);
+ }
+});
