@@ -1,4 +1,4 @@
-import {S15_V220_ROSTER_VERSION} from "../lib/game/s15-rotation-v220.ts";
+import {S15_V221_ROSTER_VERSION} from "../lib/game/s15-rotation-v221.ts";
 import {S15_V218_ROSTER_VERSION} from "../lib/game/s15-rotation-v218.ts";
 import {S15_V217_ROSTER_VERSION} from "../lib/game/s15-rotation-v217.ts";
 import {S15_V195_ROSTER_VERSION} from "../lib/game/s15-rotation-v195.ts";
@@ -120,7 +120,7 @@ test("combat starts reset progress, invalid receipt bounds reject, and v174 does
   for(const bad of [death(-1),death(1,-1),death(1,7),death(1,0,{instanceId:""}),death(1.5)])assert.throws(()=>recordDeityCombatDeath(p,bad),/Invalid combat death receipt/);
   const all=JSON.parse(readFileSync(new URL("../docs/card-pool-research/2026-12-28-aberration-foundation-evidence.json",import.meta.url),"utf8"));
   const ids=new Set([...all.ordinary,...all.tier7,...all.duosOnly,...all.deities].flatMap(x=>[x.normal.id,x.golden.id]));
-  assert.equal(LIVE_ROSTER_VERSION,S15_V220_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION,S15_V221_ROSTER_VERSION);
   for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
     assert.ok(!minionDefinitionsForSeason(season,LIVE_ROSTER_VERSION).some(x=>ids.has(x.cardId??x.id)||ids.has(x.id)));
   }
