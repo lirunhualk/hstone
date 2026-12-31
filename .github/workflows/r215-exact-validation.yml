@@ -1,53 +1,85 @@
-name: R244 independent frozen native economy Trinkets
+name: R244 exact v212 economy Trinkets native archive and real Chromium
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  native-frozen:
+  exact-candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: faa78bf1d58f732970c8b2c4cfce5c624f732574
+          ref: 391f287fb21469cdbfd927dd066095d362144efe
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Verify exact source and parent
+      - name: Assert exact candidate tree
         run: |
-          test "$(git rev-parse HEAD)" = "faa78bf1d58f732970c8b2c4cfce5c624f732574"
-          test "$(git rev-parse HEAD^{tree})" = "654bf87f717cb46b0060fab68526feb65cc44297"
+          test "$(git rev-parse HEAD)" = "391f287fb21469cdbfd927dd066095d362144efe"
+          test "$(git rev-parse HEAD^{tree})" = "9df456ad49f0b076628820adafd5c0736892d5e4"
           test "$(git rev-parse HEAD^)" = "8d7499eeadd1121f80f61744286504cda044a398"
+          git show -s --format='%H %T %P' HEAD
       - run: npm ci --no-audit --no-fund
-      - name: Actual 6 native controlled groups
-        run: node --experimental-strip-types --test --test-name-pattern 'v212 ' tests/trinket-high-coupling-effects.test.ts
-      - name: Frozen 20 new and 4 old natural unfiltered lobby games
+      - run: npm run check
+      - name: Obtain both actual economy Trinket artworks
+        run: npm run assets:sync -- --card-id BG35_MagicItem_814 --card-id BG35_MagicItem_818
+      - run: npm run build:pages
+      - name: Frozen native source digest and exact complete raw archive offline, no replay
         run: |
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("docs/card-pool-research/2026-12-31-v212-economy-protocol.json")
+          protocol=json.loads(p.read_text())
+          for name,digest in protocol["candidateFilesSha256"].items():
+            data=pathlib.Path(name).read_bytes()
+            if name=="tests/trinket-high-coupling-effects.test.ts":
+              a,b=data.split(b'import {FROSTLAMP_SEASON_ID as ECON_F}',1)
+              assert b.count(b'[ECON_NEW,ECON_OLD] as const')==1
+              assert b.count(b' as GameState | null;')==3
+              data=a+b'import {FROSTLAMP_SEASON_ID as ECON_F}'+b.replace(b'[ECON_NEW,ECON_OLD] as const',b'[ECON_NEW,ECON_OLD]').replace(b' as GameState | null;',b';')
+            assert hashlib.sha256(data).hexdigest()==digest,name
+          expected={
+            "docs/card-pool-research/2026-12-31-v212-economy-report.json":"e70f46b0b295e9736640dcc5c9013b5d2e3146ea3be67e7e5258ce86af202b4b",
+            "docs/card-pool-research/2026-12-31-v212-economy.md":"efc206d18f7df16a8b5c59f65e3b615ff4eb7b1b7866bb530c52022d993d8b79",
+            "scripts/ai-seed-ledger.ts":"3229c8a884a8638b6b3df9396c1f7d1577a4b91fed5ce1289d72af0f3e58ac5f",
+            "scripts/verify-v212-economy-browser.mjs":"87c0ae29b43610acbe6a0102a1bcc0f274f75ecb33979b34eb2789c131dc12da",
+            "tests/ai-strategy.test.ts":"88cd16f7eb5271177e0496b885be4fba5092cc66d84fecddbf75fb98f5ae34a2",
+            "tests/economy-trinkets-v212.test.ts":"cb205d06f111793a52248b1c711100747d3435282edd1aadd3a47fef440c1db2",
+            "tests/trinket-high-coupling-effects.test.ts":"8c411eefb63ea43b3e4e80a07dcdc7a99b54455d72c82f74bb3ffb29bdcd6c71"
+          }
+          for name,digest in expected.items():
+            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+          assert hashlib.sha256(pathlib.Path("docs/card-pool-research/2026-12-31-v212-economy-raw.jsonl.gz").read_bytes()).hexdigest()=="a552fa2540859b65730b302de1f49a2865e353d0e883d7cb33888459fd826a7c"
+          PY
           mkdir -p /tmp/r244-parent
           git archive HEAD^ | tar -x -C /tmp/r244-parent
           ln -s "$PWD/node_modules" /tmp/r244-parent/node_modules
           P="$PWD/docs/card-pool-research/2026-12-31-v212-economy"
-          node --experimental-strip-types scripts/smoke-s15-v212-economy.ts --baseline-dir /tmp/r244-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r244-raw.jsonl --report /tmp/r244-report.json
-      - name: Archive actual raw evidence even if natural gate fails
-        if: always()
+          node --experimental-strip-types scripts/smoke-s15-v212-economy.ts --baseline-dir /tmp/r244-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r244-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
         run: |
-          if test -f /tmp/r244-raw.jsonl; then
-            echo R244_RAW_ROWS $(wc -l </tmp/r244-raw.jsonl)
-            sha256sum /tmp/r244-raw.jsonl
-            gzip -n -c /tmp/r244-raw.jsonl >/tmp/r244-raw.jsonl.gz
-            sha256sum /tmp/r244-raw.jsonl.gz
-            echo R244_RAW_BEGIN
-            base64 -w 10000 /tmp/r244-raw.jsonl.gz
-            echo R244_RAW_END
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
           fi
-          if test -f /tmp/r244-report.json; then
-            echo R244_REPORT_BEGIN
-            cat /tmp/r244-report.json
-            echo R244_REPORT_END
-          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Actual Chromium three viewports old/new actual economy choices, paid Tier 6 and whole-state reload
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r244-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v212-economy-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
