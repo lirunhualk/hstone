@@ -1,62 +1,75 @@
-name: R252 frozen Music Box development 96x8 independent single-seat games
+name: R252 exact rejected archive, unchanged UI and AI, full regression and three real widths
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  native-frozen:
+  exact-candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        shard: [0, 1, 2, 3]
+    timeout-minutes: 60
     env:
       NODE_OPTIONS: --max-old-space-size=4096
-      SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: c9c247c814807b75d2a94ae4540454d3bbc3bae9
-          fetch-depth: 2
+          ref: a22e9fc07de5862749628631cd7b8dd69b985122
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Frozen exact tree and both initial-only manifests before dependencies
+      - name: Exact parent and tree, entire rules and AI unchanged
         run: |
-          test "$(git rev-parse HEAD)" = "c9c247c814807b75d2a94ae4540454d3bbc3bae9"
-          test "$(git rev-parse HEAD^{tree})" = "46c0f0d1def9ea393672dffa24580c1969314570"
+          test "$(git rev-parse HEAD)" = "a22e9fc07de5862749628631cd7b8dd69b985122"
+          test "$(git rev-parse HEAD^{tree})" = "742599c5964bd223f26c2c8816610a636f925808"
           test "$(git rev-parse HEAD^)" = "c366ef5b858c05390ab526098c75e8e9f5290409"
+          git diff --exit-code HEAD^ HEAD -- lib/game app components
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
           python - <<'PY'
-          import hashlib,json,pathlib
-          p=pathlib.Path("docs/ai-late-game-research/2026-12-31-v217-music-visible-v7")
-          v=json.loads(pathlib.Path(str(p)+"-protocol.json").read_text())
-          assert hashlib.sha256(pathlib.Path(str(p)+"-dev-seeds.json").read_bytes()).hexdigest()==v["development"]["manifestSha256"]
-          assert hashlib.sha256(pathlib.Path(str(p)+"-oos-seeds.json").read_bytes()).hexdigest()==v["confirmation"]["manifestSha256"]
-          for name,h in v["sources"].items():
-            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==h,name
-          print("FROZEN_MANIFESTS_AND_SOURCE_OK")
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/ai-late-game-research/2026-12-31-v217-music-visible-v7-archive-index.json":"82c4180713ab67552cd91b866428bd92148e520fffc23632c3df7590c3d4f28c","docs/ai-late-game-research/2026-12-31-v217-music-visible-v7-candidate.patch.txt":"932949c5bed18f73f76c1f67bff4b52d20cd43bc367317aa2abfd528da5b2a11","docs/ai-late-game-research/2026-12-31-v217-music-visible-v7-dev-raw.jsonl.gz":"7d787a9ccfb510136c8705027b24418c3977e85bfe6024408c6f469bfc362bf0","docs/ai-late-game-research/2026-12-31-v217-music-visible-v7-dev-report.json":"3040dd779309cc894466eb148c948ccdc26e85314768bf7ebdde745f00e8fc08","docs/ai-late-game-research/2026-12-31-v217-music-visible-v7-dev-seeds.json":"63cc0a95a23c1bb2d8b28a732797687380b7b3810d98fd9b713d1b6611eef846","docs/ai-late-game-research/2026-12-31-v217-music-visible-v7-frozen-controls.ts.txt":"55b8c8dfec8f14013d08b9d5af4475188a933056deac839ae9cfbcd9d80a7321","docs/ai-late-game-research/2026-12-31-v217-music-visible-v7-frozen-runner.ts.txt":"8bdd7c69b5c61fe83c7d8faa63e80972f9fba88aa0faa60dc7fd93c19243dbf7","docs/ai-late-game-research/2026-12-31-v217-music-visible-v7-oos-seeds.json":"4bf1a575dc6c4edd9ac3c40ff6b2b96fe4f361b2fc9b2c8b01aedeb121b0d798","docs/ai-late-game-research/2026-12-31-v217-music-visible-v7-protocol.json":"2c1294460a3a1c082a30c5e431d0589305adab45c7888784ba7f73d7a21104b8","docs/ai-late-game-research/2026-12-31-v217-music-visible-v7.md":"44f9893cb7c12d6866c7161a84ff969e4b5db0493a1830538ba9d2f97eea7e38","scripts/ai-seed-ledger.ts":"52d7682dd23368a2d9d46e4acc023e9b5bd98a63f339f7bb1ed6adc81df079cf","scripts/verify-ai-music-visible-v7-archive.mjs":"0e9f8e8dfa8d17e63ff5dd7f85d403d8422cb64e20885ac6bb0813683d56ca3a","tests/ai-strategy.test.ts":"3ce88455c4c3e70debca98793a8c799c63fb3314218bde26be4708b6478c74ef"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
           PY
       - run: npm ci --no-audit --no-fund
-      - name: Frozen actual controls
-        if: matrix.shard == 0
-        run: node --experimental-strip-types --test tests/ai-music-visible-v7.test.ts
-      - name: Exactly 24 seed clusters with one all-v6 baseline and seven independent single-seat candidate games each
+      - name: Exact AST nine-operand short-circuit proof and same-rule targeted GameClient lint
         run: |
-          node --experimental-strip-types scripts/run-ai-music-visible-v7.ts run dev docs/ai-late-game-research/2026-12-31-v217-music-visible-v7-dev-seeds.json "/tmp/r252-shard-$SHARD.jsonl" "$SHARD"
-      - name: Archive every actual journal even if validation fails
-        if: always()
+          node scripts/verify-interaction-lock-boolean.mjs
+          ./node_modules/.bin/eslint app/GameClient.tsx
+      - run: npm run check
+      - name: Obtain all three actual v217 artworks for unchanged gameplay proof
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706
+      - run: npm run build:pages
+      - name: Both exact frozen research candidates reconstructed and eight original journals verify without replay
         run: |
-          if test -f "/tmp/r252-shard-$SHARD.jsonl"; then
-            echo R252_SHARD "$SHARD"
-            echo R252_RAW_ROWS $(wc -l <"/tmp/r252-shard-$SHARD.jsonl")
-            sha256sum "/tmp/r252-shard-$SHARD.jsonl"
-            gzip -n -c "/tmp/r252-shard-$SHARD.jsonl" >"/tmp/r252-shard-$SHARD.jsonl.gz"
-            sha256sum "/tmp/r252-shard-$SHARD.jsonl.gz"
-            echo R252_RAW_BEGIN
-            base64 -w 10000 "/tmp/r252-shard-$SHARD.jsonl.gz"
-            echo R252_RAW_END
+          node scripts/verify-ai-pendant-visible-v7-archive.mjs
+          node scripts/verify-ai-music-visible-v7-archive.mjs
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r252-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
           fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: All 18 real v217/v216 flows at three viewports plus every actual lock and handoff
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r252-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
