@@ -94,6 +94,37 @@ async function reloadExact(ctx,post,viewport,f,label){
  console.log("R249_RELOAD_WRITE "+JSON.stringify({viewport:viewport.width,id:f.ID,version:f.version,label,actualWrites,exactWholeState:true}));
  return normalized;
 }
+// Real UI interaction lock, including both transient post-payment handoff stages.
+async function beginLockObservation(ctx,f){
+ const page=ctx.page,initial=await ctx.saved();
+ assert.deepEqual(initial.players[0],clean(f.model.players[0]));
+ await page.evaluate(()=>{
+  const capture=()=>{
+   const stage=document.querySelector('[data-testid="trinket-choice-presentation"]')?.getAttribute("data-stage")??document.querySelector('[data-testid="trinket-choice-dialog"]')?.getAttribute("data-stage")??null;
+   const row={stage,end:document.querySelector('[data-testid="end-turn"]')?.disabled,refresh:document.querySelector('[data-testid="refresh-shop"]')?.disabled,tavern:document.querySelector('[data-testid="sell-drop-zone"]')?.inert,hand:document.querySelector('[aria-label="手牌"]')?.inert,board:document.querySelector('[data-unit-instance-id="r249-ui-source"]')?.disabled};
+   if(!window.__r251LockObservations.some(x=>JSON.stringify(x)===JSON.stringify(row)))window.__r251LockObservations.push(row);
+  };
+  window.__r251LockObservations=[];capture();
+  window.__r251LockObserver=new MutationObserver(capture);
+  window.__r251LockObserver.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["data-stage","disabled","inert"]});
+ });
+ const locked=await page.evaluate(()=>window.__r251LockObservations[0]);
+ assert.deepEqual(locked,{stage:"choosing",end:true,refresh:true,tavern:true,hand:true,board:true});
+ assert.deepEqual(await ctx.saved(),initial,"blocked choice presentation altered native state before selection");
+}
+async function verifyLockRelease(ctx,viewport,f){
+ const page=ctx.page;
+ await page.waitForFunction(()=>{
+  const end=document.querySelector('[data-testid="end-turn"]'),refresh=document.querySelector('[data-testid="refresh-shop"]'),tavern=document.querySelector('[data-testid="sell-drop-zone"]'),hand=document.querySelector('[aria-label="手牌"]'),board=document.querySelector('[data-unit-instance-id="r249-ui-source"]');
+  return end?.disabled===false&&refresh?.disabled===false&&tavern?.inert===false&&hand?.inert===false&&board?.disabled===false;
+ },undefined,{timeout:15000});
+ const observed=await page.evaluate(()=>{window.__r251LockObserver.disconnect();return window.__r251LockObservations;});
+ for(const stage of ["confirmFocus","effectHandoff"]){
+  const rows=observed.filter(x=>x.stage===stage);assert.ok(rows.length>0,"actual transient stage not observed: "+stage);
+  for(const row of rows)assert.deepEqual(row,{stage,end:true,refresh:true,tavern:true,hand:true,board:true});
+ }
+ console.log("R251_REAL_LOCK "+JSON.stringify({viewport:viewport.width,id:f.ID,version:f.version,pending:true,handoffs:observed.filter(x=>x.stage==="confirmFocus"||x.stage==="effectHandoff"),unlocked:true}));
+}
 async function status(ctx,f){
  const page=ctx.page;await ctx.press(page.getByTestId("trinket-hud"));const overview=page.getByTestId("lobby-overview-dialog");await overview.waitFor({timeout:20000});
  const text=await overview.innerText();assert.ok(text.replace(/\s+/g,"").includes(f.description.replace(/\s+/g,"")));
@@ -120,7 +151,9 @@ try{
    await page.locator('[data-testid="trinket-choice-dialog"][data-stage="choosing"]').waitFor({timeout:20000});await page.getByTestId("skip-trinket-choice-reveal").waitFor({state:"hidden",timeout:15000});await option.scrollIntoViewIfNeeded();
    await page.waitForFunction(({id,cardId})=>{const img=document.querySelector('[data-trinket-option-id="'+id+'"] .card-art img');return img?.complete&&img.naturalWidth>0&&img.src.includes(cardId);},{id:f.ID,cardId:f.cardId},{timeout:30000});assert.equal(await option.getAttribute("data-affordable"),"true");
    if(f.version===NEW){const shot=await option.screenshot({type:"jpeg",quality:72}),tag=`R249_CARD_SCREEN_${viewport.width}_${f.ID===C?"BOB":f.ID===S?"MUSIC":"PENDANT"}`,bytes=shot.toString("base64");console.log(tag+"_BEGIN "+createHash("sha256").update(shot).digest("hex")+" "+shot.length);for(let k=0;k<bytes.length;k+=10000)console.log(bytes.slice(k,k+10000));console.log(tag+"_END");}
+   await beginLockObservation(ctx,f);
    await ctx.press(option);await ctx.press(page.getByTestId("confirm-trinket-choice"));await page.waitForFunction(({key,ID})=>JSON.parse(localStorage.getItem(key))?.players[0]?.trinketIds.includes(ID),{key,ID:f.ID},{timeout:15000});await page.getByTestId("skip-trinket-choice-presentation").waitFor({state:"hidden",timeout:20000});
+   await verifyLockRelease(ctx,viewport,f);
    assert.deepEqual((await ctx.saved()).players[0],clean(f.acquired.players[0]));await status(ctx,f);
    if(touch)await closeActualDrawer(ctx);let native=await reloadExact(ctx,await ctx.saved(),viewport,f,"actual-purchase");
    for(let i=0;i<f.count;i++){
