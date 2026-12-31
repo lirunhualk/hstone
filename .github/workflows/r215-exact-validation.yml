@@ -1,64 +1,440 @@
-name: "R260 frozen natural sample (validation only, no deploy)"
+name: "R260 v221 opening shield prices: complete historical and new real browsers"
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-natural:
+  exact-candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ce5f8f6e833f9b2a998d9350bd0fe7ad235403e3
-          fetch-depth: 2
+          ref: 71b7e962be0c878196161c862d94d7240cef5367
+          fetch-depth: 11
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Exact staging tree and all frozen source bytes before any sample
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "ce5f8f6e833f9b2a998d9350bd0fe7ad235403e3"
-          test "$(git rev-parse HEAD^{tree})" = "36d9bf7d7685fb8daf218361127ea7665f9d61dd"
+          test "$(git rev-parse HEAD)" = "71b7e962be0c878196161c862d94d7240cef5367"
+          test "$(git rev-parse HEAD^{tree})" = "2b118b9f51fc88b475f24bac2d0df1e8b4f6073d"
           test "$(git rev-parse HEAD^)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          p="docs/card-pool-research/2026-12-31-v221-opening-shield"
-          read=lambda f:pathlib.Path(f).read_bytes()
-          sha=lambda b:hashlib.sha256(b).hexdigest()
-          protocol=json.loads(read(p+"-protocol.json"))
-          assert sha(read(p+"-protocol.json"))=="40e3280fa38a1a86403b2eb54ef19d9a4875b189acfedea55de99528d1b4c15c"
-          assert sha(read(p+"-seeds.json"))==protocol["manifestSha256"]
-          assert sha(read(p+"-evidence.json"))==protocol["evidenceSha256"]
-          for f,h in protocol["sources"].items():
-              assert sha(read(f))==h,f
-          print("EXACT_NATURAL_PREFLIGHT_OK",len(protocol["sources"]))
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v221-opening-shield-evidence.json":"d64b77ffa31ffed6340c669663acbf1f5d4852defcc80c2b1550a912c413f0d8","docs/card-pool-research/2026-12-31-v221-opening-shield-protocol.json":"40e3280fa38a1a86403b2eb54ef19d9a4875b189acfedea55de99528d1b4c15c","docs/card-pool-research/2026-12-31-v221-opening-shield-raw.jsonl.gz":"0f14ab5d292d4e2c01441ec9727c4f765c91535530ccea41d1921bc198e9bb47","docs/card-pool-research/2026-12-31-v221-opening-shield-report.json":"10634880d567814a60b1d8589022ab6387aa68bc03e8f873085818e7fe6d9ba9","docs/card-pool-research/2026-12-31-v221-opening-shield-seeds.json":"3d55401ebf6fe2dee79cb9bf5f460f4ad547008b05a493e726a5c8476f1935f9","docs/card-pool-research/2026-12-31-v221-opening-shield.md":"f1964d752bf1dd61cff19cdb0efff3c419b1d51c35929c24b81ea7fe6ef86f31","lib/game/content.ts":"09e820a64f338e3e2757f26ed390105ce7ecf51bbc6769ef4ab833ecf22103a3","lib/game/engine.ts":"a87f3cc1df3aa50a2963dbe7018c37a59e141ba04b070a40094a179f76511ad8","lib/game/lobby-systems.ts":"864a794874823fc7009322a21bb19b624dc9d404d90dca1e1a33da397d86ad99","lib/game/s15-rotation-v220.ts":"980dab69a5e096135f7e42945d793e5537847e07c042d107741a1e7a9eca6ffa","lib/game/s15-rotation-v221.ts":"42d88af65518b02b0868ee1da62ee9ec648e637f472b4e372c4edc3d869f189c","package.json":"eea722f9c4d9393ff1aa0a88f91295ff95b2ba3fe0434ce2da611d79ece97d96","scripts/ai-seed-ledger.ts":"3df5b98c62984d0e386c2d848f1d97e1c85d429978c0942f8e1e216db22c5126","scripts/smoke-s15-v221-opening-shield.ts":"381158240527d39be44c93d6cf5908a4e2ce9603684da3d086ad74e897af03ed","scripts/verify-v221-opening-shield-archive.mjs":"11976cca56efb6ef970d7eabe7aa70cd43c45a9b76a0b6f613b12a3189862ef6","scripts/verify-v221-opening-shield-browser.mjs":"f1ad48db6be3661c2a5d02eee1d42a44d63fe9f1695b0b9b2f6cae2f3aad158b","tests/aberration-deity-foundation.test.ts":"5980cc39a0c586fd4704906aacc18bd371fe52c6144c44fc3d99cc0459ebbccc","tests/ai-strategy.test.ts":"1d383c9cca1c32430d5c4bbfb18a9bc1ba483815e9ca426a3f4f0a36db36bad9","tests/frostlamp-season.test.ts":"dfd2325f45a4ccfc8bdf3760e43cb95566d46b35d09f39ee11ea1143895b8ba7","tests/opening-shield-ghost-v221.test.ts":"355bfbbc14061a0b3ba138305fb35bdea8ba93974600a72a906a7f5ad3faf82e","tests/opening-shield-prices-v221.test.ts":"ee2148305ac0e6e4987db81fdb800d715f273f7b66907e1af9ce8bbb7832c144"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
           PY
       - run: npm ci --no-audit --no-fund
-      - name: Native controls and TypeScript
+      - name: Exact AST nine-operand short-circuit proof and same-rule targeted GameClient lint
         run: |
-          node --experimental-strip-types --test tests/opening-shield-prices-v221.test.ts
-          npm run typecheck
-      - name: Frozen independent complete natural block, no replay
+          git worktree add --detach /tmp/r259-prior HEAD^
+          git worktree add --detach /tmp/r258-prior HEAD^^
+          git worktree add --detach /tmp/r257-prior HEAD^^^
+          git worktree add --detach /tmp/r256-prior HEAD^^^^
+          git worktree add --detach /tmp/r255-prior HEAD^^^^^
+          ln -s "$PWD/node_modules" /tmp/r256-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r257-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r258-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r255-prior/node_modules
+          (cd /tmp/r255-prior && node scripts/verify-interaction-lock-boolean.mjs)
+          (cd /tmp/r256-prior && node scripts/verify-aranna-presentation-scope.mjs)
+          (cd /tmp/r257-prior && node scripts/verify-loh-presentation-scope.mjs)
+          (cd /tmp/r258-prior && node scripts/verify-gallywix-presentation-scope.mjs)
+          ./node_modules/.bin/eslint app/GameClient.tsx lib/game/hero-powers.ts
+      - run: npm run check
+      - name: Obtain prior three and current ordinary/golden actual artworks
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711
+      - run: npm run build:pages
+      - name: Three exact frozen research candidates reconstructed and prior and current original journals verified without replay
         run: |
-          mkdir -p /tmp/r260-parent /tmp/r260-natural
+          node scripts/verify-ai-pendant-visible-v7-archive.mjs
+          node scripts/verify-ai-music-visible-v7-archive.mjs
+          node scripts/verify-ai-bob-visible-v7-archive.mjs
+          git worktree add --detach /tmp/r254-prior HEAD^^^^^^
+          mkdir -p /tmp/r253-parent /tmp/r259-parent /tmp/r260-parent
+          git archive HEAD^^^^^^^ | tar -xf - -C /tmp/r253-parent
+          git archive HEAD^^ | tar -xf - -C /tmp/r259-parent
           git archive HEAD^ | tar -xf - -C /tmp/r260-parent
-          P=docs/card-pool-research/2026-12-31-v221-opening-shield
-          echo "R260_BLOCK_STARTED 104130001 104132000"
-          node --experimental-strip-types scripts/smoke-s15-v221-opening-shield.ts --baseline-dir /tmp/r260-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --raw /tmp/r260-natural/raw.jsonl --report /tmp/r260-natural/report.json
-      - name: Always emit unaltered original raw and report bytes without replay
-        if: always()
+          (
+            cd /tmp/r254-prior
+            node scripts/verify-v218-bruiser-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v218-bruiser.ts --baseline-dir /tmp/r253-parent --manifest docs/card-pool-research/2026-12-31-v218-bruiser-seeds.json --protocol docs/card-pool-research/2026-12-31-v218-bruiser-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v218-bruiser-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v218-bruiser-report.json
+          )
+          (
+            cd /tmp/r255-prior
+            node scripts/verify-v219-groundbreaker-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v219-groundbreaker.ts --baseline-dir /tmp/r254-prior --manifest docs/card-pool-research/2026-12-31-v219-groundbreaker-seeds.json --protocol docs/card-pool-research/2026-12-31-v219-groundbreaker-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v219-groundbreaker-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v219-groundbreaker-report.json
+          )
+          (
+            cd /tmp/r259-prior
+            node scripts/verify-v220-undead-aura-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v220-undead-aura.ts --baseline-dir /tmp/r259-parent --manifest docs/card-pool-research/2026-12-31-v220-undead-aura-seeds.json --protocol docs/card-pool-research/2026-12-31-v220-undead-aura-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v220-undead-aura-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v220-undead-aura-report.json
+          )
+          node scripts/verify-v221-opening-shield-archive.mjs
+          node --experimental-strip-types scripts/smoke-s15-v221-opening-shield.ts --baseline-dir /tmp/r260-parent --manifest docs/card-pool-research/2026-12-31-v221-opening-shield-seeds.json --protocol docs/card-pool-research/2026-12-31-v221-opening-shield-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v221-opening-shield-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v221-opening-shield-report.json
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r260-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
         run: |
-          if test -f /tmp/r260-natural/raw.jsonl; then
-            wc -l /tmp/r260-natural/raw.jsonl
-            sha256sum /tmp/r260-natural/raw.jsonl
-            gzip -n -c /tmp/r260-natural/raw.jsonl | base64 -w 1000 | sed 's/^/R260_RAW_B64 /'
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
           fi
-          if test -f /tmp/r260-natural/report.json; then
-            sha256sum /tmp/r260-natural/report.json
-            base64 -w 1000 /tmp/r260-natural/report.json | sed 's/^/R260_REPORT_B64 /'
-            cat /tmp/r260-natural/report.json
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: All 18 real v217/v216 flows at three viewports plus every actual lock and handoff
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r260-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
+      - name: Actual new and old Abyssal Bruiser gold, real user cast, frozen save and reload in three widths
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r260-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v218-bruiser-browser.mjs
+      - name: Actual six new and old Groundbreaker Portrait choices, payment, real play, and two full-state reloads at each width
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r260-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v219-groundbreaker-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
+  aranna-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 71b7e962be0c878196161c862d94d7240cef5367
+          fetch-depth: 11
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "71b7e962be0c878196161c862d94d7240cef5367"
+          test "$(git rev-parse HEAD^{tree})" = "2b118b9f51fc88b475f24bac2d0df1e8b4f6073d"
+          test "$(git rev-parse HEAD^)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v221-opening-shield-evidence.json":"d64b77ffa31ffed6340c669663acbf1f5d4852defcc80c2b1550a912c413f0d8","docs/card-pool-research/2026-12-31-v221-opening-shield-protocol.json":"40e3280fa38a1a86403b2eb54ef19d9a4875b189acfedea55de99528d1b4c15c","docs/card-pool-research/2026-12-31-v221-opening-shield-raw.jsonl.gz":"0f14ab5d292d4e2c01441ec9727c4f765c91535530ccea41d1921bc198e9bb47","docs/card-pool-research/2026-12-31-v221-opening-shield-report.json":"10634880d567814a60b1d8589022ab6387aa68bc03e8f873085818e7fe6d9ba9","docs/card-pool-research/2026-12-31-v221-opening-shield-seeds.json":"3d55401ebf6fe2dee79cb9bf5f460f4ad547008b05a493e726a5c8476f1935f9","docs/card-pool-research/2026-12-31-v221-opening-shield.md":"f1964d752bf1dd61cff19cdb0efff3c419b1d51c35929c24b81ea7fe6ef86f31","lib/game/content.ts":"09e820a64f338e3e2757f26ed390105ce7ecf51bbc6769ef4ab833ecf22103a3","lib/game/engine.ts":"a87f3cc1df3aa50a2963dbe7018c37a59e141ba04b070a40094a179f76511ad8","lib/game/lobby-systems.ts":"864a794874823fc7009322a21bb19b624dc9d404d90dca1e1a33da397d86ad99","lib/game/s15-rotation-v220.ts":"980dab69a5e096135f7e42945d793e5537847e07c042d107741a1e7a9eca6ffa","lib/game/s15-rotation-v221.ts":"42d88af65518b02b0868ee1da62ee9ec648e637f472b4e372c4edc3d869f189c","package.json":"eea722f9c4d9393ff1aa0a88f91295ff95b2ba3fe0434ce2da611d79ece97d96","scripts/ai-seed-ledger.ts":"3df5b98c62984d0e386c2d848f1d97e1c85d429978c0942f8e1e216db22c5126","scripts/smoke-s15-v221-opening-shield.ts":"381158240527d39be44c93d6cf5908a4e2ce9603684da3d086ad74e897af03ed","scripts/verify-v221-opening-shield-archive.mjs":"11976cca56efb6ef970d7eabe7aa70cd43c45a9b76a0b6f613b12a3189862ef6","scripts/verify-v221-opening-shield-browser.mjs":"f1ad48db6be3661c2a5d02eee1d42a44d63fe9f1695b0b9b2f6cae2f3aad158b","tests/aberration-deity-foundation.test.ts":"5980cc39a0c586fd4704906aacc18bd371fe52c6144c44fc3d99cc0459ebbccc","tests/ai-strategy.test.ts":"1d383c9cca1c32430d5c4bbfb18a9bc1ba483815e9ca426a3f4f0a36db36bad9","tests/frostlamp-season.test.ts":"dfd2325f45a4ccfc8bdf3760e43cb95566d46b35d09f39ee11ea1143895b8ba7","tests/opening-shield-ghost-v221.test.ts":"355bfbbc14061a0b3ba138305fb35bdea8ba93974600a72a906a7f5ad3faf82e","tests/opening-shield-prices-v221.test.ts":"ee2148305ac0e6e4987db81fdb800d715f273f7b66907e1af9ce8bbb7832c144"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and unchanged Aranna true native regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/aranna-attack-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r260-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
           fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real uninterrupted Aranna old/current UI contexts and persistent attack countdown
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r260-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-aranna-progress-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  loh-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 71b7e962be0c878196161c862d94d7240cef5367
+          fetch-depth: 11
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "71b7e962be0c878196161c862d94d7240cef5367"
+          test "$(git rev-parse HEAD^{tree})" = "2b118b9f51fc88b475f24bac2d0df1e8b4f6073d"
+          test "$(git rev-parse HEAD^)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v221-opening-shield-evidence.json":"d64b77ffa31ffed6340c669663acbf1f5d4852defcc80c2b1550a912c413f0d8","docs/card-pool-research/2026-12-31-v221-opening-shield-protocol.json":"40e3280fa38a1a86403b2eb54ef19d9a4875b189acfedea55de99528d1b4c15c","docs/card-pool-research/2026-12-31-v221-opening-shield-raw.jsonl.gz":"0f14ab5d292d4e2c01441ec9727c4f765c91535530ccea41d1921bc198e9bb47","docs/card-pool-research/2026-12-31-v221-opening-shield-report.json":"10634880d567814a60b1d8589022ab6387aa68bc03e8f873085818e7fe6d9ba9","docs/card-pool-research/2026-12-31-v221-opening-shield-seeds.json":"3d55401ebf6fe2dee79cb9bf5f460f4ad547008b05a493e726a5c8476f1935f9","docs/card-pool-research/2026-12-31-v221-opening-shield.md":"f1964d752bf1dd61cff19cdb0efff3c419b1d51c35929c24b81ea7fe6ef86f31","lib/game/content.ts":"09e820a64f338e3e2757f26ed390105ce7ecf51bbc6769ef4ab833ecf22103a3","lib/game/engine.ts":"a87f3cc1df3aa50a2963dbe7018c37a59e141ba04b070a40094a179f76511ad8","lib/game/lobby-systems.ts":"864a794874823fc7009322a21bb19b624dc9d404d90dca1e1a33da397d86ad99","lib/game/s15-rotation-v220.ts":"980dab69a5e096135f7e42945d793e5537847e07c042d107741a1e7a9eca6ffa","lib/game/s15-rotation-v221.ts":"42d88af65518b02b0868ee1da62ee9ec648e637f472b4e372c4edc3d869f189c","package.json":"eea722f9c4d9393ff1aa0a88f91295ff95b2ba3fe0434ce2da611d79ece97d96","scripts/ai-seed-ledger.ts":"3df5b98c62984d0e386c2d848f1d97e1c85d429978c0942f8e1e216db22c5126","scripts/smoke-s15-v221-opening-shield.ts":"381158240527d39be44c93d6cf5908a4e2ce9603684da3d086ad74e897af03ed","scripts/verify-v221-opening-shield-archive.mjs":"11976cca56efb6ef970d7eabe7aa70cd43c45a9b76a0b6f613b12a3189862ef6","scripts/verify-v221-opening-shield-browser.mjs":"f1ad48db6be3661c2a5d02eee1d42a44d63fe9f1695b0b9b2f6cae2f3aad158b","tests/aberration-deity-foundation.test.ts":"5980cc39a0c586fd4704906aacc18bd371fe52c6144c44fc3d99cc0459ebbccc","tests/ai-strategy.test.ts":"1d383c9cca1c32430d5c4bbfb18a9bc1ba483815e9ca426a3f4f0a36db36bad9","tests/frostlamp-season.test.ts":"dfd2325f45a4ccfc8bdf3760e43cb95566d46b35d09f39ee11ea1143895b8ba7","tests/opening-shield-ghost-v221.test.ts":"355bfbbc14061a0b3ba138305fb35bdea8ba93974600a72a906a7f5ad3faf82e","tests/opening-shield-prices-v221.test.ts":"ee2148305ac0e6e4987db81fdb800d715f273f7b66907e1af9ce8bbb7832c144"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and unchanged Loh true native reward regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/loh-attack-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r260-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real uninterrupted Loh old/current UI contexts, true triple reward Discover and no repeat
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r260-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-loh-progress-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  gallywix-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 71b7e962be0c878196161c862d94d7240cef5367
+          fetch-depth: 11
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "71b7e962be0c878196161c862d94d7240cef5367"
+          test "$(git rev-parse HEAD^{tree})" = "2b118b9f51fc88b475f24bac2d0df1e8b4f6073d"
+          test "$(git rev-parse HEAD^)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v221-opening-shield-evidence.json":"d64b77ffa31ffed6340c669663acbf1f5d4852defcc80c2b1550a912c413f0d8","docs/card-pool-research/2026-12-31-v221-opening-shield-protocol.json":"40e3280fa38a1a86403b2eb54ef19d9a4875b189acfedea55de99528d1b4c15c","docs/card-pool-research/2026-12-31-v221-opening-shield-raw.jsonl.gz":"0f14ab5d292d4e2c01441ec9727c4f765c91535530ccea41d1921bc198e9bb47","docs/card-pool-research/2026-12-31-v221-opening-shield-report.json":"10634880d567814a60b1d8589022ab6387aa68bc03e8f873085818e7fe6d9ba9","docs/card-pool-research/2026-12-31-v221-opening-shield-seeds.json":"3d55401ebf6fe2dee79cb9bf5f460f4ad547008b05a493e726a5c8476f1935f9","docs/card-pool-research/2026-12-31-v221-opening-shield.md":"f1964d752bf1dd61cff19cdb0efff3c419b1d51c35929c24b81ea7fe6ef86f31","lib/game/content.ts":"09e820a64f338e3e2757f26ed390105ce7ecf51bbc6769ef4ab833ecf22103a3","lib/game/engine.ts":"a87f3cc1df3aa50a2963dbe7018c37a59e141ba04b070a40094a179f76511ad8","lib/game/lobby-systems.ts":"864a794874823fc7009322a21bb19b624dc9d404d90dca1e1a33da397d86ad99","lib/game/s15-rotation-v220.ts":"980dab69a5e096135f7e42945d793e5537847e07c042d107741a1e7a9eca6ffa","lib/game/s15-rotation-v221.ts":"42d88af65518b02b0868ee1da62ee9ec648e637f472b4e372c4edc3d869f189c","package.json":"eea722f9c4d9393ff1aa0a88f91295ff95b2ba3fe0434ce2da611d79ece97d96","scripts/ai-seed-ledger.ts":"3df5b98c62984d0e386c2d848f1d97e1c85d429978c0942f8e1e216db22c5126","scripts/smoke-s15-v221-opening-shield.ts":"381158240527d39be44c93d6cf5908a4e2ce9603684da3d086ad74e897af03ed","scripts/verify-v221-opening-shield-archive.mjs":"11976cca56efb6ef970d7eabe7aa70cd43c45a9b76a0b6f613b12a3189862ef6","scripts/verify-v221-opening-shield-browser.mjs":"f1ad48db6be3661c2a5d02eee1d42a44d63fe9f1695b0b9b2f6cae2f3aad158b","tests/aberration-deity-foundation.test.ts":"5980cc39a0c586fd4704906aacc18bd371fe52c6144c44fc3d99cc0459ebbccc","tests/ai-strategy.test.ts":"1d383c9cca1c32430d5c4bbfb18a9bc1ba483815e9ca426a3f4f0a36db36bad9","tests/frostlamp-season.test.ts":"dfd2325f45a4ccfc8bdf3760e43cb95566d46b35d09f39ee11ea1143895b8ba7","tests/opening-shield-ghost-v221.test.ts":"355bfbbc14061a0b3ba138305fb35bdea8ba93974600a72a906a7f5ad3faf82e","tests/opening-shield-prices-v221.test.ts":"ee2148305ac0e6e4987db81fdb800d715f273f7b66907e1af9ce8bbb7832c144"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and true native sale and payout regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/gallywix-savings-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r260-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real Gallywix old/current UI contexts, separate investment, sale, payout and reset
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r260-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-gallywix-savings-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  undead-aura-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 71b7e962be0c878196161c862d94d7240cef5367
+          fetch-depth: 11
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "71b7e962be0c878196161c862d94d7240cef5367"
+          test "$(git rev-parse HEAD^{tree})" = "2b118b9f51fc88b475f24bac2d0df1e8b4f6073d"
+          test "$(git rev-parse HEAD^)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v221-opening-shield-evidence.json":"d64b77ffa31ffed6340c669663acbf1f5d4852defcc80c2b1550a912c413f0d8","docs/card-pool-research/2026-12-31-v221-opening-shield-protocol.json":"40e3280fa38a1a86403b2eb54ef19d9a4875b189acfedea55de99528d1b4c15c","docs/card-pool-research/2026-12-31-v221-opening-shield-raw.jsonl.gz":"0f14ab5d292d4e2c01441ec9727c4f765c91535530ccea41d1921bc198e9bb47","docs/card-pool-research/2026-12-31-v221-opening-shield-report.json":"10634880d567814a60b1d8589022ab6387aa68bc03e8f873085818e7fe6d9ba9","docs/card-pool-research/2026-12-31-v221-opening-shield-seeds.json":"3d55401ebf6fe2dee79cb9bf5f460f4ad547008b05a493e726a5c8476f1935f9","docs/card-pool-research/2026-12-31-v221-opening-shield.md":"f1964d752bf1dd61cff19cdb0efff3c419b1d51c35929c24b81ea7fe6ef86f31","lib/game/content.ts":"09e820a64f338e3e2757f26ed390105ce7ecf51bbc6769ef4ab833ecf22103a3","lib/game/engine.ts":"a87f3cc1df3aa50a2963dbe7018c37a59e141ba04b070a40094a179f76511ad8","lib/game/lobby-systems.ts":"864a794874823fc7009322a21bb19b624dc9d404d90dca1e1a33da397d86ad99","lib/game/s15-rotation-v220.ts":"980dab69a5e096135f7e42945d793e5537847e07c042d107741a1e7a9eca6ffa","lib/game/s15-rotation-v221.ts":"42d88af65518b02b0868ee1da62ee9ec648e637f472b4e372c4edc3d869f189c","package.json":"eea722f9c4d9393ff1aa0a88f91295ff95b2ba3fe0434ce2da611d79ece97d96","scripts/ai-seed-ledger.ts":"3df5b98c62984d0e386c2d848f1d97e1c85d429978c0942f8e1e216db22c5126","scripts/smoke-s15-v221-opening-shield.ts":"381158240527d39be44c93d6cf5908a4e2ce9603684da3d086ad74e897af03ed","scripts/verify-v221-opening-shield-archive.mjs":"11976cca56efb6ef970d7eabe7aa70cd43c45a9b76a0b6f613b12a3189862ef6","scripts/verify-v221-opening-shield-browser.mjs":"f1ad48db6be3661c2a5d02eee1d42a44d63fe9f1695b0b9b2f6cae2f3aad158b","tests/aberration-deity-foundation.test.ts":"5980cc39a0c586fd4704906aacc18bd371fe52c6144c44fc3d99cc0459ebbccc","tests/ai-strategy.test.ts":"1d383c9cca1c32430d5c4bbfb18a9bc1ba483815e9ca426a3f4f0a36db36bad9","tests/frostlamp-season.test.ts":"dfd2325f45a4ccfc8bdf3760e43cb95566d46b35d09f39ee11ea1143895b8ba7","tests/opening-shield-ghost-v221.test.ts":"355bfbbc14061a0b3ba138305fb35bdea8ba93974600a72a906a7f5ad3faf82e","tests/opening-shield-prices-v221.test.ts":"ee2148305ac0e6e4987db81fdb800d715f273f7b66907e1af9ce8bbb7832c144"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v220 Undead price and actual pulse controls
+        run: |
+          node --experimental-strip-types --test tests/undead-aura-prices-v220.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r260-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new two-trinket choices, actual spell and end-turn, three widths and three full-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r260-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v220-undead-aura-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  opening-shield-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 71b7e962be0c878196161c862d94d7240cef5367
+          fetch-depth: 11
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "71b7e962be0c878196161c862d94d7240cef5367"
+          test "$(git rev-parse HEAD^{tree})" = "2b118b9f51fc88b475f24bac2d0df1e8b4f6073d"
+          test "$(git rev-parse HEAD^)" = "842668c4bdedb13f3839d514a9b0c787bbc21a92"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v221-opening-shield-evidence.json":"d64b77ffa31ffed6340c669663acbf1f5d4852defcc80c2b1550a912c413f0d8","docs/card-pool-research/2026-12-31-v221-opening-shield-protocol.json":"40e3280fa38a1a86403b2eb54ef19d9a4875b189acfedea55de99528d1b4c15c","docs/card-pool-research/2026-12-31-v221-opening-shield-raw.jsonl.gz":"0f14ab5d292d4e2c01441ec9727c4f765c91535530ccea41d1921bc198e9bb47","docs/card-pool-research/2026-12-31-v221-opening-shield-report.json":"10634880d567814a60b1d8589022ab6387aa68bc03e8f873085818e7fe6d9ba9","docs/card-pool-research/2026-12-31-v221-opening-shield-seeds.json":"3d55401ebf6fe2dee79cb9bf5f460f4ad547008b05a493e726a5c8476f1935f9","docs/card-pool-research/2026-12-31-v221-opening-shield.md":"f1964d752bf1dd61cff19cdb0efff3c419b1d51c35929c24b81ea7fe6ef86f31","lib/game/content.ts":"09e820a64f338e3e2757f26ed390105ce7ecf51bbc6769ef4ab833ecf22103a3","lib/game/engine.ts":"a87f3cc1df3aa50a2963dbe7018c37a59e141ba04b070a40094a179f76511ad8","lib/game/lobby-systems.ts":"864a794874823fc7009322a21bb19b624dc9d404d90dca1e1a33da397d86ad99","lib/game/s15-rotation-v220.ts":"980dab69a5e096135f7e42945d793e5537847e07c042d107741a1e7a9eca6ffa","lib/game/s15-rotation-v221.ts":"42d88af65518b02b0868ee1da62ee9ec648e637f472b4e372c4edc3d869f189c","package.json":"eea722f9c4d9393ff1aa0a88f91295ff95b2ba3fe0434ce2da611d79ece97d96","scripts/ai-seed-ledger.ts":"3df5b98c62984d0e386c2d848f1d97e1c85d429978c0942f8e1e216db22c5126","scripts/smoke-s15-v221-opening-shield.ts":"381158240527d39be44c93d6cf5908a4e2ce9603684da3d086ad74e897af03ed","scripts/verify-v221-opening-shield-archive.mjs":"11976cca56efb6ef970d7eabe7aa70cd43c45a9b76a0b6f613b12a3189862ef6","scripts/verify-v221-opening-shield-browser.mjs":"f1ad48db6be3661c2a5d02eee1d42a44d63fe9f1695b0b9b2f6cae2f3aad158b","tests/aberration-deity-foundation.test.ts":"5980cc39a0c586fd4704906aacc18bd371fe52c6144c44fc3d99cc0459ebbccc","tests/ai-strategy.test.ts":"1d383c9cca1c32430d5c4bbfb18a9bc1ba483815e9ca426a3f4f0a36db36bad9","tests/frostlamp-season.test.ts":"dfd2325f45a4ccfc8bdf3760e43cb95566d46b35d09f39ee11ea1143895b8ba7","tests/opening-shield-ghost-v221.test.ts":"355bfbbc14061a0b3ba138305fb35bdea8ba93974600a72a906a7f5ad3faf82e","tests/opening-shield-prices-v221.test.ts":"ee2148305ac0e6e4987db81fdb800d715f273f7b66907e1af9ce8bbb7832c144"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v221 opening-shield price and actual combat target controls
+        run: |
+          node --experimental-strip-types --test tests/opening-shield-prices-v221.test.ts tests/opening-shield-ghost-v221.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r260-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new opening shield choices and actual combat targets, three widths and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r260-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v221-opening-shield-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
