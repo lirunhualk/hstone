@@ -1,13 +1,13 @@
-name: R251 exact rejected candidate archive, full regression and real Chromium
+name: R251 one-runner exact parent and candidate lint diagnostic (no deployment)
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  lint-ab-once:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 20
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
@@ -19,51 +19,40 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Exact parent and tree, production sources unchanged
+      - name: Exact tree parent and common lint inputs
         run: |
           test "$(git rev-parse HEAD)" = "036c3b6d400a3d53424fb749a9769d09055a0f6e"
           test "$(git rev-parse HEAD^{tree})" = "bac42c23c9075647a031b92a6f73386d72504ec0"
           test "$(git rev-parse HEAD^)" = "ede7b980448eb5cace6943ffd9c05a34043f6be1"
-          git diff --exit-code HEAD^ HEAD -- lib/game app components
-      - name: Fast exact bytes check before dependency install or heavy gates
-        run: |
-          python - <<'PY'
-          import pathlib,hashlib,json
-          expected=json.loads(r'''{"docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-archive-index.json":"b40cdc6aaf4be012366e5c13d43f441603fe14472404590b0943207e148785a5","docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-candidate.patch.txt":"65867fbce5bdcdee6fc2ac8a967f6dfcadc3d76610c54948faa6e1c81f7e295c","docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-dev-raw.jsonl.gz":"062eaeceaa27f3410b27404b52aeca4f5a410fdc07be8ac547fc3e00685ab51a","docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-dev-report.json":"0998ce7f3ff5519222b50052d8cb661c017e9dfea1919068fb14df353103ee62","docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-dev-seeds.json":"265a5a83703d958abb3415fd5da52f5ca031c4c8a029b3d10274db52f30c8bd3","docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-frozen-controls.ts.txt":"95edf86e639a2351e8ace59ae45fded61917aecec3e22a4cb08c59a1cc2bcd91","docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-frozen-runner.ts.txt":"bc4842495b46e28e67f8610eec14dd871347907bdaffca069b0de95062ceb6a3","docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-oos-seeds.json":"0a44eefb5e3ee49395fe7937b9aee2179680f2724867c09789d25762707dc2ed","docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7-protocol.json":"7f5f0235065a61a2145de4d0cdb0910dc9df1d6dd2a2e65fe78e8c2c437db51f","docs/ai-late-game-research/2026-12-31-v217-pendant-visible-v7.md":"caa41d0d75933190e429d59d14b00c2ac2dafb0cd5492dc4f7a88958c724b4d6","scripts/ai-seed-ledger.ts":"3faad9f9747d7037df5e36576eb8ca374166d5ee5195bb08c22acb3e91b79737","scripts/verify-ai-pendant-visible-v7-archive.mjs":"f089ce7fd96848b73c304fc6df6cbcab3cd59765b7cb59492534e64441a3cc4e","tests/ai-strategy.test.ts":"e0f5dec585803188cac53fdfb1396323ffb74dda290e2a3d9987271d83670a1d"}''')
-          bad=[]
-          for name,want in expected.items():
-              p=pathlib.Path(name)
-              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
-              if got!=want: bad.append((name,want,got))
-          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
-          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
-          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
-          PY
+          git diff --exit-code HEAD^ HEAD -- app lib/game package.json package-lock.json eslint.config.mjs
+          sha256sum app/GameClient.tsx package.json package-lock.json
+          node -v
+          npm -v
+          cat /etc/os-release
+          uname -a
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      - name: Obtain all three actual v217 artworks for unchanged gameplay proof
-        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706
-      - run: npm run build:pages
-      - name: Exact frozen candidate reconstructed and four original journals verify without replay
-        run: node scripts/verify-ai-pendant-visible-v7-archive.mjs
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r251-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Check normal system fonts for real Chinese screenshot evidence
+      - name: One bounded exact parent and candidate comparison, same runner path lock dependencies and commands
         run: |
-          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
-            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
-              fc-cache -f
-            else
-              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
-            fi
-          fi
-          fc-list :lang=zh family | sort -u
-          fc-match :lang=zh
-      - name: Replay existing unchanged real v217 browser regression at three viewports
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r251-browser
-          FONTCONFIG_PATH: /etc/fonts
-          FONTCONFIG_FILE: /etc/fonts/fonts.conf
-        run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
+          npm list eslint eslint-config-next eslint-plugin-react-hooks --all
+          node -v
+          npm -v
+          git switch --detach ede7b980448eb5cace6943ffd9c05a34043f6be1
+          git show -s --format='%H %T %P' HEAD
+          sha256sum app/GameClient.tsx package.json package-lock.json
+          echo R251_PARENT_LINT_BEGIN
+          set +e
+          npm run test:trinkets && npm run assets:check && npm run lint
+          PARENT_STATUS=$?
+          set -e
+          echo R251_PARENT_LINT_END "$PARENT_STATUS"
+          git switch --detach 036c3b6d400a3d53424fb749a9769d09055a0f6e
+          git show -s --format='%H %T %P' HEAD
+          sha256sum app/GameClient.tsx package.json package-lock.json
+          echo R251_CANDIDATE_LINT_BEGIN
+          set +e
+          npm run test:trinkets && npm run assets:check && npm run lint
+          CANDIDATE_STATUS=$?
+          set -e
+          echo R251_CANDIDATE_LINT_END "$CANDIDATE_STATUS"
+          printf 'R251_A_B_EXIT parent=%s candidate=%s\n' "$PARENT_STATUS" "$CANDIDATE_STATUS"
+          test "$PARENT_STATUS" = 0 && test "$CANDIDATE_STATUS" = 0
