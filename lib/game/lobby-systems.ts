@@ -1,3 +1,4 @@
+import {hasV216Rules,S15_JAR_O_GEMS_ID,jarOGemsPrice} from "./s15-rotation-v216.ts";
 import {hasV215Rules,isMagneticEconomyTrinket,magneticEconomyPrice} from "./s15-rotation-v215.ts";
 import {hasV214Rules,isRefreshEconomyTrinket,refreshEconomyPrice,cursedCrystalValue,S15_CURSED_CRYSTAL_ID} from "./s15-rotation-v214.ts";
 import {hasV213Rules,isSpellEconomyPrice,spellEconomyPrice} from "./s15-rotation-v213.ts";
@@ -721,6 +722,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV216Rules(rosterVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)return {...definition,cost:jarOGemsPrice(rosterVersion),description:"每场战斗中，在一个友方野猪人攻击后，本饰品对你的所有野猪人各使用一张鲜血宝石。"};
   if(hasV215Rules(rosterVersion)&&isMagneticEconomyTrinket(definition.cardId))return {...definition,cost:magneticEconomyPrice(definition.cardId,rosterVersion)};
   if(hasV214Rules(rosterVersion)&&isRefreshEconomyTrinket(definition.cardId)){const n=cursedCrystalValue(rosterVersion);return {...definition,cost:refreshEconomyPrice(definition.cardId,rosterVersion),...(definition.cardId===S15_CURSED_CRYSTAL_ID?{description:`在酒馆刷新后，在本回合中使酒馆中的随从获得+${n}/+${n}。`}:{})};}
   if(hasV213Rules(rosterVersion)&&isSpellEconomyPrice(definition.cardId))return {...definition,cost:spellEconomyPrice(definition.cardId,rosterVersion)};
