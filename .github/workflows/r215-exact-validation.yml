@@ -1,70 +1,100 @@
-name: R250 independent frozen 96 recruit-economy decisions (4 disjoint shards)
+name: R250 exact v217 diagnostic archive, full regression and real Chromium
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  native-frozen:
+  exact-candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        shard: [0, 1, 2, 3]
+    timeout-minutes: 35
     env:
       NODE_OPTIONS: --max-old-space-size=4096
-      SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: b6383aa7973575edb6d5488255d7c9d71f817d56
+          ref: ede7b980448eb5cace6943ffd9c05a34043f6be1
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Exact source parent and frozen SHA before dependencies
+      - name: Assert exact candidate tree
         run: |
-          test "$(git rev-parse HEAD)" = "b6383aa7973575edb6d5488255d7c9d71f817d56"
-          test "$(git rev-parse HEAD^{tree})" = "58dfa24d1620e53d6da8d035ec526e0a60ccbe6e"
+          test "$(git rev-parse HEAD)" = "ede7b980448eb5cace6943ffd9c05a34043f6be1"
+          test "$(git rev-parse HEAD^{tree})" = "52efa91ed7c490ef8ebae2afe15295415c32ba2f"
           test "$(git rev-parse HEAD^)" = "b2c26373258e0fc585a6874dcfe86a08ebdd41cd"
+          git show -s --format='%H %T %P' HEAD
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
           python - <<'PY'
           import hashlib,json,pathlib
-          p=pathlib.Path("docs/card-pool-research/2026-12-31-v217-recruit-choice")
-          v=json.loads(pathlib.Path(str(p)+"-protocol.json").read_text())
-          assert hashlib.sha256(pathlib.Path(str(p)+"-seeds.json").read_bytes()).hexdigest()==v["manifestSha256"]
-          for name,h in v["candidateFilesSha256"].items():
-            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==h,name
-          print("FROZEN_MANIFEST_AND_SOURCE_OK")
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v217-recruit-choice-protocol.json":"c34fb0392d37301c7ad030ed590956db63db8a67cc4001ce565b0e940a753194","docs/card-pool-research/2026-12-31-v217-recruit-choice-raw.jsonl.gz":"0529bde64785ac3520983524e1cfc62fcdb3e5cdd80458c66e705a2f371d46f3","docs/card-pool-research/2026-12-31-v217-recruit-choice-report.json":"c01316a869fe4454736e239d30bf4f0e37645a078bc58ec0cbbaa68d196f6c62","docs/card-pool-research/2026-12-31-v217-recruit-choice-seeds.json":"1300217b296f5a0ddd572cfd13551bfa514a4a811fe05cc1817675c9b6f65263","docs/card-pool-research/2026-12-31-v217-recruit-choice-shards.json":"330972516b2010c6b0315b3cedb2824bcb19c81f11390d8308979e5c43211034","docs/card-pool-research/2026-12-31-v217-recruit-choice.md":"ca1c1b53cdf9d35233deb50c5896baa6c13e2c80b23f17237cad476345019d88","lib/game/engine.ts":"0025a385b53349cf3c96fc6d4e742f6fbba4ac3756a21877b4fade83a7acb55b","scripts/ai-seed-ledger.ts":"0b29365cf12c37890453f2ac3c9108988d351f143e1cfb7f0423f5ea90fd97d1","scripts/smoke-s15-v217-recruit-choice-opportunities.ts":"4baba8d50fe80c4a214179e99225f9bf427ef0960e36a7d9ae50fbf7fb905d22","tests/ai-late-game-benchmark.test.ts":"d96d1f74325423fb73baf90085f24381eb54cb646deb8afc49ef06f06bd36386","tests/ai-strategy.test.ts":"b5e5c81cdb766731cbe22da2588c2d8738e7d7f8211b9decce67869892a82784"}''')
+          bad=[]
+          for name,digest in expected.items():
+              path=pathlib.Path(name)
+              actual=hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "MISSING"
+              if actual!=digest: bad.append((name,digest,actual))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} mismatches in exact candidate files")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
           PY
       - run: npm ci --no-audit --no-fund
-      - name: Existing fixed control and detailed clone parity
-        if: matrix.shard == 0
-        run: node --experimental-strip-types --test --test-name-pattern 'actual trinket offer diagnostics preserve' tests/ai-late-game-benchmark.test.ts
-      - name: Exactly 24 prescribed games in the disjoint shard
+      - run: npm run check
+      - name: Obtain all three actual v217 artworks for unchanged gameplay proof
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706
+      - run: npm run build:pages
+      - name: Frozen source plus four exact gzip member receipts and complete 96-game offline verification
         run: |
+          python - <<'PY'
+          import hashlib,json,pathlib,gzip
+          p=pathlib.Path("docs/card-pool-research/2026-12-31-v217-recruit-choice")
+          protocol=json.loads(pathlib.Path(str(p)+"-protocol.json").read_text())
+          for name,digest in protocol["candidateFilesSha256"].items():
+              assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
+          archive=pathlib.Path(str(p)+"-raw.jsonl.gz").read_bytes()
+          index=json.loads(pathlib.Path(str(p)+"-shards.json").read_text())
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          assert sha(archive)==index["mergedGzipSha256"]
+          assert sha(gzip.decompress(archive))==index["mergedRawSha256"]
+          assert len(index["members"])==4
+          offset=0
+          for shard,m in enumerate(index["members"]):
+              assert m["shard"]==shard and m["offset"]==offset
+              member=archive[offset:offset+m["length"]]
+              assert len(member)==m["length"] and sha(member)==m["gzipSha256"]
+              raw=gzip.decompress(member); assert sha(raw)==m["rawSha256"]
+              rows=[json.loads(line) for line in raw.splitlines()]
+              assert len(rows)==24 and [r["index"] for r in rows]==list(range(shard*24,(shard+1)*24))
+              report=json.loads(m["reportJson"])
+              assert report["shard"]==shard and report["rawSha256"]==m["rawSha256"] and report["manifestSha256"]==protocol["manifestSha256"] and report["summary"]["games"]==24
+              print("ORIGINAL_SHARD_OK",shard,m["jobId"],sha(raw),sha(member))
+              offset+=m["length"]
+          assert offset==len(archive)
+          PY
           mkdir -p /tmp/r250-parent
           git archive HEAD^ | tar -x -C /tmp/r250-parent
           ln -s "$PWD/node_modules" /tmp/r250-parent/node_modules
           P="$PWD/docs/card-pool-research/2026-12-31-v217-recruit-choice"
-          node --experimental-strip-types scripts/smoke-s15-v217-recruit-choice-opportunities.ts --baseline-dir /tmp/r250-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --shard "$SHARD" --journal "/tmp/r250-raw-$SHARD.jsonl" --report "/tmp/r250-report-$SHARD.json"
-      - name: Archive actual shard raw evidence even if gate fails
-        if: always()
+          node --experimental-strip-types scripts/smoke-s15-v217-recruit-choice-opportunities.ts --baseline-dir /tmp/r250-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r250-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
         run: |
-          if test -f "/tmp/r250-raw-$SHARD.jsonl"; then
-            echo R250_SHARD "$SHARD"
-            echo R250_RAW_ROWS $(wc -l <"/tmp/r250-raw-$SHARD.jsonl")
-            sha256sum "/tmp/r250-raw-$SHARD.jsonl"
-            gzip -n -c "/tmp/r250-raw-$SHARD.jsonl" >"/tmp/r250-raw-$SHARD.jsonl.gz"
-            sha256sum "/tmp/r250-raw-$SHARD.jsonl.gz"
-            echo R250_RAW_BEGIN
-            base64 -w 10000 "/tmp/r250-raw-$SHARD.jsonl.gz"
-            echo R250_RAW_END
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
           fi
-          if test -f "/tmp/r250-report-$SHARD.json"; then
-            echo R250_REPORT_BEGIN
-            cat "/tmp/r250-report-$SHARD.json"
-            echo R250_REPORT_END
-          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Replay existing unchanged real v217 browser regression at three viewports
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r250-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
