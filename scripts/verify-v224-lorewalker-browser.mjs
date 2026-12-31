@@ -61,13 +61,13 @@ try{
   await page.waitForFunction(({key,ID})=>JSON.parse(localStorage.getItem(key))?.players[0]?.trinketIds.includes(ID),{key,ID},{timeout:20000});await page.getByTestId("skip-trinket-choice-presentation").waitFor({state:"hidden",timeout:20000});
   await exact(f.acquired);await reload(f.acquired);
   const hud=page.getByTestId("trinket-hud");assert.ok((await hud.getAttribute("title")).includes(f.description));assert.ok((await hud.getAttribute("aria-label")).includes(f.description));
-  let native=normalizePersistedGameState(clean(f.acquired));const human=native.players[0],target=human.board[0],spell=human.hand.find(c=>c.definitionId==="tavern-spell-fortify");assert.ok(spell);
+  const native=normalizePersistedGameState(clean(f.acquired));const human=native.players[0],target=human.board[0],spell=human.hand.find(c=>c.definitionId==="tavern-spell-fortify");assert.ok(spell);
   const legal=getLegalTavernSpellTargetIds(native,human.id,spell);assert.ok(legal.includes(target.instanceId));
   const action={type:"CAST_TAVERN_SPELL",cardInstanceId:spell.instanceId,targetInstanceId:target.instanceId},cast=gameReducer(native,action),after=cast.players[0].board.find(c=>c.instanceId===target.instanceId),bonus=f.cardId===S?4:10;
   assert.equal(after.attack,target.attack+bonus);assert.equal(after.health,target.health+3+bonus);assert.ok(after.taunt);assert.ok(!cast.players[0].hand.some(c=>c.instanceId===spell.instanceId));
   const hand=page.locator('[data-card-instance-id="'+spell.instanceId+'"][data-testid^="tavern-spell-card-"]'),body=page.locator('[data-unit-instance-id="'+target.instanceId+'"]').first();
   await hand.waitFor({timeout:30000});await page.waitForFunction(id=>{const img=document.querySelector('[data-card-instance-id="'+id+'"] .card-art img');return img?.complete&&img.naturalWidth>0&&img.src.includes("BG28_503");},spell.instanceId,{timeout:30000});const spellShot=await hand.screenshot({type:"jpeg",quality:72});
-  await press(hand);assert.equal(await body.getAttribute("data-tavern-spell-target"),"true");
+  await press(hand);await page.locator('[data-unit-instance-id="'+target.instanceId+'"][data-tavern-spell-target="true"]').first().waitFor({timeout:15000});assert.equal(await body.getAttribute("data-tavern-spell-target"),"true");
   if(touch){const controls=page.getByTestId("compact-tavern-spell-target");await controls.first().waitFor({timeout:15000});assert.deepEqual((await controls.evaluateAll(els=>els.map(e=>e.dataset.targetInstanceId))).sort(),[...legal].sort());await press(controls.and(page.locator('[data-target-instance-id="'+target.instanceId+'"]')));}
   else await press(body);
   await page.getByTestId("skip-spell-cast-presentation").waitFor({state:"hidden",timeout:20000});await exact(cast);await reload(cast);

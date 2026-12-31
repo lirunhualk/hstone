@@ -1,64 +1,650 @@
-name: "R263 frozen natural sample (validation only, no deploy)"
+name: "R263 v224 Lorewalker Scroll prices: complete historical and new real browsers"
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-natural:
+  exact-candidate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 60
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 29ed521ee6a865a465e35333ddee2875515d1d01
-          fetch-depth: 2
+          ref: 31fdb2890bd3fd1b21fd9f07148b79c775af42f7
+          fetch-depth: 14
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Exact staging tree and all frozen source bytes before any sample
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "29ed521ee6a865a465e35333ddee2875515d1d01"
-          test "$(git rev-parse HEAD^{tree})" = "6ca135a4f2341d91442ce1deaa195ff66496e527"
+          test "$(git rev-parse HEAD)" = "31fdb2890bd3fd1b21fd9f07148b79c775af42f7"
+          test "$(git rev-parse HEAD^{tree})" = "461aba4b51a46371e02ef47109038f3096ade355"
           test "$(git rev-parse HEAD^)" = "01052a1d1eefd2aa1b3690add81012f751688bdf"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          p="docs/card-pool-research/2027-01-01-v224-lorewalker"
-          read=lambda f:pathlib.Path(f).read_bytes()
-          sha=lambda b:hashlib.sha256(b).hexdigest()
-          protocol=json.loads(read(p+"-protocol.json"))
-          assert sha(read(p+"-protocol.json"))=="f8e00b637972f0a794c1ae86d8c5e0c8157a2585fe5f507b15e8ce463ef96ba1"
-          assert sha(read(p+"-seeds.json"))==protocol["manifestSha256"]
-          assert sha(read(p+"-evidence.json"))==protocol["evidenceSha256"]
-          for f,h in protocol["sources"].items():
-              assert sha(read(f))==h,f
-          print("EXACT_NATURAL_PREFLIGHT_OK",len(protocol["sources"]))
+          expected=json.loads(r'''{"docs/card-pool-research/2027-01-01-v224-lorewalker-evidence.json":"4f7ffc8ff44a0088a95aeb2c29baa27f9a913df44f3ce3939b860b15f5feaa30","docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json":"f8e00b637972f0a794c1ae86d8c5e0c8157a2585fe5f507b15e8ce463ef96ba1","docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz":"65664d29c0726ea5cb3d37f99a72150101fc7ea0d62f86699a75bccfabe48f07","docs/card-pool-research/2027-01-01-v224-lorewalker-report.json":"fe8e96b2049572b41a5f32f4d1ba6df94166045d2c5ee6f9a215ec3a2a682d04","docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json":"f080df9aa23363037b818f4af1f7f8af05b975d78b36d44fc8d85eba1f87e559","docs/card-pool-research/2027-01-01-v224-lorewalker.md":"db3cf3e48fa4dc22eaeb2d526c65305a5c45781c434a615e5d0f52fdea6a2c7a","lib/game/content.ts":"74058552d23a376506f355eb17086bfe4e79beb659196b1d86d6ca6fc332da93","lib/game/engine.ts":"9ea33a1988fb89900e43e9e6c4a126c6262e6dd49fe070b66753e4ae1abb85f6","lib/game/lobby-systems.ts":"5ab351ee011fb6549a2962537f5c05c2ea3189ea81b8c8d6bbd86446c44ee37e","lib/game/s15-rotation-v223.ts":"ab718938e6e6cd19b7cf4c1393213859356536335f4c3e3d4eb83f27dce81196","lib/game/s15-rotation-v224.ts":"993a7b869dcdcce84c313aec940cfbfb7fa42c4eb7ae597da2572f029605fc80","package.json":"61cb70382b7c8a20d60e24b920eca3676a3ceb85793a757d22bd4f1d07caa56e","scripts/ai-seed-ledger.ts":"8ab5ca03d5aa54a955fa781da969f11cbbfc4d8c902c03af982e52e30359714f","scripts/smoke-s15-v224-lorewalker.ts":"5cce6389db58ad762c7b363f45b01781a7c204d3b7bec8e934e41bdf33686eb1","scripts/verify-v224-lorewalker-archive.mjs":"04556a4bae3dbe7e4468a702c5f78f85b9a66ea6d429f3878be6b05a56376de0","scripts/verify-v224-lorewalker-browser.mjs":"47d34b0828f69b3b200dfb6af48b0b68c3fcc230c0575ac89ae06dd1c7e2fcf5","tests/aberration-deity-foundation.test.ts":"5e735a5009b709ce9b49723b4d03e843e23a15120b39b974c009905f259dda08","tests/ai-strategy.test.ts":"3463dfbd8eace0090795a85c4b944d431d742edb871695e81360617ec7be5546","tests/frostlamp-season.test.ts":"608dfe1ed190a6b2e1ee794d9fa245efdc1c471ee9ae173cd4e246be2f475218","tests/lorewalker-prices-v224.test.ts":"4fad472551fc2afac156845cb205aa670df410921042ae7b4b7b48a07d8a4912"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
           PY
       - run: npm ci --no-audit --no-fund
-      - name: Native controls and TypeScript
+      - name: Exact AST nine-operand short-circuit proof and same-rule targeted GameClient lint
         run: |
-          node --experimental-strip-types --test tests/lorewalker-prices-v224.test.ts
-          npm run typecheck
-      - name: Frozen independent complete natural block, no replay
+          git worktree add --detach /tmp/r262-prior HEAD^
+          git worktree add --detach /tmp/r261-prior HEAD^^
+          git worktree add --detach /tmp/r260-prior HEAD^^^
+          git worktree add --detach /tmp/r259-prior HEAD^^^^
+          git worktree add --detach /tmp/r258-prior HEAD^^^^^
+          git worktree add --detach /tmp/r257-prior HEAD^^^^^^
+          git worktree add --detach /tmp/r256-prior HEAD^^^^^^^
+          git worktree add --detach /tmp/r255-prior HEAD^^^^^^^^
+          ln -s "$PWD/node_modules" /tmp/r256-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r257-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r258-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r255-prior/node_modules
+          (cd /tmp/r255-prior && node scripts/verify-interaction-lock-boolean.mjs)
+          (cd /tmp/r256-prior && node scripts/verify-aranna-presentation-scope.mjs)
+          (cd /tmp/r257-prior && node scripts/verify-loh-presentation-scope.mjs)
+          (cd /tmp/r258-prior && node scripts/verify-gallywix-presentation-scope.mjs)
+          ./node_modules/.bin/eslint app/GameClient.tsx lib/game/hero-powers.ts
+      - run: npm run check
+      - name: Obtain prior three and current ordinary/golden actual artworks
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920
+      - run: npm run build:pages
+      - name: Three exact frozen research candidates reconstructed and prior and current original journals verified without replay
         run: |
-          mkdir -p /tmp/r263-parent /tmp/r263-natural
+          node scripts/verify-ai-pendant-visible-v7-archive.mjs
+          node scripts/verify-ai-music-visible-v7-archive.mjs
+          node scripts/verify-ai-bob-visible-v7-archive.mjs
+          git worktree add --detach /tmp/r254-prior HEAD^^^^^^^^^
+          mkdir -p /tmp/r253-parent /tmp/r259-parent /tmp/r260-parent /tmp/r261-parent /tmp/r262-parent /tmp/r263-parent
+          git archive HEAD^^^^^^^^^^ | tar -xf - -C /tmp/r253-parent
+          git archive HEAD^^^^^ | tar -xf - -C /tmp/r259-parent
+          git archive HEAD^^^^ | tar -xf - -C /tmp/r260-parent
+          git archive HEAD^^^ | tar -xf - -C /tmp/r261-parent
+          git archive HEAD^^ | tar -xf - -C /tmp/r262-parent
           git archive HEAD^ | tar -xf - -C /tmp/r263-parent
-          P=docs/card-pool-research/2027-01-01-v224-lorewalker
-          echo "R263_BLOCK_STARTED 104160001 104162000"
-          node --experimental-strip-types scripts/smoke-s15-v224-lorewalker.ts --baseline-dir /tmp/r263-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --raw /tmp/r263-natural/raw.jsonl --report /tmp/r263-natural/report.json
-      - name: Always emit unaltered original raw and report bytes without replay
-        if: always()
+          (
+            cd /tmp/r254-prior
+            node scripts/verify-v218-bruiser-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v218-bruiser.ts --baseline-dir /tmp/r253-parent --manifest docs/card-pool-research/2026-12-31-v218-bruiser-seeds.json --protocol docs/card-pool-research/2026-12-31-v218-bruiser-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v218-bruiser-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v218-bruiser-report.json
+          )
+          (
+            cd /tmp/r255-prior
+            node scripts/verify-v219-groundbreaker-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v219-groundbreaker.ts --baseline-dir /tmp/r254-prior --manifest docs/card-pool-research/2026-12-31-v219-groundbreaker-seeds.json --protocol docs/card-pool-research/2026-12-31-v219-groundbreaker-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v219-groundbreaker-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v219-groundbreaker-report.json
+          )
+          (
+            cd /tmp/r259-prior
+            node scripts/verify-v220-undead-aura-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v220-undead-aura.ts --baseline-dir /tmp/r259-parent --manifest docs/card-pool-research/2026-12-31-v220-undead-aura-seeds.json --protocol docs/card-pool-research/2026-12-31-v220-undead-aura-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v220-undead-aura-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v220-undead-aura-report.json
+          )
+          (
+            cd /tmp/r260-prior
+            node scripts/verify-v221-opening-shield-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v221-opening-shield.ts --baseline-dir /tmp/r260-parent --manifest docs/card-pool-research/2026-12-31-v221-opening-shield-seeds.json --protocol docs/card-pool-research/2026-12-31-v221-opening-shield-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v221-opening-shield-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v221-opening-shield-report.json
+          )
+          (
+            cd /tmp/r261-prior
+            node scripts/verify-v222-generated-resource-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v222-generated-resource.ts --baseline-dir /tmp/r261-parent --manifest docs/card-pool-research/2026-12-31-v222-generated-resource-seeds.json --protocol docs/card-pool-research/2026-12-31-v222-generated-resource-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v222-generated-resource-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v222-generated-resource-report.json
+          )
+          (
+            cd /tmp/r262-prior
+            node scripts/verify-v223-health-purchase-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v223-health-purchase.ts --baseline-dir /tmp/r262-parent --manifest docs/card-pool-research/2027-01-01-v223-health-purchase-seeds.json --protocol docs/card-pool-research/2027-01-01-v223-health-purchase-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v223-health-purchase-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v223-health-purchase-report.json
+          )
+          node scripts/verify-v224-lorewalker-archive.mjs
+          node --experimental-strip-types scripts/smoke-s15-v224-lorewalker.ts --baseline-dir /tmp/r263-parent --manifest docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json --protocol docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v224-lorewalker-report.json
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
         run: |
-          if test -f /tmp/r263-natural/raw.jsonl; then
-            wc -l /tmp/r263-natural/raw.jsonl
-            sha256sum /tmp/r263-natural/raw.jsonl
-            gzip -n -c /tmp/r263-natural/raw.jsonl | base64 -w 1000 | sed 's/^/R263_RAW_B64 /'
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
           fi
-          if test -f /tmp/r263-natural/report.json; then
-            sha256sum /tmp/r263-natural/report.json
-            base64 -w 1000 /tmp/r263-natural/report.json | sed 's/^/R263_REPORT_B64 /'
-            cat /tmp/r263-natural/report.json
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: All 18 real v217/v216 flows at three viewports plus every actual lock and handoff
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
+      - name: Actual new and old Abyssal Bruiser gold, real user cast, frozen save and reload in three widths
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v218-bruiser-browser.mjs
+      - name: Actual six new and old Groundbreaker Portrait choices, payment, real play, and two full-state reloads at each width
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v219-groundbreaker-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
+  aranna-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 31fdb2890bd3fd1b21fd9f07148b79c775af42f7
+          fetch-depth: 14
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "31fdb2890bd3fd1b21fd9f07148b79c775af42f7"
+          test "$(git rev-parse HEAD^{tree})" = "461aba4b51a46371e02ef47109038f3096ade355"
+          test "$(git rev-parse HEAD^)" = "01052a1d1eefd2aa1b3690add81012f751688bdf"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2027-01-01-v224-lorewalker-evidence.json":"4f7ffc8ff44a0088a95aeb2c29baa27f9a913df44f3ce3939b860b15f5feaa30","docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json":"f8e00b637972f0a794c1ae86d8c5e0c8157a2585fe5f507b15e8ce463ef96ba1","docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz":"65664d29c0726ea5cb3d37f99a72150101fc7ea0d62f86699a75bccfabe48f07","docs/card-pool-research/2027-01-01-v224-lorewalker-report.json":"fe8e96b2049572b41a5f32f4d1ba6df94166045d2c5ee6f9a215ec3a2a682d04","docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json":"f080df9aa23363037b818f4af1f7f8af05b975d78b36d44fc8d85eba1f87e559","docs/card-pool-research/2027-01-01-v224-lorewalker.md":"db3cf3e48fa4dc22eaeb2d526c65305a5c45781c434a615e5d0f52fdea6a2c7a","lib/game/content.ts":"74058552d23a376506f355eb17086bfe4e79beb659196b1d86d6ca6fc332da93","lib/game/engine.ts":"9ea33a1988fb89900e43e9e6c4a126c6262e6dd49fe070b66753e4ae1abb85f6","lib/game/lobby-systems.ts":"5ab351ee011fb6549a2962537f5c05c2ea3189ea81b8c8d6bbd86446c44ee37e","lib/game/s15-rotation-v223.ts":"ab718938e6e6cd19b7cf4c1393213859356536335f4c3e3d4eb83f27dce81196","lib/game/s15-rotation-v224.ts":"993a7b869dcdcce84c313aec940cfbfb7fa42c4eb7ae597da2572f029605fc80","package.json":"61cb70382b7c8a20d60e24b920eca3676a3ceb85793a757d22bd4f1d07caa56e","scripts/ai-seed-ledger.ts":"8ab5ca03d5aa54a955fa781da969f11cbbfc4d8c902c03af982e52e30359714f","scripts/smoke-s15-v224-lorewalker.ts":"5cce6389db58ad762c7b363f45b01781a7c204d3b7bec8e934e41bdf33686eb1","scripts/verify-v224-lorewalker-archive.mjs":"04556a4bae3dbe7e4468a702c5f78f85b9a66ea6d429f3878be6b05a56376de0","scripts/verify-v224-lorewalker-browser.mjs":"47d34b0828f69b3b200dfb6af48b0b68c3fcc230c0575ac89ae06dd1c7e2fcf5","tests/aberration-deity-foundation.test.ts":"5e735a5009b709ce9b49723b4d03e843e23a15120b39b974c009905f259dda08","tests/ai-strategy.test.ts":"3463dfbd8eace0090795a85c4b944d431d742edb871695e81360617ec7be5546","tests/frostlamp-season.test.ts":"608dfe1ed190a6b2e1ee794d9fa245efdc1c471ee9ae173cd4e246be2f475218","tests/lorewalker-prices-v224.test.ts":"4fad472551fc2afac156845cb205aa670df410921042ae7b4b7b48a07d8a4912"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and unchanged Aranna true native regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/aranna-attack-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
           fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real uninterrupted Aranna old/current UI contexts and persistent attack countdown
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-aranna-progress-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  loh-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 31fdb2890bd3fd1b21fd9f07148b79c775af42f7
+          fetch-depth: 14
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "31fdb2890bd3fd1b21fd9f07148b79c775af42f7"
+          test "$(git rev-parse HEAD^{tree})" = "461aba4b51a46371e02ef47109038f3096ade355"
+          test "$(git rev-parse HEAD^)" = "01052a1d1eefd2aa1b3690add81012f751688bdf"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2027-01-01-v224-lorewalker-evidence.json":"4f7ffc8ff44a0088a95aeb2c29baa27f9a913df44f3ce3939b860b15f5feaa30","docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json":"f8e00b637972f0a794c1ae86d8c5e0c8157a2585fe5f507b15e8ce463ef96ba1","docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz":"65664d29c0726ea5cb3d37f99a72150101fc7ea0d62f86699a75bccfabe48f07","docs/card-pool-research/2027-01-01-v224-lorewalker-report.json":"fe8e96b2049572b41a5f32f4d1ba6df94166045d2c5ee6f9a215ec3a2a682d04","docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json":"f080df9aa23363037b818f4af1f7f8af05b975d78b36d44fc8d85eba1f87e559","docs/card-pool-research/2027-01-01-v224-lorewalker.md":"db3cf3e48fa4dc22eaeb2d526c65305a5c45781c434a615e5d0f52fdea6a2c7a","lib/game/content.ts":"74058552d23a376506f355eb17086bfe4e79beb659196b1d86d6ca6fc332da93","lib/game/engine.ts":"9ea33a1988fb89900e43e9e6c4a126c6262e6dd49fe070b66753e4ae1abb85f6","lib/game/lobby-systems.ts":"5ab351ee011fb6549a2962537f5c05c2ea3189ea81b8c8d6bbd86446c44ee37e","lib/game/s15-rotation-v223.ts":"ab718938e6e6cd19b7cf4c1393213859356536335f4c3e3d4eb83f27dce81196","lib/game/s15-rotation-v224.ts":"993a7b869dcdcce84c313aec940cfbfb7fa42c4eb7ae597da2572f029605fc80","package.json":"61cb70382b7c8a20d60e24b920eca3676a3ceb85793a757d22bd4f1d07caa56e","scripts/ai-seed-ledger.ts":"8ab5ca03d5aa54a955fa781da969f11cbbfc4d8c902c03af982e52e30359714f","scripts/smoke-s15-v224-lorewalker.ts":"5cce6389db58ad762c7b363f45b01781a7c204d3b7bec8e934e41bdf33686eb1","scripts/verify-v224-lorewalker-archive.mjs":"04556a4bae3dbe7e4468a702c5f78f85b9a66ea6d429f3878be6b05a56376de0","scripts/verify-v224-lorewalker-browser.mjs":"47d34b0828f69b3b200dfb6af48b0b68c3fcc230c0575ac89ae06dd1c7e2fcf5","tests/aberration-deity-foundation.test.ts":"5e735a5009b709ce9b49723b4d03e843e23a15120b39b974c009905f259dda08","tests/ai-strategy.test.ts":"3463dfbd8eace0090795a85c4b944d431d742edb871695e81360617ec7be5546","tests/frostlamp-season.test.ts":"608dfe1ed190a6b2e1ee794d9fa245efdc1c471ee9ae173cd4e246be2f475218","tests/lorewalker-prices-v224.test.ts":"4fad472551fc2afac156845cb205aa670df410921042ae7b4b7b48a07d8a4912"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and unchanged Loh true native reward regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/loh-attack-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real uninterrupted Loh old/current UI contexts, true triple reward Discover and no repeat
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-loh-progress-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  gallywix-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 31fdb2890bd3fd1b21fd9f07148b79c775af42f7
+          fetch-depth: 14
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "31fdb2890bd3fd1b21fd9f07148b79c775af42f7"
+          test "$(git rev-parse HEAD^{tree})" = "461aba4b51a46371e02ef47109038f3096ade355"
+          test "$(git rev-parse HEAD^)" = "01052a1d1eefd2aa1b3690add81012f751688bdf"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2027-01-01-v224-lorewalker-evidence.json":"4f7ffc8ff44a0088a95aeb2c29baa27f9a913df44f3ce3939b860b15f5feaa30","docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json":"f8e00b637972f0a794c1ae86d8c5e0c8157a2585fe5f507b15e8ce463ef96ba1","docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz":"65664d29c0726ea5cb3d37f99a72150101fc7ea0d62f86699a75bccfabe48f07","docs/card-pool-research/2027-01-01-v224-lorewalker-report.json":"fe8e96b2049572b41a5f32f4d1ba6df94166045d2c5ee6f9a215ec3a2a682d04","docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json":"f080df9aa23363037b818f4af1f7f8af05b975d78b36d44fc8d85eba1f87e559","docs/card-pool-research/2027-01-01-v224-lorewalker.md":"db3cf3e48fa4dc22eaeb2d526c65305a5c45781c434a615e5d0f52fdea6a2c7a","lib/game/content.ts":"74058552d23a376506f355eb17086bfe4e79beb659196b1d86d6ca6fc332da93","lib/game/engine.ts":"9ea33a1988fb89900e43e9e6c4a126c6262e6dd49fe070b66753e4ae1abb85f6","lib/game/lobby-systems.ts":"5ab351ee011fb6549a2962537f5c05c2ea3189ea81b8c8d6bbd86446c44ee37e","lib/game/s15-rotation-v223.ts":"ab718938e6e6cd19b7cf4c1393213859356536335f4c3e3d4eb83f27dce81196","lib/game/s15-rotation-v224.ts":"993a7b869dcdcce84c313aec940cfbfb7fa42c4eb7ae597da2572f029605fc80","package.json":"61cb70382b7c8a20d60e24b920eca3676a3ceb85793a757d22bd4f1d07caa56e","scripts/ai-seed-ledger.ts":"8ab5ca03d5aa54a955fa781da969f11cbbfc4d8c902c03af982e52e30359714f","scripts/smoke-s15-v224-lorewalker.ts":"5cce6389db58ad762c7b363f45b01781a7c204d3b7bec8e934e41bdf33686eb1","scripts/verify-v224-lorewalker-archive.mjs":"04556a4bae3dbe7e4468a702c5f78f85b9a66ea6d429f3878be6b05a56376de0","scripts/verify-v224-lorewalker-browser.mjs":"47d34b0828f69b3b200dfb6af48b0b68c3fcc230c0575ac89ae06dd1c7e2fcf5","tests/aberration-deity-foundation.test.ts":"5e735a5009b709ce9b49723b4d03e843e23a15120b39b974c009905f259dda08","tests/ai-strategy.test.ts":"3463dfbd8eace0090795a85c4b944d431d742edb871695e81360617ec7be5546","tests/frostlamp-season.test.ts":"608dfe1ed190a6b2e1ee794d9fa245efdc1c471ee9ae173cd4e246be2f475218","tests/lorewalker-prices-v224.test.ts":"4fad472551fc2afac156845cb205aa670df410921042ae7b4b7b48a07d8a4912"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and true native sale and payout regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/gallywix-savings-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real Gallywix old/current UI contexts, separate investment, sale, payout and reset
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-gallywix-savings-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  undead-aura-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 31fdb2890bd3fd1b21fd9f07148b79c775af42f7
+          fetch-depth: 14
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "31fdb2890bd3fd1b21fd9f07148b79c775af42f7"
+          test "$(git rev-parse HEAD^{tree})" = "461aba4b51a46371e02ef47109038f3096ade355"
+          test "$(git rev-parse HEAD^)" = "01052a1d1eefd2aa1b3690add81012f751688bdf"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2027-01-01-v224-lorewalker-evidence.json":"4f7ffc8ff44a0088a95aeb2c29baa27f9a913df44f3ce3939b860b15f5feaa30","docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json":"f8e00b637972f0a794c1ae86d8c5e0c8157a2585fe5f507b15e8ce463ef96ba1","docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz":"65664d29c0726ea5cb3d37f99a72150101fc7ea0d62f86699a75bccfabe48f07","docs/card-pool-research/2027-01-01-v224-lorewalker-report.json":"fe8e96b2049572b41a5f32f4d1ba6df94166045d2c5ee6f9a215ec3a2a682d04","docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json":"f080df9aa23363037b818f4af1f7f8af05b975d78b36d44fc8d85eba1f87e559","docs/card-pool-research/2027-01-01-v224-lorewalker.md":"db3cf3e48fa4dc22eaeb2d526c65305a5c45781c434a615e5d0f52fdea6a2c7a","lib/game/content.ts":"74058552d23a376506f355eb17086bfe4e79beb659196b1d86d6ca6fc332da93","lib/game/engine.ts":"9ea33a1988fb89900e43e9e6c4a126c6262e6dd49fe070b66753e4ae1abb85f6","lib/game/lobby-systems.ts":"5ab351ee011fb6549a2962537f5c05c2ea3189ea81b8c8d6bbd86446c44ee37e","lib/game/s15-rotation-v223.ts":"ab718938e6e6cd19b7cf4c1393213859356536335f4c3e3d4eb83f27dce81196","lib/game/s15-rotation-v224.ts":"993a7b869dcdcce84c313aec940cfbfb7fa42c4eb7ae597da2572f029605fc80","package.json":"61cb70382b7c8a20d60e24b920eca3676a3ceb85793a757d22bd4f1d07caa56e","scripts/ai-seed-ledger.ts":"8ab5ca03d5aa54a955fa781da969f11cbbfc4d8c902c03af982e52e30359714f","scripts/smoke-s15-v224-lorewalker.ts":"5cce6389db58ad762c7b363f45b01781a7c204d3b7bec8e934e41bdf33686eb1","scripts/verify-v224-lorewalker-archive.mjs":"04556a4bae3dbe7e4468a702c5f78f85b9a66ea6d429f3878be6b05a56376de0","scripts/verify-v224-lorewalker-browser.mjs":"47d34b0828f69b3b200dfb6af48b0b68c3fcc230c0575ac89ae06dd1c7e2fcf5","tests/aberration-deity-foundation.test.ts":"5e735a5009b709ce9b49723b4d03e843e23a15120b39b974c009905f259dda08","tests/ai-strategy.test.ts":"3463dfbd8eace0090795a85c4b944d431d742edb871695e81360617ec7be5546","tests/frostlamp-season.test.ts":"608dfe1ed190a6b2e1ee794d9fa245efdc1c471ee9ae173cd4e246be2f475218","tests/lorewalker-prices-v224.test.ts":"4fad472551fc2afac156845cb205aa670df410921042ae7b4b7b48a07d8a4912"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v220 Undead price and actual pulse controls
+        run: |
+          node --experimental-strip-types --test tests/undead-aura-prices-v220.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new two-trinket choices, actual spell and end-turn, three widths and three full-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v220-undead-aura-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  opening-shield-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 31fdb2890bd3fd1b21fd9f07148b79c775af42f7
+          fetch-depth: 14
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "31fdb2890bd3fd1b21fd9f07148b79c775af42f7"
+          test "$(git rev-parse HEAD^{tree})" = "461aba4b51a46371e02ef47109038f3096ade355"
+          test "$(git rev-parse HEAD^)" = "01052a1d1eefd2aa1b3690add81012f751688bdf"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2027-01-01-v224-lorewalker-evidence.json":"4f7ffc8ff44a0088a95aeb2c29baa27f9a913df44f3ce3939b860b15f5feaa30","docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json":"f8e00b637972f0a794c1ae86d8c5e0c8157a2585fe5f507b15e8ce463ef96ba1","docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz":"65664d29c0726ea5cb3d37f99a72150101fc7ea0d62f86699a75bccfabe48f07","docs/card-pool-research/2027-01-01-v224-lorewalker-report.json":"fe8e96b2049572b41a5f32f4d1ba6df94166045d2c5ee6f9a215ec3a2a682d04","docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json":"f080df9aa23363037b818f4af1f7f8af05b975d78b36d44fc8d85eba1f87e559","docs/card-pool-research/2027-01-01-v224-lorewalker.md":"db3cf3e48fa4dc22eaeb2d526c65305a5c45781c434a615e5d0f52fdea6a2c7a","lib/game/content.ts":"74058552d23a376506f355eb17086bfe4e79beb659196b1d86d6ca6fc332da93","lib/game/engine.ts":"9ea33a1988fb89900e43e9e6c4a126c6262e6dd49fe070b66753e4ae1abb85f6","lib/game/lobby-systems.ts":"5ab351ee011fb6549a2962537f5c05c2ea3189ea81b8c8d6bbd86446c44ee37e","lib/game/s15-rotation-v223.ts":"ab718938e6e6cd19b7cf4c1393213859356536335f4c3e3d4eb83f27dce81196","lib/game/s15-rotation-v224.ts":"993a7b869dcdcce84c313aec940cfbfb7fa42c4eb7ae597da2572f029605fc80","package.json":"61cb70382b7c8a20d60e24b920eca3676a3ceb85793a757d22bd4f1d07caa56e","scripts/ai-seed-ledger.ts":"8ab5ca03d5aa54a955fa781da969f11cbbfc4d8c902c03af982e52e30359714f","scripts/smoke-s15-v224-lorewalker.ts":"5cce6389db58ad762c7b363f45b01781a7c204d3b7bec8e934e41bdf33686eb1","scripts/verify-v224-lorewalker-archive.mjs":"04556a4bae3dbe7e4468a702c5f78f85b9a66ea6d429f3878be6b05a56376de0","scripts/verify-v224-lorewalker-browser.mjs":"47d34b0828f69b3b200dfb6af48b0b68c3fcc230c0575ac89ae06dd1c7e2fcf5","tests/aberration-deity-foundation.test.ts":"5e735a5009b709ce9b49723b4d03e843e23a15120b39b974c009905f259dda08","tests/ai-strategy.test.ts":"3463dfbd8eace0090795a85c4b944d431d742edb871695e81360617ec7be5546","tests/frostlamp-season.test.ts":"608dfe1ed190a6b2e1ee794d9fa245efdc1c471ee9ae173cd4e246be2f475218","tests/lorewalker-prices-v224.test.ts":"4fad472551fc2afac156845cb205aa670df410921042ae7b4b7b48a07d8a4912"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v221 opening-shield price and actual combat target controls
+        run: |
+          node --experimental-strip-types --test tests/opening-shield-prices-v221.test.ts tests/opening-shield-ghost-v221.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new opening shield choices and actual combat targets, three widths and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v221-opening-shield-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  generated-resource-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 31fdb2890bd3fd1b21fd9f07148b79c775af42f7
+          fetch-depth: 14
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "31fdb2890bd3fd1b21fd9f07148b79c775af42f7"
+          test "$(git rev-parse HEAD^{tree})" = "461aba4b51a46371e02ef47109038f3096ade355"
+          test "$(git rev-parse HEAD^)" = "01052a1d1eefd2aa1b3690add81012f751688bdf"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2027-01-01-v224-lorewalker-evidence.json":"4f7ffc8ff44a0088a95aeb2c29baa27f9a913df44f3ce3939b860b15f5feaa30","docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json":"f8e00b637972f0a794c1ae86d8c5e0c8157a2585fe5f507b15e8ce463ef96ba1","docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz":"65664d29c0726ea5cb3d37f99a72150101fc7ea0d62f86699a75bccfabe48f07","docs/card-pool-research/2027-01-01-v224-lorewalker-report.json":"fe8e96b2049572b41a5f32f4d1ba6df94166045d2c5ee6f9a215ec3a2a682d04","docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json":"f080df9aa23363037b818f4af1f7f8af05b975d78b36d44fc8d85eba1f87e559","docs/card-pool-research/2027-01-01-v224-lorewalker.md":"db3cf3e48fa4dc22eaeb2d526c65305a5c45781c434a615e5d0f52fdea6a2c7a","lib/game/content.ts":"74058552d23a376506f355eb17086bfe4e79beb659196b1d86d6ca6fc332da93","lib/game/engine.ts":"9ea33a1988fb89900e43e9e6c4a126c6262e6dd49fe070b66753e4ae1abb85f6","lib/game/lobby-systems.ts":"5ab351ee011fb6549a2962537f5c05c2ea3189ea81b8c8d6bbd86446c44ee37e","lib/game/s15-rotation-v223.ts":"ab718938e6e6cd19b7cf4c1393213859356536335f4c3e3d4eb83f27dce81196","lib/game/s15-rotation-v224.ts":"993a7b869dcdcce84c313aec940cfbfb7fa42c4eb7ae597da2572f029605fc80","package.json":"61cb70382b7c8a20d60e24b920eca3676a3ceb85793a757d22bd4f1d07caa56e","scripts/ai-seed-ledger.ts":"8ab5ca03d5aa54a955fa781da969f11cbbfc4d8c902c03af982e52e30359714f","scripts/smoke-s15-v224-lorewalker.ts":"5cce6389db58ad762c7b363f45b01781a7c204d3b7bec8e934e41bdf33686eb1","scripts/verify-v224-lorewalker-archive.mjs":"04556a4bae3dbe7e4468a702c5f78f85b9a66ea6d429f3878be6b05a56376de0","scripts/verify-v224-lorewalker-browser.mjs":"47d34b0828f69b3b200dfb6af48b0b68c3fcc230c0575ac89ae06dd1c7e2fcf5","tests/aberration-deity-foundation.test.ts":"5e735a5009b709ce9b49723b4d03e843e23a15120b39b974c009905f259dda08","tests/ai-strategy.test.ts":"3463dfbd8eace0090795a85c4b944d431d742edb871695e81360617ec7be5546","tests/frostlamp-season.test.ts":"608dfe1ed190a6b2e1ee794d9fa245efdc1c471ee9ae173cd4e246be2f475218","tests/lorewalker-prices-v224.test.ts":"4fad472551fc2afac156845cb205aa670df410921042ae7b4b7b48a07d8a4912"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v222 generated-resource price and actual inventory/copy controls
+        run: |
+          node --experimental-strip-types --test tests/generated-resource-prices-v222.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new generated-resource choices and actual periodic grants, three widths and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v222-generated-resource-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  health-purchase-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 31fdb2890bd3fd1b21fd9f07148b79c775af42f7
+          fetch-depth: 14
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "31fdb2890bd3fd1b21fd9f07148b79c775af42f7"
+          test "$(git rev-parse HEAD^{tree})" = "461aba4b51a46371e02ef47109038f3096ade355"
+          test "$(git rev-parse HEAD^)" = "01052a1d1eefd2aa1b3690add81012f751688bdf"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2027-01-01-v224-lorewalker-evidence.json":"4f7ffc8ff44a0088a95aeb2c29baa27f9a913df44f3ce3939b860b15f5feaa30","docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json":"f8e00b637972f0a794c1ae86d8c5e0c8157a2585fe5f507b15e8ce463ef96ba1","docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz":"65664d29c0726ea5cb3d37f99a72150101fc7ea0d62f86699a75bccfabe48f07","docs/card-pool-research/2027-01-01-v224-lorewalker-report.json":"fe8e96b2049572b41a5f32f4d1ba6df94166045d2c5ee6f9a215ec3a2a682d04","docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json":"f080df9aa23363037b818f4af1f7f8af05b975d78b36d44fc8d85eba1f87e559","docs/card-pool-research/2027-01-01-v224-lorewalker.md":"db3cf3e48fa4dc22eaeb2d526c65305a5c45781c434a615e5d0f52fdea6a2c7a","lib/game/content.ts":"74058552d23a376506f355eb17086bfe4e79beb659196b1d86d6ca6fc332da93","lib/game/engine.ts":"9ea33a1988fb89900e43e9e6c4a126c6262e6dd49fe070b66753e4ae1abb85f6","lib/game/lobby-systems.ts":"5ab351ee011fb6549a2962537f5c05c2ea3189ea81b8c8d6bbd86446c44ee37e","lib/game/s15-rotation-v223.ts":"ab718938e6e6cd19b7cf4c1393213859356536335f4c3e3d4eb83f27dce81196","lib/game/s15-rotation-v224.ts":"993a7b869dcdcce84c313aec940cfbfb7fa42c4eb7ae597da2572f029605fc80","package.json":"61cb70382b7c8a20d60e24b920eca3676a3ceb85793a757d22bd4f1d07caa56e","scripts/ai-seed-ledger.ts":"8ab5ca03d5aa54a955fa781da969f11cbbfc4d8c902c03af982e52e30359714f","scripts/smoke-s15-v224-lorewalker.ts":"5cce6389db58ad762c7b363f45b01781a7c204d3b7bec8e934e41bdf33686eb1","scripts/verify-v224-lorewalker-archive.mjs":"04556a4bae3dbe7e4468a702c5f78f85b9a66ea6d429f3878be6b05a56376de0","scripts/verify-v224-lorewalker-browser.mjs":"47d34b0828f69b3b200dfb6af48b0b68c3fcc230c0575ac89ae06dd1c7e2fcf5","tests/aberration-deity-foundation.test.ts":"5e735a5009b709ce9b49723b4d03e843e23a15120b39b974c009905f259dda08","tests/ai-strategy.test.ts":"3463dfbd8eace0090795a85c4b944d431d742edb871695e81360617ec7be5546","tests/frostlamp-season.test.ts":"608dfe1ed190a6b2e1ee794d9fa245efdc1c471ee9ae173cd4e246be2f475218","tests/lorewalker-prices-v224.test.ts":"4fad472551fc2afac156845cb205aa670df410921042ae7b4b7b48a07d8a4912"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v223 Health purchase and actual currency/ownership controls
+        run: |
+          node --experimental-strip-types --test tests/health-purchase-prices-v223.test.ts tests/trinket-health-purchases.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Health purchase choices and actual paid Health transactions, three widths and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v223-health-purchase-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  lorewalker-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 31fdb2890bd3fd1b21fd9f07148b79c775af42f7
+          fetch-depth: 14
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "31fdb2890bd3fd1b21fd9f07148b79c775af42f7"
+          test "$(git rev-parse HEAD^{tree})" = "461aba4b51a46371e02ef47109038f3096ade355"
+          test "$(git rev-parse HEAD^)" = "01052a1d1eefd2aa1b3690add81012f751688bdf"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"docs/card-pool-research/2027-01-01-v224-lorewalker-evidence.json":"4f7ffc8ff44a0088a95aeb2c29baa27f9a913df44f3ce3939b860b15f5feaa30","docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json":"f8e00b637972f0a794c1ae86d8c5e0c8157a2585fe5f507b15e8ce463ef96ba1","docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz":"65664d29c0726ea5cb3d37f99a72150101fc7ea0d62f86699a75bccfabe48f07","docs/card-pool-research/2027-01-01-v224-lorewalker-report.json":"fe8e96b2049572b41a5f32f4d1ba6df94166045d2c5ee6f9a215ec3a2a682d04","docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json":"f080df9aa23363037b818f4af1f7f8af05b975d78b36d44fc8d85eba1f87e559","docs/card-pool-research/2027-01-01-v224-lorewalker.md":"db3cf3e48fa4dc22eaeb2d526c65305a5c45781c434a615e5d0f52fdea6a2c7a","lib/game/content.ts":"74058552d23a376506f355eb17086bfe4e79beb659196b1d86d6ca6fc332da93","lib/game/engine.ts":"9ea33a1988fb89900e43e9e6c4a126c6262e6dd49fe070b66753e4ae1abb85f6","lib/game/lobby-systems.ts":"5ab351ee011fb6549a2962537f5c05c2ea3189ea81b8c8d6bbd86446c44ee37e","lib/game/s15-rotation-v223.ts":"ab718938e6e6cd19b7cf4c1393213859356536335f4c3e3d4eb83f27dce81196","lib/game/s15-rotation-v224.ts":"993a7b869dcdcce84c313aec940cfbfb7fa42c4eb7ae597da2572f029605fc80","package.json":"61cb70382b7c8a20d60e24b920eca3676a3ceb85793a757d22bd4f1d07caa56e","scripts/ai-seed-ledger.ts":"8ab5ca03d5aa54a955fa781da969f11cbbfc4d8c902c03af982e52e30359714f","scripts/smoke-s15-v224-lorewalker.ts":"5cce6389db58ad762c7b363f45b01781a7c204d3b7bec8e934e41bdf33686eb1","scripts/verify-v224-lorewalker-archive.mjs":"04556a4bae3dbe7e4468a702c5f78f85b9a66ea6d429f3878be6b05a56376de0","scripts/verify-v224-lorewalker-browser.mjs":"47d34b0828f69b3b200dfb6af48b0b68c3fcc230c0575ac89ae06dd1c7e2fcf5","tests/aberration-deity-foundation.test.ts":"5e735a5009b709ce9b49723b4d03e843e23a15120b39b974c009905f259dda08","tests/ai-strategy.test.ts":"3463dfbd8eace0090795a85c4b944d431d742edb871695e81360617ec7be5546","tests/frostlamp-season.test.ts":"608dfe1ed190a6b2e1ee794d9fa245efdc1c471ee9ae173cd4e246be2f475218","tests/lorewalker-prices-v224.test.ts":"4fad472551fc2afac156845cb205aa670df410921042ae7b4b7b48a07d8a4912"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v224 Lorewalker targeted spell and fee controls
+        run: |
+          node --experimental-strip-types --test tests/lorewalker-prices-v224.test.ts tests/trinket-recruit-trigger-effects.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Lorewalker choices and actual targeted spell casts, three widths and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v224-lorewalker-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
