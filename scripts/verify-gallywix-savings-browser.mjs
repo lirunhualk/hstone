@@ -80,8 +80,10 @@ try{
     await press(close);await page.locator('.info-panel[data-open="false"]').waitFor();await page.waitForFunction(()=>{const p=document.querySelector('.info-panel[data-open="false"]');return p&&getComputedStyle(p).pointerEvents==="none"&&getComputedStyle(p).opacity==="0";},null,{timeout:10000});
     console.log("R258_MOBILE_BATTLE_DRAWER "+JSON.stringify({version:f.v,round:battle.round,actualCloseTap:true,...open,closed:true}));
    }
-   const skip=page.getByTestId("skip-battle-animation");if(await skip.isVisible())await press(skip);
-   const next=gameReducer(battle,{type:"CONTINUE"});await press(page.getByTestId("continue-after-combat"));await exact(next);native=next;
+   // Let the real playback finish; its optional skip button can unmount between visibility and pointer action.
+   const result=page.getByTestId("continue-after-combat");await result.waitFor({timeout:45000});await result.scrollIntoViewIfNeeded();
+   await page.waitForFunction(()=>{const e=document.querySelector('[data-testid="continue-after-combat"]');if(!e)return false;const r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return r.width>0&&r.height>0&&!!hit&&e.contains(hit);},null,{timeout:15000});
+   const next=gameReducer(battle,{type:"CONTINUE"});await press(result);await exact(next);native=next;
    assert.equal(native.round,2);assert.equal(native.players[0].gold,8);assert.equal(native.players[0].pendingNextTurnGold,0);assert.equal(savings(native),0);await progress(native,"payout",true);native=await reload(native);await progress(native,"payout-reload");
    assert.equal(await page.evaluate(()=>location.origin),"http://localhost:3000");assert.deepEqual(errors,[]);
    console.log("R258_GALLYWIX "+JSON.stringify({width:viewport.width,version:f.v,purchases,sales,history,shots,actualInvestment:2,actualPayout:8,baseGold:4,actualSavings:2,exactWholeStateReloads:3,lobbyFullRule:true}));
