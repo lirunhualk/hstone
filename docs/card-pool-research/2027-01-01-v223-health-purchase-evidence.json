@@ -1,0 +1,109 @@
+{
+  "scope": "Two existing active Lesser demon-associated Health purchase trinkets, price-only Pilgrimp 2→3, Bazaar 0→2; fixed bilingual print, official specific price patch not independently located. Existing purchase currency precedence and counter/reset semantics unchanged.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_821",
+          "dbfId": 120698,
+          "name": "Pilgrimp Sticker",
+          "cost": 2,
+          "text": "[x]One Demon each turn\ncosts Health instead of\nGold to buy. <i>(1 left!)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_822",
+          "dbfId": 121033,
+          "name": "Bazaar Sticker",
+          "cost": 0,
+          "text": "[x]One Tavern spell each turn\ncosts Health instead of\nGold to buy. <i>(1 left!)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_821",
+          "dbfId": 120698,
+          "name": "朝圣小鬼标签",
+          "cost": 2,
+          "text": "每回合中，有一张恶魔牌可用生命值购买，而非铸币。<i>（还剩1张！）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_822",
+          "dbfId": 121033,
+          "name": "集市标签",
+          "cost": 0,
+          "text": "每回合中，有一张酒馆法术牌可用生命值购买，而非铸币。<i>（还剩1张！）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_821",
+          "dbfId": 120698,
+          "name": "Pilgrimp Sticker",
+          "cost": 3,
+          "text": "[x]One Demon each turn\ncosts Health instead of\nGold to buy. <i>(1 left!)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_822",
+          "dbfId": 121033,
+          "name": "Bazaar Sticker",
+          "cost": 2,
+          "text": "[x]One Tavern spell each turn\ncosts Health instead of\nGold to buy. <i>(1 left!)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_821",
+          "dbfId": 120698,
+          "name": "朝圣小鬼标签",
+          "cost": 3,
+          "text": "每回合中，有一张恶魔牌可用生命值购买，而非铸币。<i>（还剩1张！）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_822",
+          "dbfId": 121033,
+          "name": "集市标签",
+          "cost": 2,
+          "text": "每回合中，有一张酒馆法术牌可用生命值购买，而非铸币。<i>（还剩1张！）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    }
+  ]
+}
