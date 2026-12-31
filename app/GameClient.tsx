@@ -5314,11 +5314,22 @@ export default function GameClient() {
     recruitPresentationQueue.some((presentation) =>
       presentation.events.some((event) => event.kind === "triple"),
     );
-  const recruitPlayBlocksInteraction =
-    activeRecruitPresentation?.events.some(
+  // A pending hand play may start between a touchend and its click while
+  // an earlier purchase still heads the queue. Keep the existing play lock
+  // continuous from enqueue through completion, not just at the active head.
+  const recruitPlayBlocksInteraction = recruitPresentationQueue.some(
+    (presentation) =>
+      presentation.events.some(
+        (event) =>
+          event.kind === "cardMove" && event.motion === "hand-to-board",
+      ),
+  );
+  const queuedRecruitPlayPending =
+    recruitPlayBlocksInteraction &&
+    !activeRecruitPresentation?.events.some(
       (event) =>
         event.kind === "cardMove" && event.motion === "hand-to-board",
-    ) ?? false;
+    );
   const recruitConsumeBlocksInteraction =
     recruitPresentationQueue.some((presentation) =>
       presentation.events.some((event) => event.kind === "shopConsume"),
@@ -12071,6 +12082,9 @@ export default function GameClient() {
         >
           <strong>{recruitFeedbackTitle}</strong>
           <span>{activeRecruitPresentation.announcement}</span>
+          {queuedRecruitPlayPending && (
+            <span data-testid="queued-play-wait">入场动画排队中，稍候</span>
+          )}
         </div>
       )}
 
