@@ -1,0 +1,27 @@
+{
+  "baseCommit": "01052a1d1eefd2aa1b3690add81012f751688bdf",
+  "baseTree": "cd9f3c576b9b4b230fb2b7bb0cba2207c2915677",
+  "seedEnvelope": [
+    104160001,
+    104162000
+  ],
+  "manifestSha256": "f080df9aa23363037b818f4af1f7f8af05b975d78b36d44fc8d85eba1f87e559",
+  "evidenceSha256": "4f7ffc8ff44a0088a95aeb2c29baa27f9a913df44f3ce3939b860b15f5feaa30",
+  "sources": {
+    "lib/game/s15-rotation-v223.ts": "ab718938e6e6cd19b7cf4c1393213859356536335f4c3e3d4eb83f27dce81196",
+    "lib/game/s15-rotation-v224.ts": "993a7b869dcdcce84c313aec940cfbfb7fa42c4eb7ae597da2572f029605fc80",
+    "lib/game/content.ts": "74058552d23a376506f355eb17086bfe4e79beb659196b1d86d6ca6fc332da93",
+    "lib/game/engine.ts": "9ea33a1988fb89900e43e9e6c4a126c6262e6dd49fe070b66753e4ae1abb85f6",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "5ab351ee011fb6549a2962537f5c05c2ea3189ea81b8c8d6bbd86446c44ee37e",
+    "scripts/smoke-s15-v224-lorewalker.ts": "5cce6389db58ad762c7b363f45b01781a7c204d3b7bec8e934e41bdf33686eb1",
+    "tests/lorewalker-prices-v224.test.ts": "4fad472551fc2afac156845cb205aa670df410921042ae7b4b7b48a07d8a4912",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "08508810556f43c3852d51a569dfcb001702924a30a8952f4a9a7fcf8cc5c674"
+  },
+  "gates": [
+    "Frozen unconditional independent 20 new +4 exact old parent; per-phase parity/save; no replay or AI promotion",
+    "Exact native per-owner targeted spell pulse base +4/+4 or +10/+10; actual Attack exact, actual Health >= base (external observers separate), target zone and native receipt; trinket offers/actual source/fee separate",
+    "All 4 controlled groups pass, actual invalid/no target rejected/no pulse, untargeted coin no pulse, both board/shop, both slots and actual Souvenir/Mystery Cube aliases."
+  ]
+}

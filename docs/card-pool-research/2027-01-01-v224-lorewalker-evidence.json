@@ -1,0 +1,109 @@
+{
+  "scope": "Current active Naga-associated Lorewalker Scroll Lesser and Greater, both 0→2 Gold only; fixed bilingual print same +4/+4 or +10/+10 after targeted spell. Specific patch not located. Existing native trigger and copy semantics unchanged.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_422",
+          "dbfId": 111664,
+          "name": "Lorewalker Scroll",
+          "cost": 0,
+          "text": "[x]Whenever you cast a\nspell on a minion,\ngive it +4/+4.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_422t",
+          "dbfId": 117416,
+          "name": "Lorewalker Scroll",
+          "cost": 0,
+          "text": "[x]Whenever you cast a\nspell on a minion,\ngive it +10/+10.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_422",
+          "dbfId": 111664,
+          "name": "游学者卷轴",
+          "cost": 0,
+          "text": "每当你对一个随从施放法术时，使其获得+4/+4。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_422t",
+          "dbfId": 117416,
+          "name": "游学者卷轴",
+          "cost": 0,
+          "text": "每当你对一个随从施放法术时，使其获得+10/+10。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_422",
+          "dbfId": 111664,
+          "name": "Lorewalker Scroll",
+          "cost": 2,
+          "text": "[x]Whenever you cast a\nspell on a minion,\ngive it +4/+4.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_422t",
+          "dbfId": 117416,
+          "name": "Lorewalker Scroll",
+          "cost": 2,
+          "text": "[x]Whenever you cast a\nspell on a minion,\ngive it +10/+10.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_422",
+          "dbfId": 111664,
+          "name": "游学者卷轴",
+          "cost": 2,
+          "text": "每当你对一个随从施放法术时，使其获得+4/+4。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_422t",
+          "dbfId": 117416,
+          "name": "游学者卷轴",
+          "cost": 2,
+          "text": "每当你对一个随从施放法术时，使其获得+10/+10。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    }
+  ]
+}
