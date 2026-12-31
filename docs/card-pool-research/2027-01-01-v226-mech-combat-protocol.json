@@ -1,0 +1,29 @@
+{
+  "baseCommit": "8a0744ddc3983715b0e812720c8825cee287d4f7",
+  "baseTree": "a419df3544f772310834f8ad41845181d85babbc",
+  "seedEnvelope": [
+    104200001,
+    104202000
+  ],
+  "manifestSha256": "3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e",
+  "evidenceSha256": "ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f",
+  "sources": {
+    "lib/game/s15-rotation-v225.ts": "f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44",
+    "lib/game/s15-rotation-v226.ts": "c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901",
+    "lib/game/content.ts": "723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0",
+    "lib/game/engine.ts": "45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/smoke-s15-v226-mech-combat.ts": "c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475",
+    "tests/mech-combat-prices-v226.test.ts": "4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662",
+    "tests/frostlamp-season.test.ts": "d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26"
+  },
+  "gates": [
+    "New independently frozen unconditional 20 new +4 historical fixed v225 parent, per-phase observer/native parity and strict JSON save; no replay or AI promotion. Prior interrupted R265 natural envelope104180001–104182000 and repair envelope104190001–104192000 consumed; old interrupted results not mixed.",
+    "Actual two printed prices and genuinely matching first free space text. Native actual armed once, first legal space, actual Avenge3, magnetic reward legal cap/zero pool, ghost no write-back, all eight seats native legal payment, duplicate/full hand boundaries.",
+    "Independent R265 transform save fix remains in both baseline and candidate, all eight native regression tests and 12 historic actual browser contexts preserved; strict save gate never relaxed."
+  ]
+}

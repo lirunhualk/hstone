@@ -1,4 +1,4 @@
-name: "R265 independent transform-save repair: complete historical and new real browsers"
+name: "R266 v226 Mech combat trinkets: complete historical and new real browsers"
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 20
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -21,15 +21,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -41,9 +41,9 @@ jobs:
           PY
       - name: Explicit frozen historical object preflight before dependencies
         run: |
-          # R265 candidate is 15 first-parent edges after the oldest frozen R250 source.
-          # Depth 20 includes it with four commits of runway. Do not relax historical assertions.
-          for sha in ede7b980448eb5cace6943ffd9c05a34043f6be1 c366ef5b858c05390ab526098c75e8e9f5290409 a22e9fc07de5862749628631cd7b8dd69b985122 ccca0c29d40ce7521c6085d1fbcdb56871cc159a e351ea5ffcbb78fb8b61ca049f6f434891fb3a27 e7c239df4fefc986893c57bc78ae9c8e71cbd8dc 9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f 8e85fdd231d2849c3ba0b033e4ae05a05a4056cf 7e10bcc5b2286fdac613fde7b3eac694d6506e29 842668c4bdedb13f3839d514a9b0c787bbc21a92 71b7e962be0c878196161c862d94d7240cef5367 2cecf18661fe90493a9b19f5fb743715b0fdf24e 01052a1d1eefd2aa1b3690add81012f751688bdf 31fdb2890bd3fd1b21fd9f07148b79c775af42f7 bb6f6a3f9e2a8242e69de3086a9174bbfd1880db; do
+          # R266 candidate is 16 first-parent edges after the oldest frozen R250 source.
+          # Depth 20 includes it with three commits of runway. Do not relax historical assertions.
+          for sha in ede7b980448eb5cace6943ffd9c05a34043f6be1 c366ef5b858c05390ab526098c75e8e9f5290409 a22e9fc07de5862749628631cd7b8dd69b985122 ccca0c29d40ce7521c6085d1fbcdb56871cc159a e351ea5ffcbb78fb8b61ca049f6f434891fb3a27 e7c239df4fefc986893c57bc78ae9c8e71cbd8dc 9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f 8e85fdd231d2849c3ba0b033e4ae05a05a4056cf 7e10bcc5b2286fdac613fde7b3eac694d6506e29 842668c4bdedb13f3839d514a9b0c787bbc21a92 71b7e962be0c878196161c862d94d7240cef5367 2cecf18661fe90493a9b19f5fb743715b0fdf24e 01052a1d1eefd2aa1b3690add81012f751688bdf 31fdb2890bd3fd1b21fd9f07148b79c775af42f7 bb6f6a3f9e2a8242e69de3086a9174bbfd1880db 8a0744ddc3983715b0e812720c8825cee287d4f7; do
             git cat-file -e "$sha^{tree}"
             git cat-file -e "$sha:app/GameClient.tsx"
             echo "FROZEN_HISTORY_OK $sha"
@@ -51,16 +51,17 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Exact AST nine-operand short-circuit proof and same-rule targeted GameClient lint
         run: |
-          git worktree add --detach /tmp/r264-prior HEAD^
-          git worktree add --detach /tmp/r263-prior HEAD^^
-          git worktree add --detach /tmp/r262-prior HEAD^^^
-          git worktree add --detach /tmp/r261-prior HEAD^^^^
-          git worktree add --detach /tmp/r260-prior HEAD^^^^^
-          git worktree add --detach /tmp/r259-prior HEAD^^^^^^
-          git worktree add --detach /tmp/r258-prior HEAD^^^^^^^
-          git worktree add --detach /tmp/r257-prior HEAD^^^^^^^^
-          git worktree add --detach /tmp/r256-prior HEAD^^^^^^^^^
-          git worktree add --detach /tmp/r255-prior HEAD^^^^^^^^^^
+          git worktree add --detach /tmp/r265-prior HEAD^
+          git worktree add --detach /tmp/r264-prior HEAD^^
+          git worktree add --detach /tmp/r263-prior HEAD^^^
+          git worktree add --detach /tmp/r262-prior HEAD^^^^
+          git worktree add --detach /tmp/r261-prior HEAD^^^^^
+          git worktree add --detach /tmp/r260-prior HEAD^^^^^^
+          git worktree add --detach /tmp/r259-prior HEAD^^^^^^^
+          git worktree add --detach /tmp/r258-prior HEAD^^^^^^^^
+          git worktree add --detach /tmp/r257-prior HEAD^^^^^^^^^
+          git worktree add --detach /tmp/r256-prior HEAD^^^^^^^^^^
+          git worktree add --detach /tmp/r255-prior HEAD^^^^^^^^^^^
           ln -s "$PWD/node_modules" /tmp/r256-prior/node_modules
           ln -s "$PWD/node_modules" /tmp/r257-prior/node_modules
           ln -s "$PWD/node_modules" /tmp/r258-prior/node_modules
@@ -79,16 +80,17 @@ jobs:
           node scripts/verify-ai-pendant-visible-v7-archive.mjs
           node scripts/verify-ai-music-visible-v7-archive.mjs
           node scripts/verify-ai-bob-visible-v7-archive.mjs
-          git worktree add --detach /tmp/r254-prior HEAD^^^^^^^^^^^
-          mkdir -p /tmp/r253-parent /tmp/r259-parent /tmp/r260-parent /tmp/r261-parent /tmp/r262-parent /tmp/r263-parent /tmp/r264-parent /tmp/r265-parent
-          git archive HEAD^^^^^^^^^^^^ | tar -xf - -C /tmp/r253-parent
-          git archive HEAD^^^^^^^ | tar -xf - -C /tmp/r259-parent
-          git archive HEAD^^^^^^ | tar -xf - -C /tmp/r260-parent
-          git archive HEAD^^^^^ | tar -xf - -C /tmp/r261-parent
-          git archive HEAD^^^^ | tar -xf - -C /tmp/r262-parent
-          git archive HEAD^^^ | tar -xf - -C /tmp/r263-parent
-          git archive HEAD^^ | tar -xf - -C /tmp/r264-parent
-          git archive HEAD^ | tar -xf - -C /tmp/r265-parent
+          git worktree add --detach /tmp/r254-prior HEAD^^^^^^^^^^^^
+          mkdir -p /tmp/r253-parent /tmp/r259-parent /tmp/r260-parent /tmp/r261-parent /tmp/r262-parent /tmp/r263-parent /tmp/r264-parent /tmp/r265-parent /tmp/r266-parent
+          git archive HEAD^^^^^^^^^^^^^ | tar -xf - -C /tmp/r253-parent
+          git archive HEAD^^^^^^^^ | tar -xf - -C /tmp/r259-parent
+          git archive HEAD^^^^^^^ | tar -xf - -C /tmp/r260-parent
+          git archive HEAD^^^^^^ | tar -xf - -C /tmp/r261-parent
+          git archive HEAD^^^^^ | tar -xf - -C /tmp/r262-parent
+          git archive HEAD^^^^ | tar -xf - -C /tmp/r263-parent
+          git archive HEAD^^^ | tar -xf - -C /tmp/r264-parent
+          git archive HEAD^^ | tar -xf - -C /tmp/r265-parent
+          git archive HEAD^ | tar -xf - -C /tmp/r266-parent
           (
             cd /tmp/r254-prior
             node scripts/verify-v218-bruiser-archive.mjs
@@ -129,8 +131,13 @@ jobs:
             node scripts/verify-v225-boar-sticker-archive.mjs
             node --experimental-strip-types scripts/smoke-s15-v225-boar-sticker.ts --baseline-dir /tmp/r264-parent --manifest docs/card-pool-research/2027-01-01-v225-boar-sticker-seeds.json --protocol docs/card-pool-research/2027-01-01-v225-boar-sticker-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v225-boar-sticker-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v225-boar-sticker-report.json
           )
-          node scripts/verify-r265-transform-save-archive.mjs
-          node --experimental-strip-types scripts/smoke-r265-transform-save.ts --baseline-dir /tmp/r265-parent --manifest docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json --protocol docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-r265-transform-save-report.json
+          (
+            cd /tmp/r265-prior
+            node scripts/verify-r265-transform-save-archive.mjs
+            node --experimental-strip-types scripts/smoke-r265-transform-save.ts --baseline-dir /tmp/r265-parent --manifest docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json --protocol docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-r265-transform-save-report.json
+          )
+          node scripts/verify-v226-mech-combat-archive.mjs
+          node --experimental-strip-types scripts/smoke-s15-v226-mech-combat.ts --baseline-dir /tmp/r266-parent --manifest docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json --protocol docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v226-mech-combat-report.json
       - name: Install pinned real-browser dependencies
         run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
       - name: Check normal system fonts for real Chinese screenshot evidence
@@ -172,7 +179,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 15
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -180,15 +187,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -201,7 +208,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Exact unchanged published hero scope and unchanged Aranna true native regression
         run: |
-          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^^^
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^^^^
           (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
           node --experimental-strip-types --test tests/aranna-attack-progress.test.ts
       - name: Obtain original supported card artworks and actual Pages build
@@ -236,7 +243,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 15
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -244,15 +251,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -265,7 +272,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Exact unchanged published hero scope and unchanged Loh true native reward regression
         run: |
-          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^^^
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^^^^
           (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
           node --experimental-strip-types --test tests/loh-attack-progress.test.ts
       - name: Obtain original supported card artworks and actual Pages build
@@ -300,7 +307,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 15
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -308,15 +315,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -329,7 +336,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Exact unchanged published hero scope and true native sale and payout regression
         run: |
-          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^^^
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^^^^
           (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
           node --experimental-strip-types --test tests/gallywix-savings-progress.test.ts
       - name: Obtain original supported card artworks and actual Pages build
@@ -365,7 +372,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 15
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -373,15 +380,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -428,7 +435,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 15
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -436,15 +443,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -491,7 +498,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 15
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -499,15 +506,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -554,7 +561,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 15
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -562,15 +569,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -617,7 +624,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 15
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -625,15 +632,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -680,7 +687,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 15
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -688,15 +695,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -743,7 +750,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 8a0744ddc3983715b0e812720c8825cee287d4f7
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
           fetch-depth: 15
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -751,15 +758,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
         run: |
-          test "$(git rev-parse HEAD)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
-          test "$(git rev-parse HEAD^{tree})" = "a419df3544f772310834f8ad41845181d85babbc"
-          test "$(git rev-parse HEAD^)" = "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db"
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
           git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"lib/game/engine.ts":"3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329","scripts/ai-seed-ledger.ts":"a3541c7d58cb3cf2eb90e0b9e438e2ce2a5dbead477ee0e324bfb78d9ab56a26","tests/ai-strategy.test.ts":"f1200d2751b5af260d9681b47e3f1296ad0a456404fd6372a21c475d1d30573c","tests/frostlamp-season.test.ts":"34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107","docs/card-pool-research/2027-01-01-r265-transform-save-diagnostic.json":"593eaaa2e0429477fdffad9530206da688c0804174967157eea963bf54b001a9","docs/card-pool-research/2027-01-01-r265-transform-save-interrupted-mechanical-raw.jsonl.gz":"0849d2e449b8920359707bdc825e54d00dad2be37d2df8d7011debdd5d01f714","docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json":"af1946284b275ad4eac5b50b8cd44661038e1152600bf8e237216beb208c24b5","docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz":"208c38e027aee781a48d7a6e46e60e3ea79590786398348ef96935ab39532555","docs/card-pool-research/2027-01-01-r265-transform-save-report.json":"de50f2cd8ace44485dd2776a9e8aacc4d3a345b3d069dd648705f44cb53a63ed","docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json":"2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334","docs/card-pool-research/2027-01-01-r265-transform-save.md":"7dfb38d1ef27148c79bbd527ea11e3ec84c93d6131be2d9540b8cd674f8e5b9e","scripts/smoke-r265-transform-save.ts":"f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5","scripts/verify-r265-transform-save-archive.mjs":"f996ad3af046a842cf5a5d5b482fc5ef47fb6cfd4a6a517fbe5da67d660a51d5","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","lib/game/content.ts":"c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76","lib/game/lobby-systems.ts":"f8235209df71eb43271bd7423d3f90aa71262b4480054a18d77b5445fbe84e1f","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664"}''')
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -795,6 +802,69 @@ jobs:
           FONTCONFIG_PATH: /etc/fonts
           FONTCONFIG_FILE: /etc/fonts/fonts.conf
         run: node --experimental-strip-types scripts/verify-r265-transform-save-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  mech-combat-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102
+          fetch-depth: 15
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged AI, save, GameClient and hero powers
+        run: |
+          test "$(git rev-parse HEAD)" = "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102"
+          test "$(git rev-parse HEAD^{tree})" = "7f7970420d0f9a53a19d15c42dfaa11c239f6525"
+          test "$(git rev-parse HEAD^)" = "8a0744ddc3983715b0e812720c8825cee287d4f7"
+          git diff --exit-code HEAD^ HEAD -- lib/game/ai.ts lib/game/save.ts app/GameClient.tsx lib/game/hero-powers.ts
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json
+          expected=json.loads(r'''{"lib/game/engine.ts":"45b0329f1bc7d38028f56fd2e9b4afb042cb1ddf251f1d78fe46abf6f913e224","lib/game/content.ts":"723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0","lib/game/lobby-systems.ts":"237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f","scripts/ai-seed-ledger.ts":"983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333","tests/ai-strategy.test.ts":"5716806917fbba355ebb73d068ed357e72bee30fcba550512e96edf8cf9ddb02","tests/frostlamp-season.test.ts":"d697b910e517a16baf86f9fe00e4cc19670b5f27279814b383fcbabf3958d5ef","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901","package.json":"532129b2f34fbd5a957942a791acbb64f9fa93a82cca7e03d7c5de708bae883e","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"01396c6a3dfb874bfefbdb54f8376455621e433485598c5e45efb29b5a502b5d","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf"}''')
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native two Mech combat trinkets and strict save controls
+        run: |
+          node --experimental-strip-types --test tests/mech-combat-prices-v226.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Mech choices, actual combat triggers, and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v226-mech-combat-browser.mjs
       - name: Exact candidate tree remains unchanged
         run: git diff --exit-code
 
