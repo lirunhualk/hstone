@@ -1,0 +1,60 @@
+{
+  "method": "exact hosted CI 4 original gzip members, no recompression",
+  "run": 52932572074,
+  "ciCommit": "07e0d4d3409b503cdff7d2e415475a80cf9d1702",
+  "candidateCommit": "1657a432eda4a10b6361191d1127a3bc610aaae8",
+  "candidateTree": "fb74ec1a6d1ccfd0d2fe31ad372fb420eea05411",
+  "rawSha256": "9163ccd67dd4193e7308ac5b0306d2476b94a9c7c77daab9749cfbcdeebce5e2",
+  "gzipSha256": "222a30d1287c23d81087dfc4d31f58776e467d135fb7adcf9bbfa8e428012e2f",
+  "members": [
+    {
+      "shard": 0,
+      "job": 163878739628,
+      "offset": 0,
+      "bytes": 88873,
+      "gzipSha256": "f4fece1470bccdd02e3ec49e094044e2d2d2f9bd48d168a06980e08409d31ec7",
+      "rawBytes": 1265037,
+      "rawSha256": "0a948511f2e122934a665c179eb2ae3076b9e1e69363af64389be3c0fc38bb8a",
+      "rows": 49
+    },
+    {
+      "shard": 1,
+      "job": 163878739609,
+      "offset": 88873,
+      "bytes": 79941,
+      "gzipSha256": "9a8e10758d08fe28efd1ab0876bd8624d193e6f66ec25f6fb49c8ff7d9536f6c",
+      "rawBytes": 1165643,
+      "rawSha256": "6ce4acbdd7cdcbe8f4697cd244779093071e44e1559257e1b2ffd1f04e00fab1",
+      "rows": 49
+    },
+    {
+      "shard": 2,
+      "job": 163878739649,
+      "offset": 168814,
+      "bytes": 91048,
+      "gzipSha256": "7fb799dc8950afb19387bd6331343646a7c4a9b49216ca9b68a523b42a254a12",
+      "rawBytes": 1264292,
+      "rawSha256": "0dc02db54dd268a77360f14b88c98a196de4f8796d5d41bb1b7585904d461e1a",
+      "rows": 49
+    },
+    {
+      "shard": 3,
+      "job": 163878739224,
+      "offset": 259862,
+      "bytes": 91268,
+      "gzipSha256": "4bc9c95469450f410611db7bdf7706ce8ce91e9af7b3345bdb7bba13de9c8d83",
+      "rawBytes": 1318916,
+      "rawSha256": "faf071ba4325476bbed572b3220d4b3ef70ed622b24549f8f86e1e11d4b1725b",
+      "rows": 49
+    }
+  ],
+  "files": {
+    "docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-candidate.patch.txt": "49e6021b379228c3e5ce3be594c51b0e4666fe575a8ed6a2b0bf97e75eb8485b",
+    "docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-frozen-runner.ts.txt": "8827c50724b97fa7300cff6a5082e604bbf18dd26a1a3770a30b8e1a99a1bee3",
+    "docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-frozen-controls.ts.txt": "9bf0e0e113c67d7549b38477adada2f5dd6ef705b24c7c74e1a3a8c07f1bd9b9",
+    "docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-dev-report.json": "d14a5d81616bd03491ec6504c5cd2c471da675e0db1d82e8d28100b69097869b",
+    "docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-protocol.json": "c85021adc8c4f0e5d545028103845c098f0c3827046a27b91249a227a4f56333",
+    "docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-dev-seeds.json": "d40d9e19734779b38aa8db408d204fced1368e24a38538244a3dfaea730ff61e",
+    "docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-oos-seeds.json": "5944d96119a5829941a684e153235c8eea3de5e8ea4545ced8a367dc3a9fecf0"
+  }
+}

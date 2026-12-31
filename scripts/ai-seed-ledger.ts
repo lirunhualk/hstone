@@ -78,7 +78,8 @@ interface SealedAiSeedLedgerEntry {
     | "frostlamp-v136-102490001-grant-fate-unrun-sealed-v1"
     | "frostlamp-v185-103530001-othaar-order-unrun-sealed-v1"
     | "frostlamp-v217-104040001-pendant-visible-oos-unrun-sealed-v1"
-    | "frostlamp-v217-104060001-music-visible-oos-unrun-sealed-v1";
+    | "frostlamp-v217-104060001-music-visible-oos-unrun-sealed-v1"
+    | "frostlamp-v217-104080001-bob-visible-oos-unrun-sealed-v1";
   readonly disposition: "sealed";
   readonly startSeed: number;
   readonly endSeed: number;
@@ -3721,6 +3722,8 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
     Object.freeze({id:"frostlamp-v217-104040001-pendant-visible-oos-unrun-sealed-v1",disposition:"sealed",startSeed:104040001,endSeed:104042000}),
     Object.freeze({id:"frostlamp-v217-104050001-music-visible-dev",disposition:"consumed",startSeed:104050001,endSeed:104052000,retirementReason:"frozen-96-independent-seven-seat-development-768-games-rejected-no-promotion"}),
     Object.freeze({id:"frostlamp-v217-104060001-music-visible-oos-unrun-sealed-v1",disposition:"sealed",startSeed:104060001,endSeed:104062000}),
+    Object.freeze({id:"frostlamp-v217-104070001-bob-visible-dev",disposition:"consumed",startSeed:104070001,endSeed:104072000,retirementReason:"frozen-96-independent-seven-seat-development-768-games-rejected-no-promotion"}),
+    Object.freeze({id:"frostlamp-v217-104080001-bob-visible-oos-unrun-sealed-v1",disposition:"sealed",startSeed:104080001,endSeed:104082000}),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

@@ -1,4 +1,4 @@
-import {hasV217Rules,isRecruitEconomyTrinket,bobBleheadGold,S15_BOB_BLEHEAD_ID} from "./s15-rotation-v217.ts";
+import {hasV217Rules,isRecruitEconomyTrinket,bobBleheadGold} from "./s15-rotation-v217.ts";
 import {hasV216Rules,S15_JAR_O_GEMS_ID} from "./s15-rotation-v216.ts";
 import {hasV215Rules,isMagneticEconomyTrinket} from "./s15-rotation-v215.ts";
 import {hasV214Rules,isRefreshEconomyTrinket,cursedCrystalValue} from "./s15-rotation-v214.ts";
@@ -4885,37 +4885,6 @@ export function getTrinketAiScore(
   }
 }
 
-/** R253 fixed public print prior: not the hidden remaining inventory.
- * Bob's immediate usable gold and the opportunity cost of filtered low-tier prints. */
-export function aiVisibleBobEstimate(state:GameState,player:PlayerState,raw:TrinketDefinition){
- const definition=resolveVersionedTrinketPrice(state,raw),owned=ownedTripleMinions(player);
- if(!hasV217Rules(state.contentVersion)||state.round!==6||definition.tier!=="lesser"||
-    definition.cardId!==S15_BOB_BLEHEAD_ID||definition.cost!==0||player.tavernTier<3||
-    player.systemEventCounters.tierMatchOnly||state.deferredTriplePlayerIds.includes(player.id)||
-    owned.some(m=>getMinionDefinition(m.definitionId).tripleWildcardFor!==undefined||
-      tripleCopiesRequiredForDefinition(player,m.definitionId)!==3))return null;
- const all=minionDefinitionsForSeason(state.season,state.contentVersion).filter(d=>
-   definitionIsAvailableFromSharedPool(state,d)&&d.tier<=player.tavernTier);
- const high=all.filter(d=>d.tier>=3);
- if(!high.length||all.some(d=>d.tripleWildcardFor!==undefined||tripleCopiesRequiredForDefinition(player,d.id)!==3))return null;
- function prior(ds:typeof all){
-  let weight=0,tier=0,pair=0,triple=0;
-  for(const d of ds){
-   const w=POOL_COPIES_BY_TIER[d.tier];weight+=w;tier+=w*d.tier;
-   if(d.canTriple===false||d.tripleWildcardFor!==undefined)continue;
-   const count=owned.filter(m=>m.definitionId===d.id&&!m.golden).length;
-   pair+=w*Number(count===1);triple+=w*Number(count===2);
-  }
-  return {weight,e:tier/weight,pPair:pair/weight,pTriple:triple/weight};
- }
- const A=prior(all),H=prior(high);
- if(!A.weight||!H.weight)return null;
- const L=Math.min(1,player.board.filter(m=>m.tier<=2&&!m.golden).length/4),D=Math.min(1,high.length/12),
-  G=3*(1.25+0.25*Math.max(0,1-player.gold/3));
- const bonus=D*(G+2*(H.e-A.e)+2*(H.pPair-A.pPair)+4*(H.pTriple-A.pTriple)-2*L);
- return {allPrints:all.length,highPrints:high.length,A,H,L,D,G,bonus,remainingGold:player.gold,score:getTrinketAiScore(state,player,definition)+bonus};
-}
-
 /** Standard offer scoring accepts an explicit generation so the offline
  * comparison can evaluate the same visible options without nested overrides.
  * Both retained live/historical generations intentionally use the old score. */
@@ -4927,8 +4896,6 @@ function scoreStandardTrinketOffer(
     case "composition-v5":
     case "late-game-v6":
       return getTrinketAiScore(state,player,definition);
-    case "bob-visible-v7":
-      return aiVisibleBobEstimate(state,player,definition)?.score??getTrinketAiScore(state,player,definition);
   }
 }
 
@@ -4971,7 +4938,6 @@ type RecruitChoiceBranch={id:string;cardId:string;affordable:boolean;accepted:bo
 export type RecruitEconomyChoiceDiagnostic={
  seat:PlayerId;profile:string;round:number;tier:TrinketTier;source:string;healthWithArmor:number;activeTribes:readonly Tribe[];tierMatchOnly:boolean;
  before:RecruitChoiceSnapshot;pool:{low:number;high:number;battlecry:number};
- bobEstimate?:ReturnType<typeof aiVisibleBobEstimate>;
  options:{id:string;cardId:string;cost:number;affordable:boolean;score:number;matchingMinions:number;effect:TrinketDefinition["effect"]}[];
  chosenId:string|null;branches:RecruitChoiceBranch[];actualAccepted:boolean;actualAfter:RecruitChoiceSnapshot;liveUntouched:boolean;chosenParity:boolean;
 };
@@ -4993,8 +4959,6 @@ function prepareRecruitEconomyChoice(state:GameState,player:PlayerState,drawn:re
   if(d.battlecry||d.interactiveBattlecry||d.printedMechanics?.includes("BATTLECRY"))pool.battlecry+=count;
  }
  const options=drawn.map(d=>({id:d.id,cardId:d.cardId,cost:d.cost,affordable:d.cost<=player.gold,score:score(d),matchingMinions:player.board.filter(m=>d.associatedTribes.some(t=>minionHasTribe(m,t))).length,effect:d.effect}));
- const bob=drawn.find(d=>d.cardId===S15_BOB_BLEHEAD_ID);
- const bobEstimate=bob?aiVisibleBobEstimate(state,player,bob):null;
  const branches:RecruitChoiceBranch[]=[];let chosenJson:string|undefined;
  // Clone every interesting option and the actual competing choice, not just
  // successes. Unaffordable branches have an explicit nonexecution record.
@@ -5013,7 +4977,7 @@ function prepareRecruitEconomyChoice(state:GameState,player:PlayerState,drawn:re
  return (actualAccepted:boolean)=>{
   const chosenParity=JSON.stringify(state)===(choice?chosenJson:beforeJson);
   if(!chosenParity)throw Error("real baseline choice differs from exact isolated clone");
-  observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier,source,healthWithArmor,activeTribes,tierMatchOnly,before,pool,bobEstimate,options,chosenId:choice?.id??null,branches,actualAccepted,actualAfter:recruitChoiceSnapshot(state,player),liveUntouched,chosenParity});
+  observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier,source,healthWithArmor,activeTribes,tierMatchOnly,before,pool,options,chosenId:choice?.id??null,branches,actualAccepted,actualAfter:recruitChoiceSnapshot(state,player),liveUntouched,chosenParity});
  };
 }
 
@@ -48966,17 +48930,15 @@ export function advanceHeadlessGameWithTrinketOfferDiagnostics(
   state: GameState,
   observe: AiTrinketOfferObserver,
   recruitChoices?:(row:RecruitEconomyChoiceDiagnostic)=>void,
-  recruitReceipts?:(row:RecruitEconomyReceipt)=>void,
 ): GameState {
   assertHeadlessInvariant(state,"input");
   const next=cloneState(state);
   if(recruitChoices)recruitChoiceObservers.set(next,recruitChoices);
-  if(recruitReceipts)recruitEconomyObservers.set(next,recruitReceipts);
   try{
     if(next.phase==="combat")beginNextRecruit(next,observe);
     else advanceMutableHeadlessGame(next);
     assertHeadlessInvariant(next,"output");
-  }finally{if(recruitChoices)recruitChoiceObservers.delete(next);if(recruitReceipts)recruitEconomyObservers.delete(next);}
+  }finally{if(recruitChoices)recruitChoiceObservers.delete(next);}
   return next;
 }
 
@@ -49263,14 +49225,9 @@ export function advanceHeadlessGameWithPolicyComparison(
   candidateSeats: ReadonlySet<PlayerId>,
   baseline: AiPolicyGeneration,
   onCompared: (playerId: PlayerId, diverged: boolean, source?: "recruit" | "trinket") => void,
-  recruitChoices?:(row:RecruitEconomyChoiceDiagnostic)=>void,
-  recruitReceipts?:(row:RecruitEconomyReceipt)=>void,
 ): GameState {
   assertHeadlessInvariant(state, "input");
   const next = cloneState(state);
-  if(recruitChoices)recruitChoiceObservers.set(next,recruitChoices);
-  if(recruitReceipts)recruitEconomyObservers.set(next,recruitReceipts);
-  try {
   if (next.phase === "recruit") {
     endTurn(next, (current, player) => {
       const compare = current.round >= 4 && candidateSeats.has(player.id);
@@ -49304,7 +49261,6 @@ export function advanceHeadlessGameWithPolicyComparison(
   }
   assertHeadlessInvariant(next, "output");
   return next;
-  }finally{if(recruitChoices)recruitChoiceObservers.delete(next);if(recruitReceipts)recruitEconomyObservers.delete(next);}
 }
 
 /** Private-to-the-harness continuation, never part of a model observation. */
