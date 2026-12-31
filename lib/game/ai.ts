@@ -21,7 +21,7 @@ export const AI_POLICY_VERSION = "late-game-v6-slot-tier";
  * previous generation stays reachable only through scoped headless overrides
  * so mixed-lobby benchmarks can compare both under identical rules.
  */
-export type AiPolicyGeneration = "composition-v5" | "late-game-v6";
+export type AiPolicyGeneration = "composition-v5" | "late-game-v6" | "music-visible-v7";
 
 export const AI_LIVE_POLICY_GENERATION: AiPolicyGeneration = "late-game-v6";
 
@@ -324,7 +324,7 @@ export function withAiPolicyGenerationOverrides<T>(
     if (!/^player-[0-7]$/.test(playerId)) {
       throw new Error(`AI policy generation override has unknown seat ${playerId}`);
     }
-    if (generation !== "composition-v5" && generation !== "late-game-v6") {
+    if (generation !== "composition-v5" && generation !== "late-game-v6" && generation !== "music-visible-v7") {
       throw new Error(
         `${playerId} has unknown AI policy generation ${String(generation)}`,
       );
@@ -358,7 +358,7 @@ export function getAiPolicyGeneration(playerId: PlayerId): AiPolicyGeneration {
 
 /** True when the seat runs the late-game slot and curve logic. */
 export function usesLateGameAiPolicy(playerId: PlayerId): boolean {
-  return getAiPolicyGeneration(playerId) === "late-game-v6";
+  return getAiPolicyGeneration(playerId) !== "composition-v5";
 }
 
 /**
