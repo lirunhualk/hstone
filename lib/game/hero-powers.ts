@@ -661,7 +661,7 @@ export const HERO_POWER_DEFINITIONS = [
     id: "hero-power-smart-savings",
     cardId: "TB_BaconShop_HP_008",
     name: "理财之道",
-    description: "在你出售一个随从后，下回合获得1枚铸币。0在你出售一个随从后，下回合获得1枚铸币。（已储存0枚）",
+    description: "在你出售一个随从后，下回合获得1枚铸币。",
     effect: "goldAfterSellNextTurn",
     activation: "passive"
   },
@@ -2234,7 +2234,7 @@ export function getHeroPowerProgressText(
     case "oncePerGameGolden":
       return hasV183Rules(rosterVersion) ? (safeCounter(counters,HERO_POWER_COUNTER_KEYS.renoUsed)>0 ? "本局已使用" : "本局尚可使用1次") : null;
     case "goldAfterSellNextTurn":
-      return `下回合已储存${safeCounter(counters, HERO_POWER_COUNTER_KEYS.smartSavingsGold)}枚铸币`;
+      return `下轮储存${safeCounter(counters, HERO_POWER_COUNTER_KEYS.smartSavingsGold)}金`;
     case "upgradeDiscountAfterElementals":
       return `已使用${Math.min(2, safeCounter(counters, HERO_POWER_COUNTER_KEYS.chenvaalaElementals))}/3张元素牌`;
     case "tavernCoinAfterThreeMinions":
