@@ -1,0 +1,9 @@
+# R251 独立 UI 编译器门槛修复
+
+映像吊坠开发原封384/384局、9局10真实变更，正式策略未通过覆盖门槛，原始候选、清单、原消费与封存状态不改变。归档-only候选036c3b6d400a3d53424fb749a9769d09055a0f6e（tree bac42c23c9075647a031b92a6f73386d72504ec0）首次CI52914913045失败于原全量第7步lint，未修改GameClient却重现14条react-hooks/preserve-manual-memoization、8条已有警告。未盲重试。
+
+同标准runner有界父/候选对照CI52915383652：同一工作目录及依赖，Node24.22.3、eslint-plugin-react-hooks7.1.1，相同GameClient SHA b0ae4adcf0b638154b9b69e94e7050cdce2f2482f28fd32ed87a1f6b6b2eb090、package-lock SHA7e754554ee11c51fb9e9eba5401f820aaf5e9d25075d1aa0ba01d65516a50459，原test:trinkets、assets:check、lint，父0错误8警告 exit0、候选14错误8警告 exit1。没有关闭规则、修改依赖或配置、删除档案、跳过门槛。具体为什么相同组件在两次完整扫描给出不同scope诊断仍未知。
+
+源码与TypeScript实际AST核实 interactionLocked 为const boolean，九项原短路OR皆boolean，65个绑定引用、0赋值与自增。插件原实现StartMemoize在编译器的identifier.scope没有对应scope/prunedScope时报告依赖或被修改，并非证明JavaScript实际修改该const。唯一生产改动是用JS显式 !!(原完整表达式) 固定primitive形式。verify-interaction-lock-boolean.mjs 实际AST逐字核对九项原表达式、其它整个GameClient字节，九项512个组合及短路访问序列完全相等；原回调与依赖列表未改。第一次本地定向lint默认2GB崩溃OOM未产生规则诊断；按原CI既定4GB参数定向lint exit0。第一次AST整文件比较未纳入等号后原换行，改用完整同一声明范围后仍严格验证原内部与外部所有字节，512结果全通过。预先扩充真实三视口、两规则版本、六饰品模型的18完整浏览器流程：待选择时实际结束/刷新/场上源禁用与酒馆/手牌inert；真实确认后由DOM观察器逐个记录两阶段锁；动画结束真实解锁，原真实购/刷新/结束/继续/整存档及卡图全部断言保留。此变化不改变引擎、卡池、历史存档或正式 AI v6。
+
+本地完整原 npm check 实际25组3877/3877、0错误8已有lint警告、全TS及vinext build通过；原Pages build首次因临时复用外部node_modules符号链接被Turbopack拒绝，移除该本地自建链接、同lock正常npm ci后完整Pages和原始档案/AST均通过。实际本地Chromium 1368首4完整流程和第5旧v216 Music实际锁、两转场、解锁、支付、首次整存档均通过，后续原生刷新、战斗、继续、真实奖励/保存规范化核对后第二次reload等待页面data-loaded=true超时30秒。5个真实锁与9个完整存档reload有证据；未完成余宽屏，失败时服务与页面控制台未持久记录，不推断环境根因或产品异常。独立既有CI必须验证完整18新旧三宽流程，原门槛不变。

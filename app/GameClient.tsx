@@ -5585,7 +5585,7 @@ export default function GameClient() {
   const isBuddingBotanistChoice = botanistAmounts !== null;
   const isAdaptableBeetleChoice =
     minionChoiceInteraction?.definitionId === "BG27_084";
-  const interactionLocked =
+  const interactionLocked = !!(
     game.pendingInteraction !== null ||
     queuedRecruitBloodGemPulse?.kind === "bloodGemPulse" ||
     recruitEntryPresentation !== null ||
@@ -5594,7 +5594,7 @@ export default function GameClient() {
     trinketChoicePresentationBlocksInteraction ||
     spellCastPresentation !== null ||
     discoverChoicePresentation !== null ||
-    recruitPresentationBlocksInteraction;
+    recruitPresentationBlocksInteraction);
   const humanHeroPowerQuote =
     humanHeroPowerActive &&
     !humanHeroPowerUsedThisTurn &&
