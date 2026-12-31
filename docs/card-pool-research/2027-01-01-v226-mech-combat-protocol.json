@@ -1,0 +1,27 @@
+{
+  "baseCommit": "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db",
+  "baseTree": "521e689dfaa62ad94410414157dfa7b8d6a7f219",
+  "seedEnvelope": [
+    104180001,
+    104182000
+  ],
+  "manifestSha256": "331a1e3eed090bb3f4931b6a2b093c067536bd8ec23e94ecb0b06eb65b597dc4",
+  "evidenceSha256": "ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f",
+  "sources": {
+    "lib/game/s15-rotation-v225.ts": "f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44",
+    "lib/game/s15-rotation-v226.ts": "c39425b776f78f89e46ae3b3b3508f871d500d3af1d3fff869e23c8a0c1d4901",
+    "lib/game/content.ts": "723e8d58a0edff26acef86364d7a6d26173c03684719bd65c31ed909a9b7f7f0",
+    "lib/game/engine.ts": "68e8d0d19f6faaa3f1da54652080ad8f8004845efe8c07acdb854add1a84842c",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "237fdffca62d6f4ee96f069cd0daeb237536df598bc29540dbb604032192522f",
+    "scripts/smoke-s15-v226-mech-combat.ts": "51aa809c60e18a8dc8aa221d70e96b3977cd9613dee5a2f2d0e7876bb7812f0f",
+    "tests/mech-combat-prices-v226.test.ts": "4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "ab4019e17b62ca333cbd995ca36832fbc578926370f0f33afb6fc1a0f93e0302"
+  },
+  "gates": [
+    "Frozen unconditional independent 20 new +4 exact old parent; per-phase parity/save; no replay or AI promotion",
+    "Actual Automaton armed/first slot, only one, post-opening settlement, native zero-copy; Fridge local per death modulo3, ghost noOwner, handFull/noCandidate/actual tier-capped magnetic zero claim distinctly. Native sources and fees.",
+    "All six controls pass including full/no slot, enemy deaths, real duplicate and ghost no writeback. Fixed known Mech initial seed replaces first fixture range without Mech; browser controlled real Mech board replaces neutral non-qualified pending selection. No production change for fixture corrections."
+  ]
+}

@@ -1,3 +1,4 @@
+import {hasV226Rules,isMechCombatPriceTrinket,S15_FRIDGE_MAGNET_ID} from "./s15-rotation-v226.ts";
 import {hasV225Rules,isBoarStickerPriceTrinket} from "./s15-rotation-v225.ts";
 import {hasV224Rules,isLorewalkerPriceTrinket} from "./s15-rotation-v224.ts";
 import {hasV223Rules,isHealthPurchasePriceTrinket} from "./s15-rotation-v223.ts";
@@ -748,6 +749,7 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isMechCombatPriceTrinket(cardId))mechCombatObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isBoarStickerPriceTrinket(cardId))boarStickerObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isLorewalkerPriceTrinket(cardId))lorewalkerObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isHealthPurchasePriceTrinket(cardId))healthPurchaseObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
@@ -771,6 +773,13 @@ export type GroundbreakerReceipt=
  |{kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
  |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;handBefore:number;draw:RecruitDraw|null}
  |{kind:"growth";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;golden:boolean;spellCount:number;threshold:number;attack:number;health:number;sourceBefore:{attack:number;health:number};sourceAfter:{attack:number;health:number};left:null|{id:string;before:{attack:number;health:number};after:{attack:number;health:number}};hasPortrait:boolean;sourceIndex:number};
+export type MechCombatReceipt=
+ |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |Extract<DeathRewardReceipt,{kind:"reward"}>
+ |{kind:"armed";seat:PlayerId;round:number;id:string;cardId:string;ghost:boolean;boardSize:number}
+ |{kind:"summon";seat:PlayerId;round:number;id:string;cardId:string;ghost:boolean;boardBefore:number;armedAfter:number;openingResolved:boolean;minion:{id:string;definitionId:string;poolCopies:number}|null}
+ |{kind:"avenge";seat:PlayerId;round:number;id:string;cardId:string;ghost:boolean;deathId:string;before:number;after:number;triggered:boolean};
+const mechCombatObservers=new WeakMap<GameState,(r:MechCombatReceipt)=>void>();
 export type BoarStickerReceipt=
  |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
  |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;cardId:string;requested:number;added:number;handBefore:number;handAfter:number;gemIds:string[];attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number}
@@ -1044,7 +1053,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV225Rules(state.contentVersion)&&isBoarStickerPriceTrinket(definition.cardId))||(hasV224Rules(state.contentVersion)&&isLorewalkerPriceTrinket(definition.cardId))||(hasV223Rules(state.contentVersion)&&isHealthPurchasePriceTrinket(definition.cardId))||(hasV222Rules(state.contentVersion)&&isGeneratedResourcePriceTrinket(definition.cardId))||(hasV221Rules(state.contentVersion)&&isOpeningShieldPriceTrinket(definition.cardId))||(hasV220Rules(state.contentVersion)&&isUndeadAuraPriceTrinket(definition.cardId))||(hasV219Rules(state.contentVersion)&&definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)||(hasV217Rules(state.contentVersion)&&isRecruitEconomyTrinket(definition.cardId))||(hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV226Rules(state.contentVersion)&&isMechCombatPriceTrinket(definition.cardId))||(hasV225Rules(state.contentVersion)&&isBoarStickerPriceTrinket(definition.cardId))||(hasV224Rules(state.contentVersion)&&isLorewalkerPriceTrinket(definition.cardId))||(hasV223Rules(state.contentVersion)&&isHealthPurchasePriceTrinket(definition.cardId))||(hasV222Rules(state.contentVersion)&&isGeneratedResourcePriceTrinket(definition.cardId))||(hasV221Rules(state.contentVersion)&&isOpeningShieldPriceTrinket(definition.cardId))||(hasV220Rules(state.contentVersion)&&isUndeadAuraPriceTrinket(definition.cardId))||(hasV219Rules(state.contentVersion)&&definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)||(hasV217Rules(state.contentVersion)&&isRecruitEconomyTrinket(definition.cardId))||(hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -5140,6 +5149,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const mechCombatObserver=mechCombatObservers.get(state);
+    if(mechCombatObserver)for(const d of drawn.filter(d=>isMechCombatPriceTrinket(d.cardId)))mechCombatObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const boarObserver=boarStickerObservers.get(state);
     if(boarObserver)for(const d of drawn.filter(d=>isBoarStickerPriceTrinket(d.cardId)))boarObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const lorewalkerObserver=lorewalkerObservers.get(state);
@@ -33498,6 +33509,7 @@ function applyStartOfCombatTrinkets(
       targetPlayerId: ownerId,
       message: `${automatonPortrait.name}已准备在出现空位时召唤星元自动机。`,
     });
+    mechCombatObservers.get(context.state)?.({kind:"armed",seat:ownerId,round:context.state.round,id:automatonPortrait.id,cardId:automatonPortrait.cardId,ghost:context.ghostOwnerId===ownerId,boardSize:context.boards[ownerId].length});
     summonAutomatonPortraitWhenSpace(context, ownerId);
   }
 
@@ -34049,7 +34061,8 @@ function summonAutomatonPortraitWhenSpace(
     targetPlayerId: ownerId,
     message: `${portrait.name}发现空位并召唤星元自动机。`,
   });
-  insertCombatMinion(
+  const observe=mechCombatObservers.get(context.state),boardBefore=context.boards[ownerId].length;
+  const inserted=insertCombatMinion(
     context,
     ownerId,
     automaton,
@@ -34057,6 +34070,7 @@ function summonAutomatonPortraitWhenSpace(
     automaton,
     `${portrait.name}召唤了${automaton.name}。`,
   );
+  observe?.({kind:"summon",seat:ownerId,round:context.state.round,id:portrait.id,cardId:portrait.cardId,ghost:context.ghostOwnerId===ownerId,boardBefore,armedAfter:trinketCombatCounter(context,ownerId,portrait,"armed"),openingResolved:context.openingEffectsResolved,minion:inserted?{id:inserted.instanceId,definitionId:inserted.definitionId,poolCopies:inserted.poolCopies}:null});
 }
 
 function triggerCombatAttackTrinkets(
@@ -41663,6 +41677,11 @@ function advanceTrinketDeathThreshold(
   return true;
 }
 
+function advanceFridgeMagnet(context:CombatContext,death:DeadMinion,trinket:TrinketDefinition):boolean{
+ const seat=death.ownerId,before=trinketCombatCounter(context,seat,trinket,"avenge");
+ const triggered=advanceTrinketDeathThreshold(context,seat,trinket,"avenge",3,"avenge");
+ mechCombatObservers.get(context.state)?.({kind:"avenge",seat,round:context.state.round,id:trinket.id,cardId:trinket.cardId,ghost:context.ghostOwnerId===seat,deathId:death.minion.instanceId,before,after:trinketCombatCounter(context,seat,trinket,"avenge"),triggered});return triggered;
+}
 function advanceDeathRewardTrinket(context:CombatContext,death:DeadMinion,trinket:TrinketDefinition):boolean{
  const ownerId=death.ownerId,threshold=deathRewardTrinketRules(trinket.cardId,context.state.contentVersion).threshold;
  const owner=hasV210Rules(context.state.contentVersion)?persistentCombatOwner(context,ownerId):undefined;
@@ -41683,7 +41702,7 @@ function gainRandomGeneratedMinionFromTrinket(
   rewardDescription: string,
 ): void {
   const owner = persistentCombatOwner(context, ownerId);
-  const observe=isDeathRewardTrinket(trinket.cardId)?deathRewardObservers.get(context.state):undefined;
+  const observe=isDeathRewardTrinket(trinket.cardId)?deathRewardObservers.get(context.state):trinket.cardId===S15_FRIDGE_MAGNET_ID?mechCombatObservers.get(context.state):undefined;
   const handBefore=owner?.hand.length??0;
   const emit=(result:Extract<DeathRewardReceipt,{kind:"reward"}>["result"],minion:Extract<DeathRewardReceipt,{kind:"reward"}>["minion"]=null)=>observe?.({kind:"reward",seat:ownerId,round:context.state.round,id:trinket.id,cardId:trinket.cardId,ghost:context.ghostOwnerId===ownerId,result,handBefore,handAfter:owner?.hand.length??0,ownerTier:owner?.tavernTier??null,activeTribes:[...context.state.activeTribes],minion});
   if (!owner) {
@@ -42214,14 +42233,7 @@ function advanceCombatDeathTrinkets(
   )) {
     if (
       fridgeMagnet &&
-      advanceTrinketDeathThreshold(
-        context,
-        ownerId,
-        fridgeMagnet,
-        "avenge",
-        3,
-        "avenge",
-      )
+      advanceFridgeMagnet(context,death,fridgeMagnet)
     ) {
       gainRandomGeneratedMinionFromTrinket(
         context,
@@ -47146,6 +47158,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Detached current Mech combat Trinket source and actual threshold/reward/summon receipts. */
+export function advanceHeadlessGameWithMechCombatDiagnostics(state:GameState,observe:(r:MechCombatReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:MechCombatReceipt[]=[];mechCombatObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{mechCombatObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Detached actual Great Boar grants and whole hand-gem pulse receipts. */
 export function advanceHeadlessGameWithBoarStickerDiagnostics(state:GameState,observe:(r:BoarStickerReceipt)=>void):GameState{

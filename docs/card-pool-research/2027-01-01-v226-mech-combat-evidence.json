@@ -1,0 +1,111 @@
+{
+  "scope": "Two current Mech combat active trinkets Automaton Portrait 1→0 and 260747 text once space each combat matching existing native armed/first free slot, Fridge Magnet 4→0 unchanged Avenge (3) random Magnetic. Specific price patch not located. Native tier/pool/ghost boundaries unchanged.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_303",
+          "dbfId": 111403,
+          "name": "Automaton Portrait",
+          "cost": 1,
+          "text": "<b>Start of Combat:</b> When you have space, summon an Ancestral Automaton.",
+          "mechanics": [
+            "START_OF_COMBAT",
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_545",
+          "dbfId": 112397,
+          "name": "Fridge Magnet",
+          "cost": 4,
+          "text": "[x]<b>Avenge (3):</b> Get a random\n<b>Magnetic</b> minion.",
+          "mechanics": [
+            "AVENGE"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_303",
+          "dbfId": 111403,
+          "name": "自动机肖像",
+          "cost": 1,
+          "text": "<b>战斗开始时：</b>当你有空位时，召唤一个星元自动机。",
+          "mechanics": [
+            "START_OF_COMBAT",
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_545",
+          "dbfId": 112397,
+          "name": "冰箱磁贴",
+          "cost": 4,
+          "text": "<b>复仇（3）：</b>随机获取一张<b>磁力</b>随从牌。",
+          "mechanics": [
+            "AVENGE"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_303",
+          "dbfId": 111403,
+          "name": "Automaton Portrait",
+          "cost": 0,
+          "text": "[x]Once you have space each\ncombat, summon an\nAncestral Automaton.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_545",
+          "dbfId": 112397,
+          "name": "Fridge Magnet",
+          "cost": 0,
+          "text": "[x]<b>Avenge (3):</b> Get a random\n<b>Magnetic</b> minion.",
+          "mechanics": [
+            "AVENGE"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_303",
+          "dbfId": 111403,
+          "name": "自动机肖像",
+          "cost": 0,
+          "text": "每场战斗中，一旦你有空位，召唤一个星元自动机。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_545",
+          "dbfId": 112397,
+          "name": "冰箱磁贴",
+          "cost": 0,
+          "text": "<b>复仇（3）：</b>随机获取一张<b>磁力</b>随从牌。",
+          "mechanics": [
+            "AVENGE"
+          ]
+        }
+      ]
+    }
+  ]
+}
