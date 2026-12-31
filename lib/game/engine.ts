@@ -19609,6 +19609,16 @@ function transformWarbandIntoRandomTierFourMinions(
   }
 }
 
+/** In-place replacement copies the new print, not the old body's temporary
+ * keyword provenance. The replacement omits these optional fields, so an
+ * Object.assign alone would leave stale markers (or stale Resilient) behind. */
+function clearReplacedTemporaryKeywords(target: BoardMinionInstance): void {
+  delete target.temporaryReborn;
+  delete target.temporaryWindfury;
+  if (target.temporaryResilient) delete target.resilient;
+  delete target.temporaryResilient;
+}
+
 function transformFriendlyMinionFromDiscover(
   state: GameState,
   player: PlayerState,
@@ -19636,6 +19646,7 @@ function transformFriendlyMinionFromDiscover(
           player.heroDamageTakenThisGame ?? 0,
         );
   refreshDynamicMinionDescription(selected, player);
+  clearReplacedTemporaryKeywords(target);
   Object.assign(target, selected);
   resolveTriples(state, player);
   return target;
@@ -19696,6 +19707,7 @@ function transformMinionKeepingStats(
   returnMinionToPool(state, target);
   delete target.poolCopiesOnPurchase;
   delete target.poolCopiesByDefinitionId;
+  clearReplacedTemporaryKeywords(target);
   Object.assign(target, replacement, preserved);
   reconcileWhereverMinion(
     target,
