@@ -1,0 +1,108 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 706,
+    "saveChecks": 706,
+    "parityChecks": 706,
+    "nagaLobbies": 15,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_422",
+        "offers": 6,
+        "affordable": 6,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 0,
+        "sources": [
+          "free"
+        ],
+        "pulses": 47,
+        "baseAttack": 188,
+        "baseHealth": 188,
+        "actualAttack": 188,
+        "actualHealth": 188,
+        "board": 47,
+        "shop": 0,
+        "other": 0,
+        "profiles": [
+          "triple"
+        ]
+      },
+      {
+        "cardId": "BG30_MagicItem_422t",
+        "offers": 3,
+        "affordable": 3,
+        "chosen": 2,
+        "acquisitions": 2,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free"
+        ],
+        "pulses": 49,
+        "baseAttack": 490,
+        "baseHealth": 490,
+        "actualAttack": 490,
+        "actualHealth": 490,
+        "board": 48,
+        "shop": 0,
+        "other": 1,
+        "profiles": [
+          "balanced",
+          "tempo"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 154,
+    "saveChecks": 154,
+    "parityChecks": 154,
+    "nagaLobbies": 3,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_422",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 0,
+        "sources": [
+          "free"
+        ],
+        "pulses": 110,
+        "baseAttack": 440,
+        "baseHealth": 440,
+        "actualAttack": 440,
+        "actualHealth": 440,
+        "board": 108,
+        "shop": 1,
+        "other": 1,
+        "profiles": [
+          "balanced"
+        ]
+      },
+      {
+        "cardId": "BG30_MagicItem_422t",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "pulses": 0,
+        "baseAttack": 0,
+        "baseHealth": 0,
+        "actualAttack": 0,
+        "actualHealth": 0,
+        "board": 0,
+        "shop": 0,
+        "other": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "bf5db01cc8b2ec413bafb6c984c06d607fce1daa3a91223c5aa613cfdca577ac",
+  "formalAiPromotion": false
+}
