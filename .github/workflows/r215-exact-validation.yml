@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: acf11f22f16fa7ad3cf4b161ccec9644e56132d9
+          ref: 3dd118dbf63e994d5700cd711c4a5e45d6fafa90
           fetch-depth: 9
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -21,15 +21,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, no changes to native engine, AI, save or content
         run: |
-          test "$(git rev-parse HEAD)" = "acf11f22f16fa7ad3cf4b161ccec9644e56132d9"
-          test "$(git rev-parse HEAD^{tree})" = "989fb0303dd3e1e7958e90558343ce2e3793de3e"
+          test "$(git rev-parse HEAD)" = "3dd118dbf63e994d5700cd711c4a5e45d6fafa90"
+          test "$(git rev-parse HEAD^{tree})" = "614fedb093337b9857814ecfd0dd00e4398951ce"
           test "$(git rev-parse HEAD^)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
           git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"4396f1b5f63db6422a5b6e6569212623aa9a1847f4ae25f6309c8e18c18d854d","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa"}''')
+          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"4396f1b5f63db6422a5b6e6569212623aa9a1847f4ae25f6309c8e18c18d854d","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa","scripts/verify-loh-progress-browser.mjs":"f93f2b7c442c9579e2cc3895c59148c04074d40b4ecfaf81499a817cacfc79bc"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -113,7 +113,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: acf11f22f16fa7ad3cf4b161ccec9644e56132d9
+          ref: 3dd118dbf63e994d5700cd711c4a5e45d6fafa90
           fetch-depth: 9
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -121,15 +121,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, no changes to native engine, AI, save or content
         run: |
-          test "$(git rev-parse HEAD)" = "acf11f22f16fa7ad3cf4b161ccec9644e56132d9"
-          test "$(git rev-parse HEAD^{tree})" = "989fb0303dd3e1e7958e90558343ce2e3793de3e"
+          test "$(git rev-parse HEAD)" = "3dd118dbf63e994d5700cd711c4a5e45d6fafa90"
+          test "$(git rev-parse HEAD^{tree})" = "614fedb093337b9857814ecfd0dd00e4398951ce"
           test "$(git rev-parse HEAD^)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
           git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"4396f1b5f63db6422a5b6e6569212623aa9a1847f4ae25f6309c8e18c18d854d","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa"}''')
+          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"4396f1b5f63db6422a5b6e6569212623aa9a1847f4ae25f6309c8e18c18d854d","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa","scripts/verify-loh-progress-browser.mjs":"f93f2b7c442c9579e2cc3895c59148c04074d40b4ecfaf81499a817cacfc79bc"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -176,7 +176,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: acf11f22f16fa7ad3cf4b161ccec9644e56132d9
+          ref: 3dd118dbf63e994d5700cd711c4a5e45d6fafa90
           fetch-depth: 9
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -184,15 +184,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, no changes to native engine, AI, save or content
         run: |
-          test "$(git rev-parse HEAD)" = "acf11f22f16fa7ad3cf4b161ccec9644e56132d9"
-          test "$(git rev-parse HEAD^{tree})" = "989fb0303dd3e1e7958e90558343ce2e3793de3e"
+          test "$(git rev-parse HEAD)" = "3dd118dbf63e994d5700cd711c4a5e45d6fafa90"
+          test "$(git rev-parse HEAD^{tree})" = "614fedb093337b9857814ecfd0dd00e4398951ce"
           test "$(git rev-parse HEAD^)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
           git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"4396f1b5f63db6422a5b6e6569212623aa9a1847f4ae25f6309c8e18c18d854d","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa"}''')
+          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"4396f1b5f63db6422a5b6e6569212623aa9a1847f4ae25f6309c8e18c18d854d","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa","scripts/verify-loh-progress-browser.mjs":"f93f2b7c442c9579e2cc3895c59148c04074d40b4ecfaf81499a817cacfc79bc"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -239,7 +239,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: acf11f22f16fa7ad3cf4b161ccec9644e56132d9
+          ref: 3dd118dbf63e994d5700cd711c4a5e45d6fafa90
           fetch-depth: 9
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -247,15 +247,15 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, no changes to native engine, AI, save or content
         run: |
-          test "$(git rev-parse HEAD)" = "acf11f22f16fa7ad3cf4b161ccec9644e56132d9"
-          test "$(git rev-parse HEAD^{tree})" = "989fb0303dd3e1e7958e90558343ce2e3793de3e"
+          test "$(git rev-parse HEAD)" = "3dd118dbf63e994d5700cd711c4a5e45d6fafa90"
+          test "$(git rev-parse HEAD^{tree})" = "614fedb093337b9857814ecfd0dd00e4398951ce"
           test "$(git rev-parse HEAD^)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
           git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"4396f1b5f63db6422a5b6e6569212623aa9a1847f4ae25f6309c8e18c18d854d","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa"}''')
+          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"4396f1b5f63db6422a5b6e6569212623aa9a1847f4ae25f6309c8e18c18d854d","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa","scripts/verify-loh-progress-browser.mjs":"f93f2b7c442c9579e2cc3895c59148c04074d40b4ecfaf81499a817cacfc79bc"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
