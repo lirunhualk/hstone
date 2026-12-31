@@ -3712,6 +3712,7 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
     Object.freeze({id:"frostlamp-v213-103970001-spell-economy-native",disposition:"consumed",startSeed:103970001,endSeed:103972000,retirementReason:"frozen-independent-public-CI-20-new-4-legacy-spell-economy-native"}),
     Object.freeze({id:"frostlamp-v214-103980001-refresh-economy-native",disposition:"consumed",startSeed:103980001,endSeed:103982000,retirementReason:"frozen-independent-public-CI-20-new-4-legacy-refresh-economy-native"}),
     Object.freeze({id:"frostlamp-v215-103990001-magnetic-economy-native",disposition:"consumed",startSeed:103990001,endSeed:103992000,retirementReason:"frozen-independent-public-CI-20-new-4-legacy-magnetic-economy-native"}),
+    Object.freeze({id:"frostlamp-v216-104000001-jar-native",disposition:"consumed",startSeed:104000001,endSeed:104002000,retirementReason:"frozen-independent-public-CI-20-new-4-legacy-jar-native"}),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
