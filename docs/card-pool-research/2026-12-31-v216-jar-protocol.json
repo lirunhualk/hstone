@@ -1,0 +1,23 @@
+{
+  "scope": "Frozen 20 new +4 old initial Quilboar, exact native acquisition, per-copy real attack qualification, gem pulse and strike settlement, old parent and observer/save parity; no promotion.",
+  "manifestSha256": "2630339bf1f31bea369504c36b77debfe43b7742e195198302626e2c58304d90",
+  "baselineCommit": "7e2e4b5761c76adbd8b3d879de2c2b33f0561038",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "9924f73527ae8febd4ff1433223b3cb65d3b98b6edc39018e3ab4515931d268b",
+    "lib/game/engine.ts": "a0090eec03eb33658db847dce7b861be6c350086b597d5aadf3ac08cbb6886c3",
+    "lib/game/lobby-systems.ts": "d02ae9a64a25e98a34cd03fa8fe5993d3b7eeab54d68f862a02f62d1eb8af7cf",
+    "lib/game/s15-rotation-v215.ts": "907e923ff799f2dfb5d1928df6a84d032a41e4079a311f6cdc2a9124a1742e40",
+    "lib/game/s15-rotation-v216.ts": "27c0c8f57958129d231609839a045e9968a883a1ff87226fd8e3e0eb49197505",
+    "tests/trinket-combat-effects.test.ts": "b366fef0445a8ed5a6ad966469372003458e7892bb3164c1317adfcf8e7954af",
+    "scripts/smoke-s15-v216-jar.ts": "d505cc96e87914e101398e5cf6a9a60607a8f69e38630c5eb03756dd6416e46c"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "c6509e907832a2b4e0905d788585c971b20d16c17c256d1155f47d90a48d030b",
+    "lib/game/engine.ts": "a95c64087c22c08d482c2bea940df8534d695e5987bb7c450c9e42388cc0a7e1",
+    "lib/game/lobby-systems.ts": "0908b6462c76672c6a58316804cb9b629c406e89d38da2da6c1c7a8e46317bd1",
+    "lib/game/s15-rotation-v215.ts": "ba41716057a2ac29d704b3ffdd853068865c59e1162f1e4efacf3b0549607020",
+    "tests/trinket-combat-effects.test.ts": "49be2232bd6266fd42f2ff3226893f2c8d01b3b0efafe8c434550ec349717aa0",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "1d90105a79cd2fca918cf12b335dc184380dac87af40190a58fbc779c020fc7f"
+  }
+}

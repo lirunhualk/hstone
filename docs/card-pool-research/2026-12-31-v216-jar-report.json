@@ -1,0 +1,100 @@
+{
+  "spec": {
+    "blockStart": 104000001,
+    "blockSize": 2000,
+    "salt": "r248-v216-jar-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "2630339bf1f31bea369504c36b77debfe43b7742e195198302626e2c58304d90",
+  "rawSha256": "224f735725f15e51184b7ffe774f0d4a31f235cacc6c0ce0b549e0b473293938",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 734,
+      "saves": 734,
+      "offers": 5,
+      "affordable": 5,
+      "chosen": 2,
+      "paid": 2,
+      "free": 0,
+      "actualPaid": 6,
+      "attacks": 60,
+      "qualifying": 31,
+      "triggered": 31,
+      "nonQuilAttacks": 29,
+      "singleQuilAttacks": 26,
+      "dualQuilAttacks": 2,
+      "allAttacks": 3,
+      "ghostAttacks": 0,
+      "pulses": 88,
+      "gemAttack": 88,
+      "gemHealth": 473,
+      "actualBuffHealth": 473,
+      "retainedPulses": 0,
+      "retainedAttack": 0,
+      "retainedHealth": 0,
+      "goldenTargets": 5,
+      "dualTargets": 10,
+      "allTargets": 3,
+      "strikes": 60,
+      "settledDamage": 1916,
+      "shieldBroken": 7,
+      "cancelled": 0,
+      "acquisitionProfiles": {
+        "balanced": 1,
+        "magnetic": 1
+      },
+      "acquisitionSources": {
+        "paid": 2
+      },
+      "effectProfiles": {
+        "balanced": 13,
+        "magnetic": 18
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 140,
+      "saves": 140,
+      "offers": 1,
+      "affordable": 1,
+      "chosen": 1,
+      "paid": 1,
+      "free": 0,
+      "actualPaid": 0,
+      "attacks": 43,
+      "qualifying": 27,
+      "triggered": 20,
+      "nonQuilAttacks": 16,
+      "singleQuilAttacks": 27,
+      "dualQuilAttacks": 0,
+      "allAttacks": 0,
+      "ghostAttacks": 0,
+      "pulses": 63,
+      "gemAttack": 63,
+      "gemHealth": 63,
+      "actualBuffHealth": 63,
+      "retainedPulses": 0,
+      "retainedAttack": 0,
+      "retainedHealth": 0,
+      "goldenTargets": 28,
+      "dualTargets": 0,
+      "allTargets": 0,
+      "strikes": 43,
+      "settledDamage": 2864,
+      "shieldBroken": 3,
+      "cancelled": 0,
+      "acquisitionProfiles": {
+        "magnetic": 1
+      },
+      "acquisitionSources": {
+        "paid": 1
+      },
+      "effectProfiles": {
+        "magnetic": 20
+      }
+    },
+    "parity": 874,
+    "promotion": false
+  }
+}

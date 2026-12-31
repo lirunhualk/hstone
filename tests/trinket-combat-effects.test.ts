@@ -1870,3 +1870,91 @@ test("v210 ghost combat never writes dead owner progress or generates reward",()
  const rows:DeathRewardReceipt[]=[],n=advanceHeadlessGameWithDeathRewardDiagnostics(s,r=>rows.push(r));assert.deepEqual(n,advanceHeadlessGame(s));assert.equal(n.phase,"combat");
  const death=rows.filter(r=>r.kind==="death"&&r.seat===ghost.id);assert.ok(death.length>=5);assert.ok(death.every(r=>r.kind==="death"&&r.ghost&&!r.persistent));const reward=rows.filter(r=>r.kind==="reward"&&r.seat===ghost.id);assert.ok(reward.length>0&&reward.every(r=>r.kind==="reward"&&r.ghost&&r.result==="noOwner"&&r.minion===null));assert.deepEqual(n.players[3].trinketCounters,before.trinketCounters);assert.deepEqual(n.players[3].hand,before.hand);
 });
+
+import {S15_V216_ROSTER_VERSION as JAR_NEW,S15_JAR_O_GEMS_ID,jarOGemsPrice} from "../lib/game/s15-rotation-v216.ts";
+import {S15_V215_ROSTER_VERSION as JAR_OLD} from "../lib/game/s15-rotation-v215.ts";
+import {advanceHeadlessGameWithJarDiagnostics,type JarReceipt} from "../lib/game/engine.ts";
+function jarGame(v:typeof JAR_NEW|typeof JAR_OLD):GameState{
+ const s=createGame(406,1000,DEATH_SEASON,v);
+ preparePlayers(s);s.round=9;s.pendingInteraction=null;s.systemEventId=null;
+ for(const p of s.players){p.heroPowerId=null;p.heroPowerCounters={};p.isHuman=p.id===s.humanPlayerId;}
+ return s;
+}
+function jarBuy(s:GameState,seat:number,gold:number):GameState{
+ const p=s.players[seat],d=trinketsForTier("greater").find(x=>x.cardId===S15_JAR_O_GEMS_ID)!;
+ s.humanPlayerId=p.id;p.gold=gold;
+ s.pendingInteraction={kind:"trinketChoice",interactionId:"r248-jar-"+seat,playerId:p.id,sourceInstanceId:"r248-jar",trinketTier:"greater",optionIds:[d.id]};
+ return gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:s.pendingInteraction.interactionId,optionInstanceId:d.id});
+}
+function jarBoard():BoardMinionInstance[]{
+ return [
+  minion("murloc-tidehunter","r248-non-quil",{tribe:"neutral",tribes:[],attack:1,health:100,windfury:true}),
+  minion("murloc-tidehunter","r248-quil",{tribe:"quilboar",tribes:["quilboar"],attack:1,health:100,windfury:true}),
+  minion("murloc-tidehunter","r248-dual",{tribe:"quilboar",tribes:["quilboar","dragon"],attack:1,health:100,golden:true}),
+  minion("murloc-tidehunter","r248-all",{tribe:"all",tribes:["all"],attack:1,health:100}),
+  passiveWall("r248-neutral-target",{attack:0,health:100,taunt:false}),
+ ];
+}
+function jarFight(v:typeof JAR_NEW|typeof JAR_OLD,copy=false){
+ let s=jarGame(v);
+ if(copy){s=acquireTrinket(s,"BG30_MagicItem_888");s.players[0].goldSpentThisTurn=0;}
+ s=jarBuy(s,0,jarOGemsPrice(v));const p=s.players[0];p.bloodGemAttack=2;p.bloodGemHealth=3;p.board=jarBoard();
+ s.players[1].board=[passiveWall("r248-enemy",{attack:1,health:240,tribe:"quilboar",tribes:["quilboar"]})];
+ return {s,p,ids:p.trinketIds.filter(id=>getTrinketDefinition(id,v).cardId===S15_JAR_O_GEMS_ID)};
+}
+test("v216 real paid Jar, price/description, insufficient gold, legacy and seven native legal seats",()=>{
+ for(const v of [JAR_NEW,JAR_OLD] as const){
+  const fee=jarOGemsPrice(v),s=jarGame(v),d=trinketsForTier("greater").find(x=>x.cardId===S15_JAR_O_GEMS_ID)!;
+  assert.equal(getTrinketDefinition(d.id,v).cost,fee);
+  assert.ok(getTrinketDefinition(d.id,v).description.includes(v===JAR_NEW?"一个友方野猪人":"2个友方随从"));
+  if(fee){const rejected=jarBuy(structuredClone(s),0,fee-1);assert.equal(rejected.players[0].trinketIds.length,0);}
+  const n=jarBuy(s,0,fee);assert.equal(n.players[0].gold,0);assert.equal(n.players[0].goldSpentThisTurn,fee);assert.ok(n.players[0].trinketIds.includes(d.id));assert.ok(normalizePersistedGameState(JSON.parse(JSON.stringify(n))));
+ }
+ for(let i=1;i<8;i++){const s=jarGame(JAR_NEW);s.players[i].alive=true;s.players[i].health=100;const n=jarBuy(s,i,3);assert.equal(n.players[i].goldSpentThisTurn,3);assert.ok(n.players[i].trinketIds.some(id=>getTrinketDefinition(id).cardId===S15_JAR_O_GEMS_ID));}
+});
+test("v216 Jar actual windfury strikes trigger only friendly single/dual/all Quilboar; each live target one gem, no permanent ordinary gain",()=>{
+ for(const v of [JAR_NEW,JAR_OLD] as const){
+  const {s,p,ids}=jarFight(v);const id=ids[0],before=structuredClone(p.board);const {state,battle}=fight(s);
+  const own=battle.events.filter(e=>e.type==="attack"&&e.actorPlayerId===p.id),trigger=battle.events.filter(e=>e.type==="trigger"&&e.actorInstanceId===id);
+  assert.ok(own.filter(e=>e.actorInstanceId==="r248-non-quil").length>=2);assert.ok(own.filter(e=>e.actorInstanceId==="r248-quil").length>=2);
+  const qualifying=own.filter(e=>e.actorMinion?.tribes.some(t=>t==="quilboar"||t==="all"));assert.ok(qualifying.some(e=>e.actorInstanceId==="r248-dual"));assert.ok(qualifying.some(e=>e.actorInstanceId==="r248-all"));
+  assert.equal(trigger.length,v===JAR_NEW?qualifying.length:Math.floor(own.length/2));
+  for(const e of trigger){const attack=battle.events.slice(0,e.index).findLast(x=>x.type==="attack");assert.ok(attack);assert.equal(attack.actorPlayerId,p.id);if(v===JAR_NEW)assert.ok(attack.actorMinion?.tribes.some(t=>t==="quilboar"||t==="all"));}
+  const buffs=battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===id);
+  assert.equal(buffs.length,3*trigger.length);assert.ok(buffs.every(e=>e.attackDelta===2&&e.healthDelta===3&&e.targetInstanceId&&["r248-quil","r248-dual","r248-all"].includes(e.targetInstanceId)&&!e.retained));
+  assert.deepEqual(state.players[0].board.map(x=>[x.instanceId,x.attack,x.health,x.bloodGemAttack,x.bloodGemHealth]),before.map(x=>[x.instanceId,x.attack,x.health,x.bloodGemAttack,x.bloodGemHealth]));
+ }
+});
+test("v216 legitimate Souvenir duplicate Jar independently pulses twice, only live Quilboars",()=>{
+ for(const v of [JAR_NEW,JAR_OLD] as const){const {s,p,ids}=jarFight(v,true);assert.equal(ids.length,2);const {battle}=fight(s);
+  const attacks=battle.events.filter(e=>e.type==="attack"&&e.actorPlayerId===p.id),qual=attacks.filter(e=>e.actorMinion?.tribes.some(t=>t==="quilboar"||t==="all"));
+  for(const id of ids){const trigger=battle.events.filter(e=>e.type==="trigger"&&e.actorInstanceId===id);assert.equal(trigger.length,v===JAR_NEW?qual.length:Math.floor(attacks.length/2));assert.ok(trigger.length>0);assert.equal(battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===id).length,3*trigger.length);}
+ }
+});
+test("v216 ghost native attack/pulse does not mutate dead owner board or counters",()=>{
+ const s=jarGame(JAR_NEW);for(const p of s.players){p.isHuman=false;p.alive=false;p.health=0;p.eliminatedRound=1;}
+ for(let i=0;i<3;i++){const p=s.players[i];p.alive=true;p.health=1000;p.eliminatedRound=undefined;p.board=[passiveWall("r248-live-wall-"+i,{attack:1,health:80})];}
+ const g=s.players[3];g.eliminatedRound=8;g.board=jarBoard();g.bloodGemAttack=2;g.bloodGemHealth=3;equipTrinket(g,S15_JAR_O_GEMS_ID);const before=structuredClone(g);
+ const rows:JarReceipt[]=[],n=advanceHeadlessGameWithJarDiagnostics(s,r=>rows.push(r));assert.deepEqual(n,advanceHeadlessGame(s));
+ const attacks=rows.filter(r=>r.kind==="attack"&&r.seat===g.id);assert.ok(attacks.length>0);assert.ok(attacks.every(r=>r.kind==="attack"&&r.ghost&&r.pulses.every(p=>p.retentionMultiplier===0)));assert.ok(attacks.some(r=>r.kind==="attack"&&r.triggered));
+ assert.deepEqual(n.players[3].board,before.board);assert.deepEqual(n.players[3].trinketCounters,before.trinketCounters);
+});
+test("v216 Jar uses only surviving targets after native death; Golden Poet retains actual dual Dragon gems twice",()=>{
+ for(const v of [JAR_NEW,JAR_OLD] as const){
+  let s=jarGame(v);s=jarBuy(s,0,jarOGemsPrice(v));const p=s.players[0];p.bloodGemAttack=2;p.bloodGemHealth=3;
+  p.board=[
+   minion("murloc-tidehunter","r248-doomed",{tribe:"quilboar",tribes:["quilboar"],health:1,attack:1,taunt:true}),
+   minion("BG29_813","r248-golden-poet",{golden:true,attack:0,health:10000,divineShield:false}),
+   minion("murloc-tidehunter","r248-retained-dual",{tribe:"quilboar",tribes:["quilboar","dragon"],attack:3,health:100,windfury:true}),
+   minion("murloc-tidehunter","r248-ordinary-quil",{tribe:"quilboar",tribes:["quilboar"],attack:3,health:100}),
+  ];
+  s.players[1].board=[passiveWall("r248-killer",{attack:25,health:160})];
+  const id=p.trinketIds[0],{state,battle}=fight(s),death=battle.events.find(e=>e.type==="death"&&e.actorInstanceId==="r248-doomed");assert.ok(death);
+  const buffs=battle.events.filter(e=>e.type==="buff"&&e.actorInstanceId===id),retained=buffs.filter(e=>e.targetInstanceId==="r248-retained-dual");
+  assert.ok(retained.length>0);
+  assert.ok(buffs.filter(e=>e.index>death.index).every(e=>e.targetInstanceId!=="r248-doomed"));
+  assert.ok(retained.every(e=>e.retentionMultiplier===2));
+  const end=state.players[0].board.find(m=>m.instanceId==="r248-retained-dual");assert.ok(end);assert.equal(end.attack,3+retained.length*4);assert.equal(end.health,100+retained.length*6);assert.equal(end.bloodGemAttack,retained.length*4);assert.equal(end.bloodGemHealth,retained.length*6);
+  const ordinary=state.players[0].board.find(m=>m.instanceId==="r248-ordinary-quil");assert.ok(ordinary);assert.equal(ordinary.attack,3);assert.equal(ordinary.health,100);
+ }
+});
