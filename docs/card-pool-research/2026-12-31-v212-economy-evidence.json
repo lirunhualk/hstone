@@ -1,0 +1,102 @@
+{
+  "247416-enUS": {
+    "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+    "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+    "cards": [
+      {
+        "id": "BG35_MagicItem_814",
+        "dbfId": 130832,
+        "name": "Stuffed Coin Purse",
+        "cost": 0,
+        "text": "When you reach Tier 6, gain 12 gold.",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_818",
+        "dbfId": 130836,
+        "name": "Mysterious Orb",
+        "cost": 0,
+        "text": "[x]Gain 8 Gold.\nYour next <b>Trinket</b> is a\nLesser <b>Trinket</b>.",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      }
+    ]
+  },
+  "247416-zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+    "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+    "cards": [
+      {
+        "id": "BG35_MagicItem_814",
+        "dbfId": 130832,
+        "name": "满当当的钱包",
+        "cost": 0,
+        "text": "当你升至等级6时，获得12枚铸币。",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_818",
+        "dbfId": 130836,
+        "name": "神秘宝珠",
+        "cost": 0,
+        "text": "获得8枚铸币。\n你的下一件<b>饰品</b>为小型<b>饰品</b>。",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      }
+    ]
+  },
+  "260747-enUS": {
+    "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "id": "BG35_MagicItem_814",
+        "dbfId": 130832,
+        "name": "Stuffed Coin Purse",
+        "cost": 0,
+        "text": "When you reach Tier 6, gain 14 gold.",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_818",
+        "dbfId": 130836,
+        "name": "Mysterious Orb",
+        "cost": 0,
+        "text": "[x]Gain 10 Gold.\nYour next <b>Trinket</b> is a\nLesser <b>Trinket</b>.",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      }
+    ]
+  },
+  "260747-zhCN": {
+    "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "id": "BG35_MagicItem_814",
+        "dbfId": 130832,
+        "name": "满当当的钱包",
+        "cost": 0,
+        "text": "当你升至等级6时，获得14枚铸币。",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      },
+      {
+        "id": "BG35_MagicItem_818",
+        "dbfId": 130836,
+        "name": "神秘宝珠",
+        "cost": 0,
+        "text": "获得10枚铸币。\n你的下一件<b>饰品</b>为小型<b>饰品</b>。",
+        "type": "BATTLEGROUND_TRINKET",
+        "battlegroundsTrinketTier": null
+      }
+    ]
+  },
+  "patches": [
+    "https://news.blizzard.com/en-gb/article/24307311/37-0-2-patch-notes",
+    "https://news.blizzard.com/en-us/article/24293284/36-2-2-patch-notes"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "spec": {
+    "blockStart": 103960001,
+    "blockSize": 2000,
+    "salt": "r244-v212-economy-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "19423255e19c21827a285f9a396e7a3e89495febcf2793e66b1d805b148b2f80",
+  "rawSha256": "3cb3ca4e0e75b920b32f8b6efbe1375d0d0442466732077339156f961104691d",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 722,
+      "saves": 722,
+      "offers": 17,
+      "affordable": 17,
+      "chosen": 0,
+      "paid": 0,
+      "free": 0,
+      "awards": 0,
+      "awardedGold": 0,
+      "overflowAwards": 0,
+      "byCard": {},
+      "rewardSources": {},
+      "acquisitionProfiles": {},
+      "rewardProfiles": {}
+    },
+    "old": {
+      "games": 4,
+      "phases": 152,
+      "saves": 152,
+      "offers": 4,
+      "affordable": 4,
+      "chosen": 0,
+      "paid": 0,
+      "free": 0,
+      "awards": 0,
+      "awardedGold": 0,
+      "overflowAwards": 0,
+      "byCard": {},
+      "rewardSources": {},
+      "acquisitionProfiles": {},
+      "rewardProfiles": {}
+    },
+    "parity": 874,
+    "promotion": false
+  }
+}
