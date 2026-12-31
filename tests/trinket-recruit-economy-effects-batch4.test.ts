@@ -671,3 +671,87 @@ test("BG35_MagicItem_930 queues one free Warband-copy Refresh", () => {
     0,
   );
 });
+
+import {FROSTLAMP_SEASON_ID as REFRESH_F} from "../lib/game/frostlamp-season.ts";
+import {S15_V213_ROSTER_VERSION as REFRESH_OLD} from "../lib/game/s15-rotation-v213.ts";
+import {S15_V214_ROSTER_VERSION as REFRESH_NEW,S15_STEIN_ID as STEIN,S15_CHEESE_WHEEL_ID as WHEEL,S15_CURSED_CRYSTAL_ID as CRYSTAL,refreshEconomyPrice,cursedCrystalValue} from "../lib/game/s15-rotation-v214.ts";
+import {getTrinketDefinition} from "../lib/game/engine.ts";
+import {getTrinketAliasKind} from "../lib/game/lobby-systems.ts";
+import {normalizePersistedGameState} from "../lib/game/save.ts";
+function refreshEconomyGame(v:typeof REFRESH_NEW|typeof REFRESH_OLD):GameState{
+ const s=createGame(1,1000,REFRESH_F,v);s.round=6;s.lobbySystemsEnabled=false;s.systemEventId=null;
+ for(const p of s.players){p.heroPowerId=null;p.heroPowerCounters={};p.freeRefreshes=0;p.trinketIds=[];p.trinketCounters={};p.board=[];p.hand=[];}
+ return s;
+}
+function buyRefreshEconomy(s:GameState,cardId:string,gold:number):GameState{
+ const t=trinketForCard(cardId),p=humanPlayer(s);p.gold=gold;
+ s.pendingInteraction={kind:"trinketChoice",interactionId:"v214-"+cardId,playerId:p.id,sourceInstanceId:"v214",trinketTier:t.tier,optionIds:[t.id]};
+ return gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:s.pendingInteraction.interactionId,optionInstanceId:t.id});
+}
+function reloadRefreshEconomy(s:GameState):GameState{const n=normalizePersistedGameState(JSON.parse(JSON.stringify(s)));assert.ok(n);return n as GameState;}
+function nextRefreshEconomyTurn(s:GameState):GameState{s=gameReducer(s,{type:"END_TURN"});assert.equal(s.phase,"combat");s=gameReducer(s,{type:"CONTINUE"});assert.equal(s.phase,"recruit");return s;}
+test("v214 actual Crystal old/new fee, two paid and one free refresh, temporary stack cleared when frozen and one fresh automatic pulse",()=>{
+ for(const v of [REFRESH_NEW,REFRESH_OLD] as const){
+  const fee=refreshEconomyPrice(CRYSTAL,v),n=cursedCrystalValue(v),d=trinketForCard(CRYSTAL);
+  let s=refreshEconomyGame(v);if(fee){const bad=buyRefreshEconomy(structuredClone(s),CRYSTAL,fee-1);assert.ok(!humanPlayer(bad).trinketIds.includes(d.id));}
+  s=buyRefreshEconomy(s,CRYSTAL,fee);let p=humanPlayer(s);assert.equal(p.gold,0);assert.equal(p.goldSpentThisTurn,fee);assert.equal(getTrinketDefinition(d.id,v).cost,fee);assert.ok(getTrinketDefinition(d.id,v).description.includes("+"+n+"/+"+n));
+  s=gameReducer(s,{type:"REFRESH_SHOP"});assert.equal(humanPlayer(s).tavernMinionAttackBonusThisTurn,0);
+  p=humanPlayer(s);p.gold=2;
+  for(let i=1;i<=2;i++){s=gameReducer(s,{type:"REFRESH_SHOP"});p=humanPlayer(s);assert.equal(p.tavernMinionAttackBonusThisTurn,n*i);assert.equal(p.tavernMinionHealthBonusThisTurn,n*i);assert.ok(p.shop.every(m=>m.temporaryAttack===n*i&&m.temporaryHealth===n*i));}
+  p.freeRefreshes=1;s=gameReducer(s,{type:"REFRESH_SHOP"});p=humanPlayer(s);assert.equal(p.gold,0);assert.equal(p.tavernMinionAttackBonusThisTurn,3*n);assert.equal(p.tavernMinionAttackBonus,0);
+  const first=p.shop[0];assert.ok(first);s=reloadRefreshEconomy(s);s=gameReducer(s,{type:"TOGGLE_FREEZE"});s=nextRefreshEconomyTurn(s);p=humanPlayer(s);
+  assert.equal(p.tavernMinionAttackBonusThisTurn,0);assert.equal(p.shop.find(x=>x.instanceId===first.instanceId)?.temporaryAttack,0);
+  s=nextRefreshEconomyTurn(s);p=humanPlayer(s);assert.equal(p.tavernMinionAttackBonusThisTurn,n);assert.equal(p.tavernMinionHealthBonusThisTurn,n);assert.ok(p.shop.every(x=>x.temporaryAttack===n&&x.temporaryHealth===n));reloadRefreshEconomy(s);
+ }
+});
+test("v214 actual Stein purchase, pooled next-tier claim plus no extra when empty",()=>{
+ for(const v of [REFRESH_NEW,REFRESH_OLD] as const){
+  const fee=refreshEconomyPrice(STEIN,v),d=trinketForCard(STEIN);let s=refreshEconomyGame(v);
+  if(fee){const bad=buyRefreshEconomy(structuredClone(s),STEIN,fee-1);assert.ok(!humanPlayer(bad).trinketIds.includes(d.id));}
+  s=buyRefreshEconomy(s,STEIN,fee);let p=humanPlayer(s);assert.equal(p.gold,0);assert.equal(p.goldSpentThisTurn,fee);assert.equal(getTrinketDefinition(d.id,v).cost,fee);
+  p.tavernTier=2;p.freeRefreshes=1;const before=structuredClone(s.pool);s=gameReducer(s,{type:"REFRESH_SHOP"});p=humanPlayer(s);const extra=p.shop.filter(m=>m.tier===3);
+  assert.equal(extra.length,1);assert.equal(extra[0].poolCopies,1);assert.equal(before[extra[0].definitionId]-s.pool[extra[0].definitionId],1);assert.equal(p.gold,0);
+  s=reloadRefreshEconomy(s);for(const id of Object.keys(s.pool))if(getMinionDefinition(id).tier===3)s.pool[id]=0;
+  // Return the actual prior pooled extra by buying it, then set its ordinary stock empty.
+  p=humanPlayer(s);p.gold=3;const target=p.shop.find(x=>x.tier===3);assert.ok(target);s=gameReducer(s,{type:"BUY_MINION",shopIndex:p.shop.indexOf(target)});assert.ok(humanPlayer(s).hand.some(x=>x.kind==="minion"&&x.definitionId===target.definitionId));
+  p=humanPlayer(s);p.freeRefreshes=1;s=gameReducer(s,{type:"REFRESH_SHOP"});assert.ok(humanPlayer(s).shop.every(x=>x.tier<=2));reloadRefreshEconomy(s);
+ }
+});
+test("v214 actual Cheese Wheel price, four manual refreshes including a free one, no automatic progress, permanent growth",()=>{
+ for(const v of [REFRESH_NEW,REFRESH_OLD] as const){
+  const fee=refreshEconomyPrice(WHEEL,v),d=trinketForCard(WHEEL);let s=refreshEconomyGame(v);s.round=9;
+  if(fee){const bad=buyRefreshEconomy(structuredClone(s),WHEEL,fee-1);assert.ok(!humanPlayer(bad).trinketIds.includes(d.id));}
+  s=buyRefreshEconomy(s,WHEEL,fee);let p=humanPlayer(s);assert.equal(p.gold,0);assert.equal(p.goldSpentThisTurn,fee);assert.equal(p.tavernMinionAttackBonus,2);assert.equal(getTrinketDefinition(d.id,v).cost,fee);
+  p.gold=1;p.freeRefreshes=1;s=gameReducer(s,{type:"REFRESH_SHOP"});s=gameReducer(s,{type:"REFRESH_SHOP"});p=humanPlayer(s);assert.equal(p.trinketCounters[d.id],2);assert.equal(p.gold,0);
+  s=reloadRefreshEconomy(s);s=nextRefreshEconomyTurn(s);p=humanPlayer(s);assert.equal(p.trinketCounters[d.id],2);assert.equal(p.tavernMinionAttackBonus,2);
+  p.gold=2;s=gameReducer(s,{type:"REFRESH_SHOP"});s=gameReducer(s,{type:"REFRESH_SHOP"});p=humanPlayer(s);assert.equal(p.trinketCounters[d.id],0);assert.equal(p.tavernMinionAttackBonus,3);assert.equal(p.tavernMinionHealthBonus,3);assert.equal(p.tavernMinionAttackBonusThisTurn,0);reloadRefreshEconomy(s);
+ }
+});
+test("v214 actual Souvenir copied Wheel separate four-refresh counters and cumulative permanent aura",()=>{
+ for(const v of [REFRESH_NEW,REFRESH_OLD] as const){
+  let s=acquireTrinket(refreshEconomyGame(v),"BG30_MagicItem_888");s.round=9;s=buyRefreshEconomy(s,WHEEL,10);
+  let p=humanPlayer(s);const ids=p.trinketIds.filter(x=>getTrinketDefinition(x,v).cardId===WHEEL);assert.equal(ids.length,2);assert.equal(ids.filter(x=>getTrinketAliasKind(x)==="souvenirCopy").length,1);assert.equal(p.tavernMinionAttackBonus,4);
+  p.gold=4;for(let i=0;i<4;i++)s=gameReducer(s,{type:"REFRESH_SHOP"});p=humanPlayer(s);assert.deepEqual(ids.map(id=>p.trinketCounters[id]),[0,0]);assert.equal(p.tavernMinionAttackBonus,6);assert.equal(p.tavernMinionHealthBonus,6);reloadRefreshEconomy(s);
+ }
+});
+test("v214 actual Mystery Cube replacement exposes both eligible Lesser refresh identities old/new",()=>{
+ for(const v of [REFRESH_NEW,REFRESH_OLD] as const)for(const card of [STEIN,CRYSTAL]){
+  const d=trinketForCard(card);let found:GameState|undefined;
+  for(let i=1;i<=256;i++){const q=refreshEconomyGame(v);q.rngState=Math.imul(i,0x9e3779b1)>>>0;q.lobbySystemsEnabled=true;q.systemEventId="system-event-sandglass";
+   assert.ok(q.activeTribes.includes("demon"));const demon=activeTribeDefinition(q,"demon");humanPlayer(q).board=[definitionMinion(q,demon.id,"v214-cube-demon-a"),definitionMinion(q,demon.id,"v214-cube-demon-b")];
+   const n=acquireTrinket(q,"BG30_MagicItem_703");if(n.pendingInteraction?.kind==="trinketChoice"&&n.pendingInteraction.optionIds.includes(d.id)){found=n;break;}}
+  assert.ok(found?.pendingInteraction?.kind==="trinketChoice",card);const gold=humanPlayer(found).gold;
+  let s=gameReducer(found,{type:"RESOLVE_INTERACTION",interactionId:found.pendingInteraction.interactionId,optionInstanceId:d.id});let p=humanPlayer(s);const alias=p.trinketIds.find(x=>getTrinketAliasKind(x)==="mysteryCubeReplacement");assert.ok(alias);assert.equal(getTrinketDefinition(alias,v).cardId,card);assert.equal(p.gold,gold);
+  p.freeRefreshes=1;p.tavernTier=2;s=gameReducer(s,{type:"REFRESH_SHOP"});p=humanPlayer(s);if(card===STEIN)assert.ok(p.shop.some(x=>x.tier===3));else assert.equal(p.tavernMinionAttackBonusThisTurn,cursedCrystalValue(v));reloadRefreshEconomy(s);
+ }
+});
+test("v214 controlled native legal zero-gold acquisition and refresh on each of seven formal seats, no policy promotion",()=>{
+ for(let seat=1;seat<=7;seat++){
+  let s=refreshEconomyGame(REFRESH_NEW);for(const p of s.players)p.isHuman=false;s.humanPlayerId=s.players[seat].id;
+  const card=[STEIN,CRYSTAL,WHEEL][seat%3],d=trinketForCard(card);if(card===WHEEL)s.round=9;
+  s=buyRefreshEconomy(s,card,0);let p=humanPlayer(s);assert.ok(p.trinketIds.includes(d.id));assert.equal(p.gold,0);
+  p.tavernTier=2;p.freeRefreshes=1;s=gameReducer(s,{type:"REFRESH_SHOP"});p=humanPlayer(s);
+  if(card===STEIN)assert.ok(p.shop.some(x=>x.tier===3));else if(card===CRYSTAL)assert.equal(p.tavernMinionAttackBonusThisTurn,2);else assert.equal(p.trinketCounters[d.id],1);
+  reloadRefreshEconomy(s);
+ }
+});
