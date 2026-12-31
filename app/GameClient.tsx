@@ -9199,10 +9199,12 @@ export default function GameClient() {
             <small>{humanHero?.name ?? "英雄技能"}</small>
             <strong>{humanHeroPower?.name ?? "无"}</strong>
             <span className="hero-power-description">
-              {humanHeroPowerStatus ??
-                (game.lobbySystemsEnabled
-                  ? "等待选择英雄"
-                  : "旧存档沿用中立英雄")}
+              {humanHeroPower?.effect === "attacksForFirstFreeBuy" && humanHeroPowerProgress
+                ? humanHeroPowerProgress
+                : humanHeroPowerStatus ??
+                  (game.lobbySystemsEnabled
+                    ? "等待选择英雄"
+                    : "旧存档沿用中立英雄")}
             </span>
             <span className="hero-power-compact-progress" aria-hidden="true">
               {humanHeroPowerCompactProgress}

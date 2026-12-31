@@ -950,7 +950,7 @@ export const HERO_POWER_DEFINITIONS = [
     id: "hero-power-tb_baconshop_hp_065",
     cardId: "TB_BaconShop_HP_065",
     name: "恶魔猎手训练",
-    description: "在14个友方随从攻击后，每回合你购买的第一个随从免费。（还剩14个！）",
+    description: "在14个友方随从攻击后，每回合你购买的第一个随从免费。",
     effect: "attacksForFirstFreeBuy",
     activation: "passive"
   },
@@ -2239,6 +2239,13 @@ export function getHeroPowerProgressText(
       return `已使用${Math.min(2, safeCounter(counters, HERO_POWER_COUNTER_KEYS.chenvaalaElementals))}/3张元素牌`;
     case "tavernCoinAfterThreeMinions":
       return `已购买${Math.min(2, safeCounter(counters, HERO_POWER_COUNTER_KEYS.kaelthasMinions))}/3个随从`;
+    case "attacksForFirstFreeBuy": {
+      const remaining = safeCounter(counters, HERO_POWER_COUNTER_KEYS.arannaAttacks);
+      if (remaining > 0) return `剩${remaining}次友方攻击`;
+      return safeCounter(counters, HERO_POWER_COUNTER_KEYS.arannaFreeBuyUsed) > 0
+        ? "本轮免费已用"
+        : "本轮首买免费";
+    }
     case "freeFourthTavernSpell": {
       const interval=hasV195Rules(rosterVersion)?3:4;
       const p = Math.min(interval-1, safeCounter(counters, HERO_POWER_COUNTER_KEYS.taethelanSpells));
