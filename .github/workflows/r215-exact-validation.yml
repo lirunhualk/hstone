@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 391f287fb21469cdbfd927dd066095d362144efe
+          ref: cb8edcda1450fbe264f0dfb60911b24b1a1950ed
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -21,8 +21,8 @@ jobs:
           node-version: '24'
       - name: Assert exact candidate tree
         run: |
-          test "$(git rev-parse HEAD)" = "391f287fb21469cdbfd927dd066095d362144efe"
-          test "$(git rev-parse HEAD^{tree})" = "9df456ad49f0b076628820adafd5c0736892d5e4"
+          test "$(git rev-parse HEAD)" = "cb8edcda1450fbe264f0dfb60911b24b1a1950ed"
+          test "$(git rev-parse HEAD^{tree})" = "79ef9f9c246cd0e511f01e7dbf9d3c2e40fdeb85"
           test "$(git rev-parse HEAD^)" = "8d7499eeadd1121f80f61744286504cda044a398"
           git show -s --format='%H %T %P' HEAD
       - run: npm ci --no-audit --no-fund

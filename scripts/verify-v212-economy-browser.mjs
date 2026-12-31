@@ -119,3 +119,4 @@ try{
  }
  console.log(JSON.stringify({origin:GAME_URL,results},null,2));
 }finally{if(browser)await browser.close();if(child.exitCode===null&&child.signalCode===null)child.kill("SIGTERM");await exited;}
+

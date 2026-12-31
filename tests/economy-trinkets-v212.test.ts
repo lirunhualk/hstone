@@ -42,3 +42,4 @@ test("v212 actual Mystery Cube native offered replacements preserve Orb and Purs
 test("v212 existing Tier 6 acquisition does not retroactively trigger wallet, preserving legacy semantics",()=>{
  for(const v of [NEW,OLD] as const){const s=fixture(v);s.players[0].tavernTier=6;const n=acquire(s,PURSE);assert.equal(n.players[0].gold,100);assert.equal(n.players[0].tavernTier,6);}
 });
+
