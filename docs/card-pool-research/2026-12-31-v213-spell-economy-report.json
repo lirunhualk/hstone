@@ -1,0 +1,96 @@
+{
+  "spec": {
+    "blockStart": 103970001,
+    "blockSize": 2000,
+    "salt": "r245-v213-spell-economy-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "d4c9d04a8e43e89a244b4e22dd1893aa8a3cd17db29700c72e648ff215d910d6",
+  "rawSha256": "06c1005f7022477c90bda4a5c037620497416a924c3b5cbcd3d24bae214d1e40",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 740,
+      "saves": 740,
+      "offers": 15,
+      "affordable": 15,
+      "chosen": 12,
+      "paid": 12,
+      "free": 0,
+      "actualPaid": 0,
+      "cycloneAcquisitionCasts": 11,
+      "cycloneStartCasts": 172,
+      "cyclonePulses": 216,
+      "cycloneRecordedDelta": 183,
+      "spellbookPayments": 31,
+      "spellbookGold": 77,
+      "spellbookCasts": 11,
+      "spellbookRecordedDelta": 11,
+      "spellbookCrossTurn": 5,
+      "byCard": {
+        "BG30_MagicItem_999": 1,
+        "BG35_MagicItem_850t": 11
+      },
+      "byGoldCategory": {
+        "minion": 30,
+        "spell": 21,
+        "refresh": 9,
+        "upgrade": 17
+      },
+      "acquisitionProfiles": {
+        "magnetic": 4,
+        "powerLevel": 2,
+        "triple": 2,
+        "balanced": 3,
+        "economy": 1
+      },
+      "acquisitionSources": {
+        "paid": 12
+      },
+      "effectProfiles": {
+        "powerLevel": 20,
+        "magnetic": 78,
+        "triple": 38,
+        "balanced": 51,
+        "economy": 27
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 144,
+      "saves": 144,
+      "offers": 2,
+      "affordable": 2,
+      "chosen": 2,
+      "paid": 2,
+      "free": 0,
+      "actualPaid": 2,
+      "cycloneAcquisitionCasts": 2,
+      "cycloneStartCasts": 24,
+      "cyclonePulses": 32,
+      "cycloneRecordedDelta": 26,
+      "spellbookPayments": 0,
+      "spellbookGold": 0,
+      "spellbookCasts": 0,
+      "spellbookRecordedDelta": 0,
+      "spellbookCrossTurn": 0,
+      "byCard": {
+        "BG35_MagicItem_850t": 2
+      },
+      "byGoldCategory": {},
+      "acquisitionProfiles": {
+        "balanced": 1,
+        "triple": 1
+      },
+      "acquisitionSources": {
+        "paid": 2
+      },
+      "effectProfiles": {
+        "balanced": 13,
+        "triple": 13
+      }
+    },
+    "parity": 884,
+    "promotion": false
+  }
+}
