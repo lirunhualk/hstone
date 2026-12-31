@@ -1,0 +1,176 @@
+{
+  "officialSeason14MinionUpdate": "https://us.forums.blizzard.com/en/hearthstone/t/battlegrounds-season-14-minion-updates/163700",
+  "officialTierPatch": "https://hearthstone.blizzard.com/en-us/news/24293284",
+  "currentPatch": "https://hearthstone.blizzard.com/en-us/news/24323167",
+  "scope": "One complete already active minion. Fixed dual-language new normal 2/1 & +2/+1 per Tavern spell; golden 4/2 & +4/+2; fourth tier retained; exact old identity preserved. No other card or policy change.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG35_921",
+          "dbfId": 130658,
+          "name": "Abyssal Bruiser",
+          "techLevel": 4,
+          "attack": 1,
+          "health": 1,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "AURA",
+            "DIVINE_SHIELD"
+          ],
+          "text": "[x]<b>Divine Shield</b>\nHas +1/+1 for each\nTavern spell you've\ncast this game.",
+          "battlegroundsPremiumDbfId": 130659
+        },
+        {
+          "id": "BG35_921_G",
+          "dbfId": 130659,
+          "name": "Abyssal Bruiser",
+          "techLevel": 4,
+          "attack": 2,
+          "health": 2,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "AURA",
+            "DIVINE_SHIELD"
+          ],
+          "text": "[x]<b>Divine Shield</b>\nHas +2/+2 for each\nTavern spell you've\ncast this game.",
+          "battlegroundsPremiumDbfId": null
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG35_921",
+          "dbfId": 130658,
+          "name": "深渊打手",
+          "techLevel": 4,
+          "attack": 1,
+          "health": 1,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "AURA",
+            "DIVINE_SHIELD"
+          ],
+          "text": "<b>圣盾</b>。在本局对战中，你每施放一个酒馆法术，便拥有+1/+1。",
+          "battlegroundsPremiumDbfId": 130659
+        },
+        {
+          "id": "BG35_921_G",
+          "dbfId": 130659,
+          "name": "深渊打手",
+          "techLevel": 4,
+          "attack": 2,
+          "health": 2,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "AURA",
+            "DIVINE_SHIELD"
+          ],
+          "text": "<b>圣盾</b>。在本局对战中，你每施放一个酒馆法术，便拥有+2/+2。",
+          "battlegroundsPremiumDbfId": null
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG35_921",
+          "dbfId": 130658,
+          "name": "Abyssal Bruiser",
+          "techLevel": 4,
+          "attack": 2,
+          "health": 1,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "AURA",
+            "DIVINE_SHIELD"
+          ],
+          "text": "[x]<b>Divine Shield</b>\nHas +2/+1 for each\nTavern spell you've\ncast this game.",
+          "battlegroundsPremiumDbfId": 130659
+        },
+        {
+          "id": "BG35_921_G",
+          "dbfId": 130659,
+          "name": "Abyssal Bruiser",
+          "techLevel": 4,
+          "attack": 4,
+          "health": 2,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "AURA",
+            "DIVINE_SHIELD"
+          ],
+          "text": "[x]<b>Divine Shield</b>\nHas +4/+2 for each\nTavern spell you've\ncast this game.",
+          "battlegroundsPremiumDbfId": null
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG35_921",
+          "dbfId": 130658,
+          "name": "深渊打手",
+          "techLevel": 4,
+          "attack": 2,
+          "health": 1,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "AURA",
+            "DIVINE_SHIELD"
+          ],
+          "text": "<b>圣盾</b>。在本局对战中，你每施放一个酒馆法术，便拥有+2/+1。",
+          "battlegroundsPremiumDbfId": 130659
+        },
+        {
+          "id": "BG35_921_G",
+          "dbfId": 130659,
+          "name": "深渊打手",
+          "techLevel": 4,
+          "attack": 4,
+          "health": 2,
+          "race": "NAGA",
+          "races": [
+            "NAGA"
+          ],
+          "mechanics": [
+            "AURA",
+            "DIVINE_SHIELD"
+          ],
+          "text": "<b>圣盾</b>。在本局对战中，你每施放一个酒馆法术，便拥有+4/+2。",
+          "battlegroundsPremiumDbfId": null
+        }
+      ]
+    }
+  ]
+}

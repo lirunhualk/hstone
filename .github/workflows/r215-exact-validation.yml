@@ -1,4 +1,4 @@
-name: R253 exact rejected archive, unchanged UI and AI, full regression and three real widths
+name: R254 exact Abyssal Bruiser v218, original full regression and three real widths
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
@@ -13,23 +13,23 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ccca0c29d40ce7521c6085d1fbcdb56871cc159a
-          fetch-depth: 4
+          ref: e351ea5ffcbb78fb8b61ca049f6f434891fb3a27
+          fetch-depth: 5
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Exact parent and tree, entire rules and AI unchanged
+      - name: Exact parent and tree, no changes to engine, AI, save or GameClient
         run: |
-          test "$(git rev-parse HEAD)" = "ccca0c29d40ce7521c6085d1fbcdb56871cc159a"
-          test "$(git rev-parse HEAD^{tree})" = "923ecd64f5422879527b9fd9f5f094fc11c93191"
-          test "$(git rev-parse HEAD^)" = "a22e9fc07de5862749628631cd7b8dd69b985122"
-          git diff --exit-code HEAD^ HEAD -- lib/game app components
+          test "$(git rev-parse HEAD)" = "e351ea5ffcbb78fb8b61ca049f6f434891fb3a27"
+          test "$(git rev-parse HEAD^{tree})" = "08f86f5ba1fb09f7a9971d35c48d4f4c016bd670"
+          test "$(git rev-parse HEAD^)" = "ccca0c29d40ce7521c6085d1fbcdb56871cc159a"
+          git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts app/GameClient.tsx
       - name: Fast exact bytes check before dependency install or heavy gates
         run: |
           python - <<'PY'
           import pathlib,hashlib,json
-          expected=json.loads(r'''{"docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-archive-index.json":"21df1daf9947d9c239b95dca3a1b2d08a5405d492eb208d032252c06b2cbb2c0","docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-candidate.patch.txt":"49e6021b379228c3e5ce3be594c51b0e4666fe575a8ed6a2b0bf97e75eb8485b","docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-dev-raw.jsonl.gz":"222a30d1287c23d81087dfc4d31f58776e467d135fb7adcf9bbfa8e428012e2f","docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-dev-report.json":"d14a5d81616bd03491ec6504c5cd2c471da675e0db1d82e8d28100b69097869b","docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-dev-seeds.json":"d40d9e19734779b38aa8db408d204fced1368e24a38538244a3dfaea730ff61e","docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-frozen-controls.ts.txt":"9bf0e0e113c67d7549b38477adada2f5dd6ef705b24c7c74e1a3a8c07f1bd9b9","docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-frozen-runner.ts.txt":"8827c50724b97fa7300cff6a5082e604bbf18dd26a1a3770a30b8e1a99a1bee3","docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-oos-seeds.json":"5944d96119a5829941a684e153235c8eea3de5e8ea4545ced8a367dc3a9fecf0","docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7-protocol.json":"c85021adc8c4f0e5d545028103845c098f0c3827046a27b91249a227a4f56333","docs/ai-late-game-research/2026-12-31-v217-bob-visible-v7.md":"28eb82a3329f001056d8af0c591b7813a517b39b3ae574fb83e65d6b743b5139","scripts/ai-seed-ledger.ts":"ccd55ffb0b3d07c51c4755c8b0d2c75ad513963c442bc2166a3a5587629bd748","scripts/verify-ai-bob-visible-v7-archive.mjs":"0e981285a1d55aa189328f2afced20e3dcd59d10f1b8c8ccc75c3874517e5b2c","tests/ai-strategy.test.ts":"084a479f45bb4fa1c74546d34afded0d66221fade151cc49f5b45c31d3f1eb2b"}''')
+          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v218-bruiser-evidence.json":"80fc9239d6c61ed55cf1efcf926947b73cfb51adae0cc6c40ba86612a3535af2","docs/card-pool-research/2026-12-31-v218-bruiser-protocol.json":"850d30c085ee0b4d6088ff54fd396dfef634a71b2520559bb35c35e3b6c09848","docs/card-pool-research/2026-12-31-v218-bruiser-raw.jsonl.gz":"ffe6a65b317dadf5d38ed2d2dbe7ba4b9ba89a45406e00f579828333cdcda8dd","docs/card-pool-research/2026-12-31-v218-bruiser-report.json":"ecfb203e0c8fdc96e752afc6f7b9e068863ffa9e35db1d241de6cab17c3bb638","docs/card-pool-research/2026-12-31-v218-bruiser-seeds.json":"5114f7abdfb2ddadabeae6478cccd26ad2419053a2a357879b8df13da9644d57","docs/card-pool-research/2026-12-31-v218-bruiser.md":"9f5b28e11554560c57141986153c61b6c6b50939b41e1e4344e0cab709bb20e7","lib/game/content.ts":"23f4a29e0d5144ff8f5e638e5df4995304e5dee83dfd56cd6ee6fce29e336070","lib/game/s15-rotation-v217.ts":"4675db1e89e0934615129724ede951735d40c163cea085b30e746df9233f64a8","lib/game/s15-rotation-v218.ts":"995f49b58dd570aad2fbfc8f02d7655e011454c748f10a71bc06d5f268635057","package.json":"1875a37de26b2ef54d29cf6ec33a44594dfaefae283fbebaec546bec09c4c57f","scripts/ai-seed-ledger.ts":"ebb60b31694ffbacb61f75b12796f71225e205410c9b346eaa61f17f50a73db0","scripts/smoke-s15-v218-bruiser.ts":"9e4fea67d18a772ca425c13a6db4ab33f13bef297666e8c548924312551339a5","scripts/verify-v218-bruiser-archive.mjs":"3c56248a1d54ac5262715523c0e9a68703fe8f03a4290afb9763b4d84c5d2c7e","scripts/verify-v218-bruiser-browser.mjs":"d5aac89c1a76bf682590f130578396134993b48e0eb39a76bf42fdb41a63cd2e","tests/aberration-deity-foundation.test.ts":"922c5fbb317339ea31b76f595113e857b66ac6c2da87f7ac394bb040dec859a1","tests/abyssal-bruiser-discover-v218.test.ts":"dbec84f4ad4551fb85639d2040bc6a994759ad827c26ab254722fc99838facb2","tests/abyssal-bruiser-v218.test.ts":"086bd4a97d193b9fd6c703238beb513731fc3c21a0a8842a63a835ff63e20237","tests/ai-strategy.test.ts":"86de720ca5d95255e8009b8a40cec9aa604c77a57e0ab5804b368377cc7327ce","tests/frostlamp-season.test.ts":"18ec091b08580ee97b39e6ae87229cdc938582bb9f09df1067dd0054be2406f6"}''')
           bad=[]
           for name,want in expected.items():
               p=pathlib.Path(name)
@@ -45,16 +45,20 @@ jobs:
           node scripts/verify-interaction-lock-boolean.mjs
           ./node_modules/.bin/eslint app/GameClient.tsx
       - run: npm run check
-      - name: Obtain all three actual v217 artworks for unchanged gameplay proof
-        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706
+      - name: Obtain prior three and current ordinary/golden actual artworks
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G
       - run: npm run build:pages
       - name: Three exact frozen research candidates reconstructed and prior and current original journals verified without replay
         run: |
           node scripts/verify-ai-pendant-visible-v7-archive.mjs
           node scripts/verify-ai-music-visible-v7-archive.mjs
           node scripts/verify-ai-bob-visible-v7-archive.mjs
+          node scripts/verify-v218-bruiser-archive.mjs
+          mkdir -p /tmp/r254-parent
+          git archive HEAD^ | tar -xf - -C /tmp/r254-parent
+          node --experimental-strip-types scripts/smoke-s15-v218-bruiser.ts --baseline-dir /tmp/r254-parent --manifest docs/card-pool-research/2026-12-31-v218-bruiser-seeds.json --protocol docs/card-pool-research/2026-12-31-v218-bruiser-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v218-bruiser-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v218-bruiser-report.json
       - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r253-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+        run: npm install --prefix /tmp/hstone-r254-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
       - name: Check normal system fonts for real Chinese screenshot evidence
         run: |
           if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
@@ -68,9 +72,15 @@ jobs:
           fc-match :lang=zh
       - name: All 18 real v217/v216 flows at three viewports plus every actual lock and handoff
         env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r253-browser
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r254-browser
           FONTCONFIG_PATH: /etc/fonts
           FONTCONFIG_FILE: /etc/fonts/fonts.conf
         run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
+      - name: Actual new and old Abyssal Bruiser gold, real user cast, frozen save and reload in three widths
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r254-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v218-bruiser-browser.mjs
       - name: Exact tree remains unchanged
         run: git diff --exit-code
