@@ -119,7 +119,7 @@ test("eliminated ghost uses own local threshold and never persists Beetle Band r
 test("real repeated friendly death cycles and actual capped summon attempts, human observer exact parity",()=>{
  for(const v of [N,O] as const)for(const id of [L,G]){
  let s=combat(v,7,7);s=acquire(s,id,beetleBandRules(id,v).cost);const rows:BeetleBandReceipt[]=[],normal=gameReducer(s,{type:"END_TURN"}),observed=gameTransitionWithBeetleBandDiagnostics(s,{type:"END_TURN"},row=>rows.push(row));assert.equal(observed.accepted,true);assert.deepEqual(observed.state,normal);
- const rule=beetleBandRules(id,v),deaths=rows.filter(x=>x.kind==="death"&&x.cardId===id&&x.seat===s.players[0].id),triggers=deaths.filter(x=>x.triggered),summons=rows.filter(x=>x.kind==="summon"&&x.cardId===id&&x.seat===s.players[0].id);
+ const rule=beetleBandRules(id,v),deaths=rows.filter((x):x is Extract<BeetleBandReceipt,{kind:"death"}>=>x.kind==="death"&&x.cardId===id&&x.seat===s.players[0].id),triggers=deaths.filter(x=>x.triggered),summons=rows.filter((x):x is Extract<BeetleBandReceipt,{kind:"summon"}>=>x.kind==="summon"&&x.cardId===id&&x.seat===s.players[0].id);
  assert.ok(triggers.length>=2);assert.equal(triggers.length,Math.floor(deaths.length/rule.threshold));assert.ok(deaths.every((x,i)=>x.before===i%rule.threshold&&x.after===(i+1)%rule.threshold&&x.threshold===rule.threshold));assert.equal(summons.length,triggers.length*rule.count);assert.equal(summons.filter(x=>x.result==="full").length,id===G?1:0);for(const r of summons){if(r.result==="full"){assert.equal(r.boardBefore,7);assert.equal(r.card,null);}else{assert.ok(r.boardBefore<7&&r.card?.taunt);assert.equal(r.card.poolCopies,0);assert.equal(r.card.attack,2);assert.equal(r.card.health,2);}}
  restore(observed.state);
  }
