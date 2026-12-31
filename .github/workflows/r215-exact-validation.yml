@@ -26,6 +26,20 @@ jobs:
           test "$(git rev-parse HEAD^)" = "8d7499eeadd1121f80f61744286504cda044a398"
           git show -s --format='%H %T %P' HEAD
       - run: npm ci --no-audit --no-fund
+      - name: Frozen parent actual lint diagnosis on identical runner and dependencies
+        run: |
+          mkdir -p /tmp/r244-lint-parent
+          git archive HEAD^ | tar -x -C /tmp/r244-lint-parent
+          ln -s "$PWD/node_modules" /tmp/r244-lint-parent/node_modules
+          cmp app/GameClient.tsx /tmp/r244-lint-parent/app/GameClient.tsx
+          cmp package-lock.json /tmp/r244-lint-parent/package-lock.json
+          cmp eslint.config.mjs /tmp/r244-lint-parent/eslint.config.mjs
+          set +e
+          (cd /tmp/r244-lint-parent && npm run lint)
+          parent_result=$?
+          set -e
+          echo R244_FROZEN_PARENT_LINT_EXIT=$parent_result
+          echo "Parent status is diagnostic only; exact candidate full original check follows and must pass."
       - run: npm run check
       - name: Obtain both actual economy Trinket artworks
         run: npm run assets:sync -- --card-id BG35_MagicItem_814 --card-id BG35_MagicItem_818
