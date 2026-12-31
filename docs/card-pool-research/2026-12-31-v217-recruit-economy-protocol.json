@@ -1,0 +1,23 @@
+{
+  "scope": "Frozen first 20 new + next4 old unconditional public initial lobbies, exact real paid acquisition and Bob gold/tier filtering, native pooled Battlecry draws and generated plain copies, old parent and observer/save parity; no promotion.",
+  "manifestSha256": "8a06d11019fd54394024bd6814c1267771bdad0b2a8b3222a2fdf6072b9cb1dc",
+  "baselineCommit": "3c8afc206c5b15fce250975af1325749ab7c7758",
+  "candidateFilesSha256": {
+    "lib/game/content.ts": "99dbe502a71f66c1125ba2741fc8de889091d402c6c202609c16951c1a77a7d6",
+    "lib/game/engine.ts": "57e40fa4ce16368a87c157cb583461ec18ab9db93383ddd1cc10cd3aef14956e",
+    "lib/game/lobby-systems.ts": "28b7a932f9f3fb48e34b2d346b57c8738eabe340dcfbba6fa1f4c763ffaf0628",
+    "lib/game/s15-rotation-v216.ts": "d9adb588ff4c0d8b2e1e240cd8446b0fd5d77734f49b23a2229150ab24f1e0fb",
+    "lib/game/s15-rotation-v217.ts": "807722b832fb8eea0a69c737df9a0a21cb152c78f48a233ba7f36985b715ff45",
+    "tests/trinket-recruit-economy-effects-batch4.test.ts": "eaed6f847b2404ad52d13279b3886ba29c232849670f7250933424ea4117820b",
+    "scripts/smoke-s15-v217-recruit-economy.ts": "dea44ff16decf1505444829acae9bbf3d7ca925c57972f1c73cf5e063d7d4980"
+  },
+  "baselineFilesSha256": {
+    "lib/game/content.ts": "9924f73527ae8febd4ff1433223b3cb65d3b98b6edc39018e3ab4515931d268b",
+    "lib/game/engine.ts": "a0090eec03eb33658db847dce7b861be6c350086b597d5aadf3ac08cbb6886c3",
+    "lib/game/lobby-systems.ts": "d02ae9a64a25e98a34cd03fa8fe5993d3b7eeab54d68f862a02f62d1eb8af7cf",
+    "lib/game/s15-rotation-v216.ts": "27c0c8f57958129d231609839a045e9968a883a1ff87226fd8e3e0eb49197505",
+    "tests/trinket-recruit-economy-effects-batch4.test.ts": "ff63ed59172eee0f374eb417e4eaf770f0810b469ad59e520b57ec7278c3238d",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "5b78d1a29ff587c4334439dce1e522efa81971dece6b45bd8ca86d61d72203f1"
+  }
+}
