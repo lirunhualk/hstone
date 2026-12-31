@@ -1,0 +1,29 @@
+{
+  "baseCommit": "ccca0c29d40ce7521c6085d1fbcdb56871cc159a",
+  "baseTree": "923ecd64f5422879527b9fd9f5f094fc11c93191",
+  "seedEnvelope": [
+    104090001,
+    104092000
+  ],
+  "manifestSha256": "5114f7abdfb2ddadabeae6478cccd26ad2419053a2a357879b8df13da9644d57",
+  "evidenceSha256": "80fc9239d6c61ed55cf1efcf926947b73cfb51adae0cc6c40ba86612a3535af2",
+  "sources": {
+    "lib/game/s15-rotation-v217.ts": "4675db1e89e0934615129724ede951735d40c163cea085b30e746df9233f64a8",
+    "lib/game/s15-rotation-v218.ts": "995f49b58dd570aad2fbfc8f02d7655e011454c748f10a71bc06d5f268635057",
+    "lib/game/content.ts": "23f4a29e0d5144ff8f5e638e5df4995304e5dee83dfd56cd6ee6fce29e336070",
+    "lib/game/engine.ts": "0025a385b53349cf3c96fc6d4e742f6fbba4ac3756a21877b4fade83a7acb55b",
+    "lib/game/save.ts": "1f0b7be7d9b0bcb8d14be22c172af9cb7095a551beab5951695603ef0b5064b3",
+    "scripts/smoke-s15-v218-bruiser.ts": "9e4fea67d18a772ca425c13a6db4ab33f13bef297666e8c548924312551339a5",
+    "tests/abyssal-bruiser-v218.test.ts": "086bd4a97d193b9fd6c703238beb513731fc3c21a0a8842a63a835ff63e20237",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "ccd55ffb0b3d07c51c4755c8b0d2c75ad513963c442bc2166a3a5587629bd748"
+  },
+  "gates": [
+    "20 new and 4 old unconditional independent seed clusters, no replacement or replay",
+    "actual paid native journey receipt and same input/control phase parity, frozen parent old exact",
+    "every live visible hand/board/shop history attack/health from actual owner Tavern count and ordinary/golden",
+    "all complete phases save-valid; no cross-version identity",
+    "all seven formal profiles reported honestly, no strength claim"
+  ],
+  "prelaunchCorrection": "Before any natural seed: helper idFor accepts string because GameState.contentVersion has string type. First TSC exit2 was annotation only; no executable logic, board assertions, or manifest changed."
+}

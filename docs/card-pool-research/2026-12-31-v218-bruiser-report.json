@@ -1,0 +1,87 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 724,
+    "saveChecks": 724,
+    "parityChecks": 724,
+    "nagaLobbies": 14,
+    "initialPoolCount": [
+      0,
+      11,
+      11,
+      0,
+      11,
+      11,
+      11,
+      11,
+      0,
+      0,
+      11,
+      11,
+      11,
+      11,
+      11,
+      11,
+      0,
+      0,
+      11,
+      11
+    ],
+    "observations": 551,
+    "byZone": {
+      "board": 494,
+      "shop": 39,
+      "hand": 18
+    },
+    "goldenObservations": 84,
+    "frozenShopObservations": 8,
+    "generatedObservations": 2,
+    "maxHistory": 102,
+    "purchases": 49,
+    "formalAiPurchases": 45,
+    "formalAiPlayed": 42,
+    "formalSeatProfiles": [
+      "economy",
+      "magnetic",
+      "deathrattle",
+      "balanced",
+      "powerLevel",
+      "tempo",
+      "triple"
+    ],
+    "allFinished": true
+  },
+  "old": {
+    "games": 4,
+    "phases": 132,
+    "saveChecks": 132,
+    "parityChecks": 132,
+    "nagaLobbies": 3,
+    "initialPoolCount": [
+      11,
+      11,
+      11,
+      0
+    ],
+    "observations": 84,
+    "byZone": {
+      "board": 78,
+      "shop": 6,
+      "hand": 0
+    },
+    "goldenObservations": 0,
+    "frozenShopObservations": 0,
+    "generatedObservations": 0,
+    "maxHistory": 48,
+    "purchases": 4,
+    "formalAiPurchases": 3,
+    "formalAiPlayed": 3,
+    "formalSeatProfiles": [
+      "triple",
+      "tempo"
+    ],
+    "allFinished": true
+  },
+  "rawSha256": "a6cd963a3bde12ff70e0f89816b0e016fbd869866ec97b14532d21503762a547",
+  "formalAiPromotion": false
+}
