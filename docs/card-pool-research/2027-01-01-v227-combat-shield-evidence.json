@@ -1,0 +1,133 @@
+{
+  "scope": "Two current greater trinkets Reinforced Shield 3→1 and Faerie Dragon Scale 3→4; existing native summon/dragon attack limit five/three unchanged. Specific price patch not located.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_886",
+          "dbfId": 110967,
+          "name": "Reinforced Shield",
+          "cost": 3,
+          "text": "[x]Whenever you summon\na minion, give it <b>Divine\nShield</b>. <i>(5 times per\ncombat.)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "UNDEAD"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_363",
+          "dbfId": 120870,
+          "name": "Faerie Dragon Scale",
+          "cost": 3,
+          "text": "[x]Whenever a friendly\nDragon attacks, give it\n<b>Divine Shield</b>.\n<i>(3 times per combat.)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "DRAGON"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_886",
+          "dbfId": 110967,
+          "name": "强固之盾",
+          "cost": 3,
+          "text": "每当你召唤一个随从时，使其获得<b>圣盾</b>。<i>（每场战斗限5次。）</i>5每当你召唤一个随从时，使其获得<b>圣盾</b>。<i>（还剩5次！）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "UNDEAD"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_363",
+          "dbfId": 120870,
+          "name": "精灵龙鳞",
+          "cost": 3,
+          "text": "每当一条友方的龙攻击时，使其获得<b>圣盾</b>。<i>（每场战斗限3次。）</i>3每当一条友方的龙攻击时，使其获得<b>圣盾</b>。<i>（还剩3次！）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "DRAGON"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_886",
+          "dbfId": 110967,
+          "name": "Reinforced Shield",
+          "cost": 1,
+          "text": "[x]Whenever you summon\na minion, give it <b>Divine\nShield</b>. <i>(5 times per\ncombat.)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "UNDEAD"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_363",
+          "dbfId": 120870,
+          "name": "Faerie Dragon Scale",
+          "cost": 4,
+          "text": "[x]Whenever a friendly\nDragon attacks, give it\n<b>Divine Shield</b>.\n<i>(3 times per combat.)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "DRAGON"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_886",
+          "dbfId": 110967,
+          "name": "强固之盾",
+          "cost": 1,
+          "text": "每当你召唤一个随从时，使其获得<b>圣盾</b>。<i>（每场战斗限5次。）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "UNDEAD"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_363",
+          "dbfId": 120870,
+          "name": "精灵龙鳞",
+          "cost": 4,
+          "text": "每当一条友方的龙攻击时，使其获得<b>圣盾</b>。<i>（每场战斗限3次。）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "DRAGON"
+          ]
+        }
+      ]
+    }
+  ]
+}

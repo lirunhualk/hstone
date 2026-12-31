@@ -1,0 +1,29 @@
+{
+  "baseCommit": "79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102",
+  "baseTree": "7f7970420d0f9a53a19d15c42dfaa11c239f6525",
+  "seedEnvelope": [
+    104210001,
+    104212000
+  ],
+  "manifestSha256": "822f088bfb906013ac3654e03d12ee7247c46048d218219038e79b0e0f7db90c",
+  "evidenceSha256": "e9f47558ed7971fb3d5c5ef87f402d581ee7d0c6bc85727f2a3d210ae0a572b5",
+  "sources": {
+    "lib/game/s15-rotation-v226.ts": "acc980710a7ede1e887ae646ddd57d4fe5e0be00cbd8166eb8f7ad0a3aa1bb8b",
+    "lib/game/s15-rotation-v227.ts": "4f6a303b482e05222f7156a8f68e74dbee152768fa957259bc63c4354c4bd913",
+    "lib/game/content.ts": "5f502fdc74f3f07186339a2f44ffe10cec6799a2af6742dcc543a0da0793aa24",
+    "lib/game/engine.ts": "e8dc49f2980c1261abb4cedf53678a3c64c3ea0a5ca1f5874d5eecbb737e500a",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "5011b6baad07bc5072969ac12a1d1fa8bb196cd4cc13af926de2c0c420526231",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/smoke-s15-v227-combat-shield.ts": "1a8378168f517beeffe0be19239672970f83478ba7540de65170db9c70d58a56",
+    "tests/combat-shield-prices-v227.test.ts": "39e7042f77a7e6dbbfb8ffc33ee8f68a1b4e59dafbdef86f11735f388c9d50c6",
+    "tests/frostlamp-season.test.ts": "0340ac9d6376101003e1d103fd569f24f996a8f4732001166d343de9be6087b8",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "983816d78c19dead1b6c7ca24606b8684e221d088f3e20f3e31b1279e0ce6333"
+  },
+  "gates": [
+    "Independent 20 new +4 fixed parent old unconditional native games, strict save/phase parity, receipt accuracy and old exact behavior, no reuse or policy promotion.",
+    "Only two actual new printed fees, native attack/summon shield limits unchanged, legal actual acquisition all eight controlled seats, independent actual Souvenir Stand copies, preexisting shield/other tribe and ghost boundaries.",
+    "All historical 144 actual plus 12 new mandatory browser contexts."
+  ]
+}

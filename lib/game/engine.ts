@@ -1,3 +1,4 @@
+import {isCombatShieldPriceTrinket} from "./s15-rotation-v227.ts";
 import {hasV226Rules,isMechCombatPriceTrinket,S15_FRIDGE_MAGNET_ID} from "./s15-rotation-v226.ts";
 import {hasV225Rules,isBoarStickerPriceTrinket} from "./s15-rotation-v225.ts";
 import {hasV224Rules,isLorewalkerPriceTrinket} from "./s15-rotation-v224.ts";
@@ -749,6 +750,7 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isCombatShieldPriceTrinket(cardId))combatShieldObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isMechCombatPriceTrinket(cardId))mechCombatObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isBoarStickerPriceTrinket(cardId))boarStickerObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isLorewalkerPriceTrinket(cardId))lorewalkerObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
@@ -773,6 +775,10 @@ export type GroundbreakerReceipt=
  |{kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
  |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;handBefore:number;draw:RecruitDraw|null}
  |{kind:"growth";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;golden:boolean;spellCount:number;threshold:number;attack:number;health:number;sourceBefore:{attack:number;health:number};sourceAfter:{attack:number;health:number};left:null|{id:string;before:{attack:number;health:number};after:{attack:number;health:number}};hasPortrait:boolean;sourceIndex:number};
+export type CombatShieldReceipt=
+ |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |{kind:"shield";seat:PlayerId;round:number;id:string;cardId:string;ghost:boolean;targetId:string;tribes:readonly Tribe[];tribe:Tribe;before:number;after:number;shield:boolean;retentionMultiplier:number};
+const combatShieldObservers=new WeakMap<GameState,(r:CombatShieldReceipt)=>void>();
 export type MechCombatReceipt=
  |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
  |Extract<DeathRewardReceipt,{kind:"reward"}>
@@ -5149,6 +5155,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const combatShieldObserver=combatShieldObservers.get(state);
+    if(combatShieldObserver)for(const d of drawn.filter(d=>isCombatShieldPriceTrinket(d.cardId)))combatShieldObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const mechCombatObserver=mechCombatObservers.get(state);
     if(mechCombatObserver)for(const d of drawn.filter(d=>isMechCombatPriceTrinket(d.cardId)))mechCombatObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const boarObserver=boarStickerObservers.get(state);
@@ -34178,6 +34186,7 @@ function triggerCombatAttackTrinkets(
             : {}),
           message: `${dragonScale.name}使正在攻击的${attacker.name}获得圣盾（本场第${uses + 1}次）。`,
         });
+        combatShieldObservers.get(context.state)?.({kind:"shield",seat:ownerId,round:context.state.round,id:dragonScale.id,cardId:dragonScale.cardId,ghost:context.ghostOwnerId===ownerId,targetId:attacker.instanceId,tribes:[...attacker.tribes],tribe:attacker.tribe,before:uses,after:trinketCombatCounter(context,ownerId,dragonScale,"uses"),shield:attacker.divineShield,retentionMultiplier:gain.retentionMultiplier});
       }
     }
   }
@@ -34307,6 +34316,8 @@ function triggerCombatSummonTrinkets(
         "uses",
         uses + 1,
       );
+      const observer=combatShieldObservers.get(context.state);
+      if(observer){const event=context.events.at(-1);observer({kind:"shield",seat:ownerId,round:context.state.round,id:reinforcedShield.id,cardId:reinforcedShield.cardId,ghost:context.ghostOwnerId===ownerId,targetId:summoned.instanceId,tribes:[...summoned.tribes],tribe:summoned.tribe,before:uses,after:trinketCombatCounter(context,ownerId,reinforcedShield,"uses"),shield:summoned.divineShield,retentionMultiplier:event?.retentionMultiplier??0});}
     }
   }
 
@@ -47170,6 +47181,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Observes actual payment and successful native shield grants, without changing decisions. */
+export function advanceHeadlessGameWithCombatShieldDiagnostics(state:GameState,observe:(r:CombatShieldReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:CombatShieldReceipt[]=[];combatShieldObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{combatShieldObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Detached current Mech combat Trinket source and actual threshold/reward/summon receipts. */
 export function advanceHeadlessGameWithMechCombatDiagnostics(state:GameState,observe:(r:MechCombatReceipt)=>void):GameState{

@@ -1,0 +1,95 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 722,
+    "saveChecks": 722,
+    "parityChecks": 722,
+    "dragonLobbies": 9,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_886",
+        "offers": 8,
+        "affordable": 8,
+        "chosen": 5,
+        "acquisitions": 5,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free",
+          "free",
+          "free",
+          "free"
+        ],
+        "shields": 121,
+        "ghostShields": 4,
+        "retained": 0,
+        "maximumObservedUse": 5,
+        "profiles": [
+          "deathrattle",
+          "magnetic",
+          "economy"
+        ]
+      },
+      {
+        "cardId": "BG32_MagicItem_363",
+        "offers": 8,
+        "affordable": 8,
+        "chosen": 3,
+        "acquisitions": 3,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free",
+          "free"
+        ],
+        "shields": 46,
+        "ghostShields": 0,
+        "retained": 7,
+        "maximumObservedUse": 3,
+        "profiles": [
+          "balanced",
+          "powerLevel"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 150,
+    "saveChecks": 150,
+    "parityChecks": 150,
+    "dragonLobbies": 4,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_886",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "shields": 0,
+        "ghostShields": 0,
+        "retained": 0,
+        "maximumObservedUse": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG32_MagicItem_363",
+        "offers": 2,
+        "affordable": 2,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "shields": 0,
+        "ghostShields": 0,
+        "retained": 0,
+        "maximumObservedUse": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "5235c1f42819ecdd58f6dd5bc73573bb1aa6d694ad1483bec370d0a8eb78af42",
+  "formalAiPromotion": false
+}
