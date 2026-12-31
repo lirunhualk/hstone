@@ -1,0 +1,29 @@
+{
+  "baseCommit": "961d773a58957ef15e2c457ad7fb310c70e25bce",
+  "baseTree": "67dc9024fb9f4803f2b665a1eecf605b8365f646",
+  "seedEnvelope": [
+    104240001,
+    104242000
+  ],
+  "manifestSha256": "ad76f5c085a867a23fef3c826713e9e38f4c763d4c894c355fccaed339505561",
+  "evidenceSha256": "c17e42430c42e181e449138c668b299d4de33e6817664a70b1bb680959978fb3",
+  "sources": {
+    "lib/game/s15-rotation-v228.ts": "34437bc143788153c12cff66a503e1ffeac50a2c1d65e4092a3d4b974fc7e9b1",
+    "lib/game/s15-rotation-v229.ts": "4b5d6a26133414dc277f94010fc28998c7da5ea3bd5def7ae737ee166039fda7",
+    "lib/game/content.ts": "7e36929afa6708f98a5eb5d20b8e2e2207d39ca011bf19aa260c3c5d5a1a0de8",
+    "lib/game/engine.ts": "118189ad64bbb97872bea0ee92e449043ef9158d2af8bea88e16400b39b48019",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "41e7b21b6ec53ebeb7b0a1f8595380110a8321fb973200737307fbc38826665e",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/smoke-s15-v229-beetle-band.ts": "96159eef3e22fb31f689e0fb39eaf2af1609f472e927e42603d862ac25c3f3b1",
+    "tests/beetle-band-v229.test.ts": "37d0de7d0222376644c1f70760b5c5392a85e4d2062efada4dc264e60dc3b92f",
+    "tests/frostlamp-season.test.ts": "7775ee2ea04d5d5537b251df1aa52ff11f1cb325986552b503fb2f8f7aebbb96",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "abebe7e39c4a2b40d91bc73b41745cab84fe78920c0c5df4497a11feb55da858"
+  },
+  "gates": [
+    "Independent 20 new +4 fixed released v228 parent old unconditional natural native, strict saves/observer parity and old exact parent parity, single hosted run, no replay or AI promotion.",
+    "Only Greater 5\u21924 gold and threshold7\u21928; Lesser 0/5 unchanged; controlled actual friendly deaths, Beast summon stock/bonuses/capacity/ghost/duplicate/cross-combat reset.",
+    "168 prior published actual and twelve new old/new three-width controls for both tiers, all original gates retained."
+  ]
+}

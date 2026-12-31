@@ -1,0 +1,111 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 736,
+    "saveChecks": 736,
+    "parityChecks": 736,
+    "beastLobbies": 14,
+    "byCard": [
+      {
+        "cardId": "BG32_MagicItem_860",
+        "offers": 7,
+        "affordable": 7,
+        "chosen": 3,
+        "acquisitions": 3,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free",
+          "free"
+        ],
+        "deaths": 246,
+        "triggers": 39,
+        "ghostTriggers": 2,
+        "summonAttempts": 39,
+        "inserted": 39,
+        "full": 0,
+        "ghostInserted": 2,
+        "grown": 0,
+        "profiles": [
+          "tempo",
+          "triple"
+        ]
+      },
+      {
+        "cardId": "BG32_MagicItem_860t",
+        "offers": 8,
+        "affordable": 8,
+        "chosen": 2,
+        "acquisitions": 2,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free"
+        ],
+        "deaths": 80,
+        "triggers": 6,
+        "ghostTriggers": 0,
+        "summonAttempts": 12,
+        "inserted": 12,
+        "full": 0,
+        "ghostInserted": 0,
+        "grown": 0,
+        "profiles": [
+          "deathrattle",
+          "powerLevel"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 146,
+    "saveChecks": 146,
+    "parityChecks": 146,
+    "beastLobbies": 3,
+    "byCard": [
+      {
+        "cardId": "BG32_MagicItem_860",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 0,
+        "sources": [
+          "free"
+        ],
+        "deaths": 121,
+        "triggers": 19,
+        "ghostTriggers": 0,
+        "summonAttempts": 19,
+        "inserted": 19,
+        "full": 0,
+        "ghostInserted": 0,
+        "grown": 0,
+        "profiles": [
+          "tempo"
+        ]
+      },
+      {
+        "cardId": "BG32_MagicItem_860t",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "deaths": 0,
+        "triggers": 0,
+        "ghostTriggers": 0,
+        "summonAttempts": 0,
+        "inserted": 0,
+        "full": 0,
+        "ghostInserted": 0,
+        "grown": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "fb5f74e133ab87bbbc3345ed8ffb4dd0139010c3bad5347105c5a1676345c9e5",
+  "formalAiPromotion": false
+}
