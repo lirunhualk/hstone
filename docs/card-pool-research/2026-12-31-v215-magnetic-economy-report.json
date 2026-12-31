@@ -1,0 +1,84 @@
+{
+  "spec": {
+    "blockStart": 103990001,
+    "blockSize": 2000,
+    "salt": "r247-v215-magnetic-economy-native-v1",
+    "candidateCount": 2000
+  },
+  "manifestSha256": "d4fb4c01bb2fbb19fe5a9ea784e3156224b72c831e4e4c0356956c9d7d0e1960",
+  "rawSha256": "796d2e94177e95f2aca49872177706bec728b73b68c87061af8914296663eb6e",
+  "summary": {
+    "new": {
+      "games": 20,
+      "phases": 728,
+      "saves": 728,
+      "offers": 31,
+      "affordable": 31,
+      "chosen": 11,
+      "paid": 11,
+      "free": 0,
+      "actualPaid": 17,
+      "handDraws": 14,
+      "shopDraws": 70,
+      "handNoDraw": 2,
+      "shopNoDraw": 0,
+      "attachments": 38,
+      "singleEdge": 0,
+      "doubleEdge": 38,
+      "byCard": {
+        "BG35_MagicItem_743": 6,
+        "BG35_MagicItem_742": 3,
+        "BG35_MagicItem_301": 2
+      },
+      "acquisitionProfiles": {
+        "balanced": 3,
+        "deathrattle": 3,
+        "magnetic": 2,
+        "economy": 2,
+        "tempo": 1
+      },
+      "acquisitionSources": {
+        "paid": 11
+      },
+      "effectProfiles": {
+        "balanced": 19,
+        "deathrattle": 41,
+        "magnetic": 17,
+        "economy": 28,
+        "tempo": 19
+      }
+    },
+    "old": {
+      "games": 4,
+      "phases": 152,
+      "saves": 152,
+      "offers": 6,
+      "affordable": 6,
+      "chosen": 1,
+      "paid": 1,
+      "free": 0,
+      "actualPaid": 5,
+      "handDraws": 0,
+      "shopDraws": 7,
+      "handNoDraw": 0,
+      "shopNoDraw": 0,
+      "attachments": 0,
+      "singleEdge": 0,
+      "doubleEdge": 0,
+      "byCard": {
+        "BG35_MagicItem_743": 1
+      },
+      "acquisitionProfiles": {
+        "balanced": 1
+      },
+      "acquisitionSources": {
+        "paid": 1
+      },
+      "effectProfiles": {
+        "balanced": 7
+      }
+    },
+    "parity": 880,
+    "promotion": false
+  }
+}
