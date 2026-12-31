@@ -1,8 +1,9 @@
+import {hasV220Rules} from "./s15-rotation-v220.ts";
 import type {MinionDefinition} from "./types.ts";
 /** Fixed 260747 printed minion is no longer ordinary stock. Its explicit
  * Portrait generation remains supported in this existing mixed-rule mode. */
 export const S15_V219_ROSTER_VERSION="battlegrounds-36.0.3-247416-s15-mix-v219";
-export function hasV219Rules(version:unknown):boolean{return version===S15_V219_ROSTER_VERSION;}
+export function hasV219Rules(version:unknown):boolean{return version===S15_V219_ROSTER_VERSION||hasV220Rules(version);}
 export const S15_GROUNDBREAKER_OLD_ID="BG31_035";
 export const S15_GROUNDBREAKER_ID="s15-BG31_035";
 export const S15_GROUNDBREAKER_PORTRAIT_ID="BG35_MagicItem_924";

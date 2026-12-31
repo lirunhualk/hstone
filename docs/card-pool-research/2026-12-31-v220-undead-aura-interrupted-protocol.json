@@ -1,0 +1,27 @@
+{
+  "baseCommit": "7e10bcc5b2286fdac613fde7b3eac694d6506e29",
+  "baseTree": "629d996a13057c59d7cadce72f66f2bbf6d9af64",
+  "seedEnvelope": [
+    104110001,
+    104112000
+  ],
+  "manifestSha256": "2ab173f524fa6e897f5dd19602cf9ca55a4e2c0189b79b93d12629c6eaa8e190",
+  "evidenceSha256": "dbcbd57a57e696e2df1130cbcec6b27747607f6d3105cfe953be1f36748db038",
+  "sources": {
+    "lib/game/s15-rotation-v219.ts": "b203fc6ff0d71754a9d5c0303c7a59e3dbc8a9b00eb2e3d62ffab6012df5aeb4",
+    "lib/game/s15-rotation-v220.ts": "114de1cfdb45da2008a1cc7f12407cef1aaa47ae2b4172b588915d879798e1cd",
+    "lib/game/content.ts": "66624ba80992259050bfcb0c7e5999e8eae383be3a8dbc29f2768eab8e0af1b4",
+    "lib/game/engine.ts": "e2fd54d42965ab980dad712e8ade04968a50443e7000b88a800db1af97065609",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "c9b82e3caff5c738dae7fa31649e75796b470d95e3a0a207b0cbad1c22c92fa8",
+    "scripts/smoke-s15-v220-undead-aura.ts": "b487935cd912c56b1d8e7d3e90b65a6151b74bb496972b80b2cf893edfeeff5e",
+    "tests/undead-aura-prices-v220.test.ts": "8f43e678a1ddb683f246cf0793e64022d4a0274e8471f4e693b37b3c386e7fc7",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "24aa9346964fb06b2683ca14b2541e07901b7c7c371d90b664b5507466d0ec1b"
+  },
+  "gates": [
+    "20 new +4 old unconditional initial hashed lobbies; all complete, native observer parity, legal full saves, exact old parent",
+    "Offers/acquisitions real legal price and explicit free aliases; Army attack delta exact, health unchanged, actual eligible target growth",
+    "No AI promotion, no reroll/selection/replay. Cloud reset before first natural launch; rebuilt same approved scope and fixed test type and fixture before freezing."
+  ]
+}

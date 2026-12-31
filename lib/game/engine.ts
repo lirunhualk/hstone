@@ -1,3 +1,4 @@
+import {hasV220Rules,isUndeadAuraPriceTrinket,S15_COMFY_COFFIN_ID,S15_GREATER_COFFIN_ID,S15_ENIGMATIC_HEADSTONE_ID} from "./s15-rotation-v220.ts";
 import {hasV219Rules,groundbreakerId,S15_GROUNDBREAKER_PORTRAIT_ID} from "./s15-rotation-v219.ts";
 import {hasV217Rules,isRecruitEconomyTrinket,bobBleheadGold} from "./s15-rotation-v217.ts";
 import {hasV216Rules,S15_JAR_O_GEMS_ID} from "./s15-rotation-v216.ts";
@@ -613,8 +614,8 @@ const NOMI_TAG_BUFF_BY_CARD_ID: Readonly<
 const COMFORTABLE_COFFIN_ATTACK_BY_CARD_ID: Readonly<
   Record<string, number>
 > = {
-  BG30_MagicItem_547: 1,
-  BG30_MagicItem_547t: 2,
+  [S15_COMFY_COFFIN_ID]: 1,
+  [S15_GREATER_COFFIN_ID]: 2,
 };
 const LOREWALKER_SCROLL_BUFF_BY_CARD_ID: Readonly<
   Record<string, { attack: number; health: number }>
@@ -742,6 +743,7 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isUndeadAuraPriceTrinket(cardId)||cardId===S15_GREATER_COFFIN_ID)undeadAuraObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)groundbreakerObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isRecruitEconomyTrinket(cardId))recruitEconomyObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(cardId===S15_JAR_O_GEMS_ID)jarObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
@@ -759,6 +761,19 @@ export type GroundbreakerReceipt=
  |{kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
  |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;handBefore:number;draw:RecruitDraw|null}
  |{kind:"growth";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;golden:boolean;spellCount:number;threshold:number;attack:number;health:number;sourceBefore:{attack:number;health:number};sourceAfter:{attack:number;health:number};left:null|{id:string;before:{attack:number;health:number};after:{attack:number;health:number}};hasPortrait:boolean;sourceIndex:number};
+export type UndeadAuraReceipt=
+ |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |{kind:"pulse";seat:PlayerId;profile:string;round:number;id:string;cardId:string;source:"tavernSpell"|"endTurn";spellDefinitionId?:string;fromHand?:boolean;repetitions:number;attack:number;armyBefore:number;armyAfter:number;healthBefore:number;healthAfter:number;targets:{id:string;before:number;after:number}[]};
+const undeadAuraObservers=new WeakMap<GameState,(r:UndeadAuraReceipt)=>void>();
+function undeadAuraStart(state:GameState,player:PlayerState){
+ const observer=undeadAuraObservers.get(state);if(!observer)return;
+ const targets=ownedTrinketBuffTargets(player).filter(m=>minionHasTribe(m,"undead")).map(m=>({m,before:m.attack}));
+ return {observer,targets,armyBefore:player.undeadArmyAttackBonus,healthBefore:player.undeadArmyHealthBonus};
+}
+function undeadAuraEnd(state:GameState,player:PlayerState,definition:TrinketDefinition,before:ReturnType<typeof undeadAuraStart>,source:"tavernSpell"|"endTurn",attack:number,repetitions:number,spellDefinitionId?:string,fromHand?:boolean){
+ if(!before)return;
+ before.observer({kind:"pulse",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,source,spellDefinitionId,fromHand,repetitions,attack,armyBefore:before.armyBefore,armyAfter:player.undeadArmyAttackBonus,healthBefore:before.healthBefore,healthAfter:player.undeadArmyHealthBonus,targets:before.targets.map(({m,before})=>({id:m.instanceId,before,after:m.attack}))});
+}
 const groundbreakerObservers=new WeakMap<GameState,(r:GroundbreakerReceipt)=>void>();
 const recruitEconomyObservers=new WeakMap<GameState,(r:RecruitEconomyReceipt)=>void>();
 function recruitDrawSnapshot(state:GameState,minion:BoardMinionInstance,before:Record<string,number>):RecruitDraw{
@@ -967,7 +982,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV219Rules(state.contentVersion)&&definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)||(hasV217Rules(state.contentVersion)&&isRecruitEconomyTrinket(definition.cardId))||(hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV220Rules(state.contentVersion)&&isUndeadAuraPriceTrinket(definition.cardId))||(hasV219Rules(state.contentVersion)&&definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)||(hasV217Rules(state.contentVersion)&&isRecruitEconomyTrinket(definition.cardId))||(hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -4431,8 +4446,10 @@ function applyOfficialTrinketAtEndOfTurn(
     }
     return;
   }
-  if (definition.cardId === "BG32_MagicItem_276") {
+  if (definition.cardId === S15_ENIGMATIC_HEADSTONE_ID) {
+    const before=undeadAuraStart(state,player);
     improveUndeadArmyFromTrinket(player, 2 * repetitions, 0);
+    undeadAuraEnd(state,player,definition,before,"endTurn",2*repetitions,repetitions);
     return;
   }
   if (definition.cardId === "BG32_MagicItem_817") {
@@ -5062,6 +5079,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const undeadObserver=undeadAuraObservers.get(state);
+    if(undeadObserver)for(const d of drawn.filter(d=>isUndeadAuraPriceTrinket(d.cardId)||d.cardId===S15_GREATER_COFFIN_ID))undeadObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const groundbreakerObserver=groundbreakerObservers.get(state);
     if(groundbreakerObserver)for(const d of drawn.filter(d=>d.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID))groundbreakerObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const recruitObserver=recruitEconomyObservers.get(state);
@@ -9019,10 +9038,11 @@ function applyAfterTavernSpellCastTrinkets(
   spellDefinitionId:string,
   castByPlayer:boolean,
 ): void {
-  for (const { value: attack } of configuredOwnedTrinkets(
+  for (const { definition,value: attack } of configuredOwnedTrinkets(
     player,
     COMFORTABLE_COFFIN_ATTACK_BY_CARD_ID,
   )) {
+    const before=undeadAuraStart(state,player);
     player.undeadArmyAttackBonus += attack;
     buffMinions(
       [
@@ -9036,6 +9056,7 @@ function applyAfterTavernSpellCastTrinkets(
       player.board,
       player,
     );
+    undeadAuraEnd(state,player,definition,before,"tavernSpell",attack,1,spellDefinitionId,fromHand);
   }
   for (const { value } of configuredOwnedTrinkets(
     player,
@@ -47034,6 +47055,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Native Undead aura prices and pulses, observer detached from gameplay. */
+export function advanceHeadlessGameWithUndeadAuraDiagnostics(state:GameState,observe:(r:UndeadAuraReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:UndeadAuraReceipt[]=[];undeadAuraObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{undeadAuraObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Read-only native Groundbreaker portrait and exact buff pulses for headless audit. */
 export function advanceHeadlessGameWithGroundbreakerDiagnostics(state:GameState,observe:(r:GroundbreakerReceipt)=>void):GameState{

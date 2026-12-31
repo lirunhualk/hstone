@@ -1,296 +1,74 @@
-name: "R258 Gallywix dedicated savings display: full historical, Aranna, Loh and Gallywix browser gates"
+name: "R259 frozen second natural sample (validation only, no deploy)"
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  exact-natural:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 40
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 7e10bcc5b2286fdac613fde7b3eac694d6506e29
-          fetch-depth: 9
+          ref: 0c605aa138a26e2dce7bc64d52468fcaef686ad5
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Exact parent and tree, no changes to native engine, AI, save or content
+      - name: Exact staging tree, parent, frozen source and first partial archive
         run: |
-          test "$(git rev-parse HEAD)" = "7e10bcc5b2286fdac613fde7b3eac694d6506e29"
-          test "$(git rev-parse HEAD^{tree})" = "629d996a13057c59d7cadce72f66f2bbf6d9af64"
-          test "$(git rev-parse HEAD^)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
-          git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
-      - name: Fast exact bytes check before dependency install or heavy gates
-        run: |
+          test "$(git rev-parse HEAD)" = "0c605aa138a26e2dce7bc64d52468fcaef686ad5"
+          test "$(git rev-parse HEAD^{tree})" = "eb54b478660a87c85ec1ed3873bf3b614b29a022"
+          test "$(git rev-parse HEAD^)" = "7e10bcc5b2286fdac613fde7b3eac694d6506e29"
           python - <<'PY'
-          import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"ee395bdc6e986adf0a0b29c44e4b1c4e3469ca636d44abf079e3a2d801c0d80e","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa","scripts/verify-loh-progress-browser.mjs":"f93f2b7c442c9579e2cc3895c59148c04074d40b4ecfaf81499a817cacfc79bc","scripts/verify-aranna-progress-browser.mjs":"328d441ef3dfc33ac7a130664e4ebe01e02474c1cddafdca1f4b6daa5a69ea2e"}''')
-          bad=[]
-          for name,want in expected.items():
-              p=pathlib.Path(name)
-              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
-              if got!=want: bad.append((name,want,got))
-          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
-          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
-          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          import pathlib,hashlib,json,subprocess,gzip
+          p="docs/card-pool-research/2026-12-31-v220-undead-aura"
+          read=lambda f:pathlib.Path(f).read_bytes()
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          protocol=json.loads(read(p+"-protocol.json"))
+          assert sha(read(p+"-protocol.json"))=="7e6cde40e647611fb6a45dfbb446b502422b361cb3950b31194ae90bc95e07a8"
+          assert sha(read(p+"-seeds.json"))==protocol["manifestSha256"]
+          assert sha(read(p+"-evidence.json"))==protocol["evidenceSha256"]
+          for f,h in protocol["sources"].items():
+              b=subprocess.check_output(["git","show","HEAD^:"+f]) if f=="scripts/ai-seed-ledger.ts" else read(f)
+              assert sha(b)==h,f
+          old=json.loads(read(p+"-interrupted-protocol.json"))
+          assert sha(read(p+"-interrupted-protocol.json"))=="e111cad314906482338e97505e45f08f96a810f012e8bc570df5884fd6d5746f"
+          assert sha(read(p+"-interrupted-seeds.json"))==old["manifestSha256"]
+          assert sha(read("scripts/smoke-s15-v220-undead-aura-interrupted.ts"))==old["sources"]["scripts/smoke-s15-v220-undead-aura.ts"]
+          raw=gzip.decompress(read(p+"-interrupted-raw.jsonl.gz"))
+          assert sha(raw)=="c2baad3fe4fa946378efd447e7f1438ab3d46fbbdcdfde60c89719c5abcb4a8d"
+          rows=[json.loads(line) for line in raw.splitlines()]
+          assert len(rows)==14 and all(r["status"]=="gameOver" and not r["old"] and r["phases"]==r["saves"]==r["parity"] for r in rows)
+          assert sum(r["phases"] for r in rows)==484
+          print("EXACT_NATURAL_PREFLIGHT_OK",len(protocol["sources"]),"14 prior rows kept separately")
           PY
       - run: npm ci --no-audit --no-fund
-      - name: Exact AST nine-operand short-circuit proof and same-rule targeted GameClient lint
+      - name: Native controls and TypeScript
         run: |
-          git worktree add --detach /tmp/r258-prior HEAD^
-          git worktree add --detach /tmp/r257-prior HEAD^^
-          git worktree add --detach /tmp/r256-prior HEAD^^^
-          ln -s "$PWD/node_modules" /tmp/r256-prior/node_modules
-          ln -s "$PWD/node_modules" /tmp/r257-prior/node_modules
-          ln -s "$PWD/node_modules" /tmp/r258-prior/node_modules
-          (cd /tmp/r256-prior && node scripts/verify-interaction-lock-boolean.mjs)
-          (cd /tmp/r257-prior && node scripts/verify-aranna-presentation-scope.mjs)
-          (cd /tmp/r258-prior && node scripts/verify-loh-presentation-scope.mjs)
-          node scripts/verify-gallywix-presentation-scope.mjs
-          ./node_modules/.bin/eslint app/GameClient.tsx lib/game/hero-powers.ts
-      - run: npm run check
-      - name: Obtain prior three and current ordinary/golden actual artworks
-        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924
-      - run: npm run build:pages
-      - name: Three exact frozen research candidates reconstructed and prior and current original journals verified without replay
+          node --experimental-strip-types --test tests/undead-aura-prices-v220.test.ts
+          npm run typecheck
+      - name: Frozen independent complete natural new block, no replay
         run: |
-          node scripts/verify-ai-pendant-visible-v7-archive.mjs
-          node scripts/verify-ai-music-visible-v7-archive.mjs
-          node scripts/verify-ai-bob-visible-v7-archive.mjs
-          git worktree add --detach /tmp/r255-parent HEAD^^^^
-          mkdir -p /tmp/r254-parent
-          git archive HEAD^^^^^ | tar -xf - -C /tmp/r254-parent
-          (
-            cd /tmp/r255-parent
-            node scripts/verify-v218-bruiser-archive.mjs
-            node --experimental-strip-types scripts/smoke-s15-v218-bruiser.ts --baseline-dir /tmp/r254-parent --manifest docs/card-pool-research/2026-12-31-v218-bruiser-seeds.json --protocol docs/card-pool-research/2026-12-31-v218-bruiser-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v218-bruiser-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v218-bruiser-report.json
-          )
-          node scripts/verify-v219-groundbreaker-archive.mjs
-          node --experimental-strip-types scripts/smoke-s15-v219-groundbreaker.ts --baseline-dir /tmp/r255-parent --manifest docs/card-pool-research/2026-12-31-v219-groundbreaker-seeds.json --protocol docs/card-pool-research/2026-12-31-v219-groundbreaker-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v219-groundbreaker-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v219-groundbreaker-report.json
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r258-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Check normal system fonts for real Chinese screenshot evidence
+          mkdir -p /tmp/r259-parent /tmp/r259-natural
+          git archive HEAD^ | tar -xf - -C /tmp/r259-parent
+          P=docs/card-pool-research/2026-12-31-v220-undead-aura
+          echo "R259_NEW_BLOCK_STARTED 104120001 104122000"
+          node --experimental-strip-types scripts/smoke-s15-v220-undead-aura.ts --baseline-dir /tmp/r259-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --raw /tmp/r259-natural/raw.jsonl --report /tmp/r259-natural/report.json
+      - name: Always emit unaltered original raw and report bytes without replay
+        if: always()
         run: |
-          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
-            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
-              fc-cache -f
-            else
-              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
-            fi
+          if test -f /tmp/r259-natural/raw.jsonl; then
+            wc -l /tmp/r259-natural/raw.jsonl
+            sha256sum /tmp/r259-natural/raw.jsonl
+            gzip -n -c /tmp/r259-natural/raw.jsonl | base64 -w 1000 | sed 's/^/R259_RAW_B64 /'
           fi
-          fc-list :lang=zh family | sort -u
-          fc-match :lang=zh
-      - name: All 18 real v217/v216 flows at three viewports plus every actual lock and handoff
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r258-browser
-          FONTCONFIG_PATH: /etc/fonts
-          FONTCONFIG_FILE: /etc/fonts/fonts.conf
-        run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
-      - name: Actual new and old Abyssal Bruiser gold, real user cast, frozen save and reload in three widths
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r258-browser
-          FONTCONFIG_PATH: /etc/fonts
-          FONTCONFIG_FILE: /etc/fonts/fonts.conf
-        run: node --experimental-strip-types scripts/verify-v218-bruiser-browser.mjs
-      - name: Actual six new and old Groundbreaker Portrait choices, payment, real play, and two full-state reloads at each width
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r258-browser
-          FONTCONFIG_PATH: /etc/fonts
-          FONTCONFIG_FILE: /etc/fonts/fonts.conf
-        run: node --experimental-strip-types scripts/verify-v219-groundbreaker-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
-  aranna-real-browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    env:
-      NODE_OPTIONS: --max-old-space-size=4096
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: 7e10bcc5b2286fdac613fde7b3eac694d6506e29
-          fetch-depth: 9
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-      - name: Exact parent and tree, no changes to native engine, AI, save or content
-        run: |
-          test "$(git rev-parse HEAD)" = "7e10bcc5b2286fdac613fde7b3eac694d6506e29"
-          test "$(git rev-parse HEAD^{tree})" = "629d996a13057c59d7cadce72f66f2bbf6d9af64"
-          test "$(git rev-parse HEAD^)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
-          git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
-      - name: Fast exact bytes check before dependency install or heavy gates
-        run: |
-          python - <<'PY'
-          import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"ee395bdc6e986adf0a0b29c44e4b1c4e3469ca636d44abf079e3a2d801c0d80e","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa","scripts/verify-loh-progress-browser.mjs":"f93f2b7c442c9579e2cc3895c59148c04074d40b4ecfaf81499a817cacfc79bc","scripts/verify-aranna-progress-browser.mjs":"328d441ef3dfc33ac7a130664e4ebe01e02474c1cddafdca1f4b6daa5a69ea2e"}''')
-          bad=[]
-          for name,want in expected.items():
-              p=pathlib.Path(name)
-              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
-              if got!=want: bad.append((name,want,got))
-          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
-          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
-          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
-          PY
-      - run: npm ci --no-audit --no-fund
-      - name: Exact Gallywix-only scope and unchanged Aranna true native regression
-        run: |
-          node scripts/verify-gallywix-presentation-scope.mjs
-          node --experimental-strip-types --test tests/aranna-attack-progress.test.ts
-      - name: Obtain original supported card artworks and actual Pages build
-        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924
-      - run: npm run build:pages
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r258-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Check normal system fonts for real Chinese screenshot evidence
-        run: |
-          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
-            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
-              fc-cache -f
-            else
-              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
-            fi
+          if test -f /tmp/r259-natural/report.json; then
+            sha256sum /tmp/r259-natural/report.json
+            base64 -w 1000 /tmp/r259-natural/report.json | sed 's/^/R259_REPORT_B64 /'
+            cat /tmp/r259-natural/report.json
           fi
-          fc-list :lang=zh family | sort -u
-          fc-match :lang=zh
-      - name: Six real uninterrupted Aranna old/current UI contexts and persistent attack countdown
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r258-browser
-          FONTCONFIG_PATH: /etc/fonts
-          FONTCONFIG_FILE: /etc/fonts/fonts.conf
-        run: node --experimental-strip-types scripts/verify-aranna-progress-browser.mjs
-      - name: Exact candidate tree remains unchanged
-        run: git diff --exit-code
-  loh-real-browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    env:
-      NODE_OPTIONS: --max-old-space-size=4096
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: 7e10bcc5b2286fdac613fde7b3eac694d6506e29
-          fetch-depth: 9
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-      - name: Exact parent and tree, no changes to native engine, AI, save or content
-        run: |
-          test "$(git rev-parse HEAD)" = "7e10bcc5b2286fdac613fde7b3eac694d6506e29"
-          test "$(git rev-parse HEAD^{tree})" = "629d996a13057c59d7cadce72f66f2bbf6d9af64"
-          test "$(git rev-parse HEAD^)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
-          git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
-      - name: Fast exact bytes check before dependency install or heavy gates
-        run: |
-          python - <<'PY'
-          import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"ee395bdc6e986adf0a0b29c44e4b1c4e3469ca636d44abf079e3a2d801c0d80e","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa","scripts/verify-loh-progress-browser.mjs":"f93f2b7c442c9579e2cc3895c59148c04074d40b4ecfaf81499a817cacfc79bc","scripts/verify-aranna-progress-browser.mjs":"328d441ef3dfc33ac7a130664e4ebe01e02474c1cddafdca1f4b6daa5a69ea2e"}''')
-          bad=[]
-          for name,want in expected.items():
-              p=pathlib.Path(name)
-              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
-              if got!=want: bad.append((name,want,got))
-          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
-          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
-          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
-          PY
-      - run: npm ci --no-audit --no-fund
-      - name: Exact Gallywix-only scope and unchanged Loh true native reward regression
-        run: |
-          node scripts/verify-gallywix-presentation-scope.mjs
-          node --experimental-strip-types --test tests/loh-attack-progress.test.ts
-      - name: Obtain original supported card artworks and actual Pages build
-        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924
-      - run: npm run build:pages
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r258-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Check normal system fonts for real Chinese screenshot evidence
-        run: |
-          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
-            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
-              fc-cache -f
-            else
-              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
-            fi
-          fi
-          fc-list :lang=zh family | sort -u
-          fc-match :lang=zh
-      - name: Six real uninterrupted Loh old/current UI contexts, true triple reward Discover and no repeat
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r258-browser
-          FONTCONFIG_PATH: /etc/fonts
-          FONTCONFIG_FILE: /etc/fonts/fonts.conf
-        run: node --experimental-strip-types scripts/verify-loh-progress-browser.mjs
-      - name: Exact candidate tree remains unchanged
-        run: git diff --exit-code
-  gallywix-real-browser:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    env:
-      NODE_OPTIONS: --max-old-space-size=4096
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          ref: 7e10bcc5b2286fdac613fde7b3eac694d6506e29
-          fetch-depth: 9
-          persist-credentials: false
-      - uses: actions/setup-node@v6
-        with:
-          node-version: '24'
-      - name: Exact parent and tree, no changes to native engine, AI, save or content
-        run: |
-          test "$(git rev-parse HEAD)" = "7e10bcc5b2286fdac613fde7b3eac694d6506e29"
-          test "$(git rev-parse HEAD^{tree})" = "629d996a13057c59d7cadce72f66f2bbf6d9af64"
-          test "$(git rev-parse HEAD^)" = "8e85fdd231d2849c3ba0b033e4ae05a05a4056cf"
-          git diff --exit-code HEAD^ HEAD -- lib/game/engine.ts lib/game/ai.ts lib/game/save.ts lib/game/content.ts
-      - name: Fast exact bytes check before dependency install or heavy gates
-        run: |
-          python - <<'PY'
-          import pathlib,hashlib,json
-          expected=json.loads(r'''{"app/GameClient.tsx":"f3be192ec259d5fda6b0e4ce07a8f8dcf6d4e24509a0e38ae4cdcdb91bc151f9","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","package.json":"898cffbeca7fa663ad8e6677bbcdb359e42472a88a91f00a8d1490c59e0eb4fb","docs/card-pool-research/2026-12-31-gallywix-savings-display.md":"fee40567fe5103582810302f1dee9a72ca0887aa0bdcd829884d8eb5550341a5","scripts/verify-gallywix-presentation-scope.mjs":"1dc10cffb0592a8a82e69794505e5a741c2e24b6d7dd8e4b8a169286d6fdabed","scripts/verify-gallywix-savings-browser.mjs":"ee395bdc6e986adf0a0b29c44e4b1c4e3469ca636d44abf079e3a2d801c0d80e","tests/gallywix-savings-progress.test.ts":"2e9ecc3236c8b0d514ad00eda5d9d5bca625898acc03c1dd095866afc82787fa","scripts/verify-loh-progress-browser.mjs":"f93f2b7c442c9579e2cc3895c59148c04074d40b4ecfaf81499a817cacfc79bc","scripts/verify-aranna-progress-browser.mjs":"328d441ef3dfc33ac7a130664e4ebe01e02474c1cddafdca1f4b6daa5a69ea2e"}''')
-          bad=[]
-          for name,want in expected.items():
-              p=pathlib.Path(name)
-              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
-              if got!=want: bad.append((name,want,got))
-          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
-          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
-          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
-          PY
-      - run: npm ci --no-audit --no-fund
-      - name: Exact Gallywix-only scope and true native sale and payout regression
-        run: |
-          node scripts/verify-gallywix-presentation-scope.mjs
-          node --experimental-strip-types --test tests/gallywix-savings-progress.test.ts
-      - name: Obtain original supported card artworks and actual Pages build
-        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924
-      - run: npm run build:pages
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r258-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Check normal system fonts for real Chinese screenshot evidence
-        run: |
-          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
-            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
-              fc-cache -f
-            else
-              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
-            fi
-          fi
-          fc-list :lang=zh family | sort -u
-          fc-match :lang=zh
-      - name: Six real Gallywix old/current UI contexts, separate investment, sale, payout and reset
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r258-browser
-          FONTCONFIG_PATH: /etc/fonts
-          FONTCONFIG_FILE: /etc/fonts/fonts.conf
-        run: node --experimental-strip-types scripts/verify-gallywix-savings-browser.mjs
-      - name: Exact candidate tree remains unchanged
-        run: git diff --exit-code
