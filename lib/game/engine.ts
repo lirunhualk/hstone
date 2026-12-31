@@ -1,3 +1,4 @@
+import {isLateResourcePriceTrinket} from "./s15-rotation-v228.ts";
 import {isCombatShieldPriceTrinket} from "./s15-rotation-v227.ts";
 import {hasV226Rules,isMechCombatPriceTrinket,S15_FRIDGE_MAGNET_ID} from "./s15-rotation-v226.ts";
 import {hasV225Rules,isBoarStickerPriceTrinket} from "./s15-rotation-v225.ts";
@@ -750,6 +751,7 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isLateResourcePriceTrinket(cardId))lateResourceObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isCombatShieldPriceTrinket(cardId))combatShieldObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isMechCombatPriceTrinket(cardId))mechCombatObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isBoarStickerPriceTrinket(cardId))boarStickerObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
@@ -775,6 +777,11 @@ export type GroundbreakerReceipt=
  |{kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
  |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;handBefore:number;draw:RecruitDraw|null}
  |{kind:"growth";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;golden:boolean;spellCount:number;threshold:number;attack:number;health:number;sourceBefore:{attack:number;health:number};sourceAfter:{attack:number;health:number};left:null|{id:string;before:{attack:number;health:number};after:{attack:number;health:number}};hasPortrait:boolean;sourceIndex:number};
+export type LateResourceReceipt=
+ |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |{kind:"rod";seat:PlayerId;profile:string;round:number;id:string;cardId:string;origin:"acquire"|"start";handBefore:number;handAfter:number;activeTribes:readonly Tribe[];result:"created"|"handFull"|"noCandidate";card:{id:string;definitionId:string;tier:number;tribes:readonly Tribe[];poolCopies:number;poolBefore:number|null;poolAfter:number|null;inHandAfter:boolean}|null}
+ |{kind:"discover";seat:PlayerId;profile:string;round:number;id:string;cardId:string;before:number;after:number;handBefore:number;handAfter:number;selected:{id:string;definitionId:string;kind:string;poolCopies:number|null;golden:boolean|null;playableFromRound:number|null};copy:{id:string;definitionId:string;kind:string;poolCopies:number|null;golden:boolean|null;playableFromRound:number|null}|null;added:boolean;poolBefore:number|null;poolAfterAdd:number|null};
+const lateResourceObservers=new WeakMap<GameState,(r:LateResourceReceipt)=>void>();
 export type CombatShieldReceipt=
  |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
  |{kind:"shield";seat:PlayerId;round:number;id:string;cardId:string;ghost:boolean;targetId:string;tribes:readonly Tribe[];tribe:Tribe;before:number;after:number;shield:boolean;retentionMultiplier:number};
@@ -2636,6 +2643,7 @@ function addRandomGeneratedMinionAtTier(
 function addRandomTierSevenMinionToHand(
   state: GameState,
   player: PlayerState,
+  observeCreated?:(minion:BoardMinionInstance)=>void,
 ): boolean {
   if (player.hand.length >= MAX_HAND_SIZE) {
     return false;
@@ -2650,8 +2658,18 @@ function addRandomTierSevenMinionToHand(
     state,
     player,
     candidates[randomIndex(state, candidates.length)].id,
+    false,observeCreated,
   );
   return true;
+}
+
+function grantObservedPagleRod(state:GameState,player:PlayerState,definition:TrinketDefinition,origin:"acquire"|"start"):void{
+ const observer=lateResourceObservers.get(state);if(!observer){addRandomTierSevenMinionToHand(state,player);return;}
+ const handBefore=player.hand.length,poolBefore={...state.pool};
+ const cards:NonNullable<Extract<LateResourceReceipt,{kind:"rod"}>["card"]>[]=[];
+ addRandomTierSevenMinionToHand(state,player,m=>cards.push({id:m.instanceId,definitionId:m.definitionId,tier:m.tier,tribes:[...m.tribes],poolCopies:m.poolCopies,poolBefore:poolBefore[m.definitionId]??null,poolAfter:state.pool[m.definitionId]??null,inHandAfter:false}));
+ const card=cards[0]??null;if(card)card.inHandAfter=player.hand.some(m=>m.instanceId===card.id);
+ observer({kind:"rod",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,origin,handBefore,handAfter:player.hand.length,activeTribes:[...state.activeTribes],result:card?"created":handBefore>=MAX_HAND_SIZE?"handFull":"noCandidate",card});
 }
 
 function addRandomGoldenGeneratedMinionAtTier(
@@ -3814,7 +3832,7 @@ function applyOfficialTrinketOnAcquire(
     return;
   }
   if (definition.cardId === PAGLES_FISHING_ROD_CARD_ID) {
-    addRandomTierSevenMinionToHand(state, player);
+    grantObservedPagleRod(state,player,definition,"acquire");
     return;
   }
   if (
@@ -4275,7 +4293,7 @@ function applyOfficialTrinketAtStartOfTurn(
       return;
     }
     case PAGLES_FISHING_ROD_CARD_ID:
-      addRandomTierSevenMinionToHand(state, player);
+      grantObservedPagleRod(state,player,definition,"start");
       return;
     case TRIP_VOUCHERS_CARD_ID:
       player.trinketCounters[definition.id] = Math.min(
@@ -5155,6 +5173,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const lateResourceObserver=lateResourceObservers.get(state);
+    if(lateResourceObserver)for(const d of drawn.filter(d=>isLateResourcePriceTrinket(d.cardId)))lateResourceObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const combatShieldObserver=combatShieldObservers.get(state);
     if(combatShieldObserver)for(const d of drawn.filter(d=>isCombatShieldPriceTrinket(d.cardId)))combatShieldObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const mechCombatObserver=mechCombatObservers.get(state);
@@ -8862,6 +8882,9 @@ function applyAfterDiscoverTrinkets(
   selected: HandCardInstance,
 ): void {
   for (const definition of playerTrinkets(player)) {
+    const observer=definition.cardId===SINSTONE_STICKER_CARD_ID?lateResourceObservers.get(state):undefined;
+    const before=observer?perRoundTrinketTriggerUses(player,definition,state.round,2):0,handBefore=player.hand.length,poolBefore=observer?(state.pool[selected.definitionId]??null):null;
+    const snapshot=(m:HandCardInstance)=>({id:m.instanceId,definitionId:m.definitionId,kind:m.kind,poolCopies:m.kind==="minion"?m.poolCopies:null,golden:m.kind==="minion"?m.golden:null,playableFromRound:m.kind==="minion"?(m.playableFromRound??null):null});
     if (
       definition.cardId === SINSTONE_STICKER_CARD_ID &&
       consumePerRoundTrinketTrigger(player, definition, state.round, 2)
@@ -8873,8 +8896,12 @@ function applyAfterDiscoverTrinkets(
         copy.poolCopies = 0;
         copy.sellValue = 1;
       }
-      addCardToHand(state, player, copy);
+      const added=addCardToHand(state, player, copy);
+      const poolAfterAdd=observer?(state.pool[selected.definitionId]??null):null;
       resolveTriples(state, player);
+      observer?.({kind:"discover",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,before,after:perRoundTrinketTriggerUses(player,definition,state.round,2),handBefore,handAfter:player.hand.length,selected:snapshot(selected),copy:snapshot(copy),added,poolBefore,poolAfterAdd});
+    } else if(observer){
+      observer({kind:"discover",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,before,after:perRoundTrinketTriggerUses(player,definition,state.round,2),handBefore,handAfter:player.hand.length,selected:snapshot(selected),copy:null,added:false,poolBefore,poolAfterAdd:state.pool[selected.definitionId]??null});
     }
   }
 }
@@ -47181,6 +47208,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Detached native payment, actual tier-seven card generation and Discover copies. */
+export function advanceHeadlessGameWithLateResourceDiagnostics(state:GameState,observe:(r:LateResourceReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:LateResourceReceipt[]=[];lateResourceObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{lateResourceObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Observes actual payment and successful native shield grants, without changing decisions. */
 export function advanceHeadlessGameWithCombatShieldDiagnostics(state:GameState,observe:(r:CombatShieldReceipt)=>void):GameState{
