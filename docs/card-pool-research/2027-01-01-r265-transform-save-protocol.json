@@ -1,0 +1,24 @@
+{
+  "baseCommit": "bb6f6a3f9e2a8242e69de3086a9174bbfd1880db",
+  "baseTree": "521e689dfaa62ad94410414157dfa7b8d6a7f219",
+  "seedEnvelope": [
+    104190001,
+    104192000
+  ],
+  "manifestSha256": "2ff654e1e72eada55bbe1ce7153e82f74f11497ecbfbbb9cd5971319fe184334",
+  "sources": {
+    "lib/game/engine.ts": "3fae77a90b3b35e2385c15b2e4070c7661f6d0f4563f77f7b9f1907a11c37329",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/content.ts": "c1f2c4842a09cc64525d1af6caaf33dcc03907a95422bacc2bce921e78d48a76",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/smoke-r265-transform-save.ts": "f12370bbc1d4b7577ae952e1adcc16bc2e47385a71afb920a502399413a783e5",
+    "tests/frostlamp-season.test.ts": "34091da537e812b2514877617952c15383be0384f44b59594b8642cba6ce0107",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "ab4019e17b62ca333cbd995ca36832fbc578926370f0f33afb6fc1a0f93e0302"
+  },
+  "gates": [
+    "Strict unchanged save invariant every phase, deterministic repeated native transition, fixed legacy parent state parity every phase, all 24 unconditional terminal games with no replay.",
+    "Native purchased Invocation and Careful Mutation / Token of the Old Gods tests, temporary Resilient via real gold-spend trigger, printed keyword next recruit, pool identity and stats preservation.",
+    "No card-pool, price, AI policy or schema change. Original mechanical sample block 104180001–104182000 remains consumed and unpublished."
+  ]
+}

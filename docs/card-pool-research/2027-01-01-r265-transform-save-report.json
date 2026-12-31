@@ -1,0 +1,22 @@
+{
+  "rawSha256": "a928e0875a20fb664e114ce18f97748ae5a1b657783b20e18abd7db17504c803",
+  "formalAiPromotion": false,
+  "new": {
+    "games": 20,
+    "phases": 768,
+    "saves": 768,
+    "parity": 768,
+    "parentParity": 0,
+    "observedIdentityChanges": 10,
+    "observedPriorTemporary": 0
+  },
+  "old": {
+    "games": 4,
+    "phases": 152,
+    "saves": 152,
+    "parity": 152,
+    "parentParity": 152,
+    "observedIdentityChanges": 3,
+    "observedPriorTemporary": 0
+  }
+}

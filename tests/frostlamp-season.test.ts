@@ -1,4 +1,4 @@
-import {S15_V226_ROSTER_VERSION} from "../lib/game/s15-rotation-v226.ts";
+import {S15_V225_ROSTER_VERSION} from "../lib/game/s15-rotation-v225.ts";
 import {advanceHeadlessGameWithV193SpellRetirementDiagnostics,type AiV193SpellRetirementReceipt} from "../lib/game/engine.ts";
 import {S15_V193_ROSTER_VERSION,S15_V193_RETIRED_TAVERN_SPELL_IDS,isV193RetiredTavernSpell} from "../lib/game/s15-rotation-v193.ts";
 import {S15_V192_ROSTER_VERSION,S15_V192_RETIRED_MINION_IDS,isV192RetiredMinion} from "../lib/game/s15-rotation-v192.ts";
@@ -680,7 +680,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V226_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V225_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {
@@ -13590,4 +13590,93 @@ test("v193 native formal AI receives and casts its retained Wisdomball trinket g
   // acquired by native actions, then transferred once to the formal test seat.
   let a=engineerAdd(v179Fixture(S15_V193_ROSTER_VERSION),"BGS_119");a=engineerAdd(a,"BG26_817");a=acquireV193Greater(a,"greater-trinket-bg35-magicitem-863");const human=a.players[0],ai=a.players[1];ai.board=human.board;human.board=[];ai.hand=human.hand;human.hand=[];ai.trinketIds=human.trinketIds;human.trinketIds=[];ai.trinketCounters=human.trinketCounters;human.trinketCounters={};for(const p of a.players){p.isHuman=false;p.gold=0;p.health=100;}ai.tavernTier=6;
   const castRows:AiV193SpellRetirementReceipt[]=[];a=advanceHeadlessGameWithV193SpellRetirementDiagnostics(a,r=>castRows.push(r));assert.ok(castRows.some(r=>r.kind==="cast"&&r.seat==="player-1"&&r.definitionId===V193_AVALANCHE&&r.fromHand));assert.ok(!Object.hasOwn(a.spellPool,V193_AVALANCHE));restoreSave(a);
+});
+
+// R265 independent save regression: originate temporary keywords through the
+// normal purchase/cast API, then transform the same physical board instance.
+for(const [seed,sourceId,spell,keyword,marker,replacementId] of [
+    [117,"BG35_881",V114_FIRE,"reborn","temporaryReborn","s15-BG37_022"],
+    [117,"BG35_881",V114_AIR,"windfury","temporaryWindfury","s15-BG37_022"],
+    [117,"BG31_816",V114_FIRE,"reborn","temporaryReborn","s15-BG_DEEP_015"],
+    [105,"BGS_126",V114_AIR,"windfury","temporaryWindfury","s15-BG25_016"],
+  ] as const)test(`R265 Careful Mutation replaces temporary ${keyword} with ${replacementId}, preserving exact stats and pool`,()=>{
+    let state=createGame(seed,undefined,FROSTLAMP_SEASON_ID,LIVE_ROSTER_VERSION);
+    assert.ok(state.pool[sourceId]>0&&state.pool[replacementId]>0);
+    state.lobbySystemsEnabled=false;state.systemEventId=null;
+    state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+    state=buyCopies(state,sourceId);state=playMinion(state,sourceId);
+    const instanceId=state.players[0].board[0].instanceId;
+    const invocation=buyInvocation(state,spell);
+    state=restoreSave(gameReducer(invocation.state,{type:"CAST_TAVERN_SPELL",cardInstanceId:invocation.cardId,targetInstanceId:instanceId}));
+    const source=state.players[0].board[0];assert.equal(source[keyword],true);assert.equal(source[marker],true);
+    const originalStats=[source.attack,source.health];
+    const mutation=buyInvocation(state,"tavern-spell-careful-mutation");
+    state=mutation.state;
+    for(const key of Object.keys(state.pool))state.pool[key]=0;
+    state.pool[replacementId]=1;
+    state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:mutation.cardId,targetInstanceId:instanceId});
+    const transformed=state.players[0].board[0];
+    assert.equal(transformed.definitionId,replacementId);assert.equal(transformed.instanceId,instanceId);
+    assert.deepEqual([transformed.attack,transformed.health],originalStats);
+    assert.equal(state.pool[sourceId],1);assert.equal(state.pool[replacementId],0);
+    assert.equal(transformed[keyword],getMinionDefinition(replacementId)[keyword]===true);
+    assert.notEqual(transformed[marker],true,"old temporary keyword must not survive replacement");
+    state=restoreSave(state);
+    assert.equal(state.players[0].board[0][keyword],getMinionDefinition(replacementId)[keyword]===true);
+    const enemy=structuredClone(state.players[0].board[0]);enemy.instanceId="r265-enemy";enemy.poolCopies=0;
+    state.players[1].board=[enemy];prepareTravelFight(state,1,1);state.players[0].gold=0;
+    state=restoreSave(gameReducer(gameReducer(state,{type:"END_TURN"}),{type:"CONTINUE"}));
+    assert.equal(state.players[0].board[0][keyword],getMinionDefinition(replacementId)[keyword]===true);
+    assert.notEqual(state.players[0].board[0][marker],true);
+});
+
+for(const replacementId of ["s15-BG37_022","s15-BG37_006"] as const)test(`R265 Careful Mutation replaces temporary Resilient with printed ${replacementId} keyword`,()=>{
+  let state=createGame(105,undefined,FROSTLAMP_SEASON_ID,LIVE_ROSTER_VERSION);
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,V117_BRISTLE);state=playMinion(state,V117_BRISTLE);
+  const source=bristleSource(state);
+  for(const [key] of V117_KEYWORDS)if(key!=="resilient")source[key]=true;
+  state.players[0].gold=30;state.players[0].freeRefreshes=0;
+  state=restoreSave(bristleRefresh(state,5));
+  const granted=bristleSource(state);assert.equal(granted.resilient,true);assert.equal(granted.temporaryResilient,true);
+  const originalStats=[granted.attack,granted.health],instanceId=granted.instanceId;
+  const mutation=buyInvocation(state,"tavern-spell-careful-mutation");state=mutation.state;
+  assert.ok(Object.hasOwn(state.pool,replacementId));
+  for(const key of Object.keys(state.pool))state.pool[key]=0;
+  state.pool[replacementId]=1;
+  state=gameReducer(state,{type:"CAST_TAVERN_SPELL",cardInstanceId:mutation.cardId,targetInstanceId:instanceId});
+  const transformed=state.players[0].board[0];assert.equal(transformed.definitionId,replacementId);
+  assert.equal(transformed.instanceId,instanceId);assert.deepEqual([transformed.attack,transformed.health],originalStats);
+  assert.equal(transformed.resilient===true,getMinionDefinition(replacementId).resilient===true);
+  assert.notEqual(transformed.temporaryResilient,true);
+  state=restoreSave(state);assert.equal(state.players[0].board[0].resilient===true,getMinionDefinition(replacementId).resilient===true);
+  const enemy=structuredClone(state.players[0].board[0]);enemy.instanceId="r265-resilient-enemy";enemy.poolCopies=0;
+  state.players[1].board=[enemy];prepareTravelFight(state,1,1);state.players[0].gold=0;
+  state=restoreSave(gameReducer(gameReducer(state,{type:"END_TURN"}),{type:"CONTINUE"}));
+  assert.equal(state.players[0].board[0].resilient===true,getMinionDefinition(replacementId).resilient===true);
+});
+
+for(const [spell,keyword,marker] of [[V114_FIRE,"reborn","temporaryReborn"],[V114_AIR,"windfury","temporaryWindfury"]] as const)test(`R265 Token of the Old Gods actual discover replaces old temporary ${keyword} provenance`,()=>{
+  let state=createGame(117,undefined,FROSTLAMP_SEASON_ID,LIVE_ROSTER_VERSION);
+  state.lobbySystemsEnabled=false;state.systemEventId=null;state.players[0].heroPowerId=null;state.players[0].trinketIds=[];
+  state=buyCopies(state,"BG35_881");state=playMinion(state,"BG35_881");
+  const id=state.players[0].board[0].instanceId;
+  const purchased=buyInvocation(state,spell);state=restoreSave(gameReducer(purchased.state,{type:"CAST_TAVERN_SPELL",cardInstanceId:purchased.cardId,targetInstanceId:id}));
+  assert.equal(state.players[0].board[0][marker],true);
+  const trinketId="lesser-trinket-bg30-magicitem-416",player=state.players[0];player.gold=10;
+  state.pendingInteraction={kind:"trinketChoice",interactionId:"r265-token",playerId:player.id,sourceInstanceId:"r265-offer",trinketTier:"lesser",optionIds:[trinketId]};
+  state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:"r265-token",optionInstanceId:trinketId});
+  const token=state.players[0].hand.find(c=>c.kind==="spellcraft"&&c.cardId==="BG30_MagicItem_416t");assert.ok(token);
+  const replacements=["s15-BG37_022","s15-BG37_006","BG34_858"];
+  for(const key of Object.keys(state.pool))state.pool[key]=replacements.includes(key)?2:0;
+  state=gameReducer(state,{type:"CAST_SPELLCRAFT",cardInstanceId:token.instanceId,targetInstanceId:id});
+  assert.ok(state.pendingInteraction?.kind==="discover");assert.equal(state.pendingInteraction.destination.kind,"transform");
+  state=restoreSave(state);assert.ok(state.pendingInteraction?.kind==="discover");
+  const choice=state.pendingInteraction.options.find(c=>c.definitionId==="s15-BG37_022");assert.ok(choice);
+  state=gameReducer(state,{type:"RESOLVE_INTERACTION",interactionId:state.pendingInteraction.interactionId,optionInstanceId:choice.instanceId});
+  const transformed=state.players[0].board[0];assert.equal(transformed.instanceId,id);assert.equal(transformed.definitionId,choice.definitionId);
+  assert.deepEqual([transformed.attack,transformed.health],[choice.attack,choice.health]);
+  assert.equal(transformed[keyword],false);assert.notEqual(transformed[marker],true);
+  assert.equal(state.pool.BG35_881,1);assert.equal(state.pool[choice.definitionId],1);
+  restoreSave(state);
 });

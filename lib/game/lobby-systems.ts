@@ -1,4 +1,3 @@
-import {hasV226Rules,isMechCombatPriceTrinket,mechCombatTrinketPrice,S15_AUTOMATON_PORTRAIT_ID,S15_AUTOMATON_PORTRAIT_TEXT} from "./s15-rotation-v226.ts";
 import {hasV225Rules,isBoarStickerPriceTrinket,boarStickerPrice} from "./s15-rotation-v225.ts";
 import {hasV224Rules,isLorewalkerPriceTrinket,lorewalkerTrinketPrice} from "./s15-rotation-v224.ts";
 import {hasV223Rules,isHealthPurchasePriceTrinket,healthPurchaseTrinketPrice} from "./s15-rotation-v223.ts";
@@ -731,7 +730,6 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
-  if(hasV226Rules(rosterVersion)&&isMechCombatPriceTrinket(definition.cardId))return {...definition,cost:mechCombatTrinketPrice(definition.cardId,rosterVersion),...(definition.cardId===S15_AUTOMATON_PORTRAIT_ID?{description:S15_AUTOMATON_PORTRAIT_TEXT}:{})};
   if(hasV225Rules(rosterVersion)&&isBoarStickerPriceTrinket(definition.cardId))return {...definition,cost:boarStickerPrice(definition.cardId,rosterVersion)};
   if(hasV224Rules(rosterVersion)&&isLorewalkerPriceTrinket(definition.cardId))return {...definition,cost:lorewalkerTrinketPrice(rosterVersion)};
   if(hasV223Rules(rosterVersion)&&isHealthPurchasePriceTrinket(definition.cardId))return {...definition,cost:healthPurchaseTrinketPrice(definition.cardId,rosterVersion)};
