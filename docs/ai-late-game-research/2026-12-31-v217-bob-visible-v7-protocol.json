@@ -1,0 +1,43 @@
+{
+  "baseCommit": "a22e9fc07de5862749628631cd7b8dd69b985122",
+  "baseTree": "742599c5964bd223f26c2c8816610a636f925808",
+  "candidate": "bob-visible-v7",
+  "baseline": "late-game-v6",
+  "scope": "Only current v217 R6 standard lesser Bobblehead BG30_MagicItem_998 zero cost, tier>=3, no tierMatchOnly/deferred/special two-copy or owned/eligible wildcard; nonempty active legal public high-tier print set. Public prior initial tier weights 15/15/13/11/9/7/5; not remaining stock. No hidden stock, other players, RNG or clones consulted. Actual ordinary and extra future shop draws tier>=3; existing exact-tier event overrides ordinary filter. Initial current shop unchanged.",
+  "formula": "A=public eligible prints<=own tier; H=subset 3<=tier<=own tier. Weighted expected print tier e, ordinary owned 1/2 copies pair/triple probabilities (no wildcard). L=min(1,own board low-tier ordinary units/4), D=min(1,H print count/12), G=3*(1.25+0.25*max(0,1-current gold/3)); score=14+D*(G+2*(eH-eA)+2*(pPairH-pPairA)+4*(pTripleH-pTripleA)-2*L). Proxy only, not future reward or actual inventory. Same competing scores, affordability and ID order; no force.",
+  "development": {
+    "envelope": [
+      104070001,
+      104072000
+    ],
+    "n": 96,
+    "armsPerSeed": 8,
+    "source": "first96 unconditional hashed seeds",
+    "manifestSha256": "d40d9e19734779b38aa8db408d204fced1368e24a38538244a3dfaea730ff61e",
+    "shards": 4,
+    "gate": ">=12 independent changed seed clusters and all seven actual changed seats. Every actual changed purchase accepted matching true native 0g payment and Gold+3 exactly once, unchanged maxGold, board/hand/shared inventory at acquisition; actual R6 battle, actual subsequent ordinary/extra draws tier>=3 and <=maximumTier, shared debit1/ordinary/non-golden, exact tier override verified, empty retained. No trunc, rank upper<=-0.05, top4/win lower>=0, each seat rank upper<=0.10. Every failure retained; no replay or resampling."
+  },
+  "confirmation": {
+    "envelope": [
+      104080001,
+      104082000
+    ],
+    "n": 100,
+    "armsPerSeed": 8,
+    "source": "first100 unconditional hashed seeds, only public initial tribe manifest locked before any actual games, no match unless all dev passes",
+    "manifestSha256": "5944d96119a5829941a684e153235c8eea3de5e8ea4545ced8a367dc3a9fecf0",
+    "shards": 4,
+    "gate": "All800 finished/no truncation; >=12 independent actual changed seeds, all native safety as dev; exact assessTieAwareDeployment: n>=100; rank upper<=-0.05 and approx95 upper<0; top4 & win lower>=0 and approx95 lower>=-0.03; each7 actual change and rank upper<=0.10, approx95 upper<=0.35. Only if dev passes. No policy promotion from dev, no R250/R251/R252 data."
+  },
+  "sources": {
+    "lib/game/ai.ts": "db6d6650ba3d1829824c6da821f1645acfa9ea925bfcffb976a82032d241467e",
+    "lib/game/engine.ts": "3ee80a621a3392579d52cf59c557eabee3ae1b8f5f8421f3f8a3953688e2d379",
+    "scripts/run-ai-bob-visible-v7.ts": "8827c50724b97fa7300cff6a5082e604bbf18dd26a1a3770a30b8e1a99a1bee3",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-tie-rank-bounds.ts": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "scripts/ai-seed-ledger.ts": "52d7682dd23368a2d9d46e4acc023e9b5bd98a63f339f7bb1ed6adc81df079cf",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "tests/ai-bob-visible-v7.test.ts": "9bf0e0e113c67d7549b38477adada2f5dd6ef705b24c7c74e1a3a8c07f1bd9b9"
+  },
+  "prior": "R250 25 strict actual immediate Bob awards/22 independent games/all7 motivate only; no R250 diagnostic, R251/R252 development or OOS reused. Root approved protocol before any natural match."
+}
