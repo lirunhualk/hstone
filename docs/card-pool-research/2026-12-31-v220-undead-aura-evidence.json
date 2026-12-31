@@ -1,0 +1,175 @@
+{
+  "patch36_6_3": "https://hearthstone.blizzard.com/en-us/news/24303864",
+  "patch36_0_3": "https://hearthstone.blizzard.com/en-us/news/24290431",
+  "scope": "Only two Lesser costs 3/1→0/0 in v220; Greater 4 and all native aura effects unchanged. Fixed old/current bilingual sources; earlier patch states intermediate cost 1 for Coffin.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_547",
+          "dbfId": 112399,
+          "name": "Comfy Coffin",
+          "cost": 3,
+          "techLevel": null,
+          "text": "[x]After you cast a Tavern\nspell, your Undead have\n+1 Attack this game\n<i>(wherever they are)</i>.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG30_MagicItem_547t",
+          "dbfId": 115226,
+          "name": "Comfy Coffin",
+          "cost": 4,
+          "techLevel": null,
+          "text": "[x]After you cast a Tavern\nspell, your Undead have\n+2 Attack this game\n<i>(wherever they are)</i>.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG32_MagicItem_276",
+          "dbfId": 121121,
+          "name": "Enigmatic Headstone",
+          "cost": 1,
+          "techLevel": null,
+          "text": "At the end of each turn, your Undead have\n+2 Attack this game <i>(wherever they are)</i>.",
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "battlegroundsTrinketType": null
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_547",
+          "dbfId": 112399,
+          "name": "舒适的棺椁",
+          "cost": 3,
+          "techLevel": null,
+          "text": "在你施放一个酒馆\n法术后，你的亡灵在本局对战中拥有+1攻击力\n<i>（无论它们在哪）</i>。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG30_MagicItem_547t",
+          "dbfId": 115226,
+          "name": "舒适的棺椁",
+          "cost": 4,
+          "techLevel": null,
+          "text": "在你施放一个酒馆\n法术后，你的亡灵在本局对战中拥有+2攻击力\n<i>（无论它们在哪）</i>。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG32_MagicItem_276",
+          "dbfId": 121121,
+          "name": "神秘墓碑",
+          "cost": 1,
+          "techLevel": null,
+          "text": "在每个回合结束时，你的亡灵在本局对战中拥有+2攻击力<i>（无论它们在哪）</i>。",
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "battlegroundsTrinketType": null
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_547",
+          "dbfId": 112399,
+          "name": "Comfy Coffin",
+          "cost": 0,
+          "techLevel": null,
+          "text": "[x]Whenever you cast a Tavern\nspell, your Undead have\n+1 Attack this game\n<i>(wherever they are)</i>.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG30_MagicItem_547t",
+          "dbfId": 115226,
+          "name": "Comfy Coffin",
+          "cost": 4,
+          "techLevel": null,
+          "text": "[x]Whenever you cast a Tavern\nspell, your Undead have\n+2 Attack this game\n<i>(wherever they are)</i>.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG32_MagicItem_276",
+          "dbfId": 121121,
+          "name": "Enigmatic Headstone",
+          "cost": 0,
+          "techLevel": null,
+          "text": "At the end of each turn, your Undead have\n+2 Attack this game <i>(wherever they are)</i>.",
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "battlegroundsTrinketType": null
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_547",
+          "dbfId": 112399,
+          "name": "舒适的棺椁",
+          "cost": 0,
+          "techLevel": null,
+          "text": "每当你施放一个酒馆法术，你的亡灵在本局对战中拥有+1攻击力<i>（无论它们在哪）</i>。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG30_MagicItem_547t",
+          "dbfId": 115226,
+          "name": "舒适的棺椁",
+          "cost": 4,
+          "techLevel": null,
+          "text": "每当你施放一个酒馆法术，你的亡灵在本局对战中拥有+2攻击力<i>（无论它们在哪）</i>。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsTrinketType": null
+        },
+        {
+          "id": "BG32_MagicItem_276",
+          "dbfId": 121121,
+          "name": "神秘墓碑",
+          "cost": 0,
+          "techLevel": null,
+          "text": "在每个回合结束时，你的亡灵在本局对战中拥有+2攻击力<i>（无论它们在哪）</i>。",
+          "mechanics": [
+            "END_OF_TURN_TRIGGER"
+          ],
+          "battlegroundsTrinketType": null
+        }
+      ]
+    }
+  ]
+}
