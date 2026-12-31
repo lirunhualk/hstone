@@ -1,3 +1,4 @@
+import {hasV215Rules,isMagneticEconomyTrinket,magneticEconomyPrice} from "./s15-rotation-v215.ts";
 import {hasV214Rules,isRefreshEconomyTrinket,refreshEconomyPrice,cursedCrystalValue,S15_CURSED_CRYSTAL_ID} from "./s15-rotation-v214.ts";
 import {hasV213Rules,isSpellEconomyPrice,spellEconomyPrice} from "./s15-rotation-v213.ts";
 import {hasV212Rules,isEconomyTrinket,economyTrinketGold,S15_COIN_PURSE_ID} from "./s15-rotation-v212.ts";
@@ -720,6 +721,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV215Rules(rosterVersion)&&isMagneticEconomyTrinket(definition.cardId))return {...definition,cost:magneticEconomyPrice(definition.cardId,rosterVersion)};
   if(hasV214Rules(rosterVersion)&&isRefreshEconomyTrinket(definition.cardId)){const n=cursedCrystalValue(rosterVersion);return {...definition,cost:refreshEconomyPrice(definition.cardId,rosterVersion),...(definition.cardId===S15_CURSED_CRYSTAL_ID?{description:`在酒馆刷新后，在本回合中使酒馆中的随从获得+${n}/+${n}。`}:{})};}
   if(hasV213Rules(rosterVersion)&&isSpellEconomyPrice(definition.cardId))return {...definition,cost:spellEconomyPrice(definition.cardId,rosterVersion)};
   if(hasV212Rules(rosterVersion)&&isEconomyTrinket(definition.cardId)){const gold=economyTrinketGold(definition.cardId,rosterVersion);return {...definition,description:definition.cardId===S15_COIN_PURSE_ID?`当你升至等级6时，获得${gold}枚铸币。`:`获得${gold}枚铸币。你的下一件饰品为小型饰品。`};}

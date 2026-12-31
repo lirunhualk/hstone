@@ -1,82 +1,53 @@
-name: R246 exact v214 refresh economy native archive and real Chromium
+name: R247 independent frozen native economy Trinkets
 on:
   push:
     branches: [ci/r215-validation-20261230-v186]
 permissions:
   contents: read
 jobs:
-  exact-candidate:
+  native-frozen:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 25
     env:
       NODE_OPTIONS: --max-old-space-size=4096
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: ddc623edc85720a4354f59e61b4b2b7336beea76
+          ref: 7c5b414084a58e1e050fb556f4bc61328a403eba
           fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Assert exact candidate tree
+      - name: Verify exact source and parent
         run: |
-          test "$(git rev-parse HEAD)" = "ddc623edc85720a4354f59e61b4b2b7336beea76"
-          test "$(git rev-parse HEAD^{tree})" = "2f8a7226fe0c57018c70d1f6c0b71dccaab97fb0"
-          test "$(git rev-parse HEAD^)" = "1d61cb20e4261d30fa0a9c5511d5c74318201510"
-          git show -s --format='%H %T %P' HEAD
-      - name: Fast exact bytes check before dependency install or heavy gates
-        run: |
-          python - <<'PY'
-          import hashlib,json,pathlib
-          expected=json.loads(r'''{"docs/card-pool-research/2026-12-31-v214-refresh-economy-evidence.json":"3a514185814db0367f8583263987f152dbafaaacbdf5bff56ec6f5394402b742","docs/card-pool-research/2026-12-31-v214-refresh-economy-protocol.json":"9fcc6a60e235903e87d2c126f6283c5d6aa354698771cf1775b1d399cbf4e93b","docs/card-pool-research/2026-12-31-v214-refresh-economy-raw.jsonl.gz":"05c264c0c4c930130a512ca2f9b848b3cdaf9da6e2f610afba77417675d86365","docs/card-pool-research/2026-12-31-v214-refresh-economy-report.json":"d2f12b9d5ade80f452670b481d561550e315c78bdf1a707b9e96d67c01dd48ff","docs/card-pool-research/2026-12-31-v214-refresh-economy-seeds.json":"af8093cad10385e5cc6b32ff13d82b3aa51af8bb55975fa5a37884157abc6a0a","docs/card-pool-research/2026-12-31-v214-refresh-economy.md":"50a0c5c9c78de79bb9bd868cf3b23f3b406b2ee72e254ef83a2408de35d6d026","lib/game/content.ts":"4579385cccc8ead05b16201ff60197a5c8d4a487c1146380c1d80403c0437455","lib/game/engine.ts":"0c710c8713ffefde1fd57687dc4459717f58d53aaf0cbcbfdf17bc2f345dfd7e","lib/game/lobby-systems.ts":"e20ac53c74c3f0118a5ddf1083ba83675c76f5d7fa61bf3bc201474fec2e5552","lib/game/s15-rotation-v213.ts":"7e51917f7c44e0993944b0f3ceabbf67de7505b15d52111404d30e86ddcecfac","lib/game/s15-rotation-v214.ts":"ea60f660baa5f50b0312a58f733a8ab249c824495ae748f8ce4b594b3751db52","scripts/ai-seed-ledger.ts":"66a3260697cb44378096a41b9fac1a7a03ec9679697132106800155747224769","scripts/smoke-s15-v214-refresh-economy.ts":"dc0bbe895d6b0d5908f8e9b7e9d963e00f6a95d2f60ae08434effa36695dafa3","scripts/verify-v214-refresh-economy-browser.mjs":"43f4158578b40d862ab1704f0a40a43c96be77cab6439b74e7814e046709c219","tests/aberration-deity-foundation.test.ts":"f820e8e575e645d13511e050b1c95403de9c90607b206e0de790364744c7d71b","tests/ai-strategy.test.ts":"a1f4814991d5473599b31e23f484c0016a7755c7a73e38fcf4234607fac22741","tests/frostlamp-season.test.ts":"df7aa0efbea7c583ab747742fd3515e940cb239f54c5b80081f183aa52808477","tests/trinket-recruit-economy-effects-batch4.test.ts":"1ca653f73df4e420ee2a3a5a4833801e214414ca8091034bfa478a2275926cf8"}''')
-          bad=[]
-          for name,digest in expected.items():
-            path=pathlib.Path(name)
-            actual=hashlib.sha256(path.read_bytes()).hexdigest() if path.is_file() else "MISSING"
-            if actual!=digest: bad.append((name,digest,actual))
-          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
-          if bad: raise SystemExit(f"{len(bad)} mismatches in exact candidate files")
-          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
-          PY
+          test "$(git rev-parse HEAD)" = "7c5b414084a58e1e050fb556f4bc61328a403eba"
+          test "$(git rev-parse HEAD^{tree})" = "b58afaa88ef2099a132263da56add0e0f3c6bdc2"
+          test "$(git rev-parse HEAD^)" = "ddc623edc85720a4354f59e61b4b2b7336beea76"
       - run: npm ci --no-audit --no-fund
-      - run: npm run check
-      - name: Obtain all three actual refresh economy artworks
-        run: npm run assets:sync -- --card-id BG30_MagicItem_423 --card-id BG30_MagicItem_879t --card-id BG35_MagicItem_150
-      - run: npm run build:pages
-      - name: Frozen native source digest and exact complete raw archive offline, no replay
+      - name: Actual 4 native controlled groups
+        run: node --experimental-strip-types --test --test-name-pattern 'v215 ' tests/trinket-recruit-economy-effects-batch4.test.ts
+      - name: Frozen 20 new and 4 old natural Mech lobby games
         run: |
-          python - <<'PY'
-          import hashlib,json,pathlib
-          p=pathlib.Path("docs/card-pool-research/2026-12-31-v214-refresh-economy-protocol.json")
-          protocol=json.loads(p.read_text())
-          for name,digest in protocol["candidateFilesSha256"].items():
-            assert hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()==digest,name
-          assert hashlib.sha256(pathlib.Path("docs/card-pool-research/2026-12-31-v214-refresh-economy-raw.jsonl.gz").read_bytes()).hexdigest()=="05c264c0c4c930130a512ca2f9b848b3cdaf9da6e2f610afba77417675d86365"
-          PY
-          mkdir -p /tmp/r246-parent
-          git archive HEAD^ | tar -x -C /tmp/r246-parent
-          ln -s "$PWD/node_modules" /tmp/r246-parent/node_modules
-          P="$PWD/docs/card-pool-research/2026-12-31-v214-refresh-economy"
-          node --experimental-strip-types scripts/smoke-s15-v214-refresh-economy.ts --baseline-dir /tmp/r246-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --archive "$P-raw.jsonl.gz" --report "$P-report.json" --verify
-      - name: Install pinned real-browser dependencies
-        run: npm install --prefix /tmp/hstone-r246-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
-      - name: Check normal system fonts for real Chinese screenshot evidence
+          mkdir -p /tmp/r247-parent
+          git archive HEAD^ | tar -x -C /tmp/r247-parent
+          ln -s "$PWD/node_modules" /tmp/r247-parent/node_modules
+          P="$PWD/docs/card-pool-research/2026-12-31-v215-magnetic-economy"
+          node --experimental-strip-types scripts/smoke-s15-v215-magnetic-economy.ts --baseline-dir /tmp/r247-parent --manifest "$P-seeds.json" --protocol "$P-protocol.json" --journal /tmp/r247-raw.jsonl --report /tmp/r247-report.json
+      - name: Archive actual raw evidence even if natural gate fails
+        if: always()
         run: |
-          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
-            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
-              fc-cache -f
-            else
-              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
-            fi
+          if test -f /tmp/r247-raw.jsonl; then
+            echo R247_RAW_ROWS $(wc -l </tmp/r247-raw.jsonl)
+            sha256sum /tmp/r247-raw.jsonl
+            gzip -n -c /tmp/r247-raw.jsonl >/tmp/r247-raw.jsonl.gz
+            sha256sum /tmp/r247-raw.jsonl.gz
+            echo R247_RAW_BEGIN
+            base64 -w 10000 /tmp/r247-raw.jsonl.gz
+            echo R247_RAW_END
           fi
-          fc-list :lang=zh family | sort -u
-          fc-match :lang=zh
-      - name: Actual Chromium three viewports old/new actual refresh economy fees, actual paid refreshes, and entire-state reload
-        env:
-          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r246-browser
-          FONTCONFIG_PATH: /etc/fonts
-          FONTCONFIG_FILE: /etc/fonts/fonts.conf
-        run: node --experimental-strip-types scripts/verify-v214-refresh-economy-browser.mjs
-      - name: Exact tree remains unchanged
-        run: git diff --exit-code
+          if test -f /tmp/r247-report.json; then
+            echo R247_REPORT_BEGIN
+            cat /tmp/r247-report.json
+            echo R247_REPORT_END
+          fi
