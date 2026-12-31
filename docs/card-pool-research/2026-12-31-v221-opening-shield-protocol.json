@@ -1,0 +1,27 @@
+{
+  "baseCommit": "842668c4bdedb13f3839d514a9b0c787bbc21a92",
+  "baseTree": "2b4792c3dd270603a9b4fbbf6d27319b7b34b5fb",
+  "seedEnvelope": [
+    104130001,
+    104132000
+  ],
+  "manifestSha256": "3d55401ebf6fe2dee79cb9bf5f460f4ad547008b05a493e726a5c8476f1935f9",
+  "evidenceSha256": "d64b77ffa31ffed6340c669663acbf1f5d4852defcc80c2b1550a912c413f0d8",
+  "sources": {
+    "lib/game/s15-rotation-v220.ts": "980dab69a5e096135f7e42945d793e5537847e07c042d107741a1e7a9eca6ffa",
+    "lib/game/s15-rotation-v221.ts": "42d88af65518b02b0868ee1da62ee9ec648e637f472b4e372c4edc3d869f189c",
+    "lib/game/content.ts": "09e820a64f338e3e2757f26ed390105ce7ecf51bbc6769ef4ab833ecf22103a3",
+    "lib/game/engine.ts": "a87f3cc1df3aa50a2963dbe7018c37a59e141ba04b070a40094a179f76511ad8",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "864a794874823fc7009322a21bb19b624dc9d404d90dca1e1a33da397d86ad99",
+    "scripts/smoke-s15-v221-opening-shield.ts": "381158240527d39be44c93d6cf5908a4e2ce9603684da3d086ad74e897af03ed",
+    "tests/opening-shield-prices-v221.test.ts": "ee2148305ac0e6e4987db81fdb800d715f273f7b66907e1af9ce8bbb7832c144",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "45ebafcb033a7620311039e694b93356421fed981da0bd549ec5499820eb8e09"
+  },
+  "gates": [
+    "20 new +4 old unconditional initial hashed lobbies all complete; every phase native and observer parity, legal full saves, old exact parent",
+    "Actual opening target snapshot: physical Mallet edges distinct; Ring maximum four living Pirate/all tribe independent distinct, actual shield, ghost retention zero; true paid/free acquisitions",
+    "No AI promotion, no reroll/selection/replay. Prelaunch Cube fixture eligibility required actual Dragon, corrected test only before any natural games."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 738,
+    "saveChecks": 738,
+    "parityChecks": 738,
+    "pirateLobbies": 12,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_902",
+        "offers": 9,
+        "affordable": 9,
+        "chosen": 9,
+        "acquisitions": 9,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free",
+          "free",
+          "free",
+          "free",
+          "free",
+          "free",
+          "free",
+          "free"
+        ],
+        "openings": 92,
+        "ghostOpenings": 0,
+        "targets": 184,
+        "newShields": 157,
+        "retained": 3,
+        "profiles": [
+          "economy",
+          "triple",
+          "tempo",
+          "powerLevel",
+          "deathrattle"
+        ]
+      },
+      {
+        "cardId": "BG35_MagicItem_711",
+        "offers": 5,
+        "affordable": 5,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 0,
+        "sources": [
+          "free"
+        ],
+        "openings": 11,
+        "ghostOpenings": 0,
+        "targets": 33,
+        "newShields": 33,
+        "retained": 0,
+        "profiles": [
+          "triple"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 150,
+    "saveChecks": 150,
+    "parityChecks": 150,
+    "pirateLobbies": 2,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_902",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "openings": 0,
+        "ghostOpenings": 0,
+        "targets": 0,
+        "newShields": 0,
+        "retained": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG35_MagicItem_711",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "openings": 0,
+        "ghostOpenings": 0,
+        "targets": 0,
+        "newShields": 0,
+        "retained": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "fea6ef73aa6a7c6491c56648a77025443a0750ff0b07cd87672ece8399915122",
+  "formalAiPromotion": false
+}
