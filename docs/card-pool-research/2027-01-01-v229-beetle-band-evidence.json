@@ -1,0 +1,137 @@
+{
+  "scope": "Official 37.0.2 current Greater Beetle Band 5→4, Avenge7→8, two Taunt Beetles unchanged; Lesser 0/Avenge5/one unchanged.",
+  "officialPatch": {
+    "url": "https://hearthstone.blizzard.com/en-us/news/24307311",
+    "scope": "Greater Beetle Band: 5→4 gold, Avenge 7→8, two 2/2 Taunt tokens unchanged."
+  },
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_860",
+          "dbfId": 120760,
+          "name": "Beetle Band",
+          "cost": 0,
+          "text": "[x]<b>Avenge (5):</b> Summon a\n2/2 Beetle.\nGive it <b>Taunt</b>.",
+          "mechanics": [
+            "AVENGE"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "BEAST"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_860t",
+          "dbfId": 121182,
+          "name": "Beetle Band",
+          "cost": 5,
+          "text": "[x]<b>Avenge (7):</b> Summon two\n2/2 Beetles.\nGive them <b>Taunt</b>.",
+          "mechanics": [
+            "AVENGE"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "BEAST"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_860",
+          "dbfId": 120760,
+          "name": "甲虫之戒",
+          "cost": 0,
+          "text": "<b>复仇（5）：</b>召唤一只2/2的甲虫，使其获得<b>嘲讽</b>。",
+          "mechanics": [
+            "AVENGE"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "BEAST"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_860t",
+          "dbfId": 121182,
+          "name": "甲虫之戒",
+          "cost": 5,
+          "text": "<b>复仇（7）：</b>召唤两只2/2的甲虫，使其获得<b>嘲讽</b>。",
+          "mechanics": [
+            "AVENGE"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "BEAST"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_860",
+          "dbfId": 120760,
+          "name": "Beetle Band",
+          "cost": 0,
+          "text": "[x]<b>Avenge (5):</b> Summon a\n2/2 Beetle.\nGive it <b>Taunt</b>.",
+          "mechanics": [
+            "AVENGE"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "BEAST"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_860t",
+          "dbfId": 121182,
+          "name": "Beetle Band",
+          "cost": 4,
+          "text": "[x]<b>Avenge (8):</b> Summon two\n2/2 Beetles.\nGive them <b>Taunt</b>.",
+          "mechanics": [
+            "AVENGE"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "BEAST"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG32_MagicItem_860",
+          "dbfId": 120760,
+          "name": "甲虫之戒",
+          "cost": 0,
+          "text": "<b>复仇（5）：</b>召唤一只2/2的甲虫，使其获得<b>嘲讽</b>。",
+          "mechanics": [
+            "AVENGE"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "BEAST"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_860t",
+          "dbfId": 121182,
+          "name": "甲虫之戒",
+          "cost": 4,
+          "text": "<b>复仇（8）：</b>召唤两只2/2的甲虫，使其获得<b>嘲讽</b>。",
+          "mechanics": [
+            "AVENGE"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "BEAST"
+          ]
+        }
+      ]
+    }
+  ]
+}

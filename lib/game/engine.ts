@@ -1,3 +1,4 @@
+import {isBeetleBandTrinket,beetleBandRules} from "./s15-rotation-v229.ts";
 import {isLateResourcePriceTrinket} from "./s15-rotation-v228.ts";
 import {isCombatShieldPriceTrinket} from "./s15-rotation-v227.ts";
 import {hasV226Rules,isMechCombatPriceTrinket,S15_FRIDGE_MAGNET_ID} from "./s15-rotation-v226.ts";
@@ -751,6 +752,7 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isBeetleBandTrinket(cardId))beetleBandObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isLateResourcePriceTrinket(cardId))lateResourceObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isCombatShieldPriceTrinket(cardId))combatShieldObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isMechCombatPriceTrinket(cardId))mechCombatObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
@@ -777,6 +779,11 @@ export type GroundbreakerReceipt=
  |{kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
  |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;handBefore:number;draw:RecruitDraw|null}
  |{kind:"growth";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;golden:boolean;spellCount:number;threshold:number;attack:number;health:number;sourceBefore:{attack:number;health:number};sourceAfter:{attack:number;health:number};left:null|{id:string;before:{attack:number;health:number};after:{attack:number;health:number}};hasPortrait:boolean;sourceIndex:number};
+export type BeetleBandReceipt=
+ |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |{kind:"death";seat:PlayerId;round:number;id:string;cardId:string;ghost:boolean;deathId:string;threshold:number;before:number;after:number;triggered:boolean}
+ |{kind:"summon";seat:PlayerId;round:number;id:string;cardId:string;ghost:boolean;index:number;boardBefore:number;result:"inserted"|"full";card:{id:string;definitionId:string;attack:number;health:number;taunt:boolean;poolCopies:number;bonusAttack:number;bonusHealth:number}|null};
+const beetleBandObservers=new WeakMap<GameState,(r:BeetleBandReceipt)=>void>();
 export type LateResourceReceipt=
  |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
  |{kind:"rod";seat:PlayerId;profile:string;round:number;id:string;cardId:string;origin:"acquire"|"start";handBefore:number;handAfter:number;activeTribes:readonly Tribe[];result:"created"|"handFull"|"noCandidate";card:{id:string;definitionId:string;tier:number;tribes:readonly Tribe[];poolCopies:number;poolBefore:number|null;poolAfter:number|null;inHandAfter:boolean}|null}
@@ -5173,6 +5180,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const beetleBandObserver=beetleBandObservers.get(state);
+    if(beetleBandObserver)for(const d of drawn.filter(d=>isBeetleBandTrinket(d.cardId)))beetleBandObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const lateResourceObserver=lateResourceObservers.get(state);
     if(lateResourceObserver)for(const d of drawn.filter(d=>isLateResourcePriceTrinket(d.cardId)))lateResourceObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const combatShieldObserver=combatShieldObservers.get(state);
@@ -7365,6 +7374,8 @@ let activeBonusKeywordObservation:{state:GameState;observe:(row:AiBonusKeywordGa
  * scope. Generic cloneState remains uninstrumented (quotes and AI projections). */
 function cloneHumanActionState(state:GameState):GameState {
   const next=cloneState(state);
+  const beetleBand=beetleBandObservers.get(state);
+  if(beetleBand)beetleBandObservers.set(next,beetleBand);
   const tumultuous=aiTumultuousObservers.get(state);
   if(tumultuous)aiTumultuousObservers.set(next,tumultuous);
   const tracker=activeBonusKeywordObservation;
@@ -41727,6 +41738,11 @@ function advanceTrinketDeathThreshold(
   return true;
 }
 
+function advanceObservedBeetleBand(context:CombatContext,death:DeadMinion,trinket:TrinketDefinition):boolean{
+ const seat=death.ownerId,threshold=beetleBandRules(trinket.cardId,context.state.contentVersion).threshold,before=trinketCombatCounter(context,seat,trinket,"avenge");
+ const triggered=advanceTrinketDeathThreshold(context,seat,trinket,"avenge",threshold,"avenge");
+ beetleBandObservers.get(context.state)?.({kind:"death",seat,round:context.state.round,id:trinket.id,cardId:trinket.cardId,ghost:context.ghostOwnerId===seat,deathId:death.minion.instanceId,threshold,before,after:trinketCombatCounter(context,seat,trinket,"avenge"),triggered});return triggered;
+}
 function advanceFridgeMagnet(context:CombatContext,death:DeadMinion,trinket:TrinketDefinition):boolean{
  const seat=death.ownerId,before=trinketCombatCounter(context,seat,trinket,"avenge");
  const triggered=advanceTrinketDeathThreshold(context,seat,trinket,"avenge",3,"avenge");
@@ -41927,8 +41943,11 @@ function summonBeetlesFromTrinket(
   trinket: TrinketDefinition,
   count: number,
 ): void {
+  const observer=beetleBandObservers.get(context.state);
   for (let index = 0; index < count; index += 1) {
+    const boardBefore=context.boards[ownerId].length;
     if (rejectCombatSummonForFullBoard(context, ownerId, BEETLE_TOKEN_DEFINITION_ID)) {
+      observer?.({kind:"summon",seat:ownerId,round:context.state.round,id:trinket.id,cardId:trinket.cardId,ghost:context.ghostOwnerId===ownerId,index,boardBefore,result:"full",card:null});
       continue;
     }
     const beetle = createMinionInstance(
@@ -41938,7 +41957,8 @@ function summonBeetlesFromTrinket(
     );
     applyCurrentBeetleBonus(context, ownerId, beetle);
     beetle.taunt = true;
-    insertCombatMinion(
+    const card=observer?{id:beetle.instanceId,definitionId:beetle.definitionId,attack:beetle.attack,health:beetle.health,taunt:beetle.taunt,poolCopies:beetle.poolCopies,bonusAttack:context.beetleBonuses[ownerId].attack,bonusHealth:context.beetleBonuses[ownerId].health}:null;
+    const inserted=insertCombatMinion(
       context,
       ownerId,
       beetle,
@@ -41946,6 +41966,7 @@ function summonBeetlesFromTrinket(
       beetle,
       `${trinket.name}召唤了${beetle.name}。`,
     );
+    observer?.({kind:"summon",seat:ownerId,round:context.state.round,id:trinket.id,cardId:trinket.cardId,ghost:context.ghostOwnerId===ownerId,index,boardBefore,result:inserted?"inserted":"full",card:inserted?card:null});
   }
 }
 
@@ -42335,14 +42356,7 @@ function advanceCombatDeathTrinkets(
   )) {
     if (
       lesserBeetleBand &&
-      advanceTrinketDeathThreshold(
-        context,
-        ownerId,
-        lesserBeetleBand,
-        "avenge",
-        5,
-        "avenge",
-      )
+      advanceObservedBeetleBand(context,death,lesserBeetleBand)
     ) {
       summonBeetlesFromTrinket(context, ownerId, lesserBeetleBand, 1);
     }
@@ -42394,14 +42408,7 @@ function advanceCombatDeathTrinkets(
   )) {
     if (
       greaterBeetleBand &&
-      advanceTrinketDeathThreshold(
-        context,
-        ownerId,
-        greaterBeetleBand,
-        "avenge",
-        7,
-        "avenge",
-      )
+      advanceObservedBeetleBand(context,death,greaterBeetleBand)
     ) {
       summonBeetlesFromTrinket(context, ownerId, greaterBeetleBand, 2);
     }
@@ -47209,6 +47216,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   assertHeadlessInvariant(next, "output");
   return next;
 }
+/** Detached native Beetle Band costs, exact death counters and successful/blocked summon receipts. */
+export function advanceHeadlessGameWithBeetleBandDiagnostics(state:GameState,observe:(r:BeetleBandReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:BeetleBandReceipt[]=[];beetleBandObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{beetleBandObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
+}
 /** Detached native payment, actual tier-seven card generation and Discover copies. */
 export function advanceHeadlessGameWithLateResourceDiagnostics(state:GameState,observe:(r:LateResourceReceipt)=>void):GameState{
  assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:LateResourceReceipt[]=[];lateResourceObservers.set(next,r=>rows.push(r));
@@ -51272,6 +51286,13 @@ export function gameTransitionWithBonusKeywordGainDiagnostics(state:GameState,ac
   }finally{activeBonusKeywordObservation=null;}
 }
 
+/** Exact human reducer diagnostic, used for capacity and combat-local control receipts. */
+export function gameTransitionWithBeetleBandDiagnostics(state:GameState,action:GameAction,observe:(r:BeetleBandReceipt)=>void):GameTransition{
+  if(beetleBandObservers.has(state))throw Error("Beetle Band observation cannot nest");
+  const rows:BeetleBandReceipt[]=[];beetleBandObservers.set(state,r=>rows.push(r));
+  try{const result=gameTransition(state,action);beetleBandObservers.delete(result.state);if(result.accepted)for(const row of rows)observe(row);return result;}
+  finally{beetleBandObservers.delete(state);}
+}
 export function gameTransitionWithTumultuousDiagnostics(state:GameState,action:GameAction,observe:(r:AiTumultuousReceipt)=>void):ReturnType<typeof gameTransition>{
   if(aiTumultuousObservers.has(state))throw Error("Tumultuous observation cannot nest");
   const rows:AiTumultuousReceipt[]=[];
