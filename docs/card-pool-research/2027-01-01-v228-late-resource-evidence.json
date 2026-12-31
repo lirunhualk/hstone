@@ -1,0 +1,109 @@
+{
+  "scope": "Two current greater neutral resources Sinstone Sticker 3→1 and Pagle Fishing Rod 4→3. Existing native two Discover-copy uses per turn and immediate/turn-start random Tier7 generation unchanged. Specific price patch not located.",
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_801",
+          "dbfId": 110928,
+          "name": "Sinstone Sticker",
+          "cost": 3,
+          "text": "[x]The first 2 times you\n<b>Discover</b> a card each turn,\nget an extra copy of it.\n<i>(2 left!)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_993",
+          "dbfId": 113103,
+          "name": "Pagle's Fishing Rod",
+          "cost": 4,
+          "text": "[x]Get a random Tier 7\nminion. At the start of\neach turn, get another.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_801",
+          "dbfId": 110928,
+          "name": "罪碑标签",
+          "cost": 3,
+          "text": "每回合中，在你前2次<b>发现</b>卡牌时，额外获取一张复制。<i>（还剩2次！）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_993",
+          "dbfId": 113103,
+          "name": "帕格的鱼竿",
+          "cost": 4,
+          "text": "随机获取一张等级7的随从牌。在每个回合开始时，再获取一张。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_801",
+          "dbfId": 110928,
+          "name": "Sinstone Sticker",
+          "cost": 1,
+          "text": "[x]The first 2 times you\n<b>Discover</b> a card each turn,\nget an extra copy of it.\n<i>(2 left!)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_993",
+          "dbfId": 113103,
+          "name": "Pagle's Fishing Rod",
+          "cost": 3,
+          "text": "[x]Get a random Tier 7\nminion. At the start of\neach turn, get another.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_801",
+          "dbfId": 110928,
+          "name": "罪碑标签",
+          "cost": 1,
+          "text": "每回合中，在你前2次<b>发现</b>卡牌时，额外获取一张复制。<i>（还剩2次！）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        },
+        {
+          "id": "BG30_MagicItem_993",
+          "dbfId": 113103,
+          "name": "帕格的鱼竿",
+          "cost": 3,
+          "text": "随机获取一张等级7的随从牌。在每个回合开始时，再获取一张。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ]
+        }
+      ]
+    }
+  ]
+}
