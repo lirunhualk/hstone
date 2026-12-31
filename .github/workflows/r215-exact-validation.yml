@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           ref: b7eb335255f59ab9f318cc2dee424eb413cd8eb1
-          fetch-depth: 15
+          fetch-depth: 20
           persist-credentials: false
       - uses: actions/setup-node@v6
         with:
@@ -39,6 +39,15 @@ jobs:
           if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
           print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
           PY
+      - name: Explicit frozen historical object preflight before dependencies
+        run: |
+          # R265 candidate is 15 first-parent edges after the oldest frozen R250 source.
+          # Depth 20 includes it with four commits of runway. Do not relax historical assertions.
+          for sha in ede7b980448eb5cace6943ffd9c05a34043f6be1 c366ef5b858c05390ab526098c75e8e9f5290409 a22e9fc07de5862749628631cd7b8dd69b985122 ccca0c29d40ce7521c6085d1fbcdb56871cc159a e351ea5ffcbb78fb8b61ca049f6f434891fb3a27 e7c239df4fefc986893c57bc78ae9c8e71cbd8dc 9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f 8e85fdd231d2849c3ba0b033e4ae05a05a4056cf 7e10bcc5b2286fdac613fde7b3eac694d6506e29 842668c4bdedb13f3839d514a9b0c787bbc21a92 71b7e962be0c878196161c862d94d7240cef5367 2cecf18661fe90493a9b19f5fb743715b0fdf24e 01052a1d1eefd2aa1b3690add81012f751688bdf 31fdb2890bd3fd1b21fd9f07148b79c775af42f7 bb6f6a3f9e2a8242e69de3086a9174bbfd1880db; do
+            git cat-file -e "$sha^{tree}"
+            git cat-file -e "$sha:app/GameClient.tsx"
+            echo "FROZEN_HISTORY_OK $sha"
+          done
       - run: npm ci --no-audit --no-fund
       - name: Exact AST nine-operand short-circuit proof and same-rule targeted GameClient lint
         run: |
