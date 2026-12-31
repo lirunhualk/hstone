@@ -605,7 +605,7 @@ export const HERO_POWER_DEFINITIONS = [
     id: "hero-power-bg33_hero_001p_alt",
     cardId: "BG33_HERO_001p_ALT",
     name: "英勇鼓舞",
-    description: "在15个友方随从攻击后，获取一份三连奖励。 （还剩15个！）",
+    description: "在15个友方随从攻击后，获取一份三连奖励。",
     effect: "attacksForTriple",
     activation: "passive"
   },
@@ -2245,6 +2245,11 @@ export function getHeroPowerProgressText(
       return safeCounter(counters, HERO_POWER_COUNTER_KEYS.arannaFreeBuyUsed) > 0
         ? "本轮免费已用"
         : "本轮首买免费";
+    }
+    case "attacksForTriple": {
+      const remaining = safeCounter(counters, HERO_POWER_COUNTER_KEYS.luoAttacks);
+      if (safeCounter(counters, HERO_POWER_COUNTER_KEYS.luoGranted) > 0) return "三连奖励已结算";
+      return remaining > 0 ? `剩${remaining}次友方攻击` : "三连奖励待结算";
     }
     case "freeFourthTavernSpell": {
       const interval=hasV195Rules(rosterVersion)?3:4;
