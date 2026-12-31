@@ -1,0 +1,135 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 744,
+    "saveChecks": 744,
+    "parityChecks": 744,
+    "mechLobbies": 8,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_303",
+        "offers": 4,
+        "affordable": 4,
+        "chosen": 4,
+        "acquisitions": 4,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free",
+          "free",
+          "free"
+        ],
+        "armed": 53,
+        "armedFull": 50,
+        "summons": 53,
+        "ghostSummons": 0,
+        "deaths": 0,
+        "avengeTriggers": 0,
+        "ghostTriggers": 0,
+        "rewards": 0,
+        "added": 0,
+        "handFull": 0,
+        "noCandidate": 0,
+        "noOwner": 0,
+        "profiles": [
+          "deathrattle",
+          "balanced",
+          "powerLevel"
+        ]
+      },
+      {
+        "cardId": "BG30_MagicItem_545",
+        "offers": 5,
+        "affordable": 5,
+        "chosen": 5,
+        "acquisitions": 5,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free",
+          "free",
+          "free",
+          "free"
+        ],
+        "armed": 0,
+        "armedFull": 0,
+        "summons": 0,
+        "ghostSummons": 0,
+        "deaths": 354,
+        "avengeTriggers": 105,
+        "ghostTriggers": 0,
+        "rewards": 105,
+        "added": 102,
+        "handFull": 3,
+        "noCandidate": 0,
+        "noOwner": 0,
+        "profiles": [
+          "magnetic",
+          "economy",
+          "deathrattle",
+          "balanced"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 132,
+    "saveChecks": 132,
+    "parityChecks": 132,
+    "mechLobbies": 2,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_303",
+        "offers": 4,
+        "affordable": 4,
+        "chosen": 2,
+        "acquisitions": 2,
+        "gold": 0,
+        "sources": [
+          "free",
+          "free"
+        ],
+        "armed": 19,
+        "armedFull": 18,
+        "summons": 19,
+        "ghostSummons": 0,
+        "deaths": 0,
+        "avengeTriggers": 0,
+        "ghostTriggers": 0,
+        "rewards": 0,
+        "added": 0,
+        "handFull": 0,
+        "noCandidate": 0,
+        "noOwner": 0,
+        "profiles": [
+          "deathrattle"
+        ]
+      },
+      {
+        "cardId": "BG30_MagicItem_545",
+        "offers": 2,
+        "affordable": 2,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "armed": 0,
+        "armedFull": 0,
+        "summons": 0,
+        "ghostSummons": 0,
+        "deaths": 0,
+        "avengeTriggers": 0,
+        "ghostTriggers": 0,
+        "rewards": 0,
+        "added": 0,
+        "handFull": 0,
+        "noCandidate": 0,
+        "noOwner": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "cc4cd0ea1ea73749c9d95c6429cab2d7a7e917a6e1eccd49a0babc76997ab30c",
+  "formalAiPromotion": false
+}
