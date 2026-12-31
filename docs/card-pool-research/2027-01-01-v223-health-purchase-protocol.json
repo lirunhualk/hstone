@@ -1,0 +1,27 @@
+{
+  "baseCommit": "2cecf18661fe90493a9b19f5fb743715b0fdf24e",
+  "baseTree": "2c28e62a0d875a7665a5184dd8d388a8af73c48b",
+  "seedEnvelope": [
+    104150001,
+    104152000
+  ],
+  "manifestSha256": "7aec45b5e30ec8641c944000f85f8e0ac501734b74aa8832388354fe6c652062",
+  "evidenceSha256": "b1c202de5d0fa5d34291b642829f54eaddb68bd4eb4d8e18af01f1dc302a8b8c",
+  "sources": {
+    "lib/game/s15-rotation-v222.ts": "f5d3d74284ed08dbc6526682aa4681ae43cd3ff8348470bf4fa936f2b38c981f",
+    "lib/game/s15-rotation-v223.ts": "8a1d789f22a9031f38853c0a48b7482dd8d920987392e52763ecdfd594725c71",
+    "lib/game/content.ts": "b533575e52bbf617c99408253dea16c224b02b9060e2139b0106051c20dece27",
+    "lib/game/engine.ts": "1b35563c412c5f7191ec099c6c997ef9b6491ef901bfd9b66dbbc59bd2db67f2",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "43e23187279ee118f88d046987b85bff6cef5f461b3b49c219130373027499d0",
+    "scripts/smoke-s15-v223-health-purchase.ts": "219ef0c8058bcb00b91500415773459e9d42253db4cdf1059c34c6696628e0ec",
+    "tests/health-purchase-prices-v223.test.ts": "91582c5b5b45d8381ced65d63a887058aee8878a446fc2f69ca86076dc9dc7a0",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "55698aae1f95f5e2f68a860099b22cf3c45949de980a628b31f51002e8546d55"
+  },
+  "gates": [
+    "Frozen unconditional independent 20 new +4 exact old parent; per-phase parity/save; no replay or AI promotion",
+    "Original actual sticker counter 0→1 following legal Health purchase; exact gold, history, effective health/armor debit or restoration; trinket offer/acquisition sources and gold tracked separately",
+    "Native control low-health and full-hand refusal, no resource/counter consumption, real ordinary gold spell vs inherently health; next-turn reset; Mystery Cube free actual grant."
+  ]
+}

@@ -1,3 +1,4 @@
+import {hasV223Rules,isHealthPurchasePriceTrinket} from "./s15-rotation-v223.ts";
 import {hasV222Rules,isGeneratedResourcePriceTrinket,S15_SELLEMENTAL_PORTRAIT_ID,S15_EXPLORER_TELESCOPE_ID} from "./s15-rotation-v222.ts";
 import {hasV221Rules,isOpeningShieldPriceTrinket,S15_HOLY_MALLET_ID,S15_PROTECTIVE_RING_ID} from "./s15-rotation-v221.ts";
 import {hasV220Rules,isUndeadAuraPriceTrinket,S15_COMFY_COFFIN_ID,S15_GREATER_COFFIN_ID,S15_ENIGMATIC_HEADSTONE_ID} from "./s15-rotation-v220.ts";
@@ -745,6 +746,7 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isHealthPurchasePriceTrinket(cardId))healthPurchaseObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isGeneratedResourcePriceTrinket(cardId))generatedResourceObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isOpeningShieldPriceTrinket(cardId))openingShieldObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isUndeadAuraPriceTrinket(cardId)||cardId===S15_GREATER_COFFIN_ID)undeadAuraObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
@@ -765,6 +767,17 @@ export type GroundbreakerReceipt=
  |{kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
  |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;handBefore:number;draw:RecruitDraw|null}
  |{kind:"growth";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;golden:boolean;spellCount:number;threshold:number;attack:number;health:number;sourceBefore:{attack:number;health:number};sourceAfter:{attack:number;health:number};left:null|{id:string;before:{attack:number;health:number};after:{attack:number;health:number}};hasPortrait:boolean;sourceIndex:number};
+export type HealthPurchaseReceipt=
+ |Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |{kind:"payment";seat:PlayerId;profile:string;round:number;id:string;cardId:string;instanceId:string;definitionId:string;purchase:"minion"|"tavernSpell";cost:number;goldBefore:number;goldAfter:number;healthBefore:number;healthAfter:number;armorBefore:number;armorAfter:number;heroDamageBefore:number;heroDamageAfter:number;rewinderIds:string[];progressBefore:number;progressAfter:number};
+const healthPurchaseObservers=new WeakMap<GameState,(r:HealthPurchaseReceipt)=>void>();
+function beginHealthStickerPayment(state:GameState,player:PlayerState,purchase:"minion"|"tavernSpell",card:BoardMinionInstance|TavernSpellInstance,quote:MinionPurchaseQuote|TavernSpellPurchaseQuote){
+ const observer=healthPurchaseObservers.get(state);if(!observer||quote.currency!=="health")return;
+ if(purchase==="minion"&&(card.kind!=="minion"||!minionHasTribe(card,"demon")))return;
+ const trinket=unusedPerTurnHealthPurchaseTrinket(player,purchase==="minion"?PILGRIMP_STICKER_CARD_ID:BAZAAR_STICKER_CARD_ID);if(!trinket)return;
+ const before={goldBefore:player.gold,healthBefore:player.health,armorBefore:player.armor,heroDamageBefore:player.heroDamageTakenThisGame??0,rewinderIds:player.board.filter(aiLivingRewinder).map(c=>c.instanceId),progressBefore:player.trinketCounters[trinket.id]??0};
+ return ()=>observer({kind:"payment",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:trinket.id,cardId:trinket.cardId,instanceId:card.instanceId,definitionId:card.definitionId,purchase,cost:quote.cost,...before,goldAfter:player.gold,healthAfter:player.health,armorAfter:player.armor,heroDamageAfter:player.heroDamageTakenThisGame??0,progressAfter:player.trinketCounters[trinket.id]??0});
+}
 type GeneratedResourceOrigin="acquire"|"start"|"other";
 type GeneratedResourceCard={id:string;definitionId:string;tier:number;tribes:readonly Tribe[];golden:boolean;poolCopies:number;poolBefore:number|null;poolAfterCreation:number|null;poolAfterResolution:number|null;inHandAfter:boolean};
 export type GeneratedResourceReceipt=
@@ -1012,7 +1025,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV222Rules(state.contentVersion)&&isGeneratedResourcePriceTrinket(definition.cardId))||(hasV221Rules(state.contentVersion)&&isOpeningShieldPriceTrinket(definition.cardId))||(hasV220Rules(state.contentVersion)&&isUndeadAuraPriceTrinket(definition.cardId))||(hasV219Rules(state.contentVersion)&&definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)||(hasV217Rules(state.contentVersion)&&isRecruitEconomyTrinket(definition.cardId))||(hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV223Rules(state.contentVersion)&&isHealthPurchasePriceTrinket(definition.cardId))||(hasV222Rules(state.contentVersion)&&isGeneratedResourcePriceTrinket(definition.cardId))||(hasV221Rules(state.contentVersion)&&isOpeningShieldPriceTrinket(definition.cardId))||(hasV220Rules(state.contentVersion)&&isUndeadAuraPriceTrinket(definition.cardId))||(hasV219Rules(state.contentVersion)&&definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)||(hasV217Rules(state.contentVersion)&&isRecruitEconomyTrinket(definition.cardId))||(hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -5112,6 +5125,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const healthcareObserver=healthPurchaseObservers.get(state);
+    if(healthcareObserver)for(const d of drawn.filter(d=>isHealthPurchasePriceTrinket(d.cardId)))healthcareObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const generatedObserver=generatedResourceObservers.get(state);
     if(generatedObserver)for(const d of drawn.filter(d=>isGeneratedResourcePriceTrinket(d.cardId)))generatedObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const openingObserver=openingShieldObservers.get(state);
@@ -15788,6 +15803,7 @@ function buyMinion(
       played:false,tripled:false,magnetized:false,sold:false});
   }
   refillShopMinionSlotIfNeeded(state, player);
+  const healthStickerReceipt=beginHealthStickerPayment(state,player,"minion",minion,quote);
   if (quote.currency === "health") {
     payRecruitHealth(state,player,quote.cost,"minion",minion.instanceId,minion.definitionId);
   } else {
@@ -15813,6 +15829,7 @@ function buyMinion(
     minion,
     quote.currency,
   );
+  healthStickerReceipt?.();
   observeCardPurchase(state, player, {
     kind: "minion",
     definitionId: minion.definitionId,
@@ -15970,6 +15987,7 @@ function buyTavernSpell(
   ) {
     fillShop(state, player, false);
   }
+  const healthStickerReceipt=beginHealthStickerPayment(state,player,"tavernSpell",spell,quote);
   const goldBeforePay=player.gold,healthArmorBeforePay=player.health+player.armor;
   if (currency === "health") {
     payRecruitHealth(state,player,cost,"spell",spell.instanceId,spell.definitionId);
@@ -16007,6 +16025,7 @@ function buyTavernSpell(
     undefined,
     currency,
   );
+  healthStickerReceipt?.();
   observeCardPurchase(state, player, {
     kind: "tavernSpell",
     definitionId: spell.definitionId,
@@ -47100,6 +47119,13 @@ export function advanceHeadlessGame(state: GameState): GameState {
   advanceMutableHeadlessGame(next);
   assertHeadlessInvariant(next, "output");
   return next;
+}
+/** Detached increment of the real one-per-turn payment counter, never read by policy. */
+export function advanceHeadlessGameWithHealthPurchaseDiagnostics(state:GameState,observe:(r:HealthPurchaseReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:HealthPurchaseReceipt[]=[];healthPurchaseObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{healthPurchaseObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
 }
 /** Detached native generated resource receipts and actual original source/ownership. */
 export function advanceHeadlessGameWithGeneratedResourceDiagnostics(state:GameState,observe:(r:GeneratedResourceReceipt)=>void):GameState{
