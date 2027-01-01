@@ -1,0 +1,117 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 726,
+    "saveChecks": 726,
+    "parityChecks": 726,
+    "demonLobbies": 9,
+    "pirateLobbies": 13,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_841",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "auras": 0,
+        "auraTargets": 0,
+        "fills": 0,
+        "ordinary7": 0,
+        "refills": 0,
+        "sharedDraws": 0,
+        "goldThresholds": 0,
+        "goldenCreated": 0,
+        "goldenFull": 0,
+        "goldenNoCandidate": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG32_MagicItem_350",
+        "offers": 6,
+        "affordable": 6,
+        "chosen": 4,
+        "acquisitions": 4,
+        "gold": 8,
+        "sources": [
+          "paid",
+          "paid",
+          "paid",
+          "paid"
+        ],
+        "auras": 0,
+        "auraTargets": 0,
+        "fills": 0,
+        "ordinary7": 0,
+        "refills": 0,
+        "sharedDraws": 0,
+        "goldThresholds": 1,
+        "goldenCreated": 1,
+        "goldenFull": 0,
+        "goldenNoCandidate": 0,
+        "profiles": [
+          "tempo",
+          "balanced",
+          "deathrattle"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 136,
+    "saveChecks": 136,
+    "parityChecks": 136,
+    "demonLobbies": 2,
+    "pirateLobbies": 3,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_841",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 1,
+        "sources": [
+          "paid"
+        ],
+        "auras": 1,
+        "auraTargets": 4,
+        "fills": 62,
+        "ordinary7": 62,
+        "refills": 54,
+        "sharedDraws": 48,
+        "goldThresholds": 0,
+        "goldenCreated": 0,
+        "goldenFull": 0,
+        "goldenNoCandidate": 0,
+        "profiles": [
+          "tempo"
+        ]
+      },
+      {
+        "cardId": "BG32_MagicItem_350",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "auras": 0,
+        "auraTargets": 0,
+        "fills": 0,
+        "ordinary7": 0,
+        "refills": 0,
+        "sharedDraws": 0,
+        "goldThresholds": 0,
+        "goldenCreated": 0,
+        "goldenFull": 0,
+        "goldenNoCandidate": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "6b34568763f9abffa54d4c09d9bd1faa3ba01f23100c68c462d0bbfca37e0c52",
+  "formalAiPromotion": false
+}
