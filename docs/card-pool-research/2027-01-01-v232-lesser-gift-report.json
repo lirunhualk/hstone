@@ -1,0 +1,98 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 700,
+    "saveChecks": 700,
+    "parityChecks": 700,
+    "quilboarLobbies": 11,
+    "byCard": [
+      {
+        "cardId": "BG35_MagicItem_434",
+        "offers": 5,
+        "affordable": 5,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 1,
+        "sources": [
+          "paid"
+        ],
+        "gemAttempts": 8,
+        "gemsCreated": 8,
+        "gemsFull": 0,
+        "minionAttempts": 0,
+        "minionsCreated": 0,
+        "minionTriples": 0,
+        "minionsFull": 0,
+        "minionsNoCandidate": 0,
+        "profiles": [
+          "deathrattle"
+        ]
+      },
+      {
+        "cardId": "BG35_MagicItem_815",
+        "offers": 12,
+        "affordable": 12,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "gemAttempts": 0,
+        "gemsCreated": 0,
+        "gemsFull": 0,
+        "minionAttempts": 0,
+        "minionsCreated": 0,
+        "minionTriples": 0,
+        "minionsFull": 0,
+        "minionsNoCandidate": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 144,
+    "saveChecks": 144,
+    "parityChecks": 144,
+    "quilboarLobbies": 3,
+    "byCard": [
+      {
+        "cardId": "BG35_MagicItem_434",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "gemAttempts": 0,
+        "gemsCreated": 0,
+        "gemsFull": 0,
+        "minionAttempts": 0,
+        "minionsCreated": 0,
+        "minionTriples": 0,
+        "minionsFull": 0,
+        "minionsNoCandidate": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG35_MagicItem_815",
+        "offers": 5,
+        "affordable": 5,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "gemAttempts": 0,
+        "gemsCreated": 0,
+        "gemsFull": 0,
+        "minionAttempts": 0,
+        "minionsCreated": 0,
+        "minionTriples": 0,
+        "minionsFull": 0,
+        "minionsNoCandidate": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "1f720b76591b889a95b3e0dbc376d95a8c787d82931d050a634fc4e3f0774646",
+  "formalAiPromotion": false
+}
