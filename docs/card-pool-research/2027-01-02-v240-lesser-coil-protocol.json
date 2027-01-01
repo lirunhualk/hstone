@@ -1,0 +1,29 @@
+{
+  "parent": "ba21f6b133d0069e7b0918b69e4b52d3ecbed061",
+  "manifestSha256": "89aedd708f6095b4200e0fc4075f2272e8e488ab72a562c2d0cd4386e2936664",
+  "sourceSha256": {
+    "lib/game/content.ts": "9dd75ce20d56c2c9db65812150a3deafbc7d3487d761054f1754c55551c3445a",
+    "lib/game/s15-rotation-v181.ts": "c43af6b0cd93b27c1b40160be5dbc0585a9f1d6b6c65c8e35f210adb94e37dbe",
+    "lib/game/s15-rotation-v239.ts": "9b908f7a83a797732ee93554cec117cb3eab4c7f6f7d00d2697cc185691cbbfd",
+    "package.json": "a797a06baa83809de1105c6ccd22a8980bfd487100b2615470b645f0fd606833",
+    "tests/aberration-deity-foundation.test.ts": "4c999f4249106ea3f0c277a981b6cc6c843b4937679bfe51808c59aed6629f39",
+    "tests/frostlamp-season.test.ts": "f841c7b0030245218eedbad39a9cd42e91ce0593a71a7f4f465f96c842cd4644",
+    "docs/card-pool-research/2027-01-02-v240-lesser-coil-manifest.json": "89aedd708f6095b4200e0fc4075f2272e8e488ab72a562c2d0cd4386e2936664",
+    "lib/game/s15-rotation-v240.ts": "383070300e0fbdb42b015bd7b2ac1af96c46d512b7310e380f2d6621ff87a6b6",
+    "scripts/lesser-coil-retirement-fixtures.ts": "78fa129f22b3cf4ee59dfbde2a4b8fecb0b7cc682acd220682d17d0791cce707",
+    "scripts/smoke-s15-v240-lesser-coil.ts": "ec8318c1d8fa30369c073e0e76b50f806e3800f1b82157209c060f81d84320dc",
+    "scripts/verify-v240-lesser-coil-browser.mjs": "f875f64e1501b752f555245c59f07ef1bef80cdbd5188cac319a5b412bcf0931",
+    "tests/lesser-coil-retirement-v240.test.ts": "effd2a53ddba041ddfc6c2a015767456f7f22345139eb7d4b186ced96fe77ca5"
+  },
+  "scope": "Exact Lesser ID BG35_MagicItem_300 retirement only; existing availability predicate chain, current Greater preserved. Existing immutable registries and old save rules unchanged. 20 new +4 historical unconditional fixed samples; all actual native ordinary/Orb offers recorded, every phase ownership/pending check, observed/unobserved and old parent exact parity and save. No policy promotion, no reused seed or extra sample. Block104420001\u2013104422000 consumed only after launch. Independent rebase after R286 fixed client; original R285 consumed range and separate historical archive not replayed.",
+  "dataSha256": {
+    "latestEN": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "latestZH": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+  },
+  "controlSlots": {
+    "ordinary": 1,
+    "orb": 1,
+    "cube": 2,
+    "unknown": 2
+  }
+}

@@ -1,3 +1,4 @@
+import {isV240TrinketAvailable} from "./s15-rotation-v240.ts";
 import {hasV182Rules} from "./s15-rotation-v182.ts";
 /** Fixed current 260747: seven ordinary Quilboar retirees and the officially removed
  * Surveyor Portrait. Leave the still-granting local Scrapsmith Portrait and Naga-linked
@@ -9,4 +10,4 @@ export const S15_V181_RETIRED_MINION_IDS=Object.freeze([
 export const S15_V181_RETIRED_TRINKET_CARD_ID="BG30_MagicItem_943";
 export function hasV181Rules(version:unknown):boolean{return version===S15_V181_ROSTER_VERSION||hasV182Rules(version);}
 export function isV181RetiredMinion(id:unknown):boolean{return S15_V181_RETIRED_MINION_IDS.some(retired=>id===retired);}
-export function isV181TrinketAvailable(version:unknown,cardId:unknown):boolean{return !hasV181Rules(version)||cardId!==S15_V181_RETIRED_TRINKET_CARD_ID;}
+export function isV181TrinketAvailable(version:unknown,cardId:unknown):boolean{return (!hasV181Rules(version)||cardId!==S15_V181_RETIRED_TRINKET_CARD_ID)&&isV240TrinketAvailable(version,cardId);}
