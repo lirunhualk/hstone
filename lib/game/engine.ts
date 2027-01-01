@@ -1,3 +1,4 @@
+import {S15_GREATER_COPPER_COIL_ID,greaterCopperCoilStats} from "./s15-rotation-v239.ts";
 import {hasV238Rules,isMurlocGrowthTrinket,murkyGrowthStats} from "./s15-rotation-v238.ts";
 import {hasV237Rules,isGrowthResourceTrinket} from "./s15-rotation-v237.ts";
 import {hasV236Rules,isDiscoveryResourceTrinket} from "./s15-rotation-v236.ts";
@@ -761,6 +762,7 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(cardId===S15_GREATER_COPPER_COIL_ID)copperCoilObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isMurlocGrowthTrinket(cardId))murlocGrowthObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isGrowthResourceTrinket(cardId))growthResourceObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isDiscoveryResourceTrinket(cardId))discoveryResourceObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
@@ -797,6 +799,9 @@ export type GroundbreakerReceipt=
  |{kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
  |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;handBefore:number;draw:RecruitDraw|null}
  |{kind:"growth";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;golden:boolean;spellCount:number;threshold:number;attack:number;health:number;sourceBefore:{attack:number;health:number};sourceAfter:{attack:number;health:number};left:null|{id:string;before:{attack:number;health:number};after:{attack:number;health:number}};hasPortrait:boolean;sourceIndex:number};
+export type CopperCoilReceipt=Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |{kind:"magnetize";seat:PlayerId;profile:string;round:number;id:string;cardId:string;sourceId:string;targetId:string;counterBefore:number;counterAfter:number;attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number};
+const copperCoilObservers=new WeakMap<GameState,(r:CopperCoilReceipt)=>void>();
 export type MurlocGrowthReceipt=Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
  |{kind:"murky";seat:PlayerId;profile:string;round:number;id:string;cardId:string;battlecries:number;attack:number;health:number;targets:{id:string;attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number}[]};
 const murlocGrowthObservers=new WeakMap<GameState,(r:MurlocGrowthReceipt)=>void>();
@@ -4805,7 +4810,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isTavernResourcePriceTrinket(definition.cardId)||isBeetleBandTrinket(definition.cardId)||isGrowthResourceTrinket(definition.cardId)||isMurlocGrowthTrinket(definition.cardId)||isDiscoveryResourceTrinket(definition.cardId)||isPurchaseEconomyTrinket(definition.cardId)||isRepeatTriggerTrinket(definition.cardId)||isPeriodicSpellGiftTrinket(definition.cardId)||isLesserGiftPriceTrinket(definition.cardId)||isPirateBountyPriceTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId)||definition.cardId===S15_JAR_O_GEMS_ID||isRecruitEconomyTrinket(definition.cardId)||definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isTavernResourcePriceTrinket(definition.cardId)||isBeetleBandTrinket(definition.cardId)||isGrowthResourceTrinket(definition.cardId)||definition.cardId===S15_GREATER_COPPER_COIL_ID||isMurlocGrowthTrinket(definition.cardId)||isDiscoveryResourceTrinket(definition.cardId)||isPurchaseEconomyTrinket(definition.cardId)||isRepeatTriggerTrinket(definition.cardId)||isPeriodicSpellGiftTrinket(definition.cardId)||isLesserGiftPriceTrinket(definition.cardId)||isPirateBountyPriceTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId)||definition.cardId===S15_JAR_O_GEMS_ID||isRecruitEconomyTrinket(definition.cardId)||definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4894,7 +4899,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isTavernResourcePriceTrinket(definition.cardId)||isBeetleBandTrinket(definition.cardId)||isGrowthResourceTrinket(definition.cardId)||isMurlocGrowthTrinket(definition.cardId)||isDiscoveryResourceTrinket(definition.cardId)||isPurchaseEconomyTrinket(definition.cardId)||isRepeatTriggerTrinket(definition.cardId)||isPeriodicSpellGiftTrinket(definition.cardId)||isLesserGiftPriceTrinket(definition.cardId)||isPirateBountyPriceTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId)||definition.cardId===S15_JAR_O_GEMS_ID||isRecruitEconomyTrinket(definition.cardId)||definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isTavernResourcePriceTrinket(definition.cardId)||isBeetleBandTrinket(definition.cardId)||isGrowthResourceTrinket(definition.cardId)||definition.cardId===S15_GREATER_COPPER_COIL_ID||isMurlocGrowthTrinket(definition.cardId)||isDiscoveryResourceTrinket(definition.cardId)||isPurchaseEconomyTrinket(definition.cardId)||isRepeatTriggerTrinket(definition.cardId)||isPeriodicSpellGiftTrinket(definition.cardId)||isLesserGiftPriceTrinket(definition.cardId)||isPirateBountyPriceTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId)||definition.cardId===S15_JAR_O_GEMS_ID||isRecruitEconomyTrinket(definition.cardId)||definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -5252,6 +5257,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const copperCoilObserver=copperCoilObservers.get(state);
+    if(copperCoilObserver)for(const d of drawn.filter(d=>d.cardId===S15_GREATER_COPPER_COIL_ID))copperCoilObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const murlocGrowthObserver=murlocGrowthObservers.get(state);
     if(murlocGrowthObserver)for(const d of drawn.filter(d=>isMurlocGrowthTrinket(d.cardId)))murlocGrowthObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const growthResourceObserver=growthResourceObservers.get(state);
@@ -7464,6 +7471,8 @@ let activeBonusKeywordObservation:{state:GameState;observe:(row:AiBonusKeywordGa
  * scope. Generic cloneState remains uninstrumented (quotes and AI projections). */
 function cloneHumanActionState(state:GameState):GameState {
   const next=cloneState(state);
+  const copperCoil=copperCoilObservers.get(state);
+  if(copperCoil)copperCoilObservers.set(next,copperCoil);
   const murlocGrowth=murlocGrowthObservers.get(state);
   if(murlocGrowth)murlocGrowthObservers.set(next,murlocGrowth);
   const growthResource=growthResourceObservers.get(state);
@@ -17537,8 +17546,10 @@ function resolvePendingStirDeaths(
 }
 
 function applyCopperCoilBeforeMagnetize(
+  state: GameState,
   player: PlayerState,
   source: BoardMinionInstance,
+  target: BoardMinionInstance,
 ): void {
   for (const { definition, value } of configuredOwnedTrinkets(
     player,
@@ -17549,14 +17560,17 @@ function applyCopperCoilBeforeMagnetize(
       Math.floor(player.trinketCounters[definition.id] ?? 0),
     );
     const multiplier = priorTriggers + 1;
+    const stats=definition.cardId===S15_GREATER_COPPER_COIL_ID?greaterCopperCoilStats(state.contentVersion):value;
+    const attackBefore=source.attack,healthBefore=source.health;
     buffMinions(
       [source],
-      value.attack * multiplier,
-      value.health * multiplier,
+      stats.attack * multiplier,
+      stats.health * multiplier,
       undefined,
       player,
     );
     player.trinketCounters[definition.id] = priorTriggers + 1;
+    if(definition.cardId===S15_GREATER_COPPER_COIL_ID)copperCoilObservers.get(state)?.({kind:"magnetize",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,sourceId:source.instanceId,targetId:target.instanceId,counterBefore:priorTriggers,counterAfter:priorTriggers+1,attackBefore,healthBefore,attackAfter:source.attack,healthAfter:source.health});
   }
 }
 
@@ -17608,7 +17622,7 @@ function magnetizeMinion(
     }
   }
 
-  applyCopperCoilBeforeMagnetize(player, source);
+  applyCopperCoilBeforeMagnetize(state, player, source, target);
   fuseMinionIntoHost(state, player, source, target);
   const tracked=trackedAiMinionResource(state,player,source.instanceId);
   if(tracked)tracked.magnetized=true;
@@ -47330,6 +47344,12 @@ export function advanceHeadlessGame(state: GameState): GameState {
   return next;
 }
 /** Detached native Bounty/Privateer grant, payment and capacity receipts. */
+export function advanceHeadlessGameWithCopperCoilDiagnostics(state:GameState,observe:(r:CopperCoilReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:CopperCoilReceipt[]=[];copperCoilObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{copperCoilObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
+}
 export function advanceHeadlessGameWithMurlocGrowthDiagnostics(state:GameState,observe:(r:MurlocGrowthReceipt)=>void):GameState{
  assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:MurlocGrowthReceipt[]=[];murlocGrowthObservers.set(next,r=>rows.push(r));
  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
@@ -51456,6 +51476,12 @@ export function gameTransitionWithBonusKeywordGainDiagnostics(state:GameState,ac
 }
 
 /** Exact human reducer diagnostic, used for capacity and combat-local control receipts. */
+export function gameTransitionWithCopperCoilDiagnostics(state:GameState,action:GameAction,observe:(r:CopperCoilReceipt)=>void):GameTransition{
+  if(copperCoilObservers.has(state))throw Error("Copper Coil observation cannot nest");
+  const rows:CopperCoilReceipt[]=[];copperCoilObservers.set(state,r=>rows.push(r));
+  try{const result=gameTransition(state,action);copperCoilObservers.delete(result.state);if(result.accepted)for(const row of rows)observe(row);return result;}
+  finally{copperCoilObservers.delete(state);}
+}
 export function gameTransitionWithMurlocGrowthDiagnostics(state:GameState,action:GameAction,observe:(r:MurlocGrowthReceipt)=>void):GameTransition{
   if(murlocGrowthObservers.has(state))throw Error("Murloc growth observation cannot nest");
   const rows:MurlocGrowthReceipt[]=[];murlocGrowthObservers.set(state,r=>rows.push(r));

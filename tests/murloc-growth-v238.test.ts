@@ -41,7 +41,7 @@ test("Murky real pre/post Battlecry, native end-turn two left-most and progress,
  assert.ok(getTrinketProgressText(p,def(M).id,v)?.includes("+"+stats.attack+"/+"+stats.health));
  const battle=observed(s,{type:"END_TURN"});assert.equal(battle.s.phase,"combat");const pulses=battle.rows.filter(x=>x.kind==="murky");assert.equal(pulses.length,copy?2:1);
  for(const pulse of pulses){assert.equal(pulse.battlecries,2);assert.equal(pulse.attack,stats.attack);assert.equal(pulse.health,stats.health);assert.deepEqual(pulse.targets.map(t=>t.id),before.slice(0,2).map(x=>x[0]));assert.ok(pulse.targets.every(t=>t.attackAfter-t.attackBefore===stats.attack&&t.healthAfter-t.healthBefore===stats.health));}
- assert.deepEqual(battle.s.players[0].board.map((m,i)=>[m.instanceId,m.attack,m.health]),before.map(([id,a,h],i)=>[id,Number(a)+(i<2?stats.attack*pulses.length:0),Number(h)+(i<2?stats.health*pulses.length:0)]));restore(battle.s);restore(observed(restore(battle.s),{type:"CONTINUE"}).s);
+ assert.deepEqual(battle.s.players[0].board.map(m=>[m.instanceId,m.attack,m.health]),before.map(([id,a,h],i)=>[id,Number(a)+(i<2?stats.attack*pulses.length:0),Number(h)+(i<2?stats.health*pulses.length:0)]));restore(battle.s);restore(observed(restore(battle.s),{type:"CONTINUE"}).s);
  }
 });
 test("Murky zero and single minion board boundaries, no extraneous target",()=>{

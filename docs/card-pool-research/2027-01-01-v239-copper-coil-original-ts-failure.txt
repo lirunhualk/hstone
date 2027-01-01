@@ -1,0 +1,8 @@
+tests/copper-coil-v239.test.ts(30,69): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PlayableRosterVersion'.
+tests/copper-coil-v239.test.ts(31,40): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PlayableRosterVersion'.
+tests/copper-coil-v239.test.ts(42,156): error TS2339: Property 'golden' does not exist on type 'HandCardInstance'.
+  Property 'golden' does not exist on type 'BloodGemSpellInstance'.
+tests/copper-coil-v239.test.ts(50,49): error TS2339: Property 'attack' does not exist on type 'HandCardInstance'.
+  Property 'attack' does not exist on type 'BloodGemSpellInstance'.
+tests/copper-coil-v239.test.ts(51,49): error TS2339: Property 'health' does not exist on type 'HandCardInstance'.
+  Property 'health' does not exist on type 'BloodGemSpellInstance'.
