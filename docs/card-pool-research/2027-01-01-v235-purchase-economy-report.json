@@ -1,0 +1,66 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 698,
+    "saveChecks": 698,
+    "parityChecks": 698,
+    "pirateLobbies": 6,
+    "byCard": [
+      {
+        "cardId": "BG35_MagicItem_931",
+        "offers": 7,
+        "affordable": 7,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      },
+      {
+        "cardId": "BG32_MagicItem_957",
+        "offers": 3,
+        "affordable": 3,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 2,
+        "sources": [
+          "paid"
+        ],
+        "profiles": [
+          "powerLevel"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 148,
+    "saveChecks": 148,
+    "parityChecks": 148,
+    "pirateLobbies": 3,
+    "byCard": [
+      {
+        "cardId": "BG35_MagicItem_931",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      },
+      {
+        "cardId": "BG32_MagicItem_957",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "38706c4d991eae89f2a0842d68c4ccae35042cebbb6478d27c5b44c92fd860b7",
+  "formalAiPromotion": false
+}

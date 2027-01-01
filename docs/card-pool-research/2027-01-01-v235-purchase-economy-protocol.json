@@ -1,0 +1,18 @@
+{
+  "baseCommit": "776b21aca4eafcf7f62df53d7bc45270b362063c",
+  "manifestSha256": "d79b3bd97713eab1374838078f2318b415b66acee51ce43b3664173950b2c0a9",
+  "evidenceSha256": "cf320fe98a8ef7ab20c084002c8457047ada537051593c2579c765e87b761426",
+  "sources": {
+    "lib/game/content.ts": "931eb687074cafc4abb8494ab46ee0836a21461b3b72aca41b5b23ad2bebfdc1",
+    "lib/game/engine.ts": "d1c4b82538454c3d761ad5f7aec239e693ff1e7295757fd3b85c0f98358b4e35",
+    "lib/game/lobby-systems.ts": "50d5c06474d7ca3abd62f5d43f3fba11f5720e677e3f594dbd1f60587fbf9dfb",
+    "lib/game/s15-rotation-v234.ts": "ef1c5065eb5f710c636d84ea246c0241ddad56c053b562bf4b88d290215264f7",
+    "lib/game/s15-rotation-v235.ts": "b44cc2d251acffb12cc4abb49eaca1c7fc5dcbf9e321ac34915ff992e68985e5",
+    "scripts/smoke-s15-v235-purchase-economy.ts": "00fed2381705e6fb1965aa9404bdf60e16193ebeac5e07e0d92876a1e9c8cd12",
+    "tests/purchase-economy-prices-v235.test.ts": "3fe9ada8c35043f8e1fff9f806a6f324bc1f30ae0ffa559938e1a3ad985cab0c",
+    "scripts/ai-seed-ledger.ts": "5cb9f7b0d5b5a177ad697e7befbb6e868858daf111cd5d4c1f0b1b8b0fb75aca",
+    "scripts/verify-v235-purchase-economy-browser.mjs": "ff140c5d52ea5fc02946481688b61e4f8eb9b5db8334849ff302d19ac2d32446",
+    "package.json": "fca5c2968e721dbe9d51a82961e9de3f2bb1a805496e6279603b0a23152ee3ce",
+    "app/GameClient.tsx": "99c618e5963183f0d398992d0070a51e91867c828e572bbcb4ae23493b7dffae"
+  }
+}
