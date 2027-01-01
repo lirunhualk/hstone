@@ -1,0 +1,328 @@
+{
+  "stage": "dev",
+  "changedGames": 7,
+  "safe": true,
+  "native": {
+    "changed": 9,
+    "direct": 9,
+    "triple": 0
+  },
+  "devGatePass": false,
+  "formalGatePass": false,
+  "liveApproval": false,
+  "result": {
+    "protocol": "competition-rank-slot-bounds-v1",
+    "method": "seven-same-seat-substitutions",
+    "games": {
+      "finished": 768,
+      "truncated": 0,
+      "tiedFinished": 646,
+      "top4CutoffTies": 194,
+      "actualChanges": 9
+    },
+    "validSeeds": 96,
+    "unresolvedSeeds": 0,
+    "metrics": {
+      "rank": {
+        "seeds": 96,
+        "lower": -0.014880952380952382,
+        "midrank": -0.012648809523809527,
+        "upper": -0.010416666666666666,
+        "approximateSampling95": [
+          -0.05184693563757163,
+          0.02458205407018852
+        ]
+      },
+      "top4": {
+        "seeds": 96,
+        "lower": 0.004464285714285714,
+        "midrank": 0.005952380952380952,
+        "upper": 0.007440476190476189,
+        "approximateSampling95": [
+          -0.005218455759911573,
+          0.0170489481771205
+        ]
+      },
+      "win": {
+        "seeds": 96,
+        "lower": -0.001488095238095238,
+        "midrank": -0.001488095238095238,
+        "upper": -0.001488095238095238,
+        "approximateSampling95": [
+          -0.006557604770642226,
+          0.00358141429445175
+        ]
+      }
+    },
+    "bySeat": {
+      "1": {
+        "validSeeds": 96,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 96,
+            "lower": -0.03125,
+            "midrank": -0.015625,
+            "upper": 0,
+            "approximateSampling95": [
+              -0.14159547522897697,
+              0.10465146833447396
+            ]
+          },
+          "top4": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0.010416666666666666,
+            "upper": 0.020833333333333332,
+            "approximateSampling95": [
+              -0.029025095010195526,
+              0.04955449227165322
+            ]
+          },
+          "win": {
+            "seeds": 96,
+            "lower": -0.010416666666666666,
+            "midrank": -0.010416666666666666,
+            "upper": -0.010416666666666666,
+            "approximateSampling95": [
+              -0.030833333333333324,
+              0.009999999999999993
+            ]
+          }
+        },
+        "actualChanges": 3
+      },
+      "2": {
+        "validSeeds": 96,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "3": {
+        "validSeeds": 96,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 96,
+            "lower": -0.03125,
+            "midrank": -0.026041666666666668,
+            "upper": -0.020833333333333332,
+            "approximateSampling95": [
+              -0.11563831116572666,
+              0.043933398344000466
+            ]
+          },
+          "top4": {
+            "seeds": 96,
+            "lower": 0.010416666666666666,
+            "midrank": 0.010416666666666666,
+            "upper": 0.010416666666666666,
+            "approximateSampling95": [
+              -0.009999999999999993,
+              0.030833333333333324
+            ]
+          },
+          "win": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 2
+      },
+      "4": {
+        "validSeeds": 96,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 96,
+            "lower": -0.041666666666666664,
+            "midrank": -0.041666666666666664,
+            "upper": -0.041666666666666664,
+            "approximateSampling95": [
+              -0.1233333333333333,
+              0.03999999999999997
+            ]
+          },
+          "top4": {
+            "seeds": 96,
+            "lower": 0.010416666666666666,
+            "midrank": 0.010416666666666666,
+            "upper": 0.010416666666666666,
+            "approximateSampling95": [
+              -0.009999999999999993,
+              0.030833333333333324
+            ]
+          },
+          "win": {
+            "seeds": 96,
+            "lower": 0.010416666666666666,
+            "midrank": 0.010416666666666666,
+            "upper": 0.010416666666666666,
+            "approximateSampling95": [
+              -0.009999999999999993,
+              0.030833333333333324
+            ]
+          }
+        },
+        "actualChanges": 1
+      },
+      "5": {
+        "validSeeds": 96,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 1
+      },
+      "6": {
+        "validSeeds": 96,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "top4": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          },
+          "win": {
+            "seeds": 96,
+            "lower": 0,
+            "midrank": 0,
+            "upper": 0,
+            "approximateSampling95": [
+              0,
+              0
+            ]
+          }
+        },
+        "actualChanges": 0
+      },
+      "7": {
+        "validSeeds": 96,
+        "unresolvedSeeds": 0,
+        "metrics": {
+          "rank": {
+            "seeds": 96,
+            "lower": -0.010416666666666666,
+            "midrank": -0.005208333333333333,
+            "upper": 0,
+            "approximateSampling95": [
+              -0.1130144929691195,
+              0.08707528503058658
+            ]
+          },
+          "top4": {
+            "seeds": 96,
+            "lower": 0.010416666666666666,
+            "midrank": 0.010416666666666666,
+            "upper": 0.010416666666666666,
+            "approximateSampling95": [
+              -0.009999999999999993,
+              0.030833333333333324
+            ]
+          },
+          "win": {
+            "seeds": 96,
+            "lower": -0.010416666666666666,
+            "midrank": -0.010416666666666666,
+            "upper": -0.010416666666666666,
+            "approximateSampling95": [
+              -0.030833333333333324,
+              0.00999999999999999
+            ]
+          }
+        },
+        "actualChanges": 2
+      }
+    },
+    "mathematicalGatePass": false,
+    "reasons": [
+      "fewer-than-100-independent-seeds",
+      "conservative-rank-gate",
+      "conservative-win-gate",
+      "unexposed-seat-2",
+      "unexposed-seat-6"
+    ],
+    "liveApproval": false
+  }
+}

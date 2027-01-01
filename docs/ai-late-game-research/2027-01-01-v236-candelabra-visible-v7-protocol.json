@@ -1,0 +1,43 @@
+{
+  "baseCommit": "a428059d46bc5982c6c7c83e0ad092f42563d066",
+  "baseTree": "a78d53e02b7b41fbf406066504c7d0b5e45cde90",
+  "candidate": "candelabra-visible-v7",
+  "baseline": "late-game-v6",
+  "scope": "v236 R6 standard Lesser BG35_MagicItem_823 exact 0g, own hand<10, no deferred/2-copy/wildcard triple, legal complete Lesser active-tribe or true typeless/associated eligible public native pool >=3. No hidden stock, opponent, RNG, later decisions, or clone inference. Full-board no tempo term, no forced buy, prior competition and ID tie unchanged. Actual native uniformly shuffles without replacement, not the policy estimator.",
+  "formula": "B=min(1,(7-board.length)/2), H=min(1,(10-hand.length)/2); u(d)=0.5+B*min(3,(printedATK+HP)/4)+1*pair+3*triple, mutually exclusive ordinary same definition non-golden count1/2 with canTriple. Sort u ascending, Emax=sum u_i*C(i,2)/C(n,3), M=mean(u), score=14+H*(M+0.5*(Emax-M)). Proxy only, 0.5 salvage and all stats/pairs not guaranteed; half choice premium accounts for native selector may differ. No R279 selected outputs/gap calibration.",
+  "development": {
+    "envelope": [
+      104340001,
+      104342000
+    ],
+    "n": 96,
+    "armsPerSeed": 8,
+    "shards": 4,
+    "manifestSha256": "180633a4a66454e02d45ca6d8b35e29be585f94024782a76d05b720ae6a873ca",
+    "gate": ">=12 independent changed clusters and all seven genuinely changed physical seats; exact actual zero fee native paid and three legal generated choices, real physical reward or true legal triple, no stock debit, actual first post-choice battle, full legal saves, no other policy changes, no truncation/unresolved, rank tie-aware upper<=-0.05, top4/win lower>=0 and every profile rank upper<=0.10. Full original safety/gates, all failures retained, no adjustment or supplement."
+  },
+  "confirmation": {
+    "envelope": [
+      104350001,
+      104352000
+    ],
+    "n": 100,
+    "armsPerSeed": 8,
+    "shards": 4,
+    "manifestSha256": "f35b8e6a1e6d41bf98a4fbd3970333066ef9f38823b11166792ae7bb15d61a44",
+    "gate": "Only after all previous dev gates pass; n>=100 and >=12 independent genuine changed clusters all seven, all live native safety/no trunc; exact assessTieAwareDeployment: conservative rank upper<=-0.05 and approximate95 upper<0; top4/win lower>=0 and approximate95 lower>=-0.03; each profile genuine change and rank upper<=0.10, approximate95 upper<=0.35. Independent fresh no reuse. Otherwise sealed unrun."
+  },
+  "sources": {
+    "lib/game/ai.ts": "85aea42c084e632358bedef3ae6219a8b964cc61f18893b9968e28b4f1eb8a22",
+    "lib/game/engine.ts": "7282071568b1e10b4bb8ebdb248405aa99838f651575d710a82502c40510615c",
+    "lib/game/content.ts": "9ed0a94fc557afe20e9adb19025ba1627fba1658bd0830329b77e8ea20154f4c",
+    "lib/game/s15-rotation-v236.ts": "7c6786419221684c0cf5506524f88c78140d2aad9bb7ce89592d76c945c85f8d",
+    "scripts/run-ai-candelabra-visible-v7.ts": "0310d7620f7c9da65b13f484bee351cbc1c78d4a8c3f626d4aa2c43bf120759b",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-tie-rank-bounds.ts": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "scripts/ai-seed-ledger.ts": "4f99ec3efe0b7a185474d607d5602e5a2c47f4a1f09f523490e6ffaa38726bc1",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "tests/ai-candelabra-visible-v7.test.ts": "ce11d6dc75040dfad820e7602e2b46e1031acef6b14ce25359ed1e274dfa7229"
+  },
+  "prior": "R279 diagnostic 36 detached immediately feasible 30 independent games all7, no actual chosen; direction only. R279 and all other previous seeds excluded. Root approved formula, exact pool and prefreeze before any natural game."
+}

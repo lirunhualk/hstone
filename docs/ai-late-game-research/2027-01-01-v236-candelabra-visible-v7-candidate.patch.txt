@@ -1,0 +1,228 @@
+diff --git a/lib/game/ai.ts b/lib/game/ai.ts
+index 3ff58c8..409c0dd 100644
+--- a/lib/game/ai.ts
++++ b/lib/game/ai.ts
+@@ -21,7 +21,7 @@ export const AI_POLICY_VERSION = "late-game-v6-slot-tier";
+  * previous generation stays reachable only through scoped headless overrides
+  * so mixed-lobby benchmarks can compare both under identical rules.
+  */
+-export type AiPolicyGeneration = "composition-v5" | "late-game-v6";
++export type AiPolicyGeneration = "composition-v5" | "late-game-v6" | "candelabra-visible-v7";
+ 
+ export const AI_LIVE_POLICY_GENERATION: AiPolicyGeneration = "late-game-v6";
+ 
+@@ -324,7 +324,7 @@ export function withAiPolicyGenerationOverrides<T>(
+     if (!/^player-[0-7]$/.test(playerId)) {
+       throw new Error(`AI policy generation override has unknown seat ${playerId}`);
+     }
+-    if (generation !== "composition-v5" && generation !== "late-game-v6") {
++    if (generation !== "composition-v5" && generation !== "late-game-v6" && generation !== "candelabra-visible-v7") {
+       throw new Error(
+         `${playerId} has unknown AI policy generation ${String(generation)}`,
+       );
+@@ -358,7 +358,7 @@ export function getAiPolicyGeneration(playerId: PlayerId): AiPolicyGeneration {
+ 
+ /** True when the seat runs the late-game slot and curve logic. */
+ export function usesLateGameAiPolicy(playerId: PlayerId): boolean {
+-  return getAiPolicyGeneration(playerId) === "late-game-v6";
++  return getAiPolicyGeneration(playerId) !== "composition-v5";
+ }
+ 
+ /**
+diff --git a/lib/game/engine.ts b/lib/game/engine.ts
+index b10ce38..4c666f9 100644
+--- a/lib/game/engine.ts
++++ b/lib/game/engine.ts
+@@ -1,4 +1,4 @@
+-import {hasV236Rules,isDiscoveryResourceTrinket} from "./s15-rotation-v236.ts";
++import {hasV236Rules,isDiscoveryResourceTrinket,S15_TIMEWORN_CANDELABRA_ID} from "./s15-rotation-v236.ts";
+ import {hasV235Rules,isPurchaseEconomyTrinket} from "./s15-rotation-v235.ts";
+ import {hasV234Rules,isRepeatTriggerTrinket} from "./s15-rotation-v234.ts";
+ import {hasV233Rules,isPeriodicSpellGiftTrinket} from "./s15-rotation-v233.ts";
+@@ -5078,6 +5078,32 @@ export function getTrinketAiScore(
+   }
+ }
+ 
++/** R280: fixed visible public print proxy, never hidden stock or future draws.
++ * The real native Discover remains unchanged; expected max is discounted. */
++export function aiVisibleCandelabraEstimate(state:GameState,player:PlayerState,raw:TrinketDefinition){
++ const definition=resolveVersionedTrinketPrice(state,raw),owned=ownedTripleMinions(player);
++ if(!hasV236Rules(state.contentVersion)||state.round!==6||definition.tier!=="lesser"||
++    definition.cardId!==S15_TIMEWORN_CANDELABRA_ID||definition.cost!==0||player.hand.length>=MAX_HAND_SIZE||
++    player.board.length>MAX_BOARD_SIZE||player.tavernTier<1||player.gold<0||
++    state.deferredTriplePlayerIds.includes(player.id)||
++    owned.some(m=>getMinionDefinition(m.definitionId).tripleWildcardFor!==undefined||
++      tripleCopiesRequiredForDefinition(player,m.definitionId)!==3))return null;
++ const pool=TIMEWARP_COST_TWO_MINION_DEFINITIONS.lesser.filter(d=>
++  d.effectSupport==="complete"&&definitionMatchesActiveTribes(d,state.activeTribes));
++ if(pool.length<3||pool.some(d=>d.tripleWildcardFor!==undefined||tripleCopiesRequiredForDefinition(player,d.id)!==3))return null;
++ const B=Math.min(1,(MAX_BOARD_SIZE-player.board.length)/2),H=Math.min(1,(MAX_HAND_SIZE-player.hand.length)/2);
++ const prints=pool.map(d=>{
++  const count=owned.filter(m=>m.definitionId===d.id&&!m.golden).length;
++  const pair=d.canTriple!==false&&count===1,triple=d.canTriple!==false&&count===2;
++  return {id:d.id,attack:d.attack,health:d.health,count,pair,triple,value:0.5+B*Math.min(3,(d.attack+d.health)/4)+Number(pair)+3*Number(triple)};
++ }).sort((a,b)=>a.value-b.value||a.id.localeCompare(b.id));
++ if(prints.some(p=>p.count>=3))return null;
++ const n=prints.length,mean=prints.reduce((a,p)=>a+p.value,0)/n,
++   expectedMax=prints.reduce((a,p,i)=>a+p.value*i*(i-1)/2,0)/(n*(n-1)*(n-2)/6);
++ const bonus=H*(mean+0.5*(expectedMax-mean));
++ return {B,H,mean,expectedMax,bonus,prints,remainingGold:player.gold,score:getTrinketAiScore(state,player,definition)+bonus};
++}
++
+ /** Standard offer scoring accepts an explicit generation so the offline
+  * comparison can evaluate the same visible options without nested overrides.
+  * Both retained live/historical generations intentionally use the old score. */
+@@ -5089,6 +5115,8 @@ function scoreStandardTrinketOffer(
+     case "composition-v5":
+     case "late-game-v6":
+       return getTrinketAiScore(state,player,definition);
++    case "candelabra-visible-v7":
++      return aiVisibleCandelabraEstimate(state,player,definition)?.score??getTrinketAiScore(state,player,definition);
+   }
+ }
+ 
+@@ -5175,6 +5203,55 @@ function prepareRecruitEconomyChoice(state:GameState,player:PlayerState,drawn:re
+ }
+ 
+ 
++/** Offline-only discovery resource observations. The clone is never a policy
++ * input; the original offer and its live RNG are checked byte for byte. */
++export type DiscoveryResourceNativeChoice={
++ seat:PlayerId;round:number;sourceId:string;kind:"prize"|"candlestick";options:RecruitChoiceCard[];
++ selected:RecruitChoiceCard;handBefore:number;handAfter:number;delivered:boolean;
++};
++type DiscoveryResourceBranch={
++ id:string;cardId:string;affordable:boolean;accepted:boolean;after:RecruitChoiceSnapshot|null;
++ poolDelta:{id:string;before:number;after:number}[];receipts:DiscoveryResourceReceipt[];
++ choices:DiscoveryResourceNativeChoice[];
++};
++export type DiscoveryResourceChoiceDiagnostic={
++ candelabraEstimate:ReturnType<typeof aiVisibleCandelabraEstimate>;
++ seat:PlayerId;profile:string;round:number;tier:TrinketTier;source:string;healthWithArmor:number;
++ activeTribes:readonly Tribe[];before:RecruitChoiceSnapshot;
++ options:RecruitEconomyChoiceDiagnostic["options"];chosenId:string|null;branches:DiscoveryResourceBranch[];
++ actualAccepted:boolean;actualAfter:RecruitChoiceSnapshot;liveUntouched:boolean;chosenParity:boolean;
++};
++const discoveryResourceChoiceObservers=new WeakMap<GameState,(row:DiscoveryResourceChoiceDiagnostic)=>void>();
++const discoveryResourceNativeChoices=new WeakMap<GameState,DiscoveryResourceNativeChoice[]>();
++function prepareDiscoveryResourceChoice(state:GameState,player:PlayerState,drawn:readonly TrinketDefinition[],choice:TrinketDefinition|undefined,source:string,tier:TrinketTier,score:(definition:TrinketDefinition)=>number){
++ const observe=discoveryResourceChoiceObservers.get(state);
++ if(!observe||state.round!==6||tier!=="lesser"||source!=="lesser-trinket-offer"||!drawn.some(d=>d.cardId===S15_TIMEWORN_CANDELABRA_ID))return undefined;
++ const beforeJson=JSON.stringify(state),before=recruitChoiceSnapshot(state,player),healthWithArmor=player.health+player.armor,activeTribes=[...state.activeTribes];
++ const candelabra=drawn.find(d=>d.cardId===S15_TIMEWORN_CANDELABRA_ID);
++ const candelabraEstimate=candelabra?aiVisibleCandelabraEstimate(state,player,candelabra):null;
++ const options=drawn.map(d=>({id:d.id,cardId:d.cardId,cost:d.cost,affordable:d.cost<=player.gold,score:score(d),matchingMinions:player.board.filter(m=>d.associatedTribes.some(t=>minionHasTribe(m,t))).length,effect:d.effect}));
++ const branches:DiscoveryResourceBranch[]=[];let chosenJson:string|undefined;
++ for(const d of drawn.filter(d=>d.cardId===S15_TIMEWORN_CANDELABRA_ID||d.id===choice?.id)){
++  if(d.cost>player.gold){branches.push({id:d.id,cardId:d.cardId,affordable:false,accepted:false,after:null,poolDelta:[],receipts:[],choices:[]});continue;}
++  const copy=cloneState(state),p=findPlayer(copy,player.id);if(!p)throw Error("discovery resource clone owner missing");
++  const receipts:DiscoveryResourceReceipt[]=[],choices:DiscoveryResourceNativeChoice[]=[];
++  discoveryResourceObservers.set(copy,r=>receipts.push(r));discoveryResourceNativeChoices.set(copy,choices);
++  let accepted=false;
++  try{accepted=applyTrinketDefinition(copy,p,d);}finally{discoveryResourceObservers.delete(copy);discoveryResourceNativeChoices.delete(copy);}
++  const after=recruitChoiceSnapshot(copy,p),poolDelta=Object.keys({...state.pool,...copy.pool}).flatMap(id=>(state.pool[id]??0)===(copy.pool[id]??0)?[]:[{id,before:state.pool[id]??0,after:copy.pool[id]??0}]);
++  branches.push({id:d.id,cardId:d.cardId,affordable:true,accepted,after,poolDelta,receipts,choices});
++  if(d.id===choice?.id)chosenJson=JSON.stringify(copy);
++ }
++ const liveUntouched=JSON.stringify(state)===beforeJson;
++ if(!liveUntouched)throw Error("discovery resource clone mutated live state");
++ return (actualAccepted:boolean)=>{
++  const chosenParity=JSON.stringify(state)===(choice?chosenJson:beforeJson);
++  if(!chosenParity)throw Error("discovery resource live choice differs from isolated clone");
++  observe({seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,tier,source,healthWithArmor,activeTribes,before,options,candelabraEstimate,chosenId:choice?.id??null,branches,actualAccepted,actualAfter:recruitChoiceSnapshot(state,player),liveUntouched,chosenParity});
++ };
++}
++
++
+ interface TrinketOfferOptions {
+   eligible?: (player: PlayerState) => boolean;
+   candidateEligible?: (
+@@ -5342,6 +5419,7 @@ function offerTrinkets(
+       }));
+     }
+     const finishRecruitChoice=prepareRecruitEconomyChoice(state,player,drawn,choice,options.source,tier,score);
++    const finishDiscoveryChoice=prepareDiscoveryResourceChoice(state,player,drawn,choice,options.source,tier,score);
+     if (choice) {
+       const replaceTrinketId = options.replaceTrinketId?.(player) ?? null;
+       const additionalTrinketSourceId =
+@@ -5368,6 +5446,7 @@ function offerTrinkets(
+     }
+     if(opportunity&&opportunitySession)opportunitySession.rows.push({...opportunity,actualChosenId:choice?.id??null,acquired,chargedCost:acquired?choice?.cost??0:0,goldSpentDelta:player.goldSpentThisTurn-goldSpentBefore,goldAfter:player.gold});
+     finishRecruitChoice?.(acquired);
++    finishDiscoveryChoice?.(acquired);
+   }
+   if (!humanCanChoose) {
+     return false;
+@@ -24416,9 +24495,12 @@ function beginDarkmoonPrizeDiscoverInteraction(
+         ? scoreDifference
+         : left.definitionId.localeCompare(right.definitionId);
+     })[0];
++    const discoveryChoices=discoveryResourceNativeChoices.get(state);
++    const discoveryHandBefore=discoveryChoices?player.hand.length:0;
+     if (selected && player.hand.length < MAX_HAND_SIZE) {
+       addCardToHand(state, player, selected);
+     }
++    if(discoveryChoices&&selected)discoveryChoices.push({seat:player.id,round:state.round,sourceId:sourceInstanceId,kind:"prize",options:options.map(recruitChoiceCard),selected:recruitChoiceCard(selected),handBefore:discoveryHandBefore,handAfter:player.hand.length,delivered:player.hand.some(c=>c.instanceId===selected.instanceId)});
+     if (selected) {
+       applyAfterDiscoverTrinkets(state, player, selected);
+     }
+@@ -24519,6 +24601,8 @@ function beginTimewarpCandlestickDiscover(
+   if (!player.isHuman) {
+     const selected = bestMinionByScore(player, options);
+     const gainsSelected = player.hand.length < MAX_HAND_SIZE;
++    const discoveryChoices=discoveryResourceNativeChoices.get(state);
++    const discoveryHandBefore=discoveryChoices?player.hand.length:0;
+     returnDiscoverOptions(
+       state,
+       options,
+@@ -24539,6 +24623,7 @@ function beginTimewarpCandlestickDiscover(
+       addCardToHand(state, player, selected);
+       resolveTriples(state, player);
+     }
++    if(discoveryChoices)discoveryChoices.push({seat:player.id,round:state.round,sourceId:definition.id,kind:"candlestick",options:options.map(recruitChoiceCard),selected:recruitChoiceCard(selected),handBefore:discoveryHandBefore,handAfter:player.hand.length,delivered:gainsSelected});
+     applyAfterDiscoverTrinkets(state, player, selected);
+     return true;
+   }
+@@ -49345,6 +49430,17 @@ export function advanceHeadlessGameWithTrinketOfferDiagnostics(
+   return next;
+ }
+ 
++/** Exact standard offer simulation; independent read-only cloned acquisitions. */
++export function advanceHeadlessGameWithDiscoveryChoiceDiagnostics(state:GameState,observe:AiTrinketOfferObserver,choices:(row:DiscoveryResourceChoiceDiagnostic)=>void,receipts?:(r:DiscoveryResourceReceipt)=>void,nativeChoices?:DiscoveryResourceNativeChoice[]):GameState{
++ assertHeadlessInvariant(state,"input");const next=cloneState(state);
++ discoveryResourceChoiceObservers.set(next,choices);
++ if(receipts)discoveryResourceObservers.set(next,receipts);
++ if(nativeChoices)discoveryResourceNativeChoices.set(next,nativeChoices);
++ try{if(next.phase==="combat")beginNextRecruit(next,observe);else advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
++ finally{discoveryResourceChoiceObservers.delete(next);discoveryResourceObservers.delete(next);discoveryResourceNativeChoices.delete(next);}
++ return next;
++}
++
+ /** Actual unused manual hero-power quote after recruit, before end-of-turn effects. */
+ export interface AiHeroPowerStopDiagnostic {
+   readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
+@@ -49628,9 +49724,16 @@ export function advanceHeadlessGameWithPolicyComparison(
+   candidateSeats: ReadonlySet<PlayerId>,
+   baseline: AiPolicyGeneration,
+   onCompared: (playerId: PlayerId, diverged: boolean, source?: "recruit" | "trinket") => void,
++  discoveryChoices?:(row:DiscoveryResourceChoiceDiagnostic)=>void,
++  discoveryReceipts?:(row:DiscoveryResourceReceipt)=>void,
++  nativeChoices?:DiscoveryResourceNativeChoice[],
+ ): GameState {
+   assertHeadlessInvariant(state, "input");
+   const next = cloneState(state);
++  if(discoveryChoices)discoveryResourceChoiceObservers.set(next,discoveryChoices);
++  if(discoveryReceipts)discoveryResourceObservers.set(next,discoveryReceipts);
++  if(nativeChoices)discoveryResourceNativeChoices.set(next,nativeChoices);
++  try{
+   if (next.phase === "recruit") {
+     endTurn(next, (current, player) => {
+       const compare = current.round >= 4 && candidateSeats.has(player.id);
+@@ -49664,6 +49767,7 @@ export function advanceHeadlessGameWithPolicyComparison(
+   }
+   assertHeadlessInvariant(next, "output");
+   return next;
++  }finally{discoveryResourceChoiceObservers.delete(next);discoveryResourceObservers.delete(next);discoveryResourceNativeChoices.delete(next);}
+ }
+ 
+ /** Private-to-the-harness continuation, never part of a model observation. */
