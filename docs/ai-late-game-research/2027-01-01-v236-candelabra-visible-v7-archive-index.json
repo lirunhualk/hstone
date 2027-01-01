@@ -1,0 +1,62 @@
+{
+  "method": "exact hosted CI 4 original gzip members, no recompression",
+  "run": 53120196755,
+  "ciCommit": "3d9c7711f4b39023291bb24d26367dd2c27f0db2",
+  "baseCommit": "a428059d46bc5982c6c7c83e0ad092f42563d066",
+  "members": [
+    {
+      "shard": 0,
+      "job": 164493482985,
+      "offset": 0,
+      "bytes": 87392,
+      "gzipSha256": "737011682a433523322f7dc42b5cfa9fbdda24f9799f7f9d57032b114568a984",
+      "rawBytes": 1271977,
+      "rawSha256": "c8e60c5d2046ef3d2449d40de54415157bc79d27961a5c81d3e556a3826059ec",
+      "rows": 49
+    },
+    {
+      "shard": 1,
+      "job": 164493483205,
+      "offset": 87392,
+      "bytes": 112118,
+      "gzipSha256": "73b5738dc6c90edfc2ea787862676c4c7d154756f0e82fe3dfe3ef53c5b557be",
+      "rawBytes": 1476180,
+      "rawSha256": "040dbd93f209d10ae77f7dde26b6c745a7940c3b3e9b86d38220589830816b42",
+      "rows": 49
+    },
+    {
+      "shard": 2,
+      "job": 164493483251,
+      "offset": 199510,
+      "bytes": 95223,
+      "gzipSha256": "08497f03c4885cbde7800073b20acd333e2c41f0331f57444ecceb8b28021f1d",
+      "rawBytes": 1295985,
+      "rawSha256": "27f8c3735c3defd773fafd1e45a447496da4be9c889c8343193da658af765944",
+      "rows": 49
+    },
+    {
+      "shard": 3,
+      "job": 164493483221,
+      "offset": 294733,
+      "bytes": 89742,
+      "gzipSha256": "e4121d03969e5256d0f4e6dff0c03a62d88a95cca8df8da0f5220e4c0016223b",
+      "rawBytes": 1255688,
+      "rawSha256": "943c6ec18c868d1ad79e8a7bda6609aef3d90b3de31cf55d49bf4ace5b38dd95",
+      "rows": 49
+    }
+  ],
+  "rawSha256": "4f454e7a8b1e1ebc4e44a40f7d36170a9f7e0e5728e2d8cca3cb4ef99febd37e",
+  "gzipSha256": "aaaad19ad48a52b920abdba88d672a398e060ea66a86f80ae5b5e1151d21f098",
+  "actualPhases": 28510,
+  "actualSaves": 28510,
+  "unchangedSubstitutionsWithFullTrajectoryParity": 663,
+  "files": {
+    "docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-candidate.patch.txt": "0ba41187f4fa52496a4f0cb3c52cc64bfc08074199bbfd1b0e27aaaeafcda91b",
+    "docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-frozen-runner.ts.txt": "0310d7620f7c9da65b13f484bee351cbc1c78d4a8c3f626d4aa2c43bf120759b",
+    "docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-frozen-controls.ts.txt": "ce11d6dc75040dfad820e7602e2b46e1031acef6b14ce25359ed1e274dfa7229",
+    "docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-report.json": "1b2c99b18948ec130518cf0be59be49b1905179d038d4d57734a8e65dbbb85e2",
+    "docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-protocol.json": "1af1a4ffb65e459d42b5dee3908b49f572c0a226055f2b1731b95b15a8b24846",
+    "docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-seeds.json": "180633a4a66454e02d45ca6d8b35e29be585f94024782a76d05b720ae6a873ca",
+    "docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-oos-seeds.json": "f35b8e6a1e6d41bf98a4fbd3970333066ef9f38823b11166792ae7bb15d61a44"
+  }
+}

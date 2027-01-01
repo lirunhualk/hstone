@@ -1,0 +1,63 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import {AI_LIVE_POLICY_GENERATION,getAiPolicyGeneration,withAiPolicyGenerationOverrides} from "../lib/game/ai.ts";
+import {ACTIVE_TRINKET_DEFINITIONS,advanceHeadlessGameWithPolicyComparison,advanceHeadlessGameWithDiscoveryChoiceDiagnostics,aiVisibleCandelabraEstimate,createGame,createHeadlessLobbyGame,gameReducer,type DiscoveryResourceChoiceDiagnostic,type DiscoveryResourceReceipt,type DiscoveryResourceNativeChoice} from "../lib/game/engine.ts";
+import {TIMEWARP_COST_TWO_MINION_DEFINITIONS} from "../lib/game/content.ts";
+import {FROSTLAMP_SEASON_ID as F} from "../lib/game/frostlamp-season.ts";
+import {S15_V236_ROSTER_VERSION as V,S15_TIMEWORN_CANDELABRA_ID as M} from "../lib/game/s15-rotation-v236.ts";
+import {S15_V235_ROSTER_VERSION as OLD} from "../lib/game/s15-rotation-v235.ts";
+const candle=ACTIVE_TRINKET_DEFINITIONS.find(x=>x.cardId===M)!;
+function fixture(){
+ const s=createHeadlessLobbyGame(0x280002,undefined,F,V);s.phase="combat";s.round=5;s.pendingInteraction=null;s.systemEventId=null;s.lobbySystemsEnabled=true;s.lastBattle=null;s.lastRoundBattles=[];s.deferredTriplePlayerIds=[];s.winnerId=null;
+ for(const p of s.players){p.alive=true;p.health=40;p.armor=0;delete p.eliminatedRound;delete p.placement;p.heroPowerId=null;p.heroPowerCounters={};p.systemEventCounters={};p.trinketIds=[];p.trinketCounters={};p.trinketSelections={};p.pendingMysteryCubeReplacementIds=[];p.pendingSystemSpellIds=[];p.hand=[];p.shop=[];p.frozen=false;p.gold=10;p.maxGold=10;p.pendingNextTurnGold=0;p.tavernTier=3;p.board=[];}
+ return s;
+}
+test("visible public print exact combinatorics, no stock/other seats/RNG, genuine own capacity, ordinary pair/triple and special exclusions",()=>{
+ const s=fixture(),p=s.players[1];s.round=6;
+ const v=aiVisibleCandelabraEstimate(s,p,candle);assert.ok(v&&v.prints.length>=3&&v.B===1&&v.H===1&&v.remainingGold===10);
+ const pool=TIMEWARP_COST_TWO_MINION_DEFINITIONS.lesser.filter(d=>d.effectSupport==="complete"&&((!(d.tribes??[]).length&&!(d.associatedTribes??[]).length)||(d.tribes??[]).includes("all")||[...(d.tribes??(d.tribe==="neutral"?[]:[d.tribe])),...(d.associatedTribes??[])].some(t=>s.activeTribes.includes(t))));
+ assert.deepEqual(v.prints.map(d=>d.id).sort(),pool.map(d=>d.id).sort());const vals=v.prints.map(d=>d.value);
+ let n=0,sum=0;for(let i=0;i<vals.length;i++)for(let j=i+1;j<vals.length;j++)for(let k=j+1;k<vals.length;k++){n++;sum+=Math.max(vals[i],vals[j],vals[k]);}assert.ok(Math.abs(v.expectedMax-sum/n)<1e-10);
+ assert.equal(v.score,14+v.H*(v.mean+0.5*(v.expectedMax-v.mean)));
+ const hidden=structuredClone(s),own=hidden.players[1];
+ for(const key of ["pool","spellPool","rngState","players"] as const)Object.defineProperty(hidden,key,{get(){throw Error("hidden "+key+" accessed");}});
+ assert.deepEqual(aiVisibleCandelabraEstimate(hidden,own,candle),v);
+ // Obtain an actual native generated minion for the controlled own-card visibility fixture.
+ let q=createGame(0x280001,undefined,F,V);q.activeTribes=[...s.activeTribes];q.round=6;q.pendingInteraction=null;q.players[0].hand=[];q.players[0].trinketIds=[];q.players[0].gold=10;
+ q.pendingInteraction={kind:"trinketChoice",interactionId:"r280-legal",playerId:"player-0",sourceInstanceId:"r280",trinketTier:"lesser",optionIds:[candle.id]};
+ q=gameReducer(q,{type:"RESOLVE_INTERACTION",interactionId:"r280-legal",optionInstanceId:candle.id});
+ const choice=q.pendingInteraction;assert.ok(choice?.kind==="discover");const pick=choice.options[0];
+ q=gameReducer(q,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:pick.instanceId});
+ const body=q.players[0].hand.find(c=>c.instanceId===pick.instanceId);assert.ok(body?.kind==="minion");
+ const id=body.definitionId;p.hand=[structuredClone(body)];assert.ok(aiVisibleCandelabraEstimate(s,p,candle)?.prints.find(x=>x.id===id)?.pair);
+ p.board=[{...structuredClone(body),instanceId:"r280-pair-board"}];assert.ok(aiVisibleCandelabraEstimate(s,p,candle)?.prints.find(x=>x.id===id)?.triple);
+ p.board[0].golden=true;assert.ok(aiVisibleCandelabraEstimate(s,p,candle)?.prints.find(x=>x.id===id)?.pair);
+ p.board=pool.slice(0,7).map((d,i)=>({...structuredClone(body),instanceId:"r280-board-"+i,definitionId:d.id,golden:false}));
+ assert.equal(p.board.length,7);const fullBoard=aiVisibleCandelabraEstimate(s,p,candle);assert.ok(fullBoard&&fullBoard.B===0&&fullBoard.prints.every(x=>x.value===0.5+Number(x.pair)+3*Number(x.triple)));
+ p.hand=Array.from({length:9},(_,i)=>({kind:"bloodGem",instanceId:"r280-gem-"+i,definitionId:"blood-gem",cardId:"BG20_GEM",name:"鲜血宝石",description:"",spellFamily:"bloodGem"}));assert.equal(aiVisibleCandelabraEstimate(s,p,candle)?.H,.5);
+ p.hand.push({...p.hand[0],instanceId:"r280-full-gem"});assert.equal(aiVisibleCandelabraEstimate(s,p,candle),null);p.hand=[];p.board=[];
+ s.deferredTriplePlayerIds=[p.id];assert.equal(aiVisibleCandelabraEstimate(s,p,candle),null);s.deferredTriplePlayerIds=[];
+ p.systemEventCounters.falseIdolsActive=1;assert.equal(aiVisibleCandelabraEstimate(s,p,candle),null);p.systemEventCounters={};
+ s.round=7;assert.equal(aiVisibleCandelabraEstimate(s,p,candle),null);s.round=6;s.contentVersion=OLD;assert.equal(aiVisibleCandelabraEstimate(s,p,candle),null);s.contentVersion=V;
+ assert.equal(getAiPolicyGeneration(p.id),AI_LIVE_POLICY_GENERATION);assert.equal(withAiPolicyGenerationOverrides(new Map([[p.id,"candelabra-visible-v7"]]),()=>getAiPolicyGeneration(p.id)),"candelabra-visible-v7");assert.equal(getAiPolicyGeneration(p.id),AI_LIVE_POLICY_GENERATION);
+});
+test("real standard choice changes only Candelabra, zero gold fee and native three options physical generated reward",()=>{
+ const base=fixture();let found=false;
+ for(let i=1;i<=128&&!found;i++){
+  const s=structuredClone(base);s.rngState=Math.imul(i,0x9e3779b1)>>>0;
+  const obs:DiscoveryResourceChoiceDiagnostic[]=[],old=advanceHeadlessGameWithDiscoveryChoiceDiagnostics(s,()=>{},r=>obs.push(r));
+  const o=obs.find(r=>r.seat!=="player-0"&&r.candelabraEstimate&&r.chosenId!==candle.id&&r.options.filter(x=>x.affordable).every(x=>x.cardId===M||x.score<r.candelabraEstimate!.score)&&r.branches.some(b=>b.id===candle.id&&b.choices.some(x=>x.delivered)));
+  if(!o)continue;
+  const before=structuredClone(s),rows:DiscoveryResourceChoiceDiagnostic[]=[],receipts:DiscoveryResourceReceipt[]=[],native:DiscoveryResourceNativeChoice[]=[],diff:string[]=[];
+  const next=advanceHeadlessGameWithPolicyComparison(s,new Map([[o.seat,"candelabra-visible-v7"]]),new Set([o.seat]),AI_LIVE_POLICY_GENERATION,(id,changed,source)=>{if(changed)diff.push(id+"-"+source);},r=>rows.push(r),r=>receipts.push(r),native);
+  const a=rows.find(r=>r.seat===o.seat);assert.ok(a&&a.actualAccepted&&a.chosenParity&&a.liveUntouched);assert.deepEqual(a.before,o.before);assert.equal(a.chosenId,candle.id);assert.deepEqual(diff,[o.seat+"-trinket"]);assert.deepEqual(s,before);
+  const branch=a.branches.find(x=>x.id===candle.id);assert.ok(branch?.accepted&&branch.after&&branch.poolDelta.length===0);
+  const paid=branch.receipts.find(r=>r.kind==="acquire"&&r.id===candle.id);assert.ok(paid?.kind==="acquire"&&paid.source==="paid"&&paid.cost===0&&paid.goldSpentDelta===0&&paid.goldBefore===paid.goldAfter);
+  const c=branch.choices.filter(x=>x.seat===o.seat&&x.sourceId===candle.id);assert.equal(c.length,1);assert.ok(c[0].delivered&&c[0].options.length===3&&new Set(c[0].options.map(x=>x.definitionId)).size===3&&c[0].selected.poolCopies===0);
+  assert.deepEqual(native.filter(x=>x.seat===o.seat&&x.sourceId===candle.id),c);
+  assert.ok(receipts.some(x=>JSON.stringify(x)===JSON.stringify(paid)));
+  assert.ok(a.actualAfter.hand.some(x=>x.id===c[0].selected.id&&x.poolCopies===0));
+  assert.ok(next.players.find(p=>p.id===o.seat)?.trinketIds.includes(candle.id));assert.ok(!old.players.find(p=>p.id===o.seat)?.trinketIds.includes(candle.id));found=true;
+ }
+ assert.ok(found,"controlled actual offer not encountered");
+});
