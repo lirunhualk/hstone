@@ -1,0 +1,202 @@
+{
+  "officialHistoricalPatches": [
+    "https://hearthstone.blizzard.com/en-us/news/24290431",
+    "https://hearthstone.blizzard.com/en-us/news/24293284"
+  ],
+  "scope": "v235 prices only: local lesser Typewriter2→1, Grifter6→2, fixed current 260747 bilingual. Official historical Typewriter 1→2 in36.0.3, Grifter6→3 in36.2.2, not latest adjustment source. No effect or AI change. Mystery Cube trinket and Anomalous Cube secondary hero power are distinct; 35.6.2 ban under Anomaly changes not extrapolated.",
+  "unresolvedAnomalySource": "https://hearthstone.blizzard.com/en-us/news/24271882",
+  "datasets": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_931",
+          "name": "Transcribing Typewriter",
+          "cost": 2,
+          "text": "[x]Get an extra copy of the\nnext 2 minions you buy.\n<i>(2 left!)</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_931t",
+          "name": "Transcribing Typewriter",
+          "cost": 4,
+          "text": "[x]Get an extra copy of the\nnext 4 minions you buy.\n<i>(4 left!)</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG32_MagicItem_957",
+          "name": "Grifter Portrait",
+          "cost": 6,
+          "text": "Get a Doubloon Grifter. The first Pirate you buy each turn is free.",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG31_826",
+          "name": "Doubloon Grifter",
+          "cost": 0,
+          "text": "Whenever you get 4 Pirates, increase your maximum Gold by 1. <i>(4 left!)</i>",
+          "type": "MINION"
+        },
+        {
+          "id": "BG30_MagicItem_703",
+          "name": "Mystery Cube",
+          "cost": 5,
+          "text": "[x]Choose from 2 new Lesser\n<b><b>Trinket</b>s</b> to replace this\nfor free. At the start of\neach turn, repeat this.",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_Anomaly_002t",
+          "name": "Mystery Cube",
+          "cost": 0,
+          "text": "Each turn, choose from 2 new Lesser <b><b>Trinket</b>s</b> to replace this for free. <i>(Unlocks on Turn 5.)</i>",
+          "type": "HERO_POWER"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_931",
+          "name": "转录打字机",
+          "cost": 2,
+          "text": "获取你购买的下2个随从的各一张额外复制。<i>（还剩2个！）</i>2获取你购买的下2个随从的各一张额外复制。<i>（已完成！）</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_931t",
+          "name": "转录打字机",
+          "cost": 4,
+          "text": "获取你购买的下4个随从的各一张额外复制。<i>（还剩4个！）</i>4获取你购买的下4个随从的各一张额外复制。<i>（已完成！）</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG32_MagicItem_957",
+          "name": "诈骗犯肖像",
+          "cost": 6,
+          "text": "获取一张\n金币诈骗犯。每回合你购买的第一个海盗免费。",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG31_826",
+          "name": "金币诈骗犯",
+          "cost": 0,
+          "text": "每当你获取4张海盗牌，你的铸币上限提高1枚。<i>（还剩4张！）</i>",
+          "type": "MINION"
+        },
+        {
+          "id": "BG30_MagicItem_703",
+          "name": "神秘魔方",
+          "cost": 5,
+          "text": "免费从2个新的小型<b><b>饰品</b></b>中选择一个以替换本饰品。在每个回合开始时，重复此效果。",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_Anomaly_002t",
+          "name": "神秘魔方",
+          "cost": 0,
+          "text": "每回合中，免费从2个新的小型<b><b>饰品</b></b>中选择一个以替换本饰品。<i>（第5回合解锁。）</i>",
+          "type": "HERO_POWER"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_931",
+          "name": "Transcribing Typewriter",
+          "cost": 1,
+          "text": "[x]Get an extra copy of the\nnext 2 minions you buy.\n<i>(2 left!)</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_931t",
+          "name": "Transcribing Typewriter",
+          "cost": 4,
+          "text": "[x]Get an extra copy of the\nnext 4 minions you buy.\n<i>(4 left!)</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG32_MagicItem_957",
+          "name": "Grifter Portrait",
+          "cost": 2,
+          "text": "Get a Doubloon Grifter. The first Pirate you buy each turn is free.",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG31_826",
+          "name": "Doubloon Grifter",
+          "cost": 0,
+          "text": "Whenever you get 4 Pirates, increase your maximum Gold by 1. <i>(4 left!)</i>",
+          "type": "MINION"
+        },
+        {
+          "id": "BG30_MagicItem_703",
+          "name": "Mystery Cube",
+          "cost": 5,
+          "text": "[x]Choose from 2 new Lesser\n<b><b>Trinket</b>s</b> to replace this\nfor free. At the start of\neach turn, repeat this.",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_Anomaly_002t",
+          "name": "Mystery Cube",
+          "cost": 0,
+          "text": "Each turn, choose from 2 new Lesser <b><b>Trinket</b>s</b> to replace this for free. <i>(Unlocks on Turn 5.)</i>",
+          "type": "HERO_POWER"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_931",
+          "name": "转录打字机",
+          "cost": 1,
+          "text": "获取你购买的下2个随从的各一张额外复制。<i>（还剩2个！）</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_931t",
+          "name": "转录打字机",
+          "cost": 4,
+          "text": "获取你购买的下4个随从的各一张额外复制。<i>（还剩4个！）</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG32_MagicItem_957",
+          "name": "诈骗犯肖像",
+          "cost": 2,
+          "text": "获取一张\n金币诈骗犯。每回合你购买的第一个海盗免费。",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG31_826",
+          "name": "金币诈骗犯",
+          "cost": 0,
+          "text": "每当你获取4张海盗牌，你的铸币上限提高1枚。<i>（还剩4张！）</i>",
+          "type": "MINION"
+        },
+        {
+          "id": "BG30_MagicItem_703",
+          "name": "神秘魔方",
+          "cost": 5,
+          "text": "免费从2个新的小型<b><b>饰品</b></b>中选择一个以替换本饰品。在每个回合开始时，重复此效果。",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_Anomaly_002t",
+          "name": "神秘魔方",
+          "cost": 0,
+          "text": "每回合中，免费从2个新的小型<b><b>饰品</b></b>中选择一个以替换本饰品。<i>（第5回合解锁。）</i>",
+          "type": "HERO_POWER"
+        }
+      ]
+    }
+  ]
+}
