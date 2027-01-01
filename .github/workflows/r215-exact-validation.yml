@@ -1464,6 +1464,6 @@ jobs:
           HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
           FONTCONFIG_PATH: /etc/fonts
           FONTCONFIG_FILE: /etc/fonts/fonts.conf
-        run: node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-browser.mjs
+        run: node --experimental-strip-types scripts/verify-v233-periodic-spell-gift-browser.mjs
       - name: Exact candidate tree remains unchanged
         run: git diff --exit-code
