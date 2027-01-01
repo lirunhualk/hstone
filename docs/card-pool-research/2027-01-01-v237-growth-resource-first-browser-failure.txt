@@ -1,0 +1,20 @@
+R281_CARD {"width":1368,"version":"battlegrounds-36.0.3-247416-s15-mix-v237","cardId":"BG30_MagicItem_416","actualChoice":true,"actualGold":1,"selected":"BG25_022","optionIds":["s15-BG37_041","BG25_022","BG34_920"],"locks":[],"exactWholeStateReloads":4,"cardSha":"342860cf1633069398a432f1a3b690b931de4fc067aa4e3aa011d88ee11f7355","bodySha":"e5a7c946d889dcca4fe1878705a69f6a1b80b6c77be75a990cc0064af26f6cdf","effectSha":"8cfaf20b6b0f2e76070bdea12248bae63832b04b383a43162c2d5962a53dda0c","actualWrites":2}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(!(await page.getByTestId("play-selected").isVisible()))
+
+    at checkLocked (file:///tmp/hstone-r281/scripts/verify-v237-growth-resource-browser.mjs:88:193)
+    at async file:///tmp/hstone-r281/scripts/verify-v237-growth-resource-browser.mjs:91:4 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
