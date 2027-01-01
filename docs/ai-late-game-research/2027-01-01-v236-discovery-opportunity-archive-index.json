@@ -1,0 +1,44 @@
+{
+  "baseCommit": "a9375ecd65e4623704ad1a07ef96989baee6e219",
+  "naturalWorkflowRunId": 53114097226,
+  "shards": [
+    {
+      "shard": 0,
+      "jobId": 164474316419,
+      "rawSha256": "5169e463386e736ae77b12bd54c90fd6530685484e191b5a8a36ed714b7c1e43",
+      "gzipSha256": "0f857a9bbeae9c3e86b02e4e4e8fdf42bd8616612a7a993e43047e077ee5a86a",
+      "reportSha256": "044f941c010e2b151e3a0839f41848d9bad73ed4e489ac83e67e34675fd89b7f",
+      "games": 24
+    },
+    {
+      "shard": 1,
+      "jobId": 164474316638,
+      "rawSha256": "5e07f0c1a566e39143385365da0f703bb5ef276f3d10b76f3b3affbcf8993aa9",
+      "gzipSha256": "c344058f69f8352fbe14f87cccff2c649b1936d48f5dc38c6957b4cda1d07875",
+      "reportSha256": "ba8ae40d1a23542c642a38833fcf70e70fb9808b6e48212c48c3f261395e7d2c",
+      "games": 24
+    },
+    {
+      "shard": 2,
+      "jobId": 164474316634,
+      "rawSha256": "22893617d4e196445c7069691442372b6dbc63f7124afc86436b2f638e6b199a",
+      "gzipSha256": "b77d2d29b9c14b36dac1eb9dc9a9abbe0b7c00b9d753e7da664e39135599a1f1",
+      "reportSha256": "dadb2aa0c9cf72514e268c47e42ad9b6a2847eb610625b6c1ba530f8a6857ead",
+      "games": 24
+    },
+    {
+      "shard": 3,
+      "jobId": 164474316789,
+      "rawSha256": "d057095e74e29c4e649887a4babf2c3f4d03f58feab85921672e69f231ab4287",
+      "gzipSha256": "cb3f0673d6e1a982ddd1cde456f25eb6eebeba1a843901fafce81f447e3435ce",
+      "reportSha256": "34215b3723ec65b596774bb0d5af287cc8598bacf4b65b2c64675519b9ebcbb2",
+      "games": 24
+    }
+  ],
+  "combined": {
+    "rawSha256": "38580750a8f9f16a298159157eb942614b6094cc3e6bed9a02b6d430e04281db",
+    "gzipSha256": "1c7d7d762c77fe6eb60a72004ec99342db2419e5ee916fbeceb394907bc7dda8",
+    "reportSha256": "75e6a0d858d00320350ab5ea16bfe1dfdcc51b3cf4a857d990c4516ceab4f1aa"
+  },
+  "allOriginalNaturalComplete": true
+}
