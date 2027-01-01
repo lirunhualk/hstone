@@ -1,0 +1,108 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 742,
+    "saveChecks": 742,
+    "parityChecks": 742,
+    "pirateLobbies": 4,
+    "byCard": [
+      {
+        "cardId": "BG35_MagicItem_890",
+        "offers": 7,
+        "affordable": 7,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "bountyAttempts": 0,
+        "bountyCreated": 0,
+        "bountyStart": 0,
+        "bountyAcquire": 0,
+        "bountyFull": 0,
+        "bountyNoCandidate": 0,
+        "privateerAttempts": 0,
+        "privateerCreated": 0,
+        "privateerTriple": 0,
+        "privateerFull": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG35_MagicItem_712",
+        "offers": 3,
+        "affordable": 3,
+        "chosen": 2,
+        "acquisitions": 2,
+        "gold": 2,
+        "sources": [
+          "paid",
+          "paid"
+        ],
+        "bountyAttempts": 36,
+        "bountyCreated": 30,
+        "bountyStart": 26,
+        "bountyAcquire": 4,
+        "bountyFull": 6,
+        "bountyNoCandidate": 0,
+        "privateerAttempts": 2,
+        "privateerCreated": 2,
+        "privateerTriple": 0,
+        "privateerFull": 0,
+        "profiles": [
+          "balanced",
+          "magnetic"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 134,
+    "saveChecks": 134,
+    "parityChecks": 134,
+    "pirateLobbies": 0,
+    "byCard": [
+      {
+        "cardId": "BG35_MagicItem_890",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "bountyAttempts": 0,
+        "bountyCreated": 0,
+        "bountyStart": 0,
+        "bountyAcquire": 0,
+        "bountyFull": 0,
+        "bountyNoCandidate": 0,
+        "privateerAttempts": 0,
+        "privateerCreated": 0,
+        "privateerTriple": 0,
+        "privateerFull": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG35_MagicItem_712",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "bountyAttempts": 0,
+        "bountyCreated": 0,
+        "bountyStart": 0,
+        "bountyAcquire": 0,
+        "bountyFull": 0,
+        "bountyNoCandidate": 0,
+        "privateerAttempts": 0,
+        "privateerCreated": 0,
+        "privateerTriple": 0,
+        "privateerFull": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "709b1d01cd5ca9b717e8a6bd19643ec3342e62bdff23541db5dcb872fc203833",
+  "formalAiPromotion": false
+}
