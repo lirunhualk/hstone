@@ -1,0 +1,102 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 704,
+    "saveChecks": 704,
+    "parityChecks": 704,
+    "murlocLobbies": 6,
+    "undeadLobbies": 8,
+    "byCard": [
+      {
+        "cardId": "BG35_MagicItem_305",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 1,
+        "acquisitions": 1,
+        "gold": 4,
+        "sources": [
+          "paid"
+        ],
+        "giftAttempts": 5,
+        "giftsCreated": 3,
+        "giftsFull": 2,
+        "giftsAcquire": 1,
+        "giftsStart": 2,
+        "giftsOther": 0,
+        "profiles": [
+          "triple"
+        ]
+      },
+      {
+        "cardId": "BG30_MagicItem_406",
+        "offers": 7,
+        "affordable": 7,
+        "chosen": 5,
+        "acquisitions": 5,
+        "gold": 5,
+        "sources": [
+          "paid",
+          "paid",
+          "paid",
+          "paid",
+          "paid"
+        ],
+        "giftAttempts": 36,
+        "giftsCreated": 35,
+        "giftsFull": 1,
+        "giftsAcquire": 5,
+        "giftsStart": 30,
+        "giftsOther": 0,
+        "profiles": [
+          "economy",
+          "triple",
+          "deathrattle"
+        ]
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 162,
+    "saveChecks": 162,
+    "parityChecks": 162,
+    "murlocLobbies": 2,
+    "undeadLobbies": 3,
+    "byCard": [
+      {
+        "cardId": "BG35_MagicItem_305",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "giftAttempts": 0,
+        "giftsCreated": 0,
+        "giftsFull": 0,
+        "giftsAcquire": 0,
+        "giftsStart": 0,
+        "giftsOther": 0,
+        "profiles": []
+      },
+      {
+        "cardId": "BG30_MagicItem_406",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "giftAttempts": 0,
+        "giftsCreated": 0,
+        "giftsFull": 0,
+        "giftsAcquire": 0,
+        "giftsStart": 0,
+        "giftsOther": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "d8b46bb37f022167a8c65a801977581fbc715cd6f69ba6553833916d380a19e4",
+  "formalAiPromotion": false
+}
