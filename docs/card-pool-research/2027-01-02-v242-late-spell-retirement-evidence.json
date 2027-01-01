@@ -1,0 +1,184 @@
+{
+  "official": "https://hearthstone.blizzard.com/en-us/news/24316976",
+  "effectivePatch": "37.2",
+  "fixedSha256": {
+    "enUS": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "zhCN": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+  },
+  "removed": [
+    "Nightmare Par-tea Guest",
+    "Cataclysmic Harbinger"
+  ],
+  "prints": {
+    "enUS": [
+      {
+        "artist": "Joseph Weston",
+        "attack": 3,
+        "battlegroundsPremiumDbfId": 120758,
+        "battlegroundsRelatedCard": 105271,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 120754,
+        "health": 3,
+        "id": "BG32_111",
+        "mechanics": [
+          "BATTLECRY",
+          "DEATHRATTLE"
+        ],
+        "name": "Nightmare Par-tea Guest",
+        "race": "ALL",
+        "races": [
+          "ALL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "<b>Battlecry and Deathrattle:</b> Get a Misplaced Tea Set.",
+        "type": "MINION"
+      },
+      {
+        "attack": 6,
+        "battlegroundsNormalDbfId": 120754,
+        "battlegroundsRelatedCard": 105271,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 120758,
+        "health": 6,
+        "id": "BG32_111_G",
+        "mechanics": [
+          "BATTLECRY",
+          "DEATHRATTLE"
+        ],
+        "name": "Nightmare Par-tea Guest",
+        "race": "ALL",
+        "races": [
+          "ALL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "<b>Battlecry and Deathrattle:</b> Get 2 Misplaced Tea Sets.",
+        "type": "MINION"
+      },
+      {
+        "artist": "Anna Perci",
+        "attack": 6,
+        "battlegroundsPremiumDbfId": 130885,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 130884,
+        "health": 10,
+        "id": "BG35_123",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER"
+        ],
+        "name": "Cataclysmic Harbinger",
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "[x]At the end of your turn,\nget a copy of the last\nTavern spell you cast.",
+        "type": "MINION"
+      },
+      {
+        "attack": 12,
+        "battlegroundsNormalDbfId": 130884,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 130885,
+        "health": 20,
+        "id": "BG35_123_G",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER"
+        ],
+        "name": "Cataclysmic Harbinger",
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "[x]At the end of your turn,\nget 2 copies of the last\nTavern spell you cast.",
+        "type": "MINION"
+      }
+    ],
+    "zhCN": [
+      {
+        "artist": "Joseph Weston",
+        "attack": 3,
+        "battlegroundsPremiumDbfId": 120758,
+        "battlegroundsRelatedCard": 105271,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 120754,
+        "health": 3,
+        "id": "BG32_111",
+        "mechanics": [
+          "BATTLECRY",
+          "DEATHRATTLE"
+        ],
+        "name": "梦魇茶客",
+        "race": "ALL",
+        "races": [
+          "ALL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "<b>战吼，亡语：</b>获取一张乱放的茶具。",
+        "type": "MINION"
+      },
+      {
+        "attack": 6,
+        "battlegroundsNormalDbfId": 120754,
+        "battlegroundsRelatedCard": 105271,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 120758,
+        "health": 6,
+        "id": "BG32_111_G",
+        "mechanics": [
+          "BATTLECRY",
+          "DEATHRATTLE"
+        ],
+        "name": "梦魇茶客",
+        "race": "ALL",
+        "races": [
+          "ALL"
+        ],
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "<b>战吼，亡语：</b>获取2张乱放的茶具。",
+        "type": "MINION"
+      },
+      {
+        "artist": "Anna Perci",
+        "attack": 6,
+        "battlegroundsPremiumDbfId": 130885,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 130884,
+        "health": 10,
+        "id": "BG35_123",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER"
+        ],
+        "name": "灾变先锋",
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "在你的回合结束时，获取你施放的上一个酒馆法术的一张复制。",
+        "type": "MINION"
+      },
+      {
+        "attack": 12,
+        "battlegroundsNormalDbfId": 130884,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 130885,
+        "health": 20,
+        "id": "BG35_123_G",
+        "mechanics": [
+          "END_OF_TURN_TRIGGER"
+        ],
+        "name": "灾变先锋",
+        "set": "BATTLEGROUNDS",
+        "techLevel": 5,
+        "text": "在你的回合结束时，获取你施放的上一个酒馆法术的2张复制。",
+        "type": "MINION"
+      }
+    ]
+  },
+  "enUSreverseRelated": [],
+  "zhCNreverseRelated": []
+}

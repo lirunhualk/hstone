@@ -1,0 +1,10 @@
+✔ actual AI manual refresh pulses close into paid purchases or left-visible outcomes without changing play (663.947195ms)
+✔ actual competing purchase closes a previously affordable refresh-pulse offer at unchanged quote (12.171768ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1641.53515
