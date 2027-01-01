@@ -1,0 +1,97 @@
+{
+  "officialPatches": [
+    "https://hearthstone.blizzard.com/en-us/news/24293284",
+    "https://hearthstone.blizzard.com/en-us/news/24296231"
+  ],
+  "scope": "Murky BG35_MagicItem_753 Greater old2g +1/+1 to current0g +1/+2, effect explicit 36.2.2, fee latest exact fixed 260747 EN/ZH only, no fee-specific patch located. Existing local +1/+1 per actual Battlecry held unchanged, not independent official increment verification. Dramaloc BG35_MagicItem_754 Greater old5→6g official36.4.2; same highest hand minion Attack to Murlocs during combat. No other effect/price/AI change; v237 and prior frozen.",
+  "datasets": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_753",
+          "name": "Murky Sticker",
+          "cost": 2,
+          "text": "[x]At the end of each turn, give\nyour two left-most minions\n+1/+1. <i>(Improved by your\n<b>Battlecries</b> triggered this game!)</i>",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_754",
+          "name": "Dramaloc Sticker",
+          "cost": 5,
+          "text": "[x]<b>Start of Combat:</b> Give your\nMurlocs the Attack of the\nhighest-Attack minion\nin your hand.",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_753",
+          "name": "奔波尔霸标签",
+          "cost": 2,
+          "text": "在每个回合结束时，使你最左边的两个随从获得+1/+1。<i>（在本局对战中你每触发一个<b>战吼</b>都会提升！）</i>",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_754",
+          "name": "戏剧鱼人标签",
+          "cost": 5,
+          "text": "<b>战斗开始时：</b>使你的鱼人获得你手牌中攻击力最高的随从牌的攻击力。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_753",
+          "name": "Murky Sticker",
+          "cost": 0,
+          "text": "[x]At the end of each turn, give\nyour two left-most minions\n+1/+2. <i>(Improved by your\n<b>Battlecries</b> triggered this game!)</i>",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_754",
+          "name": "Dramaloc Sticker",
+          "cost": 6,
+          "text": "[x]<b>Start of Combat:</b> Give your\nMurlocs the Attack of the\nhighest-Attack minion\nin your hand.",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_753",
+          "name": "奔波尔霸标签",
+          "cost": 0,
+          "text": "在每个回合结束时，使你最左边的两个随从获得+1/+2。<i>（在本局对战中你每触发一个<b>战吼</b>都会提升！）</i>",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_754",
+          "name": "戏剧鱼人标签",
+          "cost": 6,
+          "text": "<b>战斗开始时：</b>使你的鱼人获得你手牌中攻击力最高的随从牌的攻击力。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        }
+      ]
+    }
+  ]
+}

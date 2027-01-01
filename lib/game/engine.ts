@@ -1,3 +1,4 @@
+import {hasV238Rules,isMurlocGrowthTrinket,murkyGrowthStats} from "./s15-rotation-v238.ts";
 import {hasV237Rules,isGrowthResourceTrinket} from "./s15-rotation-v237.ts";
 import {hasV236Rules,isDiscoveryResourceTrinket} from "./s15-rotation-v236.ts";
 import {hasV235Rules,isPurchaseEconomyTrinket} from "./s15-rotation-v235.ts";
@@ -760,6 +761,7 @@ export type RefreshEconomyReceipt=
  |{kind:"stein";seat:PlayerId;profile:string;round:number;ownerTier:number;maximumTier:number;targetTier:number;shopBefore:number;shopAfter:number;minion:{id:string;definitionId:string;tier:number;poolCopies:number;poolBefore:number;poolAfter:number}|null};
 const refreshEconomyObservers=new WeakMap<GameState,(r:RefreshEconomyReceipt)=>void>();
 function refreshEconomyAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
+ if(isMurlocGrowthTrinket(cardId))murlocGrowthObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isGrowthResourceTrinket(cardId))growthResourceObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isDiscoveryResourceTrinket(cardId))discoveryResourceObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
  if(isPurchaseEconomyTrinket(cardId))purchaseEconomyObservers.get(state)?.({kind:"acquire",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id,cardId,source,cost,goldBefore,goldAfter,goldSpentDelta});
@@ -795,6 +797,9 @@ export type GroundbreakerReceipt=
  |{kind:"acquire";seat:PlayerId;profile:string;round:number;id:string;source:NeutralTrinketPriceSource;cost:number;goldBefore:number;goldAfter:number;goldSpentDelta:number}
  |{kind:"grant";seat:PlayerId;profile:string;round:number;id:string;handBefore:number;draw:RecruitDraw|null}
  |{kind:"growth";seat:PlayerId;profile:string;round:number;id:string;definitionId:string;golden:boolean;spellCount:number;threshold:number;attack:number;health:number;sourceBefore:{attack:number;health:number};sourceAfter:{attack:number;health:number};left:null|{id:string;before:{attack:number;health:number};after:{attack:number;health:number}};hasPortrait:boolean;sourceIndex:number};
+export type MurlocGrowthReceipt=Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>
+ |{kind:"murky";seat:PlayerId;profile:string;round:number;id:string;cardId:string;battlecries:number;attack:number;health:number;targets:{id:string;attackBefore:number;healthBefore:number;attackAfter:number;healthAfter:number}[]};
+const murlocGrowthObservers=new WeakMap<GameState,(r:MurlocGrowthReceipt)=>void>();
 export type GrowthResourceReceipt=Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>;
 const growthResourceObservers=new WeakMap<GameState,(r:GrowthResourceReceipt)=>void>();
 export type DiscoveryResourceReceipt=Extract<RefreshEconomyReceipt,{kind:"offer"|"acquire"}>;
@@ -1117,7 +1122,7 @@ export function qualifiesNeutralTrinketOpportunity(offer:Pick<NeutralTrinketOppo
 }
 function isNeutralPriceTrinket(cardId:string):boolean{return cardId===S15_NEUTRAL_ANVIL_ID||cardId===S15_NEUTRAL_EYE_ID;}
 function resolveVersionedTrinketPrice(state:GameState,definition:TrinketDefinition):TrinketDefinition{
- if((hasV237Rules(state.contentVersion)&&isGrowthResourceTrinket(definition.cardId))||(hasV236Rules(state.contentVersion)&&isDiscoveryResourceTrinket(definition.cardId))||(hasV235Rules(state.contentVersion)&&isPurchaseEconomyTrinket(definition.cardId))||(hasV234Rules(state.contentVersion)&&isRepeatTriggerTrinket(definition.cardId))||(hasV233Rules(state.contentVersion)&&isPeriodicSpellGiftTrinket(definition.cardId))||(hasV232Rules(state.contentVersion)&&isLesserGiftPriceTrinket(definition.cardId))||(hasV231Rules(state.contentVersion)&&isPirateBountyPriceTrinket(definition.cardId))||(hasV230Rules(state.contentVersion)&&isTavernResourcePriceTrinket(definition.cardId))||(hasV226Rules(state.contentVersion)&&isMechCombatPriceTrinket(definition.cardId))||(hasV225Rules(state.contentVersion)&&isBoarStickerPriceTrinket(definition.cardId))||(hasV224Rules(state.contentVersion)&&isLorewalkerPriceTrinket(definition.cardId))||(hasV223Rules(state.contentVersion)&&isHealthPurchasePriceTrinket(definition.cardId))||(hasV222Rules(state.contentVersion)&&isGeneratedResourcePriceTrinket(definition.cardId))||(hasV221Rules(state.contentVersion)&&isOpeningShieldPriceTrinket(definition.cardId))||(hasV220Rules(state.contentVersion)&&isUndeadAuraPriceTrinket(definition.cardId))||(hasV219Rules(state.contentVersion)&&definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)||(hasV217Rules(state.contentVersion)&&isRecruitEconomyTrinket(definition.cardId))||(hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
+ if((hasV238Rules(state.contentVersion)&&isMurlocGrowthTrinket(definition.cardId))||(hasV237Rules(state.contentVersion)&&isGrowthResourceTrinket(definition.cardId))||(hasV236Rules(state.contentVersion)&&isDiscoveryResourceTrinket(definition.cardId))||(hasV235Rules(state.contentVersion)&&isPurchaseEconomyTrinket(definition.cardId))||(hasV234Rules(state.contentVersion)&&isRepeatTriggerTrinket(definition.cardId))||(hasV233Rules(state.contentVersion)&&isPeriodicSpellGiftTrinket(definition.cardId))||(hasV232Rules(state.contentVersion)&&isLesserGiftPriceTrinket(definition.cardId))||(hasV231Rules(state.contentVersion)&&isPirateBountyPriceTrinket(definition.cardId))||(hasV230Rules(state.contentVersion)&&isTavernResourcePriceTrinket(definition.cardId))||(hasV226Rules(state.contentVersion)&&isMechCombatPriceTrinket(definition.cardId))||(hasV225Rules(state.contentVersion)&&isBoarStickerPriceTrinket(definition.cardId))||(hasV224Rules(state.contentVersion)&&isLorewalkerPriceTrinket(definition.cardId))||(hasV223Rules(state.contentVersion)&&isHealthPurchasePriceTrinket(definition.cardId))||(hasV222Rules(state.contentVersion)&&isGeneratedResourcePriceTrinket(definition.cardId))||(hasV221Rules(state.contentVersion)&&isOpeningShieldPriceTrinket(definition.cardId))||(hasV220Rules(state.contentVersion)&&isUndeadAuraPriceTrinket(definition.cardId))||(hasV219Rules(state.contentVersion)&&definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)||(hasV217Rules(state.contentVersion)&&isRecruitEconomyTrinket(definition.cardId))||(hasV216Rules(state.contentVersion)&&definition.cardId===S15_JAR_O_GEMS_ID)||(hasV215Rules(state.contentVersion)&&isMagneticEconomyTrinket(definition.cardId))||(hasV214Rules(state.contentVersion)&&isRefreshEconomyTrinket(definition.cardId))||(hasV213Rules(state.contentVersion)&&isSpellEconomyPrice(definition.cardId))||(hasV211Rules(state.contentVersion)&&isSpellThresholdTrinket(definition.cardId))||(hasV210Rules(state.contentVersion)&&isDeathRewardTrinket(definition.cardId))||(hasV209Rules(state.contentVersion)&&isPortableFactory(definition.cardId))||(hasV208Rules(state.contentVersion)&&isBootyBayBrew(definition.cardId))||(hasV205Rules(state.contentVersion)&&isPhrasebook(definition.cardId))||(hasV204Rules(state.contentVersion)&&definition.cardId===S15_WATER_WHEEL_ID)||(hasV203Rules(state.contentVersion)&&isNomiSticker(definition.cardId))||(hasV202Rules(state.contentVersion)&&definition.cardId===S15_NAZJATAR_POSTCARD_ID)||(hasV200Rules(state.contentVersion)&&definition.cardId===S15_LAVA_LAMP_ID)||(hasV196Rules(state.contentVersion)&&definition.cardId===HEART_OF_THE_FOREST_CARD_ID)||(hasV197Rules(state.contentVersion)&&isNeutralPriceTrinket(definition.cardId))||(hasV198Rules(state.contentVersion)&&definition.cardId===S15_MINIATURE_SHIP_ID))return getTrinketDefinition(definition.id,state.contentVersion);
  return definition;
 }
 function neutralPriceAcquired(state:GameState,player:PlayerState,id:string,cardId:string,source:NeutralTrinketPriceSource,cost:number,goldBefore:number,goldAfter:number,goldSpentDelta:number):void{
@@ -2604,8 +2609,8 @@ export function getTrinketProgressText(
         ? "已触发亡语：鲜血宝石额外获得+2/+1，直到下一场战斗"
         : "触发一个亡语后强化鲜血宝石";
     case MURKY_TAG_CARD_ID: {
-      const amount = 1 + battlecriesTriggeredThisGame(player);
-      return `本局已触发${amount - 1}次战吼；回合结束增益为+${amount}/+${amount}`;
+      const count=battlecriesTriggeredThisGame(player),stats=murkyGrowthStats(rosterVersion,count);
+      return `本局已触发${count}次战吼；回合结束增益为+${stats.attack}/+${stats.health}`;
     }
     default:
       return null;
@@ -4577,14 +4582,11 @@ function applyOfficialTrinketAtEndOfTurn(
   }
   if (definition.cardId === MURKY_TAG_CARD_ID) {
     for (let repetition = 0; repetition < repetitions; repetition += 1) {
-      const amount = 1 + battlecriesTriggeredThisGame(player);
-      buffMinions(
-        player.board.slice(0, 2),
-        amount,
-        amount,
-        player.board,
-        player,
-      );
+      const battlecries=battlecriesTriggeredThisGame(player),stats=murkyGrowthStats(state.contentVersion,battlecries);
+      const observe=murlocGrowthObservers.get(state),targets=player.board.slice(0,2);
+      const before=observe?targets.map(m=>({m,id:m.instanceId,attackBefore:m.attack,healthBefore:m.health})):null;
+      buffMinions(targets,stats.attack,stats.health,player.board,player);
+      if(observe&&before)observe({kind:"murky",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:definition.id,cardId:definition.cardId,battlecries,...stats,targets:before.map(({m,...b})=>({...b,attackAfter:m.attack,healthAfter:m.health}))});
     }
     return;
   }
@@ -4803,7 +4805,7 @@ function applyTrinketDefinition(
     state,
     player,
     definition,
-    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isTavernResourcePriceTrinket(definition.cardId)||isBeetleBandTrinket(definition.cardId)||isGrowthResourceTrinket(definition.cardId)||isDiscoveryResourceTrinket(definition.cardId)||isPurchaseEconomyTrinket(definition.cardId)||isRepeatTriggerTrinket(definition.cardId)||isPeriodicSpellGiftTrinket(definition.cardId)||isLesserGiftPriceTrinket(definition.cardId)||isPirateBountyPriceTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId)||definition.cardId===S15_JAR_O_GEMS_ID||isRecruitEconomyTrinket(definition.cardId)||definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
+    (definition.cardId===HEART_OF_THE_FOREST_CARD_ID||isNeutralPriceTrinket(definition.cardId)||definition.cardId===S15_MINIATURE_SHIP_ID||definition.cardId===S15_SHARK_CANNON_ID||definition.cardId===S15_LAVA_LAMP_ID||definition.cardId===S15_NAZJATAR_POSTCARD_ID||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isTavernResourcePriceTrinket(definition.cardId)||isBeetleBandTrinket(definition.cardId)||isGrowthResourceTrinket(definition.cardId)||isMurlocGrowthTrinket(definition.cardId)||isDiscoveryResourceTrinket(definition.cardId)||isPurchaseEconomyTrinket(definition.cardId)||isRepeatTriggerTrinket(definition.cardId)||isPeriodicSpellGiftTrinket(definition.cardId)||isLesserGiftPriceTrinket(definition.cardId)||isPirateBountyPriceTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId)||definition.cardId===S15_JAR_O_GEMS_ID||isRecruitEconomyTrinket(definition.cardId)||definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore}:undefined,
   );
   if (granted) {
     transformSouvenirStandAfterGreaterPurchase(state,player, definition);
@@ -4892,7 +4894,7 @@ function grantAdditionalLesserFromMysteriousOrb(
     return false;
   }
   player.trinketCounters[sourceId] = 2;
-  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isTavernResourcePriceTrinket(definition.cardId)||isBeetleBandTrinket(definition.cardId)||isGrowthResourceTrinket(definition.cardId)||isDiscoveryResourceTrinket(definition.cardId)||isPurchaseEconomyTrinket(definition.cardId)||isRepeatTriggerTrinket(definition.cardId)||isPeriodicSpellGiftTrinket(definition.cardId)||isLesserGiftPriceTrinket(definition.cardId)||isPirateBountyPriceTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId)||definition.cardId===S15_JAR_O_GEMS_ID||isRecruitEconomyTrinket(definition.cardId)||definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
+  return grantTrinketDefinitionWithoutCost(state, player, definition,(isNeutralPriceTrinket(definition.cardId)||isNomiSticker(definition.cardId)||isElementalTrinket204(definition.cardId)||isPhrasebook(definition.cardId)||definition.cardId===S15_MAMA_BEAR_STICKER_ID||definition.cardId===S15_TRUSTY_CROWBAR_ID||isBootyBayBrew(definition.cardId)||isPortableFactory(definition.cardId)||isDeathRewardTrinket(definition.cardId)||isSpellThresholdTrinket(definition.cardId)||isEconomyTrinket(definition.cardId)||isSpellEconomyPrice(definition.cardId)||isRefreshEconomyTrinket(definition.cardId)||isTavernResourcePriceTrinket(definition.cardId)||isBeetleBandTrinket(definition.cardId)||isGrowthResourceTrinket(definition.cardId)||isMurlocGrowthTrinket(definition.cardId)||isDiscoveryResourceTrinket(definition.cardId)||isPurchaseEconomyTrinket(definition.cardId)||isRepeatTriggerTrinket(definition.cardId)||isPeriodicSpellGiftTrinket(definition.cardId)||isLesserGiftPriceTrinket(definition.cardId)||isPirateBountyPriceTrinket(definition.cardId)||isMagneticEconomyTrinket(definition.cardId)||definition.cardId===S15_JAR_O_GEMS_ID||isRecruitEconomyTrinket(definition.cardId)||definition.cardId===GROUNDBREAKER_PORTRAIT_CARD_ID)?{cost:definition.cost,goldBefore,goldAfter:player.gold,goldSpentDelta:player.goldSpentThisTurn-spentBefore,neutralSource:"orbPaid"}:undefined);
 }
 
 function isMysteryCubeTrinketSlotId(id: string): boolean {
@@ -5250,6 +5252,8 @@ function offerTrinkets(
     let acquired=false;
     const neutralObserver=neutralTrinketPriceObservers.get(state);
     if(neutralObserver)for(const d of drawn.filter(d=>isNeutralPriceTrinket(d.cardId)))neutralObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,cardId:d.cardId,id:d.id,source:options.source,cost:d.cost,gold:player.gold,affordable:d.cost<=player.gold,chosen:choice?.id===d.id,neutralCount:player.board.filter(m=>m.tribes.length===0).length});
+    const murlocGrowthObserver=murlocGrowthObservers.get(state);
+    if(murlocGrowthObserver)for(const d of drawn.filter(d=>isMurlocGrowthTrinket(d.cardId)))murlocGrowthObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const growthResourceObserver=growthResourceObservers.get(state);
     if(growthResourceObserver)for(const d of drawn.filter(d=>isGrowthResourceTrinket(d.cardId)))growthResourceObserver({kind:"offer",seat:player.id,profile:getAiStrategyProfile(player.id).id,round:state.round,id:d.id,cardId:d.cardId,source:options.source,cost:d.cost,affordable:d.cost<=player.gold,chosen:choice?.id===d.id});
     const discoveryResourceObserver=discoveryResourceObservers.get(state);
@@ -7460,6 +7464,8 @@ let activeBonusKeywordObservation:{state:GameState;observe:(row:AiBonusKeywordGa
  * scope. Generic cloneState remains uninstrumented (quotes and AI projections). */
 function cloneHumanActionState(state:GameState):GameState {
   const next=cloneState(state);
+  const murlocGrowth=murlocGrowthObservers.get(state);
+  if(murlocGrowth)murlocGrowthObservers.set(next,murlocGrowth);
   const growthResource=growthResourceObservers.get(state);
   if(growthResource)growthResourceObservers.set(next,growthResource);
   const discoveryResource=discoveryResourceObservers.get(state);
@@ -47324,6 +47330,12 @@ export function advanceHeadlessGame(state: GameState): GameState {
   return next;
 }
 /** Detached native Bounty/Privateer grant, payment and capacity receipts. */
+export function advanceHeadlessGameWithMurlocGrowthDiagnostics(state:GameState,observe:(r:MurlocGrowthReceipt)=>void):GameState{
+ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:MurlocGrowthReceipt[]=[];murlocGrowthObservers.set(next,r=>rows.push(r));
+ try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
+ finally{murlocGrowthObservers.delete(next);}
+ for(const row of rows)observe(row);return next;
+}
 export function advanceHeadlessGameWithGrowthResourceDiagnostics(state:GameState,observe:(r:GrowthResourceReceipt)=>void):GameState{
  assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:GrowthResourceReceipt[]=[];growthResourceObservers.set(next,r=>rows.push(r));
  try{advanceMutableHeadlessGame(next);assertHeadlessInvariant(next,"output");}
@@ -51444,6 +51456,12 @@ export function gameTransitionWithBonusKeywordGainDiagnostics(state:GameState,ac
 }
 
 /** Exact human reducer diagnostic, used for capacity and combat-local control receipts. */
+export function gameTransitionWithMurlocGrowthDiagnostics(state:GameState,action:GameAction,observe:(r:MurlocGrowthReceipt)=>void):GameTransition{
+  if(murlocGrowthObservers.has(state))throw Error("Murloc growth observation cannot nest");
+  const rows:MurlocGrowthReceipt[]=[];murlocGrowthObservers.set(state,r=>rows.push(r));
+  try{const result=gameTransition(state,action);murlocGrowthObservers.delete(result.state);if(result.accepted)for(const row of rows)observe(row);return result;}
+  finally{murlocGrowthObservers.delete(state);}
+}
 export function gameTransitionWithGrowthResourceDiagnostics(state:GameState,action:GameAction,observe:(r:GrowthResourceReceipt)=>void):GameTransition{
   if(growthResourceObservers.has(state))throw Error("Growth resource observation cannot nest");
   const rows:GrowthResourceReceipt[]=[];growthResourceObservers.set(state,r=>rows.push(r));

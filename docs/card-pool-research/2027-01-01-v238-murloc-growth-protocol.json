@@ -1,0 +1,19 @@
+{
+  "baseCommit": "13b5deec9c3bb699931b69b8a589744aabdbb646",
+  "manifestSha256": "ca7b6d7f683f1f4ffd82e05f5492faba5de181d18b1ac95200926a617dd4b1b5",
+  "evidenceSha256": "a68acf0de5017e65f1241394439c64a26eb4ae69f8a2c8a05e99f79ab2e7cacd",
+  "sources": {
+    "lib/game/content.ts": "d4d9cac7e664c71db7a03aff0f80ea33a38fca8b619741a9f5053d8659220acb",
+    "lib/game/engine.ts": "5f8dd97d7c3ad96150828d66f30b0d20613723687aeb1edf553502227bf73c97",
+    "lib/game/lobby-systems.ts": "7ef1bf6c8f50266df7b388a3679a6c51aab70e583feeb689db5ef02f33224e7e",
+    "lib/game/s15-rotation-v237.ts": "789c21017d493a6016f8239ecb24329aaa0b746aa68085e68f3d3d4140492e8b",
+    "lib/game/s15-rotation-v238.ts": "1e5ea5bf5258b054fb79e8de832b4b9106507bb7c2f771076af1d13688c510f6",
+    "scripts/smoke-s15-v238-murloc-growth.ts": "7feb3c08a99b6ba488bc43072e7017ee06e8abbecda1ef169ec8d132ad1dc002",
+    "tests/murloc-growth-v238.test.ts": "cbbd823b6bfba793662c5f6f3a40e40d24cf973d6ba3e6e695a0575080634d1a",
+    "scripts/ai-seed-ledger.ts": "1a9eb46165c3307a805f0abe2573581b9c6d354f2aa6712dccdb0258e0868161",
+    "scripts/verify-v238-murloc-growth-browser.mjs": "6a829cef62aa8a0e566a0c31e0042f33d649c5d1ba8d8326ac8c524ffc5dd4d6",
+    "package.json": "bda10194c9bd61b7af6a9a9fd9778df2b859cf76145f791eb3220e1b0470a395",
+    "app/GameClient.tsx": "99c618e5963183f0d398992d0070a51e91867c828e572bbcb4ae23493b7dffae"
+  },
+  "gate": "20 new plus 4 historical independent unconditional initial lobbies; old exact parent parity every phase, observer no live mutation and exact same native state, all whole-save validation, actual true fees and pulses; no AI strength claim or supplemental sample."
+}

@@ -1,0 +1,2012 @@
+name: "R283 v238 Greater Murloc growth and all historical actual validation"
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+env:
+  FROZEN_EXPECTED_JSON: '{"lib/game/engine.ts":"5f8dd97d7c3ad96150828d66f30b0d20613723687aeb1edf553502227bf73c97","lib/game/content.ts":"d4d9cac7e664c71db7a03aff0f80ea33a38fca8b619741a9f5053d8659220acb","lib/game/lobby-systems.ts":"7ef1bf6c8f50266df7b388a3679a6c51aab70e583feeb689db5ef02f33224e7e","scripts/ai-seed-ledger.ts":"d29192de644ca408fcc9472937672d8997934e4c3300bd80c497d41709596adb","tests/ai-strategy.test.ts":"a1cc25aea723e1e1be0d25e2c84e95c790b55da98ef392036013c55ec011490b","tests/frostlamp-season.test.ts":"4eef5f1b39f05608426cc98acc2b7ef401e4079e98f886bb89d7edd5ce676a70","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"acc980710a7ede1e887ae646ddd57d4fe5e0be00cbd8166eb8f7ad0a3aa1bb8b","package.json":"bda10194c9bd61b7af6a9a9fd9778df2b859cf76145f791eb3220e1b0470a395","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"1fb32a6020a661e59a55c5ab70d47d1367d8d25eafae305453fef876f8cd3b46","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"99c618e5963183f0d398992d0070a51e91867c828e572bbcb4ae23493b7dffae","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","docs/card-pool-research/2027-01-01-v227-combat-shield-evidence.json":"e9f47558ed7971fb3d5c5ef87f402d581ee7d0c6bc85727f2a3d210ae0a572b5","docs/card-pool-research/2027-01-01-v227-combat-shield-protocol.json":"4f6b3eb9c02169e019f58db59f8bb747fea799a976d6f1039dcf5bf8ac317267","docs/card-pool-research/2027-01-01-v227-combat-shield-raw.jsonl.gz":"686d31c6133a7f3fd108af15f199608226012f7e6a068f180265b30cfa3c4c5f","docs/card-pool-research/2027-01-01-v227-combat-shield-report.json":"c8e8241e63b8e8886f4afb982e4d7ecd5f087164163fdb94f0b0826bd4e5b62b","docs/card-pool-research/2027-01-01-v227-combat-shield-seeds.json":"822f088bfb906013ac3654e03d12ee7247c46048d218219038e79b0e0f7db90c","docs/card-pool-research/2027-01-01-v227-combat-shield.md":"255dc99183c8a5726732eefae346c966ed5814eb7fc05ad4fc64169fca4a32d5","lib/game/s15-rotation-v227.ts":"f3ad29ece8603ff18a2e2a64d80d856afed6722a355e8c47620829c7db0be88a","scripts/smoke-s15-v227-combat-shield.ts":"1a8378168f517beeffe0be19239672970f83478ba7540de65170db9c70d58a56","scripts/verify-v227-combat-shield-archive.mjs":"0f3783bc84f90fa8603e0a4cb8c08ca613fbe9e62452c37091be19d4fc05ccac","scripts/verify-v227-combat-shield-browser.mjs":"1fa08b3b96aab72e33583d40b337030559402959e6880b7efa8bf06515622afe","tests/combat-shield-prices-v227.test.ts":"103a46f413527ff5ef51ee81bb7389a48185c22a2732aa63960b085375b2eb99","docs/card-pool-research/2027-01-01-v228-late-resource-evidence.json":"0dd952fe0d6530547eb203b35cd6591c3821949d9b83d3874317f33736bc1d54","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-audit-source.txt":"40b46c1210f51e4242f2e6894750c9cf76c50bb672a0b979884ea0b59d947a24","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-protocol.json":"b4e8d6d78ca533a57a2fa52148e5a583fc4a49ca2f1f0bec10358890381f114a","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-raw.jsonl.gz":"ecf345227a16caae2e1de4c1c85d585c7f234b19488ffdb784b0b7ee09fc9655","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-seeds.json":"1787cf9e9cf45aff1db116465c0d2b114b0244e241b23848a559ef7489e16cf5","docs/card-pool-research/2027-01-01-v228-late-resource-protocol.json":"80fa88ad37ef33f656a159ff246fa06a550c49e509806b2620474d36f75c6fc4","docs/card-pool-research/2027-01-01-v228-late-resource-raw.jsonl.gz":"78a9a92815064e3fe1d33aeb4c273f5bae02467f2886e2fc2828561061d02a10","docs/card-pool-research/2027-01-01-v228-late-resource-report.json":"22b801ed7cd504f58c7c4aabc793714d43b878a07587cdc79fd2a0acc4f29049","docs/card-pool-research/2027-01-01-v228-late-resource-seeds.json":"b1a6f87cfd6abd780e86939b009282a46e15e09d9b5179ef403b5185dfc4fb04","docs/card-pool-research/2027-01-01-v228-late-resource.md":"72db9b20ac627ff5ffe04fb99f97eee971859902bfff1c61e9530cc778a28aa4","lib/game/s15-rotation-v228.ts":"34437bc143788153c12cff66a503e1ffeac50a2c1d65e4092a3d4b974fc7e9b1","scripts/smoke-s15-v228-late-resource.ts":"d89aea793bfe3aabff120afa1038824fbe8a4b0f36dff88fcf9da434e2b05a08","scripts/verify-v228-late-resource-archive.mjs":"0cdbc2f5ae7652cc39904290aa5ad1c31c116ee4e753a8550ea0d6a858c7a2dc","scripts/verify-v228-late-resource-browser.mjs":"295e2a8e26d1c93c73538a48f16337dee8e5f9104d8266a478307dddfe2b004d","tests/late-resource-prices-v228.test.ts":"9478c28289326a19eb3f5bb711941241419b4145fa517efe09ae71327b9946a2","docs/card-pool-research/2027-01-01-v229-beetle-band-evidence.json":"c17e42430c42e181e449138c668b299d4de33e6817664a70b1bb680959978fb3","docs/card-pool-research/2027-01-01-v229-beetle-band-protocol.json":"a76f631c36c6de74471f044b2fe1c3790117758235ead0f27d212732c54e1756","docs/card-pool-research/2027-01-01-v229-beetle-band-raw.jsonl.gz":"d4875bec40d65fe0f0a4217e5eadb9e072bac65a7e1633515e0e8a1bd0199d3b","docs/card-pool-research/2027-01-01-v229-beetle-band-report.json":"028bef76f2eb59f72a7a527605087c5ba7d7f4a57e322faf68771d396700370e","docs/card-pool-research/2027-01-01-v229-beetle-band-seeds.json":"ad76f5c085a867a23fef3c826713e9e38f4c763d4c894c355fccaed339505561","docs/card-pool-research/2027-01-01-v229-beetle-band.md":"d4d862da3cae003f51372f6438ba8425933af5bb982955a7709bef53cad3606f","lib/game/s15-rotation-v229.ts":"455d1040c407c1891beb716a729d859be8552eb56e66b199ce2975e3ec6d4043","scripts/smoke-s15-v229-beetle-band.ts":"96159eef3e22fb31f689e0fb39eaf2af1609f472e927e42603d862ac25c3f3b1","scripts/verify-v229-beetle-band-archive.mjs":"4e2c280b5301ae770d8125e7acded1956413532b3dc88b7888ed148a527f0dc8","scripts/verify-v229-beetle-band-browser.mjs":"ea697252e58a2dfc6cac1c8a880efc82a0330225007b40ab7b621709489aba7b","tests/beetle-band-v229.test.ts":"5e77dc68d56d948680e36df34d8b39fffa3df8cc2ba9f50c49fcccbd5185a6b5","docs/card-pool-research/2027-01-01-v230-tavern-resource-evidence.json":"b203ae63406190509394bbc9c0b45d04e226670b8c6b41327ff52fb51dcc9083","docs/card-pool-research/2027-01-01-v230-tavern-resource-protocol.json":"ee62e391d94d45ff5da0d608ebd028a6377e137444bf3d20d62957beeeb22f45","docs/card-pool-research/2027-01-01-v230-tavern-resource-raw.jsonl.gz":"e7d6b38c0cb5761b938534612bd11015f494ce3c3c1f32ccd67f37c5ab939c7b","docs/card-pool-research/2027-01-01-v230-tavern-resource-report.json":"316f6d1a156183b5723f011bda9122bd3077d4ff722afb5945d9ae11be6e408d","docs/card-pool-research/2027-01-01-v230-tavern-resource-seeds.json":"dc46dd06f4ba1f8047596b7f80c179d5a1a8418dacbd67b739b64ae45a20f861","docs/card-pool-research/2027-01-01-v230-tavern-resource.md":"cb4589c0797e09af3ce7f14ddd3fc20c4d7fd4e4ca49f5b45a40115a356b7ab5","lib/game/s15-rotation-v230.ts":"ced9acb6085cddb66f8b02c1c27c262b4fba8c1b00e01a21a7c73e002361f79e","scripts/smoke-s15-v230-tavern-resource.ts":"dc49d3594934392f4b21ddc2ee28c59a1e732f2b850ac99935e49cbd3f939176","scripts/verify-v230-payment-observation.mjs":"550109f433483088f61e3a174df82c1e5f2b68510dfdec539925a6deb70194b5","scripts/verify-v230-tavern-resource-archive.mjs":"12fd36bcba06f724988c9aaf1ec8f43049e379ef137b4cac69afe85f444edff1","scripts/verify-v230-tavern-resource-browser.mjs":"1e222cadffb15608b2b734f55bb3e4a13e2a72dc67285caf0087b822575562f9","tests/tavern-resource-v230.test.ts":"4cb1d03e619efe041be8afdc918be0c4904661be5a9a111f825f65a207500d9b","docs/card-pool-research/2027-01-01-v231-pirate-bounty-evidence.json":"c260bc66fdaec6c41724f02a9e28ee7df3c8fe459a725dfc13a0e47c8ebd6418","docs/card-pool-research/2027-01-01-v231-pirate-bounty-protocol.json":"ad761b4409d5b5a60b24581e5dfb3e8443e04bfb1aba52bf13479680674292fe","docs/card-pool-research/2027-01-01-v231-pirate-bounty-raw.jsonl.gz":"5be3bf2a229941c351d1a65340862464eb2c600f651097ebf628243683e3fc3e","docs/card-pool-research/2027-01-01-v231-pirate-bounty-report.json":"c1633d3501628762e29e1775a601f0e4f1c46472aa075439c36f9bf8b8a6e1a4","docs/card-pool-research/2027-01-01-v231-pirate-bounty-seeds.json":"c367193e32c47ac61c6f63e1992b396fb0a768c9422bda3bea7f4ed4711c8eb0","docs/card-pool-research/2027-01-01-v231-pirate-bounty.md":"ee90f13ff8826bc98d78066193ab82f51d49706fd59279352e14a10651ff762b","lib/game/s15-rotation-v231.ts":"65c1b9db6519960272a3e6cb9242a04abd288d215f1c42572c95695ae268253f","scripts/smoke-s15-v231-pirate-bounty.ts":"0c0f20e33e10011581db9fee07ca6977f6b3aa7b154d77e8c7a440f4dfa1264b","scripts/verify-v231-pirate-bounty-archive.mjs":"213b048ba63917704234aab6f1cda8314edd6ba375b5b832ba9412b3db033a74","scripts/verify-v231-pirate-bounty-browser.mjs":"8cbf12628d8896496e8958a3cac2b631b4f840105e2edb984a59f84b404e6ef3","tests/pirate-bounty-v231.test.ts":"b9e5c3d5b9da47ad15c20f994db67acc59d57efd7553d368eb2af6578dce3bd1","docs/card-pool-research/2027-01-01-v232-lesser-gift-evidence.json":"1fdcea7382ae77ddb8ed7a2b1f9e854087bba208798fc4a8873f580fcb99c685","docs/card-pool-research/2027-01-01-v232-lesser-gift-first-local-browser-failure.txt":"2228fa89be6b77d156d99a5f1d74f265d5d2d3116f80dd318b2c32b52dd59369","docs/card-pool-research/2027-01-01-v232-lesser-gift-frozen-browser.mjs.gz":"f10338ed35e21f96243dc683b4dc49fba3d3db026a499da4778fe993cd8f2691","docs/card-pool-research/2027-01-01-v232-lesser-gift-protocol.json":"4b6010db083e6548ce094fab0609ce9e311475bff2c4db785b41054d201e6050","docs/card-pool-research/2027-01-01-v232-lesser-gift-raw.jsonl.gz":"3bbfff535a086a1c9ca52553d94e93d7b1b7c1500bd2cee175a700b8a9e9d2bc","docs/card-pool-research/2027-01-01-v232-lesser-gift-report.json":"98c2a97097b4e42f389b9f1a29e19f7bcd271b447e8f8dce9a04829ab3aff1ff","docs/card-pool-research/2027-01-01-v232-lesser-gift-seeds.json":"4d8f1508a9837c524f004159f2c6ee9a202bc5bee7b82691170bc21a2279ced4","docs/card-pool-research/2027-01-01-v232-lesser-gift.md":"9e8c4daadd99e65bfc15d50a379fdf798cd55fbef4b68d6ebd78874af0c48f55","lib/game/s15-rotation-v232.ts":"162bee2a9a6ee42e21762bcbcbd64aa6cfccf52a171cd3894c267b988536df2c","scripts/smoke-s15-v232-lesser-gift.ts":"2fd6f43cd42f6a3aace317efdb410ec9b75db6af80bb609e591cae6b4fbd8744","scripts/verify-v232-lesser-gift-archive.mjs":"9be6598e0bbbdcb12aafc6e2a7a8078069ea2d269b16cea42c7d25c2d2b17bcb","scripts/verify-v232-lesser-gift-browser.mjs":"a1c28baa05439683b9843007ae32c5760a1e85a46279cd02a10074b07c4465ea","tests/lesser-gift-v232.test.ts":"5a1dfc6b4e7d09b2e82e9fad71646eca96a9454a829a23f986eacf6f5c8857b1","docs/card-pool-research/2027-01-01-r274-generated-only-spell-save.md":"025f817da169474474dd85e5b8de4b3d3765ee71a1cd4e5b6c0eda2fd3aafbd0","scripts/verify-r274-generated-only-spell-save-browser.mjs":"df238e459e46e176bd88a91c3a228591bb7fc77b3909a77912681f6685bb797a","scripts/verify-r274-generated-only-spell-save-scope.mjs":"e68e8a85f2f510abb9e534b2df62b05ec0b2e00f72981e4d0832959db44a7538","tests/generated-only-spell-save.test.ts":"7e22dca8550d6c8be4fa64a9ca07f22658b3b9c6d36aeae3b3597813b3c43848","tests/tavern-special-save.test.ts":"9773431b38083c82e6cc3c57f0dec741f3782b62b82f5685670dda5548034ace","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-evidence.json":"359e536d6a9b2da072dff2e0eb10b6559f9867ac39ea007fd77aabfae43cca11","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-protocol.json":"da8ae910c267320f80e240f03fbd897b750b562dedddb0bfcb566ea39665fbc3","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-seeds.json":"fbbaa33458a256f98bccdb18b752f64af43206a68aa8557e51c7c877b48baa1a","lib/game/s15-rotation-v233.ts":"24ef97fcc179628cda6749d561766754b3d0b264b8baba4c8e6b3e80574ed704","scripts/smoke-s15-v233-periodic-spell-gift.ts":"d91c62e25527f65dda7418aa9857934e128360f2bbe85d56f6c3d2d84e86c400","scripts/verify-v233-periodic-spell-gift-browser.mjs":"8177c7257ebb9ab33fc7a6be638f1954c5ec39d95257f78ae2713fd7fc1cfac9","tests/periodic-spell-gift-v233.test.ts":"54128905df22e0e8c35d4380e4fae0ba08fed6781383f66ddfb1063d40f65a59","docs/card-pool-research/2027-01-01-r275-periodic-spell-gift-prices.md":"91294149acecf86c561abe62246320ec245281da7ded22770a321420a9a0cb6d","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-raw.jsonl.gz":"a78149e3626a32c4866e783b3d68cf930cb6de926b4c8ecf7f5572a6e4f21175","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-report.json":"8c0639f899fd498c0c2472124bf98c31cbf44db0399ec02936d76b67b8ecc5b1","docs/card-pool-research/2027-01-01-v234-repeat-trigger-evidence.json":"431a8d58473b672998818a4ec2801cf2c7d1dca9e306235469c382d21b10f17d","docs/card-pool-research/2027-01-01-v234-repeat-trigger-protocol.json":"b1e3f3913b49cf0b1a34eb4b7cd26931fa0fef8cd8477394ab9aec095e12e490","docs/card-pool-research/2027-01-01-v234-repeat-trigger-seeds.json":"147b70e8b53cb10db9cec84c068208bfc61f4619782a38ad0427fe54ecc7f2a7","lib/game/s15-rotation-v234.ts":"ef1c5065eb5f710c636d84ea246c0241ddad56c053b562bf4b88d290215264f7","scripts/smoke-s15-v234-repeat-trigger.ts":"f15b35e161d93e872f8a98a24306028d226e9402816300ed33d67be182274a9a","scripts/verify-v234-repeat-trigger-browser.mjs":"ff7a013674cb9a5c05733497cd7e217aab8ea764de744b116d64fca7b7bfeb7c","tests/repeat-trigger-prices-v234.test.ts":"d3051830f76d100eb0bb88118366bbe86ca4fe021c27b1742de0c8b350d1eed1","docs/card-pool-research/2027-01-01-r276-repeat-trigger-prices.md":"d7e9eebd8925ad8492c5c6f4e9d315841162e505f9edbcff1825be78062c1fcc","docs/card-pool-research/2027-01-01-v234-repeat-trigger-raw.jsonl.gz":"c79f01a16ead682d2789c0dd1befe8b4942ccf7317fba0f8b670018423cb6918","docs/card-pool-research/2027-01-01-v234-repeat-trigger-report.json":"cca48282b14d344d406c05de01ff5dad854b6fb8ed6b90122ac39fa70eb981c8","docs/card-pool-research/2027-01-01-v235-purchase-economy-evidence.json":"cf320fe98a8ef7ab20c084002c8457047ada537051593c2579c765e87b761426","docs/card-pool-research/2027-01-01-v235-purchase-economy-protocol.json":"c06849c9a33003f32fbc29a5ee4392b073f6ab814a27c480bfea7368dc6747c8","docs/card-pool-research/2027-01-01-v235-purchase-economy-seeds.json":"d79b3bd97713eab1374838078f2318b415b66acee51ce43b3664173950b2c0a9","lib/game/s15-rotation-v235.ts":"f2937b74d422a61cbc403621657658a1871143e0335737f43ab9e0fc5177c28e","scripts/smoke-s15-v235-purchase-economy.ts":"00fed2381705e6fb1965aa9404bdf60e16193ebeac5e07e0d92876a1e9c8cd12","scripts/verify-v235-purchase-economy-browser.mjs":"126417ca842779401314a2d3fa1b7d8dfc5627ec5c6260bd0221f51298c76bda","tests/purchase-economy-prices-v235.test.ts":"3fe9ada8c35043f8e1fff9f806a6f324bc1f30ae0ffa559938e1a3ad985cab0c","docs/card-pool-research/2027-01-01-r277-purchase-economy-prices.md":"85f22256e2f1b856d325ef4529a861c368240a46f31c267df2e98657b96ff41a","docs/card-pool-research/2027-01-01-v235-purchase-economy-raw.jsonl.gz":"3fc9ce89b24197bc43814f35e58759fbc2d56b1296b4478a5686c400f32ad55b","docs/card-pool-research/2027-01-01-v235-purchase-economy-report.json":"67493dc6b7b16dc1b8be4f7634d513c9c0559038cbc10a018b015f2295705485","docs/card-pool-research/2027-01-01-v235-purchase-economy-frozen-browser.mjs.gz":"e288f79822b384cd2865193f7ebbd33a406ff469b9d9052af5d5915f233a8a82","docs/card-pool-research/2027-01-01-v235-purchase-economy-first-local-browser-failure.txt":"0a1c43c696df7838c21f75df3c81237ec146bdbdc5c01abb4ff27f7b51bb5a36","docs/card-pool-research/2027-01-01-v235-purchase-economy-fixture-validator-diagnosis.txt":"905a92cfd628fd66832eae7ac64c99ce99cd743d67815903118ce11477bed3eb","docs/card-pool-research/2027-01-01-v236-discovery-resource-evidence.json":"b0c182bf2b66d71069e0abba1ecc54df353b4f652f461ff67e5e82bbd36f08be","docs/card-pool-research/2027-01-01-v236-discovery-resource-protocol.json":"f472cd8256062e23c723ed847b838ecb71fbbf718b4ac98b9e0d51120133899e","docs/card-pool-research/2027-01-01-v236-discovery-resource-seeds.json":"cb2e3b2a876880f309664f5adc855f47774f791fd636426d5d7b5579b919c6c9","lib/game/s15-rotation-v236.ts":"ba8de67fd62b5bf34cb332f77ab626c20cced21b57062fad3189e8dac2591c0c","scripts/smoke-s15-v236-discovery-resource.ts":"b556e991ad7c04aa50f3c0ff0c0a3962bfcb39c9944e3e46e483d2df311b7243","scripts/verify-v236-discovery-resource-browser.mjs":"dc39ff4f235d554c5cc258cf5b7f8fb93529fa55559862b23cbfe0d3a345f8cd","tests/discovery-resource-prices-v236.test.ts":"e0d2e235d3180373d7e0198affe9dc88a0d32278cd77c6501cc8e5bf6eabf5a4","docs/card-pool-research/2027-01-01-r278-discovery-resource-prices.md":"36a8d3785f78fb05be20edf3c412a9a7392bf903d6855c147cd04180f68bfacc","docs/card-pool-research/2027-01-01-v236-discovery-resource-raw.jsonl.gz":"029d0c60c545b13c8a10d7e1c8c1d7208d2c627a05e0625aec5d85f7fc9ae1fe","docs/card-pool-research/2027-01-01-v236-discovery-resource-report.json":"5b77cf5e4bdc49efb649edaa2f71ca1236b24f886092d290d4af60e919425032","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-archive-index.json":"0b18db852038338ee383f02069278e19d59708afa76b79e6b0d01a1a14690992","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-frozen-runner.ts.txt":"38876fa1ab354ef3e63f47df4ce2efb78dae457713c6915ac43b27581b763cef","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-observer.patch.txt":"1e4d0d8ac84e2e12070ee2b84e9ad88c3af77ddf6c6709cbbdf963e7dadcb77b","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-protocol.json":"64484fb5e5bf31f62815e853391682425bed4e050bad26b180aa929ca2c7b07d","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-raw.jsonl.gz":"1c7d7d762c77fe6eb60a72004ec99342db2419e5ee916fbeceb394907bc7dda8","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-report.json":"75e6a0d858d00320350ab5ea16bfe1dfdcc51b3cf4a857d990c4516ceab4f1aa","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-seeds.json":"a8f95c8c9cef2e2a5d96f57511388dcd0cefff034083bac51f856aca48a6fa56","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard0-raw.jsonl.gz":"0f857a9bbeae9c3e86b02e4e4e8fdf42bd8616612a7a993e43047e077ee5a86a","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard0-report.json":"044f941c010e2b151e3a0839f41848d9bad73ed4e489ac83e67e34675fd89b7f","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard1-raw.jsonl.gz":"c344058f69f8352fbe14f87cccff2c649b1936d48f5dc38c6957b4cda1d07875","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard1-report.json":"ba8ae40d1a23542c642a38833fcf70e70fb9808b6e48212c48c3f261395e7d2c","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard2-raw.jsonl.gz":"b77d2d29b9c14b36dac1eb9dc9a9abbe0b7c00b9d753e7da664e39135599a1f1","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard2-report.json":"dadb2aa0c9cf72514e268c47e42ad9b6a2847eb610625b6c1ba530f8a6857ead","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard3-raw.jsonl.gz":"cb3f0673d6e1a982ddd1cde456f25eb6eebeba1a843901fafce81f447e3435ce","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard3-report.json":"34215b3723ec65b596774bb0d5af287cc8598bacf4b65b2c64675519b9ebcbb2","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity.md":"7ad6887cb44ad0d2d2ff75fcd4384d8fe1b5fb370d7ff90964c00b007f9bad8e","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-archive-index.json":"ecd49f9eac51e3b0900083eddfe48c22c8698374e1f7a76807be979c40f99c63","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-candidate.patch.txt":"0ba41187f4fa52496a4f0cb3c52cc64bfc08074199bbfd1b0e27aaaeafcda91b","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-raw.jsonl.gz":"aaaad19ad48a52b920abdba88d672a398e060ea66a86f80ae5b5e1151d21f098","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-report.json":"1b2c99b18948ec130518cf0be59be49b1905179d038d4d57734a8e65dbbb85e2","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-seeds.json":"180633a4a66454e02d45ca6d8b35e29be585f94024782a76d05b720ae6a873ca","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-frozen-controls.ts.txt":"ce11d6dc75040dfad820e7602e2b46e1031acef6b14ce25359ed1e274dfa7229","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-frozen-runner.ts.txt":"0310d7620f7c9da65b13f484bee351cbc1c78d4a8c3f626d4aa2c43bf120759b","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-oos-seeds.json":"f35b8e6a1e6d41bf98a4fbd3970333066ef9f38823b11166792ae7bb15d61a44","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-protocol.json":"1af1a4ffb65e459d42b5dee3908b49f572c0a226055f2b1731b95b15a8b24846","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7.md":"9f50f821f8638c70cbd2e475a781c68b8fd88e11636303a9d108c22c217e3a49","scripts/verify-ai-candelabra-visible-v7-archive.mjs":"c1e9de7aff8416694c15d2e142a4c5938a27240497c9a23059ac7ee7f411e846","docs/card-pool-research/2027-01-01-v237-growth-resource-evidence.json":"2054151fcd1216ae33e8c30b0195fc743f3a551dac5c792b94ba3a8c51bb460d","docs/card-pool-research/2027-01-01-v237-growth-resource-protocol.json":"d01c0240f056e552659a580545ca787b8209ac0b8f94f4d8b3d4ee1bd27a1520","docs/card-pool-research/2027-01-01-v237-growth-resource-seeds.json":"64f37ffc6e22bde9d4ad0213d6adabeaf03eaa2a710e0359c5863ba66fbea7b6","lib/game/s15-rotation-v237.ts":"789c21017d493a6016f8239ecb24329aaa0b746aa68085e68f3d3d4140492e8b","scripts/smoke-s15-v237-growth-resource.ts":"e9d5600d84be33049e7bce43c1696f04687a12165236fe6161b3776178596ad3","tests/growth-resource-prices-v237.test.ts":"8754db1b832fbeda88458d3b7f6a5ed06ac922fc8d7a32606428a0cbf601decd","docs/card-pool-research/2027-01-01-v237-growth-resource-raw.jsonl.gz":"b25b899ee32cd55a603c00cfc93f9f3c32ddd88c802b9e3289846e6afed02d14","docs/card-pool-research/2027-01-01-v237-growth-resource-report.json":"a1258107a6f4d3a55d051953c09ff2faa15f487aa90efcceb3c0378b6eb8e36a","docs/card-pool-research/2027-01-01-v237-growth-resource-frozen-browser.mjs.gz":"8857b04e5495c7966e01722b27d80d3ffe98a93a3f73735db6d33dad494aa22d","docs/card-pool-research/2027-01-01-v237-growth-resource-first-browser-failure.txt":"8768d5bcb3474d37b94910eb4550fb31a13f6852d03dd9b9f064ba742a07c44b","docs/card-pool-research/2027-01-01-v237-growth-resource-first-corrected-browser.mjs.gz":"aff1d17f7bd77289e4e093d626c3bdc2a4869e53250d51f8a9b4e511e0a9ec5d","docs/card-pool-research/2027-01-01-v237-growth-resource-second-browser-failure.txt.gz":"38a280f3e924b089fe9208c7ebeeeb201b51cfef178b0fbeb462a0272df23edb","docs/card-pool-research/2027-01-01-v237-growth-resource.md":"c9955b58b5a3c565e38955ae9cb1326493cdbc944a8bb69a17b1d0436db19a68","scripts/verify-v237-growth-resource-browser.mjs":"74dfa8d990668620c4433dc9808b481884c0dc4abca84031850b394d744d44a0","docs/card-pool-research/2027-01-01-v237-growth-resource-hosted-failed-browser.mjs.gz":"19797a45862354f577626da1642bd60ebde861572f10f4e54dec67577c4d7632","docs/card-pool-research/2027-01-01-v237-growth-resource-hosted-hit-failure.txt":"c306083c16223c30b22b0d17195b43b82a701f2a9f2c803d6729eff1366f77d6","docs/card-pool-research/2027-01-01-v237-growth-resource-hit-readiness-diagnostic.txt":"3f4e15c1a2b90f6a03993c6e82e1544ffbdc09d9caa86120a88c5ad731efbb0f","docs/card-pool-research/2027-01-01-v237-growth-resource-hit-readiness-inverse.json":"94a69626a0d04d0945bbd345fa84a27d4899d26cece552c313c2b2df93781c05","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-archive-index.json":"3d2313008ec293446b28b07ebd0d5d7883345909cee786562738bc8b8a0b7f0f","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-candidate.patch.txt":"0065fcb4db35966ef28ac0d23c0446cf304d500fc4a19dba677e5733e898a457","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-dev-raw.jsonl.gz":"ad6cdb45b90b2bf191be77b4d4265e8d71d97ed14f69f65384382be050848f3b","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-dev-report.json":"548668720e9e34336bf54a0615baf7f4a8f347e7c6389579cf90a71518ff1055","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-dev-seeds.json":"2ebf52e20a30294f962570bad8409fe56bb8713c4cc0cca080fd3754b19baa5d","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-frozen-controls.ts.txt":"5356132c9c56ab80c9fd9a5fe871930c032cbdfbb7c2d7c23ee55dfe91110d19","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-frozen-runner.ts.txt":"3d24ce2f7801c47c9786cd32ea1428050febd2b148a0d7dea7b781d8cd8f00f0","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-oos-seeds.json":"68a2f74c159e3e7d8b7ea468d10b5850f97eda253c86d4de89f9664ff27fbb43","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-protocol.json":"ccdccc1bb2939574e0d6aa190a687c1c434607e83ae788d335da7292fd039487","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7.md":"37396012fe660d60b5269a3f9baa6eb01b825e31bd9fccbdd40e10e51e63eae4","scripts/verify-ai-tickatus-visible-v7-archive.mjs":"565b09e07fa1c42e7b585fadc8e45508d6d8c872fbc7d459aa0d3c32a113c468","docs/card-pool-research/2027-01-01-v238-murloc-growth-evidence.json":"a68acf0de5017e65f1241394439c64a26eb4ae69f8a2c8a05e99f79ab2e7cacd","docs/card-pool-research/2027-01-01-v238-murloc-growth-protocol.json":"fe597060bffa36b624be43c698da309cd961643216dbec5cf85ab722a811bf8f","docs/card-pool-research/2027-01-01-v238-murloc-growth-raw.jsonl.gz":"ef23c035ee45419a820649b726e950376ef285d77c027a53942274012070ec85","docs/card-pool-research/2027-01-01-v238-murloc-growth-report.json":"77447c50f378c68f80499bc5c79ab0974697eafcfecd4276abc8b3cf137fa67f","docs/card-pool-research/2027-01-01-v238-murloc-growth-seeds.json":"ca7b6d7f683f1f4ffd82e05f5492faba5de181d18b1ac95200926a617dd4b1b5","docs/card-pool-research/2027-01-01-v238-murloc-growth.md":"b747d6e7f1d9351970222595a9bfa68507f56c601762244ac10cffa9945ed8e4","lib/game/s15-rotation-v238.ts":"1e5ea5bf5258b054fb79e8de832b4b9106507bb7c2f771076af1d13688c510f6","scripts/smoke-s15-v238-murloc-growth.ts":"7feb3c08a99b6ba488bc43072e7017ee06e8abbecda1ef169ec8d132ad1dc002","scripts/verify-v238-murloc-growth-browser.mjs":"6a829cef62aa8a0e566a0c31e0042f33d649c5d1ba8d8326ac8c524ffc5dd4d6","tests/murloc-growth-v238.test.ts":"cbbd823b6bfba793662c5f6f3a40e40d24cf973d6ba3e6e695a0575080634d1a"}'
+jobs:
+  exact-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - name: Explicit frozen historical object preflight before dependencies
+        run: |
+          # R278 candidate is 27 first-parent edges after the oldest frozen R250 source.
+          # Depth 25 includes all frozen objects and one commit of runway. Gates unchanged.
+          for sha in ede7b980448eb5cace6943ffd9c05a34043f6be1 c366ef5b858c05390ab526098c75e8e9f5290409 a22e9fc07de5862749628631cd7b8dd69b985122 ccca0c29d40ce7521c6085d1fbcdb56871cc159a e351ea5ffcbb78fb8b61ca049f6f434891fb3a27 e7c239df4fefc986893c57bc78ae9c8e71cbd8dc 9cd4dbcc152fbad1a3b0bd9a6bdf7ddb73855e1f 8e85fdd231d2849c3ba0b033e4ae05a05a4056cf 7e10bcc5b2286fdac613fde7b3eac694d6506e29 842668c4bdedb13f3839d514a9b0c787bbc21a92 71b7e962be0c878196161c862d94d7240cef5367 2cecf18661fe90493a9b19f5fb743715b0fdf24e 01052a1d1eefd2aa1b3690add81012f751688bdf 31fdb2890bd3fd1b21fd9f07148b79c775af42f7 bb6f6a3f9e2a8242e69de3086a9174bbfd1880db 8a0744ddc3983715b0e812720c8825cee287d4f7 79246f3eb25a15c6f224e9d7cb7de3f8ec8a3102 150721d8c36eb19ed10b823350951a35ebfc7f8f 961d773a58957ef15e2c457ad7fb310c70e25bce 339140214b00d1e8ad66931d31f28da1ca79673d 9a6649b330b5e0704621087ad239291fc6242906 e9b5fe1d4da8ca820626847029ccf029954cd23e 158a0452f4b36a1802285964ecf86f0acdf8fdfe aef3ad2d704fc39d2d8c80b4ee1594e53051cdd4 cd74ab0fb4e328295a676b143dc785b86b3b0237 776b21aca4eafcf7f62df53d7bc45270b362063c fe38a4b1f8ae348dd9c33e5fe311031f4abe28db 376338e754f0cd148a6032319b8f79c682a091c6 13b5deec9c3bb699931b69b8a589744aabdbb646; do
+            git cat-file -e "$sha^{tree}"
+            git cat-file -e "$sha:app/GameClient.tsx"
+            echo "FROZEN_HISTORY_OK $sha"
+          done
+      - run: npm ci --no-audit --no-fund
+      - name: Exact AST nine-operand short-circuit proof and same-rule targeted GameClient lint
+        run: |
+          git worktree add --detach /tmp/r273-prior HEAD^^^^^^^^^^
+          git worktree add --detach /tmp/r272-prior HEAD^^^^^^^^^^^
+          git worktree add --detach /tmp/r271-prior HEAD^^^^^^^^^^^^
+          git worktree add --detach /tmp/r270-prior HEAD^^^^^^^^^^^^^
+          ln -s "$PWD/node_modules" /tmp/r270-prior/node_modules
+          git worktree add --detach /tmp/r269-prior HEAD^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r268-prior HEAD^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r266-prior HEAD^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r265-prior HEAD^^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r264-prior HEAD^^^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r263-prior HEAD^^^^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r262-prior HEAD^^^^^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r261-prior HEAD^^^^^^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r260-prior HEAD^^^^^^^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r259-prior HEAD^^^^^^^^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r258-prior HEAD^^^^^^^^^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r257-prior HEAD^^^^^^^^^^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r256-prior HEAD^^^^^^^^^^^^^^^^^^^^^^^^^^
+          git worktree add --detach /tmp/r255-prior HEAD^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          ln -s "$PWD/node_modules" /tmp/r256-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r257-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r258-prior/node_modules
+          ln -s "$PWD/node_modules" /tmp/r255-prior/node_modules
+          (cd /tmp/r255-prior && node scripts/verify-interaction-lock-boolean.mjs)
+          (cd /tmp/r256-prior && node scripts/verify-aranna-presentation-scope.mjs)
+          (cd /tmp/r257-prior && node scripts/verify-loh-presentation-scope.mjs)
+          (cd /tmp/r258-prior && node scripts/verify-gallywix-presentation-scope.mjs)
+          ./node_modules/.bin/eslint app/GameClient.tsx lib/game/hero-powers.ts
+      - run: npm run check
+      - name: Obtain prior three and current ordinary/golden actual artworks
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Three exact frozen research candidates reconstructed and prior and current original journals verified without replay
+        run: |
+          node scripts/verify-ai-pendant-visible-v7-archive.mjs
+          node scripts/verify-ai-music-visible-v7-archive.mjs
+          node scripts/verify-ai-bob-visible-v7-archive.mjs
+          git worktree add --detach /tmp/r254-prior HEAD^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+          mkdir -p /tmp/r253-parent /tmp/r259-parent /tmp/r260-parent /tmp/r261-parent /tmp/r262-parent /tmp/r263-parent /tmp/r264-parent /tmp/r265-parent /tmp/r266-parent /tmp/r268-parent /tmp/r269-parent /tmp/r270-parent /tmp/r271-parent /tmp/r272-parent /tmp/r273-parent
+          git archive HEAD^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r253-parent
+          git archive HEAD^^^^^^^^^^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r259-parent
+          git archive HEAD^^^^^^^^^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r260-parent
+          git archive HEAD^^^^^^^^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r261-parent
+          git archive HEAD^^^^^^^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r262-parent
+          git archive HEAD^^^^^^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r263-parent
+          git archive HEAD^^^^^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r264-parent
+          git archive HEAD^^^^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r265-parent
+          git archive HEAD^^^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r266-parent
+          git archive HEAD^^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r268-parent
+          git archive HEAD^^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r269-parent
+          git archive HEAD^^^^^^^^^^^^^^ | tar -xf - -C /tmp/r270-parent
+          git archive HEAD^^^^^^^^^^^^^ | tar -xf - -C /tmp/r271-parent
+          git archive HEAD^^^^^^^^^^^^ | tar -xf - -C /tmp/r272-parent
+          git archive HEAD^^^^^^^^^^^ | tar -xf - -C /tmp/r273-parent
+          (
+            cd /tmp/r254-prior
+            node scripts/verify-v218-bruiser-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v218-bruiser.ts --baseline-dir /tmp/r253-parent --manifest docs/card-pool-research/2026-12-31-v218-bruiser-seeds.json --protocol docs/card-pool-research/2026-12-31-v218-bruiser-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v218-bruiser-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v218-bruiser-report.json
+          )
+          (
+            cd /tmp/r255-prior
+            node scripts/verify-v219-groundbreaker-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v219-groundbreaker.ts --baseline-dir /tmp/r254-prior --manifest docs/card-pool-research/2026-12-31-v219-groundbreaker-seeds.json --protocol docs/card-pool-research/2026-12-31-v219-groundbreaker-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v219-groundbreaker-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v219-groundbreaker-report.json
+          )
+          (
+            cd /tmp/r259-prior
+            node scripts/verify-v220-undead-aura-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v220-undead-aura.ts --baseline-dir /tmp/r259-parent --manifest docs/card-pool-research/2026-12-31-v220-undead-aura-seeds.json --protocol docs/card-pool-research/2026-12-31-v220-undead-aura-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v220-undead-aura-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v220-undead-aura-report.json
+          )
+          (
+            cd /tmp/r260-prior
+            node scripts/verify-v221-opening-shield-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v221-opening-shield.ts --baseline-dir /tmp/r260-parent --manifest docs/card-pool-research/2026-12-31-v221-opening-shield-seeds.json --protocol docs/card-pool-research/2026-12-31-v221-opening-shield-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v221-opening-shield-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v221-opening-shield-report.json
+          )
+          (
+            cd /tmp/r261-prior
+            node scripts/verify-v222-generated-resource-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v222-generated-resource.ts --baseline-dir /tmp/r261-parent --manifest docs/card-pool-research/2026-12-31-v222-generated-resource-seeds.json --protocol docs/card-pool-research/2026-12-31-v222-generated-resource-protocol.json --verify-archive --gzip docs/card-pool-research/2026-12-31-v222-generated-resource-raw.jsonl.gz --report docs/card-pool-research/2026-12-31-v222-generated-resource-report.json
+          )
+          (
+            cd /tmp/r262-prior
+            node scripts/verify-v223-health-purchase-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v223-health-purchase.ts --baseline-dir /tmp/r262-parent --manifest docs/card-pool-research/2027-01-01-v223-health-purchase-seeds.json --protocol docs/card-pool-research/2027-01-01-v223-health-purchase-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v223-health-purchase-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v223-health-purchase-report.json
+          )
+          (
+            cd /tmp/r263-prior
+            node scripts/verify-v224-lorewalker-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v224-lorewalker.ts --baseline-dir /tmp/r263-parent --manifest docs/card-pool-research/2027-01-01-v224-lorewalker-seeds.json --protocol docs/card-pool-research/2027-01-01-v224-lorewalker-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v224-lorewalker-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v224-lorewalker-report.json
+          )
+          (
+            cd /tmp/r264-prior
+            node scripts/verify-v225-boar-sticker-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v225-boar-sticker.ts --baseline-dir /tmp/r264-parent --manifest docs/card-pool-research/2027-01-01-v225-boar-sticker-seeds.json --protocol docs/card-pool-research/2027-01-01-v225-boar-sticker-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v225-boar-sticker-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v225-boar-sticker-report.json
+          )
+          (
+            cd /tmp/r265-prior
+            node scripts/verify-r265-transform-save-archive.mjs
+            node --experimental-strip-types scripts/smoke-r265-transform-save.ts --baseline-dir /tmp/r265-parent --manifest docs/card-pool-research/2027-01-01-r265-transform-save-seeds.json --protocol docs/card-pool-research/2027-01-01-r265-transform-save-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-r265-transform-save-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-r265-transform-save-report.json
+          )
+          (
+            cd /tmp/r266-prior
+            node scripts/verify-v226-mech-combat-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v226-mech-combat.ts --baseline-dir /tmp/r266-parent --manifest docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json --protocol docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v226-mech-combat-report.json
+          )
+          (
+            cd /tmp/r268-prior
+            node scripts/verify-v227-combat-shield-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v227-combat-shield.ts --baseline-dir /tmp/r268-parent --manifest docs/card-pool-research/2027-01-01-v227-combat-shield-seeds.json --protocol docs/card-pool-research/2027-01-01-v227-combat-shield-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v227-combat-shield-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v227-combat-shield-report.json
+          )
+          (
+            cd /tmp/r269-prior
+            node --experimental-strip-types scripts/verify-v228-late-resource-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v228-late-resource.ts --baseline-dir /tmp/r269-parent --manifest docs/card-pool-research/2027-01-01-v228-late-resource-seeds.json --protocol docs/card-pool-research/2027-01-01-v228-late-resource-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v228-late-resource-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v228-late-resource-report.json
+          )
+          (
+            cd /tmp/r270-prior
+            node scripts/verify-v229-beetle-band-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v229-beetle-band.ts --baseline-dir /tmp/r270-parent --manifest docs/card-pool-research/2027-01-01-v229-beetle-band-seeds.json --protocol docs/card-pool-research/2027-01-01-v229-beetle-band-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v229-beetle-band-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v229-beetle-band-report.json
+          )
+          (
+            cd /tmp/r271-prior
+            node --experimental-strip-types scripts/verify-v230-payment-observation.mjs /tmp/r271-parent
+            node scripts/verify-v230-tavern-resource-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v230-tavern-resource.ts --baseline-dir /tmp/r271-parent --manifest docs/card-pool-research/2027-01-01-v230-tavern-resource-seeds.json --protocol docs/card-pool-research/2027-01-01-v230-tavern-resource-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v230-tavern-resource-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v230-tavern-resource-report.json
+          )
+          (
+            cd /tmp/r272-prior
+            node scripts/verify-v231-pirate-bounty-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v231-pirate-bounty.ts --baseline-dir /tmp/r272-parent --manifest docs/card-pool-research/2027-01-01-v231-pirate-bounty-seeds.json --protocol docs/card-pool-research/2027-01-01-v231-pirate-bounty-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v231-pirate-bounty-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v231-pirate-bounty-report.json
+          )
+          (
+            cd /tmp/r273-prior
+            node scripts/verify-v232-lesser-gift-archive.mjs
+            node --experimental-strip-types scripts/smoke-s15-v232-lesser-gift.ts --baseline-dir /tmp/r273-parent --manifest docs/card-pool-research/2027-01-01-v232-lesser-gift-seeds.json --protocol docs/card-pool-research/2027-01-01-v232-lesser-gift-protocol.json --verify-archive --gzip docs/card-pool-research/2027-01-01-v232-lesser-gift-raw.jsonl.gz --report docs/card-pool-research/2027-01-01-v232-lesser-gift-report.json
+          )
+      - name: Verify R275 complete fresh frozen original evidence without replay
+        run: |
+          p=docs/card-pool-research/2027-01-01-v233-periodic-spell-gift
+          node --experimental-strip-types scripts/smoke-s15-v233-periodic-spell-gift.ts --baseline-dir /tmp/r274-published --manifest "$p-seeds.json" --protocol "$p-protocol.json" --verify-archive --gzip "$p-raw.jsonl.gz" --report "$p-report.json"
+          python - <<'PY'
+          import hashlib,pathlib,gzip,json
+          p=pathlib.Path('docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-raw.jsonl.gz')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='a78149e3626a32c4866e783b3d68cf930cb6de926b4c8ecf7f5572a6e4f21175'
+          assert hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest()=='d8b46bb37f022167a8c65a801977581fbc715cd6f69ba6553833916d380a19e4'
+          assert len(gzip.decompress(p.read_bytes()).splitlines())==24
+          PY
+      - name: Verify R276 original independent full natural evidence without replay
+        run: |
+          git worktree add --detach /tmp/r275-published HEAD^^^^^^^^
+          p=docs/card-pool-research/2027-01-01-v234-repeat-trigger
+          node --experimental-strip-types scripts/smoke-s15-v234-repeat-trigger.ts --baseline-dir /tmp/r275-published --manifest "$p-seeds.json" --protocol "$p-protocol.json" --verify-archive --gzip "$p-raw.jsonl.gz" --report "$p-report.json"
+          python - <<'PY'
+          import hashlib,pathlib,gzip
+          p=pathlib.Path('docs/card-pool-research/2027-01-01-v234-repeat-trigger-raw.jsonl.gz')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='c79f01a16ead682d2789c0dd1befe8b4942ccf7317fba0f8b670018423cb6918'
+          assert hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest()=='3fe01004995a206f7021384518fac715b01ea02629051232aab64df1094916bd'
+          assert len(gzip.decompress(p.read_bytes()).splitlines())==24
+          PY
+      - name: Verify R277 original independent full natural and frozen browser fixture without replay
+        run: |
+          git worktree add --detach /tmp/r276-published HEAD^^^^^^^
+          p=docs/card-pool-research/2027-01-01-v235-purchase-economy
+          node --experimental-strip-types scripts/smoke-s15-v235-purchase-economy.ts --baseline-dir /tmp/r276-published --manifest "$p-seeds.json" --protocol "$p-protocol.json" --verify-archive --gzip "$p-raw.jsonl.gz" --report "$p-report.json"
+          python - <<'PY'
+          import hashlib,pathlib,gzip,json
+          p=pathlib.Path('docs/card-pool-research/2027-01-01-v235-purchase-economy-raw.jsonl.gz')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='3fc9ce89b24197bc43814f35e58759fbc2d56b1296b4478a5686c400f32ad55b'
+          assert hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest()=='38706c4d991eae89f2a0842d68c4ccae35042cebbb6478d27c5b44c92fd860b7'
+          assert len(gzip.decompress(p.read_bytes()).splitlines())==24
+          prefix='docs/card-pool-research/2027-01-01-v235-purchase-economy-'
+          old=gzip.decompress(pathlib.Path(prefix+'frozen-browser.mjs.gz').read_bytes())
+          protocol=json.loads(pathlib.Path(prefix+'protocol.json').read_text())
+          browser='scripts/verify-v235-purchase-economy-browser.mjs'
+          assert hashlib.sha256(old).hexdigest()==protocol['sources'][browser]
+          assert old.replace(b'const id="BG35_801",inventory={...s.pool};',b'const id=cardId===R?"BG26_817":"BG35_801",inventory={...s.pool};')==pathlib.Path(browser).read_bytes()
+          PY
+      - name: Verify R278 original independent full natural evidence without replay
+        run: |
+          git worktree add --detach /tmp/r277-published HEAD^^^^^^
+          p=docs/card-pool-research/2027-01-01-v236-discovery-resource
+          node --experimental-strip-types scripts/smoke-s15-v236-discovery-resource.ts --baseline-dir /tmp/r277-published --manifest "$p-seeds.json" --protocol "$p-protocol.json" --verify-archive --gzip "$p-raw.jsonl.gz" --report "$p-report.json"
+          python - <<'PY'
+          import hashlib,pathlib,gzip
+          p=pathlib.Path('docs/card-pool-research/2027-01-01-v236-discovery-resource-raw.jsonl.gz')
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='029d0c60c545b13c8a10d7e1c8c1d7208d2c627a05e0625aec5d85f7fc9ae1fe'
+          assert hashlib.sha256(gzip.decompress(p.read_bytes())).hexdigest()=='3b5fd47211cf5778bdb9fed2da69e15d69805dc3b98565aff9e3814df8aa703f'
+          assert len(gzip.decompress(p.read_bytes()).splitlines())==24
+          PY
+      - name: Verify exact archived R279 observation only, original four shards and unchanged production
+        run: |
+          git diff --exit-code HEAD^^^^^ HEAD^^^^ -- app lib public package.json
+          python - <<'PY'
+          import subprocess
+          from pathlib import Path
+          changed=subprocess.check_output(["git","diff","--name-only","HEAD^^^^^","HEAD^^^^"],text=True).splitlines()
+          assert all(x.startswith("docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity") or x in {"scripts/ai-seed-ledger.ts","tests/ai-strategy.test.ts"} for x in changed)
+          print("R279_PRODUCTION_BYTE_PARITY_OK",len(changed))
+          PY
+          mkdir /tmp/r279-parent /tmp/r279-observed
+          git archive HEAD^^^^^ | tar -xf - -C /tmp/r279-parent
+          git archive HEAD^^^^^ | tar -xf - -C /tmp/r279-observed
+          p="$PWD/docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity"
+          (cd /tmp/r279-observed && git apply "$p-observer.patch.txt" && cp "$p-frozen-runner.ts.txt" scripts/diagnose-v236-discovery-resource-opportunities.ts && sha256sum -c <<'EOF'
+          5c1ad51bf9ac3ece0b1b26434bac4cbc6773c14ede48ca99da4ff8a68e5586eb  lib/game/engine.ts
+          38876fa1ab354ef3e63f47df4ce2efb78dae457713c6915ac43b27581b763cef  scripts/diagnose-v236-discovery-resource-opportunities.ts
+          EOF
+          )
+          python - <<'PY'
+          import pathlib,json,gzip,hashlib
+          p=pathlib.Path("docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity")
+          idx=json.loads(pathlib.Path(str(p)+"-archive-index.json").read_text())
+          sha=lambda x:hashlib.sha256(x).hexdigest()
+          combined=b""
+          for x in idx["shards"]:
+              shard=x["shard"]
+              blob=pathlib.Path(str(p)+f"-shard{shard}-raw.jsonl.gz").read_bytes()
+              report=pathlib.Path(str(p)+f"-shard{shard}-report.json").read_bytes()
+              raw=gzip.decompress(blob)
+              assert len(raw.splitlines())==24
+              assert sha(blob)==x["gzipSha256"] and sha(raw)==x["rawSha256"] and sha(report)==x["reportSha256"]
+              assert json.loads(report)["rawSha256"]==x["rawSha256"]
+              combined+=raw
+          blob=pathlib.Path(str(p)+"-raw.jsonl.gz").read_bytes()
+          report=pathlib.Path(str(p)+"-report.json").read_bytes()
+          assert gzip.decompress(blob)==combined and len(combined.splitlines())==96
+          assert sha(blob)==idx["combined"]["gzipSha256"] and sha(combined)==idx["combined"]["rawSha256"] and sha(report)==idx["combined"]["reportSha256"]
+          print("R279_FOUR_ORIGINAL_SHARDS_VERIFIED",sha(combined),sha(blob))
+          PY
+          (cd /tmp/r279-observed && node --experimental-strip-types scripts/diagnose-v236-discovery-resource-opportunities.ts --baseline-dir /tmp/r279-parent --manifest "$p-seeds.json" --protocol "$p-protocol.json" --verify --archive "$p-raw.jsonl.gz" --report "$p-report.json")
+      - name: Verify exact original R280 rejected policy archive, live production parity and sealed unrun OOS
+        run: |
+          git diff --exit-code HEAD^^^^ HEAD^^^ -- app lib public package.json
+          python - <<'PY'
+          import subprocess
+          changed=subprocess.check_output(["git","diff","--name-only","HEAD^^^^","HEAD^^^"],text=True).splitlines()
+          assert all(x.startswith("docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7") or x in {"scripts/ai-seed-ledger.ts","tests/ai-strategy.test.ts","scripts/verify-ai-candelabra-visible-v7-archive.mjs"} for x in changed)
+          print("R280_PRODUCTION_BYTE_PARITY_OK",len(changed))
+          PY
+          node scripts/verify-ai-candelabra-visible-v7-archive.mjs
+      - name: Verify sole sealed ledger type correction erases to identical already-recorded executable JS
+        run: |
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';import{execFileSync}from'node:child_process';import{stripTypeScriptTypes}from'node:module';import{createHash}from'node:crypto';
+          const sha=s=>createHash('sha256').update(s).digest('hex'),after=execFileSync('git',['show','HEAD^^^:scripts/ai-seed-ledger.ts'],{encoding:'utf8'}),needle='    | "frostlamp-v236-104350001-candelabra-visible-oos-unrun-sealed-v1";';
+          const before=after.replace('\n'+needle,';');assert.equal(sha(before),'5f2e230b52c4922bedbf953634bc9dc702b784282b7fa48b4126e664186a0f3c');
+          const a=stripTypeScriptTypes(before,{mode:'transform'}),b=stripTypeScriptTypes(after,{mode:'transform'});assert.equal(a,b);assert.equal(sha(a),'47ef6b9df88a0465acd8fa1bd3cf6bfc7d49e12fe2bdb502794eb290f12544c9');console.log('R280_SEALED_TYPE_ERASED_JS_IDENTICAL',sha(a));
+          JS
+      - name: Verify R281 exact original natural evidence and archived real browser corrections without replay
+        run: |
+          git worktree add --detach /tmp/r280-published HEAD^^^
+          p="docs/card-pool-research/2027-01-01-v237-growth-resource"
+          node --experimental-strip-types scripts/smoke-s15-v237-growth-resource.ts --baseline-dir /tmp/r280-published --manifest "$p-seeds.json" --protocol "$p-protocol.json" --verify-archive --gzip "$p-raw.jsonl.gz" --report "$p-report.json"
+          python - <<'PY'
+          import gzip,hashlib,pathlib
+          p=pathlib.Path("docs/card-pool-research/2027-01-01-v237-growth-resource")
+          frozen=gzip.decompress(pathlib.Path(str(p)+"-frozen-browser.mjs.gz").read_bytes())
+          first=gzip.decompress(pathlib.Path(str(p)+"-first-corrected-browser.mjs.gz").read_bytes())
+          assert hashlib.sha256(frozen).hexdigest()=="c47fbd6ff9d59add23579cd756f27e7d751c4f3261db9d138f2e8dba3bf2e170"
+          assert hashlib.sha256(first).hexdigest()=="0b00827311fedb725ada0f5ae0aaba701ca3ee6ea68243b0ccf84c2c5f40e585"
+          final=pathlib.Path("scripts/verify-v237-growth-resource-browser.mjs").read_text()
+          import json
+          pair=json.loads(pathlib.Path(str(p)+"-hit-readiness-inverse.json").read_text())
+          assert final.count(pair["new"])==1
+          final=final.replace(pair["new"],pair["prior"])
+          hosted=gzip.decompress(pathlib.Path(str(p)+"-hosted-failed-browser.mjs.gz").read_bytes())
+          assert final.encode()==hosted
+          assert hashlib.sha256(hosted).hexdigest()=="6bb8d3b133787364e3800075e3180997152a8880f203e6c2701cab92e35f5eb5"
+          assert pathlib.Path(str(p)+"-hosted-hit-failure.txt").read_text().count("R281_CARD ")==9
+          print("R281_HOSTED_FAILURE_AND_THIRD_TEST_ONLY_INVERSE_VERIFIED")
+          old="native=await resolveDiscover(native);assert.deepEqual(native.pool,f.model.pool);"
+          new="native=normalizePersistedGameState(clean(await resolveDiscover(native)));assert.deepEqual(native.pool,f.model.pool);"
+          assert final.count(new)==1
+          inverse=final.replace(new,old).replace("await exact(state,true);const storedBefore=await saved();const writesBefore=","const writesBefore=").replace("assert.deepEqual(await saved(),storedBefore);","assert.deepEqual(await saved(),clean(state));")
+          assert inverse.encode()==first
+          first_text=first.decode()
+          start=first_text.index('const blocked=page.getByTestId("play-selected");')
+          end=first_text.index("assert.equal(await page.evaluate(()=>window.__r281Writes.length),writesBefore);",start)+len("assert.equal(await page.evaluate(()=>window.__r281Writes.length),writesBefore);")
+          assert (first_text[:start]+'assert.ok(!(await page.getByTestId("play-selected").isVisible()));'+first_text[end:]).encode()==frozen
+          print("R281_ORIGINAL_BROWSER_FAILURE_SOURCES_AND_TWO_TEST_ONLY_INVERSES_VERIFIED")
+          PY
+      - name: Verify R282 exact rejected archive without replay and runtime byte parity
+        run: |
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          python - <<'PY'
+          import subprocess,json
+          changed=sorted(subprocess.check_output(["git","diff","--name-only","HEAD^^","HEAD^"],text=True).splitlines())
+          assert changed==json.loads('''["docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-archive-index.json","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-candidate.patch.txt","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-dev-raw.jsonl.gz","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-dev-report.json","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-dev-seeds.json","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-frozen-controls.ts.txt","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-frozen-runner.ts.txt","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-oos-seeds.json","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-protocol.json","docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7.md","scripts/ai-seed-ledger.ts","scripts/verify-ai-tickatus-visible-v7-archive.mjs","tests/ai-strategy.test.ts"]'''),changed
+          print("R282_PRODUCTION_BYTE_PARITY_OK",len(changed))
+          PY
+          node --experimental-strip-types scripts/verify-ai-tickatus-visible-v7-archive.mjs
+      - name: Verify fixed R283 natural archive and original freeze without replay
+        run: |
+          git worktree add --detach /tmp/r282-published HEAD^
+          p="docs/card-pool-research/2027-01-01-v238-murloc-growth"
+          node --experimental-strip-types scripts/smoke-s15-v238-murloc-growth.ts --baseline-dir /tmp/r282-published --manifest "$p-seeds.json" --protocol "$p-protocol.json" --verify-archive --gzip "$p-raw.jsonl.gz" --report "$p-report.json"
+          python - <<'PY'
+          import hashlib,json,pathlib
+          p=pathlib.Path("docs/card-pool-research/2027-01-01-v238-murloc-growth-protocol.json")
+          frozen=json.loads(p.read_text())
+          for name,want in frozen["sources"].items():
+              source=pathlib.Path(name).read_bytes()
+              if name=="scripts/ai-seed-ledger.ts":
+                  import subprocess
+                  source=subprocess.check_output(["git","show","HEAD^:"+name])
+              assert hashlib.sha256(source).hexdigest()==want,name
+          print("R283_ORIGINAL_FROZEN_SOURCE_VERIFIED")
+          PY
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: All 18 real v217/v216 flows at three viewports plus every actual lock and handoff
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v217-recruit-economy-browser.mjs
+      - name: Actual new and old Abyssal Bruiser gold, real user cast, frozen save and reload in three widths
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v218-bruiser-browser.mjs
+      - name: Actual six new and old Groundbreaker Portrait choices, payment, real play, and two full-state reloads at each width
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v219-groundbreaker-browser.mjs
+      - name: Exact tree remains unchanged
+        run: git diff --exit-code
+  aranna-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and unchanged Aranna true native regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^^^^^^^^^^^^^^^^^^^^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/aranna-attack-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real uninterrupted Aranna old/current UI contexts and persistent attack countdown
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-aranna-progress-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  loh-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and unchanged Loh true native reward regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^^^^^^^^^^^^^^^^^^^^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/loh-attack-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real uninterrupted Loh old/current UI contexts, true triple reward Discover and no repeat
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-loh-progress-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  gallywix-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Exact unchanged published hero scope and true native sale and payout regression
+        run: |
+          git worktree add --detach /tmp/r258-hero-parent HEAD^^^^^^^^^^^^^^^^^^^^^^^^
+          (cd /tmp/r258-hero-parent && node scripts/verify-gallywix-presentation-scope.mjs)
+          node --experimental-strip-types --test tests/gallywix-savings-progress.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Six real Gallywix old/current UI contexts, separate investment, sale, payout and reset
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-gallywix-savings-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  undead-aura-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v220 Undead price and actual pulse controls
+        run: |
+          node --experimental-strip-types --test tests/undead-aura-prices-v220.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new two-trinket choices, actual spell and end-turn, three widths and three full-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v220-undead-aura-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  opening-shield-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v221 opening-shield price and actual combat target controls
+        run: |
+          node --experimental-strip-types --test tests/opening-shield-prices-v221.test.ts tests/opening-shield-ghost-v221.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new opening shield choices and actual combat targets, three widths and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v221-opening-shield-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  generated-resource-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v222 generated-resource price and actual inventory/copy controls
+        run: |
+          node --experimental-strip-types --test tests/generated-resource-prices-v222.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new generated-resource choices and actual periodic grants, three widths and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v222-generated-resource-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  health-purchase-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v223 Health purchase and actual currency/ownership controls
+        run: |
+          node --experimental-strip-types --test tests/health-purchase-prices-v223.test.ts tests/trinket-health-purchases.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Health purchase choices and actual paid Health transactions, three widths and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v223-health-purchase-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  lorewalker-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v224 Lorewalker targeted spell and fee controls
+        run: |
+          node --experimental-strip-types --test tests/lorewalker-prices-v224.test.ts tests/trinket-recruit-trigger-effects.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Lorewalker choices and actual targeted spell casts, three widths and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v224-lorewalker-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  boar-sticker-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native v225 Boar Sticker permanent gem and fee controls
+        run: |
+          node --experimental-strip-types --test tests/boar-sticker-prices-v225.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Great Boar Sticker choices and actual Blood Gem casts, three widths and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v225-boar-sticker-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  transform-save-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native independent transformation and strict save controls
+        run: |
+          node --experimental-strip-types --test --test-name-pattern "R265 (Careful|Token)" tests/frostlamp-season.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new transform casts, actual Discover and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-r265-transform-save-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  mech-combat-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native two Mech combat trinkets and strict save controls
+        run: |
+          node --experimental-strip-types --test tests/mech-combat-prices-v226.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Mech choices, actual combat triggers, and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v226-mech-combat-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  combat-shield-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native two combat shield trinkets and strict save controls
+        run: |
+          node --experimental-strip-types --test tests/combat-shield-prices-v227.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new combat shield choices, actual combat triggers, and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v227-combat-shield-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  late-resource-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native two late resource trinkets and strict save controls
+        run: |
+          node --experimental-strip-types --test tests/late-resource-prices-v228.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new late resource choices, actual Discover and Tier7 grants, whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v228-late-resource-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  beetle-band-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native Beetle Band versioned payment/death/capacity and strict save controls
+        run: |
+          node --experimental-strip-types --test tests/beetle-band-v229.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Beetle Band choices, actual death events and generated tokens, whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v229-beetle-band-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  tavern-resource-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native tavern-resource costs, shop/golden and strict save controls
+        run: |
+          node --experimental-strip-types --test tests/tavern-resource-v230.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t --card-id BG30_MagicItem_841 --card-id BG32_MagicItem_350 --card-id BG37_005 --card-id BG37_314 --card-id BG37_238 --card-id BG34_922_G
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new tavern-resource choices, native buy/refill or sell/golden and actual refresh, whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v230-tavern-resource-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  pirate-bounty-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native Pirate trinket costs, original Bounty/Privateer capacity, triple and strict saves
+        run: |
+          node --experimental-strip-types --test tests/pirate-bounty-v231.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t --card-id BG30_MagicItem_841 --card-id BG32_MagicItem_350 --card-id BG37_005 --card-id BG37_314 --card-id BG37_238 --card-id BG34_922_G --card-id BG35_MagicItem_890 --card-id BG35_MagicItem_712 --card-id BG33_825 --card-id BG33_825_G --card-id BG33_811 --card-id BG33_812 --card-id BG33_813 --card-id BG33_814 --card-id BG33_815
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Pirate trinket choices, legal Privateer play, true Bounty casts, combat turn-start gifts and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v231-pirate-bounty-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  lesser-gift-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native Lesser gifts, actual payment, keyword Gem and generated tier inventory
+        run: |
+          node --experimental-strip-types --test tests/lesser-gift-v232.test.ts
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t --card-id BG30_MagicItem_841 --card-id BG32_MagicItem_350 --card-id BG37_005 --card-id BG37_314 --card-id BG37_238 --card-id BG34_922_G --card-id BG35_MagicItem_890 --card-id BG35_MagicItem_712 --card-id BG33_825 --card-id BG33_825_G --card-id BG33_811 --card-id BG33_812 --card-id BG33_813 --card-id BG33_814 --card-id BG33_815 --card-id BG35_MagicItem_434 --card-id BG35_MagicItem_815 --card-id BG20_100 --card-id BG35_801 --card-id BG31_815 --card-id BG37_001 --card-id BG25_039 --card-id BG24_500
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Lesser gift choices, legal keyword cast or generated minion play, combat and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v232-lesser-gift-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+  generated-only-save-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native generated-only spell save and strict scope/recovery boundary
+        run: |
+          node --experimental-strip-types --test tests/generated-only-spell-save.test.ts
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t --card-id BG30_MagicItem_841 --card-id BG32_MagicItem_350 --card-id BG37_005 --card-id BG37_314 --card-id BG37_238 --card-id BG34_922_G --card-id BG35_MagicItem_890 --card-id BG35_MagicItem_712 --card-id BG33_825 --card-id BG33_825_G --card-id BG33_811 --card-id BG33_812 --card-id BG33_813 --card-id BG33_814 --card-id BG33_815 --card-id BG35_MagicItem_434 --card-id BG35_MagicItem_815 --card-id BG20_100 --card-id BG35_801 --card-id BG31_815 --card-id BG37_001 --card-id BG25_039 --card-id BG24_500 --card-id BG34_683 --card-id BG34_689 --card-id BG30_MagicItem_406 --card-id BG28_604 --card-id BG25_013 --card-id BG28_300
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real generated/old spell purchase and cast saves and six real corrupt/unknown controls, three widths and strict recovery
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  periodic-spell-gift-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native six new periodic spell gifts and existing generated-only save
+        run: |
+          node --experimental-strip-types --test tests/periodic-spell-gift-v233.test.ts tests/generated-only-spell-save.test.ts
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t --card-id BG30_MagicItem_841 --card-id BG32_MagicItem_350 --card-id BG37_005 --card-id BG37_314 --card-id BG37_238 --card-id BG34_922_G --card-id BG35_MagicItem_890 --card-id BG35_MagicItem_712 --card-id BG33_825 --card-id BG33_825_G --card-id BG33_811 --card-id BG33_812 --card-id BG33_813 --card-id BG33_814 --card-id BG33_815 --card-id BG35_MagicItem_434 --card-id BG35_MagicItem_815 --card-id BG20_100 --card-id BG35_801 --card-id BG31_815 --card-id BG37_001 --card-id BG25_039 --card-id BG24_500 --card-id BG34_683 --card-id BG34_689 --card-id BG30_MagicItem_406 --card-id BG28_604 --card-id BG25_013 --card-id BG28_300 --card-id BG35_MagicItem_305 --card-id BG28_601 --card-id BG31_149
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real current and historical periodic trinket purchases, named casts, exact cadence and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v233-periodic-spell-gift-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  repeat-trigger-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native four repeat-trigger fees and existing generated-only save
+        run: |
+          node --experimental-strip-types --test tests/repeat-trigger-prices-v234.test.ts tests/generated-only-spell-save.test.ts
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t --card-id BG30_MagicItem_841 --card-id BG32_MagicItem_350 --card-id BG37_005 --card-id BG37_314 --card-id BG37_238 --card-id BG34_922_G --card-id BG35_MagicItem_890 --card-id BG35_MagicItem_712 --card-id BG33_825 --card-id BG33_825_G --card-id BG33_811 --card-id BG33_812 --card-id BG33_813 --card-id BG33_814 --card-id BG33_815 --card-id BG35_MagicItem_434 --card-id BG35_MagicItem_815 --card-id BG20_100 --card-id BG35_801 --card-id BG31_815 --card-id BG37_001 --card-id BG25_039 --card-id BG24_500 --card-id BG34_683 --card-id BG34_689 --card-id BG30_MagicItem_406 --card-id BG28_604 --card-id BG25_013 --card-id BG28_300 --card-id BG35_MagicItem_305 --card-id BG28_601 --card-id BG31_149 --card-id BG30_MagicItem_804 --card-id BG32_MagicItem_367 --card-id BG32_821 --card-id BG20_HERO_103 --card-id BG20_GEM
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real current and historical repeat-trigger purchases, hero activation, end-turn buff and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v234-repeat-trigger-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  purchase-economy-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native five purchase-economy fees and existing generated-only save
+        run: |
+          node --experimental-strip-types --test tests/purchase-economy-prices-v235.test.ts tests/generated-only-spell-save.test.ts
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t --card-id BG30_MagicItem_841 --card-id BG32_MagicItem_350 --card-id BG37_005 --card-id BG37_314 --card-id BG37_238 --card-id BG34_922_G --card-id BG35_MagicItem_890 --card-id BG35_MagicItem_712 --card-id BG33_825 --card-id BG33_825_G --card-id BG33_811 --card-id BG33_812 --card-id BG33_813 --card-id BG33_814 --card-id BG33_815 --card-id BG35_MagicItem_434 --card-id BG35_MagicItem_815 --card-id BG20_100 --card-id BG35_801 --card-id BG31_815 --card-id BG37_001 --card-id BG25_039 --card-id BG24_500 --card-id BG34_683 --card-id BG34_689 --card-id BG30_MagicItem_406 --card-id BG28_604 --card-id BG25_013 --card-id BG28_300 --card-id BG35_MagicItem_305 --card-id BG28_601 --card-id BG31_149 --card-id BG30_MagicItem_804 --card-id BG32_MagicItem_367 --card-id BG32_821 --card-id BG20_HERO_103 --card-id BG20_GEM --card-id BG35_MagicItem_931 --card-id BG32_MagicItem_957 --card-id BG31_826 --card-id BG35_801 --card-id BG24_715 --card-id BG27_002 --card-id BG28_303 --card-id BG37_238 --card-id BG25_032 --card-id BG26_817
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real current and historical purchase-economy choices, actual generated copies and Pirate free/reset whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v235-purchase-economy-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  discovery-resource-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native five discovery-resource fees and existing generated-only save
+        run: |
+          node --experimental-strip-types --test tests/discovery-resource-prices-v236.test.ts tests/generated-only-spell-save.test.ts
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t --card-id BG30_MagicItem_841 --card-id BG32_MagicItem_350 --card-id BG37_005 --card-id BG37_314 --card-id BG37_238 --card-id BG34_922_G --card-id BG35_MagicItem_890 --card-id BG35_MagicItem_712 --card-id BG33_825 --card-id BG33_825_G --card-id BG33_811 --card-id BG33_812 --card-id BG33_813 --card-id BG33_814 --card-id BG33_815 --card-id BG35_MagicItem_434 --card-id BG35_MagicItem_815 --card-id BG20_100 --card-id BG35_801 --card-id BG31_815 --card-id BG37_001 --card-id BG25_039 --card-id BG24_500 --card-id BG34_683 --card-id BG34_689 --card-id BG30_MagicItem_406 --card-id BG28_604 --card-id BG25_013 --card-id BG28_300 --card-id BG35_MagicItem_305 --card-id BG28_601 --card-id BG31_149 --card-id BG30_MagicItem_804 --card-id BG32_MagicItem_367 --card-id BG32_821 --card-id BG20_HERO_103 --card-id BG20_GEM --card-id BG35_MagicItem_931 --card-id BG32_MagicItem_957 --card-id BG31_826 --card-id BG35_801 --card-id BG24_715 --card-id BG27_002 --card-id BG28_303 --card-id BG37_238 --card-id BG25_032 --card-id BG26_817 --card-id BG30_MagicItem_707 --card-id BG35_MagicItem_823 --card-id BG34_Giant_008 --card-id BG34_Giant_068 --card-id BG34_Giant_210 --card-id BGS_Treasures_011 --card-id BGS_Treasures_037 --card-id BGS_Treasures_034
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real current and historical neutral Discover fees, authentic chooser and whole-state reloads
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v236-discovery-resource-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  growth-resource-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native five growth-resource fees, lock and transform plus existing generated-only save
+        run: |
+          node --experimental-strip-types --test tests/growth-resource-prices-v237.test.ts tests/generated-only-spell-save.test.ts
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t --card-id BG30_MagicItem_841 --card-id BG32_MagicItem_350 --card-id BG37_005 --card-id BG37_314 --card-id BG37_238 --card-id BG34_922_G --card-id BG35_MagicItem_890 --card-id BG35_MagicItem_712 --card-id BG33_825 --card-id BG33_825_G --card-id BG33_811 --card-id BG33_812 --card-id BG33_813 --card-id BG33_814 --card-id BG33_815 --card-id BG35_MagicItem_434 --card-id BG35_MagicItem_815 --card-id BG20_100 --card-id BG35_801 --card-id BG31_815 --card-id BG37_001 --card-id BG25_039 --card-id BG24_500 --card-id BG34_683 --card-id BG34_689 --card-id BG30_MagicItem_406 --card-id BG28_604 --card-id BG25_013 --card-id BG28_300 --card-id BG35_MagicItem_305 --card-id BG28_601 --card-id BG31_149 --card-id BG30_MagicItem_804 --card-id BG32_MagicItem_367 --card-id BG32_821 --card-id BG20_HERO_103 --card-id BG20_GEM --card-id BG35_MagicItem_931 --card-id BG32_MagicItem_957 --card-id BG31_826 --card-id BG35_801 --card-id BG24_715 --card-id BG27_002 --card-id BG28_303 --card-id BG37_238 --card-id BG25_032 --card-id BG26_817 --card-id BG30_MagicItem_707 --card-id BG35_MagicItem_823 --card-id BG34_Giant_008 --card-id BG34_Giant_068 --card-id BG34_Giant_210 --card-id BGS_Treasures_011 --card-id BGS_Treasures_037 --card-id BGS_Treasures_034 --card-id BG30_MagicItem_416 --card-id BG35_MagicItem_821 --card-id BG25_022 --card-id BG37_041 --card-id BG34_319 --card-id BG34_320 --card-id BG26_149
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real current and historical growth resource fees, authentic transform and two-turn lock/unlock
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v237-growth-resource-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
+
+  murloc-growth-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7
+          fetch-depth: 38
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact parent and tree, unchanged core and strictly scoped client save membership
+        run: |
+          test "$(git rev-parse HEAD)" = "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7"
+          test "$(git rev-parse HEAD^{tree})" = "f3baffa5d54bd874579211c5263227076ac312fe"
+          test "$(git rev-parse HEAD^)" = "13b5deec9c3bb699931b69b8a589744aabdbb646"
+          git diff --exit-code HEAD^^^ HEAD^^ -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
+          git diff --exit-code HEAD^^ HEAD^ -- app lib public package.json
+          git worktree add --detach /tmp/r274-published HEAD^^^^^^^^^
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Fast exact bytes check before dependency install or heavy gates
+        run: |
+          python - <<'PY'
+          import pathlib,hashlib,json,os
+          expected=json.loads(os.environ['FROZEN_EXPECTED_JSON'])
+          bad=[]
+          for name,want in expected.items():
+              p=pathlib.Path(name)
+              got=hashlib.sha256(p.read_bytes()).hexdigest() if p.is_file() else "MISSING"
+              if got!=want: bad.append((name,want,got))
+          for name,want,got in bad: print(f"BYTE_MISMATCH {name} expected={want} actual={got}")
+          if bad: raise SystemExit(f"{len(bad)} exact byte mismatches")
+          print(f"FAST_EXACT_BYTES_OK {len(expected)} files")
+          PY
+      - run: npm ci --no-audit --no-fund
+      - name: Native five Greater Murloc growth and combat controls plus generated-only save
+        run: |
+          node --experimental-strip-types --test tests/murloc-growth-v238.test.ts tests/generated-only-spell-save.test.ts
+          (cd /tmp/r274-published && node --experimental-strip-types scripts/verify-r274-generated-only-spell-save-scope.mjs)
+      - name: Obtain original supported card artworks and actual Pages build
+        run: npm run assets:sync -- --card-id BG35_MagicItem_753 --card-id BG35_MagicItem_754 --card-id BG32_330 --card-id BG23_002 --card-id BG26_159 --card-id BG20_100 --card-id BG29_300 --card-id BG30_MagicItem_998 --card-id BG30_MagicItem_430 --card-id BG30_MagicItem_706 --card-id BG35_921 --card-id BG35_921_G --card-id BG31_035 --card-id BG31_035_G --card-id BG35_MagicItem_924 --card-id BG30_MagicItem_547 --card-id BG32_MagicItem_276 --card-id BG30_MagicItem_902 --card-id BG35_MagicItem_711 --card-id BG32_MagicItem_831 --card-id BG32_MagicItem_858 --card-id BGS_115 --card-id BGS_119 --card-id BG34_690 --card-id BG35_143 --card-id BG32_MagicItem_821 --card-id BG32_MagicItem_822 --card-id BG31_330 --card-id BG28_503 --card-id BG30_MagicItem_422 --card-id BG30_MagicItem_422t --card-id BG34_920 --card-id BG30_MagicItem_988 --card-id BG30_MagicItem_988t --card-id BG35_432 --card-id BG20_GEM --card-id BG35_881 --card-id BG37_022 --card-id BG30_804 --card-id BG30_MagicItem_416t --card-id BG30_MagicItem_303 --card-id BG30_MagicItem_545 --card-id BG26_146 --card-id BG26_147 --card-id BG_TTN_401 --card-id BG30_MagicItem_886 --card-id BG32_MagicItem_363 --card-id BG27_005 --card-id BG28_300 --card-id BG25_008 --card-id BG30_MagicItem_801 --card-id BG30_MagicItem_993 --card-id BG33_101 --card-id BG_CFM_315 --card-id BG34_322 --card-id BG31_999 --card-id BG32_MagicItem_860 --card-id BG32_MagicItem_860t --card-id BG19_010 --card-id BG19_010t --card-id BG30_MagicItem_841 --card-id BG32_MagicItem_350 --card-id BG37_005 --card-id BG37_314 --card-id BG37_238 --card-id BG34_922_G --card-id BG35_MagicItem_890 --card-id BG35_MagicItem_712 --card-id BG33_825 --card-id BG33_825_G --card-id BG33_811 --card-id BG33_812 --card-id BG33_813 --card-id BG33_814 --card-id BG33_815 --card-id BG35_MagicItem_434 --card-id BG35_MagicItem_815 --card-id BG20_100 --card-id BG35_801 --card-id BG31_815 --card-id BG37_001 --card-id BG25_039 --card-id BG24_500 --card-id BG34_683 --card-id BG34_689 --card-id BG30_MagicItem_406 --card-id BG28_604 --card-id BG25_013 --card-id BG28_300 --card-id BG35_MagicItem_305 --card-id BG28_601 --card-id BG31_149 --card-id BG30_MagicItem_804 --card-id BG32_MagicItem_367 --card-id BG32_821 --card-id BG20_HERO_103 --card-id BG20_GEM --card-id BG35_MagicItem_931 --card-id BG32_MagicItem_957 --card-id BG31_826 --card-id BG35_801 --card-id BG24_715 --card-id BG27_002 --card-id BG28_303 --card-id BG37_238 --card-id BG25_032 --card-id BG26_817 --card-id BG30_MagicItem_707 --card-id BG35_MagicItem_823 --card-id BG34_Giant_008 --card-id BG34_Giant_068 --card-id BG34_Giant_210 --card-id BGS_Treasures_011 --card-id BGS_Treasures_037 --card-id BGS_Treasures_034 --card-id BG30_MagicItem_416 --card-id BG35_MagicItem_821 --card-id BG25_022 --card-id BG37_041 --card-id BG34_319 --card-id BG34_320 --card-id BG26_149
+      - run: npm run build:pages
+      - name: Install pinned real-browser dependencies
+        run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
+      - name: Check normal system fonts for real Chinese screenshot evidence
+        run: |
+          if ! fc-list :lang=zh family | grep -i 'Noto Sans CJK' >/dev/null; then
+            if sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk; then
+              fc-cache -f
+            else
+              echo "CJK font installation unavailable; DOM assertions still apply, visual Chinese glyphs not certified."
+            fi
+          fi
+          fc-list :lang=zh family | sort -u
+          fc-match :lang=zh
+      - name: Twelve real old/new Greater Murloc growth fees, authentic Battlecry progress and combat-local attacks
+        env:
+          HSTONE_BROWSER_TEST_MODULE_ROOT: /tmp/hstone-r261-browser
+          FONTCONFIG_PATH: /etc/fonts
+          FONTCONFIG_FILE: /etc/fonts/fonts.conf
+        run: node --experimental-strip-types scripts/verify-v238-murloc-growth-browser.mjs
+      - name: Exact candidate tree remains unchanged
+        run: git diff --exit-code
