@@ -1,0 +1,64 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 732,
+    "saveChecks": 732,
+    "parityChecks": 732,
+    "murlocLobbies": 10,
+    "undeadLobbies": 11,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_804",
+        "offers": 4,
+        "affordable": 4,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      },
+      {
+        "cardId": "BG32_MagicItem_367",
+        "offers": 7,
+        "affordable": 7,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 144,
+    "saveChecks": 144,
+    "parityChecks": 144,
+    "murlocLobbies": 0,
+    "undeadLobbies": 4,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_804",
+        "offers": 4,
+        "affordable": 4,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      },
+      {
+        "cardId": "BG32_MagicItem_367",
+        "offers": 5,
+        "affordable": 5,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "3fe01004995a206f7021384518fac715b01ea02629051232aab64df1094916bd",
+  "formalAiPromotion": false
+}
