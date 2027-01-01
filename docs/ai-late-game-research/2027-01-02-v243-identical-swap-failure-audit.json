@@ -1,0 +1,4940 @@
+{
+  "runId": 53199788824,
+  "commit": "3c8784c44036228eeb7d9a247306d2450dfaf956",
+  "conclusion": "failure",
+  "status": "unusable-observer-reference-contamination-no-strict-conclusion",
+  "manifestSha256": "60b22e71bd92b17607e070e52a006dd2739418ef56224c2e875c316eb508c2a0",
+  "rawSha256": "0f22bb1b10e71b536e31b71adc8463c9b1bb222c7a6e86897601a69cda59122b",
+  "gzipSha256": "c4c2f48971a265354c1f8bb3f8c827991b1c8d70d28779c2b0f58c38b59d1d9f",
+  "games": 96,
+  "phasePairSaveCount": 3542,
+  "actualGate": "failed all 4 original summary assertions; observed fields not valid as decision snapshots",
+  "shards": [
+    {
+      "shard": 0,
+      "jobId": 164744042970,
+      "hostedConclusion": "failure",
+      "rawSha256": "9c3393c9646dcf27bfec789df75c5ad183c3cc825595c485030ece96622327f1",
+      "gzipSha256": "9d7908eb0396b7bd581714ce7c81ec5fc3b8ad87f8a9e3b3d6daa86f025e0054",
+      "failureReceiptSha256": "6050bb4a222dbca7c8f09817761008e1cf3225f79aca3ab03b3fba5f62eb9c4a",
+      "counts": {
+        "games": 24,
+        "phases": 894,
+        "windows": 1008,
+        "serializedPairs": 175
+      },
+      "statDifferenceMismatchCount": 49,
+      "mismatches": [
+        {
+          "index": 12,
+          "seed": 104470013,
+          "seat": "player-6",
+          "round": 14,
+          "oldId": "minion-833",
+          "heldId": "minion-1377",
+          "recordedAtProbe": [
+            -32,
+            -32
+          ],
+          "serializedRecompute": [
+            -36,
+            -36
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 13,
+          "oldId": "minion-60",
+          "heldId": "minion-1381",
+          "recordedAtProbe": [
+            -149,
+            -109
+          ],
+          "serializedRecompute": [
+            -151,
+            -109
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 15,
+          "oldId": "minion-1234",
+          "heldId": "minion-1666",
+          "recordedAtProbe": [
+            -100,
+            -90
+          ],
+          "serializedRecompute": [
+            -102,
+            -90
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 15,
+          "oldId": "minion-60",
+          "heldId": "minion-1381",
+          "recordedAtProbe": [
+            -211,
+            -168
+          ],
+          "serializedRecompute": [
+            -213,
+            -168
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 16,
+          "oldId": "minion-1234",
+          "heldId": "minion-1666",
+          "recordedAtProbe": [
+            -138,
+            -122
+          ],
+          "serializedRecompute": [
+            -140,
+            -122
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 16,
+          "oldId": "minion-60",
+          "heldId": "minion-1381",
+          "recordedAtProbe": [
+            -253,
+            -206
+          ],
+          "serializedRecompute": [
+            -255,
+            -206
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-1",
+          "round": 16,
+          "oldId": "minion-423",
+          "heldId": "minion-1427",
+          "recordedAtProbe": [
+            -189,
+            -214
+          ],
+          "serializedRecompute": [
+            -191,
+            -214
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 17,
+          "oldId": "minion-1234",
+          "heldId": "minion-1666",
+          "recordedAtProbe": [
+            -140,
+            -122
+          ],
+          "serializedRecompute": [
+            -142,
+            -122
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 17,
+          "oldId": "minion-60",
+          "heldId": "minion-1381",
+          "recordedAtProbe": [
+            -255,
+            -206
+          ],
+          "serializedRecompute": [
+            -257,
+            -206
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 18,
+          "oldId": "minion-1234",
+          "heldId": "minion-1666",
+          "recordedAtProbe": [
+            -142,
+            -122
+          ],
+          "serializedRecompute": [
+            -144,
+            -122
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 18,
+          "oldId": "minion-60",
+          "heldId": "minion-1381",
+          "recordedAtProbe": [
+            -257,
+            -206
+          ],
+          "serializedRecompute": [
+            -259,
+            -206
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 19,
+          "oldId": "minion-1234",
+          "heldId": "minion-1666",
+          "recordedAtProbe": [
+            -144,
+            -122
+          ],
+          "serializedRecompute": [
+            -146,
+            -122
+          ]
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "seat": "player-6",
+          "round": 19,
+          "oldId": "minion-60",
+          "heldId": "minion-1381",
+          "recordedAtProbe": [
+            -259,
+            -206
+          ],
+          "serializedRecompute": [
+            -261,
+            -206
+          ]
+        },
+        {
+          "index": 20,
+          "seed": 104470021,
+          "seat": "player-5",
+          "round": 9,
+          "oldId": "minion-448",
+          "heldId": "minion-715",
+          "recordedAtProbe": [
+            -17,
+            -17
+          ],
+          "serializedRecompute": [
+            -21,
+            -21
+          ]
+        },
+        {
+          "index": 20,
+          "seed": 104470021,
+          "seat": "player-5",
+          "round": 10,
+          "oldId": "minion-448",
+          "heldId": "minion-715",
+          "recordedAtProbe": [
+            -21,
+            -21
+          ],
+          "serializedRecompute": [
+            -25,
+            -25
+          ]
+        },
+        {
+          "index": 20,
+          "seed": 104470021,
+          "seat": "player-5",
+          "round": 11,
+          "oldId": "minion-448",
+          "heldId": "minion-715",
+          "recordedAtProbe": [
+            -25,
+            -25
+          ],
+          "serializedRecompute": [
+            -29,
+            -29
+          ]
+        },
+        {
+          "index": 20,
+          "seed": 104470021,
+          "seat": "player-5",
+          "round": 12,
+          "oldId": "minion-448",
+          "heldId": "minion-715",
+          "recordedAtProbe": [
+            -29,
+            -29
+          ],
+          "serializedRecompute": [
+            -33,
+            -33
+          ]
+        },
+        {
+          "index": 20,
+          "seed": 104470021,
+          "seat": "player-3",
+          "round": 21,
+          "oldId": "minion-590",
+          "heldId": "minion-1376",
+          "recordedAtProbe": [
+            -153,
+            -157
+          ],
+          "serializedRecompute": [
+            -206,
+            -209
+          ]
+        },
+        {
+          "index": 20,
+          "seed": 104470021,
+          "seat": "player-3",
+          "round": 22,
+          "oldId": "minion-590",
+          "heldId": "minion-1376",
+          "recordedAtProbe": [
+            -208,
+            -216
+          ],
+          "serializedRecompute": [
+            -241,
+            -250
+          ]
+        },
+        {
+          "index": 24,
+          "seed": 104470025,
+          "seat": "player-3",
+          "round": 9,
+          "oldId": "minion-683",
+          "heldId": "minion-425",
+          "recordedAtProbe": [
+            -6,
+            -6
+          ],
+          "serializedRecompute": [
+            -14,
+            -16
+          ]
+        },
+        {
+          "index": 24,
+          "seed": 104470025,
+          "seat": "player-3",
+          "round": 10,
+          "oldId": "minion-683",
+          "heldId": "minion-425",
+          "recordedAtProbe": [
+            -14,
+            -16
+          ],
+          "serializedRecompute": [
+            -22,
+            -26
+          ]
+        },
+        {
+          "index": 24,
+          "seed": 104470025,
+          "seat": "player-5",
+          "round": 12,
+          "oldId": "minion-490",
+          "heldId": "minion-1052",
+          "recordedAtProbe": [
+            -130,
+            -139
+          ],
+          "serializedRecompute": [
+            -133,
+            -144
+          ]
+        },
+        {
+          "index": 24,
+          "seed": 104470025,
+          "seat": "player-5",
+          "round": 13,
+          "oldId": "minion-490",
+          "heldId": "minion-1052",
+          "recordedAtProbe": [
+            -133,
+            -144
+          ],
+          "serializedRecompute": [
+            -136,
+            -149
+          ]
+        },
+        {
+          "index": 24,
+          "seed": 104470025,
+          "seat": "player-3",
+          "round": 13,
+          "oldId": "minion-683",
+          "heldId": "minion-425",
+          "recordedAtProbe": [
+            -70,
+            -77
+          ],
+          "serializedRecompute": [
+            -78,
+            -87
+          ]
+        },
+        {
+          "index": 24,
+          "seed": 104470025,
+          "seat": "player-5",
+          "round": 14,
+          "oldId": "minion-490",
+          "heldId": "minion-1052",
+          "recordedAtProbe": [
+            -136,
+            -149
+          ],
+          "serializedRecompute": [
+            -139,
+            -154
+          ]
+        },
+        {
+          "index": 24,
+          "seed": 104470025,
+          "seat": "player-3",
+          "round": 14,
+          "oldId": "minion-683",
+          "heldId": "minion-425",
+          "recordedAtProbe": [
+            -102,
+            -111
+          ],
+          "serializedRecompute": [
+            -106,
+            -116
+          ]
+        },
+        {
+          "index": 24,
+          "seed": 104470025,
+          "seat": "player-5",
+          "round": 15,
+          "oldId": "minion-490",
+          "heldId": "minion-1052",
+          "recordedAtProbe": [
+            -139,
+            -154
+          ],
+          "serializedRecompute": [
+            -142,
+            -159
+          ]
+        },
+        {
+          "index": 24,
+          "seed": 104470025,
+          "seat": "player-5",
+          "round": 16,
+          "oldId": "minion-490",
+          "heldId": "minion-1052",
+          "recordedAtProbe": [
+            -142,
+            -159
+          ],
+          "serializedRecompute": [
+            -145,
+            -164
+          ]
+        },
+        {
+          "index": 28,
+          "seed": 104470029,
+          "seat": "player-7",
+          "round": 11,
+          "oldId": "minion-759",
+          "heldId": "minion-762",
+          "recordedAtProbe": [
+            0,
+            0
+          ],
+          "serializedRecompute": [
+            -5,
+            -3
+          ]
+        },
+        {
+          "index": 28,
+          "seed": 104470029,
+          "seat": "player-7",
+          "round": 12,
+          "oldId": "minion-759",
+          "heldId": "minion-762",
+          "recordedAtProbe": [
+            -5,
+            -3
+          ],
+          "serializedRecompute": [
+            -8,
+            -6
+          ]
+        },
+        {
+          "index": 40,
+          "seed": 104470041,
+          "seat": "player-4",
+          "round": 11,
+          "oldId": "minion-499",
+          "heldId": "minion-1187",
+          "recordedAtProbe": [
+            -52,
+            -46
+          ],
+          "serializedRecompute": [
+            -58,
+            -46
+          ]
+        },
+        {
+          "index": 40,
+          "seed": 104470041,
+          "seat": "player-4",
+          "round": 15,
+          "oldId": "minion-50",
+          "heldId": "minion-1703",
+          "recordedAtProbe": [
+            -274,
+            -281
+          ],
+          "serializedRecompute": [
+            -282,
+            -281
+          ]
+        },
+        {
+          "index": 40,
+          "seed": 104470041,
+          "seat": "player-4",
+          "round": 16,
+          "oldId": "minion-50",
+          "heldId": "minion-1703",
+          "recordedAtProbe": [
+            -282,
+            -281
+          ],
+          "serializedRecompute": [
+            -290,
+            -281
+          ]
+        },
+        {
+          "index": 40,
+          "seed": 104470041,
+          "seat": "player-4",
+          "round": 17,
+          "oldId": "minion-50",
+          "heldId": "minion-1703",
+          "recordedAtProbe": [
+            -290,
+            -281
+          ],
+          "serializedRecompute": [
+            -296,
+            -281
+          ]
+        },
+        {
+          "index": 40,
+          "seed": 104470041,
+          "seat": "player-4",
+          "round": 18,
+          "oldId": "minion-50",
+          "heldId": "minion-1703",
+          "recordedAtProbe": [
+            -298,
+            -281
+          ],
+          "serializedRecompute": [
+            -304,
+            -281
+          ]
+        },
+        {
+          "index": 40,
+          "seed": 104470041,
+          "seat": "player-4",
+          "round": 19,
+          "oldId": "minion-50",
+          "heldId": "minion-1703",
+          "recordedAtProbe": [
+            -306,
+            -281
+          ],
+          "serializedRecompute": [
+            -314,
+            -281
+          ]
+        },
+        {
+          "index": 48,
+          "seed": 104470049,
+          "seat": "player-2",
+          "round": 16,
+          "oldId": "minion-89",
+          "heldId": "minion-1578",
+          "recordedAtProbe": [
+            -32,
+            -8
+          ],
+          "serializedRecompute": [
+            -34,
+            -8
+          ]
+        },
+        {
+          "index": 48,
+          "seed": 104470049,
+          "seat": "player-2",
+          "round": 16,
+          "oldId": "minion-1513",
+          "heldId": "minion-1510",
+          "recordedAtProbe": [
+            -8,
+            -12
+          ],
+          "serializedRecompute": [
+            -25,
+            -27
+          ]
+        },
+        {
+          "index": 48,
+          "seed": 104470049,
+          "seat": "player-2",
+          "round": 17,
+          "oldId": "minion-89",
+          "heldId": "minion-1578",
+          "recordedAtProbe": [
+            -42,
+            -18
+          ],
+          "serializedRecompute": [
+            -44,
+            -18
+          ]
+        },
+        {
+          "index": 48,
+          "seed": 104470049,
+          "seat": "player-2",
+          "round": 17,
+          "oldId": "minion-1513",
+          "heldId": "minion-1510",
+          "recordedAtProbe": [
+            -25,
+            -27
+          ],
+          "serializedRecompute": [
+            -39,
+            -39
+          ]
+        },
+        {
+          "index": 48,
+          "seed": 104470049,
+          "seat": "player-2",
+          "round": 18,
+          "oldId": "minion-89",
+          "heldId": "minion-1578",
+          "recordedAtProbe": [
+            -44,
+            -18
+          ],
+          "serializedRecompute": [
+            -46,
+            -18
+          ]
+        },
+        {
+          "index": 48,
+          "seed": 104470049,
+          "seat": "player-2",
+          "round": 18,
+          "oldId": "minion-1513",
+          "heldId": "minion-1510",
+          "recordedAtProbe": [
+            -39,
+            -39
+          ],
+          "serializedRecompute": [
+            -56,
+            -54
+          ]
+        },
+        {
+          "index": 56,
+          "seed": 104470057,
+          "seat": "player-4",
+          "round": 13,
+          "oldId": "minion-1200",
+          "heldId": "minion-939",
+          "recordedAtProbe": [
+            -39,
+            -41
+          ],
+          "serializedRecompute": [
+            -66,
+            -68
+          ]
+        },
+        {
+          "index": 56,
+          "seed": 104470057,
+          "seat": "player-1",
+          "round": 14,
+          "oldId": "minion-563",
+          "heldId": "minion-1485",
+          "recordedAtProbe": [
+            -63,
+            -75
+          ],
+          "serializedRecompute": [
+            -63,
+            -76
+          ]
+        },
+        {
+          "index": 68,
+          "seed": 104470069,
+          "seat": "player-2",
+          "round": 15,
+          "oldId": "minion-1240",
+          "heldId": "minion-1244",
+          "recordedAtProbe": [
+            -10,
+            -10
+          ],
+          "serializedRecompute": [
+            -122,
+            -94
+          ]
+        },
+        {
+          "index": 88,
+          "seed": 104470089,
+          "seat": "player-5",
+          "round": 17,
+          "oldId": "minion-454",
+          "heldId": "minion-1675",
+          "recordedAtProbe": [
+            -37,
+            -43
+          ],
+          "serializedRecompute": [
+            -41,
+            -48
+          ]
+        },
+        {
+          "index": 92,
+          "seed": 104470093,
+          "seat": "player-6",
+          "round": 15,
+          "oldId": "minion-603",
+          "heldId": "minion-1425",
+          "recordedAtProbe": [
+            -474,
+            -462
+          ],
+          "serializedRecompute": [
+            -478,
+            -462
+          ]
+        },
+        {
+          "index": 92,
+          "seed": 104470093,
+          "seat": "player-6",
+          "round": 16,
+          "oldId": "minion-603",
+          "heldId": "minion-1425",
+          "recordedAtProbe": [
+            -573,
+            -557
+          ],
+          "serializedRecompute": [
+            -575,
+            -557
+          ]
+        },
+        {
+          "index": 92,
+          "seed": 104470093,
+          "seat": "player-6",
+          "round": 17,
+          "oldId": "minion-603",
+          "heldId": "minion-1425",
+          "recordedAtProbe": [
+            -754,
+            -787
+          ],
+          "serializedRecompute": [
+            -758,
+            -787
+          ]
+        }
+      ],
+      "rawLineReceipts": [
+        {
+          "index": 0,
+          "seed": 104470001,
+          "sha256": "c69ab9bb89aff94cd10d73b0606592e16ebca7c4a36b07a0fbef2377956ba49c",
+          "base64Length": 4004,
+          "chunks": 1
+        },
+        {
+          "index": 4,
+          "seed": 104470005,
+          "sha256": "f5125c1fe359df5eb1463f11349815c320d1774b5fa14a86cba46b9d635bf0fd",
+          "base64Length": 2788,
+          "chunks": 1
+        },
+        {
+          "index": 8,
+          "seed": 104470009,
+          "sha256": "d87b79054ed026c1f1af546e7efc4ec36a61ca79ec59f84d346d2ae472adb01b",
+          "base64Length": 3672,
+          "chunks": 1
+        },
+        {
+          "index": 12,
+          "seed": 104470013,
+          "sha256": "7ba38f670885ba6a6bdb3aa869b7434173eec30aa7534f0b1939f5d05f2b7077",
+          "base64Length": 4392,
+          "chunks": 1
+        },
+        {
+          "index": 16,
+          "seed": 104470017,
+          "sha256": "ea66253e72cdc6ff9970879beba685777887ee5d710a5b837f40f2dd5e5b433a",
+          "base64Length": 5468,
+          "chunks": 1
+        },
+        {
+          "index": 20,
+          "seed": 104470021,
+          "sha256": "cae04a5ec326869d7bff30fff0a1d56a8a430bb3a6478db1e459bcf4f5f2a860",
+          "base64Length": 6520,
+          "chunks": 1
+        },
+        {
+          "index": 24,
+          "seed": 104470025,
+          "sha256": "d71c67b4560e2a43a55cf0b6d10b19bbcb0f0fe7d02a595ff7d0fa3d9952e95c",
+          "base64Length": 7280,
+          "chunks": 1
+        },
+        {
+          "index": 28,
+          "seed": 104470029,
+          "sha256": "253043a5e1140cd66e909a0cf036dcf28f14083ca59031b937ac24b0fc13ab4b",
+          "base64Length": 4152,
+          "chunks": 1
+        },
+        {
+          "index": 32,
+          "seed": 104470033,
+          "sha256": "91abcaecfa87dae9e659d576ec3e1a545124344cda1cbc69ac7c6f061575ec9e",
+          "base64Length": 3580,
+          "chunks": 1
+        },
+        {
+          "index": 36,
+          "seed": 104470037,
+          "sha256": "d012b826b2fc405eb38e67048abd5d2512695cc497dc55ab25e2bb85a5e3ae7a",
+          "base64Length": 5344,
+          "chunks": 1
+        },
+        {
+          "index": 40,
+          "seed": 104470041,
+          "sha256": "f039b5bd28f34dcbc9a01bb0997c4b9066ccd34a2121c25e69087e3769b5f11c",
+          "base64Length": 5012,
+          "chunks": 1
+        },
+        {
+          "index": 44,
+          "seed": 104470045,
+          "sha256": "fc1b808e21f6635698da61c0b5e7cfb8338abdaef1497548932139511982f7f4",
+          "base64Length": 4256,
+          "chunks": 1
+        },
+        {
+          "index": 48,
+          "seed": 104470049,
+          "sha256": "6fdf94cc822b82e0198ba299f27ae085dc8320d780783bd5a05552d8976b2562",
+          "base64Length": 5236,
+          "chunks": 1
+        },
+        {
+          "index": 52,
+          "seed": 104470053,
+          "sha256": "6e0aa080e2162d179d973f12c4164ed92db60969e6c3b568299e82390dee4548",
+          "base64Length": 6140,
+          "chunks": 1
+        },
+        {
+          "index": 56,
+          "seed": 104470057,
+          "sha256": "3b773039ac1257a65d73964dbe25e70b682536eede76b8850eb64fc78f2e28ec",
+          "base64Length": 5776,
+          "chunks": 1
+        },
+        {
+          "index": 60,
+          "seed": 104470061,
+          "sha256": "51e1ed3e0cab990c4316983defbbfd424f47476bef2c39872c7027b678855020",
+          "base64Length": 2992,
+          "chunks": 1
+        },
+        {
+          "index": 64,
+          "seed": 104470065,
+          "sha256": "cb4b7c2cecaddc9b3d0023651dd52c9bcfa8d5038b22a93cc4e49e8d0a70ba78",
+          "base64Length": 2656,
+          "chunks": 1
+        },
+        {
+          "index": 68,
+          "seed": 104470069,
+          "sha256": "16d22305870fc207eaf95afc520b8888cc62b2f765b1c8924e67b8cb14e52634",
+          "base64Length": 4100,
+          "chunks": 1
+        },
+        {
+          "index": 72,
+          "seed": 104470073,
+          "sha256": "86a35d0c558735f8cdf618808148f67369b7cd85354c56dcbda13c448364819d",
+          "base64Length": 3480,
+          "chunks": 1
+        },
+        {
+          "index": 76,
+          "seed": 104470077,
+          "sha256": "ec1ac825a7340b8bb5119943b4a3e81c380833d760e228ea69effeef3bb30623",
+          "base64Length": 3884,
+          "chunks": 1
+        },
+        {
+          "index": 80,
+          "seed": 104470081,
+          "sha256": "daafb092712d192695a33f5936b6793903d69a12b03f647e5a1de4c2b6ac0904",
+          "base64Length": 4496,
+          "chunks": 1
+        },
+        {
+          "index": 84,
+          "seed": 104470085,
+          "sha256": "1b60f153c71776a8c8e2b8577b002cd5590d971acd7ce9025eeb853a5824aca8",
+          "base64Length": 4212,
+          "chunks": 1
+        },
+        {
+          "index": 88,
+          "seed": 104470089,
+          "sha256": "4a657a78e2eb244680329cda971478b6ccd1613895c1815e2ba2f9fdc682398c",
+          "base64Length": 3324,
+          "chunks": 1
+        },
+        {
+          "index": 92,
+          "seed": 104470093,
+          "sha256": "11778136c9dc68075a46a34c9946e1b747d948b8cd5b7bb8b9919972c0507fbd",
+          "base64Length": 4696,
+          "chunks": 1
+        }
+      ]
+    },
+    {
+      "shard": 1,
+      "jobId": 164744043255,
+      "hostedConclusion": "failure",
+      "rawSha256": "9329d89e72eac88c791c1a5713096dc9746a363f80b1db52ade64b367ecdd4d2",
+      "gzipSha256": "bd42a4bee46964539c05350d463eeb9f93edc9e688e9d9cf4aba8ab4b1e46a2f",
+      "failureReceiptSha256": "cbeae0528ee120277e494c82d0300f001b54ef7cd03242da89c106173764e551",
+      "counts": {
+        "games": 24,
+        "phases": 888,
+        "windows": 1060,
+        "serializedPairs": 196
+      },
+      "statDifferenceMismatchCount": 83,
+      "mismatches": [
+        {
+          "index": 5,
+          "seed": 104470006,
+          "seat": "player-4",
+          "round": 14,
+          "oldId": "minion-724",
+          "heldId": "minion-412",
+          "recordedAtProbe": [
+            -30,
+            -18
+          ],
+          "serializedRecompute": [
+            -34,
+            -20
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 9,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            0,
+            0
+          ],
+          "serializedRecompute": [
+            -4,
+            -4
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 10,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            -4,
+            -4
+          ],
+          "serializedRecompute": [
+            -8,
+            -8
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 11,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            -14,
+            -12
+          ],
+          "serializedRecompute": [
+            -18,
+            -16
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 12,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            -18,
+            -16
+          ],
+          "serializedRecompute": [
+            -22,
+            -20
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 13,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            -32,
+            -34
+          ],
+          "serializedRecompute": [
+            -36,
+            -38
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 14,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            -42,
+            -42
+          ],
+          "serializedRecompute": [
+            -46,
+            -46
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 15,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            -57,
+            -53
+          ],
+          "serializedRecompute": [
+            -61,
+            -57
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 16,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            -73,
+            -65
+          ],
+          "serializedRecompute": [
+            -77,
+            -69
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 17,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            -77,
+            -69
+          ],
+          "serializedRecompute": [
+            -81,
+            -73
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 18,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            -81,
+            -73
+          ],
+          "serializedRecompute": [
+            -85,
+            -77
+          ]
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "seat": "player-1",
+          "round": 19,
+          "oldId": "minion-656",
+          "heldId": "minion-657",
+          "recordedAtProbe": [
+            -85,
+            -77
+          ],
+          "serializedRecompute": [
+            -89,
+            -81
+          ]
+        },
+        {
+          "index": 17,
+          "seed": 104470018,
+          "seat": "player-6",
+          "round": 13,
+          "oldId": "minion-57",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -75,
+            -66
+          ],
+          "serializedRecompute": [
+            -77,
+            -68
+          ]
+        },
+        {
+          "index": 17,
+          "seed": 104470018,
+          "seat": "player-6",
+          "round": 14,
+          "oldId": "minion-57",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -82,
+            -73
+          ],
+          "serializedRecompute": [
+            -84,
+            -75
+          ]
+        },
+        {
+          "index": 17,
+          "seed": 104470018,
+          "seat": "player-6",
+          "round": 15,
+          "oldId": "minion-57",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -91,
+            -80
+          ],
+          "serializedRecompute": [
+            -93,
+            -82
+          ]
+        },
+        {
+          "index": 17,
+          "seed": 104470018,
+          "seat": "player-6",
+          "round": 16,
+          "oldId": "minion-57",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -93,
+            -82
+          ],
+          "serializedRecompute": [
+            -95,
+            -84
+          ]
+        },
+        {
+          "index": 21,
+          "seed": 104470022,
+          "seat": "player-2",
+          "round": 14,
+          "oldId": "minion-1155",
+          "heldId": "minion-1186",
+          "recordedAtProbe": [
+            -202,
+            -153
+          ],
+          "serializedRecompute": [
+            -214,
+            -161
+          ]
+        },
+        {
+          "index": 21,
+          "seed": 104470022,
+          "seat": "player-2",
+          "round": 15,
+          "oldId": "minion-1155",
+          "heldId": "minion-1186",
+          "recordedAtProbe": [
+            -214,
+            -161
+          ],
+          "serializedRecompute": [
+            -226,
+            -169
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-6",
+          "round": 10,
+          "oldId": "minion-454",
+          "heldId": "minion-695",
+          "recordedAtProbe": [
+            -16,
+            -12
+          ],
+          "serializedRecompute": [
+            -47,
+            -44
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-3",
+          "round": 11,
+          "oldId": "minion-164",
+          "heldId": "minion-498",
+          "recordedAtProbe": [
+            -19,
+            -21
+          ],
+          "serializedRecompute": [
+            -59,
+            -51
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-6",
+          "round": 11,
+          "oldId": "minion-454",
+          "heldId": "minion-695",
+          "recordedAtProbe": [
+            -47,
+            -44
+          ],
+          "serializedRecompute": [
+            -163,
+            -142
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-6",
+          "round": 12,
+          "oldId": "minion-454",
+          "heldId": "minion-695",
+          "recordedAtProbe": [
+            -163,
+            -142
+          ],
+          "serializedRecompute": [
+            -217,
+            -198
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-3",
+          "round": 12,
+          "oldId": "minion-164",
+          "heldId": "minion-498",
+          "recordedAtProbe": [
+            -59,
+            -51
+          ],
+          "serializedRecompute": [
+            -91,
+            -75
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-3",
+          "round": 13,
+          "oldId": "minion-164",
+          "heldId": "minion-498",
+          "recordedAtProbe": [
+            -91,
+            -75
+          ],
+          "serializedRecompute": [
+            -131,
+            -105
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-6",
+          "round": 13,
+          "oldId": "minion-454",
+          "heldId": "minion-695",
+          "recordedAtProbe": [
+            -217,
+            -198
+          ],
+          "serializedRecompute": [
+            -267,
+            -250
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-4",
+          "round": 13,
+          "oldId": "minion-705",
+          "heldId": "minion-1091",
+          "recordedAtProbe": [
+            -96,
+            -89
+          ],
+          "serializedRecompute": [
+            -99,
+            -92
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-6",
+          "round": 14,
+          "oldId": "minion-454",
+          "heldId": "minion-695",
+          "recordedAtProbe": [
+            -267,
+            -250
+          ],
+          "serializedRecompute": [
+            -343,
+            -324
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-3",
+          "round": 14,
+          "oldId": "minion-164",
+          "heldId": "minion-498",
+          "recordedAtProbe": [
+            -131,
+            -105
+          ],
+          "serializedRecompute": [
+            -163,
+            -129
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-7",
+          "round": 15,
+          "oldId": "minion-366",
+          "heldId": "minion-1228",
+          "recordedAtProbe": [
+            -118,
+            -94
+          ],
+          "serializedRecompute": [
+            -145,
+            -115
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-7",
+          "round": 15,
+          "oldId": "minion-1232",
+          "heldId": "minion-1168",
+          "recordedAtProbe": [
+            -107,
+            -94
+          ],
+          "serializedRecompute": [
+            -131,
+            -112
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-3",
+          "round": 15,
+          "oldId": "minion-164",
+          "heldId": "minion-498",
+          "recordedAtProbe": [
+            -163,
+            -129
+          ],
+          "serializedRecompute": [
+            -195,
+            -153
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-6",
+          "round": 15,
+          "oldId": "minion-454",
+          "heldId": "minion-695",
+          "recordedAtProbe": [
+            -343,
+            -324
+          ],
+          "serializedRecompute": [
+            -401,
+            -378
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-3",
+          "round": 16,
+          "oldId": "minion-164",
+          "heldId": "minion-498",
+          "recordedAtProbe": [
+            -195,
+            -153
+          ],
+          "serializedRecompute": [
+            -227,
+            -177
+          ]
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "seat": "player-6",
+          "round": 16,
+          "oldId": "minion-454",
+          "heldId": "minion-695",
+          "recordedAtProbe": [
+            -401,
+            -378
+          ],
+          "serializedRecompute": [
+            -515,
+            -472
+          ]
+        },
+        {
+          "index": 33,
+          "seed": 104470034,
+          "seat": "player-5",
+          "round": 18,
+          "oldId": "minion-1617",
+          "heldId": "minion-1216",
+          "recordedAtProbe": [
+            -114,
+            -114
+          ],
+          "serializedRecompute": [
+            -126,
+            -123
+          ]
+        },
+        {
+          "index": 33,
+          "seed": 104470034,
+          "seat": "player-5",
+          "round": 20,
+          "oldId": "minion-456",
+          "heldId": "minion-1738",
+          "recordedAtProbe": [
+            -516,
+            -468
+          ],
+          "serializedRecompute": [
+            -571,
+            -518
+          ]
+        },
+        {
+          "index": 33,
+          "seed": 104470034,
+          "seat": "player-5",
+          "round": 21,
+          "oldId": "minion-456",
+          "heldId": "minion-1738",
+          "recordedAtProbe": [
+            -699,
+            -632
+          ],
+          "serializedRecompute": [
+            -755,
+            -684
+          ]
+        },
+        {
+          "index": 33,
+          "seed": 104470034,
+          "seat": "player-5",
+          "round": 22,
+          "oldId": "minion-456",
+          "heldId": "minion-1738",
+          "recordedAtProbe": [
+            -808,
+            -735
+          ],
+          "serializedRecompute": [
+            -848,
+            -771
+          ]
+        },
+        {
+          "index": 41,
+          "seed": 104470042,
+          "seat": "player-5",
+          "round": 10,
+          "oldId": "minion-679",
+          "heldId": "minion-776",
+          "recordedAtProbe": [
+            -14,
+            -8
+          ],
+          "serializedRecompute": [
+            -10,
+            -6
+          ]
+        },
+        {
+          "index": 41,
+          "seed": 104470042,
+          "seat": "player-4",
+          "round": 11,
+          "oldId": "minion-436",
+          "heldId": "minion-980",
+          "recordedAtProbe": [
+            -11,
+            -16
+          ],
+          "serializedRecompute": [
+            57,
+            76
+          ]
+        },
+        {
+          "index": 41,
+          "seed": 104470042,
+          "seat": "player-5",
+          "round": 12,
+          "oldId": "minion-165",
+          "heldId": "minion-1097",
+          "recordedAtProbe": [
+            -70,
+            -67
+          ],
+          "serializedRecompute": [
+            -66,
+            -65
+          ]
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "seat": "player-7",
+          "round": 10,
+          "oldId": "minion-148",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -29,
+            -18
+          ],
+          "serializedRecompute": [
+            -30,
+            -18
+          ]
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "seat": "player-7",
+          "round": 11,
+          "oldId": "minion-148",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -36,
+            -26
+          ],
+          "serializedRecompute": [
+            -37,
+            -26
+          ]
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "seat": "player-7",
+          "round": 13,
+          "oldId": "minion-148",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -47,
+            -32
+          ],
+          "serializedRecompute": [
+            -51,
+            -32
+          ]
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "seat": "player-7",
+          "round": 14,
+          "oldId": "minion-148",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -57,
+            -36
+          ],
+          "serializedRecompute": [
+            -58,
+            -36
+          ]
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "seat": "player-7",
+          "round": 15,
+          "oldId": "minion-148",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -65,
+            -41
+          ],
+          "serializedRecompute": [
+            -67,
+            -41
+          ]
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "seat": "player-7",
+          "round": 16,
+          "oldId": "minion-148",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -79,
+            -55
+          ],
+          "serializedRecompute": [
+            -80,
+            -55
+          ]
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "seat": "player-7",
+          "round": 17,
+          "oldId": "minion-148",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -80,
+            -55
+          ],
+          "serializedRecompute": [
+            -82,
+            -55
+          ]
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "seat": "player-7",
+          "round": 18,
+          "oldId": "minion-148",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -82,
+            -55
+          ],
+          "serializedRecompute": [
+            -84,
+            -55
+          ]
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "seat": "player-7",
+          "round": 19,
+          "oldId": "minion-148",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -84,
+            -55
+          ],
+          "serializedRecompute": [
+            -86,
+            -55
+          ]
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "seat": "player-7",
+          "round": 20,
+          "oldId": "minion-148",
+          "heldId": "minion-969",
+          "recordedAtProbe": [
+            -86,
+            -55
+          ],
+          "serializedRecompute": [
+            -89,
+            -55
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-1",
+          "round": 15,
+          "oldId": "minion-642",
+          "heldId": "minion-1662",
+          "recordedAtProbe": [
+            -166,
+            -170
+          ],
+          "serializedRecompute": [
+            -198,
+            -202
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-1",
+          "round": 16,
+          "oldId": "minion-642",
+          "heldId": "minion-1662",
+          "recordedAtProbe": [
+            -198,
+            -202
+          ],
+          "serializedRecompute": [
+            -230,
+            -234
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-7",
+          "round": 16,
+          "oldId": "minion-265",
+          "heldId": "minion-1713",
+          "recordedAtProbe": [
+            -64,
+            -53
+          ],
+          "serializedRecompute": [
+            -67,
+            -56
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-1",
+          "round": 17,
+          "oldId": "minion-642",
+          "heldId": "minion-1662",
+          "recordedAtProbe": [
+            -230,
+            -234
+          ],
+          "serializedRecompute": [
+            -262,
+            -266
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-7",
+          "round": 17,
+          "oldId": "minion-265",
+          "heldId": "minion-1713",
+          "recordedAtProbe": [
+            -67,
+            -56
+          ],
+          "serializedRecompute": [
+            -70,
+            -59
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-1",
+          "round": 18,
+          "oldId": "minion-642",
+          "heldId": "minion-1662",
+          "recordedAtProbe": [
+            -262,
+            -266
+          ],
+          "serializedRecompute": [
+            -294,
+            -298
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-7",
+          "round": 18,
+          "oldId": "minion-265",
+          "heldId": "minion-1713",
+          "recordedAtProbe": [
+            -70,
+            -59
+          ],
+          "serializedRecompute": [
+            -73,
+            -62
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-7",
+          "round": 19,
+          "oldId": "minion-265",
+          "heldId": "minion-1713",
+          "recordedAtProbe": [
+            -73,
+            -62
+          ],
+          "serializedRecompute": [
+            -76,
+            -65
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-1",
+          "round": 19,
+          "oldId": "minion-642",
+          "heldId": "minion-1662",
+          "recordedAtProbe": [
+            -294,
+            -298
+          ],
+          "serializedRecompute": [
+            -326,
+            -330
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-7",
+          "round": 20,
+          "oldId": "minion-265",
+          "heldId": "minion-1713",
+          "recordedAtProbe": [
+            -76,
+            -65
+          ],
+          "serializedRecompute": [
+            -79,
+            -68
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-1",
+          "round": 20,
+          "oldId": "minion-642",
+          "heldId": "minion-1662",
+          "recordedAtProbe": [
+            -326,
+            -330
+          ],
+          "serializedRecompute": [
+            -358,
+            -362
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-1",
+          "round": 21,
+          "oldId": "minion-642",
+          "heldId": "minion-1662",
+          "recordedAtProbe": [
+            -358,
+            -362
+          ],
+          "serializedRecompute": [
+            -390,
+            -394
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-1",
+          "round": 22,
+          "oldId": "minion-642",
+          "heldId": "minion-1662",
+          "recordedAtProbe": [
+            -390,
+            -394
+          ],
+          "serializedRecompute": [
+            -422,
+            -426
+          ]
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "seat": "player-1",
+          "round": 23,
+          "oldId": "minion-642",
+          "heldId": "minion-1662",
+          "recordedAtProbe": [
+            -422,
+            -426
+          ],
+          "serializedRecompute": [
+            -454,
+            -458
+          ]
+        },
+        {
+          "index": 69,
+          "seed": 104470070,
+          "seat": "player-3",
+          "round": 17,
+          "oldId": "minion-886",
+          "heldId": "minion-1754",
+          "recordedAtProbe": [
+            -66,
+            -72
+          ],
+          "serializedRecompute": [
+            -68,
+            -73
+          ]
+        },
+        {
+          "index": 81,
+          "seed": 104470082,
+          "seat": "player-1",
+          "round": 21,
+          "oldId": "minion-1396",
+          "heldId": "minion-1709",
+          "recordedAtProbe": [
+            -963,
+            -88
+          ],
+          "serializedRecompute": [
+            -969,
+            -94
+          ]
+        },
+        {
+          "index": 85,
+          "seed": 104470086,
+          "seat": "player-7",
+          "round": 15,
+          "oldId": "minion-1390",
+          "heldId": "minion-1149",
+          "recordedAtProbe": [
+            -47,
+            -42
+          ],
+          "serializedRecompute": [
+            -49,
+            -42
+          ]
+        },
+        {
+          "index": 85,
+          "seed": 104470086,
+          "seat": "player-7",
+          "round": 16,
+          "oldId": "minion-1390",
+          "heldId": "minion-1149",
+          "recordedAtProbe": [
+            -51,
+            -44
+          ],
+          "serializedRecompute": [
+            -53,
+            -44
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-2",
+          "round": 11,
+          "oldId": "minion-490",
+          "heldId": "minion-848",
+          "recordedAtProbe": [
+            -53,
+            -158
+          ],
+          "serializedRecompute": [
+            -57,
+            -220
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-2",
+          "round": 13,
+          "oldId": "minion-490",
+          "heldId": "minion-848",
+          "recordedAtProbe": [
+            -70,
+            -295
+          ],
+          "serializedRecompute": [
+            -74,
+            -373
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-1",
+          "round": 13,
+          "oldId": "minion-167",
+          "heldId": "minion-1226",
+          "recordedAtProbe": [
+            -49,
+            -43
+          ],
+          "serializedRecompute": [
+            -51,
+            -43
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-1",
+          "round": 14,
+          "oldId": "minion-167",
+          "heldId": "minion-1226",
+          "recordedAtProbe": [
+            -59,
+            -51
+          ],
+          "serializedRecompute": [
+            -61,
+            -51
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-1",
+          "round": 14,
+          "oldId": "minion-392",
+          "heldId": "minion-1392",
+          "recordedAtProbe": [
+            -91,
+            -94
+          ],
+          "serializedRecompute": [
+            -96,
+            -97
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-2",
+          "round": 14,
+          "oldId": "minion-490",
+          "heldId": "minion-848",
+          "recordedAtProbe": [
+            -74,
+            -373
+          ],
+          "serializedRecompute": [
+            -78,
+            -455
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-2",
+          "round": 15,
+          "oldId": "minion-490",
+          "heldId": "minion-848",
+          "recordedAtProbe": [
+            -78,
+            -455
+          ],
+          "serializedRecompute": [
+            -82,
+            -541
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-1",
+          "round": 15,
+          "oldId": "minion-167",
+          "heldId": "minion-1226",
+          "recordedAtProbe": [
+            -66,
+            -56
+          ],
+          "serializedRecompute": [
+            -68,
+            -56
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-1",
+          "round": 15,
+          "oldId": "minion-392",
+          "heldId": "minion-1392",
+          "recordedAtProbe": [
+            -106,
+            -107
+          ],
+          "serializedRecompute": [
+            -111,
+            -110
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-2",
+          "round": 16,
+          "oldId": "minion-490",
+          "heldId": "minion-848",
+          "recordedAtProbe": [
+            -82,
+            -541
+          ],
+          "serializedRecompute": [
+            -86,
+            -631
+          ]
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "seat": "player-2",
+          "round": 17,
+          "oldId": "minion-490",
+          "heldId": "minion-848",
+          "recordedAtProbe": [
+            -86,
+            -631
+          ],
+          "serializedRecompute": [
+            -90,
+            -725
+          ]
+        },
+        {
+          "index": 93,
+          "seed": 104470094,
+          "seat": "player-3",
+          "round": 14,
+          "oldId": "minion-812",
+          "heldId": "minion-1452",
+          "recordedAtProbe": [
+            -82,
+            -82
+          ],
+          "serializedRecompute": [
+            -98,
+            -98
+          ]
+        },
+        {
+          "index": 93,
+          "seed": 104470094,
+          "seat": "player-3",
+          "round": 15,
+          "oldId": "minion-812",
+          "heldId": "minion-1452",
+          "recordedAtProbe": [
+            -103,
+            -104
+          ],
+          "serializedRecompute": [
+            -119,
+            -120
+          ]
+        },
+        {
+          "index": 93,
+          "seed": 104470094,
+          "seat": "player-3",
+          "round": 16,
+          "oldId": "minion-812",
+          "heldId": "minion-1452",
+          "recordedAtProbe": [
+            -125,
+            -126
+          ],
+          "serializedRecompute": [
+            -141,
+            -142
+          ]
+        }
+      ],
+      "rawLineReceipts": [
+        {
+          "index": 1,
+          "seed": 104470002,
+          "sha256": "01229f9e2ecb7f313077a70ab567a793368ac116f205afc616cf08e536ed05ba",
+          "base64Length": 3952,
+          "chunks": 1
+        },
+        {
+          "index": 5,
+          "seed": 104470006,
+          "sha256": "51e68252ff1826e65582b5a7d8ee75bae655fb87912943631f694fb97ba39258",
+          "base64Length": 4576,
+          "chunks": 1
+        },
+        {
+          "index": 9,
+          "seed": 104470010,
+          "sha256": "92ef56bf887fa8e8f6167ae13d45255b0652aa432b5954a08b107521dcc11941",
+          "base64Length": 5452,
+          "chunks": 1
+        },
+        {
+          "index": 13,
+          "seed": 104470014,
+          "sha256": "043148c001538455c2d075e61abb5ae1f9d1c6ecf69f3db73805b8796af054ee",
+          "base64Length": 4204,
+          "chunks": 1
+        },
+        {
+          "index": 17,
+          "seed": 104470018,
+          "sha256": "515b8645496b79e0a931a442344740df0afb9aa5b3e4a490cccb8b77fefb8194",
+          "base64Length": 5096,
+          "chunks": 1
+        },
+        {
+          "index": 21,
+          "seed": 104470022,
+          "sha256": "ed65ca7fc8ea24009a0bf67573ef4626f3d33ec74c2a19a6a17e13cf6a1e58b7",
+          "base64Length": 4728,
+          "chunks": 1
+        },
+        {
+          "index": 25,
+          "seed": 104470026,
+          "sha256": "8ea79c7568017fa0cda942443d14228453034e88e73d85d53fca057c6b639d42",
+          "base64Length": 7944,
+          "chunks": 1
+        },
+        {
+          "index": 29,
+          "seed": 104470030,
+          "sha256": "ac3c3362ee64432675e92d41fdd030bb63ccbf7e366fa514289abf47642a3b14",
+          "base64Length": 2904,
+          "chunks": 1
+        },
+        {
+          "index": 33,
+          "seed": 104470034,
+          "sha256": "914723acbc9a744346cfee5d68420560e8a40792931f1e09b577cef56b0d4802",
+          "base64Length": 5312,
+          "chunks": 1
+        },
+        {
+          "index": 37,
+          "seed": 104470038,
+          "sha256": "8bf8a25777482758cee5d9c127f904a6f4a4ce691f26aa463980b9c08dba9513",
+          "base64Length": 4152,
+          "chunks": 1
+        },
+        {
+          "index": 41,
+          "seed": 104470042,
+          "sha256": "75b925129dfdc88195cf8bafbde4d4ca5f9b0b5e5c75974bd221a2cc6579d10c",
+          "base64Length": 5504,
+          "chunks": 1
+        },
+        {
+          "index": 45,
+          "seed": 104470046,
+          "sha256": "b73e26c8b9176e525122871fbf65496bdb201a5a189b99523326299dffbc7ddb",
+          "base64Length": 3940,
+          "chunks": 1
+        },
+        {
+          "index": 49,
+          "seed": 104470050,
+          "sha256": "25248838b6564c0290825bbe4084739a16565930c07f4a59ff975538837084cb",
+          "base64Length": 4884,
+          "chunks": 1
+        },
+        {
+          "index": 53,
+          "seed": 104470054,
+          "sha256": "1d1b675ba80768f188ffa6f028f1e85c3d53807621b194332f03c802ac9497ef",
+          "base64Length": 6664,
+          "chunks": 1
+        },
+        {
+          "index": 57,
+          "seed": 104470058,
+          "sha256": "b0cd609eef5978c178b1c6136e9e3cfce32394d740a21060d0d9d8c664043ecb",
+          "base64Length": 2692,
+          "chunks": 1
+        },
+        {
+          "index": 61,
+          "seed": 104470062,
+          "sha256": "63f094ac0700c7fd47271beda42a18c84b5460f6cf8d0e7aed29d5c02cf37d58",
+          "base64Length": 4448,
+          "chunks": 1
+        },
+        {
+          "index": 65,
+          "seed": 104470066,
+          "sha256": "0d1b2493b44dd56701ac3aed92c014cd4748115da7f71c93a6506eb4d02bf4b0",
+          "base64Length": 2868,
+          "chunks": 1
+        },
+        {
+          "index": 69,
+          "seed": 104470070,
+          "sha256": "085b2cc04f47a055624c536eebe8cbbbad5c3ae8fd70e09b852304bb6c001233",
+          "base64Length": 5276,
+          "chunks": 1
+        },
+        {
+          "index": 73,
+          "seed": 104470074,
+          "sha256": "5bd9f09a8b95ae24dc9dd223f54e912dc7dc179ea1c95e60aec3ead82e1e1e30",
+          "base64Length": 2072,
+          "chunks": 1
+        },
+        {
+          "index": 77,
+          "seed": 104470078,
+          "sha256": "b879f03905c15ab762649c1ee0011fe6e98fc3d8033e547dffda0190f5049d12",
+          "base64Length": 2516,
+          "chunks": 1
+        },
+        {
+          "index": 81,
+          "seed": 104470082,
+          "sha256": "4ae3e64f5dbcf7ed43f05f580db339ba6fb2a14d0b18712089daf44873cdc84f",
+          "base64Length": 5680,
+          "chunks": 1
+        },
+        {
+          "index": 85,
+          "seed": 104470086,
+          "sha256": "2da86285ddf05dded67d69c8219a5a662a86fc5f068f8e02286d943d12edf220",
+          "base64Length": 5136,
+          "chunks": 1
+        },
+        {
+          "index": 89,
+          "seed": 104470090,
+          "sha256": "df6c0aa44610b7a62195b0763247f66ce666d897981903959164f2c46d47dd13",
+          "base64Length": 6940,
+          "chunks": 1
+        },
+        {
+          "index": 93,
+          "seed": 104470094,
+          "sha256": "dbe8463fcb7ca659d7a2f3bd54462484a856dead64efd8f41886024ae4ae1234",
+          "base64Length": 4292,
+          "chunks": 1
+        }
+      ]
+    },
+    {
+      "shard": 2,
+      "jobId": 164744043268,
+      "hostedConclusion": "failure",
+      "rawSha256": "740368cfc8990af0260f90e782a09da84f2837326892e12767a6be40fd982249",
+      "gzipSha256": "8ee846ef9f3d0e9b54f25eada29f30b5cc4814acb6e8369f5495bae93c91d66f",
+      "failureReceiptSha256": "7f295ee1ef37254ce35e599d18e73623788ab9644c7bc4f4c5ffb7301cbd7585",
+      "counts": {
+        "games": 24,
+        "phases": 878,
+        "windows": 1048,
+        "serializedPairs": 231
+      },
+      "statDifferenceMismatchCount": 72,
+      "mismatches": [
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-1",
+          "round": 9,
+          "oldId": "minion-137",
+          "heldId": "minion-837",
+          "recordedAtProbe": [
+            -115,
+            -63
+          ],
+          "serializedRecompute": [
+            -115,
+            -64
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-1",
+          "round": 10,
+          "oldId": "minion-137",
+          "heldId": "minion-837",
+          "recordedAtProbe": [
+            -142,
+            -83
+          ],
+          "serializedRecompute": [
+            -142,
+            -84
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-1",
+          "round": 11,
+          "oldId": "minion-137",
+          "heldId": "minion-837",
+          "recordedAtProbe": [
+            -158,
+            -96
+          ],
+          "serializedRecompute": [
+            -158,
+            -97
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-5",
+          "round": 12,
+          "oldId": "minion-252",
+          "heldId": "minion-1164",
+          "recordedAtProbe": [
+            -171,
+            -181
+          ],
+          "serializedRecompute": [
+            -171,
+            -184
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-1",
+          "round": 12,
+          "oldId": "minion-137",
+          "heldId": "minion-837",
+          "recordedAtProbe": [
+            -158,
+            -97
+          ],
+          "serializedRecompute": [
+            -158,
+            -98
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-2",
+          "round": 13,
+          "oldId": "minion-41",
+          "heldId": "minion-1259",
+          "recordedAtProbe": [
+            -267,
+            -261
+          ],
+          "serializedRecompute": [
+            -270,
+            -264
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-1",
+          "round": 13,
+          "oldId": "minion-137",
+          "heldId": "minion-837",
+          "recordedAtProbe": [
+            -158,
+            -98
+          ],
+          "serializedRecompute": [
+            -158,
+            -99
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-5",
+          "round": 13,
+          "oldId": "minion-252",
+          "heldId": "minion-1164",
+          "recordedAtProbe": [
+            -193,
+            -208
+          ],
+          "serializedRecompute": [
+            -193,
+            -213
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-1",
+          "round": 14,
+          "oldId": "minion-137",
+          "heldId": "minion-837",
+          "recordedAtProbe": [
+            -185,
+            -116
+          ],
+          "serializedRecompute": [
+            -185,
+            -118
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-5",
+          "round": 14,
+          "oldId": "minion-252",
+          "heldId": "minion-1164",
+          "recordedAtProbe": [
+            -201,
+            -221
+          ],
+          "serializedRecompute": [
+            -201,
+            -227
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-5",
+          "round": 15,
+          "oldId": "minion-252",
+          "heldId": "minion-1164",
+          "recordedAtProbe": [
+            -259,
+            -287
+          ],
+          "serializedRecompute": [
+            -259,
+            -295
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-5",
+          "round": 16,
+          "oldId": "minion-252",
+          "heldId": "minion-1164",
+          "recordedAtProbe": [
+            -279,
+            -323
+          ],
+          "serializedRecompute": [
+            -281,
+            -331
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-5",
+          "round": 17,
+          "oldId": "minion-252",
+          "heldId": "minion-1164",
+          "recordedAtProbe": [
+            -324,
+            -374
+          ],
+          "serializedRecompute": [
+            -326,
+            -383
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-5",
+          "round": 17,
+          "oldId": "minion-252",
+          "heldId": "minion-1491",
+          "recordedAtProbe": [
+            -324,
+            -374
+          ],
+          "serializedRecompute": [
+            -326,
+            -383
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-5",
+          "round": 18,
+          "oldId": "minion-252",
+          "heldId": "minion-1164",
+          "recordedAtProbe": [
+            -364,
+            -423
+          ],
+          "serializedRecompute": [
+            -366,
+            -432
+          ]
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "seat": "player-5",
+          "round": 18,
+          "oldId": "minion-252",
+          "heldId": "minion-1491",
+          "recordedAtProbe": [
+            -364,
+            -423
+          ],
+          "serializedRecompute": [
+            -366,
+            -432
+          ]
+        },
+        {
+          "index": 10,
+          "seed": 104470011,
+          "seat": "player-6",
+          "round": 15,
+          "oldId": "minion-398",
+          "heldId": "minion-1610",
+          "recordedAtProbe": [
+            -83,
+            -161
+          ],
+          "serializedRecompute": [
+            -89,
+            -171
+          ]
+        },
+        {
+          "index": 10,
+          "seed": 104470011,
+          "seat": "player-6",
+          "round": 16,
+          "oldId": "minion-398",
+          "heldId": "minion-1610",
+          "recordedAtProbe": [
+            -89,
+            -171
+          ],
+          "serializedRecompute": [
+            -95,
+            -181
+          ]
+        },
+        {
+          "index": 10,
+          "seed": 104470011,
+          "seat": "player-6",
+          "round": 17,
+          "oldId": "minion-398",
+          "heldId": "minion-1610",
+          "recordedAtProbe": [
+            -95,
+            -181
+          ],
+          "serializedRecompute": [
+            -101,
+            -191
+          ]
+        },
+        {
+          "index": 10,
+          "seed": 104470011,
+          "seat": "player-6",
+          "round": 18,
+          "oldId": "minion-398",
+          "heldId": "minion-1610",
+          "recordedAtProbe": [
+            -101,
+            -191
+          ],
+          "serializedRecompute": [
+            -107,
+            -201
+          ]
+        },
+        {
+          "index": 10,
+          "seed": 104470011,
+          "seat": "player-6",
+          "round": 19,
+          "oldId": "minion-398",
+          "heldId": "minion-1610",
+          "recordedAtProbe": [
+            -107,
+            -201
+          ],
+          "serializedRecompute": [
+            -113,
+            -211
+          ]
+        },
+        {
+          "index": 10,
+          "seed": 104470011,
+          "seat": "player-6",
+          "round": 20,
+          "oldId": "minion-398",
+          "heldId": "minion-1610",
+          "recordedAtProbe": [
+            -113,
+            -211
+          ],
+          "serializedRecompute": [
+            -119,
+            -221
+          ]
+        },
+        {
+          "index": 10,
+          "seed": 104470011,
+          "seat": "player-6",
+          "round": 21,
+          "oldId": "minion-398",
+          "heldId": "minion-1610",
+          "recordedAtProbe": [
+            -119,
+            -221
+          ],
+          "serializedRecompute": [
+            -125,
+            -231
+          ]
+        },
+        {
+          "index": 10,
+          "seed": 104470011,
+          "seat": "player-6",
+          "round": 22,
+          "oldId": "minion-398",
+          "heldId": "minion-1610",
+          "recordedAtProbe": [
+            -125,
+            -231
+          ],
+          "serializedRecompute": [
+            -131,
+            -241
+          ]
+        },
+        {
+          "index": 14,
+          "seed": 104470015,
+          "seat": "player-7",
+          "round": 11,
+          "oldId": "minion-840",
+          "heldId": "minion-956",
+          "recordedAtProbe": [
+            -38,
+            -37
+          ],
+          "serializedRecompute": [
+            -34,
+            -35
+          ]
+        },
+        {
+          "index": 14,
+          "seed": 104470015,
+          "seat": "player-7",
+          "round": 12,
+          "oldId": "minion-840",
+          "heldId": "minion-956",
+          "recordedAtProbe": [
+            -34,
+            -35
+          ],
+          "serializedRecompute": [
+            -30,
+            -33
+          ]
+        },
+        {
+          "index": 14,
+          "seed": 104470015,
+          "seat": "player-2",
+          "round": 16,
+          "oldId": "minion-259",
+          "heldId": "minion-1418",
+          "recordedAtProbe": [
+            -413,
+            -245
+          ],
+          "serializedRecompute": [
+            -551,
+            -351
+          ]
+        },
+        {
+          "index": 22,
+          "seed": 104470023,
+          "seat": "player-4",
+          "round": 14,
+          "oldId": "minion-1129",
+          "heldId": "minion-1032",
+          "recordedAtProbe": [
+            -60,
+            -60
+          ],
+          "serializedRecompute": [
+            -62,
+            -60
+          ]
+        },
+        {
+          "index": 22,
+          "seed": 104470023,
+          "seat": "player-4",
+          "round": 14,
+          "oldId": "minion-792",
+          "heldId": "minion-1300",
+          "recordedAtProbe": [
+            -67,
+            -63
+          ],
+          "serializedRecompute": [
+            -69,
+            -63
+          ]
+        },
+        {
+          "index": 22,
+          "seed": 104470023,
+          "seat": "player-4",
+          "round": 15,
+          "oldId": "minion-1129",
+          "heldId": "minion-1032",
+          "recordedAtProbe": [
+            -62,
+            -60
+          ],
+          "serializedRecompute": [
+            -64,
+            -60
+          ]
+        },
+        {
+          "index": 22,
+          "seed": 104470023,
+          "seat": "player-4",
+          "round": 15,
+          "oldId": "minion-792",
+          "heldId": "minion-1300",
+          "recordedAtProbe": [
+            -69,
+            -63
+          ],
+          "serializedRecompute": [
+            -71,
+            -63
+          ]
+        },
+        {
+          "index": 22,
+          "seed": 104470023,
+          "seat": "player-1",
+          "round": 15,
+          "oldId": "minion-1296",
+          "heldId": "minion-695",
+          "recordedAtProbe": [
+            -13,
+            -13
+          ],
+          "serializedRecompute": [
+            -15,
+            -13
+          ]
+        },
+        {
+          "index": 22,
+          "seed": 104470023,
+          "seat": "player-4",
+          "round": 16,
+          "oldId": "minion-1129",
+          "heldId": "minion-1032",
+          "recordedAtProbe": [
+            -67,
+            -63
+          ],
+          "serializedRecompute": [
+            -69,
+            -63
+          ]
+        },
+        {
+          "index": 22,
+          "seed": 104470023,
+          "seat": "player-4",
+          "round": 16,
+          "oldId": "minion-792",
+          "heldId": "minion-1300",
+          "recordedAtProbe": [
+            -74,
+            -66
+          ],
+          "serializedRecompute": [
+            -76,
+            -66
+          ]
+        },
+        {
+          "index": 22,
+          "seed": 104470023,
+          "seat": "player-4",
+          "round": 17,
+          "oldId": "minion-1129",
+          "heldId": "minion-1032",
+          "recordedAtProbe": [
+            -69,
+            -63
+          ],
+          "serializedRecompute": [
+            -71,
+            -63
+          ]
+        },
+        {
+          "index": 22,
+          "seed": 104470023,
+          "seat": "player-4",
+          "round": 17,
+          "oldId": "minion-792",
+          "heldId": "minion-1300",
+          "recordedAtProbe": [
+            -76,
+            -66
+          ],
+          "serializedRecompute": [
+            -78,
+            -66
+          ]
+        },
+        {
+          "index": 26,
+          "seed": 104470027,
+          "seat": "player-7",
+          "round": 9,
+          "oldId": "minion-83",
+          "heldId": "minion-634",
+          "recordedAtProbe": [
+            -25,
+            -30
+          ],
+          "serializedRecompute": [
+            -26,
+            -31
+          ]
+        },
+        {
+          "index": 26,
+          "seed": 104470027,
+          "seat": "player-7",
+          "round": 10,
+          "oldId": "minion-83",
+          "heldId": "minion-634",
+          "recordedAtProbe": [
+            -26,
+            -31
+          ],
+          "serializedRecompute": [
+            -27,
+            -32
+          ]
+        },
+        {
+          "index": 26,
+          "seed": 104470027,
+          "seat": "player-7",
+          "round": 11,
+          "oldId": "minion-83",
+          "heldId": "minion-634",
+          "recordedAtProbe": [
+            -30,
+            -37
+          ],
+          "serializedRecompute": [
+            -31,
+            -38
+          ]
+        },
+        {
+          "index": 26,
+          "seed": 104470027,
+          "seat": "player-7",
+          "round": 12,
+          "oldId": "minion-83",
+          "heldId": "minion-634",
+          "recordedAtProbe": [
+            -37,
+            -48
+          ],
+          "serializedRecompute": [
+            -38,
+            -49
+          ]
+        },
+        {
+          "index": 26,
+          "seed": 104470027,
+          "seat": "player-6",
+          "round": 13,
+          "oldId": "minion-76",
+          "heldId": "minion-981",
+          "recordedAtProbe": [
+            -19,
+            -12
+          ],
+          "serializedRecompute": [
+            -21,
+            -14
+          ]
+        },
+        {
+          "index": 26,
+          "seed": 104470027,
+          "seat": "player-7",
+          "round": 13,
+          "oldId": "minion-83",
+          "heldId": "minion-634",
+          "recordedAtProbe": [
+            -38,
+            -55
+          ],
+          "serializedRecompute": [
+            -39,
+            -56
+          ]
+        },
+        {
+          "index": 26,
+          "seed": 104470027,
+          "seat": "player-7",
+          "round": 14,
+          "oldId": "minion-83",
+          "heldId": "minion-634",
+          "recordedAtProbe": [
+            -42,
+            -61
+          ],
+          "serializedRecompute": [
+            -43,
+            -62
+          ]
+        },
+        {
+          "index": 26,
+          "seed": 104470027,
+          "seat": "player-6",
+          "round": 14,
+          "oldId": "minion-76",
+          "heldId": "minion-981",
+          "recordedAtProbe": [
+            -31,
+            -20
+          ],
+          "serializedRecompute": [
+            -33,
+            -22
+          ]
+        },
+        {
+          "index": 34,
+          "seed": 104470035,
+          "seat": "player-1",
+          "round": 15,
+          "oldId": "minion-912",
+          "heldId": "minion-1472",
+          "recordedAtProbe": [
+            -91,
+            -70
+          ],
+          "serializedRecompute": [
+            -111,
+            -85
+          ]
+        },
+        {
+          "index": 34,
+          "seed": 104470035,
+          "seat": "player-1",
+          "round": 15,
+          "oldId": "minion-913",
+          "heldId": "minion-1473",
+          "recordedAtProbe": [
+            -91,
+            -70
+          ],
+          "serializedRecompute": [
+            -111,
+            -85
+          ]
+        },
+        {
+          "index": 34,
+          "seed": 104470035,
+          "seat": "player-7",
+          "round": 17,
+          "oldId": "minion-1368",
+          "heldId": "minion-1639",
+          "recordedAtProbe": [
+            0,
+            0
+          ],
+          "serializedRecompute": [
+            -3,
+            -2
+          ]
+        },
+        {
+          "index": 38,
+          "seed": 104470039,
+          "seat": "player-6",
+          "round": 12,
+          "oldId": "minion-124",
+          "heldId": "minion-1060",
+          "recordedAtProbe": [
+            -22,
+            -33
+          ],
+          "serializedRecompute": [
+            -24,
+            -33
+          ]
+        },
+        {
+          "index": 54,
+          "seed": 104470055,
+          "seat": "player-6",
+          "round": 10,
+          "oldId": "minion-984",
+          "heldId": "minion-979",
+          "recordedAtProbe": [
+            -30,
+            -30
+          ],
+          "serializedRecompute": [
+            -32,
+            -30
+          ]
+        },
+        {
+          "index": 54,
+          "seed": 104470055,
+          "seat": "player-6",
+          "round": 11,
+          "oldId": "minion-984",
+          "heldId": "minion-979",
+          "recordedAtProbe": [
+            -40,
+            -36
+          ],
+          "serializedRecompute": [
+            -42,
+            -36
+          ]
+        },
+        {
+          "index": 54,
+          "seed": 104470055,
+          "seat": "player-4",
+          "round": 17,
+          "oldId": "minion-661",
+          "heldId": "minion-2258",
+          "recordedAtProbe": [
+            -118,
+            -136
+          ],
+          "serializedRecompute": [
+            -129,
+            -147
+          ]
+        },
+        {
+          "index": 54,
+          "seed": 104470055,
+          "seat": "player-4",
+          "round": 18,
+          "oldId": "minion-661",
+          "heldId": "minion-2258",
+          "recordedAtProbe": [
+            -141,
+            -159
+          ],
+          "serializedRecompute": [
+            -152,
+            -170
+          ]
+        },
+        {
+          "index": 54,
+          "seed": 104470055,
+          "seat": "player-4",
+          "round": 19,
+          "oldId": "minion-661",
+          "heldId": "minion-2258",
+          "recordedAtProbe": [
+            -164,
+            -182
+          ],
+          "serializedRecompute": [
+            -175,
+            -193
+          ]
+        },
+        {
+          "index": 54,
+          "seed": 104470055,
+          "seat": "player-4",
+          "round": 20,
+          "oldId": "minion-661",
+          "heldId": "minion-2258",
+          "recordedAtProbe": [
+            -187,
+            -205
+          ],
+          "serializedRecompute": [
+            -198,
+            -216
+          ]
+        },
+        {
+          "index": 54,
+          "seed": 104470055,
+          "seat": "player-4",
+          "round": 21,
+          "oldId": "minion-661",
+          "heldId": "minion-2258",
+          "recordedAtProbe": [
+            -210,
+            -228
+          ],
+          "serializedRecompute": [
+            -221,
+            -239
+          ]
+        },
+        {
+          "index": 58,
+          "seed": 104470059,
+          "seat": "player-1",
+          "round": 11,
+          "oldId": "minion-233",
+          "heldId": "minion-798",
+          "recordedAtProbe": [
+            -61,
+            -98
+          ],
+          "serializedRecompute": [
+            -64,
+            -103
+          ]
+        },
+        {
+          "index": 58,
+          "seed": 104470059,
+          "seat": "player-1",
+          "round": 12,
+          "oldId": "minion-233",
+          "heldId": "minion-798",
+          "recordedAtProbe": [
+            -64,
+            -103
+          ],
+          "serializedRecompute": [
+            -67,
+            -108
+          ]
+        },
+        {
+          "index": 58,
+          "seed": 104470059,
+          "seat": "player-1",
+          "round": 13,
+          "oldId": "minion-233",
+          "heldId": "minion-798",
+          "recordedAtProbe": [
+            -74,
+            -123
+          ],
+          "serializedRecompute": [
+            -77,
+            -128
+          ]
+        },
+        {
+          "index": 74,
+          "seed": 104470075,
+          "seat": "player-3",
+          "round": 13,
+          "oldId": "minion-222",
+          "heldId": "minion-1243",
+          "recordedAtProbe": [
+            -162,
+            -157
+          ],
+          "serializedRecompute": [
+            -168,
+            -163
+          ]
+        },
+        {
+          "index": 74,
+          "seed": 104470075,
+          "seat": "player-6",
+          "round": 13,
+          "oldId": "minion-678",
+          "heldId": "minion-1090",
+          "recordedAtProbe": [
+            -31,
+            -35
+          ],
+          "serializedRecompute": [
+            -33,
+            -37
+          ]
+        },
+        {
+          "index": 74,
+          "seed": 104470075,
+          "seat": "player-6",
+          "round": 14,
+          "oldId": "minion-678",
+          "heldId": "minion-1090",
+          "recordedAtProbe": [
+            -33,
+            -37
+          ],
+          "serializedRecompute": [
+            -35,
+            -39
+          ]
+        },
+        {
+          "index": 78,
+          "seed": 104470079,
+          "seat": "player-1",
+          "round": 9,
+          "oldId": "minion-275",
+          "heldId": "minion-701",
+          "recordedAtProbe": [
+            -41,
+            -41
+          ],
+          "serializedRecompute": [
+            -57,
+            -57
+          ]
+        },
+        {
+          "index": 78,
+          "seed": 104470079,
+          "seat": "player-1",
+          "round": 10,
+          "oldId": "minion-275",
+          "heldId": "minion-701",
+          "recordedAtProbe": [
+            -57,
+            -57
+          ],
+          "serializedRecompute": [
+            -73,
+            -73
+          ]
+        },
+        {
+          "index": 78,
+          "seed": 104470079,
+          "seat": "player-1",
+          "round": 13,
+          "oldId": "minion-1157",
+          "heldId": "minion-1359",
+          "recordedAtProbe": [
+            -108,
+            -109
+          ],
+          "serializedRecompute": [
+            -126,
+            -125
+          ]
+        },
+        {
+          "index": 78,
+          "seed": 104470079,
+          "seat": "player-1",
+          "round": 14,
+          "oldId": "minion-1157",
+          "heldId": "minion-1359",
+          "recordedAtProbe": [
+            -133,
+            -133
+          ],
+          "serializedRecompute": [
+            -151,
+            -149
+          ]
+        },
+        {
+          "index": 78,
+          "seed": 104470079,
+          "seat": "player-1",
+          "round": 15,
+          "oldId": "minion-1157",
+          "heldId": "minion-1359",
+          "recordedAtProbe": [
+            -151,
+            -149
+          ],
+          "serializedRecompute": [
+            -169,
+            -165
+          ]
+        },
+        {
+          "index": 78,
+          "seed": 104470079,
+          "seat": "player-1",
+          "round": 15,
+          "oldId": "minion-1157",
+          "heldId": "minion-1627",
+          "recordedAtProbe": [
+            -151,
+            -149
+          ],
+          "serializedRecompute": [
+            -169,
+            -165
+          ]
+        },
+        {
+          "index": 82,
+          "seed": 104470083,
+          "seat": "player-2",
+          "round": 9,
+          "oldId": "minion-368",
+          "heldId": "minion-693",
+          "recordedAtProbe": [
+            -7,
+            -4
+          ],
+          "serializedRecompute": [
+            -15,
+            -4
+          ]
+        },
+        {
+          "index": 90,
+          "seed": 104470091,
+          "seat": "player-2",
+          "round": 9,
+          "oldId": "minion-618",
+          "heldId": "minion-501",
+          "recordedAtProbe": [
+            -18,
+            -12
+          ],
+          "serializedRecompute": [
+            -20,
+            -12
+          ]
+        },
+        {
+          "index": 90,
+          "seed": 104470091,
+          "seat": "player-2",
+          "round": 14,
+          "oldId": "minion-1523",
+          "heldId": "minion-1547",
+          "recordedAtProbe": [
+            -102,
+            -87
+          ],
+          "serializedRecompute": [
+            -153,
+            -135
+          ]
+        },
+        {
+          "index": 90,
+          "seed": 104470091,
+          "seat": "player-2",
+          "round": 15,
+          "oldId": "minion-1523",
+          "heldId": "minion-1547",
+          "recordedAtProbe": [
+            -153,
+            -135
+          ],
+          "serializedRecompute": [
+            -287,
+            -222
+          ]
+        },
+        {
+          "index": 94,
+          "seed": 104470095,
+          "seat": "player-2",
+          "round": 12,
+          "oldId": "minion-748",
+          "heldId": "minion-809",
+          "recordedAtProbe": [
+            -9,
+            -6
+          ],
+          "serializedRecompute": [
+            -17,
+            -15
+          ]
+        }
+      ],
+      "rawLineReceipts": [
+        {
+          "index": 2,
+          "seed": 104470003,
+          "sha256": "5d4cee649141e3535eafb8870f1d2abfa887a1fddcebc6d51ab055d3e882dbfd",
+          "base64Length": 4372,
+          "chunks": 1
+        },
+        {
+          "index": 6,
+          "seed": 104470007,
+          "sha256": "02d817d701e75a8f36f8640484535328d9c6226dbd29fdd8f85d490f292abea2",
+          "base64Length": 8728,
+          "chunks": 1
+        },
+        {
+          "index": 10,
+          "seed": 104470011,
+          "sha256": "171735254f7194c3725904bd6073e067d6aacfb0f72a23ceae7507f0a079fdfd",
+          "base64Length": 6552,
+          "chunks": 1
+        },
+        {
+          "index": 14,
+          "seed": 104470015,
+          "sha256": "17cd733b7b65872446831cce291da1e1444905c7fd4bf2a37af9c4fcf4b71e90",
+          "base64Length": 5652,
+          "chunks": 1
+        },
+        {
+          "index": 18,
+          "seed": 104470019,
+          "sha256": "08b865cee2499c9a54355643c35825135e760df19146d0ea71228e1e53940588",
+          "base64Length": 2928,
+          "chunks": 1
+        },
+        {
+          "index": 22,
+          "seed": 104470023,
+          "sha256": "0df90ab433aafd4ae8d40020b53e01bd7832f1b4de05e5264490d281aec9d537",
+          "base64Length": 5152,
+          "chunks": 1
+        },
+        {
+          "index": 26,
+          "seed": 104470027,
+          "sha256": "3e4fa6ecf078bc4a52249e15fea4c640101a89c219f7cf9240c36b7e81213f34",
+          "base64Length": 5264,
+          "chunks": 1
+        },
+        {
+          "index": 30,
+          "seed": 104470031,
+          "sha256": "c89f78dcff8b8c42548922db850098979e27fbf4c301aade5ff144f7d398c515",
+          "base64Length": 2384,
+          "chunks": 1
+        },
+        {
+          "index": 34,
+          "seed": 104470035,
+          "sha256": "d859d5ff76e8186a49a78ea67bdea987a8cdfe552f7b1a414270d3bbf061c912",
+          "base64Length": 5692,
+          "chunks": 1
+        },
+        {
+          "index": 38,
+          "seed": 104470039,
+          "sha256": "6b38d4b1f983ce6c8d7e54fadf80d03038ea20b239fdc134c8b6b0d34d8427d6",
+          "base64Length": 9800,
+          "chunks": 1
+        },
+        {
+          "index": 42,
+          "seed": 104470043,
+          "sha256": "5e77d20d4d36aa23fb68d075b889734630a680895efb23ef5c1ea4b4265e723b",
+          "base64Length": 3936,
+          "chunks": 1
+        },
+        {
+          "index": 46,
+          "seed": 104470047,
+          "sha256": "decccc11ff18ba3421d0af5dbe534ae81ae263aa8601568fe2e91da1f293ed9d",
+          "base64Length": 3744,
+          "chunks": 1
+        },
+        {
+          "index": 50,
+          "seed": 104470051,
+          "sha256": "6cdfed7bb520525d7402f1465e52763afb5e78ef7c6835a1048e49723e0f65f2",
+          "base64Length": 2292,
+          "chunks": 1
+        },
+        {
+          "index": 54,
+          "seed": 104470055,
+          "sha256": "cf23f7e8e6bcfe59ce2a68f208f1eded809ce71a57a790b2acb3da0db67ee48d",
+          "base64Length": 6052,
+          "chunks": 1
+        },
+        {
+          "index": 58,
+          "seed": 104470059,
+          "sha256": "434799b61abec47e0ab67e306e13c9ef8f34578d9f2e16c2b9535d4f5bd097f6",
+          "base64Length": 4608,
+          "chunks": 1
+        },
+        {
+          "index": 62,
+          "seed": 104470063,
+          "sha256": "1d78f18cbfe4f9430e38f7399720f0658e43365ca6844855256992b2c5b58361",
+          "base64Length": 4980,
+          "chunks": 1
+        },
+        {
+          "index": 66,
+          "seed": 104470067,
+          "sha256": "de5d147d92a0f5f6c72f28df8bfecaf40fdd369ce8976bbf84d5f0c03c0dd6a0",
+          "base64Length": 4392,
+          "chunks": 1
+        },
+        {
+          "index": 70,
+          "seed": 104470071,
+          "sha256": "24ead7c294d38291b028449bb3f9f0ea9bb9d2629354741fc5a7dec5566285a9",
+          "base64Length": 3840,
+          "chunks": 1
+        },
+        {
+          "index": 74,
+          "seed": 104470075,
+          "sha256": "26f1ab84c94051f804019bbe4f4bb958f422208af427b32623a6713e700f698b",
+          "base64Length": 4980,
+          "chunks": 1
+        },
+        {
+          "index": 78,
+          "seed": 104470079,
+          "sha256": "62278b0794f8088ca321114b07472fe87828a1e21cc02a40f7a5cee40cacfa6d",
+          "base64Length": 3968,
+          "chunks": 1
+        },
+        {
+          "index": 82,
+          "seed": 104470083,
+          "sha256": "998489008dc0fbcc65ad471c3efe5f449acdb0c5d118bc32c47dfb4b37ab5181",
+          "base64Length": 4284,
+          "chunks": 1
+        },
+        {
+          "index": 86,
+          "seed": 104470087,
+          "sha256": "e910652be6cfa96208621f3f392a2aa0025f6c75199b224ee4721ec471f4534b",
+          "base64Length": 2584,
+          "chunks": 1
+        },
+        {
+          "index": 90,
+          "seed": 104470091,
+          "sha256": "3ccb1eac3cf47e6905675092cccc2d1e97a9d4adf44071dd08437537d2befd69",
+          "base64Length": 5848,
+          "chunks": 1
+        },
+        {
+          "index": 94,
+          "seed": 104470095,
+          "sha256": "ed509bc88f5f499205ddbefe4a8d490ccbc216d6bf350e8ebfe8fe16307fc005",
+          "base64Length": 5640,
+          "chunks": 1
+        }
+      ]
+    },
+    {
+      "shard": 3,
+      "jobId": 164744043318,
+      "hostedConclusion": "failure",
+      "rawSha256": "e46786f86bb6f87a4a1f82d0a284d81d5fac0141c9bba6488ce5f702aa5bf688",
+      "gzipSha256": "9dae74bb105b6ca56d2620d7782ae7f66476a79cabdda9435e385b1cf217f64a",
+      "failureReceiptSha256": "d6cda03c51b8b0f667bdee328037d3149ea182fa298d3ed4bfeadc8702279d81",
+      "counts": {
+        "games": 24,
+        "phases": 882,
+        "windows": 1069,
+        "serializedPairs": 171
+      },
+      "statDifferenceMismatchCount": 57,
+      "mismatches": [
+        {
+          "index": 15,
+          "seed": 104470016,
+          "seat": "player-3",
+          "round": 9,
+          "oldId": "minion-747",
+          "heldId": "minion-943",
+          "recordedAtProbe": [
+            -40,
+            -24
+          ],
+          "serializedRecompute": [
+            -71,
+            -71
+          ]
+        },
+        {
+          "index": 23,
+          "seed": 104470024,
+          "seat": "player-5",
+          "round": 9,
+          "oldId": "minion-107",
+          "heldId": "minion-873",
+          "recordedAtProbe": [
+            -24,
+            -21
+          ],
+          "serializedRecompute": [
+            -25,
+            -22
+          ]
+        },
+        {
+          "index": 23,
+          "seed": 104470024,
+          "seat": "player-5",
+          "round": 10,
+          "oldId": "minion-107",
+          "heldId": "minion-873",
+          "recordedAtProbe": [
+            -26,
+            -36
+          ],
+          "serializedRecompute": [
+            -28,
+            -52
+          ]
+        },
+        {
+          "index": 23,
+          "seed": 104470024,
+          "seat": "player-5",
+          "round": 11,
+          "oldId": "minion-107",
+          "heldId": "minion-873",
+          "recordedAtProbe": [
+            -32,
+            -56
+          ],
+          "serializedRecompute": [
+            -34,
+            -75
+          ]
+        },
+        {
+          "index": 31,
+          "seed": 104470032,
+          "seat": "player-2",
+          "round": 9,
+          "oldId": "minion-357",
+          "heldId": "minion-612",
+          "recordedAtProbe": [
+            -16,
+            -11
+          ],
+          "serializedRecompute": [
+            -20,
+            -14
+          ]
+        },
+        {
+          "index": 31,
+          "seed": 104470032,
+          "seat": "player-2",
+          "round": 10,
+          "oldId": "minion-357",
+          "heldId": "minion-612",
+          "recordedAtProbe": [
+            -20,
+            -14
+          ],
+          "serializedRecompute": [
+            -24,
+            -17
+          ]
+        },
+        {
+          "index": 31,
+          "seed": 104470032,
+          "seat": "player-2",
+          "round": 11,
+          "oldId": "minion-357",
+          "heldId": "minion-612",
+          "recordedAtProbe": [
+            -24,
+            -17
+          ],
+          "serializedRecompute": [
+            -28,
+            -20
+          ]
+        },
+        {
+          "index": 31,
+          "seed": 104470032,
+          "seat": "player-2",
+          "round": 12,
+          "oldId": "minion-357",
+          "heldId": "minion-612",
+          "recordedAtProbe": [
+            -28,
+            -20
+          ],
+          "serializedRecompute": [
+            -32,
+            -23
+          ]
+        },
+        {
+          "index": 39,
+          "seed": 104470040,
+          "seat": "player-1",
+          "round": 10,
+          "oldId": "minion-266",
+          "heldId": "minion-1096",
+          "recordedAtProbe": [
+            -9,
+            -9
+          ],
+          "serializedRecompute": [
+            -10,
+            -10
+          ]
+        },
+        {
+          "index": 39,
+          "seed": 104470040,
+          "seat": "player-1",
+          "round": 11,
+          "oldId": "minion-266",
+          "heldId": "minion-1096",
+          "recordedAtProbe": [
+            -13,
+            -13
+          ],
+          "serializedRecompute": [
+            -14,
+            -14
+          ]
+        },
+        {
+          "index": 39,
+          "seed": 104470040,
+          "seat": "player-1",
+          "round": 12,
+          "oldId": "minion-266",
+          "heldId": "minion-1096",
+          "recordedAtProbe": [
+            -14,
+            -14
+          ],
+          "serializedRecompute": [
+            -15,
+            -15
+          ]
+        },
+        {
+          "index": 39,
+          "seed": 104470040,
+          "seat": "player-1",
+          "round": 13,
+          "oldId": "minion-266",
+          "heldId": "minion-1096",
+          "recordedAtProbe": [
+            -15,
+            -15
+          ],
+          "serializedRecompute": [
+            -16,
+            -16
+          ]
+        },
+        {
+          "index": 39,
+          "seed": 104470040,
+          "seat": "player-1",
+          "round": 16,
+          "oldId": "minion-732",
+          "heldId": "minion-1807",
+          "recordedAtProbe": [
+            -101,
+            -389
+          ],
+          "serializedRecompute": [
+            -117,
+            -511
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 9,
+          "oldId": "minion-516",
+          "heldId": "minion-685",
+          "recordedAtProbe": [
+            -13,
+            -11
+          ],
+          "serializedRecompute": [
+            -15,
+            -11
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 9,
+          "oldId": "minion-516",
+          "heldId": "minion-848",
+          "recordedAtProbe": [
+            -13,
+            -11
+          ],
+          "serializedRecompute": [
+            -15,
+            -11
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 9,
+          "oldId": "minion-394",
+          "heldId": "minion-847",
+          "recordedAtProbe": [
+            -69,
+            -58
+          ],
+          "serializedRecompute": [
+            -71,
+            -58
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-6",
+          "round": 9,
+          "oldId": "minion-275",
+          "heldId": "minion-596",
+          "recordedAtProbe": [
+            -66,
+            -53
+          ],
+          "serializedRecompute": [
+            -68,
+            -53
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 10,
+          "oldId": "minion-516",
+          "heldId": "minion-1025",
+          "recordedAtProbe": [
+            -12,
+            -8
+          ],
+          "serializedRecompute": [
+            -14,
+            -8
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 10,
+          "oldId": "minion-394",
+          "heldId": "minion-847",
+          "recordedAtProbe": [
+            -82,
+            -69
+          ],
+          "serializedRecompute": [
+            -84,
+            -69
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-6",
+          "round": 11,
+          "oldId": "minion-275",
+          "heldId": "minion-596",
+          "recordedAtProbe": [
+            -122,
+            -103
+          ],
+          "serializedRecompute": [
+            -124,
+            -103
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 11,
+          "oldId": "minion-952",
+          "heldId": "minion-586",
+          "recordedAtProbe": [
+            -30,
+            -32
+          ],
+          "serializedRecompute": [
+            -32,
+            -32
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 11,
+          "oldId": "minion-394",
+          "heldId": "minion-847",
+          "recordedAtProbe": [
+            -91,
+            -78
+          ],
+          "serializedRecompute": [
+            -93,
+            -78
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-7",
+          "round": 12,
+          "oldId": "minion-445",
+          "heldId": "minion-1362",
+          "recordedAtProbe": [
+            -30,
+            -17
+          ],
+          "serializedRecompute": [
+            -32,
+            -17
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 12,
+          "oldId": "minion-952",
+          "heldId": "minion-586",
+          "recordedAtProbe": [
+            -32,
+            -32
+          ],
+          "serializedRecompute": [
+            -34,
+            -32
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 12,
+          "oldId": "minion-394",
+          "heldId": "minion-847",
+          "recordedAtProbe": [
+            -88,
+            -73
+          ],
+          "serializedRecompute": [
+            -90,
+            -73
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-6",
+          "round": 12,
+          "oldId": "minion-275",
+          "heldId": "minion-596",
+          "recordedAtProbe": [
+            -154,
+            -125
+          ],
+          "serializedRecompute": [
+            -156,
+            -125
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-2",
+          "round": 13,
+          "oldId": "minion-1014",
+          "heldId": "minion-1030",
+          "recordedAtProbe": [
+            -6,
+            -2
+          ],
+          "serializedRecompute": [
+            -8,
+            -2
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-5",
+          "round": 13,
+          "oldId": "minion-614",
+          "heldId": "minion-1444",
+          "recordedAtProbe": [
+            -102,
+            -76
+          ],
+          "serializedRecompute": [
+            -118,
+            -88
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-6",
+          "round": 13,
+          "oldId": "minion-275",
+          "heldId": "minion-596",
+          "recordedAtProbe": [
+            -182,
+            -149
+          ],
+          "serializedRecompute": [
+            -184,
+            -149
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 13,
+          "oldId": "minion-952",
+          "heldId": "minion-586",
+          "recordedAtProbe": [
+            -34,
+            -32
+          ],
+          "serializedRecompute": [
+            -36,
+            -32
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-1",
+          "round": 13,
+          "oldId": "minion-394",
+          "heldId": "minion-847",
+          "recordedAtProbe": [
+            -90,
+            -73
+          ],
+          "serializedRecompute": [
+            -92,
+            -73
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-5",
+          "round": 14,
+          "oldId": "minion-614",
+          "heldId": "minion-1444",
+          "recordedAtProbe": [
+            -118,
+            -88
+          ],
+          "serializedRecompute": [
+            -134,
+            -100
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-6",
+          "round": 14,
+          "oldId": "minion-275",
+          "heldId": "minion-596",
+          "recordedAtProbe": [
+            -215,
+            -172
+          ],
+          "serializedRecompute": [
+            -217,
+            -172
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-6",
+          "round": 15,
+          "oldId": "minion-275",
+          "heldId": "minion-596",
+          "recordedAtProbe": [
+            -247,
+            -200
+          ],
+          "serializedRecompute": [
+            -249,
+            -200
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-5",
+          "round": 15,
+          "oldId": "minion-614",
+          "heldId": "minion-1444",
+          "recordedAtProbe": [
+            -144,
+            -108
+          ],
+          "serializedRecompute": [
+            -160,
+            -120
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-5",
+          "round": 16,
+          "oldId": "minion-614",
+          "heldId": "minion-1444",
+          "recordedAtProbe": [
+            -160,
+            -120
+          ],
+          "serializedRecompute": [
+            -176,
+            -132
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-5",
+          "round": 17,
+          "oldId": "minion-614",
+          "heldId": "minion-1444",
+          "recordedAtProbe": [
+            -176,
+            -132
+          ],
+          "serializedRecompute": [
+            -192,
+            -144
+          ]
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "seat": "player-5",
+          "round": 18,
+          "oldId": "minion-614",
+          "heldId": "minion-1444",
+          "recordedAtProbe": [
+            -192,
+            -144
+          ],
+          "serializedRecompute": [
+            -212,
+            -159
+          ]
+        },
+        {
+          "index": 47,
+          "seed": 104470048,
+          "seat": "player-3",
+          "round": 10,
+          "oldId": "minion-83",
+          "heldId": "minion-827",
+          "recordedAtProbe": [
+            -33,
+            -38
+          ],
+          "serializedRecompute": [
+            -45,
+            -50
+          ]
+        },
+        {
+          "index": 47,
+          "seed": 104470048,
+          "seat": "player-1",
+          "round": 16,
+          "oldId": "minion-920",
+          "heldId": "minion-1048",
+          "recordedAtProbe": [
+            -24,
+            -35
+          ],
+          "serializedRecompute": [
+            -30,
+            -40
+          ]
+        },
+        {
+          "index": 51,
+          "seed": 104470052,
+          "seat": "player-1",
+          "round": 16,
+          "oldId": "minion-46",
+          "heldId": "minion-1696",
+          "recordedAtProbe": [
+            -307,
+            -295
+          ],
+          "serializedRecompute": [
+            -315,
+            -306
+          ]
+        },
+        {
+          "index": 55,
+          "seed": 104470056,
+          "seat": "player-6",
+          "round": 17,
+          "oldId": "minion-993",
+          "heldId": "minion-2069",
+          "recordedAtProbe": [
+            -60,
+            -104
+          ],
+          "serializedRecompute": [
+            -66,
+            -104
+          ]
+        },
+        {
+          "index": 63,
+          "seed": 104470064,
+          "seat": "player-4",
+          "round": 12,
+          "oldId": "minion-84",
+          "heldId": "minion-1027",
+          "recordedAtProbe": [
+            -15,
+            -12
+          ],
+          "serializedRecompute": [
+            -16,
+            -13
+          ]
+        },
+        {
+          "index": 63,
+          "seed": 104470064,
+          "seat": "player-4",
+          "round": 13,
+          "oldId": "minion-84",
+          "heldId": "minion-1027",
+          "recordedAtProbe": [
+            -28,
+            -21
+          ],
+          "serializedRecompute": [
+            -29,
+            -22
+          ]
+        },
+        {
+          "index": 63,
+          "seed": 104470064,
+          "seat": "player-4",
+          "round": 14,
+          "oldId": "minion-84",
+          "heldId": "minion-1027",
+          "recordedAtProbe": [
+            -29,
+            -22
+          ],
+          "serializedRecompute": [
+            -30,
+            -23
+          ]
+        },
+        {
+          "index": 63,
+          "seed": 104470064,
+          "seat": "player-4",
+          "round": 15,
+          "oldId": "minion-84",
+          "heldId": "minion-1027",
+          "recordedAtProbe": [
+            -37,
+            -30
+          ],
+          "serializedRecompute": [
+            -38,
+            -31
+          ]
+        },
+        {
+          "index": 63,
+          "seed": 104470064,
+          "seat": "player-3",
+          "round": 19,
+          "oldId": "minion-79",
+          "heldId": "minion-1852",
+          "recordedAtProbe": [
+            -528,
+            -384
+          ],
+          "serializedRecompute": [
+            -576,
+            -432
+          ]
+        },
+        {
+          "index": 75,
+          "seed": 104470076,
+          "seat": "player-7",
+          "round": 15,
+          "oldId": "minion-628",
+          "heldId": "minion-1742",
+          "recordedAtProbe": [
+            -75,
+            -74
+          ],
+          "serializedRecompute": [
+            -78,
+            -77
+          ]
+        },
+        {
+          "index": 75,
+          "seed": 104470076,
+          "seat": "player-7",
+          "round": 16,
+          "oldId": "minion-628",
+          "heldId": "minion-1742",
+          "recordedAtProbe": [
+            -81,
+            -81
+          ],
+          "serializedRecompute": [
+            -84,
+            -84
+          ]
+        },
+        {
+          "index": 75,
+          "seed": 104470076,
+          "seat": "player-7",
+          "round": 17,
+          "oldId": "minion-628",
+          "heldId": "minion-1742",
+          "recordedAtProbe": [
+            -93,
+            -93
+          ],
+          "serializedRecompute": [
+            -96,
+            -96
+          ]
+        },
+        {
+          "index": 75,
+          "seed": 104470076,
+          "seat": "player-7",
+          "round": 18,
+          "oldId": "minion-628",
+          "heldId": "minion-1742",
+          "recordedAtProbe": [
+            -96,
+            -96
+          ],
+          "serializedRecompute": [
+            -99,
+            -99
+          ]
+        },
+        {
+          "index": 91,
+          "seed": 104470092,
+          "seat": "player-5",
+          "round": 11,
+          "oldId": "minion-313",
+          "heldId": "minion-778",
+          "recordedAtProbe": [
+            -19,
+            -7
+          ],
+          "serializedRecompute": [
+            -25,
+            -12
+          ]
+        },
+        {
+          "index": 91,
+          "seed": 104470092,
+          "seat": "player-4",
+          "round": 15,
+          "oldId": "minion-446",
+          "heldId": "minion-1337",
+          "recordedAtProbe": [
+            -59,
+            -65
+          ],
+          "serializedRecompute": [
+            -67,
+            -75
+          ]
+        },
+        {
+          "index": 91,
+          "seed": 104470092,
+          "seat": "player-4",
+          "round": 16,
+          "oldId": "minion-446",
+          "heldId": "minion-1337",
+          "recordedAtProbe": [
+            -69,
+            -77
+          ],
+          "serializedRecompute": [
+            -77,
+            -87
+          ]
+        },
+        {
+          "index": 91,
+          "seed": 104470092,
+          "seat": "player-4",
+          "round": 17,
+          "oldId": "minion-1349",
+          "heldId": "minion-1175",
+          "recordedAtProbe": [
+            -51,
+            -21
+          ],
+          "serializedRecompute": [
+            -59,
+            -31
+          ]
+        },
+        {
+          "index": 91,
+          "seed": 104470092,
+          "seat": "player-4",
+          "round": 17,
+          "oldId": "minion-446",
+          "heldId": "minion-1337",
+          "recordedAtProbe": [
+            -77,
+            -87
+          ],
+          "serializedRecompute": [
+            -85,
+            -97
+          ]
+        },
+        {
+          "index": 91,
+          "seed": 104470092,
+          "seat": "player-4",
+          "round": 18,
+          "oldId": "minion-1349",
+          "heldId": "minion-1175",
+          "recordedAtProbe": [
+            -59,
+            -31
+          ],
+          "serializedRecompute": [
+            -63,
+            -36
+          ]
+        }
+      ],
+      "rawLineReceipts": [
+        {
+          "index": 3,
+          "seed": 104470004,
+          "sha256": "c500f32f08af19188f0d7798c6a5a9a9daa1847e94073c100bdcdb26b8a3cdd2",
+          "base64Length": 3764,
+          "chunks": 1
+        },
+        {
+          "index": 7,
+          "seed": 104470008,
+          "sha256": "7122671429e81e286f803a77176da04c135d5127377e2653c02e6ceee2bf4b7d",
+          "base64Length": 4692,
+          "chunks": 1
+        },
+        {
+          "index": 11,
+          "seed": 104470012,
+          "sha256": "5cffceb62dc44428073251ce12d0da67ac27be3f094169e47c846f9143f2d61f",
+          "base64Length": 3676,
+          "chunks": 1
+        },
+        {
+          "index": 15,
+          "seed": 104470016,
+          "sha256": "8b33321bb9fb0f2a21c7f3ef66b711332b9d8fa951675ecab952fa2715844ce9",
+          "base64Length": 4764,
+          "chunks": 1
+        },
+        {
+          "index": 19,
+          "seed": 104470020,
+          "sha256": "1cb977c6f9805caca8d359bab966451b4b0f4e8c2e96664783064b0a052e690f",
+          "base64Length": 4832,
+          "chunks": 1
+        },
+        {
+          "index": 23,
+          "seed": 104470024,
+          "sha256": "dcc5bc050be4321d4e94f763b649b45ef3c2fe8827a25f0e4dbd74fc50dd3a81",
+          "base64Length": 4756,
+          "chunks": 1
+        },
+        {
+          "index": 27,
+          "seed": 104470028,
+          "sha256": "e51ef6bf183a8cc066c66c3f5d824f90b4385aa4f2766f811239ef48d2cf97ea",
+          "base64Length": 4248,
+          "chunks": 1
+        },
+        {
+          "index": 31,
+          "seed": 104470032,
+          "sha256": "251d2c61194cb5ab50211f965444ee5ea5e13c747a3f0cde55f29e07efe9709e",
+          "base64Length": 4424,
+          "chunks": 1
+        },
+        {
+          "index": 35,
+          "seed": 104470036,
+          "sha256": "830dcae25fec5a4e294ad96a09934cb79151efc1280e0cbbba04fa7e4b5991da",
+          "base64Length": 3948,
+          "chunks": 1
+        },
+        {
+          "index": 39,
+          "seed": 104470040,
+          "sha256": "28266e6495bf0fe186c330978a1b4610ccedabd25cc7ecf88a1c371749f60cc1",
+          "base64Length": 5228,
+          "chunks": 1
+        },
+        {
+          "index": 43,
+          "seed": 104470044,
+          "sha256": "5b7e4f91f481643b9db3fdd2b8d81b142aadcf0fc02aa55f53b2192db2970280",
+          "base64Length": 7576,
+          "chunks": 1
+        },
+        {
+          "index": 47,
+          "seed": 104470048,
+          "sha256": "756519934eaf4655aa26ebee796b71e7aff129847124e09d193fba74dc217112",
+          "base64Length": 5216,
+          "chunks": 1
+        },
+        {
+          "index": 51,
+          "seed": 104470052,
+          "sha256": "49023d5b3a49a4a24eeca94900884a62a3725766b87e31ec028c8eeaf6197122",
+          "base64Length": 6480,
+          "chunks": 1
+        },
+        {
+          "index": 55,
+          "seed": 104470056,
+          "sha256": "29351466200481fa92f607fb94c21e4e5feeb302cde2b84c6dcad195bfac29f9",
+          "base64Length": 4948,
+          "chunks": 1
+        },
+        {
+          "index": 59,
+          "seed": 104470060,
+          "sha256": "3d1bf8817ae2ed3ec41e8c44599b757adb834cdc16825b9cc2661fd2508a981b",
+          "base64Length": 3072,
+          "chunks": 1
+        },
+        {
+          "index": 63,
+          "seed": 104470064,
+          "sha256": "17bc42350f64af94714d4df485d4ed57fc221c15f498505c24d0cac8424d3a67",
+          "base64Length": 6828,
+          "chunks": 1
+        },
+        {
+          "index": 67,
+          "seed": 104470068,
+          "sha256": "f3aa79b58a764ba584804f5ed67bd85b5367dfab7e50c09301555190f334fb2c",
+          "base64Length": 3228,
+          "chunks": 1
+        },
+        {
+          "index": 71,
+          "seed": 104470072,
+          "sha256": "a88e484d52964256cf864a23ac9dad6e03e68da4be65de6a6b1c735c0351cf5e",
+          "base64Length": 5308,
+          "chunks": 1
+        },
+        {
+          "index": 75,
+          "seed": 104470076,
+          "sha256": "8ebeaf98fc792b97838f62abf3a7b66bf42a9b320ea2c6a630fb7a0ed2d821b5",
+          "base64Length": 5380,
+          "chunks": 1
+        },
+        {
+          "index": 79,
+          "seed": 104470080,
+          "sha256": "0fa77c7ec6b61d7593b4da8791f5eea58ca2c0b5ff594cbedc8ac03fcb147963",
+          "base64Length": 3556,
+          "chunks": 1
+        },
+        {
+          "index": 83,
+          "seed": 104470084,
+          "sha256": "cd38d1cc91cf6608f63639043f6374b99defc4a87cc87d410c6e6fa39311b9ba",
+          "base64Length": 3844,
+          "chunks": 1
+        },
+        {
+          "index": 87,
+          "seed": 104470088,
+          "sha256": "5574d5453dfe1ed53784ad166460e69e821779d341b39fd0b8656426fe622c6f",
+          "base64Length": 4184,
+          "chunks": 1
+        },
+        {
+          "index": 91,
+          "seed": 104470092,
+          "sha256": "c696abab61864acb03bd17283c04c429274c04070b98ff03e6a0674c0cb5a974",
+          "base64Length": 5144,
+          "chunks": 1
+        },
+        {
+          "index": 95,
+          "seed": 104470096,
+          "sha256": "d12c8ae45cdb19db6015e26099012a7c6b6c8f614733a5e10c3da38baaf68366",
+          "base64Length": 4384,
+          "chunks": 1
+        }
+      ]
+    }
+  ],
+  "promotion": false,
+  "strictConclusion": null
+}

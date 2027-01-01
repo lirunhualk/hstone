@@ -1,0 +1,22 @@
+import assert from "node:assert/strict";
+import {createGame,inspectR292IdenticalSwap,gameReducer} from "../lib/game/engine.ts";
+import {LIVE_ROSTER_VERSION as V} from "../lib/game/content.ts";
+import {FROSTLAMP_SEASON_ID as F} from "../lib/game/frostlamp-season.ts";
+import {buy,restore} from "./lesser-coil-retirement-fixtures.ts";
+const ID="s15-BG37_005";
+function setup(){
+ let s=createGame(1,1000,F,V);s.round=9;s.lobbySystemsEnabled=false;s.systemEventId=null;s.pendingInteraction=null;
+ for(const p of s.players){for(const m of p.shop)s.pool[m.definitionId]=(s.pool[m.definitionId]??0)+m.poolCopies;for(const c of [p.spellShop,...p.additionalSpellShop])if(c)s.spellPool[c.definitionId]=(s.spellPool[c.definitionId]??0)+1;p.heroPowerId=null;p.heroPowerCounters={};p.trinketIds=[];p.trinketCounters={};p.trinketSelections={};p.board=[];p.hand=[];p.ghostHand=[];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.gold=100;p.goldSpentThisTurn=0;p.tavernTier=6;}
+ for(const id of [ID,"BG29_611","BG29_611","BG31_330","BG31_330","s15-BG26_146","BG26_146"]){const use=s.pool[id]>0?id:id==="s15-BG26_146"?"BG31_816":id;s=buy(s,use);}
+ s=buy(s,ID,false);
+ const p=s.players[0],held=p.hand.find(c=>c.kind==="minion"&&c.definitionId===ID),old=p.board.find(c=>c.definitionId===ID);
+ assert.ok(held&&old);assert.equal(p.board.length,7);held.attack=old.attack+2;held.health=old.health+3;
+ return restore(s);
+}
+function observe(s){const p=s.players[0];return inspectR292IdenticalSwap(s,p,{profile:"balanced",round:s.round,tier:p.tavernTier,gold:p.gold,handSize:p.hand.length,heldMinions:1,heldSpells:0,boardSize:p.board.length,boardStats:p.board.reduce((n,m)=>n+m.attack+m.health,0),frozen:false,actions:1,refreshes:0,stopReason:"budget",refreshCost:1,refreshCurrency:"gold",freeRefreshAvailable:false,lowGoldSpellWindow:false,costlessSpellWindow:null});}
+const s=setup(),before=JSON.stringify(s),r=observe(s);console.log("R292_CTRL",JSON.stringify(r));assert.equal(JSON.stringify(s),before);assert.equal(r.pairs.length,1);assert.equal(r.pairs[0].reason,"strict");
+const pair=r.pairs[0];let human=gameReducer(s,{type:"SELL_MINION",boardIndex:pair.index});human=gameReducer(human,{type:"PLAY_HAND_CARD",cardInstanceId:pair.held.instanceId,boardIndex:pair.index});assert.equal(human.players[0].gold,s.players[0].gold+1);assert.equal(human.players[0].board[pair.index].instanceId,pair.held.instanceId);assert.equal(human.pool[ID],s.pool[ID]+1);restore(human);
+const weak=structuredClone(s);weak.players[0].hand[0].attack=pair.old.attack;weak.players[0].hand[0].health=pair.old.health;assert.equal(observe(weak).pairs[0].reason,"noStatDominance");
+const temporary=structuredClone(s);temporary.players[0].hand[0].temporaryAttack=1;assert.equal(observe(temporary).pairs[0].reason,"attachmentOrDynamicLedger");
+const side=structuredClone(s);side.players[0].heroPowerId="hero-power-smart-savings";assert.equal(observe(side).pairs[0].reason,"nativeSideEffect");
+console.log("R292_CONTROLS_OK static positive actual human native sell/play, insufficient stat, temporary ledger, sale side effect; no natural seeds");

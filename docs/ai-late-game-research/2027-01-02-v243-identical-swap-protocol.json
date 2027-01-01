@@ -1,0 +1,51 @@
+{
+  "round": 292,
+  "parent": "389466b9c452358076c910f8d32839701af5b69a",
+  "version": "v243",
+  "formalAI": "v6",
+  "purpose": "independent detached diagnosis only; no hypothesis deployment",
+  "manifestSha256": "60b22e71bd92b17607e070e52a006dd2739418ef56224c2e875c316eb508c2a0",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "07ecb9429d918969a5a90f165f6d3577cc36a99215ba35098a4542bf795c953d",
+    "scripts/r292-identical-swap-runner.ts": "76a26f53ea5a6b924b3840c79201df2a52428eef2bb35cc587ff514664137145",
+    "scripts/r292-identical-swap-controls.mjs": "3186d8db58d90ec85f9ddd4a93545a6a93879a660106851900bbe1a88986e0cd",
+    "scripts/r292-identical-swap-summary.mjs": "c76e34aa5f973e293f240e9597493744f2830e286147dcfa5eff39726f7d89d0"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "080876e1ae9b015eef4a4632d9af6dadb86f7f91ce5f3b58ddf2f6124b00068e",
+    "lib/game/content.ts": "074d4efba59a779a1d962db044efe0f7f510c0ac4f23c9bd0cf5b4010e15d434",
+    "lib/game/types.ts": "c4bcac0639b3fc6b66d7da658783079a38789ebbfd2a6e663ca6c14126ca7670",
+    "lib/game/save.ts": "cf600312e3d39c5dcac2c7a8b8d1ec9fa5e205f4ff6f3d8d9d970ec214311e96",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/ai-composition.ts": "a443cec15e30216c0789c41b0b69119679fd3461504d3a239a1fd3ed55bfc304",
+    "lib/game/s15-rotation-v243.ts": "4aac67707cf9c005b40b43a52d207ec454731a054b2cacdef636876ebde2d0e8"
+  },
+  "observerPatchSha256": "e6c4f6d7169a2584345081e889b3c0057d7949bd2f264908bbeada0b308dc03e",
+  "histExposure": "R290 271 same-ID physical board/hand pairs across 43 games all seven profiles, only exposure; no hand stats/golden recorded",
+  "strictEligibility": [
+    "real completed R9+ tier>=4 seven living bodies AI recruit stop; no action-limit/lethal/pending stop",
+    "same exact ordinary definition with two poolCopies=1 owners, no other ordinary/wildcard or pending triple/discover/card/system spell; legal native hand action, not reserved",
+    "strict immediate hand stat attack and health each >= original, at least one +2",
+    "seven frozen static complete native-only prints; no other dynamic or on-recruit effects, all non-stat instance fields identical except instanceId",
+    "no temporary/combat/learned/attachment/gem/effect counter ledger data",
+    "real SELL_MINION same physical slot expected +1gold +1 stock, then PLAY_HAND_CARD into exact vacated slot expected hand removal and cardsPlayedThisTurn+1 only; full detached clone equality after each native transition, no RNG change or unintended effects",
+    "actual following combat identity incidence recorded descriptively only; no outcome consulted"
+  ],
+  "staticWhitelist": {
+    "frostlamp-lodge-warden": "static other-friendly combat deathrattle health",
+    "s15-BG37_005": "printed resilient keyword only",
+    "s15-BG25_016": "static combat rally remove opponent target keywords",
+    "s15-BG19_010": "static deathrattle turtle token summon",
+    "s15-BG26_800": "static deathrattle fixed cub token summons",
+    "s15-BG36_620": "static start of combat all other damage",
+    "s15-BG26_805": "static combat-wide start attack"
+  },
+  "strictGate": {
+    "independentGamesMin": 12,
+    "coveredProfiles": 7,
+    "everyPhaseSaveAndParentStateParity": true,
+    "completeGames": 96,
+    "noReplayOrSupplement": true
+  },
+  "interpretation": "Even if strict gate passes this is not combat-strength or win evidence. Independent fresh dev/OOS only; no old diagnostic tuning. All rejected pairs/failures retained; no hidden data enters strategy."
+}
