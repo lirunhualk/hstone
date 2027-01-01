@@ -1,3 +1,4 @@
+import {S15_V241_ROSTER_VERSION} from "../lib/game/s15-rotation-v241.ts";
 import {S15_V163_ROSTER_VERSION} from "../lib/game/s15-rotation-v163.ts";
 import {advanceHeadlessGameWithBonusKeywordGainDiagnostics} from "../lib/game/engine.ts";
 import * as targetedBuffClassifier from "../scripts/diagnose-ai-targeted-buff-retention.ts";
@@ -598,7 +599,7 @@ test("actual upgrade observer uses own previous completed battle damage and leav
 });
 
 test("actual AI manual refresh pulses close into paid purchases or left-visible outcomes without changing play",()=>{
-  const setup=(strong:boolean,version:typeof LIVE_ROSTER_VERSION|typeof S15_V95_ROSTER_VERSION|typeof S15_V96_ROSTER_VERSION|typeof S15_V97_ROSTER_VERSION|typeof S15_V98_ROSTER_VERSION|typeof S15_V99_ROSTER_VERSION)=>{
+  const setup=(strong:boolean,version:typeof S15_V241_ROSTER_VERSION|typeof S15_V95_ROSTER_VERSION|typeof S15_V96_ROSTER_VERSION|typeof S15_V97_ROSTER_VERSION|typeof S15_V98_ROSTER_VERSION|typeof S15_V99_ROSTER_VERSION)=>{
     const {state,player}=lateRecruit(0xac818,version);
     for(const seat of state.players)seat.isHuman=false;
     player.heroPowerId=null;player.trinketIds=[];
@@ -614,7 +615,7 @@ test("actual AI manual refresh pulses close into paid purchases or left-visible 
     state.pool["BG35_123"]=30;
     return state;
   };
-  for(const version of [S15_V95_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V99_ROSTER_VERSION,LIVE_ROSTER_VERSION] as const)for(const strong of [false,true]){
+  for(const version of [S15_V95_ROSTER_VERSION,S15_V96_ROSTER_VERSION,S15_V97_ROSTER_VERSION,S15_V98_ROSTER_VERSION,S15_V99_ROSTER_VERSION,S15_V241_ROSTER_VERSION] as const)for(const strong of [false,true]){
     const state=setup(strong,version);
     const rows:AiRefreshConversionDiagnostic[]=[];
     const observed=advanceHeadlessGameWithRefreshConversionDiagnostics(state,row=>rows.push(row));
@@ -633,7 +634,7 @@ test("actual AI manual refresh pulses close into paid purchases or left-visible 
 
 test("actual competing purchase closes a previously affordable refresh-pulse offer at unchanged quote",()=>{
   // Tiny deterministic fixture, not a benchmark seed or strength test.
-  const {state,player}=lateRecruit(0xac819,LIVE_ROSTER_VERSION);
+  const {state,player}=lateRecruit(0xac819,S15_V241_ROSTER_VERSION);
   for(const seat of state.players)seat.isHuman=false;
   player.heroPowerId=null;player.trinketIds=[];
   player.gold=4;player.board=plainBodies(6,4);

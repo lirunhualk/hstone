@@ -1,0 +1,82 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 734,
+    "saveChecks": 734,
+    "parityChecks": 734,
+    "nativeOffers": 317,
+    "poolKeyChecks": 734,
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "retired": {
+      "BG32_111": {
+        "phaseObservations": 0,
+        "distinctInstances": 0,
+        "zones": {
+          "shop": 0,
+          "board": 0,
+          "hand": 0,
+          "ghostHand": 0
+        }
+      },
+      "BG35_123": {
+        "phaseObservations": 0,
+        "distinctInstances": 0,
+        "zones": {
+          "shop": 0,
+          "board": 0,
+          "hand": 0,
+          "ghostHand": 0
+        }
+      }
+    }
+  },
+  "old": {
+    "games": 4,
+    "phases": 144,
+    "saveChecks": 144,
+    "parityChecks": 144,
+    "nativeOffers": 63,
+    "poolKeyChecks": 144,
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "retired": {
+      "BG32_111": {
+        "phaseObservations": 39,
+        "distinctInstances": 9,
+        "zones": {
+          "shop": 7,
+          "board": 8,
+          "hand": 20,
+          "ghostHand": 4
+        }
+      },
+      "BG35_123": {
+        "phaseObservations": 24,
+        "distinctInstances": 7,
+        "zones": {
+          "shop": 8,
+          "board": 16,
+          "hand": 0,
+          "ghostHand": 0
+        }
+      }
+    }
+  },
+  "rawSha256": "c6680898c70da1e7d1af929a583f23df15af9735c4649be12277d42b9ddc6528",
+  "formalAiPromotion": false
+}

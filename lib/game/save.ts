@@ -1,3 +1,4 @@
+import {hasV242Rules,isV242RetiredMinion} from "./s15-rotation-v242.ts";
 import {hasV241Rules,isV241RetiredMinion} from "./s15-rotation-v241.ts";
 import {hasV219Rules,S15_GROUNDBREAKER_ID,S15_GROUNDBREAKER_OLD_ID} from "./s15-rotation-v219.ts";
 import {hasV211Rules,isSpellThresholdTrinket,spellThresholdTrinketRules} from "./s15-rotation-v211.ts";
@@ -2952,6 +2953,7 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   if(hasV165Rules(value.contentVersion)&&hasGeneratedSurprisePoolOwnership(value))return false;
   if(hasV191Rules(value.contentVersion)&&hasRetiredMinionPoolOwnership(value,isV191RetiredMinion))return false;
   if(hasV241Rules(value.contentVersion)&&hasRetiredMinionPoolOwnership(value,isV241RetiredMinion))return false;
+  if(hasV242Rules(value.contentVersion)&&hasRetiredMinionPoolOwnership(value,isV242RetiredMinion))return false;
   if(invalidGroundbreakerVersionedOwnership(value,hasV219Rules(value.contentVersion)))return false;
   if(Array.isArray(value.players)&&value.players.some(p=>isRecord(p)&&p.slabPurchaseBuffs!==undefined&&
     (!hasV167Rules(value.contentVersion)||!isRecord(p.slabPurchaseBuffs)||p.slabPurchaseBuffs.round!==value.round||

@@ -1,3 +1,4 @@
+import {hasV242Rules,isV242RetiredMinion} from "./s15-rotation-v242.ts";
 import {hasV241Rules,isV241RetiredMinion} from "./s15-rotation-v241.ts";
 import {S15_GREATER_COPPER_COIL_ID,greaterCopperCoilStats} from "./s15-rotation-v239.ts";
 import {hasV238Rules,isMurlocGrowthTrinket,murkyGrowthStats} from "./s15-rotation-v238.ts";
@@ -20228,7 +20229,8 @@ function drawOrGenerateSpecificWisdomballCopy(
     return pooled;
   }
   const generated = createMinionInstance(state, definitionId, 0);
-  if (!(hasV241Rules(state.contentVersion)&&isV241RetiredMinion(definitionId)) &&
+  if (!(hasV242Rules(state.contentVersion)&&isV242RetiredMinion(definitionId)) &&
+      !(hasV241Rules(state.contentVersion)&&isV241RetiredMinion(definitionId)) &&
       !(hasV191Rules(state.contentVersion)&&isV191GeneratedParent(definitionId)) &&
       !(hasV165Rules(state.contentVersion)&&definitionId===S15_GENERATED_SURPRISE_ID) &&
       definition.collectible !== false &&

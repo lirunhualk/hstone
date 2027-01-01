@@ -1,0 +1,44 @@
+> battlegrounds-solo-local@0.1.0 assets:check
+> node scripts/check-no-card-binaries.mjs
+
+Card-art guard passed: no cached image binaries are tracked.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 lint
+> eslint . --ignore-pattern dist --ignore-pattern .next
+
+[BABEL] Note: The code generator has deoptimised the styling of /tmp/hstone-r289/app/GameClient.tsx as it exceeds the max of 500KB.
+
+/tmp/hstone-r289/lib/game/engine.ts
+  29404:9  warning  'remainingHealth' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/tmp/hstone-r289/scripts/ai-cooperative-cem.ts
+   968:23  warning  '_recordHash' is assigned a value but never used      @typescript-eslint/no-unused-vars
+   979:27  warning  '_checkpointHash' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  1190:25  warning  '_artifactHash' is assigned a value but never used    @typescript-eslint/no-unused-vars
+
+/tmp/hstone-r289/scripts/benchmark-ai-marginal-replacement-v1.ts
+  5:122  warning  'GameState' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/hstone-r289/scripts/benchmark-ai-marginal-spell-v1.ts
+  5:110  warning  'GameState' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/hstone-r289/scripts/benchmark-ai-resource-rally-lead.ts
+  3:8  warning  'assert' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/hstone-r289/scripts/diagnose-ai-shop-funnel-v1.ts
+  113:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/hstone-r289/tests/late-spell-retirement-v242.test.ts
+  9:17  warning  'HERALD' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 9 problems (0 errors, 9 warnings)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 typecheck
+> tsc --noEmit
+
+tests/aberration-deity-foundation.test.ts(1,9): error TS2300: Duplicate identifier 'S15_V241_ROSTER_VERSION'.
+tests/aberration-deity-foundation.test.ts(2,9): error TS2300: Duplicate identifier 'S15_V241_ROSTER_VERSION'.
+tests/late-spell-retirement-v242.test.ts(37,35): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PlayableRosterVersion'.

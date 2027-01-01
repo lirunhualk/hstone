@@ -1,0 +1,22 @@
+{
+  "parent": "997bcea2fcdf9eb93674a254ccd1f9cc1c911566",
+  "manifestSha256": "3cd04d5cbe479a26870938992f03e0a242a099228ca8e7ce22f2b9b84295b7d6",
+  "sourceSha256": {
+    "lib/game/content.ts": "1760af51a3b48a685430e622b6de0f6f111b63e8a58692f4ce0811639a154d06",
+    "lib/game/engine.ts": "080876e1ae9b015eef4a4632d9af6dadb86f7f91ce5f3b58ddf2f6124b00068e",
+    "lib/game/save.ts": "cf600312e3d39c5dcac2c7a8b8d1ec9fa5e205f4ff6f3d8d9d970ec214311e96",
+    "lib/game/s15-rotation-v241.ts": "d7118e2f7194ccdaa18b88286cdcb8efe0341b98390d3dd9fa2c4a6bc421d71b",
+    "lib/game/s15-rotation-v242.ts": "ae3518842d73d170b689ef3bda84b8f85008dabe7603db8ca936433af1ad5f52",
+    "scripts/smoke-s15-v242-late-spell-retirement.ts": "c6be80b2c0e2231fef09fee900f46f1a17ce5c3f5289e6c802be36484e2d0548",
+    "scripts/late-spell-retirement-fixtures.ts": "3004b7ad68677539c2d83f0cfe6d9a8b1bbe5e5b3705a28a3d0524f3d98c9fcc",
+    "scripts/verify-v242-late-spell-retirement-browser.mjs": "f87a9a6550c09a6e6ea3d018e417b7eca641502a20f7be160df2cc7b1d3d085d",
+    "tests/late-spell-retirement-v242.test.ts": "7125f0dab79035f266df9fb1e348602dd233dc885b780cef85edb0b934de6d80",
+    "docs/card-pool-research/2027-01-02-v242-late-spell-retirement-manifest.json": "3cd04d5cbe479a26870938992f03e0a242a099228ca8e7ce22f2b9b84295b7d6"
+  },
+  "scope": "Exact BG32_111 and BG35_123 ordinary eligibility only; preserve generated zero-stock, previous versions and all printed identities. Independent 20+4 natural seeds 104440001–104442000 consumed once upon launch. No AI promotion, no rerun or outcome filtering. Current all phase pool absence, genuine zone snapshots not purchases, strict save, observer parity and old actual parent comparison.",
+  "official": "https://hearthstone.blizzard.com/en-us/news/24316976",
+  "fixed260747": {
+    "enUS": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "zhCN": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+  }
+}
