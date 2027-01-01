@@ -1,0 +1,18 @@
+{
+  "baseCommit": "fe38a4b1f8ae348dd9c33e5fe311031f4abe28db",
+  "manifestSha256": "cb2e3b2a876880f309664f5adc855f47774f791fd636426d5d7b5579b919c6c9",
+  "evidenceSha256": "b0c182bf2b66d71069e0abba1ecc54df353b4f652f461ff67e5e82bbd36f08be",
+  "sources": {
+    "lib/game/content.ts": "9ed0a94fc557afe20e9adb19025ba1627fba1658bd0830329b77e8ea20154f4c",
+    "lib/game/engine.ts": "e8a3d222e2bc21567acf1175413bce0596d5eac64c5ad8318e137ed5f0d400ff",
+    "lib/game/lobby-systems.ts": "b96fb61f74b6aec1f267472c3cb3e106f67a00f4d2a9369e13cc77b6081a32ae",
+    "lib/game/s15-rotation-v235.ts": "f2937b74d422a61cbc403621657658a1871143e0335737f43ab9e0fc5177c28e",
+    "lib/game/s15-rotation-v236.ts": "7c6786419221684c0cf5506524f88c78140d2aad9bb7ce89592d76c945c85f8d",
+    "scripts/smoke-s15-v236-discovery-resource.ts": "b556e991ad7c04aa50f3c0ff0c0a3962bfcb39c9944e3e46e483d2df311b7243",
+    "tests/discovery-resource-prices-v236.test.ts": "e0d2e235d3180373d7e0198affe9dc88a0d32278cd77c6501cc8e5bf6eabf5a4",
+    "scripts/ai-seed-ledger.ts": "9cb6a795140de0d7accce9fd194cb5a20ffc22027eeeb67b6dfe4315f94aed6e",
+    "scripts/verify-v236-discovery-resource-browser.mjs": "dc39ff4f235d554c5cc258cf5b7f8fb93529fa55559862b23cbfe0d3a345f8cd",
+    "package.json": "b97b33ddbb070d04c61646393608f51ad0da0071059a6512336233ac85e3bfd3",
+    "app/GameClient.tsx": "99c618e5963183f0d398992d0070a51e91867c828e572bbcb4ae23493b7dffae"
+  }
+}
