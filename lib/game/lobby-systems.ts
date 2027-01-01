@@ -1,3 +1,4 @@
+import {hasV237Rules,isGrowthResourceTrinket,growthResourcePrice} from "./s15-rotation-v237.ts";
 import {hasV236Rules,isDiscoveryResourceTrinket,discoveryResourcePrice} from "./s15-rotation-v236.ts";
 import {hasV235Rules,isPurchaseEconomyTrinket,purchaseEconomyPrice} from "./s15-rotation-v235.ts";
 import {hasV234Rules,isRepeatTriggerTrinket,repeatTriggerPrice} from "./s15-rotation-v234.ts";
@@ -741,6 +742,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV237Rules(rosterVersion)&&isGrowthResourceTrinket(definition.cardId))return {...definition,cost:growthResourcePrice(definition.cardId,rosterVersion)};
   if(hasV236Rules(rosterVersion)&&isDiscoveryResourceTrinket(definition.cardId))return {...definition,cost:discoveryResourcePrice(definition.cardId,rosterVersion)};
   if(hasV235Rules(rosterVersion)&&isPurchaseEconomyTrinket(definition.cardId))return {...definition,cost:purchaseEconomyPrice(definition.cardId,rosterVersion)};
   if(hasV234Rules(rosterVersion)&&isRepeatTriggerTrinket(definition.cardId))return {...definition,cost:repeatTriggerPrice(definition.cardId,rosterVersion)};
