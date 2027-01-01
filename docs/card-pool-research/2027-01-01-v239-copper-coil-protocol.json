@@ -1,0 +1,23 @@
+{
+  "parent": "23f842ffe3e5cfbbc457de0049bcf4a0f0f3a7d7",
+  "manifestSha256": "a5a43d164409616844d28c22d30b1cb08e1144cdddc89e98f40ed0cd8cb159dd",
+  "sourceSha256": {
+    "lib/game/content.ts": "be6e0487be08ecf5c6a294b9741047dddc4d7c1e99cbf65ff60af2bef29f0ea7",
+    "lib/game/engine.ts": "22e7bfd8aa06b0b26d757a64b1c2a95625ae30fe6db4a0edd7cc5183d76b6e68",
+    "lib/game/lobby-systems.ts": "0fd05e1d5522106c7671c5dccd77517fa765501ebbcf738ebcdfc0bf67ef25e2",
+    "lib/game/s15-rotation-v238.ts": "8b7f0bae51f214b5ef98c20772411de7efac3a53553fa3db8b5740c8044839c0",
+    "package.json": "1c9b502e56faefd559c23e14dd0194eba0950a3002f2e429e0a2103eb8f7caf1",
+    "tests/aberration-deity-foundation.test.ts": "bb3fdcc33d40f10dd82d8ef7b948fcae7687d6f038af303675307a5c90c1a874",
+    "tests/frostlamp-season.test.ts": "6c79c80382da32f4506f8f852cab147476ae305d1df1a0a5e7aea873cec081b4",
+    "tests/murloc-growth-v238.test.ts": "d2bf2f5fd4f12fa3eaeed2a662ec17f65732202f2f8c3bc5263bcfd11371c3c5",
+    "docs/card-pool-research/2027-01-01-v239-copper-coil-manifest.json": "a5a43d164409616844d28c22d30b1cb08e1144cdddc89e98f40ed0cd8cb159dd",
+    "lib/game/s15-rotation-v239.ts": "4fec998d1d40bae6c6a820773a5e79c7b23be40ebf8a0c86dee10c4f90e3c5a2",
+    "scripts/smoke-s15-v239-copper-coil.ts": "72ab3860325549b643775d31886f003516b5f5ae52d06df22c05e231cb6224f5",
+    "tests/copper-coil-v239.test.ts": "c846c9251a9811cebde6cb0b5e3e0cae2ee87e29d4076730459d53b4c7531409"
+  },
+  "scope": "Greater Copper Coil only; v239 exact latest bilingual +2/+2, prior +3/+2. Fee3 unchanged. Lesser removed officially 36.4.2 but mixed pool preserved this round. No model promotion. Old and observed/unobserved exact state parity, every complete game with every phase strict save, no replay/selection. Seed block104400001\u2013104402000 consumed only after launch.",
+  "dataSha256": {
+    "latestEN": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "latestZH": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 748,
+    "saveChecks": 748,
+    "parityChecks": 748,
+    "byCard": [
+      {
+        "cardId": "BG35_MagicItem_300t",
+        "offers": 5,
+        "affordable": 5,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "pulses": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 150,
+    "saveChecks": 150,
+    "parityChecks": 150,
+    "byCard": [
+      {
+        "cardId": "BG35_MagicItem_300t",
+        "offers": 2,
+        "affordable": 2,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "pulses": 0,
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "8504c1f5629a5defc3cb35a416489bd1f195b06b88a124b1a71e36a7d6e513ae",
+  "formalAiPromotion": false
+}
