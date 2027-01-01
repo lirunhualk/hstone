@@ -80,7 +80,8 @@ interface SealedAiSeedLedgerEntry {
     | "frostlamp-v217-104040001-pendant-visible-oos-unrun-sealed-v1"
     | "frostlamp-v217-104060001-music-visible-oos-unrun-sealed-v1"
     | "frostlamp-v217-104080001-bob-visible-oos-unrun-sealed-v1"
-    | "frostlamp-v236-104350001-candelabra-visible-oos-unrun-sealed-v1";
+    | "frostlamp-v236-104350001-candelabra-visible-oos-unrun-sealed-v1"
+    | "frostlamp-v237-104380001-tickatus-visible-oos-unrun-sealed-v1";
   readonly disposition: "sealed";
   readonly startSeed: number;
   readonly endSeed: number;
@@ -3753,6 +3754,8 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
     Object.freeze({id:"frostlamp-v236-104340001-candelabra-visible-dev",disposition:"consumed",startSeed:104340001,endSeed:104342000,retirementReason:"frozen-96-independent-seven-seat-development-768-games-rejected-no-promotion"}),
     Object.freeze({id:"frostlamp-v236-104350001-candelabra-visible-oos-unrun-sealed-v1",disposition:"sealed",startSeed:104350001,endSeed:104352000}),
     Object.freeze({id:"frostlamp-v237-104360001-growth-resource-native",disposition:"consumed",startSeed:104360001,endSeed:104362000,retirementReason:"independent-price-only-native-evidence"}),
+    Object.freeze({id:"frostlamp-v237-104370001-tickatus-visible-dev",disposition:"consumed",startSeed:104370001,endSeed:104372000,retirementReason:"frozen-96-independent-seven-seat-development-768-games-rejected-no-promotion"}),
+    Object.freeze({id:"frostlamp-v237-104380001-tickatus-visible-oos-unrun-sealed-v1",disposition:"sealed",startSeed:104380001,endSeed:104382000}),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
