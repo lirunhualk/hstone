@@ -1876,10 +1876,17 @@ function isSpellcraftSpell(
       effectMultiplier === 2
         ? definition.goldenCardId
         : definition.cardId;
-    const expectedDescription =
+    let expectedDescription =
       effectMultiplier === 2
         ? definition.goldenDescription
         : definition.description;
+    if (definition.id === "spellcraft-evolving-strategy" && value.rewardTier !== undefined) {
+      const tier = value.rewardTier;
+      if (typeof tier !== "number" || !Number.isInteger(tier) || tier < 1 || tier > 6) {
+        return false;
+      }
+      expectedDescription = expectedDescription?.replace(/等级\d+/gu, `等级${tier}`);
+    }
     return (
       expectedCardId === value.cardId &&
       definition.name === value.name &&

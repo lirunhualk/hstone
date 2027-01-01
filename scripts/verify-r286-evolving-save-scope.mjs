@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
+const parent="42062fa6a37360a51e9af0639b33968a93962345";
+const old=execFileSync("git",["show",parent+":app/GameClient.tsx"],{encoding:"utf8"});
+const current=readFileSync("app/GameClient.tsx","utf8");
+const fixed='    let expectedDescription =\n      effectMultiplier === 2\n        ? definition.goldenDescription\n        : definition.description;\n    if (definition.id === "spellcraft-evolving-strategy" && value.rewardTier !== undefined) {\n      const tier = value.rewardTier;\n      if (typeof tier !== "number" || !Number.isInteger(tier) || tier < 1 || tier > 6) {\n        return false;\n      }\n      expectedDescription = expectedDescription?.replace(/等级\\d+/gu, `等级${tier}`);\n    }';
+const original='    const expectedDescription =\n      effectMultiplier === 2\n        ? definition.goldenDescription\n        : definition.description;';
+assert.equal(current.split(fixed).length,2);
+assert.equal(current.replace(fixed,original),old);
+execFileSync("git",["diff","--exit-code",parent,"--","lib","public"]);
+console.log("R286_EXACT_SINGLE_CLIENT_PREDICATE_SCOPE_OK");
