@@ -1,0 +1,30 @@
+{
+  "baseCommit": "aef3ad2d704fc39d2d8c80b4ee1594e53051cdd4",
+  "manifestSha256": "fbbaa33458a256f98bccdb18b752f64af43206a68aa8557e51c7c877b48baa1a",
+  "evidenceSha256": "359e536d6a9b2da072dff2e0eb10b6559f9867ac39ea007fd77aabfae43cca11",
+  "sources": {
+    "lib/game/content.ts": "53b322e18cdd1d8fffd1915b443cdfb799804d26c9eb6c140f895fdf660e844f",
+    "lib/game/engine.ts": "085fdfe03c0eedbd68c664a5d77dbb4cbbf380ae129a73704de5d9e39eed67e4",
+    "lib/game/lobby-systems.ts": "4ce909798c55314586c19e36cafdc9599883fc376d0c986e80205681f19a577a",
+    "lib/game/s15-rotation-v232.ts": "162bee2a9a6ee42e21762bcbcbd64aa6cfccf52a171cd3894c267b988536df2c",
+    "lib/game/s15-rotation-v233.ts": "71ae414630e37d8711e0d2aabd0d111fb6cd0d393d9150d315e85fc943458a68",
+    "scripts/smoke-s15-v233-periodic-spell-gift.ts": "d91c62e25527f65dda7418aa9857934e128360f2bbe85d56f6c3d2d84e86c400",
+    "tests/periodic-spell-gift-v233.test.ts": "54128905df22e0e8c35d4380e4fae0ba08fed6781383f66ddfb1063d40f65a59",
+    "scripts/ai-seed-ledger.ts": "ecea7ced2ed62c65f4e6653b3332784b91899d2102006c43114f18ebd5b831ef",
+    "scripts/verify-v233-periodic-spell-gift-browser.mjs": "8177c7257ebb9ab33fc7a6be638f1954c5ec39d95257f78ae2713fd7fc1cfac9",
+    "package.json": "3ca4faefd2d5a6f81976635043c66baa620f24a89f8bc488231b388033f839a8",
+    "app/GameClient.tsx": "99c618e5963183f0d398992d0070a51e91867c828e572bbcb4ae23493b7dffae",
+    "tests/tavern-special-save.test.ts": "9773431b38083c82e6cc3c57f0dec741f3782b62b82f5685670dda5548034ace",
+    "tests/generated-only-spell-save.test.ts": "7e22dca8550d6c8be4fa64a9ca07f22658b3b9c6d36aeae3b3597813b3c43848"
+  },
+  "historicalSeparate": {
+    "candidate": "609789e6cac6e8e789f0341f7cbd14b8a244fd79",
+    "consumed": [
+      104280001,
+      104282000
+    ],
+    "games": 24,
+    "phases": 840,
+    "rawSha256": "50383ee56fdebccd09b895e0281c23f0f3e6aa97fa47da29bb159edfb36a408f"
+  }
+}
