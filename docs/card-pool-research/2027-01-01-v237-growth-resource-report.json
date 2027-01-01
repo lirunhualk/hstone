@@ -1,0 +1,60 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 742,
+    "saveChecks": 742,
+    "parityChecks": 742,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_416",
+        "offers": 12,
+        "affordable": 12,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      },
+      {
+        "cardId": "BG35_MagicItem_821",
+        "offers": 8,
+        "affordable": 8,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      }
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 142,
+    "saveChecks": 142,
+    "parityChecks": 142,
+    "byCard": [
+      {
+        "cardId": "BG30_MagicItem_416",
+        "offers": 3,
+        "affordable": 3,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      },
+      {
+        "cardId": "BG35_MagicItem_821",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 0,
+        "acquisitions": 0,
+        "gold": 0,
+        "sources": [],
+        "profiles": []
+      }
+    ]
+  },
+  "rawSha256": "33337d2df97369750018dd74ba2e5fd076d8645e1371b9df574e08ea5834adc8",
+  "formalAiPromotion": false
+}
