@@ -1,0 +1,30 @@
+{
+  "baseCommit": "339140214b00d1e8ad66931d31f28da1ca79673d",
+  "baseTree": "77940a35f542c7d41187fe94f05ab602f9e166cb",
+  "seedEnvelope": [
+    104250001,
+    104252000
+  ],
+  "manifestSha256": "dc46dd06f4ba1f8047596b7f80c179d5a1a8418dacbd67b739b64ae45a20f861",
+  "evidenceSha256": "b203ae63406190509394bbc9c0b45d04e226670b8c6b41327ff52fb51dcc9083",
+  "sources": {
+    "lib/game/s15-rotation-v229.ts": "455d1040c407c1891beb716a729d859be8552eb56e66b199ce2975e3ec6d4043",
+    "lib/game/s15-rotation-v230.ts": "523defc877fae48f204def00e9f0cba89ccd1a30d206af00cb912a0488269b7a",
+    "lib/game/content.ts": "f3746a6fb33be2d9799132f725775ee425b34da0e6922608f6ab781bdbc72b64",
+    "lib/game/engine.ts": "38cde486cbba4bdfe746170de709e698443d22a70cc8eff28d0e1ae5d7431a60",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "c3e15966bd222cc479e7e5760b5a55f177ca33d068d024770a5c3b16254a3231",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/smoke-s15-v230-tavern-resource.ts": "dc49d3594934392f4b21ddc2ee28c59a1e732f2b850ac99935e49cbd3f939176",
+    "tests/tavern-resource-v230.test.ts": "4cb1d03e619efe041be8afdc918be0c4904661be5a9a111f825f65a207500d9b",
+    "tests/frostlamp-season.test.ts": "104abac11c0cc888da080ed7773915047a13af0052660ff69f97f4b5386635f1",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "803c7b639824c0a6bb9e980e42d0d9e30056e67f9470a7f3fa718caa57e1b392",
+    "scripts/verify-v230-payment-observation.mjs": "550109f433483088f61e3a174df82c1e5f2b68510dfdec539925a6deb70194b5"
+  },
+  "gates": [
+    "Single hosted independent unconditional 20 new and 4 old, true untouched native strict saves and observer parity, original exact old parent parity; all frozen raw and failure preserved, no AI promotion.",
+    "Only versioned 1→0 and 4→2; actual original shop aura and fill inventory, 15 gold reward, full hand, genuine paid/true free and older receipt correction only.",
+    "All original 180 actual and 12 new three widths, all original gates."
+  ]
+}
