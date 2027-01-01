@@ -1,0 +1,40 @@
+name: "R290 frozen native hero resource observation only"
+on:
+  push:
+    branches:
+      - ci/r215-validation-20261230-v186
+permissions:
+  contents: read
+jobs:
+  independent-hero-resource:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c3f21bc0f7e98f470d964d3d505a264228948fe7
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify exact frozen diagnostic candidate and parent
+        run: |
+          test "$(git rev-parse HEAD)" = "c3f21bc0f7e98f470d964d3d505a264228948fe7"
+          test "$(git rev-parse HEAD^{tree})" = "346f498ca04ef3d2327cb2d4e78a4d3d36ddebd2"
+          test "$(git rev-parse HEAD^)" = "4bde57a3e3f46167f382d0b64d69300db062e73c"
+          git worktree add --detach /tmp/r290-parent HEAD^
+          test "$(git rev-parse HEAD:docs/ai-late-game-research/2027-01-02-v242-hero-resource-seeds.json)" = "7156182edf7e781e4575344a849ed912d75a0cf1"
+          sha256sum docs/ai-late-game-research/2027-01-02-v242-hero-resource-{seeds,protocol}.json
+      - name: Genuine isolated legal native control and observation parity
+        run: node --experimental-strip-types scripts/r290-hero-resource-controls.mjs
+      - name: Single registered disjoint natural shard, physical receipts and full parent parity
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          p="docs/ai-late-game-research/2027-01-02-v242-hero-resource"
+          node --experimental-strip-types scripts/diagnose-r290-hero-resource.ts --baseline-dir /tmp/r290-parent --manifest "$p-seeds.json" --protocol "$p-protocol.json" --shard "$SHARD" --journal /tmp/r290-journal.jsonl --report /tmp/r290-report.json
+          git diff --exit-code
