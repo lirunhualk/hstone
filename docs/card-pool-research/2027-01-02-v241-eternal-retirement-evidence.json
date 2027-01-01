@@ -1,0 +1,99 @@
+{
+  "sourceSha256": {
+    "latestEN": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "latestZH": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+  },
+  "official": "https://hearthstone.blizzard.com/en-us/news/24316976",
+  "prints": {
+    "zhCN": [
+      {
+        "id": "BG25_008",
+        "dbfId": 95261,
+        "name": "永恒骑士",
+        "text": "在本局对战中，每有一个友方永恒骑士死亡，便拥有+4/+2<i>（无论本随从在哪）</i>。",
+        "techLevel": 2,
+        "attack": 4,
+        "health": 2,
+        "cost": 0,
+        "battlegroundsPremiumDbfId": 95262
+      },
+      {
+        "id": "BG25_008_G",
+        "dbfId": 95262,
+        "name": "永恒骑士",
+        "text": "在本局对战中，每有一个友方永恒骑士死亡，便拥有+8/+4<i>（无论本随从在哪）</i>。",
+        "techLevel": 2,
+        "attack": 8,
+        "health": 4,
+        "cost": 0
+      },
+      {
+        "id": "BG30_MagicItem_301",
+        "dbfId": 111388,
+        "name": "永恒肖像",
+        "text": "获取一张永恒骑士。<b>战斗开始时：</b>使你的永恒骑士获得<b>嘲讽</b>和<b>复生</b>。",
+        "cost": 6,
+        "battlegroundsRelatedCard": 95261,
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ]
+      },
+      {
+        "id": "BG36_MagicItem_216",
+        "dbfId": 133404,
+        "name": "永恒肖像",
+        "text": "获取一张金色永恒骑士。在一个友方亡灵死亡后，在本局对战中，你的永恒骑士拥有+4/+2。",
+        "cost": 5,
+        "battlegroundsRelatedCard": 95262,
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ]
+      }
+    ],
+    "enUS": [
+      {
+        "id": "BG25_008",
+        "dbfId": 95261,
+        "name": "Eternal Knight",
+        "text": "[x]Has +4/+2 for each friendly\nEternal Knight that died this\n  game <i>(wherever this is)</i>.",
+        "techLevel": 2,
+        "attack": 4,
+        "health": 2,
+        "cost": 0,
+        "battlegroundsPremiumDbfId": 95262
+      },
+      {
+        "id": "BG25_008_G",
+        "dbfId": 95262,
+        "name": "Eternal Knight",
+        "text": "[x]Has +8/+4 for each friendly\nEternal Knight that died this\n  game <i>(wherever this is)</i>.",
+        "techLevel": 2,
+        "attack": 8,
+        "health": 4,
+        "cost": 0
+      },
+      {
+        "id": "BG30_MagicItem_301",
+        "dbfId": 111388,
+        "name": "Eternal Portrait",
+        "text": "[x]Get an Eternal Knight.\n<b>Start of Combat:</b> Give your\nEternal Knights <b>Taunt</b>\nand <b>Reborn</b>.",
+        "cost": 6,
+        "battlegroundsRelatedCard": 95261,
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ]
+      },
+      {
+        "id": "BG36_MagicItem_216",
+        "dbfId": 133404,
+        "name": "Eternal Portrait",
+        "text": "[x]Get a Golden Eternal Knight.\nAfter a friendly Undead dies,\nyour Eternal Knights have\n+4/+2 this game.",
+        "cost": 5,
+        "battlegroundsRelatedCard": 95262,
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ]
+      }
+    ]
+  }
+}

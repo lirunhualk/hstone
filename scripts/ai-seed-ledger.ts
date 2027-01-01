@@ -3760,6 +3760,7 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
     Object.freeze({id:"frostlamp-v239-104400001-copper-coil-native",disposition:"consumed",startSeed:104400001,endSeed:104402000,retirementReason:"independent-v239-greater-copper-coil-rule-evidence"}),
     Object.freeze({id:"frostlamp-v240-104410001-lesser-coil-native-held",disposition:"consumed",startSeed:104410001,endSeed:104412000,retirementReason:"independent-v240-lesser-coil-rule-evidence-held-by-unrelated-save-defect-not-released"}),
     Object.freeze({id:"frostlamp-v240-104420001-lesser-coil-native",disposition:"consumed",startSeed:104420001,endSeed:104422000,retirementReason:"independent-v240-lesser-coil-rebase-rule-evidence"}),
+    Object.freeze({id:"frostlamp-v241-104430001-eternal-retirement-native",disposition:"consumed",startSeed:104430001,endSeed:104432000,retirementReason:"independent-v241-eternal-retirement-rule-evidence"}),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {

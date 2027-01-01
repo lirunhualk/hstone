@@ -1,0 +1,8 @@
+Original scope verifier invocation (before CI):
+Error: spawnSync git ENOBUFS
+    at Object.spawnSync (node:internal/child_process:1191:20)
+    at execFileSync (node:child_process:1039:15)
+    at prior (scripts/verify-r288-eternal-retirement-scope.mjs:5:16)
+errno: -105; code: ENOBUFS; syscall: spawnSync git; path: git
+spawnargs: ['show','cb9f603719bd95d5008980de16aa75c40ee34136:lib/game/engine.ts']
+The complete original tool result had the partial source text; it was not a failed inverse assertion. The original options were {encoding:"utf8"}. Standard explicit maxBuffer:8*1024*1024 was added, without changing any comparison, and the exact inverse then passed. No production or natural files changed from this tool correction.
