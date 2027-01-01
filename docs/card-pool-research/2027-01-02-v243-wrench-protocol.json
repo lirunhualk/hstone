@@ -1,0 +1,18 @@
+{
+  "parent": "c434abb2f4b2006f8d5b62d031cbde62df446210",
+  "startSeed": 104460001,
+  "endSeed": 104462000,
+  "manifestSha256": "87035572899d14b018042f9e1bf92e3b9d646967879ea13c953e3aff4d73d20a",
+  "engineSha256": "080876e1ae9b015eef4a4632d9af6dadb86f7f91ce5f3b58ddf2f6124b00068e",
+  "saveSha256": "cf600312e3d39c5dcac2c7a8b8d1ec9fa5e205f4ff6f3d8d9d970ec214311e96",
+  "frozenFiles": {
+    "lib/game/content.ts": "074d4efba59a779a1d962db044efe0f7f510c0ac4f23c9bd0cf5b4010e15d434",
+    "lib/game/s15-rotation-v241.ts": "6f68606394287d05191970ce9ceaa135cb02f72a43731f6f6c09901a6fc5fcf3",
+    "lib/game/s15-rotation-v242.ts": "9fa9036dc47dcf67b4f0527b1ba9d2c01b02e8f61c137c5024e3b30150cf1d11",
+    "lib/game/s15-rotation-v243.ts": "4aac67707cf9c005b40b43a52d207ec454731a054b2cacdef636876ebde2d0e8",
+    "scripts/smoke-s15-v243-wrench.ts": "3120fb4310ce63897ac940de8b091e964f118122ee9bc685ec28ab3e5788b486",
+    "tests/wrench-retirement-v243.test.ts": "59202b1aa1666c1ced219b2e64e25f39dd959b058dffbc69add31519e2d35cbc",
+    "scripts/verify-v243-wrench-retirement-browser.mjs": "580484ff7955a081bde32c30f749b4b331f179e406b493b241145f552fb3254f"
+  },
+  "purpose": "Exact one-trinket availability only. 20 new + 4 old, no replay, 80 phase cap, strict save, normal-path parity and exact old parent parity; all natural offer/owner/pending snapshots, no new retired ID, no policy promotion."
+}

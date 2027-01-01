@@ -1,0 +1,58 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 748,
+    "saveChecks": 748,
+    "parityChecks": 748,
+    "nativeOffers": 317,
+    "lesserOffers": 160,
+    "retiredOffers": 0,
+    "retiredAffordable": 0,
+    "retiredChosen": 0,
+    "retiredOwners": 0,
+    "retiredOwnerPhases": 0,
+    "retiredPending": 0,
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 138,
+    "saveChecks": 138,
+    "parityChecks": 138,
+    "nativeOffers": 64,
+    "lesserOffers": 32,
+    "retiredOffers": 0,
+    "retiredAffordable": 0,
+    "retiredChosen": 0,
+    "retiredOwners": 0,
+    "retiredOwnerPhases": 0,
+    "retiredPending": 0,
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "rawSha256": "3ca4f2fa967d8b2f6e3a30eb2b950f0dd4464f305664fca663ccd98ee1e40edc",
+  "formalAiPromotion": false
+}

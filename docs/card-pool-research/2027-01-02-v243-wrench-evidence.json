@@ -1,0 +1,66 @@
+{
+  "source": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "section": "Removed Lesser Trinkets",
+  "name": "Spell-powered Wrench",
+  "eligibility": "explicit removed, no later verified reentry; printed definition does not establish membership",
+  "fixedBuild": 260747,
+  "records": {
+    "enUS": {
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "print": {
+        "battlegroundsAssociatedRaces": [
+          "MECHANICAL"
+        ],
+        "battlegroundsRelatedCard": 133711,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 120864,
+        "id": "BG32_MagicItem_170",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Spell-powered Wrench",
+        "referencedTags": [
+          "MAGNETIC"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "LESSER_TRINKET",
+        "text": "After you play a <b>Magnetic</b> minion, cast Repair Job on a random friendly Mech.",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    },
+    "zhCN": {
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "print": {
+        "battlegroundsAssociatedRaces": [
+          "MECHANICAL"
+        ],
+        "battlegroundsRelatedCard": 133711,
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 120864,
+        "id": "BG32_MagicItem_170",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "法术扳手",
+        "referencedTags": [
+          "MAGNETIC"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "LESSER_TRINKET",
+        "text": "在你使用一张<b>磁力</b>随从牌后，随机对一个友方机械施放维修作业。",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    }
+  },
+  "historicalLocal": {
+    "parent": "c434abb2f4b2006f8d5b62d031cbde62df446210",
+    "cost": 2,
+    "effect": "actual random generated Tavern spell on each Magnetic play",
+    "description": "在你使用一张磁力随从牌后，随机获取一张酒馆法术牌。",
+    "historicalBehaviorPreserved": true
+  }
+}

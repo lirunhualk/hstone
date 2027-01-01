@@ -1,0 +1,7 @@
+First controlled test execution: 4 passed / 1 failed.
+Actual error from node:test: old actual full hand Magnetic consumes one then adds one, no overflow or pool change.
+AssertionError [ERR_ASSERTION]: BG26_800
+at buy (scripts/lesser-coil-retirement-fixtures.ts:9:94)
+at TestContext.<anonymous> (tests/wrench-retirement-v243.test.ts:42:133)
+actual false, expected true.
+Root cause in test fixture: BG26_800 not in actual initial active lobby pool. Additionally initial list reused BG29_611 already owned twice. Replaced those two pairs with valid available BG31_330 and BGS_119; retained real purchase/pair/ten-hand/each actual Magnetic/stock/state assertions. All five then passed. This was before natural manifest freeze and execution, no production change or repeated natural sample.

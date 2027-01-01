@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
+const parent="c434abb2f4b2006f8d5b62d031cbde62df446210";
+const prior=f=>execFileSync("git",["show",parent+":"+f],{encoding:"utf8",maxBuffer:8*1024*1024});
+const current=f=>readFileSync(f,"utf8");
+for(const f of ["app/GameClient.tsx","lib/game/ai.ts","lib/game/engine.ts","lib/game/save.ts","lib/game/hero-powers.ts","lib/game/tavern-spells.ts","lib/game/lobby-systems.ts","lib/game/client-save-storage.ts"])assert.equal(current(f),prior(f),f);
+let c=current("lib/game/content.ts");
+c=c.replace('import {S15_V243_ROSTER_VERSION} from "./s15-rotation-v243.ts";\nexport {S15_V243_ROSTER_VERSION} from "./s15-rotation-v243.ts";\n','').replace('LIVE_ROSTER_VERSION = S15_V243_ROSTER_VERSION','LIVE_ROSTER_VERSION = S15_V242_ROSTER_VERSION').replace('export type PlayableRosterVersion = typeof S15_V243_ROSTER_VERSION | typeof S15_V242_ROSTER_VERSION','export type PlayableRosterVersion = typeof S15_V242_ROSTER_VERSION').replace('  if (value === S15_V243_ROSTER_VERSION) return "S15渐进卡池 v243";\n','');assert.equal(c,prior("lib/game/content.ts"));
+let a=current("lib/game/s15-rotation-v242.ts").replace('import {hasV243Rules,isV243TrinketAvailable} from "./s15-rotation-v243.ts";\n','').replace('version===S15_V242_ROSTER_VERSION||hasV243Rules(version);','version===S15_V242_ROSTER_VERSION;').replace('export function isV242TrinketAvailable(version:unknown,cardId:unknown):boolean{return isV243TrinketAvailable(version,cardId);}\n','');assert.equal(a,prior("lib/game/s15-rotation-v242.ts"));
+let b=current("lib/game/s15-rotation-v241.ts").replace('import {hasV242Rules,isV242TrinketAvailable}','import {hasV242Rules}').replace('return (!hasV241Rules(version)||cardId!==S15_V241_RETIRED_TRINKET_CARD_ID)&&isV242TrinketAvailable(version,cardId);','return !hasV241Rules(version)||cardId!==S15_V241_RETIRED_TRINKET_CARD_ID;');assert.equal(b,prior("lib/game/s15-rotation-v241.ts"));
+console.log("R291_EXACT_ELIGIBILITY_ONLY_ENGINE_SAVE_POLICY_PARITY_OK");

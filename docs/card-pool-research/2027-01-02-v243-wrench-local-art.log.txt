@@ -1,0 +1,10 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 assets:sync
+> node --experimental-strip-types scripts/sync-card-art.mjs --card-id BG32_MagicItem_170 --card-id BG30_MagicItem_303 --card-id BG29_611 --card-id BG26_146
+
+Card art: 5 downloaded, 0 cached.
+Full-card render unavailable for 3 card(s); portrait fallback remains available.
+- BG32_MagicItem_170.png: 404 Not Found
+- BG30_MagicItem_303.png: 404 Not Found
+- BG29_611.png: 404 Not Found

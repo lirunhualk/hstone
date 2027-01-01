@@ -1,0 +1,73 @@
+/** Real Lesser Spell-powered Wrench retirement Trinket choice and actual magnetic attachments, versioned three-width full-state reload. */
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {createRequire} from "node:module";
+import {fileURLToPath,pathToFileURL} from "node:url";
+import path from "node:path";
+import {spawn} from "node:child_process";
+import {gameReducer,getTrinketDefinition} from "../lib/game/engine.ts";
+import {normalizePersistedGameState} from "../lib/game/save.ts";
+import {ACTIVE_GAME_SAVE_KEY as key} from "../lib/game/client-save-storage.ts";
+import {GAME_URL,occupiedLoopbackPort} from "./start-game.mjs";
+import {S15_V243_ROSTER_VERSION as N} from "../lib/game/s15-rotation-v243.ts";
+import {S15_V242_ROSTER_VERSION as O} from "../lib/game/s15-rotation-v242.ts";
+import {candidateWithRng} from "./lesser-coil-retirement-fixtures.ts";
+const root=fileURLToPath(new URL("../",import.meta.url)),prefix=process.env.HSTONE_BROWSER_TEST_MODULE_ROOT;assert.ok(prefix);
+const require=createRequire(path.join(path.resolve(prefix),"package.json"));const {chromium:playwright}=require("playwright-core"),{default:chromium}=await import(pathToFileURL(require.resolve("@sparticuz/chromium")).href);
+const clean=x=>JSON.parse(JSON.stringify(x));
+const L="lesser-trinket-bg32-magicitem-170",ALT="lesser-trinket-bg30-magicitem-303";
+
+function fixture(v){
+ const s=candidateWithRng(v,"ordinary",2),p=s.players[0],q=s.pendingInteraction;
+ assert.ok(q?.kind==="trinketChoice");assert.equal(s.round,6);assert.equal(q.optionIds.length,4);assert.equal(q.optionIds.includes(L),v===O);
+ const ID=v===O?L:ALT,t=getTrinketDefinition(ID,v),cost=t.cost;assert.equal(cost,v===O?2:0);
+ const model=normalizePersistedGameState(clean(s));assert.ok(model?.pendingInteraction);
+ const sources=p.hand.filter(c=>c.kind==="minion"&&c.definitionId==="BG26_146");assert.equal(sources.length,2);
+ return {v,cardId:t.cardId,ID,model,body:p.board[0].instanceId,sources:sources.map(c=>c.instanceId),cost,name:t.name,description:t.description};
+}
+const models=[N,O].map(fixture);
+assert.equal(await occupiedLoopbackPort(),null,"Do not disturb a different running service");
+const child=spawn(process.execPath,["scripts/start-game.mjs","--no-browser"],{cwd:root,stdio:["ignore","pipe","pipe"]});let log="";child.stdout.on("data",d=>log+=String(d));child.stderr.on("data",d=>log+=String(d));const exited=new Promise(r=>child.once("exit",(code,signal)=>r({code,signal})));
+let browser;
+try{
+ browser=await playwright.launch({executablePath:await chromium.executablePath(),args:chromium.args,headless:true});const started=Date.now();while(!log.includes("Game ready at "+GAME_URL)){if(child.exitCode!==null||child.signalCode!==null||Date.now()-started>125000)throw Error(log);await new Promise(r=>setTimeout(r,150));}
+ for(const viewport of [{width:1368,height:900},{width:1024,height:768},{width:390,height:844}])for(const f of models){
+  const ID=f.ID;
+  f.acquired=gameReducer(f.model,{type:"RESOLVE_INTERACTION",interactionId:f.model.pendingInteraction.interactionId,optionInstanceId:ID});assert.equal(f.acquired.players[0].gold,f.model.players[0].gold-f.cost);assert.equal(f.acquired.players[0].goldSpentThisTurn,f.model.players[0].goldSpentThisTurn+f.cost);
+  const touch=viewport.width===390,context=await browser.newContext({viewport,hasTouch:touch,isMobile:touch,reducedMotion:"reduce"}),page=await context.newPage(),errors=[];page.on("pageerror",e=>errors.push(String(e)));
+  await page.addInitScript(({key,model})=>{window.__r291Writes=[];const original=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){const r=original.call(this,k,v);if(this===localStorage&&k===key)window.__r291Writes.push(String(v));return r;};if(localStorage.getItem(key)===null)localStorage.setItem(key,JSON.stringify(model));},{key,model:f.model});
+  const response=await page.goto(GAME_URL,{waitUntil:"domcontentloaded"});assert.equal(response.status(),200);assert.ok(response.headers()["x-hstone-local-launch"]);
+  const press=async l=>{await l.waitFor({timeout:30000});await l.scrollIntoViewIfNeeded();if(touch)await l.tap();else await l.click();};
+  const saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
+  const exact=async (expected,normalizing=false)=>{const want=normalizing?clean(normalizePersistedGameState(clean(expected))):clean(expected);assert.ok(want);
+   await page.waitForFunction(({key,expected})=>{const canon=x=>JSON.stringify(x,(_k,v)=>v&&typeof v==="object"&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort().map(k=>[k,v[k]])):v);const raw=localStorage.getItem(key);return !!raw&&canon(JSON.parse(raw))===canon(expected)&&window.__r291Writes.some(v=>canon(JSON.parse(v))===canon(expected));},{key,expected:want},{timeout:30000});
+   assert.deepEqual(await saved(),want);return want;
+  };
+  const reload=async expected=>{await page.reload({waitUntil:"domcontentloaded"});await page.locator('[data-testid="game-shell"][data-loaded="true"]').waitFor({timeout:30000});await exact(expected,true);assert.ok(await page.evaluate(()=>window.__r291Writes.length)>0);};
+  await page.locator('[data-testid="game-shell"][data-loaded="true"]').waitFor({timeout:30000});await exact(f.model);await reload(f.model);
+  const dialog=page.getByTestId("trinket-choice-dialog"),option=dialog.locator('[data-trinket-option-id="'+ID+'"]');
+  await dialog.waitFor({timeout:30000});const actualIds=await dialog.locator("[data-trinket-option-id]").evaluateAll(es=>es.map(e=>e.getAttribute("data-trinket-option-id")));assert.deepEqual(actualIds,f.model.pendingInteraction.optionIds);assert.equal(actualIds.includes(L),f.v===O);
+  const label=await option.getAttribute("aria-label");assert.ok(label.includes(f.name));assert.ok(label.includes(f.cost+" 枚铸币"));assert.ok(label.replace(/\s+/g,"").includes(f.description.replace(/\s+/g,"")));
+  await page.locator('[data-testid="trinket-choice-dialog"][data-stage="choosing"]').waitFor({timeout:20000});await page.getByTestId("skip-trinket-choice-reveal").waitFor({state:"hidden",timeout:15000});
+  await page.waitForFunction(({id,cardId})=>{const img=document.querySelector('[data-trinket-option-id="'+id+'"] .card-art img');return img?.complete&&img.naturalWidth>0&&img.src.includes(cardId);},{id:ID,cardId:f.cardId},{timeout:30000});assert.equal(await option.getAttribute("data-affordable"),"true");
+  const cardShot=await option.screenshot({type:"jpeg",quality:72});await press(option);await press(page.getByTestId("confirm-trinket-choice"));
+  await page.waitForFunction(({key,ID})=>JSON.parse(localStorage.getItem(key))?.players[0]?.trinketIds.includes(ID),{key,ID},{timeout:20000});await page.getByTestId("skip-trinket-choice-presentation").waitFor({state:"hidden",timeout:20000});
+  await exact(f.acquired);await reload(f.acquired);
+
+
+  let native=normalizePersistedGameState(clean(f.acquired)),reloads=2;
+  const pulses=[];
+  for(const id of f.sources){
+   const source=native.players[0].hand.find(c=>c.instanceId===id),prior=native.players[0].board.find(c=>c.instanceId===f.body);assert.ok(source&&prior);
+   const card=page.locator('[data-unit-instance-id="'+id+'"][data-testid^="hand-card-"]');await card.waitFor({timeout:30000});
+   await page.getByTestId("skip-recruit-feedback-presentation").waitFor({state:"hidden",timeout:20000});await press(card);
+   const target=touch?page.locator('[data-testid="compact-hand-card-target"][data-target-instance-id="'+f.body+'"]'):page.locator('[data-unit-instance-id="'+f.body+'"][data-testid^="friendly-unit-"]');
+   await target.waitFor({timeout:30000});await target.scrollIntoViewIfNeeded();await page.waitForFunction(({id,touch})=>{const e=document.querySelector(touch?'[data-testid="compact-hand-card-target"][data-target-instance-id="'+id+'"]':'[data-unit-instance-id="'+id+'"][data-testid^="friendly-unit-"]');if(!e||e.disabled)return false;const r=e.getBoundingClientRect(),h=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return !!h&&e.contains(h);},{id:f.body,touch},{timeout:15000});
+   const fused=gameReducer(native,{type:"MAGNETIZE_MINION",cardInstanceId:id,targetInstanceId:f.body}),body=fused.players[0].board.find(c=>c.instanceId===f.body);assert.equal(body.attack-prior.attack,source.attack);assert.equal(body.health-prior.health,source.health);const added=fused.players[0].hand.filter(c=>c.kind==="tavernSpell"&&!native.players[0].hand.some(b=>b.instanceId===c.instanceId));assert.equal(added.length,f.v===O?1:0);assert.deepEqual(fused.spellPool,native.spellPool);if(f.v===N)assert.ok(!fused.players[0].trinketIds.includes(L));assert.ok(!fused.players[0].hand.some(c=>c.instanceId===id));
+   await press(target);await page.getByTestId("skip-recruit-feedback-presentation").waitFor({state:"hidden",timeout:20000});await exact(fused);await reload(fused);reloads++;native=normalizePersistedGameState(clean(fused));pulses.push({golden:source.golden,attack:body.attack-prior.attack,health:body.health-prior.health,generated:added.map(c=>c.definitionId)});
+  }
+  const board=page.locator('[data-unit-instance-id="'+f.body+'"][data-testid^="friendly-unit-"]');await board.waitFor({timeout:30000});const bodyShot=await board.screenshot({type:"jpeg",quality:72});
+  assert.equal(await page.evaluate(()=>location.origin),"http://localhost:3000");assert.deepEqual(errors,[]);
+  console.log("R291_CARD "+JSON.stringify({width:viewport.width,version:f.v,cardId:f.cardId,actualChoice:true,actualOfferIds:actualIds,retiredOffered:actualIds.includes(L),actualMagnetizes:pulses.length,pulses,actualGold:f.cost,exactWholeStateReloads:reloads,cardSha:createHash("sha256").update(cardShot).digest("hex"),bodySha:createHash("sha256").update(bodyShot).digest("hex"),actualWrites:await page.evaluate(()=>window.__r291Writes.length)}));await context.close();
+ }
+}finally{if(browser)await browser.close();if(child.exitCode===null&&child.signalCode===null)child.kill("SIGTERM");await exited;}
