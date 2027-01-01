@@ -1,0 +1,118 @@
+{
+  "officialPatches": [
+    "https://hearthstone.blizzard.com/en-us/news/24303864",
+    "https://hearthstone.blizzard.com/en-us/news/24271882",
+    "https://hearthstone.blizzard.com/en-us/news/24293284"
+  ],
+  "scope": "v236 neutral Lesser fees: Tickatus3→2 official36.6.3. Timeworn Candelabra2→0 fixed current260747; historical35.6.2 2→0 and36.2.2 2→1, latest exact change unlocated. Greater823t remains0 and unchanged. Effects untouched.",
+  "datasets": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_707",
+          "name": "Tickatus Sticker",
+          "cost": 3,
+          "text": "[x]<b>Discover</b> a Tier 3 Darkmoon\nPrize. At the start of every\nthree turns, repeat this.\n<i>(3 turns left!)</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_823",
+          "name": "Timeworn Candelabra",
+          "cost": 2,
+          "text": "<b>Discover</b> a 2-Cost minion from the Minor <b>Timewarp</b>.",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_823t",
+          "name": "Timeworn Candelabra",
+          "cost": 0,
+          "text": "<b>Discover</b> a 2-Cost minion from the Major <b>Timewarp</b>.",
+          "type": "BATTLEGROUND_TRINKET"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_707",
+          "name": "提克特斯标签",
+          "cost": 3,
+          "text": "<b>发现</b>一个等级3的暗月奖品。每三个回合，在回合开始时，重复此效果。<i>（还剩3回合！）</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_823",
+          "name": "老旧的烛台",
+          "cost": 2,
+          "text": "<b>发现</b>一张来自小型<b>时空扭曲</b>的消耗为2的随从牌。",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_823t",
+          "name": "老旧的烛台",
+          "cost": 0,
+          "text": "<b>发现</b>一张来自大型<b>时空扭曲</b>的消耗为2的随从牌。",
+          "type": "BATTLEGROUND_TRINKET"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_707",
+          "name": "Tickatus Sticker",
+          "cost": 2,
+          "text": "[x]<b>Discover</b> a Tier 3 Darkmoon\nPrize. At the start of every\nthree turns, repeat this.\n<i>(3 turns left!)</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_823",
+          "name": "Timeworn Candelabra",
+          "cost": 0,
+          "text": "<b>Discover</b> a 2-Cost minion from the Minor <b>Timewarp</b>.",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_823t",
+          "name": "Timeworn Candelabra",
+          "cost": 0,
+          "text": "<b>Discover</b> a 2-Cost minion from the Major <b>Timewarp</b>.",
+          "type": "BATTLEGROUND_TRINKET"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_707",
+          "name": "提克特斯标签",
+          "cost": 2,
+          "text": "<b>发现</b>一个等级3的暗月奖品。每三个回合，在回合开始时，重复此效果。<i>（还剩3回合！）</i>",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_823",
+          "name": "老旧的烛台",
+          "cost": 0,
+          "text": "<b>发现</b>一张来自小型<b>时空扭曲</b>的消耗为2的随从牌。",
+          "type": "BATTLEGROUND_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_823t",
+          "name": "老旧的烛台",
+          "cost": 0,
+          "text": "<b>发现</b>一张来自大型<b>时空扭曲</b>的消耗为2的随从牌。",
+          "type": "BATTLEGROUND_TRINKET"
+        }
+      ]
+    }
+  ]
+}
