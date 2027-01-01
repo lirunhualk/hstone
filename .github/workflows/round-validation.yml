@@ -1,0 +1,44 @@
+name: "R293 independent detached same-print held-swap diagnosis, no policy activation"
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    name: R293 diagnostic shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact frozen parent data, original summary, native same-reference growth control
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "554b714d31ac0cefe6a7555d7d8a1be5058823ca"
+          git diff --exit-code HEAD^ HEAD -- app lib public package.json package-lock.json scripts/r292-identical-swap-summary.mjs
+          git worktree add --detach /tmp/r293-baseline HEAD^
+          P=docs/ai-late-game-research/2027-01-02-v243-detached-identical-swap
+          test "$(sha256sum "$P-seeds.json" | cut -d' ' -f1)" = "efc68d7328d265bd730f9ad96ca0f2d60327da1e551ca8923d680d7c16f3d9f4"
+          test "$(sha256sum "$P-protocol.json" | cut -d' ' -f1)" = "dd3f41e2234743c3680a8559395222f4b92977651d93d757e606cabd7148e832"
+          test "$(sha256sum "$P-observer.patch.txt" | cut -d' ' -f1)" = "53c080a7ad5c1af8aa646cfc05f19c36cc5139d47fade08636aaa5843113400f"
+          git apply "$P-observer.patch.txt"
+          cp "$P-frozen-runner.ts.txt" scripts/r293-identical-swap-runner.ts
+          cp "$P-frozen-controls.mjs.txt" scripts/r293-identical-swap-controls.mjs
+          node --experimental-strip-types scripts/r293-identical-swap-controls.mjs
+      - name: Execute exactly one preassigned independent natural shard
+        run: |
+          P=docs/ai-late-game-research/2027-01-02-v243-detached-identical-swap
+          node --experimental-strip-types scripts/r293-identical-swap-runner.ts --baseline-dir /tmp/r293-baseline --manifest "$P-seeds.json" --protocol "$P-protocol.json" --shard ${{ matrix.shard }} --journal /tmp/r293-raw.jsonl --report /tmp/r293-report.json

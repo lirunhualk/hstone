@@ -1,0 +1,43 @@
+import assert from "node:assert/strict";
+import {createGame,createLobbyGame,inspectR292IdenticalSwap,finishR293ObservationControl,gameReducer} from "../lib/game/engine.ts";
+import {LIVE_ROSTER_VERSION as V} from "../lib/game/content.ts";
+import {FROSTLAMP_SEASON_ID as F} from "../lib/game/frostlamp-season.ts";
+import {buy,restore} from "./lesser-coil-retirement-fixtures.ts";
+const ID="s15-BG37_005";
+function setup(){
+ let s=createGame(1,1000,F,V);s.round=9;s.lobbySystemsEnabled=false;s.systemEventId=null;s.pendingInteraction=null;
+ for(const p of s.players){for(const m of p.shop)s.pool[m.definitionId]=(s.pool[m.definitionId]??0)+m.poolCopies;for(const c of [p.spellShop,...p.additionalSpellShop])if(c)s.spellPool[c.definitionId]=(s.spellPool[c.definitionId]??0)+1;p.heroPowerId=null;p.heroPowerCounters={};p.trinketIds=[];p.trinketCounters={};p.trinketSelections={};p.board=[];p.hand=[];p.ghostHand=[];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.gold=100;p.goldSpentThisTurn=0;p.tavernTier=6;}
+ for(const id of [ID,"BG29_611","BG29_611","BG31_330","BG31_330","s15-BG26_146","BG26_146"]){const use=s.pool[id]>0?id:id==="s15-BG26_146"?"BG31_816":id;s=buy(s,use);}
+ s=buy(s,ID,false);
+ const p=s.players[0],held=p.hand.find(c=>c.kind==="minion"&&c.definitionId===ID),old=p.board.find(c=>c.definitionId===ID);
+ assert.ok(held&&old);assert.equal(p.board.length,7);held.attack=old.attack+2;held.health=old.health+3;
+ return restore(s);
+}
+function observe(s){const p=s.players[0];return inspectR292IdenticalSwap(s,p,{profile:"balanced",round:s.round,tier:p.tavernTier,gold:p.gold,handSize:p.hand.length,heldMinions:1,heldSpells:0,boardSize:p.board.length,boardStats:p.board.reduce((n,m)=>n+m.attack+m.health,0),frozen:false,actions:1,refreshes:0,stopReason:"budget",refreshCost:1,refreshCurrency:"gold",freeRefreshAvailable:false,lowGoldSpellWindow:false,costlessSpellWindow:null});}
+const s=setup(),before=JSON.stringify(s),r=observe(s);console.log("R292_CTRL",JSON.stringify(r));assert.equal(JSON.stringify(s),before);assert.equal(r.pairs.length,1);assert.equal(r.pairs[0].reason,"strict");
+const pair=r.pairs[0];let human=gameReducer(s,{type:"SELL_MINION",boardIndex:pair.index});human=gameReducer(human,{type:"PLAY_HAND_CARD",cardInstanceId:pair.held.instanceId,boardIndex:pair.index});assert.equal(human.players[0].gold,s.players[0].gold+1);assert.equal(human.players[0].board[pair.index].instanceId,pair.held.instanceId);assert.equal(human.pool[ID],s.pool[ID]+1);restore(human);
+const weak=structuredClone(s);weak.players[0].hand[0].attack=pair.old.attack;weak.players[0].hand[0].health=pair.old.health;assert.equal(observe(weak).pairs[0].reason,"noStatDominance");
+const temporary=structuredClone(s);temporary.players[0].hand[0].temporaryAttack=1;assert.equal(observe(temporary).pairs[0].reason,"attachmentOrDynamicLedger");
+const side=structuredClone(s);side.players[0].heroPowerId="hero-power-smart-savings";assert.equal(observe(side).pairs[0].reason,"nativeSideEffect");
+console.log("R292_CONTROLS_OK static positive actual human native sell/play, insufficient stat, temporary ledger, sale side effect; no natural seeds");
+// Norgannon control: genuine Tier7 Futurefin purchased through native shop at 7 stars, and actual adjacent Surfing Sylvan native end-turn growth. Both originally observed physical objects change in place.
+function setupGrowth(){
+ let s=createLobbyGame(63,1000,F,V);assert.equal(s.systemEventId,"system-event-norgannon");assert.ok(["demon","pirate","murloc","mech"].every(t=>s.activeTribes.includes(t)));const choice=s.pendingInteraction;assert.ok(choice?.kind==="heroChoice");s=gameReducer(s,{type:"RESOLVE_INTERACTION",interactionId:choice.interactionId,optionInstanceId:choice.optionIds[0]});
+ s.round=9;s.pendingInteraction=null;
+ for(const p of s.players){for(const m of p.shop)s.pool[m.definitionId]=(s.pool[m.definitionId]??0)+m.poolCopies;for(const c of [p.spellShop,...p.additionalSpellShop])if(c)s.spellPool[c.definitionId]=(s.spellPool[c.definitionId]??0)+1;p.heroPowerId=null;p.heroPowerCounters={};p.trinketIds=[];p.trinketCounters={};p.trinketSelections={};p.board=[];p.hand=[];p.ghostHand=[];p.shop=[];p.spellShop=null;p.additionalSpellShop=[];p.gold=100;p.goldSpentThisTurn=0;p.tavernTier=7;}
+ for(const id of [ID,"s15-BG32_235","s15-BG34_145","BG29_611","BG29_611","BG31_330","BG31_330"])s=buy(s,id);
+ s=buy(s,ID,false);const p=s.players[0],held=p.hand.find(c=>c.kind==="minion"&&c.definitionId===ID),old=p.board.find(c=>c.definitionId===ID);
+ assert.ok(held&&old);assert.equal(p.board.length,7);held.attack=old.attack+2;held.health=old.health+3;return restore(s);
+}
+const growing=setupGrowth(),p=growing.players[0],oldLive=p.board.find(c=>c.definitionId===ID),heldLive=p.hand.find(c=>c.kind==="minion"&&c.definitionId===ID),future=p.board.find(c=>c.definitionId==="s15-BG34_145");assert.ok(oldLive&&heldLive&&future);assert.equal(future.poolCopies,1);assert.equal(future.tier,7);
+const beforeGrowth=JSON.stringify(growing),obs=observe(growing),record=obs.pairs[0],frozen=JSON.stringify(obs);
+assert.equal(JSON.stringify(growing),beforeGrowth);assert.equal(record.reason,"strict");assert.notEqual(record.old,oldLive);assert.notEqual(record.held,heldLive);assert.notEqual(record.old.effectCounters,oldLive.effectCounters);assert.notEqual(record.held.attachments,heldLive.attachments);
+const oldBefore=[oldLive.attack,oldLive.health],heldBefore=[heldLive.attack,heldLive.health],futureBefore=[future.attack,future.health];
+finishR293ObservationControl(growing,p);
+assert.equal(p.board.find(c=>c.instanceId===oldLive.instanceId),oldLive);assert.equal(p.hand.find(c=>c.instanceId===heldLive.instanceId),heldLive);
+assert.deepEqual([oldLive.attack-oldBefore[0],oldLive.health-oldBefore[1]],[2,0]);
+assert.deepEqual([heldLive.attack-heldBefore[0],heldLive.health-heldBefore[1]],[future.attack,future.health]);
+assert.notDeepEqual([heldLive.attack-oldLive.attack,heldLive.health-oldLive.health],record.statDelta);
+assert.equal(JSON.stringify(obs),frozen);assert.deepEqual(record.statDelta,[record.held.attack-record.old.attack,record.held.health-record.old.health]);restore(growing);
+console.log("R293_DETACHED_NATIVE_GROWTH",JSON.stringify({oldBefore,oldAfter:[oldLive.attack,oldLive.health],heldBefore,heldAfter:[heldLive.attack,heldLive.health],futureBefore,futureAfter:[future.attack,future.health],recordedDelta:record.statDelta,recordedOld:[record.old.attack,record.old.health],recordedHeld:[record.held.attack,record.held.health],unchangedObservation:true,samePhysicalReferences:true,strictSave:true}));
+console.log("R293_CONTROLS_OK original positive and three negatives plus actual same-reference native growth and nested detachment; no natural seeds");
