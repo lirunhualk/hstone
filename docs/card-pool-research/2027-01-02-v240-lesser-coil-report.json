@@ -1,0 +1,59 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 730,
+    "saveChecks": 730,
+    "parityChecks": 730,
+    "nativeOffers": 315,
+    "lesserOffers": 160,
+    "retiredOffers": 0,
+    "retiredAffordable": 0,
+    "retiredChosen": 0,
+    "retiredOwners": 0,
+    "retiredOwnerPhases": 0,
+    "retiredPending": 0,
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer",
+      "trip-vouchers-greater-trinket-offer"
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 156,
+    "saveChecks": 156,
+    "parityChecks": 156,
+    "nativeOffers": 63,
+    "lesserOffers": 32,
+    "retiredOffers": 1,
+    "retiredAffordable": 1,
+    "retiredChosen": 0,
+    "retiredOwners": 0,
+    "retiredOwnerPhases": 0,
+    "retiredPending": 0,
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "rawSha256": "ea6fc1b40b558cb02b40172d3bccd924ca62dcf8c466a7d17f5fdf770fdd13f3",
+  "formalAiPromotion": false
+}
