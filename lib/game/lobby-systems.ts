@@ -1,3 +1,4 @@
+import {hasV231Rules,isPirateBountyPriceTrinket,pirateBountyPrice} from "./s15-rotation-v231.ts";
 import {hasV230Rules,isTavernResourcePriceTrinket,tavernResourcePrice} from "./s15-rotation-v230.ts";
 import {hasV229Rules,S15_GREATER_BEETLE_BAND_ID,beetleBandRules} from "./s15-rotation-v229.ts";
 import {hasV228Rules,isLateResourcePriceTrinket,lateResourceTrinketPrice} from "./s15-rotation-v228.ts";
@@ -735,6 +736,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV231Rules(rosterVersion)&&isPirateBountyPriceTrinket(definition.cardId))return {...definition,cost:pirateBountyPrice(definition.cardId,rosterVersion)};
   if(hasV230Rules(rosterVersion)&&isTavernResourcePriceTrinket(definition.cardId))return {...definition,cost:tavernResourcePrice(definition.cardId,rosterVersion)};
   if(hasV229Rules(rosterVersion)&&definition.cardId===S15_GREATER_BEETLE_BAND_ID){const r=beetleBandRules(definition.cardId,rosterVersion);return {...definition,cost:r.cost,description:`复仇（${r.threshold}）：召唤两只2/2的甲虫，使其获得嘲讽。`};}
   if(hasV228Rules(rosterVersion)&&isLateResourcePriceTrinket(definition.cardId))return {...definition,cost:lateResourceTrinketPrice(definition.cardId,rosterVersion)};

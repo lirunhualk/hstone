@@ -1,0 +1,503 @@
+{
+  "scope": "Official Sunken Anchor 6→5, Privateer Portrait 5→1 exact current fixed prices; each still two Bounties, portrait adds Proud Privateer. Price-only; current local normal Privateer pool unchanged because explicit latest retirement source not confirmed, no claim of universal current official pool parity.",
+  "officialPatches": [
+    {
+      "url": "https://hearthstone.blizzard.com/en-us/news/24307311",
+      "scope": "Sunken Anchor 6→5"
+    },
+    {
+      "url": "https://hearthstone.blizzard.com/en-us/news/24303864",
+      "scope": "Privateer Portrait 3→1; frozen 247416 original price5"
+    },
+    {
+      "url": "https://hearthstone.blizzard.com/en-us/news/24252014",
+      "scope": "Privateer Portrait two Bounties acquisition and subsequent turns (earlier three→two), native effect unchanged here"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_890",
+          "dbfId": 130890,
+          "name": "Sunken Anchor",
+          "cost": 6,
+          "text": "Get 2 random <b>Bounties</b>. At the start of each turn, repeat this.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_712",
+          "dbfId": 130891,
+          "name": "Privateer Portrait",
+          "cost": 5,
+          "text": "[x]Get a Proud Privateer and\n2 random <b>Bounties</b>.\nAt the start of each turn,\nget another 2 <b>Bounties</b>.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_825",
+          "dbfId": 122520,
+          "name": "Proud Privateer",
+          "cost": 0,
+          "text": "Your <b>Bounties</b> cast twice.",
+          "mechanics": [
+            "AURA"
+          ],
+          "attack": 8,
+          "health": 8,
+          "techLevel": 5,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_825_G",
+          "dbfId": 122521,
+          "name": "Proud Privateer",
+          "cost": 0,
+          "text": "Your <b>Bounties</b> cast three times.",
+          "mechanics": [
+            "AURA"
+          ],
+          "attack": 16,
+          "health": 16,
+          "techLevel": 5,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_811",
+          "dbfId": 122182,
+          "name": "Healthy Bounty",
+          "cost": 2,
+          "text": "Give four friendly minions +4 Health.",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_812",
+          "dbfId": 122183,
+          "name": "Hostile Bounty",
+          "cost": 2,
+          "text": "Give four friendly minions +4 Attack.",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_813",
+          "dbfId": 122184,
+          "name": "Selfish Bounty",
+          "cost": 2,
+          "text": "Give your left-most minion +6/+6.",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_814",
+          "dbfId": 122185,
+          "name": "Friendly Bounty",
+          "cost": 2,
+          "text": "Get a random minion of your most common type.",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_815",
+          "dbfId": 122186,
+          "name": "Wealthy Bounty",
+          "cost": 2,
+          "text": "Gain 2 Gold.",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_890",
+          "dbfId": 130890,
+          "name": "沉没的船锚",
+          "cost": 6,
+          "text": "随机获取2张<b>悬赏令</b>。在每个回合开始时，重复此\n效果。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_712",
+          "dbfId": 130891,
+          "name": "私掠者肖像",
+          "cost": 5,
+          "text": "获取一张骄傲的私掠者和随机2张<b>悬赏令</b>。在每个回合开始时，再获取2张<b>悬赏令</b>。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_825",
+          "dbfId": 122520,
+          "name": "骄傲的私掠者",
+          "cost": 0,
+          "text": "你的<b>悬赏令</b>会施放\n两次。",
+          "mechanics": [
+            "AURA"
+          ],
+          "attack": 8,
+          "health": 8,
+          "techLevel": 5,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_825_G",
+          "dbfId": 122521,
+          "name": "骄傲的私掠者",
+          "cost": 0,
+          "text": "你的<b>悬赏令</b>会施放\n三次。",
+          "mechanics": [
+            "AURA"
+          ],
+          "attack": 16,
+          "health": 16,
+          "techLevel": 5,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_811",
+          "dbfId": 122182,
+          "name": "生命悬赏令",
+          "cost": 2,
+          "text": "使四个友方随从获得+4生命值。0使四个友方随从获得+0/+4。",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_812",
+          "dbfId": 122183,
+          "name": "敌对悬赏令",
+          "cost": 2,
+          "text": "使四个友方随从获得+4攻击力。4使四个友方随从获得+4/+0。",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_813",
+          "dbfId": 122184,
+          "name": "谋私悬赏令",
+          "cost": 2,
+          "text": "使你最左边的随从获得+6/+6。",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_814",
+          "dbfId": 122185,
+          "name": "友方悬赏令",
+          "cost": 2,
+          "text": "随机获取一张你的多数随从的类型的随从牌",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_815",
+          "dbfId": 122186,
+          "name": "财富悬赏令",
+          "cost": 2,
+          "text": "获得2枚铸币。",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_890",
+          "dbfId": 130890,
+          "name": "Sunken Anchor",
+          "cost": 5,
+          "text": "Get 2 random <b>Bounties</b>. At the start of each turn, repeat this.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_712",
+          "dbfId": 130891,
+          "name": "Privateer Portrait",
+          "cost": 1,
+          "text": "[x]Get a Proud Privateer and\n2 random <b>Bounties</b>.\nAt the start of each turn,\nget another 2 <b>Bounties</b>.",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_825",
+          "dbfId": 122520,
+          "name": "Proud Privateer",
+          "cost": 0,
+          "text": "Your <b>Bounties</b> cast twice.",
+          "mechanics": [
+            "AURA"
+          ],
+          "attack": 8,
+          "health": 8,
+          "techLevel": 5,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_825_G",
+          "dbfId": 122521,
+          "name": "Proud Privateer",
+          "cost": 0,
+          "text": "Your <b>Bounties</b> cast three times.",
+          "mechanics": [
+            "AURA"
+          ],
+          "attack": 16,
+          "health": 16,
+          "techLevel": 5,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_811",
+          "dbfId": 122182,
+          "name": "Healthy Bounty",
+          "cost": 2,
+          "text": "Give four friendly minions +4 Health.",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_812",
+          "dbfId": 122183,
+          "name": "Hostile Bounty",
+          "cost": 2,
+          "text": "Give four friendly minions +4 Attack.",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_813",
+          "dbfId": 122184,
+          "name": "Selfish Bounty",
+          "cost": 2,
+          "text": "Give your left-most minion +6/+6.",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_814",
+          "dbfId": 122185,
+          "name": "Friendly Bounty",
+          "cost": 2,
+          "text": "Get a random minion of your most common type.",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_815",
+          "dbfId": 122186,
+          "name": "Wealthy Bounty",
+          "cost": 2,
+          "text": "Gain 2 Gold.",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG35_MagicItem_890",
+          "dbfId": 130890,
+          "name": "沉没的船锚",
+          "cost": 5,
+          "text": "随机获取2张<b>悬赏令</b>。在每个回合开始时，重复此\n效果。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG35_MagicItem_712",
+          "dbfId": 130891,
+          "name": "私掠者肖像",
+          "cost": 1,
+          "text": "获取一张骄傲的私掠者和随机2张<b>悬赏令</b>。在每个回合开始时，再获取2张<b>悬赏令</b>。",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_825",
+          "dbfId": 122520,
+          "name": "骄傲的私掠者",
+          "cost": 0,
+          "text": "你的<b>悬赏令</b>会施放\n两次。",
+          "mechanics": [
+            "AURA"
+          ],
+          "attack": 8,
+          "health": 8,
+          "techLevel": 5,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_825_G",
+          "dbfId": 122521,
+          "name": "骄傲的私掠者",
+          "cost": 0,
+          "text": "你的<b>悬赏令</b>会施放\n三次。",
+          "mechanics": [
+            "AURA"
+          ],
+          "attack": 16,
+          "health": 16,
+          "techLevel": 5,
+          "race": "PIRATE",
+          "races": [
+            "PIRATE"
+          ]
+        },
+        {
+          "id": "BG33_811",
+          "dbfId": 122182,
+          "name": "生命悬赏令",
+          "cost": 2,
+          "text": "使四个友方随从获得+4生命值。",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_812",
+          "dbfId": 122183,
+          "name": "敌对悬赏令",
+          "cost": 2,
+          "text": "使四个友方随从获得+4攻击力。",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_813",
+          "dbfId": 122184,
+          "name": "谋私悬赏令",
+          "cost": 2,
+          "text": "使你最左边的随从获得+6/+6。",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_814",
+          "dbfId": 122185,
+          "name": "友方悬赏令",
+          "cost": 2,
+          "text": "随机获取一张你的多数随从的类型的随从牌。",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        },
+        {
+          "id": "BG33_815",
+          "dbfId": 122186,
+          "name": "财富悬赏令",
+          "cost": 2,
+          "text": "获得2枚铸币。",
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ],
+          "techLevel": 3
+        }
+      ]
+    }
+  ]
+}
