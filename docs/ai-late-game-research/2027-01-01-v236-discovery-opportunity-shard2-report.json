@@ -1,0 +1,164 @@
+{
+  "spec": {
+    "blockStart": 104330001,
+    "blockSize": 2000,
+    "salt": "r279-v236-discovery-resource-strict-opportunities-v1",
+    "candidateCount": 2000
+  },
+  "shard": 2,
+  "manifestSha256": "a8f95c8c9cef2e2a5d96f57511388dcd0cefff034083bac51f856aca48a6fa56",
+  "rawSha256": "22893617d4e196445c7069691442372b6dbc63f7124afc86436b2f638e6b199a",
+  "summary": {
+    "games": 24,
+    "phases": 894,
+    "saves": 894,
+    "parity": 894,
+    "decisions": 22,
+    "cardResults": {
+      "BG30_MagicItem_707": {
+        "offers": 9,
+        "affordable": 9,
+        "chosen": 0,
+        "declined": 9,
+        "qualified": 9,
+        "anchorOffers": 1,
+        "anchorQualified": 1,
+        "reasons": {
+          "qualified": 9
+        },
+        "profiles": {
+          "tempo": 2,
+          "balanced": 4,
+          "economy": 2,
+          "magnetic": 1
+        },
+        "competitors": {
+          "lesser-trinket-bg35-magicitem-850": 1,
+          "lesser-trinket-bg30-magicitem-544": 2,
+          "lesser-trinket-bg35-magicitem-851": 1,
+          "lesser-trinket-bg32-magicitem-416": 1,
+          "lesser-trinket-bg35-magicitem-301": 1,
+          "lesser-trinket-bg35-magicitem-840": 1,
+          "lesser-trinket-bg30-magicitem-868": 1,
+          "lesser-trinket-bg30-magicitem-841": 1
+        },
+        "direct": 9,
+        "triple": 0,
+        "selected": {
+          "generated-darkmoon-all-that-glitters": 1,
+          "generated-darkmoon-mindflayer-goggles": 3,
+          "generated-darkmoon-top-shelf": 2,
+          "generated-darkmoon-bananas": 2,
+          "generated-darkmoon-buy-the-holy-light": 1
+        },
+        "neutralBoardQualified": 2,
+        "uniqueGames": [
+          104330365,
+          104330937,
+          104330971,
+          104331158,
+          104331272,
+          104331352,
+          104331640,
+          104331661
+        ],
+        "independentGames": 8,
+        "coveredProfiles": [
+          "balanced",
+          "magnetic",
+          "tempo",
+          "economy"
+        ],
+        "scoreMargins": [
+          6,
+          6,
+          6,
+          8,
+          8,
+          8,
+          9,
+          10,
+          11
+        ],
+        "passesStrict": false
+      },
+      "BG35_MagicItem_823": {
+        "offers": 10,
+        "affordable": 10,
+        "chosen": 0,
+        "declined": 10,
+        "qualified": 10,
+        "anchorOffers": 3,
+        "anchorQualified": 3,
+        "reasons": {
+          "qualified": 10
+        },
+        "profiles": {
+          "tempo": 1,
+          "economy": 2,
+          "deathrattle": 2,
+          "magnetic": 2,
+          "powerLevel": 2,
+          "balanced": 1
+        },
+        "competitors": {
+          "lesser-trinket-bg35-magicitem-851": 1,
+          "lesser-trinket-bg35-magicitem-300": 1,
+          "lesser-trinket-bg30-magicitem-700": 1,
+          "lesser-trinket-bg30-magicitem-821": 1,
+          "lesser-trinket-bg35-magicitem-850": 1,
+          "lesser-trinket-bg32-magicitem-894": 1,
+          "lesser-trinket-bg30-magicitem-868": 1,
+          "lesser-trinket-bg30-magicitem-713": 1,
+          "lesser-trinket-bg32-magicitem-350": 1,
+          "lesser-trinket-bg35-magicitem-302": 1
+        },
+        "direct": 10,
+        "triple": 0,
+        "selected": {
+          "BG34_Giant_067": 1,
+          "BG34_Giant_582": 2,
+          "BG34_Giant_068": 2,
+          "BG34_Giant_027": 1,
+          "BG34_Giant_211": 2,
+          "BG34_Giant_008": 1,
+          "BG34_Giant_065": 1
+        },
+        "neutralBoardQualified": 1,
+        "uniqueGames": [
+          104330365,
+          104330639,
+          104330788,
+          104330937,
+          104330984,
+          104331033,
+          104331182,
+          104331640
+        ],
+        "independentGames": 8,
+        "coveredProfiles": [
+          "balanced",
+          "magnetic",
+          "tempo",
+          "deathrattle",
+          "economy",
+          "powerLevel"
+        ],
+        "scoreMargins": [
+          3,
+          3,
+          4,
+          5,
+          6,
+          6,
+          6,
+          6,
+          8,
+          8
+        ],
+        "passesStrict": false
+      }
+    },
+    "promotion": false
+  }
+}

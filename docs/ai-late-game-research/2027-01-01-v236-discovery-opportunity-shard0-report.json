@@ -1,0 +1,187 @@
+{
+  "spec": {
+    "blockStart": 104330001,
+    "blockSize": 2000,
+    "salt": "r279-v236-discovery-resource-strict-opportunities-v1",
+    "candidateCount": 2000
+  },
+  "shard": 0,
+  "manifestSha256": "a8f95c8c9cef2e2a5d96f57511388dcd0cefff034083bac51f856aca48a6fa56",
+  "rawSha256": "5169e463386e736ae77b12bd54c90fd6530685484e191b5a8a36ed714b7c1e43",
+  "summary": {
+    "games": 24,
+    "phases": 892,
+    "saves": 892,
+    "parity": 892,
+    "decisions": 26,
+    "cardResults": {
+      "BG30_MagicItem_707": {
+        "offers": 12,
+        "affordable": 12,
+        "chosen": 0,
+        "declined": 12,
+        "qualified": 12,
+        "anchorOffers": 1,
+        "anchorQualified": 1,
+        "reasons": {
+          "qualified": 12
+        },
+        "profiles": {
+          "powerLevel": 2,
+          "balanced": 1,
+          "economy": 2,
+          "deathrattle": 2,
+          "triple": 3,
+          "tempo": 2
+        },
+        "competitors": {
+          "lesser-trinket-bg30-magicitem-713": 1,
+          "lesser-trinket-bg35-magicitem-850": 1,
+          "lesser-trinket-bg30-magicitem-301": 1,
+          "lesser-trinket-bg35-magicitem-302": 1,
+          "lesser-trinket-bg30-magicitem-544": 1,
+          "lesser-trinket-bg32-magicitem-831": 1,
+          "lesser-trinket-bg35-magicitem-301": 1,
+          "lesser-trinket-bg30-magicitem-821": 1,
+          "lesser-trinket-bg35-magicitem-151": 1,
+          "lesser-trinket-bg35-magicitem-851": 2,
+          "lesser-trinket-bg32-magicitem-276": 1
+        },
+        "direct": 12,
+        "triple": 0,
+        "selected": {
+          "generated-darkmoon-all-that-glitters": 1,
+          "generated-darkmoon-top-shelf": 2,
+          "generated-darkmoon-mindflayer-goggles": 4,
+          "generated-darkmoon-bananas": 4,
+          "generated-darkmoon-buy-the-holy-light": 1
+        },
+        "neutralBoardQualified": 3,
+        "uniqueGames": [
+          104330095,
+          104330564,
+          104330592,
+          104331082,
+          104331112,
+          104331323,
+          104331398,
+          104331665,
+          104331813,
+          104331836
+        ],
+        "independentGames": 10,
+        "coveredProfiles": [
+          "balanced",
+          "tempo",
+          "triple",
+          "deathrattle",
+          "economy",
+          "powerLevel"
+        ],
+        "scoreMargins": [
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "passesStrict": false
+      },
+      "BG35_MagicItem_823": {
+        "offers": 13,
+        "affordable": 13,
+        "chosen": 0,
+        "declined": 13,
+        "qualified": 13,
+        "anchorOffers": 1,
+        "anchorQualified": 1,
+        "reasons": {
+          "qualified": 13
+        },
+        "profiles": {
+          "deathrattle": 1,
+          "magnetic": 3,
+          "balanced": 1,
+          "triple": 3,
+          "economy": 2,
+          "tempo": 1,
+          "powerLevel": 2
+        },
+        "competitors": {
+          "lesser-trinket-bg30-magicitem-700": 1,
+          "lesser-trinket-bg35-magicitem-850": 1,
+          "lesser-trinket-bg30-magicitem-900": 1,
+          "lesser-trinket-bg30-magicitem-821": 1,
+          "lesser-trinket-bg35-magicitem-434": 1,
+          "lesser-trinket-bg30-magicitem-868": 4,
+          "lesser-trinket-bg32-magicitem-831": 1,
+          "lesser-trinket-bg30-magicitem-544": 1,
+          "lesser-trinket-bg35-magicitem-301": 1,
+          "lesser-trinket-bg30-magicitem-303": 1
+        },
+        "direct": 13,
+        "triple": 0,
+        "selected": {
+          "BG34_Giant_024": 1,
+          "BG34_Giant_304": 1,
+          "BG34_Giant_582": 2,
+          "BG34_Giant_008": 1,
+          "BG34_Giant_067": 1,
+          "BG34_Giant_332": 1,
+          "BG34_Giant_065": 1,
+          "BG34_Giant_204": 1,
+          "BG34_Giant_068": 3,
+          "BG34_Giant_603": 1
+        },
+        "neutralBoardQualified": 2,
+        "uniqueGames": [
+          104330020,
+          104330095,
+          104330592,
+          104330750,
+          104330963,
+          104331056,
+          104331082,
+          104331146,
+          104331799,
+          104331813,
+          104331836
+        ],
+        "independentGames": 11,
+        "coveredProfiles": [
+          "balanced",
+          "magnetic",
+          "tempo",
+          "triple",
+          "deathrattle",
+          "economy",
+          "powerLevel"
+        ],
+        "scoreMargins": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          5,
+          6,
+          6,
+          6,
+          7,
+          9
+        ],
+        "passesStrict": false
+      }
+    },
+    "promotion": false
+  }
+}

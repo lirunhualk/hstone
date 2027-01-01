@@ -1,0 +1,140 @@
+{
+  "spec": {
+    "blockStart": 104330001,
+    "blockSize": 2000,
+    "salt": "r279-v236-discovery-resource-strict-opportunities-v1",
+    "candidateCount": 2000
+  },
+  "shard": 1,
+  "manifestSha256": "a8f95c8c9cef2e2a5d96f57511388dcd0cefff034083bac51f856aca48a6fa56",
+  "rawSha256": "5e07f0c1a566e39143385365da0f703bb5ef276f3d10b76f3b3affbcf8993aa9",
+  "summary": {
+    "games": 24,
+    "phases": 842,
+    "saves": 842,
+    "parity": 842,
+    "decisions": 13,
+    "cardResults": {
+      "BG30_MagicItem_707": {
+        "offers": 4,
+        "affordable": 4,
+        "chosen": 0,
+        "declined": 4,
+        "qualified": 4,
+        "anchorOffers": 0,
+        "anchorQualified": 0,
+        "reasons": {
+          "qualified": 4
+        },
+        "profiles": {
+          "tempo": 2,
+          "powerLevel": 1,
+          "balanced": 1
+        },
+        "competitors": {
+          "lesser-trinket-bg30-magicitem-700": 1,
+          "lesser-trinket-bg35-magicitem-920": 1,
+          "lesser-trinket-bg35-magicitem-871": 1,
+          "lesser-trinket-bg35-magicitem-300": 1
+        },
+        "direct": 4,
+        "triple": 0,
+        "selected": {
+          "generated-darkmoon-mindflayer-goggles": 1,
+          "generated-darkmoon-top-shelf": 2,
+          "generated-darkmoon-buy-the-holy-light": 1
+        },
+        "neutralBoardQualified": 0,
+        "uniqueGames": [
+          104330468,
+          104331110,
+          104331318,
+          104331639
+        ],
+        "independentGames": 4,
+        "coveredProfiles": [
+          "balanced",
+          "tempo",
+          "powerLevel"
+        ],
+        "scoreMargins": [
+          7,
+          12,
+          14,
+          14
+        ],
+        "passesStrict": false
+      },
+      "BG35_MagicItem_823": {
+        "offers": 8,
+        "affordable": 8,
+        "chosen": 0,
+        "declined": 8,
+        "qualified": 8,
+        "anchorOffers": 1,
+        "anchorQualified": 1,
+        "reasons": {
+          "qualified": 8
+        },
+        "profiles": {
+          "magnetic": 1,
+          "triple": 2,
+          "economy": 2,
+          "powerLevel": 1,
+          "deathrattle": 1,
+          "balanced": 1
+        },
+        "competitors": {
+          "lesser-trinket-bg30-magicitem-544": 2,
+          "lesser-trinket-bg32-magicitem-831": 1,
+          "lesser-trinket-bg30-magicitem-841": 1,
+          "lesser-trinket-bg30-magicitem-900": 1,
+          "lesser-trinket-bg35-magicitem-300": 1,
+          "lesser-trinket-bg35-magicitem-302": 1,
+          "lesser-trinket-bg30-magicitem-821": 1
+        },
+        "direct": 8,
+        "triple": 0,
+        "selected": {
+          "BG34_Giant_603": 1,
+          "BG34_Giant_304": 1,
+          "BG34_Giant_008": 1,
+          "BG34_Giant_211": 2,
+          "BG34_Giant_210": 1,
+          "BG34_Giant_208": 1,
+          "BG34_Giant_582": 1
+        },
+        "neutralBoardQualified": 3,
+        "uniqueGames": [
+          104330163,
+          104330170,
+          104330468,
+          104330840,
+          104331318,
+          104331545
+        ],
+        "independentGames": 6,
+        "coveredProfiles": [
+          "balanced",
+          "magnetic",
+          "triple",
+          "deathrattle",
+          "economy",
+          "powerLevel"
+        ],
+        "scoreMargins": [
+          1,
+          2,
+          3,
+          3,
+          4,
+          4,
+          6,
+          12
+        ],
+        "passesStrict": false
+      }
+    },
+    "promotion": false
+  }
+}

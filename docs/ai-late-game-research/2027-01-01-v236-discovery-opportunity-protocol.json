@@ -1,0 +1,22 @@
+{
+  "baseCommit": "a9375ecd65e4623704ad1a07ef96989baee6e219",
+  "manifestSha256": "a8f95c8c9cef2e2a5d96f57511388dcd0cefff034083bac51f856aca48a6fa56",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "5c1ad51bf9ac3ece0b1b26434bac4cbc6773c14ede48ca99da4ff8a68e5586eb",
+    "scripts/diagnose-v236-discovery-resource-opportunities.ts": "38876fa1ab354ef3e63f47df4ce2efb78dae457713c6915ac43b27581b763cef",
+    "lib/game/content.ts": "9ed0a94fc557afe20e9adb19025ba1627fba1658bd0830329b77e8ea20154f4c",
+    "lib/game/spellcraft.ts": "abfdebb1708fafe952f48012d44974bbe36915856a392d19b1216b63fb5dddb5",
+    "lib/game/s15-rotation-v236.ts": "7c6786419221684c0cf5506524f88c78140d2aad9bb7ce89592d76c945c85f8d",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "e8a3d222e2bc21567acf1175413bce0596d5eac64c5ad8318e137ed5f0d400ff",
+    "lib/game/content.ts": "9ed0a94fc557afe20e9adb19025ba1627fba1658bd0830329b77e8ea20154f4c",
+    "lib/game/spellcraft.ts": "abfdebb1708fafe952f48012d44974bbe36915856a392d19b1216b63fb5dddb5",
+    "lib/game/s15-rotation-v236.ts": "7c6786419221684c0cf5506524f88c78140d2aad9bb7ce89592d76c945c85f8d",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002"
+  },
+  "correctedBeforeFreeze": "One selected Tier3 prize from three distinct legal options; acquisition grants one, cadence separate. Candelabra one generated selected minion. No policy intervention or future outcome."
+}
