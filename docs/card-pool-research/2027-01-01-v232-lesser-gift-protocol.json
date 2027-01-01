@@ -1,0 +1,16 @@
+{
+  "baseCommit": "e9b5fe1d4da8ca820626847029ccf029954cd23e",
+  "manifestSha256": "4d8f1508a9837c524f004159f2c6ee9a202bc5bee7b82691170bc21a2279ced4",
+  "evidenceSha256": "1fdcea7382ae77ddb8ed7a2b1f9e854087bba208798fc4a8873f580fcb99c685",
+  "sources": {
+    "lib/game/content.ts": "fb63f4c8d032573089dde1ec177c4e2ff23160539c054017d9c6e6773097c248",
+    "lib/game/engine.ts": "2be34a6787b080b0364da6e1ed6b7ba65a13888c55b06651fe13f0e1e99b8b41",
+    "lib/game/lobby-systems.ts": "547bd52f5531cd531dd4f7170297bedb6e3e49665b83e3350dfbe5c0ea5c9bb8",
+    "lib/game/s15-rotation-v231.ts": "65c1b9db6519960272a3e6cb9242a04abd288d215f1c42572c95695ae268253f",
+    "lib/game/s15-rotation-v232.ts": "55eff90426e05d0fab772443e49a0a5699ffd47b02146c3d7a0ce8aba9f8af06",
+    "scripts/smoke-s15-v232-lesser-gift.ts": "2fd6f43cd42f6a3aace317efdb410ec9b75db6af80bb609e591cae6b4fbd8744",
+    "tests/lesser-gift-v232.test.ts": "5a1dfc6b4e7d09b2e82e9fad71646eca96a9454a829a23f986eacf6f5c8857b1",
+    "scripts/ai-seed-ledger.ts": "619d38b02f20955acfa51177c8dd1fd760a82795dda51c8fe17447357630cc27",
+    "scripts/verify-v232-lesser-gift-browser.mjs": "e568c451336fa061c45f445ac9dacddd1633ff2a3e5dfdf1df08035d8cfe5a1d"
+  }
+}
