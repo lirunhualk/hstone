@@ -1,0 +1,23 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 build:pages
+> node scripts/build-pages.mjs
+
+▲ Next.js 16.2.6 (Turbopack)
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 8.9s
+  Running TypeScript ...
+Failed to type check.
+
+./scripts/beetle-retirement-fixtures.ts:14:256
+Type error: Property 'poolCopies' does not exist on type 'TavernSpellInstance'.
+
+  [90m12 |[0m ...tionalSpellShop=[];p.freeRefreshes=[35m0[0m;p.gold=[35m50[0m;p.goldSpentThisTurn=[35m0[0m;p.tavernTier=[35m5[0m;p.a...
+  [90m13 |[0m ...
+[31m[1m>[0m [90m14 |[0m ...ool[p.spellShop.definitionId]+=p.spellShop.poolCopies;p.spellShop=[36mnull[0m;} s=buy(s,id);}
+  [90m   |[0m                                               [31m[1m^[0m
+  [90m15 |[0m ...
+  [90m16 |[0m ...
+  [90m17 |[0m ...
+Next.js build worker exited with code: 1 and signal: null

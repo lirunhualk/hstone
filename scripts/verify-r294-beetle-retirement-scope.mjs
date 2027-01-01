@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
+const parent="7edc7ab0153d48517f07114c1267c9fda1a9c5c2";
+const prior=f=>execFileSync("git",["show",parent+":"+f],{encoding:"utf8",maxBuffer:8*1024*1024});
+const current=f=>readFileSync(f,"utf8");
+for(const f of ["app/GameClient.tsx","lib/game/ai.ts","lib/game/engine.ts","lib/game/save.ts","lib/game/hero-powers.ts","lib/game/tavern-spells.ts","lib/game/lobby-systems.ts","lib/game/client-save-storage.ts"])assert.equal(current(f),prior(f),f);
+let c=current("lib/game/content.ts");
+c=c.replace('import {S15_V244_ROSTER_VERSION} from "./s15-rotation-v244.ts";\nexport {S15_V244_ROSTER_VERSION} from "./s15-rotation-v244.ts";\n','').replace('LIVE_ROSTER_VERSION = S15_V244_ROSTER_VERSION','LIVE_ROSTER_VERSION = S15_V243_ROSTER_VERSION').replace('export type PlayableRosterVersion = typeof S15_V244_ROSTER_VERSION | typeof S15_V243_ROSTER_VERSION','export type PlayableRosterVersion = typeof S15_V243_ROSTER_VERSION').replace('  if (value === S15_V244_ROSTER_VERSION) return "S15渐进卡池 v244";\n','');assert.equal(c,prior("lib/game/content.ts"));
+let a=current("lib/game/s15-rotation-v243.ts").replace('import {hasV244Rules,isV244TrinketAvailable} from "./s15-rotation-v244.ts";\n','').replace('version===S15_V243_ROSTER_VERSION||hasV244Rules(version);','version===S15_V243_ROSTER_VERSION;').replace('return (!hasV243Rules(version)||cardId!==S15_V243_RETIRED_TRINKET_CARD_ID)&&isV244TrinketAvailable(version,cardId);','return !hasV243Rules(version)||cardId!==S15_V243_RETIRED_TRINKET_CARD_ID;');assert.equal(a,prior("lib/game/s15-rotation-v243.ts"));
+const scope=execFileSync("git",["diff","--name-only",parent,"HEAD","--","app","lib","public"],{encoding:"utf8"}).trim().split("\n").filter(Boolean);
+if(process.argv.includes("--committed"))assert.deepEqual(scope,["lib/game/content.ts","lib/game/s15-rotation-v243.ts","lib/game/s15-rotation-v244.ts"]);
+console.log("R294_EXACT_TWO_BEETLE_ELIGIBILITY_ONLY_ENGINE_SAVE_POLICY_PARITY_OK");

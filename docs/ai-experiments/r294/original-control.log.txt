@@ -1,0 +1,13 @@
+✔ v244 filters exactly two registered Beetle Bands for all heroes/tier, preserves every print and shared inventories (99.695803ms)
+✔ native ordinary, Mysterious Orb, Mystery Cube, Trip Vouchers and Ornate Clock selections exclude only new Beetle Bands (1088.463319ms)
+✔ true Unknown Orb free native gifts in both tiers: old actual Beetle Band, current legitimate other grant (71.706668ms)
+✔ actual old friendly death Avenge thresholds and zero-pool beetles persist for v243 and earlier v228, current rejected (638.434652ms)
+✔ new canonical aliases/forged pending and source-specific replacement denied without mutation; old native legal aliases survive (968.055049ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3760.938633

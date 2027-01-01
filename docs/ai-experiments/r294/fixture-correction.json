@@ -1,0 +1,20 @@
+{
+  "reason": "native stock return +1 spell; minion poolCopies; replace slots based on corrected native precondition; all 242 hero-tier combinations; const tuple type only. Natural production/runner unchanged, never imports fixtures",
+  "slots": {
+    "lesser": 2,
+    "greater": 38,
+    "orb": 33,
+    "cube": 10,
+    "unknown": 42,
+    "unknownGreater": 19,
+    "trip": 1,
+    "clock": 38
+  },
+  "files": {
+    "scripts/beetle-retirement-fixtures.ts": "121985981c4d5bfa45784dedcd097c878077081c8c082ec73a870d018a4494a9",
+    "tests/beetle-band-retirement-v244.test.ts": "80ea10c223fa16d8b29e67a7947845d13c6917d353c92bf41a37860ae5f7cbb3",
+    "scripts/verify-v244-beetle-retirement-browser.mjs": "cc48f2aef1beede5d25f5a23eb0d5ac6edc32d08966eed669cc3feb58ba3e67d"
+  },
+  "retainedOriginalProtocol": "d2a7aff56b16c3918bf3b44d8d7f55683205bb9e484256355575dcef96a4882e",
+  "controlLogSha256": "8ab9157ae683c92174e8c75fe49fd29c36d7ea4276570660f56103b82af68e2f"
+}

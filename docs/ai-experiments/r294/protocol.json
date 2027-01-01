@@ -1,0 +1,23 @@
+{
+  "parent": "7edc7ab0153d48517f07114c1267c9fda1a9c5c2",
+  "manifestSha256": "85e0b2e370caade55121f50bf70abe6f4527fcfa88479ef219da485116587583",
+  "files": {
+    "scripts/smoke-s15-v244-beetle-retirement.ts": "0b4b3233ca02bd4c3821f1a8fa89827d62cac615a3a4ab6dd934aa397d1c14c7",
+    "lib/game/content.ts": "6ab8d611615804308c3d6d9c5ba55f52711c09eafdde468c70e4291f9832bc36",
+    "lib/game/s15-rotation-v243.ts": "49a02ea0d8bee7ef660352da5dd9b294780fcf5f6f3692c9a79043a2251638b8",
+    "lib/game/s15-rotation-v244.ts": "6dc4188ac2801740ce522173342b17fbf3b44ef7bce7705bc157d95b5ee17c06",
+    "scripts/beetle-retirement-fixtures.ts": "6c451d9c0a8dc286d0add7b3dfd9e2ed504d3106310ae1b2db40c24fce6e1adc",
+    "tests/beetle-band-retirement-v244.test.ts": "9061bb76bdc6527de30d0ea832e53b35fef33004f5207bf007b6df10afe374a4"
+  },
+  "source": {
+    "official37.2": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+    "official37.2.2": "https://hearthstone.blizzard.com/en-us/news/24323167",
+    "fixed260747en": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "fixed260747zh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+  },
+  "block": [
+    104490001,
+    104492000
+  ],
+  "controls": "5 passed, all eight source paths, 2 legal aliases; old combat and earlier price; full parent parity requirement"
+}

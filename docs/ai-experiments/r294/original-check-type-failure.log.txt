@@ -1,0 +1,24 @@
+   979:27  warning  '_checkpointHash' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  1190:25  warning  '_artifactHash' is assigned a value but never used    @typescript-eslint/no-unused-vars
+
+/tmp/hstone-r294/scripts/benchmark-ai-marginal-replacement-v1.ts
+  5:122  warning  'GameState' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/hstone-r294/scripts/benchmark-ai-marginal-spell-v1.ts
+  5:110  warning  'GameState' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/hstone-r294/scripts/benchmark-ai-resource-rally-lead.ts
+  3:8  warning  'assert' is defined but never used  @typescript-eslint/no-unused-vars
+
+/tmp/hstone-r294/scripts/diagnose-ai-shop-funnel-v1.ts
+  113:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 8 problems (0 errors, 8 warnings)
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 typecheck
+> tsc --noEmit
+
+scripts/beetle-retirement-fixtures.ts(14,256): error TS2339: Property 'poolCopies' does not exist on type 'TavernSpellInstance'.
+tests/beetle-band-retirement-v244.test.ts(36,60): error TS2345: Argument of type 'string' is not assignable to parameter of type 'PlayableRosterVersion'.

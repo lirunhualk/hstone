@@ -1,0 +1,63 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 708,
+    "saveChecks": 708,
+    "parityChecks": 708,
+    "nativeOffers": 317,
+    "lesserOffers": 160,
+    "retiredOffers": 0,
+    "retiredAffordable": 0,
+    "retiredChosen": 0,
+    "retiredOwners": 0,
+    "retiredOwnerPhases": 0,
+    "retiredPending": 0,
+    "nativeBeetleReceipts": 0,
+    "nativeAcquireReceipts": [],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer",
+      "ornate-clock-greater-trinket-offer"
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 138,
+    "saveChecks": 138,
+    "parityChecks": 138,
+    "nativeOffers": 63,
+    "lesserOffers": 32,
+    "retiredOffers": 1,
+    "retiredAffordable": 1,
+    "retiredChosen": 0,
+    "retiredOwners": 0,
+    "retiredOwnerPhases": 0,
+    "retiredPending": 0,
+    "nativeBeetleReceipts": 1,
+    "nativeAcquireReceipts": [],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "rawSha256": "d3b1fe32631a2e01f2167a97c7a6985573aa37e62dfcf41c4ca367ac87e88cb4",
+  "formalAiPromotion": false
+}
