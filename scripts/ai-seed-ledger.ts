@@ -3747,6 +3747,7 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
     Object.freeze({id:"frostlamp-v233-104290001-periodic-spell-gift-native-rebase",disposition:"consumed",startSeed:104290001,endSeed:104292000,retirementReason:"independent-rebased-price-only-evidence"}),
     Object.freeze({id:"frostlamp-v234-104300001-repeat-trigger-native",disposition:"consumed",startSeed:104300001,endSeed:104302000,retirementReason:"independent-price-only-native-evidence"}),
     Object.freeze({id:"frostlamp-v235-104310001-purchase-economy-native",disposition:"consumed",startSeed:104310001,endSeed:104312000,retirementReason:"independent-price-only-native-evidence"}),
+    Object.freeze({id:"frostlamp-v236-104320001-discovery-resource-native",disposition:"consumed",startSeed:104320001,endSeed:104322000,retirementReason:"independent-price-only-native-evidence"}),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
