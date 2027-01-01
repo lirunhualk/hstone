@@ -79,7 +79,8 @@ interface SealedAiSeedLedgerEntry {
     | "frostlamp-v185-103530001-othaar-order-unrun-sealed-v1"
     | "frostlamp-v217-104040001-pendant-visible-oos-unrun-sealed-v1"
     | "frostlamp-v217-104060001-music-visible-oos-unrun-sealed-v1"
-    | "frostlamp-v217-104080001-bob-visible-oos-unrun-sealed-v1";
+    | "frostlamp-v217-104080001-bob-visible-oos-unrun-sealed-v1"
+    | "frostlamp-v236-104350001-candelabra-visible-oos-unrun-sealed-v1";
   readonly disposition: "sealed";
   readonly startSeed: number;
   readonly endSeed: number;

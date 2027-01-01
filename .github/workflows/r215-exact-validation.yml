@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 env:
-  FROZEN_EXPECTED_JSON: '{"lib/game/engine.ts":"e8a3d222e2bc21567acf1175413bce0596d5eac64c5ad8318e137ed5f0d400ff","lib/game/content.ts":"9ed0a94fc557afe20e9adb19025ba1627fba1658bd0830329b77e8ea20154f4c","lib/game/lobby-systems.ts":"b96fb61f74b6aec1f267472c3cb3e106f67a00f4d2a9369e13cc77b6081a32ae","scripts/ai-seed-ledger.ts":"5f2e230b52c4922bedbf953634bc9dc702b784282b7fa48b4126e664186a0f3c","tests/ai-strategy.test.ts":"7dda1da6e7e703ca3bb7b541abb55eb4421748ed718c41fccb4e67ba08338414","tests/frostlamp-season.test.ts":"e04b238bb7bf99906bcd8f2a15d0724890d911e214d3cd2caff063d5fb29cfdb","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"acc980710a7ede1e887ae646ddd57d4fe5e0be00cbd8166eb8f7ad0a3aa1bb8b","package.json":"b97b33ddbb070d04c61646393608f51ad0da0071059a6512336233ac85e3bfd3","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"c2ec9e19077cbf16db009a18693ee9d2f543cbb336b2ae403478d96c3240b9c2","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"99c618e5963183f0d398992d0070a51e91867c828e572bbcb4ae23493b7dffae","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","docs/card-pool-research/2027-01-01-v227-combat-shield-evidence.json":"e9f47558ed7971fb3d5c5ef87f402d581ee7d0c6bc85727f2a3d210ae0a572b5","docs/card-pool-research/2027-01-01-v227-combat-shield-protocol.json":"4f6b3eb9c02169e019f58db59f8bb747fea799a976d6f1039dcf5bf8ac317267","docs/card-pool-research/2027-01-01-v227-combat-shield-raw.jsonl.gz":"686d31c6133a7f3fd108af15f199608226012f7e6a068f180265b30cfa3c4c5f","docs/card-pool-research/2027-01-01-v227-combat-shield-report.json":"c8e8241e63b8e8886f4afb982e4d7ecd5f087164163fdb94f0b0826bd4e5b62b","docs/card-pool-research/2027-01-01-v227-combat-shield-seeds.json":"822f088bfb906013ac3654e03d12ee7247c46048d218219038e79b0e0f7db90c","docs/card-pool-research/2027-01-01-v227-combat-shield.md":"255dc99183c8a5726732eefae346c966ed5814eb7fc05ad4fc64169fca4a32d5","lib/game/s15-rotation-v227.ts":"f3ad29ece8603ff18a2e2a64d80d856afed6722a355e8c47620829c7db0be88a","scripts/smoke-s15-v227-combat-shield.ts":"1a8378168f517beeffe0be19239672970f83478ba7540de65170db9c70d58a56","scripts/verify-v227-combat-shield-archive.mjs":"0f3783bc84f90fa8603e0a4cb8c08ca613fbe9e62452c37091be19d4fc05ccac","scripts/verify-v227-combat-shield-browser.mjs":"1fa08b3b96aab72e33583d40b337030559402959e6880b7efa8bf06515622afe","tests/combat-shield-prices-v227.test.ts":"103a46f413527ff5ef51ee81bb7389a48185c22a2732aa63960b085375b2eb99","docs/card-pool-research/2027-01-01-v228-late-resource-evidence.json":"0dd952fe0d6530547eb203b35cd6591c3821949d9b83d3874317f33736bc1d54","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-audit-source.txt":"40b46c1210f51e4242f2e6894750c9cf76c50bb672a0b979884ea0b59d947a24","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-protocol.json":"b4e8d6d78ca533a57a2fa52148e5a583fc4a49ca2f1f0bec10358890381f114a","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-raw.jsonl.gz":"ecf345227a16caae2e1de4c1c85d585c7f234b19488ffdb784b0b7ee09fc9655","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-seeds.json":"1787cf9e9cf45aff1db116465c0d2b114b0244e241b23848a559ef7489e16cf5","docs/card-pool-research/2027-01-01-v228-late-resource-protocol.json":"80fa88ad37ef33f656a159ff246fa06a550c49e509806b2620474d36f75c6fc4","docs/card-pool-research/2027-01-01-v228-late-resource-raw.jsonl.gz":"78a9a92815064e3fe1d33aeb4c273f5bae02467f2886e2fc2828561061d02a10","docs/card-pool-research/2027-01-01-v228-late-resource-report.json":"22b801ed7cd504f58c7c4aabc793714d43b878a07587cdc79fd2a0acc4f29049","docs/card-pool-research/2027-01-01-v228-late-resource-seeds.json":"b1a6f87cfd6abd780e86939b009282a46e15e09d9b5179ef403b5185dfc4fb04","docs/card-pool-research/2027-01-01-v228-late-resource.md":"72db9b20ac627ff5ffe04fb99f97eee971859902bfff1c61e9530cc778a28aa4","lib/game/s15-rotation-v228.ts":"34437bc143788153c12cff66a503e1ffeac50a2c1d65e4092a3d4b974fc7e9b1","scripts/smoke-s15-v228-late-resource.ts":"d89aea793bfe3aabff120afa1038824fbe8a4b0f36dff88fcf9da434e2b05a08","scripts/verify-v228-late-resource-archive.mjs":"0cdbc2f5ae7652cc39904290aa5ad1c31c116ee4e753a8550ea0d6a858c7a2dc","scripts/verify-v228-late-resource-browser.mjs":"295e2a8e26d1c93c73538a48f16337dee8e5f9104d8266a478307dddfe2b004d","tests/late-resource-prices-v228.test.ts":"9478c28289326a19eb3f5bb711941241419b4145fa517efe09ae71327b9946a2","docs/card-pool-research/2027-01-01-v229-beetle-band-evidence.json":"c17e42430c42e181e449138c668b299d4de33e6817664a70b1bb680959978fb3","docs/card-pool-research/2027-01-01-v229-beetle-band-protocol.json":"a76f631c36c6de74471f044b2fe1c3790117758235ead0f27d212732c54e1756","docs/card-pool-research/2027-01-01-v229-beetle-band-raw.jsonl.gz":"d4875bec40d65fe0f0a4217e5eadb9e072bac65a7e1633515e0e8a1bd0199d3b","docs/card-pool-research/2027-01-01-v229-beetle-band-report.json":"028bef76f2eb59f72a7a527605087c5ba7d7f4a57e322faf68771d396700370e","docs/card-pool-research/2027-01-01-v229-beetle-band-seeds.json":"ad76f5c085a867a23fef3c826713e9e38f4c763d4c894c355fccaed339505561","docs/card-pool-research/2027-01-01-v229-beetle-band.md":"d4d862da3cae003f51372f6438ba8425933af5bb982955a7709bef53cad3606f","lib/game/s15-rotation-v229.ts":"455d1040c407c1891beb716a729d859be8552eb56e66b199ce2975e3ec6d4043","scripts/smoke-s15-v229-beetle-band.ts":"96159eef3e22fb31f689e0fb39eaf2af1609f472e927e42603d862ac25c3f3b1","scripts/verify-v229-beetle-band-archive.mjs":"4e2c280b5301ae770d8125e7acded1956413532b3dc88b7888ed148a527f0dc8","scripts/verify-v229-beetle-band-browser.mjs":"ea697252e58a2dfc6cac1c8a880efc82a0330225007b40ab7b621709489aba7b","tests/beetle-band-v229.test.ts":"5e77dc68d56d948680e36df34d8b39fffa3df8cc2ba9f50c49fcccbd5185a6b5","docs/card-pool-research/2027-01-01-v230-tavern-resource-evidence.json":"b203ae63406190509394bbc9c0b45d04e226670b8c6b41327ff52fb51dcc9083","docs/card-pool-research/2027-01-01-v230-tavern-resource-protocol.json":"ee62e391d94d45ff5da0d608ebd028a6377e137444bf3d20d62957beeeb22f45","docs/card-pool-research/2027-01-01-v230-tavern-resource-raw.jsonl.gz":"e7d6b38c0cb5761b938534612bd11015f494ce3c3c1f32ccd67f37c5ab939c7b","docs/card-pool-research/2027-01-01-v230-tavern-resource-report.json":"316f6d1a156183b5723f011bda9122bd3077d4ff722afb5945d9ae11be6e408d","docs/card-pool-research/2027-01-01-v230-tavern-resource-seeds.json":"dc46dd06f4ba1f8047596b7f80c179d5a1a8418dacbd67b739b64ae45a20f861","docs/card-pool-research/2027-01-01-v230-tavern-resource.md":"cb4589c0797e09af3ce7f14ddd3fc20c4d7fd4e4ca49f5b45a40115a356b7ab5","lib/game/s15-rotation-v230.ts":"ced9acb6085cddb66f8b02c1c27c262b4fba8c1b00e01a21a7c73e002361f79e","scripts/smoke-s15-v230-tavern-resource.ts":"dc49d3594934392f4b21ddc2ee28c59a1e732f2b850ac99935e49cbd3f939176","scripts/verify-v230-payment-observation.mjs":"550109f433483088f61e3a174df82c1e5f2b68510dfdec539925a6deb70194b5","scripts/verify-v230-tavern-resource-archive.mjs":"12fd36bcba06f724988c9aaf1ec8f43049e379ef137b4cac69afe85f444edff1","scripts/verify-v230-tavern-resource-browser.mjs":"1e222cadffb15608b2b734f55bb3e4a13e2a72dc67285caf0087b822575562f9","tests/tavern-resource-v230.test.ts":"4cb1d03e619efe041be8afdc918be0c4904661be5a9a111f825f65a207500d9b","docs/card-pool-research/2027-01-01-v231-pirate-bounty-evidence.json":"c260bc66fdaec6c41724f02a9e28ee7df3c8fe459a725dfc13a0e47c8ebd6418","docs/card-pool-research/2027-01-01-v231-pirate-bounty-protocol.json":"ad761b4409d5b5a60b24581e5dfb3e8443e04bfb1aba52bf13479680674292fe","docs/card-pool-research/2027-01-01-v231-pirate-bounty-raw.jsonl.gz":"5be3bf2a229941c351d1a65340862464eb2c600f651097ebf628243683e3fc3e","docs/card-pool-research/2027-01-01-v231-pirate-bounty-report.json":"c1633d3501628762e29e1775a601f0e4f1c46472aa075439c36f9bf8b8a6e1a4","docs/card-pool-research/2027-01-01-v231-pirate-bounty-seeds.json":"c367193e32c47ac61c6f63e1992b396fb0a768c9422bda3bea7f4ed4711c8eb0","docs/card-pool-research/2027-01-01-v231-pirate-bounty.md":"ee90f13ff8826bc98d78066193ab82f51d49706fd59279352e14a10651ff762b","lib/game/s15-rotation-v231.ts":"65c1b9db6519960272a3e6cb9242a04abd288d215f1c42572c95695ae268253f","scripts/smoke-s15-v231-pirate-bounty.ts":"0c0f20e33e10011581db9fee07ca6977f6b3aa7b154d77e8c7a440f4dfa1264b","scripts/verify-v231-pirate-bounty-archive.mjs":"213b048ba63917704234aab6f1cda8314edd6ba375b5b832ba9412b3db033a74","scripts/verify-v231-pirate-bounty-browser.mjs":"8cbf12628d8896496e8958a3cac2b631b4f840105e2edb984a59f84b404e6ef3","tests/pirate-bounty-v231.test.ts":"b9e5c3d5b9da47ad15c20f994db67acc59d57efd7553d368eb2af6578dce3bd1","docs/card-pool-research/2027-01-01-v232-lesser-gift-evidence.json":"1fdcea7382ae77ddb8ed7a2b1f9e854087bba208798fc4a8873f580fcb99c685","docs/card-pool-research/2027-01-01-v232-lesser-gift-first-local-browser-failure.txt":"2228fa89be6b77d156d99a5f1d74f265d5d2d3116f80dd318b2c32b52dd59369","docs/card-pool-research/2027-01-01-v232-lesser-gift-frozen-browser.mjs.gz":"f10338ed35e21f96243dc683b4dc49fba3d3db026a499da4778fe993cd8f2691","docs/card-pool-research/2027-01-01-v232-lesser-gift-protocol.json":"4b6010db083e6548ce094fab0609ce9e311475bff2c4db785b41054d201e6050","docs/card-pool-research/2027-01-01-v232-lesser-gift-raw.jsonl.gz":"3bbfff535a086a1c9ca52553d94e93d7b1b7c1500bd2cee175a700b8a9e9d2bc","docs/card-pool-research/2027-01-01-v232-lesser-gift-report.json":"98c2a97097b4e42f389b9f1a29e19f7bcd271b447e8f8dce9a04829ab3aff1ff","docs/card-pool-research/2027-01-01-v232-lesser-gift-seeds.json":"4d8f1508a9837c524f004159f2c6ee9a202bc5bee7b82691170bc21a2279ced4","docs/card-pool-research/2027-01-01-v232-lesser-gift.md":"9e8c4daadd99e65bfc15d50a379fdf798cd55fbef4b68d6ebd78874af0c48f55","lib/game/s15-rotation-v232.ts":"162bee2a9a6ee42e21762bcbcbd64aa6cfccf52a171cd3894c267b988536df2c","scripts/smoke-s15-v232-lesser-gift.ts":"2fd6f43cd42f6a3aace317efdb410ec9b75db6af80bb609e591cae6b4fbd8744","scripts/verify-v232-lesser-gift-archive.mjs":"9be6598e0bbbdcb12aafc6e2a7a8078069ea2d269b16cea42c7d25c2d2b17bcb","scripts/verify-v232-lesser-gift-browser.mjs":"a1c28baa05439683b9843007ae32c5760a1e85a46279cd02a10074b07c4465ea","tests/lesser-gift-v232.test.ts":"5a1dfc6b4e7d09b2e82e9fad71646eca96a9454a829a23f986eacf6f5c8857b1","docs/card-pool-research/2027-01-01-r274-generated-only-spell-save.md":"025f817da169474474dd85e5b8de4b3d3765ee71a1cd4e5b6c0eda2fd3aafbd0","scripts/verify-r274-generated-only-spell-save-browser.mjs":"df238e459e46e176bd88a91c3a228591bb7fc77b3909a77912681f6685bb797a","scripts/verify-r274-generated-only-spell-save-scope.mjs":"e68e8a85f2f510abb9e534b2df62b05ec0b2e00f72981e4d0832959db44a7538","tests/generated-only-spell-save.test.ts":"7e22dca8550d6c8be4fa64a9ca07f22658b3b9c6d36aeae3b3597813b3c43848","tests/tavern-special-save.test.ts":"9773431b38083c82e6cc3c57f0dec741f3782b62b82f5685670dda5548034ace","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-evidence.json":"359e536d6a9b2da072dff2e0eb10b6559f9867ac39ea007fd77aabfae43cca11","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-protocol.json":"da8ae910c267320f80e240f03fbd897b750b562dedddb0bfcb566ea39665fbc3","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-seeds.json":"fbbaa33458a256f98bccdb18b752f64af43206a68aa8557e51c7c877b48baa1a","lib/game/s15-rotation-v233.ts":"24ef97fcc179628cda6749d561766754b3d0b264b8baba4c8e6b3e80574ed704","scripts/smoke-s15-v233-periodic-spell-gift.ts":"d91c62e25527f65dda7418aa9857934e128360f2bbe85d56f6c3d2d84e86c400","scripts/verify-v233-periodic-spell-gift-browser.mjs":"8177c7257ebb9ab33fc7a6be638f1954c5ec39d95257f78ae2713fd7fc1cfac9","tests/periodic-spell-gift-v233.test.ts":"54128905df22e0e8c35d4380e4fae0ba08fed6781383f66ddfb1063d40f65a59","docs/card-pool-research/2027-01-01-r275-periodic-spell-gift-prices.md":"91294149acecf86c561abe62246320ec245281da7ded22770a321420a9a0cb6d","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-raw.jsonl.gz":"a78149e3626a32c4866e783b3d68cf930cb6de926b4c8ecf7f5572a6e4f21175","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-report.json":"8c0639f899fd498c0c2472124bf98c31cbf44db0399ec02936d76b67b8ecc5b1","docs/card-pool-research/2027-01-01-v234-repeat-trigger-evidence.json":"431a8d58473b672998818a4ec2801cf2c7d1dca9e306235469c382d21b10f17d","docs/card-pool-research/2027-01-01-v234-repeat-trigger-protocol.json":"b1e3f3913b49cf0b1a34eb4b7cd26931fa0fef8cd8477394ab9aec095e12e490","docs/card-pool-research/2027-01-01-v234-repeat-trigger-seeds.json":"147b70e8b53cb10db9cec84c068208bfc61f4619782a38ad0427fe54ecc7f2a7","lib/game/s15-rotation-v234.ts":"ef1c5065eb5f710c636d84ea246c0241ddad56c053b562bf4b88d290215264f7","scripts/smoke-s15-v234-repeat-trigger.ts":"f15b35e161d93e872f8a98a24306028d226e9402816300ed33d67be182274a9a","scripts/verify-v234-repeat-trigger-browser.mjs":"ff7a013674cb9a5c05733497cd7e217aab8ea764de744b116d64fca7b7bfeb7c","tests/repeat-trigger-prices-v234.test.ts":"d3051830f76d100eb0bb88118366bbe86ca4fe021c27b1742de0c8b350d1eed1","docs/card-pool-research/2027-01-01-r276-repeat-trigger-prices.md":"d7e9eebd8925ad8492c5c6f4e9d315841162e505f9edbcff1825be78062c1fcc","docs/card-pool-research/2027-01-01-v234-repeat-trigger-raw.jsonl.gz":"c79f01a16ead682d2789c0dd1befe8b4942ccf7317fba0f8b670018423cb6918","docs/card-pool-research/2027-01-01-v234-repeat-trigger-report.json":"cca48282b14d344d406c05de01ff5dad854b6fb8ed6b90122ac39fa70eb981c8","docs/card-pool-research/2027-01-01-v235-purchase-economy-evidence.json":"cf320fe98a8ef7ab20c084002c8457047ada537051593c2579c765e87b761426","docs/card-pool-research/2027-01-01-v235-purchase-economy-protocol.json":"c06849c9a33003f32fbc29a5ee4392b073f6ab814a27c480bfea7368dc6747c8","docs/card-pool-research/2027-01-01-v235-purchase-economy-seeds.json":"d79b3bd97713eab1374838078f2318b415b66acee51ce43b3664173950b2c0a9","lib/game/s15-rotation-v235.ts":"f2937b74d422a61cbc403621657658a1871143e0335737f43ab9e0fc5177c28e","scripts/smoke-s15-v235-purchase-economy.ts":"00fed2381705e6fb1965aa9404bdf60e16193ebeac5e07e0d92876a1e9c8cd12","scripts/verify-v235-purchase-economy-browser.mjs":"126417ca842779401314a2d3fa1b7d8dfc5627ec5c6260bd0221f51298c76bda","tests/purchase-economy-prices-v235.test.ts":"3fe9ada8c35043f8e1fff9f806a6f324bc1f30ae0ffa559938e1a3ad985cab0c","docs/card-pool-research/2027-01-01-r277-purchase-economy-prices.md":"85f22256e2f1b856d325ef4529a861c368240a46f31c267df2e98657b96ff41a","docs/card-pool-research/2027-01-01-v235-purchase-economy-raw.jsonl.gz":"3fc9ce89b24197bc43814f35e58759fbc2d56b1296b4478a5686c400f32ad55b","docs/card-pool-research/2027-01-01-v235-purchase-economy-report.json":"67493dc6b7b16dc1b8be4f7634d513c9c0559038cbc10a018b015f2295705485","docs/card-pool-research/2027-01-01-v235-purchase-economy-frozen-browser.mjs.gz":"e288f79822b384cd2865193f7ebbd33a406ff469b9d9052af5d5915f233a8a82","docs/card-pool-research/2027-01-01-v235-purchase-economy-first-local-browser-failure.txt":"0a1c43c696df7838c21f75df3c81237ec146bdbdc5c01abb4ff27f7b51bb5a36","docs/card-pool-research/2027-01-01-v235-purchase-economy-fixture-validator-diagnosis.txt":"905a92cfd628fd66832eae7ac64c99ce99cd743d67815903118ce11477bed3eb","docs/card-pool-research/2027-01-01-v236-discovery-resource-evidence.json":"b0c182bf2b66d71069e0abba1ecc54df353b4f652f461ff67e5e82bbd36f08be","docs/card-pool-research/2027-01-01-v236-discovery-resource-protocol.json":"f472cd8256062e23c723ed847b838ecb71fbbf718b4ac98b9e0d51120133899e","docs/card-pool-research/2027-01-01-v236-discovery-resource-seeds.json":"cb2e3b2a876880f309664f5adc855f47774f791fd636426d5d7b5579b919c6c9","lib/game/s15-rotation-v236.ts":"7c6786419221684c0cf5506524f88c78140d2aad9bb7ce89592d76c945c85f8d","scripts/smoke-s15-v236-discovery-resource.ts":"b556e991ad7c04aa50f3c0ff0c0a3962bfcb39c9944e3e46e483d2df311b7243","scripts/verify-v236-discovery-resource-browser.mjs":"dc39ff4f235d554c5cc258cf5b7f8fb93529fa55559862b23cbfe0d3a345f8cd","tests/discovery-resource-prices-v236.test.ts":"e0d2e235d3180373d7e0198affe9dc88a0d32278cd77c6501cc8e5bf6eabf5a4","docs/card-pool-research/2027-01-01-r278-discovery-resource-prices.md":"36a8d3785f78fb05be20edf3c412a9a7392bf903d6855c147cd04180f68bfacc","docs/card-pool-research/2027-01-01-v236-discovery-resource-raw.jsonl.gz":"029d0c60c545b13c8a10d7e1c8c1d7208d2c627a05e0625aec5d85f7fc9ae1fe","docs/card-pool-research/2027-01-01-v236-discovery-resource-report.json":"5b77cf5e4bdc49efb649edaa2f71ca1236b24f886092d290d4af60e919425032","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-archive-index.json":"0b18db852038338ee383f02069278e19d59708afa76b79e6b0d01a1a14690992","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-frozen-runner.ts.txt":"38876fa1ab354ef3e63f47df4ce2efb78dae457713c6915ac43b27581b763cef","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-observer.patch.txt":"1e4d0d8ac84e2e12070ee2b84e9ad88c3af77ddf6c6709cbbdf963e7dadcb77b","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-protocol.json":"64484fb5e5bf31f62815e853391682425bed4e050bad26b180aa929ca2c7b07d","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-raw.jsonl.gz":"1c7d7d762c77fe6eb60a72004ec99342db2419e5ee916fbeceb394907bc7dda8","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-report.json":"75e6a0d858d00320350ab5ea16bfe1dfdcc51b3cf4a857d990c4516ceab4f1aa","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-seeds.json":"a8f95c8c9cef2e2a5d96f57511388dcd0cefff034083bac51f856aca48a6fa56","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard0-raw.jsonl.gz":"0f857a9bbeae9c3e86b02e4e4e8fdf42bd8616612a7a993e43047e077ee5a86a","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard0-report.json":"044f941c010e2b151e3a0839f41848d9bad73ed4e489ac83e67e34675fd89b7f","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard1-raw.jsonl.gz":"c344058f69f8352fbe14f87cccff2c649b1936d48f5dc38c6957b4cda1d07875","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard1-report.json":"ba8ae40d1a23542c642a38833fcf70e70fb9808b6e48212c48c3f261395e7d2c","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard2-raw.jsonl.gz":"b77d2d29b9c14b36dac1eb9dc9a9abbe0b7c00b9d753e7da664e39135599a1f1","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard2-report.json":"dadb2aa0c9cf72514e268c47e42ad9b6a2847eb610625b6c1ba530f8a6857ead","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard3-raw.jsonl.gz":"cb3f0673d6e1a982ddd1cde456f25eb6eebeba1a843901fafce81f447e3435ce","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard3-report.json":"34215b3723ec65b596774bb0d5af287cc8598bacf4b65b2c64675519b9ebcbb2","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity.md":"7ad6887cb44ad0d2d2ff75fcd4384d8fe1b5fb370d7ff90964c00b007f9bad8e","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-archive-index.json":"ecd49f9eac51e3b0900083eddfe48c22c8698374e1f7a76807be979c40f99c63","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-candidate.patch.txt":"0ba41187f4fa52496a4f0cb3c52cc64bfc08074199bbfd1b0e27aaaeafcda91b","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-raw.jsonl.gz":"aaaad19ad48a52b920abdba88d672a398e060ea66a86f80ae5b5e1151d21f098","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-report.json":"1b2c99b18948ec130518cf0be59be49b1905179d038d4d57734a8e65dbbb85e2","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-seeds.json":"180633a4a66454e02d45ca6d8b35e29be585f94024782a76d05b720ae6a873ca","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-frozen-controls.ts.txt":"ce11d6dc75040dfad820e7602e2b46e1031acef6b14ce25359ed1e274dfa7229","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-frozen-runner.ts.txt":"0310d7620f7c9da65b13f484bee351cbc1c78d4a8c3f626d4aa2c43bf120759b","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-oos-seeds.json":"f35b8e6a1e6d41bf98a4fbd3970333066ef9f38823b11166792ae7bb15d61a44","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-protocol.json":"1af1a4ffb65e459d42b5dee3908b49f572c0a226055f2b1731b95b15a8b24846","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7.md":"9f50f821f8638c70cbd2e475a781c68b8fd88e11636303a9d108c22c217e3a49","scripts/verify-ai-candelabra-visible-v7-archive.mjs":"c1e9de7aff8416694c15d2e142a4c5938a27240497c9a23059ac7ee7f411e846"}'
+  FROZEN_EXPECTED_JSON: '{"lib/game/engine.ts":"e8a3d222e2bc21567acf1175413bce0596d5eac64c5ad8318e137ed5f0d400ff","lib/game/content.ts":"9ed0a94fc557afe20e9adb19025ba1627fba1658bd0830329b77e8ea20154f4c","lib/game/lobby-systems.ts":"b96fb61f74b6aec1f267472c3cb3e106f67a00f4d2a9369e13cc77b6081a32ae","scripts/ai-seed-ledger.ts":"b0ca7ad4a4204bab00f371770fa520921b4ce9e9c79c49ca5842fe5f405f5125","tests/ai-strategy.test.ts":"7dda1da6e7e703ca3bb7b541abb55eb4421748ed718c41fccb4e67ba08338414","tests/frostlamp-season.test.ts":"e04b238bb7bf99906bcd8f2a15d0724890d911e214d3cd2caff063d5fb29cfdb","docs/card-pool-research/2027-01-01-v226-mech-combat-evidence.json":"ce617af42fae36ed873137f2825202b39525e2d72fc490a430c572c593789a5f","docs/card-pool-research/2027-01-01-v226-mech-combat-protocol.json":"f119a94a56b4251d5784acc2a6871143552c02daabb47dd1ff2156a94a66c92f","docs/card-pool-research/2027-01-01-v226-mech-combat-raw.jsonl.gz":"1a5bbc1c1af5beb86f5776ed8e14406064ebd6f215f3e5e07e1bd0610833cb5f","docs/card-pool-research/2027-01-01-v226-mech-combat-report.json":"ebe3875c4983f6a467a7d75894034d5a4fe5e99cb5106d1c5643f1e83a5da03d","docs/card-pool-research/2027-01-01-v226-mech-combat-seeds.json":"3061de6643543279ac8e084ee9334a70ec3f83f6f17a0c9996970d2f01d2065e","docs/card-pool-research/2027-01-01-v226-mech-combat.md":"cc324fdc3ff6d240a4ac55d7a53a653817628aefce9d56471d35fcaee8874cae","lib/game/s15-rotation-v225.ts":"f0a92ce9216d89c31a857890b7a4d7d67eb39472895aaab257f2588cde207d44","lib/game/s15-rotation-v226.ts":"acc980710a7ede1e887ae646ddd57d4fe5e0be00cbd8166eb8f7ad0a3aa1bb8b","package.json":"b97b33ddbb070d04c61646393608f51ad0da0071059a6512336233ac85e3bfd3","scripts/smoke-s15-v226-mech-combat.ts":"c45a4943dd10b6344aac57afa07233d908cd326503a1ac7386f688ae4ab31475","scripts/verify-v226-mech-combat-archive.mjs":"b9a5defe7bcc89e378664a83e85680fdeb2ddceaf9af593789c2fb1fceae4a75","scripts/verify-v226-mech-combat-browser.mjs":"561f6a6a5ca00acd174de89b13d413722b4bc643f45529423bb3a970cf9c314f","tests/aberration-deity-foundation.test.ts":"c2ec9e19077cbf16db009a18693ee9d2f543cbb336b2ae403478d96c3240b9c2","tests/mech-combat-prices-v226.test.ts":"4d434424fc6bc811bb9cafb208c957145cd4fd528277754a49fba642577bf662","lib/game/save.ts":"a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0","lib/game/ai.ts":"6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002","app/GameClient.tsx":"99c618e5963183f0d398992d0070a51e91867c828e572bbcb4ae23493b7dffae","lib/game/hero-powers.ts":"27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18","scripts/verify-gallywix-savings-browser.mjs":"c93c7f6abe066111bd3cccf7abea6fa10ad102d71ff76347b21eff71a5f9c664","scripts/verify-r265-transform-save-browser.mjs":"0d40fcccd41fe3f269fbcf55bca699463c6f3554496914a65113c58e6f525abf","docs/card-pool-research/2027-01-01-v227-combat-shield-evidence.json":"e9f47558ed7971fb3d5c5ef87f402d581ee7d0c6bc85727f2a3d210ae0a572b5","docs/card-pool-research/2027-01-01-v227-combat-shield-protocol.json":"4f6b3eb9c02169e019f58db59f8bb747fea799a976d6f1039dcf5bf8ac317267","docs/card-pool-research/2027-01-01-v227-combat-shield-raw.jsonl.gz":"686d31c6133a7f3fd108af15f199608226012f7e6a068f180265b30cfa3c4c5f","docs/card-pool-research/2027-01-01-v227-combat-shield-report.json":"c8e8241e63b8e8886f4afb982e4d7ecd5f087164163fdb94f0b0826bd4e5b62b","docs/card-pool-research/2027-01-01-v227-combat-shield-seeds.json":"822f088bfb906013ac3654e03d12ee7247c46048d218219038e79b0e0f7db90c","docs/card-pool-research/2027-01-01-v227-combat-shield.md":"255dc99183c8a5726732eefae346c966ed5814eb7fc05ad4fc64169fca4a32d5","lib/game/s15-rotation-v227.ts":"f3ad29ece8603ff18a2e2a64d80d856afed6722a355e8c47620829c7db0be88a","scripts/smoke-s15-v227-combat-shield.ts":"1a8378168f517beeffe0be19239672970f83478ba7540de65170db9c70d58a56","scripts/verify-v227-combat-shield-archive.mjs":"0f3783bc84f90fa8603e0a4cb8c08ca613fbe9e62452c37091be19d4fc05ccac","scripts/verify-v227-combat-shield-browser.mjs":"1fa08b3b96aab72e33583d40b337030559402959e6880b7efa8bf06515622afe","tests/combat-shield-prices-v227.test.ts":"103a46f413527ff5ef51ee81bb7389a48185c22a2732aa63960b085375b2eb99","docs/card-pool-research/2027-01-01-v228-late-resource-evidence.json":"0dd952fe0d6530547eb203b35cd6591c3821949d9b83d3874317f33736bc1d54","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-audit-source.txt":"40b46c1210f51e4242f2e6894750c9cf76c50bb672a0b979884ea0b59d947a24","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-protocol.json":"b4e8d6d78ca533a57a2fa52148e5a583fc4a49ca2f1f0bec10358890381f114a","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-raw.jsonl.gz":"ecf345227a16caae2e1de4c1c85d585c7f234b19488ffdb784b0b7ee09fc9655","docs/card-pool-research/2027-01-01-v228-late-resource-interrupted-seeds.json":"1787cf9e9cf45aff1db116465c0d2b114b0244e241b23848a559ef7489e16cf5","docs/card-pool-research/2027-01-01-v228-late-resource-protocol.json":"80fa88ad37ef33f656a159ff246fa06a550c49e509806b2620474d36f75c6fc4","docs/card-pool-research/2027-01-01-v228-late-resource-raw.jsonl.gz":"78a9a92815064e3fe1d33aeb4c273f5bae02467f2886e2fc2828561061d02a10","docs/card-pool-research/2027-01-01-v228-late-resource-report.json":"22b801ed7cd504f58c7c4aabc793714d43b878a07587cdc79fd2a0acc4f29049","docs/card-pool-research/2027-01-01-v228-late-resource-seeds.json":"b1a6f87cfd6abd780e86939b009282a46e15e09d9b5179ef403b5185dfc4fb04","docs/card-pool-research/2027-01-01-v228-late-resource.md":"72db9b20ac627ff5ffe04fb99f97eee971859902bfff1c61e9530cc778a28aa4","lib/game/s15-rotation-v228.ts":"34437bc143788153c12cff66a503e1ffeac50a2c1d65e4092a3d4b974fc7e9b1","scripts/smoke-s15-v228-late-resource.ts":"d89aea793bfe3aabff120afa1038824fbe8a4b0f36dff88fcf9da434e2b05a08","scripts/verify-v228-late-resource-archive.mjs":"0cdbc2f5ae7652cc39904290aa5ad1c31c116ee4e753a8550ea0d6a858c7a2dc","scripts/verify-v228-late-resource-browser.mjs":"295e2a8e26d1c93c73538a48f16337dee8e5f9104d8266a478307dddfe2b004d","tests/late-resource-prices-v228.test.ts":"9478c28289326a19eb3f5bb711941241419b4145fa517efe09ae71327b9946a2","docs/card-pool-research/2027-01-01-v229-beetle-band-evidence.json":"c17e42430c42e181e449138c668b299d4de33e6817664a70b1bb680959978fb3","docs/card-pool-research/2027-01-01-v229-beetle-band-protocol.json":"a76f631c36c6de74471f044b2fe1c3790117758235ead0f27d212732c54e1756","docs/card-pool-research/2027-01-01-v229-beetle-band-raw.jsonl.gz":"d4875bec40d65fe0f0a4217e5eadb9e072bac65a7e1633515e0e8a1bd0199d3b","docs/card-pool-research/2027-01-01-v229-beetle-band-report.json":"028bef76f2eb59f72a7a527605087c5ba7d7f4a57e322faf68771d396700370e","docs/card-pool-research/2027-01-01-v229-beetle-band-seeds.json":"ad76f5c085a867a23fef3c826713e9e38f4c763d4c894c355fccaed339505561","docs/card-pool-research/2027-01-01-v229-beetle-band.md":"d4d862da3cae003f51372f6438ba8425933af5bb982955a7709bef53cad3606f","lib/game/s15-rotation-v229.ts":"455d1040c407c1891beb716a729d859be8552eb56e66b199ce2975e3ec6d4043","scripts/smoke-s15-v229-beetle-band.ts":"96159eef3e22fb31f689e0fb39eaf2af1609f472e927e42603d862ac25c3f3b1","scripts/verify-v229-beetle-band-archive.mjs":"4e2c280b5301ae770d8125e7acded1956413532b3dc88b7888ed148a527f0dc8","scripts/verify-v229-beetle-band-browser.mjs":"ea697252e58a2dfc6cac1c8a880efc82a0330225007b40ab7b621709489aba7b","tests/beetle-band-v229.test.ts":"5e77dc68d56d948680e36df34d8b39fffa3df8cc2ba9f50c49fcccbd5185a6b5","docs/card-pool-research/2027-01-01-v230-tavern-resource-evidence.json":"b203ae63406190509394bbc9c0b45d04e226670b8c6b41327ff52fb51dcc9083","docs/card-pool-research/2027-01-01-v230-tavern-resource-protocol.json":"ee62e391d94d45ff5da0d608ebd028a6377e137444bf3d20d62957beeeb22f45","docs/card-pool-research/2027-01-01-v230-tavern-resource-raw.jsonl.gz":"e7d6b38c0cb5761b938534612bd11015f494ce3c3c1f32ccd67f37c5ab939c7b","docs/card-pool-research/2027-01-01-v230-tavern-resource-report.json":"316f6d1a156183b5723f011bda9122bd3077d4ff722afb5945d9ae11be6e408d","docs/card-pool-research/2027-01-01-v230-tavern-resource-seeds.json":"dc46dd06f4ba1f8047596b7f80c179d5a1a8418dacbd67b739b64ae45a20f861","docs/card-pool-research/2027-01-01-v230-tavern-resource.md":"cb4589c0797e09af3ce7f14ddd3fc20c4d7fd4e4ca49f5b45a40115a356b7ab5","lib/game/s15-rotation-v230.ts":"ced9acb6085cddb66f8b02c1c27c262b4fba8c1b00e01a21a7c73e002361f79e","scripts/smoke-s15-v230-tavern-resource.ts":"dc49d3594934392f4b21ddc2ee28c59a1e732f2b850ac99935e49cbd3f939176","scripts/verify-v230-payment-observation.mjs":"550109f433483088f61e3a174df82c1e5f2b68510dfdec539925a6deb70194b5","scripts/verify-v230-tavern-resource-archive.mjs":"12fd36bcba06f724988c9aaf1ec8f43049e379ef137b4cac69afe85f444edff1","scripts/verify-v230-tavern-resource-browser.mjs":"1e222cadffb15608b2b734f55bb3e4a13e2a72dc67285caf0087b822575562f9","tests/tavern-resource-v230.test.ts":"4cb1d03e619efe041be8afdc918be0c4904661be5a9a111f825f65a207500d9b","docs/card-pool-research/2027-01-01-v231-pirate-bounty-evidence.json":"c260bc66fdaec6c41724f02a9e28ee7df3c8fe459a725dfc13a0e47c8ebd6418","docs/card-pool-research/2027-01-01-v231-pirate-bounty-protocol.json":"ad761b4409d5b5a60b24581e5dfb3e8443e04bfb1aba52bf13479680674292fe","docs/card-pool-research/2027-01-01-v231-pirate-bounty-raw.jsonl.gz":"5be3bf2a229941c351d1a65340862464eb2c600f651097ebf628243683e3fc3e","docs/card-pool-research/2027-01-01-v231-pirate-bounty-report.json":"c1633d3501628762e29e1775a601f0e4f1c46472aa075439c36f9bf8b8a6e1a4","docs/card-pool-research/2027-01-01-v231-pirate-bounty-seeds.json":"c367193e32c47ac61c6f63e1992b396fb0a768c9422bda3bea7f4ed4711c8eb0","docs/card-pool-research/2027-01-01-v231-pirate-bounty.md":"ee90f13ff8826bc98d78066193ab82f51d49706fd59279352e14a10651ff762b","lib/game/s15-rotation-v231.ts":"65c1b9db6519960272a3e6cb9242a04abd288d215f1c42572c95695ae268253f","scripts/smoke-s15-v231-pirate-bounty.ts":"0c0f20e33e10011581db9fee07ca6977f6b3aa7b154d77e8c7a440f4dfa1264b","scripts/verify-v231-pirate-bounty-archive.mjs":"213b048ba63917704234aab6f1cda8314edd6ba375b5b832ba9412b3db033a74","scripts/verify-v231-pirate-bounty-browser.mjs":"8cbf12628d8896496e8958a3cac2b631b4f840105e2edb984a59f84b404e6ef3","tests/pirate-bounty-v231.test.ts":"b9e5c3d5b9da47ad15c20f994db67acc59d57efd7553d368eb2af6578dce3bd1","docs/card-pool-research/2027-01-01-v232-lesser-gift-evidence.json":"1fdcea7382ae77ddb8ed7a2b1f9e854087bba208798fc4a8873f580fcb99c685","docs/card-pool-research/2027-01-01-v232-lesser-gift-first-local-browser-failure.txt":"2228fa89be6b77d156d99a5f1d74f265d5d2d3116f80dd318b2c32b52dd59369","docs/card-pool-research/2027-01-01-v232-lesser-gift-frozen-browser.mjs.gz":"f10338ed35e21f96243dc683b4dc49fba3d3db026a499da4778fe993cd8f2691","docs/card-pool-research/2027-01-01-v232-lesser-gift-protocol.json":"4b6010db083e6548ce094fab0609ce9e311475bff2c4db785b41054d201e6050","docs/card-pool-research/2027-01-01-v232-lesser-gift-raw.jsonl.gz":"3bbfff535a086a1c9ca52553d94e93d7b1b7c1500bd2cee175a700b8a9e9d2bc","docs/card-pool-research/2027-01-01-v232-lesser-gift-report.json":"98c2a97097b4e42f389b9f1a29e19f7bcd271b447e8f8dce9a04829ab3aff1ff","docs/card-pool-research/2027-01-01-v232-lesser-gift-seeds.json":"4d8f1508a9837c524f004159f2c6ee9a202bc5bee7b82691170bc21a2279ced4","docs/card-pool-research/2027-01-01-v232-lesser-gift.md":"9e8c4daadd99e65bfc15d50a379fdf798cd55fbef4b68d6ebd78874af0c48f55","lib/game/s15-rotation-v232.ts":"162bee2a9a6ee42e21762bcbcbd64aa6cfccf52a171cd3894c267b988536df2c","scripts/smoke-s15-v232-lesser-gift.ts":"2fd6f43cd42f6a3aace317efdb410ec9b75db6af80bb609e591cae6b4fbd8744","scripts/verify-v232-lesser-gift-archive.mjs":"9be6598e0bbbdcb12aafc6e2a7a8078069ea2d269b16cea42c7d25c2d2b17bcb","scripts/verify-v232-lesser-gift-browser.mjs":"a1c28baa05439683b9843007ae32c5760a1e85a46279cd02a10074b07c4465ea","tests/lesser-gift-v232.test.ts":"5a1dfc6b4e7d09b2e82e9fad71646eca96a9454a829a23f986eacf6f5c8857b1","docs/card-pool-research/2027-01-01-r274-generated-only-spell-save.md":"025f817da169474474dd85e5b8de4b3d3765ee71a1cd4e5b6c0eda2fd3aafbd0","scripts/verify-r274-generated-only-spell-save-browser.mjs":"df238e459e46e176bd88a91c3a228591bb7fc77b3909a77912681f6685bb797a","scripts/verify-r274-generated-only-spell-save-scope.mjs":"e68e8a85f2f510abb9e534b2df62b05ec0b2e00f72981e4d0832959db44a7538","tests/generated-only-spell-save.test.ts":"7e22dca8550d6c8be4fa64a9ca07f22658b3b9c6d36aeae3b3597813b3c43848","tests/tavern-special-save.test.ts":"9773431b38083c82e6cc3c57f0dec741f3782b62b82f5685670dda5548034ace","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-evidence.json":"359e536d6a9b2da072dff2e0eb10b6559f9867ac39ea007fd77aabfae43cca11","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-protocol.json":"da8ae910c267320f80e240f03fbd897b750b562dedddb0bfcb566ea39665fbc3","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-seeds.json":"fbbaa33458a256f98bccdb18b752f64af43206a68aa8557e51c7c877b48baa1a","lib/game/s15-rotation-v233.ts":"24ef97fcc179628cda6749d561766754b3d0b264b8baba4c8e6b3e80574ed704","scripts/smoke-s15-v233-periodic-spell-gift.ts":"d91c62e25527f65dda7418aa9857934e128360f2bbe85d56f6c3d2d84e86c400","scripts/verify-v233-periodic-spell-gift-browser.mjs":"8177c7257ebb9ab33fc7a6be638f1954c5ec39d95257f78ae2713fd7fc1cfac9","tests/periodic-spell-gift-v233.test.ts":"54128905df22e0e8c35d4380e4fae0ba08fed6781383f66ddfb1063d40f65a59","docs/card-pool-research/2027-01-01-r275-periodic-spell-gift-prices.md":"91294149acecf86c561abe62246320ec245281da7ded22770a321420a9a0cb6d","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-raw.jsonl.gz":"a78149e3626a32c4866e783b3d68cf930cb6de926b4c8ecf7f5572a6e4f21175","docs/card-pool-research/2027-01-01-v233-periodic-spell-gift-report.json":"8c0639f899fd498c0c2472124bf98c31cbf44db0399ec02936d76b67b8ecc5b1","docs/card-pool-research/2027-01-01-v234-repeat-trigger-evidence.json":"431a8d58473b672998818a4ec2801cf2c7d1dca9e306235469c382d21b10f17d","docs/card-pool-research/2027-01-01-v234-repeat-trigger-protocol.json":"b1e3f3913b49cf0b1a34eb4b7cd26931fa0fef8cd8477394ab9aec095e12e490","docs/card-pool-research/2027-01-01-v234-repeat-trigger-seeds.json":"147b70e8b53cb10db9cec84c068208bfc61f4619782a38ad0427fe54ecc7f2a7","lib/game/s15-rotation-v234.ts":"ef1c5065eb5f710c636d84ea246c0241ddad56c053b562bf4b88d290215264f7","scripts/smoke-s15-v234-repeat-trigger.ts":"f15b35e161d93e872f8a98a24306028d226e9402816300ed33d67be182274a9a","scripts/verify-v234-repeat-trigger-browser.mjs":"ff7a013674cb9a5c05733497cd7e217aab8ea764de744b116d64fca7b7bfeb7c","tests/repeat-trigger-prices-v234.test.ts":"d3051830f76d100eb0bb88118366bbe86ca4fe021c27b1742de0c8b350d1eed1","docs/card-pool-research/2027-01-01-r276-repeat-trigger-prices.md":"d7e9eebd8925ad8492c5c6f4e9d315841162e505f9edbcff1825be78062c1fcc","docs/card-pool-research/2027-01-01-v234-repeat-trigger-raw.jsonl.gz":"c79f01a16ead682d2789c0dd1befe8b4942ccf7317fba0f8b670018423cb6918","docs/card-pool-research/2027-01-01-v234-repeat-trigger-report.json":"cca48282b14d344d406c05de01ff5dad854b6fb8ed6b90122ac39fa70eb981c8","docs/card-pool-research/2027-01-01-v235-purchase-economy-evidence.json":"cf320fe98a8ef7ab20c084002c8457047ada537051593c2579c765e87b761426","docs/card-pool-research/2027-01-01-v235-purchase-economy-protocol.json":"c06849c9a33003f32fbc29a5ee4392b073f6ab814a27c480bfea7368dc6747c8","docs/card-pool-research/2027-01-01-v235-purchase-economy-seeds.json":"d79b3bd97713eab1374838078f2318b415b66acee51ce43b3664173950b2c0a9","lib/game/s15-rotation-v235.ts":"f2937b74d422a61cbc403621657658a1871143e0335737f43ab9e0fc5177c28e","scripts/smoke-s15-v235-purchase-economy.ts":"00fed2381705e6fb1965aa9404bdf60e16193ebeac5e07e0d92876a1e9c8cd12","scripts/verify-v235-purchase-economy-browser.mjs":"126417ca842779401314a2d3fa1b7d8dfc5627ec5c6260bd0221f51298c76bda","tests/purchase-economy-prices-v235.test.ts":"3fe9ada8c35043f8e1fff9f806a6f324bc1f30ae0ffa559938e1a3ad985cab0c","docs/card-pool-research/2027-01-01-r277-purchase-economy-prices.md":"85f22256e2f1b856d325ef4529a861c368240a46f31c267df2e98657b96ff41a","docs/card-pool-research/2027-01-01-v235-purchase-economy-raw.jsonl.gz":"3fc9ce89b24197bc43814f35e58759fbc2d56b1296b4478a5686c400f32ad55b","docs/card-pool-research/2027-01-01-v235-purchase-economy-report.json":"67493dc6b7b16dc1b8be4f7634d513c9c0559038cbc10a018b015f2295705485","docs/card-pool-research/2027-01-01-v235-purchase-economy-frozen-browser.mjs.gz":"e288f79822b384cd2865193f7ebbd33a406ff469b9d9052af5d5915f233a8a82","docs/card-pool-research/2027-01-01-v235-purchase-economy-first-local-browser-failure.txt":"0a1c43c696df7838c21f75df3c81237ec146bdbdc5c01abb4ff27f7b51bb5a36","docs/card-pool-research/2027-01-01-v235-purchase-economy-fixture-validator-diagnosis.txt":"905a92cfd628fd66832eae7ac64c99ce99cd743d67815903118ce11477bed3eb","docs/card-pool-research/2027-01-01-v236-discovery-resource-evidence.json":"b0c182bf2b66d71069e0abba1ecc54df353b4f652f461ff67e5e82bbd36f08be","docs/card-pool-research/2027-01-01-v236-discovery-resource-protocol.json":"f472cd8256062e23c723ed847b838ecb71fbbf718b4ac98b9e0d51120133899e","docs/card-pool-research/2027-01-01-v236-discovery-resource-seeds.json":"cb2e3b2a876880f309664f5adc855f47774f791fd636426d5d7b5579b919c6c9","lib/game/s15-rotation-v236.ts":"7c6786419221684c0cf5506524f88c78140d2aad9bb7ce89592d76c945c85f8d","scripts/smoke-s15-v236-discovery-resource.ts":"b556e991ad7c04aa50f3c0ff0c0a3962bfcb39c9944e3e46e483d2df311b7243","scripts/verify-v236-discovery-resource-browser.mjs":"dc39ff4f235d554c5cc258cf5b7f8fb93529fa55559862b23cbfe0d3a345f8cd","tests/discovery-resource-prices-v236.test.ts":"e0d2e235d3180373d7e0198affe9dc88a0d32278cd77c6501cc8e5bf6eabf5a4","docs/card-pool-research/2027-01-01-r278-discovery-resource-prices.md":"36a8d3785f78fb05be20edf3c412a9a7392bf903d6855c147cd04180f68bfacc","docs/card-pool-research/2027-01-01-v236-discovery-resource-raw.jsonl.gz":"029d0c60c545b13c8a10d7e1c8c1d7208d2c627a05e0625aec5d85f7fc9ae1fe","docs/card-pool-research/2027-01-01-v236-discovery-resource-report.json":"5b77cf5e4bdc49efb649edaa2f71ca1236b24f886092d290d4af60e919425032","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-archive-index.json":"0b18db852038338ee383f02069278e19d59708afa76b79e6b0d01a1a14690992","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-frozen-runner.ts.txt":"38876fa1ab354ef3e63f47df4ce2efb78dae457713c6915ac43b27581b763cef","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-observer.patch.txt":"1e4d0d8ac84e2e12070ee2b84e9ad88c3af77ddf6c6709cbbdf963e7dadcb77b","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-protocol.json":"64484fb5e5bf31f62815e853391682425bed4e050bad26b180aa929ca2c7b07d","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-raw.jsonl.gz":"1c7d7d762c77fe6eb60a72004ec99342db2419e5ee916fbeceb394907bc7dda8","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-report.json":"75e6a0d858d00320350ab5ea16bfe1dfdcc51b3cf4a857d990c4516ceab4f1aa","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-seeds.json":"a8f95c8c9cef2e2a5d96f57511388dcd0cefff034083bac51f856aca48a6fa56","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard0-raw.jsonl.gz":"0f857a9bbeae9c3e86b02e4e4e8fdf42bd8616612a7a993e43047e077ee5a86a","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard0-report.json":"044f941c010e2b151e3a0839f41848d9bad73ed4e489ac83e67e34675fd89b7f","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard1-raw.jsonl.gz":"c344058f69f8352fbe14f87cccff2c649b1936d48f5dc38c6957b4cda1d07875","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard1-report.json":"ba8ae40d1a23542c642a38833fcf70e70fb9808b6e48212c48c3f261395e7d2c","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard2-raw.jsonl.gz":"b77d2d29b9c14b36dac1eb9dc9a9abbe0b7c00b9d753e7da664e39135599a1f1","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard2-report.json":"dadb2aa0c9cf72514e268c47e42ad9b6a2847eb610625b6c1ba530f8a6857ead","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard3-raw.jsonl.gz":"cb3f0673d6e1a982ddd1cde456f25eb6eebeba1a843901fafce81f447e3435ce","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity-shard3-report.json":"34215b3723ec65b596774bb0d5af287cc8598bacf4b65b2c64675519b9ebcbb2","docs/ai-late-game-research/2027-01-01-v236-discovery-opportunity.md":"7ad6887cb44ad0d2d2ff75fcd4384d8fe1b5fb370d7ff90964c00b007f9bad8e","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-archive-index.json":"ecd49f9eac51e3b0900083eddfe48c22c8698374e1f7a76807be979c40f99c63","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-candidate.patch.txt":"0ba41187f4fa52496a4f0cb3c52cc64bfc08074199bbfd1b0e27aaaeafcda91b","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-raw.jsonl.gz":"aaaad19ad48a52b920abdba88d672a398e060ea66a86f80ae5b5e1151d21f098","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-report.json":"1b2c99b18948ec130518cf0be59be49b1905179d038d4d57734a8e65dbbb85e2","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-dev-seeds.json":"180633a4a66454e02d45ca6d8b35e29be585f94024782a76d05b720ae6a873ca","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-frozen-controls.ts.txt":"ce11d6dc75040dfad820e7602e2b46e1031acef6b14ce25359ed1e274dfa7229","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-frozen-runner.ts.txt":"0310d7620f7c9da65b13f484bee351cbc1c78d4a8c3f626d4aa2c43bf120759b","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-oos-seeds.json":"f35b8e6a1e6d41bf98a4fbd3970333066ef9f38823b11166792ae7bb15d61a44","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7-protocol.json":"1af1a4ffb65e459d42b5dee3908b49f572c0a226055f2b1731b95b15a8b24846","docs/ai-late-game-research/2027-01-01-v236-candelabra-visible-v7.md":"9f50f821f8638c70cbd2e475a781c68b8fd88e11636303a9d108c22c217e3a49","scripts/verify-ai-candelabra-visible-v7-archive.mjs":"c1e9de7aff8416694c15d2e142a4c5938a27240497c9a23059ac7ee7f411e846"}'
 jobs:
   exact-candidate:
     runs-on: ubuntu-24.04
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -23,8 +23,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -294,6 +294,14 @@ jobs:
           print("R280_PRODUCTION_BYTE_PARITY_OK",len(changed))
           PY
           node scripts/verify-ai-candelabra-visible-v7-archive.mjs
+      - name: Verify sole sealed ledger type correction erases to identical already-recorded executable JS
+        run: |
+          node --input-type=module - <<'JS'
+          import assert from 'node:assert/strict';import{readFileSync}from'node:fs';import{stripTypeScriptTypes}from'node:module';import{createHash}from'node:crypto';
+          const sha=s=>createHash('sha256').update(s).digest('hex'),after=readFileSync('scripts/ai-seed-ledger.ts','utf8'),needle='    | "frostlamp-v236-104350001-candelabra-visible-oos-unrun-sealed-v1";';
+          const before=after.replace('\n'+needle,';');assert.equal(sha(before),'5f2e230b52c4922bedbf953634bc9dc702b784282b7fa48b4126e664186a0f3c');
+          const a=stripTypeScriptTypes(before,{mode:'transform'}),b=stripTypeScriptTypes(after,{mode:'transform'});assert.equal(a,b);assert.equal(sha(a),'47ef6b9df88a0465acd8fa1bd3cf6bfc7d49e12fe2bdb502794eb290f12544c9');console.log('R280_SEALED_TYPE_ERASED_JS_IDENTICAL',sha(a));
+          JS
       - name: Install pinned real-browser dependencies
         run: npm install --prefix /tmp/hstone-r261-browser --no-audit --no-fund playwright-core@1.66.1 @sparticuz/chromium@158.0.1
       - name: Check normal system fonts for real Chinese screenshot evidence
@@ -335,7 +343,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -343,8 +351,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -401,7 +409,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -409,8 +417,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -467,7 +475,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -475,8 +483,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -534,7 +542,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -542,8 +550,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -599,7 +607,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -607,8 +615,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -664,7 +672,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -672,8 +680,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -729,7 +737,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -737,8 +745,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -794,7 +802,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -802,8 +810,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -859,7 +867,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -867,8 +875,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -924,7 +932,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -932,8 +940,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -989,7 +997,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -997,8 +1005,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1054,7 +1062,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1062,8 +1070,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1119,7 +1127,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1127,8 +1135,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1183,7 +1191,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1191,8 +1199,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1247,7 +1255,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1255,8 +1263,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1311,7 +1319,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1319,8 +1327,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1375,7 +1383,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1383,8 +1391,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1439,7 +1447,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1447,8 +1455,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1505,7 +1513,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1513,8 +1521,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1571,7 +1579,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1579,8 +1587,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1637,7 +1645,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1645,8 +1653,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
@@ -1703,7 +1711,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
         with:
-          ref: 4f23480e944fae9954a95fb0cc1d44794cf5607d
+          ref: f80ece943c7d892d69a783a551a12d8e1c25a88d
           fetch-depth: 35
           persist-credentials: false
       - uses: actions/setup-node@v6
@@ -1711,8 +1719,8 @@ jobs:
           node-version: '24'
       - name: Exact parent and tree, unchanged core and strictly scoped client save membership
         run: |
-          test "$(git rev-parse HEAD)" = "4f23480e944fae9954a95fb0cc1d44794cf5607d"
-          test "$(git rev-parse HEAD^{tree})" = "e064eb69bd875c9acc1f61fbf7a50dc1d056e66c"
+          test "$(git rev-parse HEAD)" = "f80ece943c7d892d69a783a551a12d8e1c25a88d"
+          test "$(git rev-parse HEAD^{tree})" = "9aaab31601f6b21292c4803a6f3fb43943648eb3"
           test "$(git rev-parse HEAD^)" = "a428059d46bc5982c6c7c83e0ad092f42563d066"
           git diff --exit-code HEAD^ HEAD -- app/GameClient.tsx lib/game/ai.ts lib/game/save.ts lib/game/hero-powers.ts lib/game/tavern-spells.ts lib/game/client-save-storage.ts
           git worktree add --detach /tmp/r274-published HEAD^^^^^^
