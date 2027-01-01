@@ -1,0 +1,49 @@
+DEBUG hasValidSeasonState true
+DEBUG repairInitialHealth true
+DEBUG repairGhostHandSnapshots true
+DEBUG repairV42State true
+DEBUG repairSpellPool true
+DEBUG repairHumanScoutingReports true
+DEBUG repairHeroSecrets true
+DEBUG repairSystemEventCounters true
+DEBUG repairHeroPowerCounters true
+DEBUG repairHeroRefreshAvailability true
+DEBUG repairTrinketSelections true
+DEBUG repairPendingMysteryCubeReplacements true
+DEBUG repairStaleLobbyInteraction true
+DEBUG repairTimewarpMetadata true
+DEBUG hasValidLobbySystemState true
+DEBUG hasValidSeasonState true
+DEBUG repairInitialHealth true
+DEBUG repairGhostHandSnapshots true
+DEBUG repairV42State true
+DEBUG repairSpellPool true
+DEBUG repairHumanScoutingReports true
+DEBUG repairHeroSecrets true
+DEBUG repairSystemEventCounters true
+DEBUG repairHeroPowerCounters true
+DEBUG repairHeroRefreshAvailability true
+DEBUG repairTrinketSelections true
+DEBUG repairPendingMysteryCubeReplacements true
+DEBUG repairStaleLobbyInteraction false
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(model?.pendingInteraction)
+
+    at fixture (file:///tmp/hstone-r277/scripts/r277-debug-browser.mjs:34:59)
+    at file:///tmp/hstone-r277/scripts/r277-debug-browser.mjs:37:45
+    at Array.flatMap (<anonymous>)
+    at file:///tmp/hstone-r277/scripts/r277-debug-browser.mjs:37:20 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
