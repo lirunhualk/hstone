@@ -1,0 +1,18 @@
+{
+  "baseCommit": "cd74ab0fb4e328295a676b143dc785b86b3b0237",
+  "manifestSha256": "147b70e8b53cb10db9cec84c068208bfc61f4619782a38ad0427fe54ecc7f2a7",
+  "evidenceSha256": "431a8d58473b672998818a4ec2801cf2c7d1dca9e306235469c382d21b10f17d",
+  "sources": {
+    "lib/game/content.ts": "b74279909adeb81a5d0a7864158263819f9258691ae60bf1b1aaa26c39dff10b",
+    "lib/game/engine.ts": "7078a708c621dbb2e090cb62a1224660ceb6e58a18581dd38a8d1a1883077b59",
+    "lib/game/lobby-systems.ts": "5481c64b5a064f228cb6e3ff107718b4d77d5c297e2f744ccd8817a3e440d684",
+    "lib/game/s15-rotation-v233.ts": "24ef97fcc179628cda6749d561766754b3d0b264b8baba4c8e6b3e80574ed704",
+    "lib/game/s15-rotation-v234.ts": "2d9e1c4913e1ab4ee7f9a14470eb1b45bc83788efec56cf9fceac3e8bc11d326",
+    "scripts/smoke-s15-v234-repeat-trigger.ts": "f15b35e161d93e872f8a98a24306028d226e9402816300ed33d67be182274a9a",
+    "tests/repeat-trigger-prices-v234.test.ts": "d3051830f76d100eb0bb88118366bbe86ca4fe021c27b1742de0c8b350d1eed1",
+    "scripts/ai-seed-ledger.ts": "2d3ef616ca64c49ec000d45cfceaa804ab8e79813078faa2581ac3a4f69bb907",
+    "scripts/verify-v234-repeat-trigger-browser.mjs": "ff7a013674cb9a5c05733497cd7e217aab8ea764de744b116d64fca7b7bfeb7c",
+    "package.json": "a500f1bd3d113aa2637cb94226205311a826771fed34bbce26cb5da65c716e84",
+    "app/GameClient.tsx": "99c618e5963183f0d398992d0070a51e91867c828e572bbcb4ae23493b7dffae"
+  }
+}

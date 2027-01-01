@@ -1,3 +1,4 @@
+import {hasV234Rules,isRepeatTriggerTrinket,repeatTriggerPrice} from "./s15-rotation-v234.ts";
 import {hasV233Rules,isPeriodicSpellGiftTrinket,periodicSpellGiftPrice} from "./s15-rotation-v233.ts";
 import {hasV232Rules,isLesserGiftPriceTrinket,lesserGiftPrice} from "./s15-rotation-v232.ts";
 import {hasV231Rules,isPirateBountyPriceTrinket,pirateBountyPrice} from "./s15-rotation-v231.ts";
@@ -738,6 +739,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV234Rules(rosterVersion)&&isRepeatTriggerTrinket(definition.cardId))return {...definition,cost:repeatTriggerPrice(definition.cardId,rosterVersion)};
   if(hasV233Rules(rosterVersion)&&isPeriodicSpellGiftTrinket(definition.cardId))return {...definition,cost:periodicSpellGiftPrice(definition.cardId,rosterVersion)};
   if(hasV232Rules(rosterVersion)&&isLesserGiftPriceTrinket(definition.cardId))return {...definition,cost:lesserGiftPrice(definition.cardId,rosterVersion)};
   if(hasV231Rules(rosterVersion)&&isPirateBountyPriceTrinket(definition.cardId))return {...definition,cost:pirateBountyPrice(definition.cardId,rosterVersion)};
