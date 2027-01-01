@@ -1,0 +1,147 @@
+{
+  "scope": "Official cost only: Glowing Gauntlet 1→0 and Splinter of Aurum 4→2, native effects unchanged; old v229 frozen.",
+  "officialPatches": [
+    {
+      "url": "https://hearthstone.blizzard.com/en-us/news/24293284",
+      "scope": "Splinter of Aurum 4→2"
+    },
+    {
+      "url": "https://hearthstone.blizzard.com/en-us/news/24296231",
+      "scope": "Glowing Gauntlet 1→0; Splinter 2→3"
+    },
+    {
+      "url": "https://hearthstone.blizzard.com/en-us/news/24303864",
+      "scope": "Splinter of Aurum 3→2"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_841",
+          "dbfId": 111092,
+          "name": "Glowing Gauntlet",
+          "cost": 1,
+          "text": "[x]Minions in the Tavern\nhave +3/+3. The Tavern\nalways has 7 cards.",
+          "mechanics": [
+            "AURA"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "DEMON"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_350",
+          "dbfId": 111387,
+          "name": "Splinter of Aurum",
+          "cost": 4,
+          "text": "[x]When you have 15 Gold,\nget a random Golden\nTier 5 minion.\n<i>(Once per game.)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_841",
+          "dbfId": 111092,
+          "name": "辐光护手",
+          "cost": 1,
+          "text": "酒馆中的随从拥有+3/+3。酒馆中始终会有7张牌。",
+          "mechanics": [
+            "AURA"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "DEMON"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_350",
+          "dbfId": 111387,
+          "name": "黄金残片",
+          "cost": 4,
+          "text": "当你拥有15枚铸币时，随机获取一张等级5的金色随从牌。<i>（每局对战限一次）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_841",
+          "dbfId": 111092,
+          "name": "Glowing Gauntlet",
+          "cost": 0,
+          "text": "[x]Minions in the Tavern\nhave +3/+3. The Tavern\nalways has 7 cards.",
+          "mechanics": [
+            "AURA"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "DEMON"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_350",
+          "dbfId": 111387,
+          "name": "Splinter of Aurum",
+          "cost": 2,
+          "text": "[x]When you have 15 Gold,\nget a random Golden\nTier 5 minion.\n<i>(Once per game.)</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_841",
+          "dbfId": 111092,
+          "name": "辐光护手",
+          "cost": 0,
+          "text": "酒馆中的随从拥有+3/+3。酒馆中始终会有7张牌。",
+          "mechanics": [
+            "AURA"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "DEMON"
+          ]
+        },
+        {
+          "id": "BG32_MagicItem_350",
+          "dbfId": 111387,
+          "name": "黄金残片",
+          "cost": 2,
+          "text": "当你拥有15枚铸币时，随机获取一张等级5的金色随从牌。<i>（每局对战限一次）</i>",
+          "mechanics": [
+            "TRIGGER_VISUAL"
+          ],
+          "battlegroundsAssociatedRaces": [
+            "PIRATE"
+          ]
+        }
+      ]
+    }
+  ]
+}
