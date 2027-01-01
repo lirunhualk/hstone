@@ -1,0 +1,31 @@
+{
+  "parent": "cb9f603719bd95d5008980de16aa75c40ee34136",
+  "manifestSha256": "8e79efa6e3cb472a3d413210edbfebb578bf7975c750d9ee437a2a2c65b9886b",
+  "sourceSha256": {
+    "lib/game/content.ts": "0045da6d08f8ded645bc415d8754d06333d445af507e5f824194210d1c7c052c",
+    "lib/game/engine.ts": "7e5479899135a541de55c21b4767042eff108bf08bc0be87f3689232fe944d2b",
+    "lib/game/save.ts": "c38821d41a07e01fee314c95b797f8b5e0bced6a881763551aa05148b1315629",
+    "lib/game/s15-rotation-v240.ts": "ee291556c0561e73703499e4febd5294b2796efd99e071abf4ec819cbb80462e",
+    "lib/game/s15-rotation-v241.ts": "25e68fbadac916dcf5254887c9d84c1ba86c41f8f6c93fe79718e20c998988a3",
+    "package.json": "f681bf5ac162368934b81d287e4ae7ae9071ce3bccc103dfcc2522d3bb1914db",
+    "tests/aberration-deity-foundation.test.ts": "a9bd3e343c31e97a5ff235d3bacc8d99b656eecfb5b10e49cfac34ae7f4412d8",
+    "tests/frostlamp-season.test.ts": "6dc9dfa127b21ab29c6ce81afcaf5de8d0a8a13823ff0fc55b24ed9cfd95d2d2",
+    "scripts/eternal-retirement-fixtures.ts": "0e7d3db423873d261f903ca7d775edaa128da29ad512eebf781277f2762850bf",
+    "scripts/smoke-s15-v241-eternal-retirement.ts": "72338cae0eb5ef20b72be00c1c139c880828e43b5c9ac170118892a120482fc2",
+    "scripts/verify-v241-eternal-retirement-browser.mjs": "ade9b144598ce00b8fd56d35d09ecd2d70b8b8333cd939257909a4e0be368437",
+    "tests/eternal-retirement-v241.test.ts": "0402b2ca5157017bdedd1073e3121ffcdf2c7cc9e2bc2453656a121cff7c7b7c",
+    "docs/card-pool-research/2027-01-02-v241-eternal-retirement-manifest.json": "8e79efa6e3cb472a3d413210edbfebb578bf7975c750d9ee437a2a2c65b9886b"
+  },
+  "scope": "Exact BG25_008 Knight ordinary inventory and BG30_MagicItem_301 Lesser Eternal Portrait retire only in v241; all other identities, historical and legal zero-stock generated/copy semantics preserved. New seed block104430001\u2013104432000 consumed once only after launch. Fixed 20+4 unconditional lobbies, all actual offer receipts, phase snapshots not intra-turn Knight purchases, strict save/observed-control parity and old parent exact per phase; no replay or AI promotion.",
+  "official": "https://hearthstone.blizzard.com/en-us/news/24316976",
+  "dataSha256": {
+    "latestEN": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "latestZH": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c"
+  },
+  "controlSlots": {
+    "ordinary": 5,
+    "orb": 5,
+    "cube": 9,
+    "unknown": 9
+  }
+}

@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 typecheck
+> tsc --noEmit
+
+tests/eternal-retirement-v241.test.ts(64,236): error TS2339: Property 'golden' does not exist on type 'HandCardInstance'.
+  Property 'golden' does not exist on type 'BloodGemSpellInstance'.

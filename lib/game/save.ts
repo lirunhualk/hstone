@@ -1,3 +1,4 @@
+import {hasV241Rules,isV241RetiredMinion} from "./s15-rotation-v241.ts";
 import {hasV219Rules,S15_GROUNDBREAKER_ID,S15_GROUNDBREAKER_OLD_ID} from "./s15-rotation-v219.ts";
 import {hasV211Rules,isSpellThresholdTrinket,spellThresholdTrinketRules} from "./s15-rotation-v211.ts";
 import {hasV210Rules,isDeathRewardTrinket,deathRewardTrinketRules} from "./s15-rotation-v210.ts";
@@ -2859,15 +2860,15 @@ function invalidGroundbreakerVersionedOwnership(value:unknown,newVersion:boolean
  }
  return false;
 }
-function hasRetiredMrrgltonPoolOwnership(value:unknown):boolean{
+function hasRetiredMinionPoolOwnership(value:unknown,isRetired:(id:unknown)=>boolean):boolean{
   const pending:unknown[]=[value];
   while(pending.length){
     const row=pending.pop();
     if(Array.isArray(row)){pending.push(...row);continue;}
     if(!isRecord(row))continue;
     const ownership=row.poolCopiesByDefinitionId;
-    if(isRecord(ownership)&&Object.entries(ownership).some(([id,copies])=>isV191RetiredMinion(id)&&copies!==0))return true;
-    if(isV191RetiredMinion(row.definitionId)&&
+    if(isRecord(ownership)&&Object.entries(ownership).some(([id,copies])=>isRetired(id)&&copies!==0))return true;
+    if(isRetired(row.definitionId)&&
       ((typeof row.poolCopies==="number"&&row.poolCopies>0&&!isRecord(ownership))||
        (typeof row.poolCopiesOnPurchase==="number"&&row.poolCopiesOnPurchase>0)))return true;
     pending.push(...Object.values(row));
@@ -2949,7 +2950,8 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   // A mixed triple can own stock of its other Elementals; inspect the map
   // rather than assuming every copy belongs to the resulting definition.
   if(hasV165Rules(value.contentVersion)&&hasGeneratedSurprisePoolOwnership(value))return false;
-  if(hasV191Rules(value.contentVersion)&&hasRetiredMrrgltonPoolOwnership(value))return false;
+  if(hasV191Rules(value.contentVersion)&&hasRetiredMinionPoolOwnership(value,isV191RetiredMinion))return false;
+  if(hasV241Rules(value.contentVersion)&&hasRetiredMinionPoolOwnership(value,isV241RetiredMinion))return false;
   if(invalidGroundbreakerVersionedOwnership(value,hasV219Rules(value.contentVersion)))return false;
   if(Array.isArray(value.players)&&value.players.some(p=>isRecord(p)&&p.slabPurchaseBuffs!==undefined&&
     (!hasV167Rules(value.contentVersion)||!isRecord(p.slabPurchaseBuffs)||p.slabPurchaseBuffs.round!==value.round||

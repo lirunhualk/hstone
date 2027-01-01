@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import {execFileSync} from "node:child_process";
+import {readFileSync} from "node:fs";
+const parent="cb9f603719bd95d5008980de16aa75c40ee34136";
+const prior=f=>execFileSync("git",["show",parent+":"+f],{encoding:"utf8",maxBuffer:8*1024*1024});
+const current=f=>readFileSync(f,"utf8");
+function inverse(text,now,old){assert.equal(text.split(now).length,2,now);return text.replace(now,old);}
+let engine=current("lib/game/engine.ts");
+engine=inverse(engine,'import {hasV241Rules,isV241RetiredMinion} from "./s15-rotation-v241.ts";\n','');
+engine=inverse(engine,'if (!(hasV241Rules(state.contentVersion)&&isV241RetiredMinion(definitionId)) &&\n      !(hasV191Rules(state.contentVersion)&&isV191GeneratedParent(definitionId)) &&','if (!(hasV191Rules(state.contentVersion)&&isV191GeneratedParent(definitionId)) &&');
+assert.equal(engine,prior("lib/game/engine.ts"));
+let save=current("lib/game/save.ts");
+save=inverse(save,'import {hasV241Rules,isV241RetiredMinion} from "./s15-rotation-v241.ts";\n','');
+save=inverse(save,'function hasRetiredMinionPoolOwnership(value:unknown,isRetired:(id:unknown)=>boolean):boolean{','function hasRetiredMrrgltonPoolOwnership(value:unknown):boolean{');
+const a=save.indexOf("function hasRetiredMrrgltonPoolOwnership"),b=save.indexOf("function hasGeneratedSurprisePoolOwnership",a);assert.ok(a>=0&&b>a);
+save=save.slice(0,a)+save.slice(a,b).replace("isRetired(id)","isV191RetiredMinion(id)").replace("isRetired(row.definitionId)","isV191RetiredMinion(row.definitionId)")+save.slice(b);
+save=inverse(save,'if(hasV191Rules(value.contentVersion)&&hasRetiredMinionPoolOwnership(value,isV191RetiredMinion))return false;\n  if(hasV241Rules(value.contentVersion)&&hasRetiredMinionPoolOwnership(value,isV241RetiredMinion))return false;','if(hasV191Rules(value.contentVersion)&&hasRetiredMrrgltonPoolOwnership(value))return false;');
+assert.equal(save,prior("lib/game/save.ts"));
+for(const f of ["app/GameClient.tsx","lib/game/ai.ts","lib/game/hero-powers.ts","lib/game/tavern-spells.ts","lib/game/client-save-storage.ts","lib/game/lobby-systems.ts"])assert.equal(current(f),prior(f));
+console.log("R288_EXACT_ENGINE_SAVE_INVERSE_AND_CLIENT_POLICY_PARITY_OK");

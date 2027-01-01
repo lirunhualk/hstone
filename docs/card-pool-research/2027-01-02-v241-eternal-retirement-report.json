@@ -1,0 +1,76 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 696,
+    "saveChecks": 696,
+    "parityChecks": 696,
+    "nativeOffers": 313,
+    "lesserOffers": 160,
+    "retiredOffers": 0,
+    "retiredAffordable": 0,
+    "retiredChosen": 0,
+    "retiredOwners": 0,
+    "retiredOwnerPhases": 0,
+    "retiredPending": 0,
+    "knightPhaseObservations": 0,
+    "knightZoneCounts": {
+      "shop": 0,
+      "board": 0,
+      "hand": 0,
+      "ghostHand": 0
+    },
+    "knightDistinctInstances": 0,
+    "poolKeyChecks": 696,
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 162,
+    "saveChecks": 162,
+    "parityChecks": 162,
+    "nativeOffers": 62,
+    "lesserOffers": 32,
+    "retiredOffers": 0,
+    "retiredAffordable": 0,
+    "retiredChosen": 0,
+    "retiredOwners": 0,
+    "retiredOwnerPhases": 0,
+    "retiredPending": 0,
+    "knightPhaseObservations": 68,
+    "knightZoneCounts": {
+      "shop": 32,
+      "board": 36,
+      "hand": 0,
+      "ghostHand": 0
+    },
+    "knightDistinctInstances": 23,
+    "poolKeyChecks": 162,
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "rawSha256": "a20310544ae9c2398fa42276768ad1abba9d1faaa105fe5ead33cd12fa446c7c",
+  "formalAiPromotion": false
+}
