@@ -1,0 +1,39 @@
+{
+  "shard": 3,
+  "manifestSha256": "efc68d7328d265bd730f9ad96ca0f2d60327da1e551ca8923d680d7c16f3d9f4",
+  "rawSha256": "64ec3f4f6199dd7629f02e6a2e5402114ce538708ba87414e45fed8921ab1388",
+  "summary": {
+    "games": 24,
+    "phases": 874,
+    "windows": 992,
+    "eligible": 977,
+    "pairs": 163,
+    "broadStatDominant": 1,
+    "probed": 0,
+    "reasons": {
+      "pendingOrReserved": 13,
+      "noStatDominance": 93,
+      "notTwoOrdinaryInventoryOwners": 56,
+      "tripleOrWildcard": 1
+    },
+    "exposureByProfile": {
+      "powerLevel": 29,
+      "magnetic": 23,
+      "triple": 31,
+      "deathrattle": 52,
+      "tempo": 11,
+      "balanced": 7,
+      "economy": 10
+    },
+    "strict": {
+      "pairs": 0,
+      "independentGames": 0,
+      "seeds": [],
+      "coveredProfiles": [],
+      "byProfile": {},
+      "rows": [],
+      "passes": false
+    },
+    "promotion": false
+  }
+}

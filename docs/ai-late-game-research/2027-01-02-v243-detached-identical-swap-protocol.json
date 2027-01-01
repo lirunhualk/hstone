@@ -1,0 +1,55 @@
+{
+  "round": 293,
+  "parent": "554b714d31ac0cefe6a7555d7d8a1be5058823ca",
+  "version": "v243",
+  "formalAI": "v6",
+  "purpose": "independent fresh R293 detached diagnosis only; R292 completed games all observer-contaminated, no prior strict conclusion; no policy activation",
+  "manifestSha256": "efc68d7328d265bd730f9ad96ca0f2d60327da1e551ca8923d680d7c16f3d9f4",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "944de9c015fec0f69daf7e4420c6e95857a3a6eae2f4a28f71ac8a697c2fc1c0",
+    "scripts/r293-identical-swap-runner.ts": "3e7bb375323c8c286123566d915a804ab08510404f7dba123429fd02f8cf033f",
+    "scripts/r293-identical-swap-controls.mjs": "adf271ba13e0eb77621ef1eab69f4a1bf0fa4e4c8ff9f066dd571e99b2d6f39f",
+    "scripts/r292-identical-swap-summary.mjs": "c76e34aa5f973e293f240e9597493744f2830e286147dcfa5eff39726f7d89d0"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "080876e1ae9b015eef4a4632d9af6dadb86f7f91ce5f3b58ddf2f6124b00068e",
+    "lib/game/content.ts": "074d4efba59a779a1d962db044efe0f7f510c0ac4f23c9bd0cf5b4010e15d434",
+    "lib/game/types.ts": "c4bcac0639b3fc6b66d7da658783079a38789ebbfd2a6e663ca6c14126ca7670",
+    "lib/game/save.ts": "cf600312e3d39c5dcac2c7a8b8d1ec9fa5e205f4ff6f3d8d9d970ec214311e96",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/ai-composition.ts": "a443cec15e30216c0789c41b0b69119679fd3461504d3a239a1fd3ed55bfc304",
+    "lib/game/s15-rotation-v243.ts": "4aac67707cf9c005b40b43a52d207ec454731a054b2cacdef636876ebde2d0e8"
+  },
+  "observerPatchSha256": "53c080a7ad5c1af8aa646cfc05f19c36cc5139d47fade08636aaa5843113400f",
+  "histExposure": "R290 271 same-ID physical board/hand pairs across 43 games all seven profiles, only exposure; no hand stats/golden recorded",
+  "strictEligibility": [
+    "real completed R9+ tier>=4 seven living bodies AI recruit stop; no action-limit/lethal/pending stop",
+    "same exact ordinary definition with two poolCopies=1 owners, no other ordinary/wildcard or pending triple/discover/card/system spell; legal native hand action, not reserved",
+    "strict immediate hand stat attack and health each >= original, at least one +2",
+    "seven frozen static complete native-only prints; no other dynamic or on-recruit effects, all non-stat instance fields identical except instanceId",
+    "no temporary/combat/learned/attachment/gem/effect counter ledger data",
+    "real SELL_MINION same physical slot expected +1gold +1 stock, then PLAY_HAND_CARD into exact vacated slot expected hand removal and cardsPlayedThisTurn+1 only; full detached clone equality after each native transition, no RNG change or unintended effects",
+    "actual following combat identity incidence recorded descriptively only; no outcome consulted"
+  ],
+  "staticWhitelist": {
+    "frostlamp-lodge-warden": "static other-friendly combat deathrattle health",
+    "s15-BG37_005": "printed resilient keyword only",
+    "s15-BG25_016": "static combat rally remove opponent target keywords",
+    "s15-BG19_010": "static deathrattle turtle token summon",
+    "s15-BG26_800": "static deathrattle fixed cub token summons",
+    "s15-BG36_620": "static start of combat all other damage",
+    "s15-BG26_805": "static combat-wide start attack"
+  },
+  "strictGate": {
+    "independentGamesMin": 12,
+    "coveredProfiles": 7,
+    "everyPhaseSaveAndParentStateParity": true,
+    "completeGames": 96,
+    "noReplayOrSupplement": true
+  },
+  "interpretation": "Even if strict gate passes this is not combat-strength or win evidence. Independent fresh dev/OOS only; no old diagnostic tuning. All rejected pairs/failures retained; no hidden data enters strategy.",
+  "historicalR292FailureSha256": "3b6b097a80e414bd0d1b21f43755545ea659759f06dbef0f9b018786d03a2aa4",
+  "controlSha256": "9677adb5b87d94558604d3f519037e7683f3c3d672b90900417ba376085326f0",
+  "sameCriteriaOriginalProtocolSha256": "67619299ed2da483776eb29425d04636140bc1f89bd264fe017a20e259bb0d34",
+  "detachmentFix": "clone both old and held snapshots with structuredClone before retaining row; assert whole row JSON remains unchanged after real recruit and whole phase settlement. All original strict native probes unchanged, frozen original summary source byte-identical. Control actual Norgannon tier7 Futurefin and Surfing Sylvan genuine live reference mutations, recorded pre-growth rows unchanged. Original controls retained."
+}

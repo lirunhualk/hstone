@@ -1,0 +1,490 @@
+{
+  "block": [
+    104480001,
+    104482000
+  ],
+  "schedule": [
+    {
+      "index": 0,
+      "seed": 104480001,
+      "shard": 0
+    },
+    {
+      "index": 1,
+      "seed": 104480002,
+      "shard": 1
+    },
+    {
+      "index": 2,
+      "seed": 104480003,
+      "shard": 2
+    },
+    {
+      "index": 3,
+      "seed": 104480004,
+      "shard": 3
+    },
+    {
+      "index": 4,
+      "seed": 104480005,
+      "shard": 0
+    },
+    {
+      "index": 5,
+      "seed": 104480006,
+      "shard": 1
+    },
+    {
+      "index": 6,
+      "seed": 104480007,
+      "shard": 2
+    },
+    {
+      "index": 7,
+      "seed": 104480008,
+      "shard": 3
+    },
+    {
+      "index": 8,
+      "seed": 104480009,
+      "shard": 0
+    },
+    {
+      "index": 9,
+      "seed": 104480010,
+      "shard": 1
+    },
+    {
+      "index": 10,
+      "seed": 104480011,
+      "shard": 2
+    },
+    {
+      "index": 11,
+      "seed": 104480012,
+      "shard": 3
+    },
+    {
+      "index": 12,
+      "seed": 104480013,
+      "shard": 0
+    },
+    {
+      "index": 13,
+      "seed": 104480014,
+      "shard": 1
+    },
+    {
+      "index": 14,
+      "seed": 104480015,
+      "shard": 2
+    },
+    {
+      "index": 15,
+      "seed": 104480016,
+      "shard": 3
+    },
+    {
+      "index": 16,
+      "seed": 104480017,
+      "shard": 0
+    },
+    {
+      "index": 17,
+      "seed": 104480018,
+      "shard": 1
+    },
+    {
+      "index": 18,
+      "seed": 104480019,
+      "shard": 2
+    },
+    {
+      "index": 19,
+      "seed": 104480020,
+      "shard": 3
+    },
+    {
+      "index": 20,
+      "seed": 104480021,
+      "shard": 0
+    },
+    {
+      "index": 21,
+      "seed": 104480022,
+      "shard": 1
+    },
+    {
+      "index": 22,
+      "seed": 104480023,
+      "shard": 2
+    },
+    {
+      "index": 23,
+      "seed": 104480024,
+      "shard": 3
+    },
+    {
+      "index": 24,
+      "seed": 104480025,
+      "shard": 0
+    },
+    {
+      "index": 25,
+      "seed": 104480026,
+      "shard": 1
+    },
+    {
+      "index": 26,
+      "seed": 104480027,
+      "shard": 2
+    },
+    {
+      "index": 27,
+      "seed": 104480028,
+      "shard": 3
+    },
+    {
+      "index": 28,
+      "seed": 104480029,
+      "shard": 0
+    },
+    {
+      "index": 29,
+      "seed": 104480030,
+      "shard": 1
+    },
+    {
+      "index": 30,
+      "seed": 104480031,
+      "shard": 2
+    },
+    {
+      "index": 31,
+      "seed": 104480032,
+      "shard": 3
+    },
+    {
+      "index": 32,
+      "seed": 104480033,
+      "shard": 0
+    },
+    {
+      "index": 33,
+      "seed": 104480034,
+      "shard": 1
+    },
+    {
+      "index": 34,
+      "seed": 104480035,
+      "shard": 2
+    },
+    {
+      "index": 35,
+      "seed": 104480036,
+      "shard": 3
+    },
+    {
+      "index": 36,
+      "seed": 104480037,
+      "shard": 0
+    },
+    {
+      "index": 37,
+      "seed": 104480038,
+      "shard": 1
+    },
+    {
+      "index": 38,
+      "seed": 104480039,
+      "shard": 2
+    },
+    {
+      "index": 39,
+      "seed": 104480040,
+      "shard": 3
+    },
+    {
+      "index": 40,
+      "seed": 104480041,
+      "shard": 0
+    },
+    {
+      "index": 41,
+      "seed": 104480042,
+      "shard": 1
+    },
+    {
+      "index": 42,
+      "seed": 104480043,
+      "shard": 2
+    },
+    {
+      "index": 43,
+      "seed": 104480044,
+      "shard": 3
+    },
+    {
+      "index": 44,
+      "seed": 104480045,
+      "shard": 0
+    },
+    {
+      "index": 45,
+      "seed": 104480046,
+      "shard": 1
+    },
+    {
+      "index": 46,
+      "seed": 104480047,
+      "shard": 2
+    },
+    {
+      "index": 47,
+      "seed": 104480048,
+      "shard": 3
+    },
+    {
+      "index": 48,
+      "seed": 104480049,
+      "shard": 0
+    },
+    {
+      "index": 49,
+      "seed": 104480050,
+      "shard": 1
+    },
+    {
+      "index": 50,
+      "seed": 104480051,
+      "shard": 2
+    },
+    {
+      "index": 51,
+      "seed": 104480052,
+      "shard": 3
+    },
+    {
+      "index": 52,
+      "seed": 104480053,
+      "shard": 0
+    },
+    {
+      "index": 53,
+      "seed": 104480054,
+      "shard": 1
+    },
+    {
+      "index": 54,
+      "seed": 104480055,
+      "shard": 2
+    },
+    {
+      "index": 55,
+      "seed": 104480056,
+      "shard": 3
+    },
+    {
+      "index": 56,
+      "seed": 104480057,
+      "shard": 0
+    },
+    {
+      "index": 57,
+      "seed": 104480058,
+      "shard": 1
+    },
+    {
+      "index": 58,
+      "seed": 104480059,
+      "shard": 2
+    },
+    {
+      "index": 59,
+      "seed": 104480060,
+      "shard": 3
+    },
+    {
+      "index": 60,
+      "seed": 104480061,
+      "shard": 0
+    },
+    {
+      "index": 61,
+      "seed": 104480062,
+      "shard": 1
+    },
+    {
+      "index": 62,
+      "seed": 104480063,
+      "shard": 2
+    },
+    {
+      "index": 63,
+      "seed": 104480064,
+      "shard": 3
+    },
+    {
+      "index": 64,
+      "seed": 104480065,
+      "shard": 0
+    },
+    {
+      "index": 65,
+      "seed": 104480066,
+      "shard": 1
+    },
+    {
+      "index": 66,
+      "seed": 104480067,
+      "shard": 2
+    },
+    {
+      "index": 67,
+      "seed": 104480068,
+      "shard": 3
+    },
+    {
+      "index": 68,
+      "seed": 104480069,
+      "shard": 0
+    },
+    {
+      "index": 69,
+      "seed": 104480070,
+      "shard": 1
+    },
+    {
+      "index": 70,
+      "seed": 104480071,
+      "shard": 2
+    },
+    {
+      "index": 71,
+      "seed": 104480072,
+      "shard": 3
+    },
+    {
+      "index": 72,
+      "seed": 104480073,
+      "shard": 0
+    },
+    {
+      "index": 73,
+      "seed": 104480074,
+      "shard": 1
+    },
+    {
+      "index": 74,
+      "seed": 104480075,
+      "shard": 2
+    },
+    {
+      "index": 75,
+      "seed": 104480076,
+      "shard": 3
+    },
+    {
+      "index": 76,
+      "seed": 104480077,
+      "shard": 0
+    },
+    {
+      "index": 77,
+      "seed": 104480078,
+      "shard": 1
+    },
+    {
+      "index": 78,
+      "seed": 104480079,
+      "shard": 2
+    },
+    {
+      "index": 79,
+      "seed": 104480080,
+      "shard": 3
+    },
+    {
+      "index": 80,
+      "seed": 104480081,
+      "shard": 0
+    },
+    {
+      "index": 81,
+      "seed": 104480082,
+      "shard": 1
+    },
+    {
+      "index": 82,
+      "seed": 104480083,
+      "shard": 2
+    },
+    {
+      "index": 83,
+      "seed": 104480084,
+      "shard": 3
+    },
+    {
+      "index": 84,
+      "seed": 104480085,
+      "shard": 0
+    },
+    {
+      "index": 85,
+      "seed": 104480086,
+      "shard": 1
+    },
+    {
+      "index": 86,
+      "seed": 104480087,
+      "shard": 2
+    },
+    {
+      "index": 87,
+      "seed": 104480088,
+      "shard": 3
+    },
+    {
+      "index": 88,
+      "seed": 104480089,
+      "shard": 0
+    },
+    {
+      "index": 89,
+      "seed": 104480090,
+      "shard": 1
+    },
+    {
+      "index": 90,
+      "seed": 104480091,
+      "shard": 2
+    },
+    {
+      "index": 91,
+      "seed": 104480092,
+      "shard": 3
+    },
+    {
+      "index": 92,
+      "seed": 104480093,
+      "shard": 0
+    },
+    {
+      "index": 93,
+      "seed": 104480094,
+      "shard": 1
+    },
+    {
+      "index": 94,
+      "seed": 104480095,
+      "shard": 2
+    },
+    {
+      "index": 95,
+      "seed": 104480096,
+      "shard": 3
+    }
+  ],
+  "maxPhases": 80,
+  "selection": "unconditional contiguous; no initial hero/tribe or outcome filtering"
+}

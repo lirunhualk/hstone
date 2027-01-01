@@ -1,0 +1,79 @@
+diff --git a/lib/game/engine.ts b/lib/game/engine.ts
+index 4022862..f6f2dbd 100644
+--- a/lib/game/engine.ts
++++ b/lib/game/engine.ts
+@@ -47347,6 +47347,74 @@ export function advanceHeadlessGame(state: GameState): GameState {
+   assertHeadlessInvariant(next, "output");
+   return next;
+ }
++/** R292 research-only: observe already-owned same-print physical swaps after real AI recruit. */
++const r292StaticPrintIds=new Set(["frostlamp-lodge-warden","s15-BG37_005","s15-BG25_016","s15-BG19_010","s15-BG26_800","s15-BG36_620","s15-BG26_805"]);
++const r292PrintedMetadata=new Set(["id","cardId","goldenCardId","name","tier","tribe","tribes","associatedTribes","effectSupport","printedMechanics","legendary","attack","health","description","goldenDescription","taunt","divineShield","reborn","stealth","resilient","poisonous","venomous","windfury","cleave","alwaysAttacksLowestAttack","collectible","sellValue","goldenSellValue","deathrattle","rally","startOfCombat"]);
++const r292StaticMechanics=new Set(["TAUNT","DIVINE_SHIELD","REBORN","STEALTH","RESILIENT","POISONOUS","VENOMOUS","WINDFURY","CLEAVE","KEYWORD_RESILIENT","DEATHRATTLE","BACON_RALLY","START_OF_COMBAT","TRIGGER_VISUAL"]);
++const r292StableBody=(m:BoardMinionInstance)=>Object.fromEntries(Object.entries(m).filter(([k])=>!["instanceId","attack","health"].includes(k)).sort(([a],[b])=>a.localeCompare(b)));
++const r292Equal=(a:unknown,b:unknown)=>JSON.stringify(a)===JSON.stringify(b);
++function r292Diff(a:unknown,b:unknown,path=""):string[]{
++ if(r292Equal(a,b))return [];
++ if(a===null||b===null||typeof a!=="object"||typeof b!=="object"||Array.isArray(a)!==Array.isArray(b))return [path];
++ const x=a as Record<string,unknown>,y=b as Record<string,unknown>,keys=[...new Set([...Object.keys(x),...Object.keys(y)])].sort();
++ return keys.flatMap(k=>r292Diff(x[k],y[k],path+"/"+k));
++}
++function r292Pair(state:GameState,p:PlayerState,old:BoardMinionInstance,held:BoardMinionInstance,index:number){
++ const def=getMinionDefinition(old.definitionId),owned=ownedMinionCards(p).filter(m=>m.definitionId===old.definitionId&&!m.golden);
++ const staticExtra=Object.keys(def).filter(k=>!r292PrintedMetadata.has(k)).sort();
++ const printedExtra=(def.printedMechanics??[]).filter(k=>!r292StaticMechanics.has(k));
++ const statDelta=[held.attack-old.attack,held.health-old.health];
++ const bodyDifferences=r292Diff(r292StableBody(old),r292StableBody(held));
++ const observed={old:structuredClone(old),held:structuredClone(held),index,ownedOrdinary:owned.map(m=>m.instanceId),staticExtra,printedExtra,statDelta,bodyDifferences,actualSell:getMinionSellValue(state,p.id,old),reserved:aiReservedCombatHandMinionIds(state,p).has(held.instanceId),baselinePlan:aiReplacementPlan(p,held,usesLateGameAiPolicy(p.id)?0:getAiStrategyProfile(p.id).replacementMargin)};
++ const reject=(reason:string)=>({...observed,reason,probe:null,strict:false});
++ if(old.golden||held.golden||def.collectible===false||old.poolCopies!==1||held.poolCopies!==1||old.poolCopiesByDefinitionId||held.poolCopiesByDefinitionId||old.poolCopiesOnPurchase||held.poolCopiesOnPurchase||old.grantsTripleReward||held.grantsTripleReward)return reject("notTwoOrdinaryInventoryOwners");
++ if(owned.length!==2||owned.some(m=>m.instanceId!==old.instanceId&&m.instanceId!==held.instanceId)||p.hand.some(c=>c.kind==="minion"&&getMinionDefinition(c.definitionId).tripleWildcardFor!==undefined)||p.board.some(c=>getMinionDefinition(c.definitionId).tripleWildcardFor!==undefined)||state.deferredTriplePlayerIds.includes(p.id))return reject("tripleOrWildcard");
++ if((held.playableFromRound??0)>state.round||(held.destroyAfterPlayThroughRound??-1)>=state.round||p.pendingCardPlayed!==null||p.pendingSpellcraft.length||p.pendingSystemSpellIds.length||p.hand.some(c=>c.kind==="tripleReward")||observed.reserved||!canAiSafelyPlayMinion(state,p,held)||!aiHandMinionsAfterAncientSoulReservation(p,[held]).some(c=>c.instanceId===held.instanceId))return reject("pendingOrReserved");
++ if(old.health<=0||held.health<=0||statDelta.some(x=>x<0)||Math.max(...statDelta)<2)return reject("noStatDominance");
++ if(!r292StaticPrintIds.has(def.id)||def.effectSupport!=="complete"||staticExtra.length||printedExtra.length)return reject("dynamicOrUnimplementedPrint");
++ if([old,held].some(m=>m.attachments.length||(m.learnedDeathrattles?.length??0)>0||m.temporaryAttack||m.temporaryHealth||m.temporaryTaunt||m.temporaryDivineShield||m.temporaryVenomous||m.temporaryReborn||m.temporaryWindfury||m.temporaryResilient||m.temporaryCrabDeathrattles||m.temporaryGoldenCrabDeathrattles||m.crabDeathrattles||m.goldenCrabDeathrattles||m.bloodGemAttack||m.bloodGemHealth||m.suppressedBloodGemAttack||m.suppressedBloodGemHealth||m.whereverAttackBonus||m.whereverHealthBonus||Object.keys(m.effectCounters??{}).length))return reject("attachmentOrDynamicLedger");
++ if(bodyDifferences.length)return reject("bodyFieldsDiffer");
++ if(observed.actualSell!==1)return reject("nonUnitSaleQuote");
++ const detached=cloneState(state),dp=findPlayer(detached,p.id)!;
++ const expectedSale=cloneState(state),esp=findPlayer(expectedSale,p.id)!;
++ esp.board.splice(index,1);esp.gold+=1;expectedSale.pool[old.definitionId]=(expectedSale.pool[old.definitionId]??0)+1;
++ const saleAccepted=sellMinion(detached,dp,index),saleDifferences=r292Diff(expectedSale,detached);
++ const saleGold=dp.gold-p.gold,salePool=(detached.pool[old.definitionId]??0)-(state.pool[old.definitionId]??0);
++ const saleRng=detached.rngState===state.rngState;
++ const expected=cloneState(expectedSale),ep=findPlayer(expected,p.id)!;
++ const expectedHandIndex=ep.hand.findIndex(c=>c.instanceId===held.instanceId),expectedHeld=ep.hand.splice(expectedHandIndex,1)[0] as BoardMinionInstance;
++ ep.board.splice(index,0,expectedHeld);ep.cardsPlayedThisTurn+=1;
++ const canPlay=saleAccepted&&detached.pendingInteraction===null&&dp.alive&&dp.hand.some(c=>c.instanceId===held.instanceId);
++ const playAccepted=canPlay&&playHandCard(detached,dp,held.instanceId,index);
++ const finalDifferences=r292Diff(expected,detached),finalRng=detached.rngState===state.rngState;
++ const strict=saleAccepted&&playAccepted&&saleDifferences.length===0&&finalDifferences.length===0&&saleRng&&finalRng&&saleGold===1&&salePool===1;
++ return {...observed,reason:strict?"strict":!saleAccepted||!playAccepted?"nativeRejected":"nativeSideEffect",probe:{saleAccepted,playAccepted,saleGold,salePool,saleRng,finalRng,saleDifferences,finalDifferences,finalBoard:dp.board.map(m=>m.instanceId),finalHand:dp.hand.map(m=>m.instanceId),gold:dp.gold,cardCount:dp.cardsPlayedThisTurn},strict};
++}
++export function inspectR292IdenticalSwap(state:GameState,p:PlayerState,stop:AiRecruitStopDiagnostic){
++ const before=JSON.stringify(state),pairs=[];
++ const eligible=state.phase==="recruit"&&state.pendingInteraction===null&&p.alive&&state.round>=9&&p.tavernTier>=4&&p.board.length===7&&p.board.every(m=>m.health>0)&&["budget","refresh-unavailable","protected-offer","refresh-limit","hand-full"].includes(stop.stopReason);
++ if(eligible)for(const [index,old] of p.board.entries())for(const held of p.hand)if(held.kind==="minion"&&held.definitionId===old.definitionId)pairs.push(r292Pair(state,p,old,held,index));
++ if(before!==JSON.stringify(state))throw new Error("R292 observer mutated original game state");
++ return {seat:p.id,profile:getAiStrategyProfile(p.id).id,round:state.round,stop,eligible,board:p.board.map(m=>m.instanceId),hand:p.hand.map(m=>m.instanceId),pairs};
++}
++export type R292IdenticalSwapRow=ReturnType<typeof inspectR292IdenticalSwap>;
++export function advanceHeadlessGameWithR292IdenticalSwap(state:GameState,observe:(row:R292IdenticalSwapRow)=>void):GameState{
++ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:{row:R292IdenticalSwapRow;bytes:string}[]=[];
++ if(next.phase==="recruit")endTurn(next,(current,player)=>{
++  let stop:AiRecruitStopDiagnostic|null=null;runAiRecruit(current,player,s=>{stop=s;});
++  if(player.id!=="player-0"&&current.round>=9&&stop){
++   const row=inspectR292IdenticalSwap(current,player,stop),bytes=JSON.stringify(row);rows.push({row,bytes});observe(row);
++  }
++  finishPlayerRecruit(current,player);
++ });else if(next.phase==="combat")beginNextRecruit(next);
++ for(const {row,bytes} of rows)if(JSON.stringify(row)!==bytes)throw new Error("R293 original detached recruit observation changed after native settlement");
++ assertHeadlessInvariant(next,"output");return next;
++}
++/** Research-only control: actual native mutation on the identical mutable state. */
++export function finishR293ObservationControl(state:GameState,p:PlayerState):void{
++ finishPlayerRecruit(state,p);
++}
++
+ /** Detached native Bounty/Privateer grant, payment and capacity receipts. */
+ export function advanceHeadlessGameWithCopperCoilDiagnostics(state:GameState,observe:(r:CopperCoilReceipt)=>void):GameState{
+  assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:CopperCoilReceipt[]=[];copperCoilObservers.set(next,r=>rows.push(r));
