@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync,writeFileSync,appendFileSync} from "node:fs";
+import {resolve} from "node:path";
+import {pathToFileURL} from "node:url";
+import {gzipSync} from "node:zlib";
+import {createHeadlessLobbyGame,advanceHeadlessGameWithR292IdenticalSwap,type GameState,type R292IdenticalSwapRow} from "../lib/game/engine.ts";
+import {normalizePersistedGameState} from "../lib/game/save.ts";
+import {LIVE_ROSTER_VERSION as V} from "../lib/game/content.ts";
+import {FROSTLAMP_SEASON_ID as F} from "../lib/game/frostlamp-season.ts";
+import {summarize} from "./r292-identical-swap-summary.mjs";
+const sha=(x:string|Buffer)=>createHash("sha256").update(x).digest("hex"),hash=(x:unknown)=>sha(JSON.stringify(x));
+function arg(k:string){const i=process.argv.indexOf(k);assert.ok(i>=0&&process.argv[i+1],k);return process.argv[i+1];}
+const base=resolve(arg("--baseline-dir")),parent=await import(pathToFileURL(resolve(base,"lib/game/engine.ts")).href);
+const manifestBytes=readFileSync(arg("--manifest")),manifest=JSON.parse(manifestBytes.toString()),protocol=JSON.parse(readFileSync(arg("--protocol"),"utf8"));assert.equal(sha(manifestBytes),protocol.manifestSha256);
+assert.deepEqual(manifest.schedule,Array.from({length:96},(_,index)=>({index,seed:104470001+index,shard:index%4})));
+for(const [f,h] of Object.entries(protocol.candidateFilesSha256))assert.equal(sha(readFileSync(f)),h,"candidate drift "+f);
+for(const [f,h] of Object.entries(protocol.baselineFilesSha256))assert.equal(sha(readFileSync(resolve(base,f))),h,"parent drift "+f);
+const shard=Number(arg("--shard"));assert.ok(Number.isInteger(shard)&&shard>=0&&shard<4);
+const schedule=manifest.schedule.filter((x:{shard:number})=>x.shard===shard);assert.equal(schedule.length,24);
+const journal=arg("--journal"),rows=[];writeFileSync(journal,"",{flag:"wx"});
+for(const c of schedule){
+ let s=createHeadlessLobbyGame(c.seed,undefined,F,V),b:GameState=parent.createHeadlessLobbyGame(c.seed,undefined,F,V);assert.deepEqual(s,b);
+ let phases=0,saves=0,parity=0;const observations:unknown[]=[],trajectory=createHash("sha256").update(hash(s));
+ while(s.phase!=="gameOver"&&phases<80){
+  const before=hash(s),events:R292IdenticalSwapRow[]=[];const next=advanceHeadlessGameWithR292IdenticalSwap(s,r=>events.push(r));
+  assert.equal(hash(s),before);b=parent.advanceHeadlessGame(b);assert.equal(hash(next),hash(b));parity++;assert.ok(normalizePersistedGameState(JSON.parse(JSON.stringify(next))));saves++;
+  for(const w of events){
+   const bt=next.lastRoundBattles.find(x=>x.round===w.round&&(x.playerAId===w.seat||(!x.isGhost&&x.playerBId===w.seat)));
+   const ids=bt?(bt.initialBoards[w.seat]??[]).map(c=>c.instanceId):null;
+   observations.push({...w,actualBattle:ids?{oldRetained:w.pairs.filter(r=>ids.includes(r.old.instanceId)).map(r=>r.old.instanceId),heldEntered:w.pairs.filter(r=>ids.includes(r.held.instanceId)).map(r=>r.held.instanceId)}:null});
+  }
+  s=next;phases++;trajectory.update(hash(s));
+ }
+ assert.equal(s.phase,"gameOver");const row={...c,tribes:s.activeTribes,phases,saves,parity,observations,trajectory:trajectory.digest("hex"),status:s.phase};rows.push(row);
+ const line=JSON.stringify(row)+"\n";appendFileSync(journal,line);const packed=gzipSync(line),data=packed.toString("base64");for(let i=0;i<data.length;i+=24000)console.log("R292_RAW",c.index,i,sha(line),data.length,data.slice(i,i+24000));console.log("R292_GAME",c.index,c.seed,phases,observations.length);
+}
+const summary=summarize(rows,schedule);writeFileSync(arg("--report"),JSON.stringify({shard,manifestSha256:sha(manifestBytes),rawSha256:sha(readFileSync(journal)),summary},null,2)+"\n",{flag:"wx"});console.log("R292_REPORT",Buffer.from(readFileSync(arg("--report"))).toString("base64"));

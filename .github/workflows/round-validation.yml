@@ -1,0 +1,44 @@
+name: "R292 frozen same-print held-swap natural diagnostic, no policy activation"
+on:
+  push:
+    branches: [ci/r215-validation-20261230-v186]
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    name: R292 diagnostic shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Exact frozen parent, source and independent controlled receipt
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "389466b9c452358076c910f8d32839701af5b69a"
+          git diff --exit-code HEAD^ HEAD -- app lib public package.json package-lock.json
+          git worktree add --detach /tmp/r292-baseline HEAD^
+          P=docs/ai-late-game-research/2027-01-02-v243-identical-swap
+          test "$(sha256sum "$P-seeds.json" | cut -d' ' -f1)" = "60b22e71bd92b17607e070e52a006dd2739418ef56224c2e875c316eb508c2a0"
+          test "$(sha256sum "$P-protocol.json" | cut -d' ' -f1)" = "67619299ed2da483776eb29425d04636140bc1f89bd264fe017a20e259bb0d34"
+          test "$(sha256sum "$P-observer.patch.txt" | cut -d' ' -f1)" = "e6c4f6d7169a2584345081e889b3c0057d7949bd2f264908bbeada0b308dc03e"
+          git apply "$P-observer.patch.txt"
+          cp "$P-frozen-runner.ts.txt" scripts/r292-identical-swap-runner.ts
+          cp "$P-frozen-controls.mjs.txt" scripts/r292-identical-swap-controls.mjs
+          node --experimental-strip-types scripts/r292-identical-swap-controls.mjs
+      - name: Execute exactly one preassigned independent natural shard
+        run: |
+          P=docs/ai-late-game-research/2027-01-02-v243-identical-swap
+          node --experimental-strip-types scripts/r292-identical-swap-runner.ts --baseline-dir /tmp/r292-baseline --manifest "$P-seeds.json" --protocol "$P-protocol.json" --shard ${{ matrix.shard }} --journal /tmp/r292-raw.jsonl --report /tmp/r292-report.json
