@@ -106,6 +106,7 @@ import {
   FROSTLAMP_V1_SEASON_ID,
   isFrostlampSeason,
 } from "../lib/game/frostlamp-season";
+import { S15_V150_GENERATED_ONLY_PRINTS } from "../lib/game/s15-rotation-v150";
 import { isTierThreeDarkmoonPrizeDefinitionId } from "../lib/game/darkmoon-prizes";
 import {
   COMBAT_PLAYBACK_SPEED,
@@ -250,6 +251,8 @@ const TAVERN_SPELL_DEFINITION_IDS = new Set([
   FROSTLAMP_KINDLING_SPELL_ID,
   ...TAVERN_SPELL_DEFINITIONS.map((definition) => definition.id),
   ...tavernSpellDefinitionsForSeason(undefined,LIVE_ROSTER_VERSION).map(definition=>definition.id),
+  // These known spell references are legal history/teaching targets, not Tavern offers.
+  ...S15_V150_GENERATED_ONLY_PRINTS.map(({newId})=>newId),
 ]);
 const VALID_HERO_POWER_COUNTER_KEYS = new Set<string>(
   Object.values(HERO_POWER_COUNTER_KEYS),

@@ -1,0 +1,20 @@
+/** Verify R274 standalone production change is exactly the two current generated-only spell references. */
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {execFileSync} from "node:child_process";
+import {createHash} from "node:crypto";
+import {FROSTLAMP_KINDLING_SPELL_ID} from "../lib/game/frostlamp-season.ts";
+import {LIVE_ROSTER_VERSION} from "../lib/game/content.ts";
+import {S15_V150_GENERATED_ONLY_PRINTS} from "../lib/game/s15-rotation-v150.ts";
+import {TAVERN_SPELL_DEFINITIONS,tavernSpellDefinitionsForSeason,registeredTavernSpellDefinitions} from "../lib/game/tavern-spells.ts";
+const base="158a0452f4b36a1802285964ecf86f0acdf8fdfe";
+const parent=p=>execFileSync("git",["show",base+":"+p],{maxBuffer:8*1024*1024}),read=p=>readFileSync(p),sha=b=>createHash("sha256").update(b).digest("hex");
+const app="app/GameClient.tsx",old=parent(app).toString(),now=read(app).toString();
+const imp='import { S15_V150_GENERATED_ONLY_PRINTS } from "../lib/game/s15-rotation-v150";\n';
+const addition='  // These known spell references are legal history/teaching targets, not Tavern offers.\n  ...S15_V150_GENERATED_ONLY_PRINTS.map(({newId})=>newId),\n';
+assert.equal(now.split(imp).length,2);assert.equal(now.split(addition).length,2);assert.equal(now.replace(imp,"").replace(addition,""),old);
+const ids=new Set([FROSTLAMP_KINDLING_SPELL_ID,...TAVERN_SPELL_DEFINITIONS.map(d=>d.id),...tavernSpellDefinitionsForSeason(undefined,LIVE_ROSTER_VERSION).map(d=>d.id)]);
+const added=S15_V150_GENERATED_ONLY_PRINTS.map(x=>x.newId),canon=new Set(registeredTavernSpellDefinitions().map(x=>x.id));assert.deepEqual([...added].sort(),["s15-BG28_604","s15-BG34_689"]);assert.equal(added.filter(x=>ids.has(x)).length,0);assert.ok(added.every(x=>canon.has(x)));assert.equal((old.match(/TAVERN_SPELL_DEFINITION_IDS\.has\(/g)||[]).length,4);
+for(const p of ["lib/game/engine.ts","lib/game/save.ts","lib/game/content.ts","lib/game/lobby-systems.ts","lib/game/tavern-spells.ts","lib/game/s15-rotation-v150.ts","lib/game/ai.ts","lib/game/hero-powers.ts","lib/game/client-save-storage.ts"])assert.deepEqual(read(p),parent(p),p);
+const pkg=read("package.json").toString();assert.equal(pkg.replace("tests/lesser-gift-v232.test.ts tests/generated-only-spell-save.test.ts","tests/lesser-gift-v232.test.ts"),parent("package.json").toString());
+console.log("R274_SCOPE_EXACT",sha(Buffer.from(old)),sha(Buffer.from(now)),ids.size,ids.size+added.length,added.join(","));
