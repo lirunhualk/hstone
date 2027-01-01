@@ -1,0 +1,125 @@
+{
+  "label": "post-registered descriptive context only; does not modify frozen primary qualification",
+  "georgeEligible": [
+    {
+      "seed": 104450032,
+      "seat": "player-4",
+      "profile": "triple",
+      "round": 15,
+      "gold": 3,
+      "stop": "budget",
+      "initialGeorge": true,
+      "permanentShields": 6,
+      "boardSize": 7,
+      "legalTargets": 7,
+      "candidateTargets": [
+        {
+          "body": {
+            "id": "minion-1027",
+            "definitionId": "BG35_881",
+            "attack": 5,
+            "health": 7,
+            "golden": false,
+            "shield": false,
+            "temporaryShield": false
+          },
+          "probe": {
+            "id": "minion-1027",
+            "quote": true,
+            "candidate": true,
+            "accepted": true,
+            "permanentShield": true,
+            "netGold": 1,
+            "spent": 1,
+            "stateExact": false,
+            "rngEqual": true,
+            "strict": false
+          }
+        }
+      ]
+    },
+    {
+      "seed": 104451781,
+      "seat": "player-7",
+      "profile": "deathrattle",
+      "round": 10,
+      "gold": 2,
+      "stop": "budget",
+      "initialGeorge": true,
+      "permanentShields": 7,
+      "boardSize": 7,
+      "legalTargets": 7,
+      "candidateTargets": []
+    },
+    {
+      "seed": 104451351,
+      "seat": "player-5",
+      "profile": "powerLevel",
+      "round": 12,
+      "gold": 1,
+      "stop": "budget",
+      "initialGeorge": true,
+      "permanentShields": 7,
+      "boardSize": 7,
+      "legalTargets": 7,
+      "candidateTargets": []
+    },
+    {
+      "seed": 104451213,
+      "seat": "player-2",
+      "profile": "magnetic",
+      "round": 11,
+      "gold": 2,
+      "stop": "budget",
+      "initialGeorge": true,
+      "permanentShields": 7,
+      "boardSize": 7,
+      "legalTargets": 7,
+      "candidateTargets": []
+    },
+    {
+      "seed": 104450977,
+      "seat": "player-7",
+      "profile": "deathrattle",
+      "round": 11,
+      "gold": 2,
+      "stop": "budget",
+      "initialGeorge": true,
+      "permanentShields": 7,
+      "boardSize": 7,
+      "legalTargets": 7,
+      "candidateTargets": []
+    },
+    {
+      "seed": 104450553,
+      "seat": "player-4",
+      "profile": "triple",
+      "round": 11,
+      "gold": 2,
+      "stop": "budget",
+      "initialGeorge": true,
+      "permanentShields": 7,
+      "boardSize": 7,
+      "legalTargets": 7,
+      "candidateTargets": []
+    }
+  ],
+  "chromie": {
+    "unused": 54,
+    "zeroGold": 49,
+    "positiveGold": 5,
+    "round9Plus": 39,
+    "positiveRound9Plus": 5,
+    "positiveGames": [
+      104450302,
+      104451421
+    ],
+    "positiveProfiles": {
+      "magnetic": 3,
+      "balanced": 2
+    },
+    "positiveStopReasons": {
+      "hand-full": 5
+    }
+  }
+}

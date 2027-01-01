@@ -1,0 +1,246 @@
+{
+  "shard": 2,
+  "manifestSha256": "24baaf8917f1d2347b72a1ca73a25248dae372140f940b6680461972de29f29f",
+  "rawSha256": "c5d9627786f5737779d7dd2ce42d1b50c3b3b3b7bd535100045c030273d93341",
+  "summary": {
+    "games": 21,
+    "phases": 762,
+    "windows": 1013,
+    "activations": 387,
+    "powers": {
+      "hero-power-tb_baconshop_hp_010": {
+        "open": 230,
+        "stop": 226,
+        "activation": 212,
+        "actualGoldCost": 212,
+        "actualSpentDelta": 212,
+        "actualNetGold": 212,
+        "stopAffordableUsable": 9,
+        "stopUnusedNoReceipt": 9,
+        "stopLegalTargets": 115,
+        "stopProfiles": {
+          "balanced": 37,
+          "triple": 33,
+          "tempo": 43,
+          "economy": 40,
+          "deathrattle": 32,
+          "magnetic": 18,
+          "powerLevel": 23
+        },
+        "actualProfiles": {
+          "balanced": 32,
+          "triple": 29,
+          "tempo": 40,
+          "economy": 39,
+          "deathrattle": 32,
+          "magnetic": 17,
+          "powerLevel": 23
+        },
+        "strictGeorgeReasons": {
+          "phaseTierFullAlive": 63,
+          "alreadyUsed": 126,
+          "notAffordablePositive": 10,
+          "nonOrdinaryStop": 25,
+          "noCertifiedTarget": 2
+        }
+      },
+      "hero-power-bg34_hero_001p": {
+        "open": 42,
+        "stop": 42,
+        "activation": 26,
+        "actualGoldCost": 0,
+        "actualSpentDelta": 0,
+        "actualNetGold": 0,
+        "stopAffordableUsable": 16,
+        "stopUnusedNoReceipt": 16,
+        "stopLegalTargets": 0,
+        "stopProfiles": {
+          "economy": 26,
+          "powerLevel": 10,
+          "triple": 6
+        },
+        "actualProfiles": {
+          "economy": 14,
+          "powerLevel": 7,
+          "triple": 5
+        },
+        "strictGeorgeReasons": {}
+      },
+      "hero-power-tb_baconshop_hp_046": {
+        "open": 56,
+        "stop": 56,
+        "activation": 8,
+        "actualGoldCost": 0,
+        "actualSpentDelta": 0,
+        "actualNetGold": 0,
+        "stopAffordableUsable": 19,
+        "stopUnusedNoReceipt": 19,
+        "stopLegalTargets": 127,
+        "stopProfiles": {
+          "deathrattle": 9,
+          "tempo": 17,
+          "triple": 12,
+          "balanced": 18
+        },
+        "actualProfiles": {
+          "deathrattle": 2,
+          "tempo": 3,
+          "triple": 2,
+          "balanced": 1
+        },
+        "strictGeorgeReasons": {}
+      },
+      "hero-power-tb_baconshop_hp_011": {
+        "open": 43,
+        "stop": 46,
+        "activation": 43,
+        "actualGoldCost": 43,
+        "actualSpentDelta": 43,
+        "actualNetGold": 43,
+        "stopAffordableUsable": 2,
+        "stopUnusedNoReceipt": 2,
+        "stopLegalTargets": 10,
+        "stopProfiles": {
+          "balanced": 18,
+          "powerLevel": 5,
+          "tempo": 6,
+          "economy": 9,
+          "magnetic": 8
+        },
+        "actualProfiles": {
+          "balanced": 17,
+          "powerLevel": 5,
+          "tempo": 6,
+          "economy": 8,
+          "magnetic": 7
+        },
+        "strictGeorgeReasons": {}
+      },
+      "hero-power-tb_baconshop_hp_047": {
+        "open": 32,
+        "stop": 32,
+        "activation": 30,
+        "actualGoldCost": 241,
+        "actualSpentDelta": 241,
+        "actualNetGold": 241,
+        "stopAffordableUsable": 0,
+        "stopUnusedNoReceipt": 0,
+        "stopLegalTargets": 0,
+        "stopProfiles": {
+          "balanced": 12,
+          "deathrattle": 10,
+          "magnetic": 5,
+          "tempo": 5
+        },
+        "actualProfiles": {
+          "balanced": 11,
+          "deathrattle": 10,
+          "magnetic": 5,
+          "tempo": 4
+        },
+        "strictGeorgeReasons": {}
+      },
+      "hero-power-tb_baconshop_hp_076": {
+        "open": 35,
+        "stop": 34,
+        "activation": 4,
+        "actualGoldCost": 0,
+        "actualSpentDelta": 0,
+        "actualNetGold": -32,
+        "stopAffordableUsable": 4,
+        "stopUnusedNoReceipt": 4,
+        "stopLegalTargets": 0,
+        "stopProfiles": {
+          "deathrattle": 8,
+          "powerLevel": 9,
+          "triple": 12,
+          "magnetic": 5
+        },
+        "actualProfiles": {
+          "deathrattle": 1,
+          "powerLevel": 1,
+          "triple": 1,
+          "magnetic": 1
+        },
+        "strictGeorgeReasons": {}
+      },
+      "hero-power-tb_baconshop_hp_015": {
+        "open": 31,
+        "stop": 31,
+        "activation": 23,
+        "actualGoldCost": 23,
+        "actualSpentDelta": 23,
+        "actualNetGold": 23,
+        "stopAffordableUsable": 3,
+        "stopUnusedNoReceipt": 3,
+        "stopLegalTargets": 0,
+        "stopProfiles": {
+          "powerLevel": 4,
+          "deathrattle": 18,
+          "economy": 9
+        },
+        "actualProfiles": {
+          "powerLevel": 3,
+          "deathrattle": 13,
+          "economy": 7
+        },
+        "strictGeorgeReasons": {}
+      },
+      "hero-power-bg31_hero_006p": {
+        "open": 32,
+        "stop": 29,
+        "activation": 32,
+        "actualGoldCost": 0,
+        "actualSpentDelta": 0,
+        "actualNetGold": 0,
+        "stopAffordableUsable": 0,
+        "stopUnusedNoReceipt": 0,
+        "stopLegalTargets": 0,
+        "stopProfiles": {
+          "triple": 12,
+          "magnetic": 7,
+          "balanced": 10
+        },
+        "actualProfiles": {
+          "triple": 13,
+          "magnetic": 8,
+          "balanced": 11
+        },
+        "strictGeorgeReasons": {}
+      },
+      "hero-power-bg20_hero_103p": {
+        "open": 8,
+        "stop": 8,
+        "activation": 9,
+        "actualGoldCost": 9,
+        "actualSpentDelta": 9,
+        "actualNetGold": 9,
+        "stopAffordableUsable": 0,
+        "stopUnusedNoReceipt": 0,
+        "stopLegalTargets": 0,
+        "stopProfiles": {
+          "powerLevel": 8
+        },
+        "actualProfiles": {
+          "powerLevel": 9
+        },
+        "strictGeorgeReasons": {}
+      }
+    },
+    "otherGeorge": {
+      "rows": 1,
+      "eligible": 0,
+      "certified": 0
+    },
+    "primary": {
+      "strictWindows": 0,
+      "independentGames": 0,
+      "seeds": [],
+      "coveredProfiles": [],
+      "byProfile": {},
+      "options": [],
+      "passesStrict": false
+    },
+    "promotion": false
+  }
+}

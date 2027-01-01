@@ -1,0 +1,104 @@
+diff --git a/lib/game/engine.ts b/lib/game/engine.ts
+index 4022862..18cb601 100644
+--- a/lib/game/engine.ts
++++ b/lib/game/engine.ts
+@@ -49395,6 +49395,71 @@ export function advanceHeadlessGameWithTrinketOfferDiagnostics(
+   return next;
+ }
+ 
++/** R290 temporary detached native hero resource observation. No policy access. */
++type HeroResourceBody={id:string;definitionId:string;attack:number;health:number;golden:boolean;shield:boolean;temporaryShield:boolean};
++const heroResourceBody=(m:BoardMinionInstance):HeroResourceBody=>({id:m.instanceId,definitionId:m.definitionId,attack:m.attack,health:m.health,golden:m.golden,shield:m.divineShield===true,temporaryShield:m.temporaryDivineShield===true});
++function heroResourceSnapshot(state:GameState,p:PlayerState){
++ return {seat:p.id,profile:getAiStrategyProfile(p.id).id,round:state.round,tier:p.tavernTier,power:p.heroPowerId,hero:p.heroId,health:p.health,armor:p.armor,gold:p.gold,spent:p.goldSpentThisTurn,used:p.heroPowerActiveThisTurn===true,counters:{...p.heroPowerCounters},hand:p.hand.map(c=>({id:c.instanceId,definitionId:c.definitionId,kind:c.kind})),board:p.board.map(heroResourceBody),shop:p.shop.map(heroResourceBody)};
++}
++type HeroResourceSnapshot=ReturnType<typeof heroResourceSnapshot>;
++type GeorgeProbe={id:string;quote:boolean;candidate:boolean;accepted:boolean;permanentShield:boolean;netGold:number|null;spent:number|null;stateExact:boolean;rngEqual:boolean;strict:boolean};
++export interface HeroResourceGeorgeResult{eligible:boolean;reason:string;options:GeorgeProbe[]}
++export type HeroResourceRow=
++ {kind:"open"|"stop";snapshot:HeroResourceSnapshot;quote:HeroPowerActivationQuote|null;legalTargets:string[];stop:AiRecruitStopDiagnostic|null;george:HeroResourceGeorgeResult|null}
++ | {kind:"activation";before:HeroResourceSnapshot;after:HeroResourceSnapshot;targetId:string|null;cost:number;rngChanged:boolean};
++const heroResourceObservers=new WeakMap<GameState,(row:HeroResourceRow)=>void>();
++function heroResourceManual(state:GameState,p:PlayerState){return p.id!=="player-0"&&state.round>=6&&p.alive&&!!p.heroPowerId&&heroPowerCanBeManuallyActivated(p.heroPowerId,state.contentVersion);}
++export function inspectR290GeorgeStop(state:GameState,p:PlayerState,stop:AiRecruitStopDiagnostic):HeroResourceGeorgeResult{
++ const fail=(reason:string):HeroResourceGeorgeResult=>({eligible:false,reason,options:[]});
++ if(p.heroPowerId===null||getHeroPowerDefinition(p.heroPowerId).effect!=="activeGiveDivineShield")return fail("differentPower");
++ if(state.phase!=="recruit"||!p.alive||state.pendingInteraction!==null||state.round<9||p.tavernTier<4||p.board.length!==7||p.board.some(m=>m.health<=0))return fail("phaseTierFullAlive");
++ if(stop.stopReason!=="budget"&&stop.stopReason!=="refresh-unavailable")return fail("nonOrdinaryStop");
++ if(p.heroPowerActiveThisTurn||!heroPowerHasAvailableUse(state,p.id))return fail("alreadyUsed");
++ if(heroPowerTriggerMultiplier(p)!==1||playerTrinkets(p).some(t=>t.cardId===SOUS_CHEF_LABEL_CARD_ID))return fail("extraOrRefund");
++ const price=heroPowerActivationCost(p,"activeGiveDivineShield");
++ if(price<=0||p.gold<price)return fail("notAffordablePositive");
++ const options:GeorgeProbe[]=[];
++ for(const m of p.board){
++  const quote=getHeroPowerActivationQuote(state,p.id,m.instanceId)?.usable===true;
++  const candidate=m.attack>0&&(!m.divineShield||m.temporaryDivineShield===true);
++  const row:GeorgeProbe={id:m.instanceId,quote,candidate,accepted:false,permanentShield:false,netGold:null,spent:null,stateExact:false,rngEqual:false,strict:false};
++  if(quote&&candidate){
++   const probe=cloneState(state),pp=findPlayer(probe,p.id)!;
++   row.accepted=activateHeroPowerMutating(probe,pp,m.instanceId);
++   const target=pp.board.find(c=>c.instanceId===m.instanceId);
++   row.permanentShield=target?.divineShield===true&&target.temporaryDivineShield!==true;
++   row.netGold=p.gold-pp.gold;row.spent=pp.goldSpentThisTurn-p.goldSpentThisTurn;row.rngEqual=probe.rngState===state.rngState;
++   const expected=cloneState(state),ep=findPlayer(expected,p.id)!,em=ep.board.find(c=>c.instanceId===m.instanceId)!;
++   ep.gold-=price;ep.goldSpentThisTurn+=price;ep.heroPowerActiveThisTurn=true;em.divineShield=true;em.temporaryDivineShield=false;
++   if(target)em.description=target.description;
++   row.stateExact=JSON.stringify(expected)===JSON.stringify(probe);
++   row.strict=row.accepted&&row.permanentShield&&row.netGold===price&&row.spent===price&&row.rngEqual&&row.stateExact;
++  }
++  options.push(row);
++ }
++ return {eligible:true,reason:options.some(x=>x.strict)?"strict":"noCertifiedTarget",options};
++}
++function heroResourceWindow(state:GameState,p:PlayerState,kind:"open"|"stop",stop:AiRecruitStopDiagnostic|null):HeroResourceRow{
++ const quote=getHeroPowerActivationQuote(state,p.id),targetKind=quote?.targetKind,legalTargets:string[]=[];
++ if(targetKind&&quote?.usable)for(const m of targetKind==="shop"?p.shop:targetKind==="board"?p.board:[...p.shop,...p.board])if(getHeroPowerActivationQuote(state,p.id,m.instanceId)?.usable)legalTargets.push(m.instanceId);
++ const george=kind==="stop"&&stop&&p.heroPowerId&&getHeroPowerDefinition(p.heroPowerId).effect==="activeGiveDivineShield"?inspectR290GeorgeStop(state,p,stop):null;
++ return {kind,snapshot:heroResourceSnapshot(state,p),quote,legalTargets,stop,george};
++}
++export function advanceHeadlessGameWithHeroResourceDiagnostics(state:GameState,observe:(r:HeroResourceRow)=>void):GameState{
++ assertHeadlessInvariant(state,"input");const next=cloneState(state),rows:HeroResourceRow[]=[];
++ heroResourceObservers.set(next,r=>rows.push(r));
++ try{
++  if(next.phase==="recruit")endTurn(next,(current,player)=>{
++   if(heroResourceManual(current,player))rows.push(heroResourceWindow(current,player,"open",null));
++   let stop:AiRecruitStopDiagnostic|null=null;runAiRecruit(current,player,r=>{stop=r;});
++   if(heroResourceManual(current,player))rows.push(heroResourceWindow(current,player,"stop",stop));
++   finishPlayerRecruit(current,player);
++  });else if(next.phase==="combat")beginNextRecruit(next);
++  assertHeadlessInvariant(next,"output");
++ }finally{heroResourceObservers.delete(next);}
++ for(const row of rows)observe(row);return next;
++}
++
+ /** Actual unused manual hero-power quote after recruit, before end-of-turn effects. */
+ export interface AiHeroPowerStopDiagnostic {
+   readonly profile: ReturnType<typeof getAiStrategyProfile>["id"];
+@@ -51190,6 +51255,11 @@ function activateHeroPower(
+   player: PlayerState,
+   targetInstanceId?: string,
+ ): boolean {
++  const observer=heroResourceObservers.get(state);
++  const pre=observer&&heroResourceManual(state,player)?heroResourceSnapshot(state,player):null;
++  const price=pre&&player.heroPowerId?heroPowerActivationCost(player,getHeroPowerDefinition(player.heroPowerId).effect):null;
++  const rngBefore=state.rngState;
++  const publish=()=>{if(observer&&pre&&price!==null)observer({kind:"activation",before:pre,after:heroResourceSnapshot(state,player),targetId:targetInstanceId??null,cost:price,rngChanged:state.rngState!==rngBefore});};
+   const next = cloneState(state);
+   const nextPlayer = findPlayer(next, player.id);
+   if(!nextPlayer)return false;
+@@ -51197,6 +51267,7 @@ function activateHeroPower(
+   if(tracker?.state!==state){
+     if(!activateHeroPowerMutating(next,nextPlayer,targetInstanceId))return false;
+     commitClonedGameState(state,next);
++    publish();
+     return true;
+   }
+   // The hero power runs on a transactional clone. Buffer detached rows
+@@ -51210,6 +51281,7 @@ function activateHeroPower(
+   if(!accepted)return false;
+   commitClonedGameState(state,next);
+   for(const row of rows)tracker.observe({...row,transaction:"heroPower"});
++  publish();
+   return true;
+ }
+ 

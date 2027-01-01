@@ -1,0 +1,41 @@
+{
+  "parent": "4bde57a3e3f46167f382d0b64d69300db062e73c",
+  "version": "v242",
+  "policy": "v6",
+  "spec": {
+    "blockStart": 104450001,
+    "blockSize": 2000,
+    "candidateCount": 2000,
+    "salt": "r290-v242-initial-george-seat-hero-resource-v1",
+    "selection": "First 12 public initially assigned George hero per physical seat in fixed complete hashed enumeration; all 2000 candidates recorded. No post-init outcome condition. Order index %4 exactly21 per shard, all84 once. Entire seed envelope consumed when launched."
+  },
+  "manifestSha256": "24baaf8917f1d2347b72a1ca73a25248dae372140f940b6680461972de29f29f",
+  "candidateFilesSha256": {
+    "lib/game/engine.ts": "5f351eb9c09f87d57d9ca8ffedc84caf077bd6f49ff0104b1cae12b8e1ce6313",
+    "scripts/diagnose-r290-hero-resource.ts": "be13b09149c4d4752936d486c29b5928ad00b94998f6319913dba837ef1f2e97",
+    "scripts/r290-hero-resource-summary.mjs": "b10fffe86c09276e410003b43cb5c3e717924ac213edc541471813abbf4093fa",
+    "scripts/r290-hero-resource-controls.mjs": "46091a1a631e7ded16d23eeff32a349cb2f4c4c76cc266da7e29c85add9ad1c8",
+    "docs/ai-late-game-research/2027-01-02-v242-hero-resource-seeds.json": "24baaf8917f1d2347b72a1ca73a25248dae372140f940b6680461972de29f29f"
+  },
+  "baselineFilesSha256": {
+    "lib/game/engine.ts": "080876e1ae9b015eef4a4632d9af6dadb86f7f91ce5f3b58ddf2f6124b00068e",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/ai-composition.ts": "a443cec15e30216c0789c41b0b69119679fd3461504d3a239a1fd3ed55bfc304",
+    "lib/game/content.ts": "1760af51a3b48a685430e622b6de0f6f111b63e8a58692f4ce0811639a154d06",
+    "lib/game/save.ts": "cf600312e3d39c5dcac2c7a8b8d1ec9fa5e205f4ff6f3d8d9d970ec214311e96",
+    "lib/game/hero-powers.ts": "27ea6a0e3565087d915583a598be66c808868a288517cab7150adff50b49cf18",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "3407905114bdea28d3ee65919a5ebd259896f23c14b608caf4499fb12a9a3d75"
+  },
+  "controlSha256": "0d918961f0263c5707485756bc114b9a13521f4467fa99eb3b56f1301a6243cc",
+  "strict": {
+    "seat": "original public initial George physical seat only, current hero power must be George; other naturally acquired George separate; no same-round native activation",
+    "roundMin": 9,
+    "tavernTierMin": 4,
+    "board": "exact7 all live, candidate positive attack and no permanent Divine Shield",
+    "stop": "actual runAiRecruit stop budget or refresh-unavailable (no action-limit, refresh-limit, protected offer, hand-full or death)",
+    "cost": "positive affordable native quote, normal unused power, no extra use or trigger multiplier or refund label; actual one native detached activation exact gold/net and spent, no RNG change, no other change of state except actual shield/permanent flag/description/ordinary used and gold/spent",
+    "coverage": "at least 12 distinct complete games and all seven physical profile strict; no qualification from other heroes or posthoc actual battle; no policy tuning or candidate in this round"
+  },
+  "context": "R6+ all actual current eligible manual hero IDs at open/stop and genuine successful native activation receipts only. Public native legal quote/target IDs; no random branch output or opponent hidden information input. Other heroes reported separately. Actual later initial battle own target membership is descriptive not filter. All phases exact parent hash and input immutability plus strict save; max80; full failed logs and partial raw retained, zero truncation required, no replay or replacement. Formal policy/production not published, archive only."
+}

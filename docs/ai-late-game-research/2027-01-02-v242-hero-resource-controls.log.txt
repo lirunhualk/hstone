@@ -1,0 +1,12 @@
+control hero seed 5
+board [
+  [ 'BG20_100', 2, 1, false ],
+  [ 'BG31_330', 2, 1, false ],
+  [ 'BG32_330', 3, 3, false ],
+  [ 'BG35_801', 2, 3, false ],
+  [ 'BGS_004', 1, 3, false ],
+  [ 'BG21_015', 4, 4, false ],
+  [ 'BG22_202', 2, 2, false ]
+] power hero-power-tb_baconshop_hp_010
+{"eligible":true,"reason":"strict","options":[{"id":"minion-67","quote":true,"candidate":true,"accepted":true,"permanentShield":true,"netGold":1,"spent":1,"stateExact":true,"rngEqual":true,"strict":true},{"id":"minion-71","quote":true,"candidate":true,"accepted":true,"permanentShield":true,"netGold":1,"spent":1,"stateExact":true,"rngEqual":true,"strict":true},{"id":"minion-73","quote":true,"candidate":true,"accepted":true,"permanentShield":true,"netGold":1,"spent":1,"stateExact":true,"rngEqual":true,"strict":true},{"id":"minion-75","quote":true,"candidate":true,"accepted":true,"permanentShield":true,"netGold":1,"spent":1,"stateExact":true,"rngEqual":true,"strict":true},{"id":"minion-77","quote":true,"candidate":true,"accepted":true,"permanentShield":true,"netGold":1,"spent":1,"stateExact":true,"rngEqual":true,"strict":true},{"id":"minion-79","quote":true,"candidate":true,"accepted":true,"permanentShield":true,"netGold":1,"spent":1,"stateExact":true,"rngEqual":true,"strict":true},{"id":"minion-81","quote":true,"candidate":true,"accepted":true,"permanentShield":true,"netGold":1,"spent":1,"stateExact":true,"rngEqual":true,"strict":true}]}
+control parity 5
