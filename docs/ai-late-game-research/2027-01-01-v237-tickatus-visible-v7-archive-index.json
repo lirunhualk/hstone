@@ -1,0 +1,57 @@
+{
+  "sourceRun": 53136142022,
+  "members": [
+    {
+      "shard": 0,
+      "offset": 0,
+      "bytes": 96069,
+      "rawBytes": 1309501,
+      "rawSha256": "8a79b20b216e32263697b573964679c89648dd912531d4a8b7d044d58f914c3e",
+      "gzipSha256": "c1cc541b205afaff2de144d900ad10503e9e090aacc9523e3008ad039cfc370d",
+      "rows": 49
+    },
+    {
+      "shard": 1,
+      "offset": 96069,
+      "bytes": 99919,
+      "rawBytes": 1356181,
+      "rawSha256": "9374bb1ed6ba67ad41cc2d02bc2b7580cf076a794bfe49fa82374483762ad503",
+      "gzipSha256": "6cfef9c3e6b8a79218dfd9a656cda3a3dcd2fbe27b4a932120e84afba96b9502",
+      "rows": 49
+    },
+    {
+      "shard": 2,
+      "offset": 195988,
+      "bytes": 103529,
+      "rawBytes": 1391744,
+      "rawSha256": "225e5057b99f4dc7160bab7180ccb3358c35a00a834f65f2bc294ca39217f740",
+      "gzipSha256": "e15a8200ca46f70104ee3c429953c9e2adb0ceff7cc43be8bad1b3c76defa48f",
+      "rows": 49
+    },
+    {
+      "shard": 3,
+      "offset": 299517,
+      "bytes": 83347,
+      "rawBytes": 1190785,
+      "rawSha256": "18b61c29e7e6926e0a52d47e67d65c1ae927fb12c63dc239d962683ef6070fc4",
+      "gzipSha256": "b8147486322fa7c92fdf162cd8c1ac48886c1889a1a02fc1084eebfff3735217",
+      "rows": 49
+    }
+  ],
+  "rawSha256": "91c08429a0afe8b28c7bc69f1ac9e6f0c9a99abad0ec537362ed099c907c9c46",
+  "gzipSha256": "ad6cdb45b90b2bf191be77b4d4265e8d71d97ed14f69f65384382be050848f3b",
+  "actualPhases": 28362,
+  "actualSaves": 28362,
+  "unchangedSubstitutionsWithFullTrajectoryParity": 657,
+  "files": {
+    "docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-candidate.patch.txt": "0065fcb4db35966ef28ac0d23c0446cf304d500fc4a19dba677e5733e898a457",
+    "docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-frozen-runner.ts.txt": "3d24ce2f7801c47c9786cd32ea1428050febd2b148a0d7dea7b781d8cd8f00f0",
+    "docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-frozen-controls.ts.txt": "5356132c9c56ab80c9fd9a5fe871930c032cbdfbb7c2d7c23ee55dfe91110d19",
+    "docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-dev-seeds.json": "2ebf52e20a30294f962570bad8409fe56bb8713c4cc0cca080fd3754b19baa5d",
+    "docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-oos-seeds.json": "68a2f74c159e3e7d8b7ea468d10b5850f97eda253c86d4de89f9664ff27fbb43",
+    "docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-protocol.json": "ccdccc1bb2939574e0d6aa190a687c1c434607e83ae788d335da7292fd039487",
+    "docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-dev-report.json": "548668720e9e34336bf54a0615baf7f4a8f347e7c6389579cf90a71518ff1055",
+    "docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7-dev-raw.jsonl.gz": "ad6cdb45b90b2bf191be77b4d4265e8d71d97ed14f69f65384382be050848f3b",
+    "docs/ai-late-game-research/2027-01-01-v237-tickatus-visible-v7.md": "37396012fe660d60b5269a3f9baa6eb01b825e31bd9fccbdd40e10e51e63eae4"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "baseCommit": "376338e754f0cd148a6032319b8f79c682a091c6",
+  "baseTree": "3849a5a565dc9f344125b56e3047b502a0634b91",
+  "candidate": "tickatus-visible-v7",
+  "baseline": "late-game-v6",
+  "scope": "v237 only, ordinary round6 Lesser BG30_MagicItem_707 exact2g. Own visible current alive health/armor, gold, hand<10, board and shop, tavern tier; no same trinket or pending/queued prize. Other modes/options and invalid states exact original fallback. Eight public Tier3 prize definitions uniform shuffle three distinct, native choose one. No hidden inventory/opponent/future/RNG or detached clone data in policy; no forced buy. Existing comparator and ID tie unchanged.",
+  "formula": "original12 + H*(M+0.5*(Emax-M))/4 + H*0.5*min(4,max(0,(health+armor-15)/10)) - max(0,3-(gold-2))*0.5; H=min(1,(10-hand.length)/2). M mean of fixed 8 native darkmoonPrizeAiScore own visible utilities. Emax exact 56 3-without-replacement subsets. Proxy units, conservative recurrence term not probability or guaranteed future, reserve penalty. No prior selected/clone outcome calibration.",
+  "development": {
+    "envelope": [
+      104370001,
+      104372000
+    ],
+    "n": 96,
+    "armsPerSeed": 8,
+    "shards": 4,
+    "manifestSha256": "2ebf52e20a30294f962570bad8409fe56bb8713c4cc0cca080fd3754b19baa5d",
+    "gate": ">=12 distinct changed games, seven actual changed physical profiles; zero illegality/truncation/unresolved, exact actual paid2 and one of3 legal generated prize physically received; initial shared minion and spell pool unchanged, whole clone actual parity, real next battle, recurrent prizes separate by actual later cadence and later legal casts by exact instance. rank upper<=-0.05, top4/win lower>=0, every profile genuine change and rank upper<=0.10. No retune or extra sample."
+  },
+  "confirmation": {
+    "envelope": [
+      104380001,
+      104382000
+    ],
+    "n": 100,
+    "armsPerSeed": 8,
+    "shards": 4,
+    "manifestSha256": "68a2f74c159e3e7d8b7ea468d10b5850f97eda253c86d4de89f9664ff27fbb43",
+    "gate": "Only after all DEV gates pass. >=100, >=12 distinct actual changes all seven; exact safety as above, existing assessTieAwareDeployment conservative rank upper<=-0.05 and approximate95 upper<0; top4/win lower>=0 and approximate95 lower>=-0.03; each profile actual change, rank upper<=0.10, approximate95 upper<=0.35. No retune/reuse; otherwise sealed unrun."
+  },
+  "sources": {
+    "lib/game/ai.ts": "3e479867c56ac9aa94c17f8c17d3090a06b00afe5f263a602d62122a67b66477",
+    "lib/game/engine.ts": "b7b6aceeae364424e0c0959ce2079b6d65cd93ab62188960ed2a59d95b704c92",
+    "lib/game/content.ts": "d70144ac394c9c249ea8836aa591cf41233034a464063efe838a2218116b470c",
+    "lib/game/s15-rotation-v237.ts": "d7c2e33bfdebcb2c1102a5d405522950b8bb43c48c67c8494379b5d83d9b6685",
+    "lib/game/darkmoon-prizes.ts": "5248a1e1843ea2271b906dad9afab7184b363ec8adefe423401796b2df75845e",
+    "scripts/run-ai-tickatus-visible-v7.ts": "3d24ce2f7801c47c9786cd32ea1428050febd2b148a0d7dea7b781d8cd8f00f0",
+    "scripts/benchmark-ai-late-game.ts": "11a4d59eb79e77413decd21d643fceeb7c8cff5611d3f41982d507740f68a922",
+    "scripts/ai-tie-rank-bounds.ts": "043c51c4383bdb74dfe08e48faf8140403d5dd6b237094dd589e3579b755574b",
+    "scripts/ai-seed-ledger.ts": "27fb964c19b0f561ffd9a9b5f4483e14077b33709ca4b1482d9676cfe2172da2",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "tests/ai-tickatus-visible-v7.test.ts": "5356132c9c56ab80c9fd9a5fe871930c032cbdfbb7c2d7c23ee55dfe91110d19"
+  },
+  "prior": "R279 detached 34 feasible paid2 from 29 independent games/all7, none actually taken; no performance claim. R278 actual native 3 completed combat cadence and 8 choices controls; current same mechanism. Root approved before execution. First managed cloud reset before implementation process/no natural start; re-created exact baseline. No previous seed replay."
+}
