@@ -1,0 +1,29 @@
+{
+  "baseCommit": "9a6649b330b5e0704621087ad239291fc6242906",
+  "baseTree": "76cefb938248b4fd695d9cf6e14f6e05b3c2f0d9",
+  "seedEnvelope": [
+    104260001,
+    104262000
+  ],
+  "manifestSha256": "c367193e32c47ac61c6f63e1992b396fb0a768c9422bda3bea7f4ed4711c8eb0",
+  "evidenceSha256": "c260bc66fdaec6c41724f02a9e28ee7df3c8fe459a725dfc13a0e47c8ebd6418",
+  "sources": {
+    "lib/game/s15-rotation-v230.ts": "ced9acb6085cddb66f8b02c1c27c262b4fba8c1b00e01a21a7c73e002361f79e",
+    "lib/game/s15-rotation-v231.ts": "41f3d9088741ba15e8a6b44012fbeb2b16e667af843098ffdf65c55de6879c68",
+    "lib/game/content.ts": "d4d8610dc1ec52308daa359182d3d22463ec2cae99a2ae26e05405966c29fbc4",
+    "lib/game/engine.ts": "6d3456038a8fed31974adfcff284b4c729abd0fac3b2b59c6c6ad39835df6a87",
+    "lib/game/save.ts": "a388335a35c82eba3611cd53156d6e21fb059a8d62fd35b2179c83e9ed8643c0",
+    "lib/game/lobby-systems.ts": "1b567103cbfb9b0ead8fac4273a51b3a3b2c7d1da3dacf6a344d299e0a537dbd",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "scripts/smoke-s15-v231-pirate-bounty.ts": "0c0f20e33e10011581db9fee07ca6977f6b3aa7b154d77e8c7a440f4dfa1264b",
+    "tests/pirate-bounty-v231.test.ts": "b9e5c3d5b9da47ad15c20f994db67acc59d57efd7553d368eb2af6578dce3bd1",
+    "tests/frostlamp-season.test.ts": "93803e1289d2426d346b3ffcfcb7761dc6f27e22e4e93b287d8b3263f6a85937",
+    "scripts/select-balanced-tribe-seeds.ts": "45c42b9ea72907ffb00e6646989bfc5cd0032614a4ca199bbafceebbde10d647",
+    "scripts/ai-seed-ledger.ts": "8caa7e3808607f8c791f17b61ca2123cf5ce84992a934b63e152a780f195fcc9"
+  },
+  "gates": [
+    "Single hosted independent unconditional 20 new and 4 old, strict native saves/read-only observer parity and exact released old parent; no resampling or AI promotion.",
+    "Prices only active Sunken Anchor and Privateer Portrait; real legal 2 Bounties, privateer generation/no shared debit and true triple/capacity/repeated start/Souvenir and actual cast.",
+    "Existing 192 original published actual and new 12 actual three-width complete contexts, all original gates."
+  ]
+}
