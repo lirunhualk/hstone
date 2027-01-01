@@ -1,0 +1,18 @@
+{
+  "baseCommit": "f80ece943c7d892d69a783a551a12d8e1c25a88d",
+  "manifestSha256": "64f37ffc6e22bde9d4ad0213d6adabeaf03eaa2a710e0359c5863ba66fbea7b6",
+  "evidenceSha256": "2054151fcd1216ae33e8c30b0195fc743f3a551dac5c792b94ba3a8c51bb460d",
+  "sources": {
+    "lib/game/content.ts": "d70144ac394c9c249ea8836aa591cf41233034a464063efe838a2218116b470c",
+    "lib/game/engine.ts": "bf7cdd6f80868ad0ba445b12b1222fd5453e369fb776928f1f3bf83bf074d029",
+    "lib/game/lobby-systems.ts": "65aa7978f32d209c01eed1c2ad7591b2e5ee5bb492b786c6e6eeed7dc329043e",
+    "lib/game/s15-rotation-v236.ts": "ba8de67fd62b5bf34cb332f77ab626c20cced21b57062fad3189e8dac2591c0c",
+    "lib/game/s15-rotation-v237.ts": "d7c2e33bfdebcb2c1102a5d405522950b8bb43c48c67c8494379b5d83d9b6685",
+    "scripts/smoke-s15-v237-growth-resource.ts": "e9d5600d84be33049e7bce43c1696f04687a12165236fe6161b3776178596ad3",
+    "tests/growth-resource-prices-v237.test.ts": "8754db1b832fbeda88458d3b7f6a5ed06ac922fc8d7a32606428a0cbf601decd",
+    "scripts/ai-seed-ledger.ts": "b0ca7ad4a4204bab00f371770fa520921b4ce9e9c79c49ca5842fe5f405f5125",
+    "scripts/verify-v237-growth-resource-browser.mjs": "c47fbd6ff9d59add23579cd756f27e7d751c4f3261db9d138f2e8dba3bf2e170",
+    "package.json": "ba37d1757d0ca0d4c7661552f351ee733e18e16009885d7fcec93f1262fc304d",
+    "app/GameClient.tsx": "99c618e5963183f0d398992d0070a51e91867c828e572bbcb4ae23493b7dffae"
+  }
+}

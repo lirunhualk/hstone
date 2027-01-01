@@ -1,0 +1,161 @@
+{
+  "officialPatches": [
+    "https://hearthstone.blizzard.com/en-us/news/24307311",
+    "https://hearthstone.blizzard.com/en-us/news/24296231"
+  ],
+  "scope": "v237 active Lesser growth resource fees only: Token of the Old Gods local2→official1 (37.0.2), Kaleidoscope local1→official0 (36.4.2), matching exact fixed 260747 EN/ZH. Existing generated spellcraft target/choice/higher-tier transform, repeat on start of turn, Tier7 lock two turns, and Greater 821t golden 0 unchanged. No AI policy change.",
+  "datasets": [
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/enUS/cards.json",
+      "sha256": "985542fe002e73efc20cfaec503168d5495a474e83afc75cada8556c5b0d37e0",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_416",
+          "name": "Token of the Old Gods",
+          "cost": 2,
+          "text": "[x]<b>Spellcraft:</b> Choose a\nminion. Then choose a\nminion from a Tier higher\nto transform it into.",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET"
+        },
+        {
+          "id": "BG30_MagicItem_416t",
+          "name": "Token of the Old Gods",
+          "cost": 0,
+          "text": "Choose a minion. Then choose a minion from a Tier higher to transform it into.",
+          "type": "SPELL",
+          "spellSchool": "SPELLCRAFT"
+        },
+        {
+          "id": "BG35_MagicItem_821",
+          "name": "Kaleidoscope",
+          "cost": 1,
+          "text": "[x]<b>Discover</b> a Tier 7 minion.\nLock it in your hand for\n2 |4 (turn, turns).",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_821t",
+          "name": "Kaleidoscope",
+          "cost": 0,
+          "text": "[x]<b>Discover</b> a Golden Tier 7\nminion. Lock it in your\nhand for 2 |4 (turn, turns).",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/247416/zhCN/cards.json",
+      "sha256": "5e48186c2e1702b474088958978d560026a6cdc3990f181cab790d42a7727013",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_416",
+          "name": "古神信物",
+          "cost": 2,
+          "text": "<b>塑造法术：</b>选择一个随从，将其变形成为你另选的高一级的随从。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET"
+        },
+        {
+          "id": "BG30_MagicItem_416t",
+          "name": "古神信物",
+          "cost": 0,
+          "text": "选择一个随从，将其变形成为你另选的高一级的随从。",
+          "type": "SPELL",
+          "spellSchool": "SPELLCRAFT"
+        },
+        {
+          "id": "BG35_MagicItem_821",
+          "name": "万花筒",
+          "cost": 1,
+          "text": "<b>发现</b>一张等级7的随从牌。将其锁入你的手牌2回合。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_821t",
+          "name": "万花筒",
+          "cost": 0,
+          "text": "<b>发现</b>一张等级7的金色随从牌。将其锁入你的手牌2\n回合。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/enUS/cards.json",
+      "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_416",
+          "name": "Token of the Old Gods",
+          "cost": 1,
+          "text": "[x]<b>Spellcraft:</b> Choose a\nminion. Then choose a\nminion from a Tier higher\nto transform it into.",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET"
+        },
+        {
+          "id": "BG30_MagicItem_416t",
+          "name": "Token of the Old Gods",
+          "cost": 0,
+          "text": "Choose a minion. Then choose a minion from a Tier higher to transform it into.",
+          "type": "SPELL",
+          "spellSchool": "SPELLCRAFT"
+        },
+        {
+          "id": "BG35_MagicItem_821",
+          "name": "Kaleidoscope",
+          "cost": 0,
+          "text": "[x]<b>Discover</b> a Tier 7 minion.\nLock it in your hand for\n2 turns.",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_821t",
+          "name": "Kaleidoscope",
+          "cost": 0,
+          "text": "[x]<b>Discover</b> a Golden Tier 7\nminion. Lock it in your\nhand for 2 turns.",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        }
+      ]
+    },
+    {
+      "url": "https://api.hearthstonejson.com/v1/260747/zhCN/cards.json",
+      "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+      "cards": [
+        {
+          "id": "BG30_MagicItem_416",
+          "name": "古神信物",
+          "cost": 1,
+          "text": "<b>塑造法术：</b>选择一个随从，将其变形成为你另选的高一级的随从。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET"
+        },
+        {
+          "id": "BG30_MagicItem_416t",
+          "name": "古神信物",
+          "cost": 0,
+          "text": "选择一个随从，将其变形成为你另选的高一级的随从。",
+          "type": "SPELL",
+          "spellSchool": "SPELLCRAFT"
+        },
+        {
+          "id": "BG35_MagicItem_821",
+          "name": "万花筒",
+          "cost": 0,
+          "text": "<b>发现</b>一张等级7的随从牌。将其锁入你的手牌2回合。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "LESSER_TRINKET"
+        },
+        {
+          "id": "BG35_MagicItem_821t",
+          "name": "万花筒",
+          "cost": 0,
+          "text": "<b>发现</b>一张等级7的金色随从牌。将其锁入你的手牌2\n回合。",
+          "type": "BATTLEGROUND_TRINKET",
+          "spellSchool": "GREATER_TRINKET"
+        }
+      ]
+    }
+  ]
+}
