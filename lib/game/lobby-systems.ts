@@ -1,3 +1,4 @@
+import {hasV247Rules,isCorePortraitPrice} from "./s15-rotation-v247.ts";
 import {hasV239Rules,S15_GREATER_COPPER_COIL_ID,S15_GREATER_COPPER_COIL_TEXT} from "./s15-rotation-v239.ts";
 import {hasV238Rules,isMurlocGrowthTrinket,murlocGrowthPrice,S15_MURKY_STICKER_ID,S15_MURKY_STICKER_TEXT} from "./s15-rotation-v238.ts";
 import {hasV237Rules,isGrowthResourceTrinket,growthResourcePrice} from "./s15-rotation-v237.ts";
@@ -744,6 +745,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV247Rules(rosterVersion)&&isCorePortraitPrice(definition.cardId))return {...definition,cost:3};
   if(hasV239Rules(rosterVersion)&&definition.cardId===S15_GREATER_COPPER_COIL_ID)return {...definition,description:S15_GREATER_COPPER_COIL_TEXT};
   if(hasV238Rules(rosterVersion)&&isMurlocGrowthTrinket(definition.cardId))return {...definition,cost:murlocGrowthPrice(definition.cardId,rosterVersion),...(definition.cardId===S15_MURKY_STICKER_ID?{description:S15_MURKY_STICKER_TEXT}:{})};
   if(hasV237Rules(rosterVersion)&&isGrowthResourceTrinket(definition.cardId))return {...definition,cost:growthResourcePrice(definition.cardId,rosterVersion)};

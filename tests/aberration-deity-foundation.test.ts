@@ -1,5 +1,6 @@
-import {S15_V245_ROSTER_VERSION} from "../lib/game/s15-rotation-v245.ts";
 import {S15_V246_ROSTER_VERSION} from "../lib/game/s15-rotation-v246.ts";
+import {S15_V245_ROSTER_VERSION} from "../lib/game/s15-rotation-v245.ts";
+import {S15_V247_ROSTER_VERSION} from "../lib/game/s15-rotation-v247.ts";
 import {S15_V244_ROSTER_VERSION} from "../lib/game/s15-rotation-v244.ts";
 import {S15_V242_ROSTER_VERSION} from "../lib/game/s15-rotation-v242.ts";
 import {S15_V241_ROSTER_VERSION} from "../lib/game/s15-rotation-v241.ts";
@@ -126,7 +127,7 @@ test("combat starts reset progress, invalid receipt bounds reject, and v174 does
   for(const bad of [death(-1),death(1,-1),death(1,7),death(1,0,{instanceId:""}),death(1.5)])assert.throws(()=>recordDeityCombatDeath(p,bad),/Invalid combat death receipt/);
   const all=JSON.parse(readFileSync(new URL("../docs/card-pool-research/2026-12-28-aberration-foundation-evidence.json",import.meta.url),"utf8"));
   const ids=new Set([...all.ordinary,...all.tier7,...all.duosOnly,...all.deities].flatMap(x=>[x.normal.id,x.golden.id]));
-  assert.equal(LIVE_ROSTER_VERSION,S15_V246_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION,S15_V247_ROSTER_VERSION);
   for(const season of [undefined,FROSTLAMP_SEASON_ID,FROSTLAMP_V1_SEASON_ID]){
     assert.ok(!minionDefinitionsForSeason(season,LIVE_ROSTER_VERSION).some(x=>ids.has(x.cardId??x.id)||ids.has(x.id)));
   }
@@ -159,6 +160,7 @@ test("combat starts reset progress, invalid receipt bounds reject, and v174 does
   assert.equal(aiLateGamePoolIdentity("frostlamp",S15_V242_ROSTER_VERSION).poolHash,"b23313457f68682f9cd82db9543e5bd6cac36fda25066d8e4fd006ffb2e5963a");
   assert.equal(aiLateGamePoolIdentity("frostlamp",S15_V244_ROSTER_VERSION).poolHash,"b23313457f68682f9cd82db9543e5bd6cac36fda25066d8e4fd006ffb2e5963a");
   assert.equal(aiLateGamePoolIdentity("frostlamp",S15_V245_ROSTER_VERSION).poolHash,"eb76ac046f3d3647e78e04e613dfedc63091bd767d0422f4e6bb12efcf1acc8f");
+  assert.equal(aiLateGamePoolIdentity("frostlamp",S15_V246_ROSTER_VERSION).poolHash,"eb76ac046f3d3647e78e04e613dfedc63091bd767d0422f4e6bb12efcf1acc8f");
   assert.equal(aiLateGamePoolIdentity("frostlamp",LIVE_ROSTER_VERSION).poolHash,"eb76ac046f3d3647e78e04e613dfedc63091bd767d0422f4e6bb12efcf1acc8f");
   assert.equal(aiLateGamePoolIdentity("frostlamp",S15_V173_ROSTER_VERSION).poolHash,"337bddf4017266fb5e7284c0e242cc2b9fa2122dd0b0e0b9561c2d82ecb9c7c9");
 });

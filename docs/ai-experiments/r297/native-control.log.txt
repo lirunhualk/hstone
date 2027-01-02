@@ -1,0 +1,14 @@
+✔ v247 changes only two Greater prices; all historical and registry/physical stock identity unchanged (81.188318ms)
+✔ actual native Greater offers and old/new paid source, exact generated/shared cards, insufficient rejection (840.779483ms)
+✔ actual old/new hand capacity limits generated and shared grants without extra physical stock (916.843187ms)
+✔ genuinely acquired Titus doubles its current Health at combat start only in both versions (530.109293ms)
+✔ genuine acquired Brann retains dual tribe and real low-tier Battlecry gives four shields, no duplicate pool (185.85777ms)
+✔ genuine Unknown Greater free grants remain free, actual Trip alias pays versioned price (545.653989ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3957.168699

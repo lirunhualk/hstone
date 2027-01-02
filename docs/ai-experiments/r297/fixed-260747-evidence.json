@@ -1,0 +1,94 @@
+{
+  "en": {
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "battlegroundsAssociatedRaces": [
+          "BEAST"
+        ],
+        "battlegroundsRelatedCard": 97408,
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 112102,
+        "id": "BG30_MagicItem_310",
+        "mechanics": [
+          "START_OF_COMBAT",
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Rivendare Portrait",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "[x]Get a Titus Rivendare.\n<b>Start of Combat:</b> Double\nthe Health of your\nTitus Rivendares.",
+        "type": "BATTLEGROUND_TRINKET"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "DRAGON",
+          "MURLOC"
+        ],
+        "battlegroundsRelatedCard": 96786,
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 111607,
+        "id": "BG30_MagicItem_418",
+        "mechanics": [
+          "AURA"
+        ],
+        "name": "Bronzebeard Portrait",
+        "referencedTags": [
+          "BATTLECRY"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "[x]Get a Brann Bronzebeard and\na random <b>Battlecry</b> minion.\nYour Brann Bronzebeards are\nboth Murlocs and Dragons.",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  },
+  "zh": {
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "battlegroundsAssociatedRaces": [
+          "BEAST"
+        ],
+        "battlegroundsRelatedCard": 97408,
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 112102,
+        "id": "BG30_MagicItem_310",
+        "mechanics": [
+          "START_OF_COMBAT",
+          "TRIGGER_VISUAL"
+        ],
+        "name": "瑞文戴尔肖像",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "获取一张提图斯·瑞文戴尔。<b>战斗开始时：</b>使你的提图斯·瑞文戴尔的生命值翻倍。",
+        "type": "BATTLEGROUND_TRINKET"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "DRAGON",
+          "MURLOC"
+        ],
+        "battlegroundsRelatedCard": 96786,
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 111607,
+        "id": "BG30_MagicItem_418",
+        "mechanics": [
+          "AURA"
+        ],
+        "name": "铜须肖像",
+        "referencedTags": [
+          "BATTLECRY"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "获取一张布莱恩·铜须和一张随机<b>战吼</b>随从牌。你的布莱恩·铜须视为鱼人和龙。",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  }
+}

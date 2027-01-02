@@ -1,0 +1,29 @@
+{
+  "parent": "f75f30d35f2e0ce305d568d82d4369c64560f263",
+  "block": [
+    104520001,
+    104522000
+  ],
+  "manifestSha256": "c83be12a5285f06835424da3a9cadc08447b571ba63ef1e35b1c25a50a2be53d",
+  "files": {
+    "lib/game/content.ts": "1a13449c433a4fce943fa47ac2a66e9235b92c599492335c010bf6f63ed16118",
+    "lib/game/engine.ts": "9be1b0f807c3390844216c5867fb0fc58d84f8d1c765b9361e4d1cc26117f785",
+    "lib/game/lobby-systems.ts": "5833a4b3f81f42125702da31061b76f4c0e101460aab09a5b987fb39940f7c17",
+    "lib/game/s15-rotation-v246.ts": "2ee9ca37f7727c7158f8c08926a60cc4fc014d005feec03b0cd54738469d35dd",
+    "lib/game/s15-rotation-v247.ts": "32d0075120587b77b5e4c24fdf951a7c5c2767fb9fc6becba91679b85901da93",
+    "scripts/smoke-s15-v247-core-portrait-prices.ts": "2125732d5e43ffc25a0d534d385abe57d771d00a2cf3b1aad7c734d61545d5c6",
+    "tests/core-portrait-prices-v247.test.ts": "21dc2498fae962439887d953036c3b4b52884a9fae154383f08eafdd7a8adfdc",
+    "scripts/verify-v247-core-portrait-prices-browser.mjs": "c6f1dddf7a3a779ba650016f3a3c1a48b1adba95a4f05a35e3274c24faf60488"
+  },
+  "controlLogSha256": "e421100a6f5049d8d06a646e44d42b72fb584267f67c52dd22b5d9778e6d953a",
+  "fixedSourceEn": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+  "fixedSourceZh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+  "officialPatch": "https://hearthstone.blizzard.com/en-gb/news/24293284",
+  "controlledSlots": {
+    "rivendareOrdinaryTrip": 9,
+    "brannOrdinaryTrip": 28,
+    "rivendareUnknownGreater": 9,
+    "brannUnknownGreater": 18
+  },
+  "scope": "Only new v247 exact two price increases, old rules fixed; observer-only acquisition/offer metadata for the two IDs, all core effects unchanged."
+}
