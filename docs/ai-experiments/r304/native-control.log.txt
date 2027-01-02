@@ -1,0 +1,13 @@
+✔ v253 only Rewinder fee, all definitions and eligibility and shared pools otherwise exact (70.239722ms)
+✔ actual standard offer paid new/old and insufficient unchanged; genuine generated pair has no pool claim (942.560937ms)
+✔ real normal and triple gold native Rewinder takes actual Weaver self damage with matching Attack; persist unchanged (1028.825659ms)
+✔ legal Cube alias/free and Unknown Orb native award remain free and generate identical pair (575.28782ms)
+✔ full purchased hand cannot generate either card; shared stock remains conserved (442.089313ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4722.172672

@@ -1,0 +1,27 @@
+{
+  "parent": "46107a2487bcb59f1761a547a3a7084b89484b6c",
+  "block": [
+    104580001,
+    104582000
+  ],
+  "manifestSha256": "f17679e985b13f91850547187adce7e45c063f34bbcceaae25dbb6fcf03fc40b",
+  "files": {
+    "lib/game/content.ts": "caeb0e5b1d637c73c323631105e68ce945285c13e324f880c173b0acc7e16beb",
+    "lib/game/engine.ts": "ca26feae61eb30352a9d92d9641848d33717ebaf67f0189763dec9157631fb31",
+    "lib/game/lobby-systems.ts": "fd6952af4d253cab7791f2ceab520b4bb2857239ec518e2669fcba7d559f21ba",
+    "lib/game/s15-rotation-v252.ts": "2a5062474d3c05e6a03295bf8523f7b0a5b75814f703202b1b232b39e4fd4370",
+    "lib/game/s15-rotation-v253.ts": "2739ec2f44ff0749f930db47a1b41a8754fdfa2690197d5c3763c4a7664f472f",
+    "scripts/rewinder-price-fixtures.ts": "e4725b90ac0a7430ea81ed8999f6dc9b328b44a9a1aab1a3fd0ded0ac76d9fd3",
+    "tests/rewinder-price-v253.test.ts": "edbd730a5683cce9f5a4efaf01ade7e884de9a6c8c847033521f1b12766552f4",
+    "scripts/smoke-s15-v253-rewinder-price.ts": "913ceecbde3ee7c99c0b045041cca2ec5f15c6ee95320861cf48a7b7eb535d7f",
+    "scripts/verify-v253-rewinder-price-browser.mjs": "971a1bcf6c542c4059c003a9e5962026e08dd3115cfc090f6a5be8cdefe78610"
+  },
+  "controlLogSha256": "1ca218be7fbedb29f69b443215d43fb6ee8a1b076658fda130730c2b067fe715",
+  "fixedSourceEn": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+  "fixedSourceZh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+  "officialPatch": [
+    "https://hearthstone.blizzard.com/en-us/news/24293284",
+    "https://hearthstone.blizzard.com/en-us/news/24303864"
+  ],
+  "scope": "Only Rewinder Portrait fee 1 to 4 in v253; old v252 and existing local rewind/Attack mechanics preserved; unchanged AI v6. Exact 20+4 natural phase save and observer parity, independent historical exact parent, actual receipt provenance and observed rewinder physical snapshots, no replay or strength claim."
+}

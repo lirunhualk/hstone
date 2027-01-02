@@ -1,0 +1,66 @@
+{
+  "en": [
+    {
+      "id": "BG26_174",
+      "dbfId": 100949,
+      "name": "Soul Rewinder",
+      "cost": 0,
+      "text": "After your hero takes damage, rewind it and give this +2 Health.",
+      "techLevel": 2,
+      "battlegroundsTrinketType": null,
+      "cardClass": "WARLOCK"
+    },
+    {
+      "id": "BG30_MagicItem_868",
+      "dbfId": 110975,
+      "name": "Rewinder Portrait",
+      "cost": 4,
+      "text": "[x]Get a Soul Rewinder\nand a Wrath Weaver.\nYour Soul Rewinders\nalso gain Attack.",
+      "techLevel": null,
+      "battlegroundsTrinketType": null,
+      "cardClass": "NEUTRAL"
+    },
+    {
+      "id": "BGS_004",
+      "dbfId": 59670,
+      "name": "Wrath Weaver",
+      "cost": 0,
+      "text": "After you play a Demon, deal 1 damage to your hero and gain +2/+2.",
+      "techLevel": 1,
+      "battlegroundsTrinketType": null,
+      "cardClass": "WARLOCK"
+    }
+  ],
+  "zh": [
+    {
+      "id": "BG26_174",
+      "dbfId": 100949,
+      "name": "灵魂回溯者",
+      "cost": 0,
+      "text": "在你的英雄\n受到伤害后，回溯该伤害并使本随从获得\n+2生命值。",
+      "techLevel": 2,
+      "battlegroundsTrinketType": null,
+      "cardClass": "WARLOCK"
+    },
+    {
+      "id": "BG30_MagicItem_868",
+      "dbfId": 110975,
+      "name": "回溯者肖像",
+      "cost": 4,
+      "text": "获取一张灵魂回溯者和一张愤怒编织者。你的灵魂回溯者还会获得攻击力。",
+      "techLevel": null,
+      "battlegroundsTrinketType": null,
+      "cardClass": "NEUTRAL"
+    },
+    {
+      "id": "BGS_004",
+      "dbfId": 59670,
+      "name": "愤怒编织者",
+      "cost": 0,
+      "text": "在你使用一张恶魔牌后，对你的英雄造成1点伤害并获得+2/+2。",
+      "techLevel": 1,
+      "battlegroundsTrinketType": null,
+      "cardClass": "WARLOCK"
+    }
+  ]
+}

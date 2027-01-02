@@ -1,3 +1,4 @@
+import {hasV253Rules,S15_REWINDER_PORTRAIT_ID} from "./s15-rotation-v253.ts";
 import {hasV252Rules,isPastryMonsterPrice,pastryMonsterPrice} from "./s15-rotation-v252.ts";
 import {hasV251Rules,isEyePrice,eyePrice} from "./s15-rotation-v251.ts";
 import {hasV250Rules,S15_KIBBLE_ID,S15_KIBBLE_TEXT} from "./s15-rotation-v250.ts";
@@ -749,6 +750,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV253Rules(rosterVersion)&&definition.cardId===S15_REWINDER_PORTRAIT_ID)return {...definition,cost:4};
   if(hasV252Rules(rosterVersion)&&isPastryMonsterPrice(definition.cardId))return {...definition,cost:pastryMonsterPrice(definition.cardId)};
   if(hasV251Rules(rosterVersion)&&isEyePrice(definition.cardId))return {...definition,cost:eyePrice()};
   if(hasV250Rules(rosterVersion)&&definition.cardId===S15_KIBBLE_ID)return {...definition,cost:4,description:S15_KIBBLE_TEXT};
