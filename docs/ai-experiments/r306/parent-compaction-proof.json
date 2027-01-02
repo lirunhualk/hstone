@@ -1,0 +1,38 @@
+{
+  "parentMain": "f172d37d74eb3433d449c57999519323203aabe0",
+  "sourceValidationHead": "16ceb90154fd4621cde00d346d8e828a437b0036",
+  "sourceWorkflow": ".github/workflows/round-validation.yml",
+  "sourceOfficialRun": 53301394131,
+  "sourceSha256": "b9f75925e4a01eb16edad5e3628ff9a34c25c0ad21021cbbdf778813dc824770",
+  "compactSha256": "fa5dad421348d02a8b166f4b4cbf07d56292f0711894cb4e19fdfc66af8249e8",
+  "expandedSha256": "b9f75925e4a01eb16edad5e3628ff9a34c25c0ad21021cbbdf778813dc824770",
+  "sourceBytes": 461365,
+  "compactBytes": 206893,
+  "savedBytes": 254472,
+  "jobs": 43,
+  "steps": 546,
+  "uniqueTextualSteps": 170,
+  "distinctSemanticStepMappings": 169,
+  "anchors": 9,
+  "aliases": 294,
+  "mergeKeys": 0,
+  "runSteps": 458,
+  "realBrowserCommands": 44,
+  "orderedResolvedYamlAstSha256": "a21469e969268034fe251ad9183c983e20212c695c9d615e01ef3a07138711e9",
+  "orderedMappingSequenceTagAndScalarEqual": true,
+  "byteExactExpand": true,
+  "actualOriginalWorkflowMutationsRejected": [
+    "guard command changed",
+    "undefined alias substituted",
+    "timeout changed"
+  ],
+  "selfTestMutationsRejected": 5,
+  "alreadyCompactRejected": true,
+  "officialSources": [
+    "https://docs.github.com/en/actions/reference/limits",
+    "https://docs.github.com/en/actions/reference/workflows-and-actions/reusing-workflow-configurations"
+  ],
+  "seedConsumed": false,
+  "runtimeChanged": false,
+  "formalAiPromotion": false
+}
