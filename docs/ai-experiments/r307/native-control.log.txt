@@ -1,0 +1,13 @@
+✔ v255 exact one price; all other definitions, availability, ordinary minion/spell pool intact (23.93119ms)
+✔ actual native four-option paid acquisition and insufficient refusal, 8/8 zero-stock divine shield (495.091627ms)
+✔ actual generated wildcard triples with two paid Elementals; sale returns exactly two real stocks and no Surprise (418.200342ms)
+✔ actual Souvenir alias does not replay one-shot generation (351.484901ms)
+✔ ten genuinely bought distinct cards prevent reward without changing shared stock (766.652858ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3239.319443

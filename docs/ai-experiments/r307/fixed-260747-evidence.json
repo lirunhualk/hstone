@@ -1,0 +1,132 @@
+{
+  "en": {
+    "BG26_175": {
+      "artist": "Vlad Botos",
+      "attack": 8,
+      "battlegroundsPremiumDbfId": 101281,
+      "cardClass": "MAGE",
+      "cost": 0,
+      "dbfId": 101280,
+      "health": 8,
+      "id": "BG26_175",
+      "mechanics": [
+        "DIVINE_SHIELD"
+      ],
+      "name": "Elemental of Surprise",
+      "race": "ELEMENTAL",
+      "races": [
+        "ELEMENTAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 6,
+      "text": "<b>Divine Shield</b>\nThis minion can triple with any Elemental.",
+      "type": "MINION"
+    },
+    "BG26_175_G": {
+      "artist": "Vlad Botos",
+      "attack": 16,
+      "battlegroundsNormalDbfId": 101280,
+      "cardClass": "MAGE",
+      "cost": 0,
+      "dbfId": 101281,
+      "health": 16,
+      "id": "BG26_175_G",
+      "mechanics": [
+        "DIVINE_SHIELD"
+      ],
+      "name": "Elemental of Surprise",
+      "race": "ELEMENTAL",
+      "races": [
+        "ELEMENTAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 6,
+      "text": "<b>Divine Shield</b>\nThis minion can triple with any Elemental.",
+      "type": "MINION"
+    },
+    "BG30_MagicItem_555": {
+      "artist": "Vlad Botos",
+      "battlegroundsAssociatedRaces": [
+        "ELEMENTAL"
+      ],
+      "battlegroundsRelatedCard": 101280,
+      "cardClass": "NEUTRAL",
+      "cost": 6,
+      "dbfId": 117905,
+      "id": "BG30_MagicItem_555",
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "name": "Surprise Portrait",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "GREATER_TRINKET",
+      "text": "[x]Get an Elemental of\nSurprise. <i>(More appear\nwhen you least expect\nthem...)</i>",
+      "type": "BATTLEGROUND_TRINKET"
+    }
+  },
+  "zh": {
+    "BG26_175": {
+      "artist": "Vlad Botos",
+      "attack": 8,
+      "battlegroundsPremiumDbfId": 101281,
+      "cardClass": "MAGE",
+      "cost": 0,
+      "dbfId": 101280,
+      "health": 8,
+      "id": "BG26_175",
+      "mechanics": [
+        "DIVINE_SHIELD"
+      ],
+      "name": "惊喜元素",
+      "race": "ELEMENTAL",
+      "races": [
+        "ELEMENTAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 6,
+      "text": "<b>圣盾</b>。可以与任意元素三连。",
+      "type": "MINION"
+    },
+    "BG26_175_G": {
+      "artist": "Vlad Botos",
+      "attack": 16,
+      "battlegroundsNormalDbfId": 101280,
+      "cardClass": "MAGE",
+      "cost": 0,
+      "dbfId": 101281,
+      "health": 16,
+      "id": "BG26_175_G",
+      "mechanics": [
+        "DIVINE_SHIELD"
+      ],
+      "name": "惊喜元素",
+      "race": "ELEMENTAL",
+      "races": [
+        "ELEMENTAL"
+      ],
+      "set": "BATTLEGROUNDS",
+      "techLevel": 6,
+      "text": "<b>圣盾</b>。可以与任意元素三连。",
+      "type": "MINION"
+    },
+    "BG30_MagicItem_555": {
+      "artist": "Vlad Botos",
+      "battlegroundsAssociatedRaces": [
+        "ELEMENTAL"
+      ],
+      "battlegroundsRelatedCard": 101280,
+      "cardClass": "NEUTRAL",
+      "cost": 6,
+      "dbfId": 117905,
+      "id": "BG30_MagicItem_555",
+      "mechanics": [
+        "TRIGGER_VISUAL"
+      ],
+      "name": "惊喜肖像",
+      "set": "BATTLEGROUNDS",
+      "spellSchool": "GREATER_TRINKET",
+      "text": "获取一张惊喜元素。<i>（在你意想不到的时候会出现更多……）</i>",
+      "type": "BATTLEGROUND_TRINKET"
+    }
+  }
+}

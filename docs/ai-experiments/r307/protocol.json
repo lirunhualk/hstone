@@ -1,0 +1,29 @@
+{
+  "parent": "831451e916ccd443de6748a561138ea64f79f7e8",
+  "block": [
+    104600001,
+    104602000
+  ],
+  "manifestSha256": "ebe08774670fdd41f16bb7583f6e8518b850f0b538fd27eb4988f0e984b10f7c",
+  "files": {
+    "lib/game/content.ts": "2412877ee18b6a016d4ac8a903d266da1696e960260d059ee5bd358dec28725f",
+    "lib/game/engine.ts": "7b5bf898a2b6c6329ddd04d1e756e8d7a72ee1cb57d515d562f850a90fae2c31",
+    "lib/game/lobby-systems.ts": "04de5e70b7f886b759790d526f87d809b1a5c88fc93ad6bfd0cb4cdc373d9156",
+    "lib/game/s15-rotation-v254.ts": "96d9afe36a61cff155ce7fe150b5d7c489f3eeb10d53fdf33e893d24864f3d0f",
+    "lib/game/s15-rotation-v255.ts": "03b3a68c8f2b33f5a63666e07d8a858a533303fb51b181ff4d551c3e934d8da6",
+    "scripts/surprise-price-fixtures.ts": "f3b9cdae453ecb5e504b22a814190b19b0f1e9f8cc63023081dbcbbdff33a209",
+    "tests/surprise-price-v255.test.ts": "ea620ac4644d86637d52c9841f36b60e807bc5969bdb6b35a41ff4be7c02c287",
+    "scripts/smoke-s15-v255-surprise-price.ts": "9fa169ccdc4395f9846d8d034ce10b787f9289fee98126acd038f744aa35d0e0",
+    "scripts/verify-v255-surprise-price-browser.mjs": "700179b47527eb2e17c0972f12c9c7b3a546a259650d108ffa82e13d2fe100ef"
+  },
+  "controlLogSha256": "193b60c9075f71a55c0c87830cafa3e192328f6a401b806b61f37f629033842b",
+  "fixedSourceEn": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+  "fixedSourceZh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+  "officialPatch": [
+    "https://hearthstone.blizzard.com/en-us/news/24307311",
+    "https://hearthstone.blizzard.com/en-us/news/24149104",
+    "https://hearthstone.blizzard.com/en-us/news/24316976",
+    "https://hearthstone.blizzard.com/en-us/news/24323167"
+  ],
+  "scope": "Only Surprise Portrait fee 5 to 6 in v255. Existing one-time native generated zero-stock wildcard and old v254 preserved; undocumented random extra acquisition is explicitly not implemented. Original mixed-pool eligibility unchanged. No AI change. Exact 20+4 single natural full phase save and observer parity, historical exact parent, real receipts and physical zero-stock snapshots."
+}

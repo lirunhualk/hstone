@@ -1,0 +1,149 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 770,
+    "saveChecks": 770,
+    "parityChecks": 770,
+    "nativeOffers": 318,
+    "lesserOffers": 160,
+    "trackedOffers": 12,
+    "trackedAffordable": 12,
+    "trackedChosen": 4,
+    "trackedOwners": 4,
+    "trackedOwnerPhases": 80,
+    "trackedPending": 0,
+    "nativeReceipts": 16,
+    "surprisePhysicalSnapshots": 11,
+    "nativeAcquireReceipts": [
+      {
+        "kind": "acquire",
+        "seat": "player-5",
+        "profile": "powerLevel",
+        "round": 9,
+        "id": "greater-trinket-bg30-magicitem-555",
+        "cardId": "BG30_MagicItem_555",
+        "source": "paid",
+        "cost": 6,
+        "goldBefore": 10,
+        "goldAfter": 4,
+        "goldSpentDelta": 6
+      },
+      {
+        "kind": "acquire",
+        "seat": "player-1",
+        "profile": "balanced",
+        "round": 9,
+        "id": "greater-trinket-bg30-magicitem-555",
+        "cardId": "BG30_MagicItem_555",
+        "source": "paid",
+        "cost": 6,
+        "goldBefore": 10,
+        "goldAfter": 4,
+        "goldSpentDelta": 6
+      },
+      {
+        "kind": "acquire",
+        "seat": "player-1",
+        "profile": "balanced",
+        "round": 9,
+        "id": "greater-trinket-bg30-magicitem-555",
+        "cardId": "BG30_MagicItem_555",
+        "source": "paid",
+        "cost": 6,
+        "goldBefore": 12,
+        "goldAfter": 6,
+        "goldSpentDelta": 6
+      },
+      {
+        "kind": "acquire",
+        "seat": "player-2",
+        "profile": "magnetic",
+        "round": 9,
+        "id": "greater-trinket-bg30-magicitem-555",
+        "cardId": "BG30_MagicItem_555",
+        "source": "paid",
+        "cost": 6,
+        "goldBefore": 10,
+        "goldAfter": 4,
+        "goldSpentDelta": 6
+      }
+    ],
+    "perCard": [
+      {
+        "cardId": "BG30_MagicItem_555",
+        "offers": 12,
+        "affordable": 12,
+        "chosen": 4,
+        "ownerPhases": 80
+      }
+    ],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 150,
+    "saveChecks": 150,
+    "parityChecks": 150,
+    "nativeOffers": 64,
+    "lesserOffers": 32,
+    "trackedOffers": 2,
+    "trackedAffordable": 2,
+    "trackedChosen": 1,
+    "trackedOwners": 1,
+    "trackedOwnerPhases": 17,
+    "trackedPending": 0,
+    "nativeReceipts": 3,
+    "surprisePhysicalSnapshots": 0,
+    "nativeAcquireReceipts": [
+      {
+        "kind": "acquire",
+        "seat": "player-2",
+        "profile": "magnetic",
+        "round": 9,
+        "id": "greater-trinket-bg30-magicitem-555",
+        "cardId": "BG30_MagicItem_555",
+        "source": "paid",
+        "cost": 5,
+        "goldBefore": 13,
+        "goldAfter": 8,
+        "goldSpentDelta": 5
+      }
+    ],
+    "perCard": [
+      {
+        "cardId": "BG30_MagicItem_555",
+        "offers": 2,
+        "affordable": 2,
+        "chosen": 1,
+        "ownerPhases": 17
+      }
+    ],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "rawSha256": "ba8bf37ad09bb5db78b1ed2062f2b5a7fc4e99da1b436efa30c782b68aff8b37",
+  "formalAiPromotion": false
+}
