@@ -1,0 +1,24 @@
+{
+  "parent": "ac1eca6255f5c0b14942c10c56b1e9e7071d6083",
+  "block": [
+    104560001,
+    104562000
+  ],
+  "manifestSha256": "048bc3deb32163729768cc4e23ee4b19ea8eef5ceca71a38bb8a7110b22fb7dd",
+  "files": {
+    "lib/game/content.ts": "3f5b12ca13a1c5a9cb372d98047dd98d527496c78ed0d0351a696b87bf71ee0d",
+    "lib/game/engine.ts": "0a97a681110a33deb8696ac5186048c187ac4aa5cf655013bb7c26bd7b5262cc",
+    "lib/game/lobby-systems.ts": "e626775c101f15c35d449d5bee21f36ed1f80584ee2201c32471efbd0b9e3767",
+    "lib/game/s15-rotation-v250.ts": "866925df3e05abd1d0b9a803e9bb340b563164677c20e2ded11d0a126c6975bc",
+    "lib/game/s15-rotation-v251.ts": "c25aa51df1beeeaa30988d26954a6cc180f058451c23c147147557df544543c5",
+    "scripts/eye-price-fixtures.ts": "5bf7b34b212cba438cab3e962d5165ab586dc968c3dbb299f2c780b5feb9e1b2",
+    "tests/eye-price-v251.test.ts": "16d230a6ac76048e6fd2e8faec3f638f8f74cab3ea25ab750314b7f8018581ca",
+    "scripts/smoke-s15-v251-eye-price.ts": "7f4c36eb42a59327341c683cdd5edeb9b3980ac0accc6d769483ba3e159c7d07",
+    "scripts/verify-v251-eye-price-browser.mjs": "95b3989d83cc25c166198dc837936ecb07d7a3aca9bb5a3cfbd478eb0660a2b2"
+  },
+  "controlLogSha256": "fca353e49452f8a9b248c437adc0eab0dbea83a40df062fb9d204adfeee2cf3e",
+  "fixedSourceEn": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+  "fixedSourceZh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24307311",
+  "scope": "Eye of Sargeras only; Heart remains old price and behavior, original false-positive and actual diagnostic archived before sampling. Current5→6 fee, old preserved, local health purchases unchanged. Formal AI v6 unchanged. 20+4 unconditional fixed lobbies, no replay/substitution/AI claim. Consumption entire block."
+}

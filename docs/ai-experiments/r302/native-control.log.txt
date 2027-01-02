@@ -1,0 +1,14 @@
+✔ v251 single canonical price, every other trinket including Heart and physical inventory unchanged (19.679161ms)
+✔ actual native normal offer and paid price, insufficient gold rejects without loss, exact save (365.734052ms)
+✔ native fourth spell health price, low health refusal, whole reload and next normal purchase (262.768042ms)
+✔ native fourth minion health price, full hand denies, next legal minion pays only health (450.2091ms)
+✔ actual Souvenir transforms to independent Eye duplicate; one fourth purchase pays health once (396.513931ms)
+✔ actual across-turn Eye purchase progress persists through combat and full save (507.311407ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2710.330715

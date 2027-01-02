@@ -1,4 +1,4 @@
-import {S15_V250_ROSTER_VERSION} from "../lib/game/s15-rotation-v250.ts";
+import {S15_V251_ROSTER_VERSION} from "../lib/game/s15-rotation-v251.ts";
 import {advanceHeadlessGameWithV193SpellRetirementDiagnostics,type AiV193SpellRetirementReceipt} from "../lib/game/engine.ts";
 import {S15_V193_ROSTER_VERSION,S15_V193_RETIRED_TAVERN_SPELL_IDS,isV193RetiredTavernSpell} from "../lib/game/s15-rotation-v193.ts";
 import {S15_V192_ROSTER_VERSION,S15_V192_RETIRED_MINION_IDS,isV192RetiredMinion} from "../lib/game/s15-rotation-v192.ts";
@@ -680,7 +680,7 @@ function buyCopies(state: GameState, id: string, copies = 1): GameState {
 }
 
 test("v54 replaces seven stat/tier prints while the exact v53 and v52 rosters stay eligible for restoration", () => {
-  assert.equal(LIVE_ROSTER_VERSION, S15_V250_ROSTER_VERSION);
+  assert.equal(LIVE_ROSTER_VERSION, S15_V251_ROSTER_VERSION);
   const replaced = V54_BATCH.map(([id]) => id);
   const activated = replaced.map((id) => `s15-${id}`);
   for (const season of [undefined, FROSTLAMP_V1_SEASON_ID, FROSTLAMP_SEASON_ID]) {

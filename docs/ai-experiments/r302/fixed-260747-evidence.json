@@ -1,0 +1,80 @@
+{
+  "en": {
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "battlegroundsAssociatedRaces": [
+          "DEMON"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 6,
+        "dbfId": 117795,
+        "id": "BG30_MagicItem_701",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "The Eye of Sargeras",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "[x]Every fourth card you\nbuy costs Health instead\nof Gold. <i>(3 left!)</i>",
+        "type": "BATTLEGROUND_TRINKET"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 2,
+        "dbfId": 117906,
+        "id": "BG30_MagicItem_713",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Bleeding Heart",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "LESSER_TRINKET",
+        "text": "After 8 friendly minions die, get a random Undead. <i>(8 left!)</i>",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  },
+  "zh": {
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "battlegroundsAssociatedRaces": [
+          "DEMON"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 6,
+        "dbfId": 117795,
+        "id": "BG30_MagicItem_701",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "萨格拉斯之眼",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "你每购买四张牌，第四张牌会消耗生命值，而非铸币。<i>（还剩3张！）</i>",
+        "type": "BATTLEGROUND_TRINKET"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 2,
+        "dbfId": 117906,
+        "id": "BG30_MagicItem_713",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "泣血之心",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "LESSER_TRINKET",
+        "text": "在8个友方随从\n死亡后，随机获取一张亡灵牌。<i>（还剩8个！）</i>",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  }
+}

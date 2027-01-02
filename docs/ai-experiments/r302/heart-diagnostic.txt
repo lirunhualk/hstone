@@ -1,0 +1,7 @@
+Read-only genuine v250 parent semantics, reconstructed exact candidate old-version fixture seed9, actual Lesser slot2, actual cost1.
+round6 before 4 board, counter0, hand []; after 4 own Death events, counter0, no Heart actor trigger/cardGain, hand[].
+round7 before 4 board, counter0, hand [frostlamp-kindling]; after 4 own Death events, counter0, no Heart actor trigger/cardGain, hand[frostlamp-kindling].
+round8 before 4 board, counter0, hand[frostlamp-kindling]; after 4 own Death events, counter0, no Heart actor trigger/cardGain, hand[].
+Same fee-only v251 first two combats counter0, no Heart reward. Scope withdrawn BEFORE freeze or natural execution.
+Historical existing test isolated temporary instrumentation exact v250 parent (original file restored/unmodified): actual content battlegrounds-36.0.3-247416-v52 round2; counter0; sole hand minion ['minion','dragonspawn-lieutenant','金色·龙人军官']; no Heart actor events. Test passes from unrelated triple, not Heart reward.
+Official 30.6 Avenge, 32.2.2/35.6.2 non-Avenge tracked deaths, fixed260747 EN/ZH wording and Wiki BACON_TRIGGER_XY and threshold8, community generic distinction but no verified direct Heart cross-battle observation. No Heart gameplay/fee change; historic test untouched.
