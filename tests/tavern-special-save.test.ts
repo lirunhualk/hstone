@@ -200,7 +200,7 @@ test("actual client validator restores both legally generated-only cast historie
     s=engine.gameReducer(s,{type:"BUY_MINION",shopIndex:0});const m=s.players[0].hand.find(c=>c.kind==="minion"&&c.definitionId===id);assert.ok(m);
     return engine.gameReducer(s,{type:"PLAY_HAND_CARD",cardInstanceId:m.instanceId});
   }
-  let sickle=buyPlay(buyPlay(fixture(content.LIVE_ROSTER_VERSION),"BG25_013"),"BG28_300");
+  let sickle=buyPlay(buyPlay(fixture(content.S15_V245_ROSTER_VERSION),"BG25_013"),"BG28_300");
   const p=sickle.players[0],t=engine.getTrinketDefinition("greater-trinket-bg30-magicitem-406",sickle.contentVersion);p.gold=t.cost;sickle.pendingInteraction={kind:"trinketChoice",interactionId:"client-generated-test",playerId:p.id,sourceInstanceId:"client-generated-test",trinketTier:t.tier,optionIds:[t.id]};
   sickle=engine.gameReducer(sickle,{type:"RESOLVE_INTERACTION",interactionId:"client-generated-test",optionInstanceId:t.id});
   const spell=sickle.players[0].hand.find(c=>c.kind==="tavernSpell"&&c.definitionId===S15_BUTCHERING_ID),target=sickle.players[0].board.find(c=>c.definitionId==="BG28_300");assert.ok(spell&&target);

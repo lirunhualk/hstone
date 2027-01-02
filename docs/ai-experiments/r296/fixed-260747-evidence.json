@@ -1,0 +1,80 @@
+{
+  "en": {
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 110412,
+        "id": "BG28_604",
+        "isBattlegroundsPoolSpell": false,
+        "name": "Butchering",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 5,
+        "text": "Destroy a friendly Undead. Your Undead have +8 Attack this game <i>(wherever they are).</i>",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ],
+        "battlegroundsRelatedCard": 110412,
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 111502,
+        "id": "BG30_MagicItem_406",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Butcher's Sickle",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "[x]Get a Butchering.\nAt the start of each turn,\nget another.",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  },
+  "zh": {
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 110412,
+        "id": "BG28_604",
+        "isBattlegroundsPoolSpell": false,
+        "name": "宰割",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "TAVERN",
+        "techLevel": 5,
+        "text": "消灭一个友方亡灵。在本局对战中，你的亡灵拥有+8攻击力<i>（无论它们在哪）。</i>",
+        "type": "BATTLEGROUND_SPELL"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "UNDEAD"
+        ],
+        "battlegroundsRelatedCard": 110412,
+        "cardClass": "NEUTRAL",
+        "cost": 1,
+        "dbfId": 111502,
+        "id": "BG30_MagicItem_406",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "屠夫钩镰",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "获取一张宰割。在每个回合开始时，再获取一张。",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  }
+}

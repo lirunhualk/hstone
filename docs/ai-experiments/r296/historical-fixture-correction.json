@@ -1,0 +1,18 @@
+{
+  "parent": "6f04d31a4be95cf86c814cf909e1d4530bcee653",
+  "patchSha256": "58d177257a293bcffd563300887c5e577d6843c8f57bee66a9544b356cf9c21f",
+  "files": {
+    "tests/generated-only-spell-save.test.ts": {
+      "parent": "7e22dca8550d6c8be4fa64a9ca07f22658b3b9c6d36aeae3b3597813b3c43848",
+      "current": "88b664b4aa5f2b2e9590f565f074bc3dd1118d1bc02e7afd92e4cf900a859438"
+    },
+    "tests/tavern-special-save.test.ts": {
+      "parent": "9773431b38083c82e6cc3c57f0dec741f3782b62b82f5685670dda5548034ace",
+      "current": "0fdcb5d98f78c10d5c9da1a7f1abde648675665f2a6059fb13804e8df4c5ba21"
+    },
+    "scripts/verify-r274-generated-only-spell-save-browser.mjs": {
+      "parent": "df238e459e46e176bd88a91c3a228591bb7fc77b3909a77912681f6685bb797a",
+      "current": "5cf77b3935cfc142a1c79f2f39ea05d5b0433e789666884a57416660cc227394"
+    }
+  }
+}

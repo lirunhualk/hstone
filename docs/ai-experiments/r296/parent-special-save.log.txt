@@ -1,0 +1,19 @@
+✔ Tavern Special's ten tribes survive client reload before hero selection (124.368231ms)
+✔ Tavern Special reload retains the selected hero and recruit state (96.273471ms)
+✔ v51 Tavern Special saves migrate and pass the client reload gate (91.572568ms)
+✔ ordinary and neutral five-tribe saves still pass client reload (48.3813ms)
+✔ Tavern Special validates the complete set without requiring tribe order (34.861631ms)
+✔ client reload rejects tribe counts that do not match the active event (74.77247ms)
+✔ client reload rejects duplicate tribes in both five- and ten-tribe saves (32.497113ms)
+✔ client reload rejects neutral, all, and unknown active tribe entries (101.797776ms)
+✔ client reload rejects incomplete or oversized tribe sets (140.134958ms)
+✔ actual client validator restores both legally generated-only cast histories, without authorizing ordinary stock (44.234342ms)
+✔ actual client validator still rejects unrelated system and unknown spell history references (20.175833ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2170.091155

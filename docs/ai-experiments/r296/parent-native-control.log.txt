@@ -1,0 +1,24 @@
+PARENT_EXACT_FIXED {
+  id: 'greater-trinket-bg30-magicitem-406',
+  cardId: 'BG30_MagicItem_406',
+  dbfId: 111502,
+  name: '屠夫钩镰',
+  tier: 'greater',
+  cost: 1,
+  description: '获取一张宰割。在每个回合开始时，再获取一张。',
+  associatedTribes: [ 'undead' ],
+  relatedCardIds: [ 'BG28_604' ],
+  sourceSlug: '111502-butchers-sickle',
+  inPool: true,
+  effect: 'officialTrinket',
+  attack: undefined,
+  health: undefined,
+  count: undefined
+}
+PARENT_ACTUAL_SOURCE {"mode":"greater","slot":19,"round":9,"gold":20,"options":["greater-trinket-bg30-magicitem-540","greater-trinket-bobs-tip-jar","greater-trinket-bg30-magicitem-406","greater-trinket-bg31-magicitem-903"],"owners":[],"hand":[]}
+PARENT_ACTUAL_RECEIPTS [{"kind":"gift","seat":"player-0","round":9,"id":"greater-trinket-bg30-magicitem-406","cardId":"BG30_MagicItem_406","origin":"acquire","handBefore":0,"handAfter":1,"result":"created","card":{"id":"card-89","definitionId":"s15-BG28_604","tier":5,"cost":3,"poolBefore":null,"poolAfter":null}},{"kind":"acquire","seat":"player-0","profile":"balanced","round":9,"id":"greater-trinket-bg30-magicitem-406","cardId":"BG30_MagicItem_406","source":"paid","cost":1,"goldBefore":20,"goldAfter":19,"goldSpentDelta":1}]
+PARENT_ACTUAL_SOURCE {"mode":"trip","slot":19,"round":8,"gold":20,"options":["greater-trinket-bg30-magicitem-540","greater-trinket-bobs-tip-jar","greater-trinket-bg30-magicitem-406","greater-trinket-bg31-magicitem-903"],"owners":["lesser-trinket-bg30-magicitem-891"],"hand":["frostlamp-kindling"]}
+PARENT_ACTUAL_RECEIPTS [{"kind":"gift","seat":"player-0","round":8,"id":"trip-voucher-replacement:greater-trinket-bg30-magicitem-406","cardId":"BG30_MagicItem_406","origin":"acquire","handBefore":1,"handAfter":2,"result":"created","card":{"id":"card-115","definitionId":"s15-BG28_604","tier":5,"cost":3,"poolBefore":null,"poolAfter":null}},{"kind":"acquire","seat":"player-0","profile":"balanced","round":8,"id":"trip-voucher-replacement:greater-trinket-bg30-magicitem-406","cardId":"BG30_MagicItem_406","source":"tripPaid","cost":1,"goldBefore":20,"goldAfter":19,"goldSpentDelta":1}]
+PARENT_ACTUAL_SOURCE {"mode":"clock","slot":19,"round":7,"gold":20,"options":["greater-trinket-bg30-magicitem-540","greater-trinket-bobs-tip-jar","greater-trinket-bg30-magicitem-406","greater-trinket-bg31-magicitem-903"],"owners":["lesser-trinket-bg32-magicitem-271"],"hand":["frostlamp-kindling"]}
+PARENT_ACTUAL_RECEIPTS [{"kind":"gift","seat":"player-0","round":7,"id":"greater-trinket-bg30-magicitem-406","cardId":"BG30_MagicItem_406","origin":"acquire","handBefore":1,"handAfter":2,"result":"created","card":{"id":"card-90","definitionId":"s15-BG28_604","tier":5,"cost":3,"poolBefore":null,"poolAfter":null}},{"kind":"acquire","seat":"player-0","profile":"balanced","round":7,"id":"greater-trinket-bg30-magicitem-406","cardId":"BG30_MagicItem_406","source":"paid","cost":1,"goldBefore":20,"goldAfter":19,"goldSpentDelta":1}]
+PARENT_ACTUAL_SOURCE {"mode":"unknownGreater","slot":18,"round":8,"gold":24,"owners":["greater-trinket-bg35-magicitem-816t","greater-trinket-bg30-magicitem-406"],"hand":["s15-BG28_604"]}

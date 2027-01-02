@@ -1,0 +1,13 @@
+✔ new v246 retires only canonical Greater Sickle; identical definitions, physical pools, Painter and historical rules (199.52909ms)
+✔ actual ordinary Greater, Trip and Clock: old eligible paid1 with generated gift; current excludes and legal alternative succeeds (983.117367ms)
+✔ actual Unknown Greater free native grant, new legal different grant; Orb and Cube only lesser (324.55148ms)
+✔ old actual owned Sickle casts generated Butchering, next-turn real gifts and full-hand denial with zero stock (804.905093ms)
+✔ new forged raw/Souvenir/Trip aliases and pending refused, no effect or payment; actual old aliases remain legal (590.636887ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3985.690621

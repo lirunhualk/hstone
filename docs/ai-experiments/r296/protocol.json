@@ -1,0 +1,30 @@
+{
+  "parent": "6f04d31a4be95cf86c814cf909e1d4530bcee653",
+  "block": [
+    104510001,
+    104512000
+  ],
+  "manifestSha256": "5fd7f67430a1d3b1db0ee75ab92cb0e67af49d017de766154c855c8926e77263",
+  "files": {
+    "lib/game/content.ts": "d2753e8224da4582aaa1f657eba498ceb546d8f87dc17705a9dba75baa2c48a6",
+    "lib/game/s15-rotation-v244.ts": "6a74f5b8a2e5b03f98e93578aaabc770ea5b621e4e51e20523601a006475eb07",
+    "lib/game/s15-rotation-v245.ts": "1ae44bc025dac64b06677d2b21ce6f282f6be492386a3bdc8bcb6742dd01e519",
+    "lib/game/s15-rotation-v246.ts": "a0a83014f9e7da4806d21c6eef00ff0d25ce95cb90308717d30391c54c768e9d",
+    "scripts/smoke-s15-v246-sickle-retirement.ts": "7c0265e4480bab037de73d79f195f25f6e38011d5e163047bed9374f1dea87b5",
+    "tests/butcher-sickle-retirement-v246.test.ts": "45bbe6a832a6defee776493f15e70c215cad36154cd94efea81a5e7f3189174b"
+  },
+  "controlLogSha256": "7f42ed47405e3c85ba90e3d24d36338c840bb0c6b6267025722574dd83e4e453",
+  "parentControlLogSha256": "aeb75a0320b92882833b230af7056428a387a39e06765329fef57e62babea0b4",
+  "fixedSourceEn": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+  "fixedSourceZh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "controlledSlots": {
+    "ordinary": 19,
+    "trip": 19,
+    "clock": 19,
+    "unknownGreater": 18,
+    "orbLesser": 33,
+    "cubeLesser": 10
+  },
+  "scope": "Only new v246 eligibility exclusion for canonical Greater BG30_MagicItem_406, historical game/registry/spell/cadence and all previous AI unchanged."
+}

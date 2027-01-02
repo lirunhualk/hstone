@@ -1,0 +1,42 @@
+✔ Tavern Special's ten tribes survive client reload before hero selection (97.019479ms)
+✔ Tavern Special reload retains the selected hero and recruit state (90.050602ms)
+✔ v51 Tavern Special saves migrate and pass the client reload gate (72.093089ms)
+✔ ordinary and neutral five-tribe saves still pass client reload (76.522907ms)
+✔ Tavern Special validates the complete set without requiring tribe order (66.516028ms)
+✔ client reload rejects tribe counts that do not match the active event (73.540904ms)
+✔ client reload rejects duplicate tribes in both five- and ten-tribe saves (32.960686ms)
+✔ client reload rejects neutral, all, and unknown active tribe entries (103.041386ms)
+✔ client reload rejects incomplete or oversized tribe sets (152.246468ms)
+✖ actual client validator restores both legally generated-only cast histories, without authorizing ordinary stock (20.910892ms)
+✔ actual client validator still rejects unrelated system and unknown spell history references (25.094208ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 10
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1954.397651
+
+✖ failing tests:
+
+test at tests/tavern-special-save.test.ts:189:1
+✖ actual client validator restores both legally generated-only cast histories, without authorizing ordinary stock (20.910892ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(spell&&target)
+  
+      at TestContext.<anonymous> (file:///tmp/hstone-r296/tests/tavern-special-save.test.ts:206:181)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
