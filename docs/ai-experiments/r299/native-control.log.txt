@@ -1,0 +1,14 @@
+✔ v248 retires only two exact canonical IDs; all definitions, original fees, sister and physical pools unchanged (279.856356ms)
+✔ ordinary Lesser and Orb old actual zero cost; current native alternative without retired ID; genuine cube/unknown filter (1237.591253ms)
+✔ ordinary Greater, Trip and Clock actual old cost1 and new native alternatives; Unknown Greater genuine free (1234.655249ms)
+✔ actual old Blessing cast affects only matching board, shop and held minions; next distinct generated spell; full hand keeps capacity (637.725544ms)
+✔ actual Greater old purchase produces exactly one Avenge4 and durable gem growth; alias stays valid (699.776958ms)
+✔ new forged aliases and pending choices rejected; old previously legitimate own and pending saves stay valid (556.162817ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6291.838525

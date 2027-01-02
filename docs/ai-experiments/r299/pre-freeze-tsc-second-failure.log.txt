@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 typecheck
+> tsc --noEmit
+
+tests/blessing-quill-retirement-v248.test.ts(42,283): error TS2339: Property 'tribes' does not exist on type 'HandCardInstance'.
+  Property 'tribes' does not exist on type 'BloodGemSpellInstance'.
+tests/blessing-quill-retirement-v248.test.ts(42,413): error TS2339: Property 'tribes' does not exist on type 'HandCardInstance'.
+  Property 'tribes' does not exist on type 'BloodGemSpellInstance'.
+tests/blessing-quill-retirement-v248.test.ts(42,458): error TS2339: Property 'attack' does not exist on type 'HandCardInstance'.
+  Property 'attack' does not exist on type 'BloodGemSpellInstance'.
+tests/blessing-quill-retirement-v248.test.ts(42,467): error TS2339: Property 'attack' does not exist on type 'HandCardInstance'.
+  Property 'attack' does not exist on type 'BloodGemSpellInstance'.
+tests/blessing-quill-retirement-v248.test.ts(42,496): error TS2339: Property 'health' does not exist on type 'HandCardInstance'.
+  Property 'health' does not exist on type 'BloodGemSpellInstance'.
+tests/blessing-quill-retirement-v248.test.ts(42,505): error TS2339: Property 'health' does not exist on type 'HandCardInstance'.
+  Property 'health' does not exist on type 'BloodGemSpellInstance'.

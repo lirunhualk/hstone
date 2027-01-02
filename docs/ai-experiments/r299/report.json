@@ -1,0 +1,81 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 708,
+    "saveChecks": 708,
+    "parityChecks": 708,
+    "nativeOffers": 318,
+    "byId": {
+      "BG32_MagicItem_894": {
+        "offered": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "owners": 0,
+        "ownerPhases": 0,
+        "pending": 0
+      },
+      "BG30_MagicItem_410t2": {
+        "offered": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "owners": 0,
+        "ownerPhases": 0,
+        "pending": 0
+      }
+    },
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer",
+      "ornate-clock-greater-trinket-offer"
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 150,
+    "saveChecks": 150,
+    "parityChecks": 150,
+    "nativeOffers": 63,
+    "byId": {
+      "BG32_MagicItem_894": {
+        "offered": 1,
+        "affordable": 1,
+        "chosen": 0,
+        "owners": 0,
+        "ownerPhases": 0,
+        "pending": 0
+      },
+      "BG30_MagicItem_410t2": {
+        "offered": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "owners": 0,
+        "ownerPhases": 0,
+        "pending": 0
+      }
+    },
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "rawSha256": "526114353003f44b52dd7e896d76c2c468b4128332eca15f2fa430310efaac4a",
+  "formalAiPromotion": false
+}

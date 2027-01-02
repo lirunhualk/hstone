@@ -1,0 +1,28 @@
+{
+  "parent": "0db89a9cf378a8aa00ddc122d40f6738905a123c",
+  "parentTree": "70b707ef7ea16598dbd56820d649bc8fdb951e95",
+  "block": [
+    104530001,
+    104532000
+  ],
+  "manifestSha256": "2452958f78850aa39ee5366ad3917fdf87e107e9d587e45d53a9544944889b5b",
+  "files": {
+    "lib/game/content.ts": "179f5cb1d8572cd3efa4a0e48499a516a54b406d323e5fe64a5138c98d295139",
+    "lib/game/s15-rotation-v246.ts": "2b4b0bf247f76a1567aa7950297721762989506624f24a6e3d52c14fcd857c01",
+    "lib/game/s15-rotation-v247.ts": "71d11aff59d8fc1aeec9abac0dc33129127410af94f5174a408cf6c5675a0e56",
+    "lib/game/s15-rotation-v248.ts": "de5637f8200a2d0d4a114869f50a2bd7331cd129954c913a9cd4fdeb14779709",
+    "lib/game/engine.ts": "9be1b0f807c3390844216c5867fb0fc58d84f8d1c765b9361e4d1cc26117f785",
+    "lib/game/lobby-systems.ts": "5833a4b3f81f42125702da31061b76f4c0e101460aab09a5b987fb39940f7c17",
+    "lib/game/save.ts": "fe688638ca8b8a8a31ccc9b9466d258f3300f1a6ac5a0e2f6b88ad1588f22d60",
+    "lib/game/ai.ts": "6a085d824225cce22c5ddb256f7765bf66c6fc8e6485e0aa4d036270fd216002",
+    "lib/game/ai-composition.ts": "a443cec15e30216c0789c41b0b69119679fd3461504d3a239a1fd3ed55bfc304",
+    "scripts/blessing-quill-retirement-fixtures.ts": "e13c1cf1611772ba13a48b3f439f3d320780299be1d9c0c06a875c5a371eddfa",
+    "scripts/smoke-s15-v248-blessing-quill-retirement.ts": "01027fdc42ac66c94b6bbcb2358b2c5bb4b97bafde8e1be2a8a390448e0e53d1",
+    "scripts/verify-v248-blessing-quill-retirement-browser.mjs": "072c705b40a13837f9d0e94080789121974232c2cf8b1c3e65214c71ad21d57f",
+    "tests/blessing-quill-retirement-v248.test.ts": "03269d3418e97210d3d642762c576331d5eb44b67d1b778a81c8c55b7fb486de"
+  },
+  "controlLogSha256": "c56857c7d97be84a9335affbb040d9883fad4bb62ff05d0cf3ce6806db9737ba",
+  "historicalLogSha256": "cb50beca833c66c63b20de9266154ed9013cbba8e5586c7ae8456002206519e8",
+  "policy": "Single frozen natural 20 current v248+4 historical v247, full phase observer parity and save each phase; genuine ordinary / Orb offers, actual ownership/pending at phase boundary, old exact frozen parent; no claim about hidden acquisition routes or AI strength. All protected seed range consumed once started; no extra sample or replay.",
+  "preFreezeTscSha256": "50f2034b79d02645ef4ac2176172407bdef9303f72bd7c576639981ed00a1829"
+}

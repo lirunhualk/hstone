@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {readFileSync} from "node:fs";
+import {gunzipSync} from "node:zlib";
+const base="docs/ai-experiments/r299/",sha=x=>createHash("sha256").update(x).digest("hex"),read=f=>readFileSync(f),json=f=>JSON.parse(read(f));
+const protocol=json(base+"protocol.json"),manifest=json(base+"manifest.json"),report=json(base+"report.json");
+assert.equal(protocol.parent,"0db89a9cf378a8aa00ddc122d40f6738905a123c");assert.deepEqual(protocol.block,[104530001,104532000]);assert.equal(sha(read(base+"manifest.json")),protocol.manifestSha256);
+for(const [f,h] of Object.entries(protocol.files))assert.equal(sha(read(f)),h,f);
+assert.equal(sha(read(base+"final-native-control.log.txt")),protocol.controlLogSha256);assert.match(read(base+"final-native-control.log.txt").toString(),/ℹ pass 6/);
+assert.equal(sha(read(base+"historical-effects-control.log.txt")),protocol.historicalLogSha256);assert.match(read(base+"historical-effects-control.log.txt").toString(),/ℹ pass 82/);
+assert.match(read(base+"pre-freeze-native-failure.log.txt").toString(),/alias requires a greater target/);
+assert.match(read(base+"pre-freeze-tsc-failure.log.txt").toString(),/error TS2339/);assert.match(read(base+"pre-freeze-tsc-second-failure.log.txt").toString(),/error TS2339/);
+assert.equal(sha(read(base+"pre-freeze-tsc-final.log.txt")),protocol.preFreezeTscSha256);assert.ok(!read(base+"pre-freeze-tsc-final.log.txt").toString().includes("error TS"));
+const raw=gunzipSync(read(base+"raw.jsonl.gz"));assert.equal(sha(raw),report.rawSha256);
+const rows=raw.toString().trimEnd().split("\n").map(l=>JSON.parse(l));assert.equal(rows.length,24);assert.deepEqual(rows.map(({seed,tribes,old})=>({seed,tribes,old})),manifest.schedule);assert.equal(new Set(rows.map(r=>r.seed)).size,24);assert.equal(rows.filter(r=>r.old).length,4);assert.ok(rows.every(r=>r.status==="gameOver"&&r.phases===r.saves&&r.phases===r.parity&&r.seed>=104530001&&r.seed<=104532000));
+console.log("R299_FROZEN_SOURCE_AND_RAW_OK",sha(raw),rows.length,rows.reduce((n,r)=>n+r.phases,0));

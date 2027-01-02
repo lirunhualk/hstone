@@ -1,0 +1,90 @@
+{
+  "en": {
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "battlegroundsAssociatedRaces": [
+          "QUILBOAR"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 115253,
+        "id": "BG30_MagicItem_410t2",
+        "mechanics": [
+          "AVENGE"
+        ],
+        "name": "Quilligraphy Set",
+        "referencedTags": [
+          "BACON_BLOOD_GEM_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "<b>Avenge (4):</b> Your <b>Blood Gems</b> give an extra +1/+1 this game.",
+        "type": "BATTLEGROUND_TRINKET"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "MURLOC"
+        ],
+        "battlegroundsRelatedCard": 104472,
+        "cardClass": "NEUTRAL",
+        "cost": 2,
+        "dbfId": 121141,
+        "id": "BG32_MagicItem_894",
+        "mechanics": [
+          "AURA",
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Blessing Portrait",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "LESSER_TRINKET",
+        "text": "[x]Get a Natural Blessing. At the\nstart of each turn, get another.\nYour Natural Blessings\nalso affect minions in hand.",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  },
+  "zh": {
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "battlegroundsAssociatedRaces": [
+          "QUILBOAR"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 115253,
+        "id": "BG30_MagicItem_410t2",
+        "mechanics": [
+          "AVENGE"
+        ],
+        "name": "鬃尖笔墨套装",
+        "referencedTags": [
+          "BACON_BLOOD_GEM_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "<b>复仇（4）：</b>在本局对战中，你的<b>鲜血宝石</b>使随从额外获得+1/+1。",
+        "type": "BATTLEGROUND_TRINKET"
+      },
+      {
+        "battlegroundsAssociatedRaces": [
+          "MURLOC"
+        ],
+        "battlegroundsRelatedCard": 104472,
+        "cardClass": "NEUTRAL",
+        "cost": 2,
+        "dbfId": 121141,
+        "id": "BG32_MagicItem_894",
+        "mechanics": [
+          "AURA",
+          "TRIGGER_VISUAL"
+        ],
+        "name": "祝福肖像",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "LESSER_TRINKET",
+        "text": "获取一张自然祝福。在每个回合开始时，再获取一张。你的自然祝福还会影响手牌中的随从牌。",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  }
+}

@@ -3770,6 +3770,7 @@ export const AI_BENCHMARK_SEED_LEDGER: readonly AiSeedLedgerEntry[] =
     Object.freeze({id:"frostlamp-v245-104500001-timewarp-painter-native",disposition:"consumed",startSeed:104500001,endSeed:104502000,retirementReason:"independent-v245-generated-painter-rule-native-observation"}),
     Object.freeze({id:"frostlamp-v246-104510001-greater-sickle-retirement-native",disposition:"consumed",startSeed:104510001,endSeed:104512000,retirementReason:"independent-v246-greater-sickle-retirement-native-observation"}),
     Object.freeze({id:"frostlamp-v247-104520001-core-portrait-prices-native",disposition:"consumed",startSeed:104520001,endSeed:104522000,retirementReason:"independent-v247-core-portrait-prices-native-observation"}),
+    Object.freeze({id:"frostlamp-v248-104530001-blessing-quill-retirement-native",disposition:"consumed",startSeed:104530001,endSeed:104532000,retirementReason:"independent-v248-two-trinket-retirement-native-observation"}),
   ]);
 
 export interface AiBenchmarkSeedAccessRequest {
