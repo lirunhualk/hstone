@@ -1,0 +1,38 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+scripts/smoke-s15-v252-pastry-monster-prices.ts(33,118): error TS2339: Property 'cardId' does not exist on type 'Readonly<{ id: string; cost: number; affordable: boolean; score: number; matchingMinions: number; effect: TrinketEffect; }>'.
+scripts/smoke-s15-v252-pastry-monster-prices.ts(41,1083): error TS2339: Property 'cardId' does not exist on type 'Readonly<{ id: string; cost: number; affordable: boolean; score: number; matchingMinions: number; effect: TrinketEffect; }>'.
+scripts/smoke-s15-v252-pastry-monster-prices.ts(41,1153): error TS2339: Property 'cardId' does not exist on type 'Readonly<{ id: string; cost: number; affordable: boolean; score: number; matchingMinions: number; effect: TrinketEffect; }>'.
+tests/pastry-monster-prices-v252.test.ts(27,199): error TS2339: Property 'attack' does not exist on type 'HandCardInstance'.
+  Property 'attack' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,212): error TS2339: Property 'health' does not exist on type 'HandCardInstance'.
+  Property 'health' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,225): error TS2339: Property 'poolCopies' does not exist on type 'HandCardInstance'.
+  Property 'poolCopies' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,242): error TS2339: Property 'golden' does not exist on type 'HandCardInstance'.
+  Property 'golden' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,616): error TS2339: Property 'attack' does not exist on type 'HandCardInstance'.
+  Property 'attack' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,625): error TS2339: Property 'health' does not exist on type 'HandCardInstance'.
+  Property 'health' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,634): error TS2339: Property 'poolCopies' does not exist on type 'HandCardInstance'.
+  Property 'poolCopies' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,762): error TS2339: Property 'attack' does not exist on type 'HandCardInstance'.
+  Property 'attack' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,776): error TS2339: Property 'health' does not exist on type 'HandCardInstance'.
+  Property 'health' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,790): error TS2339: Property 'poolCopies' does not exist on type 'HandCardInstance'.
+  Property 'poolCopies' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,809): error TS2339: Property 'golden' does not exist on type 'HandCardInstance'.
+  Property 'golden' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,931): error TS2339: Property 'attack' does not exist on type 'HandCardInstance'.
+  Property 'attack' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,946): error TS2339: Property 'health' does not exist on type 'HandCardInstance'.
+  Property 'health' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,961): error TS2339: Property 'poolCopies' does not exist on type 'HandCardInstance'.
+  Property 'poolCopies' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(27,980): error TS2339: Property 'golden' does not exist on type 'HandCardInstance'.
+  Property 'golden' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(30,325): error TS2339: Property 'golden' does not exist on type 'HandCardInstance'.
+  Property 'golden' does not exist on type 'BloodGemSpellInstance'.
+tests/pastry-monster-prices-v252.test.ts(30,361): error TS2339: Property 'poolCopies' does not exist on type 'HandCardInstance'.
+  Property 'poolCopies' does not exist on type 'BloodGemSpellInstance'.

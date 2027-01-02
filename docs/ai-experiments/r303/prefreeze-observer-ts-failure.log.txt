@@ -1,0 +1,4 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+scripts/smoke-s15-v252-pastry-monster-prices.ts(33,118): error TS2339: Property 'cardId' does not exist on type 'Readonly<{ id: string; cost: number; affordable: boolean; score: number; matchingMinions: number; effect: TrinketEffect; }>'.
+scripts/smoke-s15-v252-pastry-monster-prices.ts(41,1083): error TS2339: Property 'cardId' does not exist on type 'Readonly<{ id: string; cost: number; affordable: boolean; score: number; matchingMinions: number; effect: TrinketEffect; }>'.
+scripts/smoke-s15-v252-pastry-monster-prices.ts(41,1153): error TS2339: Property 'cardId' does not exist on type 'Readonly<{ id: string; cost: number; affordable: boolean; score: number; matchingMinions: number; effect: TrinketEffect; }>'.

@@ -1,0 +1,111 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 752,
+    "saveChecks": 752,
+    "parityChecks": 752,
+    "nativeOffers": 316,
+    "lesserOffers": 161,
+    "trackedOffers": 12,
+    "trackedAffordable": 12,
+    "trackedChosen": 1,
+    "trackedOwners": 1,
+    "trackedOwnerPhases": 25,
+    "trackedPending": 0,
+    "nativeReceipts": 13,
+    "monsterPhysicalSnapshots": 12,
+    "nativeAcquireReceipts": [
+      {
+        "kind": "acquire",
+        "seat": "player-1",
+        "profile": "balanced",
+        "round": 9,
+        "id": "greater-trinket-bg32-magicitem-172",
+        "cardId": "BG32_MagicItem_172",
+        "source": "paid",
+        "cost": 4,
+        "goldBefore": 10,
+        "goldAfter": 6,
+        "goldSpentDelta": 4
+      }
+    ],
+    "perCard": [
+      {
+        "cardId": "BG30_MagicItem_994",
+        "offers": 11,
+        "affordable": 11,
+        "chosen": 0,
+        "ownerPhases": 0
+      },
+      {
+        "cardId": "BG32_MagicItem_172",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 1,
+        "ownerPhases": 25
+      }
+    ],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer",
+      "mysterious-orb-lesser-trinket-offer"
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 138,
+    "saveChecks": 138,
+    "parityChecks": 138,
+    "nativeOffers": 63,
+    "lesserOffers": 32,
+    "trackedOffers": 1,
+    "trackedAffordable": 1,
+    "trackedChosen": 0,
+    "trackedOwners": 0,
+    "trackedOwnerPhases": 0,
+    "trackedPending": 0,
+    "nativeReceipts": 1,
+    "monsterPhysicalSnapshots": 0,
+    "nativeAcquireReceipts": [],
+    "perCard": [
+      {
+        "cardId": "BG30_MagicItem_994",
+        "offers": 1,
+        "affordable": 1,
+        "chosen": 0,
+        "ownerPhases": 0
+      },
+      {
+        "cardId": "BG32_MagicItem_172",
+        "offers": 0,
+        "affordable": 0,
+        "chosen": 0,
+        "ownerPhases": 0
+      }
+    ],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "rawSha256": "74a2bc2db050dbc69b977038fae2d8bedde185bbbd1f8eb5206046b582f14e12",
+  "formalAiPromotion": false
+}

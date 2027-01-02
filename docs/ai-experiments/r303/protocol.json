@@ -1,0 +1,24 @@
+{
+  "parent": "1982ae8d7054b5212f8e1bf51e3820317bb86843",
+  "block": [
+    104570001,
+    104572000
+  ],
+  "manifestSha256": "7c5cf135398842a6ac08324b5ed27fc880dba0c4986e02269856cb2fd10f826a",
+  "files": {
+    "lib/game/content.ts": "3c1d9d2728fce80c31ea5d446b5135ccab385b33b1d5462dc70ae35add2006a1",
+    "lib/game/engine.ts": "6ab3f8d631c513c21b1ec204eccdcc8cf6e8f79dcd45d7fd91adaffd2b666440",
+    "lib/game/lobby-systems.ts": "b42e468fff6169c51428136af5e7a47a884254bedc948bef5a678476458bbe5d",
+    "lib/game/s15-rotation-v251.ts": "04913b02b5debbfb03580e904bf09943554a066d176175f4d9b4cc6b74cf53ce",
+    "lib/game/s15-rotation-v252.ts": "01253bfe3bebd01e917f8a47a47ff6b00c338577f2deb7f67321d2be8ff85f81",
+    "scripts/pastry-monster-price-fixtures.ts": "19fda7aad7b35e3a5d8684489afa78be3ca612324ddbd86f9a0b112327a4683c",
+    "tests/pastry-monster-prices-v252.test.ts": "399810f8b9d190f3fbf8c26f78c7359f6148f4b96b411d7ce37babee4547a5c1",
+    "scripts/smoke-s15-v252-pastry-monster-prices.ts": "3b0aa9c4e22f4640aa4aadf166e953c4222676f4d5599e24714c3fd9d2f17439",
+    "scripts/verify-v252-pastry-monster-prices-browser.mjs": "1d736c0e44956dd2915fbe08a1d23e400aa22f4aaaeecb893c9a274670a0588f"
+  },
+  "controlLogSha256": "36bcaa4f3ebba44af7b3c612c2dd5c040a40ba6449b59466df0e90e23567ee85",
+  "fixedSourceEn": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+  "fixedSourceZh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24307311",
+  "scope": "Only two exact price changes Yogg Pastry5→3, Monster Portrait2→4. All original partial local mechanics and historical saves fixed. Formal AI v6 unchanged. Actual 20+4 independent unconditional initial lobbies; full phase save and parent/observer parity; actual offer/purchase/owner and generated zero-stock Monster physical snapshots; no replay or AI-strength claim. Pre-freeze controls actual7 passed and all errors archived."
+}

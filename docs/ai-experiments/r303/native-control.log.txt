@@ -1,0 +1,15 @@
+✔ v252 exact two fees only, all other printed definitions, eligibility and pools unchanged (28.18551ms)
+✔ both actual native standard paid offers and versioned gold, insufficient purchase unchanged (937.531716ms)
+✔ seven original Yogg outcomes on actual eligible offer, old/new exact payload and RNG parity (1604.791042ms)
+✔ real Pastry wheel acquisition outcome6 and next actual turn outcome7, persisted original state (567.201616ms)
+✔ Monster exact generated zero-stock normal and genuine next two turn triple, magnetic growth retains numbers (1061.413003ms)
+✔ actual Souvenir transforms to Monster copy; one immediate and two next-turn copies resolve genuine zero-stock triple (1136.03047ms)
+✔ Monster actual acquired ten-card hand blocks next grant without reviving shared inventory (1044.691946ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8075.537108
