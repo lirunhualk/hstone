@@ -1,3 +1,4 @@
+import {S15_TIMEWARP_PAINTER_ID} from "./s15-rotation-v245.ts";
 import type { MinionDefinition, TavernSpellEffect } from "./types.ts";
 import roster from "./generated/battlegrounds-36.0.3-247416.zhCN.json" with { type: "json" };
 import { RIME_OR_REASON_STAT_GRANTING_CARD_IDS, TAVERN_SPELL_DEFINITIONS } from "./tavern-spells.ts";
@@ -161,14 +162,14 @@ export function refreshTimewarpDescription(
   round?: number,
   printedDescription = minion.description,
 ): boolean {
-  const mechanic = TIMEWARP_RULE_OVERRIDES[minion.definitionId]?.timewarp;
+  const mechanic = minion.definitionId===S15_TIMEWARP_PAINTER_ID? "growingPainter":TIMEWARP_RULE_OVERRIDES[minion.definitionId]?.timewarp;
   const counter = (key: string): number => {
     const value = minion.effectCounters?.[key];
     return typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : 0;
   };
   const scale = minion.golden ? 2 : 1;
   const upgrades = 1 + counter("timewarpGrowth");
-  const growth = mechanic === "growingPainter" ? [3, 2]
+  const growth = mechanic === "growingPainter" ? minion.definitionId===S15_TIMEWARP_PAINTER_ID?[1,1]:[3, 2]
     : mechanic === "growingBeastSummon" ? [4, 3]
       : mechanic === "growingCombatBuff" ? [5, 5]
         : mechanic === "extraDemons" ? [7, 7] : undefined;

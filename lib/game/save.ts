@@ -1,3 +1,4 @@
+import {S15_TIMEWARP_PAINTER_ID,S15_TIMEWARP_PAINTER_OLD_ID,hasV245Rules} from "./s15-rotation-v245.ts";
 import {hasV242Rules,isV242RetiredMinion} from "./s15-rotation-v242.ts";
 import {hasV241Rules,isV241RetiredMinion} from "./s15-rotation-v241.ts";
 import {hasV219Rules,S15_GROUNDBREAKER_ID,S15_GROUNDBREAKER_OLD_ID} from "./s15-rotation-v219.ts";
@@ -2773,7 +2774,7 @@ export function migrateLegacyGameState(value: unknown): unknown {
 }
 
 const TIMEWARP_RUNTIME_IDS = new Set([
-  ...TIMEWARP_MINION_DEFINITIONS.map((definition) => definition.id),
+  ...TIMEWARP_MINION_DEFINITIONS.map((definition) => definition.id),S15_TIMEWARP_PAINTER_ID,
   "BG34_Giant_031", "BG34_Giant_314",
 ]);
 
@@ -2857,6 +2858,20 @@ function invalidGroundbreakerVersionedOwnership(value:unknown,newVersion:boolean
   if(newVersion&&row.definitionId===S15_GROUNDBREAKER_ID&&
      ((typeof row.poolCopies==="number"&&row.poolCopies>0&&!isRecord(ownership))||
       (typeof row.poolCopiesOnPurchase==="number"&&row.poolCopiesOnPurchase>0)))return true;
+  pending.push(...Object.values(row));
+ }
+ return false;
+}
+function invalidVersionedPainter(value:unknown,current:boolean):boolean{
+ const pending:unknown[]=[value],wrong=current?S15_TIMEWARP_PAINTER_OLD_ID:S15_TIMEWARP_PAINTER_ID;
+ while(pending.length){
+  const row=pending.pop();
+  if(Array.isArray(row)){pending.push(...row);continue;}
+  if(!isRecord(row))continue;
+  if(row.definitionId===wrong)return true;
+  const ownership=row.poolCopiesByDefinitionId;
+  if(isRecord(ownership)&&Object.entries(ownership).some(([id,copies])=>(id===wrong||(current&&id===S15_TIMEWARP_PAINTER_ID))&&copies!==0))return true;
+  if(current&&row.definitionId===S15_TIMEWARP_PAINTER_ID&&((typeof row.poolCopies==="number"&&row.poolCopies>0&&!isRecord(ownership))||(typeof row.poolCopiesOnPurchase==="number"&&row.poolCopiesOnPurchase>0)))return true;
   pending.push(...Object.values(row));
  }
  return false;
@@ -2955,6 +2970,9 @@ function hasValidSeasonState(value: Record<string, unknown>): boolean {
   if(hasV241Rules(value.contentVersion)&&hasRetiredMinionPoolOwnership(value,isV241RetiredMinion))return false;
   if(hasV242Rules(value.contentVersion)&&hasRetiredMinionPoolOwnership(value,isV242RetiredMinion))return false;
   if(invalidGroundbreakerVersionedOwnership(value,hasV219Rules(value.contentVersion)))return false;
+  const newPainter=hasV245Rules(value.contentVersion);
+  if(isRecord(pool)&&(Object.hasOwn(pool,newPainter?S15_TIMEWARP_PAINTER_OLD_ID:S15_TIMEWARP_PAINTER_ID)||(newPainter&&pool[S15_TIMEWARP_PAINTER_ID]!==0)))return false;
+  if(invalidVersionedPainter(value,newPainter))return false;
   if(Array.isArray(value.players)&&value.players.some(p=>isRecord(p)&&p.slabPurchaseBuffs!==undefined&&
     (!hasV167Rules(value.contentVersion)||!isRecord(p.slabPurchaseBuffs)||p.slabPurchaseBuffs.round!==value.round||
       !Array.isArray(p.slabPurchaseBuffs.multipliers)||p.slabPurchaseBuffs.multipliers.length===0||

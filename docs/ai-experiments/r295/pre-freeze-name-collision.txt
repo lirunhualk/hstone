@@ -1,0 +1,4 @@
+Initial pre-freeze experiment source (never run as natural):
+file:///tmp/hstone-r295/lib/game/content.ts:268
+SyntaxError: Identifier 'S15_PAINTER_ID' has already been declared
+Fixed new Timewarped identifier S15_TIMEWARP_PAINTER_ID, left existing separate v64 S15_PAINTER_ID untouched. Corrected native 5/5 and TSC exit0 before freeze.

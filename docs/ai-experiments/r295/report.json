@@ -1,0 +1,48 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 718,
+    "saveChecks": 718,
+    "parityChecks": 718,
+    "nativeOffers": 315,
+    "candlestickOffered": 10,
+    "candlestickChosen": 0,
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "painterObservations": 0,
+    "painterGames": 0,
+    "goldenObservations": 0,
+    "locations": []
+  },
+  "old": {
+    "games": 4,
+    "phases": 150,
+    "saveChecks": 150,
+    "parityChecks": 150,
+    "nativeOffers": 64,
+    "candlestickOffered": 5,
+    "candlestickChosen": 0,
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "painterObservations": 0,
+    "painterGames": 0,
+    "goldenObservations": 0,
+    "locations": []
+  },
+  "rawSha256": "d0c1c9c372ca838a445e994432c08af0a2c3802b67b6749867198053af26f9c5",
+  "formalAiPromotion": false
+}
