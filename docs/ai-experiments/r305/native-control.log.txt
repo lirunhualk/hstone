@@ -1,0 +1,14 @@
+✔ v254 exact one Greater fee, all other definitions/eligibility, minion and spell pool unchanged (45.725452ms)
+✔ actual native four-choice purchase fee, receipt, insufficient rejection and exact one zero-stock generated body (817.127577ms)
+✔ normal genuine attachment copies once; directly targeting itself does not recursively copy; pool returns once (450.21977ms)
+✔ actual initial Reno hero selection and legal zero-cost gold transformation doubles one native magnetic copy (610.41301ms)
+✔ genuine Souvenir transforms to Greater alias but does not replay one-shot current acquisition or conjure extra stock (696.814974ms)
+✔ ten genuine purchased hand slots block generation without increasing shared inventory (603.336181ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5032.180125

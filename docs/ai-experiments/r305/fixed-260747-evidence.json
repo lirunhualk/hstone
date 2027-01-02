@@ -1,0 +1,78 @@
+{
+  "en": [
+    {
+      "id": "BG26_149",
+      "dbfId": 98713,
+      "name": "Polarizing Beatboxer",
+      "cost": 0,
+      "attack": 5,
+      "health": 10,
+      "text": "Whenever you <b>Magnetize</b> to a different minion, it also <b>Magnetizes</b> to this.",
+      "techLevel": 7,
+      "battlegroundsTrinketType": null,
+      "cardClass": "PALADIN"
+    },
+    {
+      "id": "BG26_149_G",
+      "dbfId": 98718,
+      "name": "Polarizing Beatboxer",
+      "cost": 0,
+      "attack": 10,
+      "health": 20,
+      "text": "Whenever you <b>Magnetize</b> to a different minion, it also <b>Magnetizes</b> to this twice.",
+      "techLevel": 7,
+      "battlegroundsTrinketType": null,
+      "cardClass": "PALADIN"
+    },
+    {
+      "id": "BG35_MagicItem_741",
+      "dbfId": 131139,
+      "name": "Beatboxer Portrait",
+      "cost": 7,
+      "attack": null,
+      "health": null,
+      "text": "Get a Polarizing Beatboxer.",
+      "techLevel": null,
+      "battlegroundsTrinketType": null,
+      "cardClass": "NEUTRAL"
+    }
+  ],
+  "zh": [
+    {
+      "id": "BG26_149",
+      "dbfId": 98713,
+      "name": "极性B-Box拳手",
+      "cost": 0,
+      "attack": 5,
+      "health": 10,
+      "text": "每当你对一个不同的随从<b>磁力吸附</b>时，还会对本随从<b>磁力吸附</b>。",
+      "techLevel": 7,
+      "battlegroundsTrinketType": null,
+      "cardClass": "PALADIN"
+    },
+    {
+      "id": "BG26_149_G",
+      "dbfId": 98718,
+      "name": "极性B-Box拳手",
+      "cost": 0,
+      "attack": 10,
+      "health": 20,
+      "text": "每当你对一个不同的随从<b>磁力吸附</b>时，还会对本随从<b>磁力吸附</b>\n两次。",
+      "techLevel": 7,
+      "battlegroundsTrinketType": null,
+      "cardClass": "PALADIN"
+    },
+    {
+      "id": "BG35_MagicItem_741",
+      "dbfId": 131139,
+      "name": "B-Box拳手肖像",
+      "cost": 7,
+      "attack": null,
+      "health": null,
+      "text": "获取一张极性B-Box拳手。",
+      "techLevel": null,
+      "battlegroundsTrinketType": null,
+      "cardClass": "NEUTRAL"
+    }
+  ]
+}

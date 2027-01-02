@@ -1,0 +1,82 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 712,
+    "saveChecks": 712,
+    "parityChecks": 712,
+    "nativeOffers": 317,
+    "lesserOffers": 160,
+    "trackedOffers": 4,
+    "trackedAffordable": 4,
+    "trackedChosen": 0,
+    "trackedOwners": 0,
+    "trackedOwnerPhases": 0,
+    "trackedPending": 0,
+    "nativeReceipts": 4,
+    "beatboxerPhysicalSnapshots": 0,
+    "nativeAcquireReceipts": [],
+    "perCard": [
+      {
+        "cardId": "BG35_MagicItem_741",
+        "offers": 4,
+        "affordable": 4,
+        "chosen": 0,
+        "ownerPhases": 0
+      }
+    ],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 150,
+    "saveChecks": 150,
+    "parityChecks": 150,
+    "nativeOffers": 64,
+    "lesserOffers": 32,
+    "trackedOffers": 2,
+    "trackedAffordable": 2,
+    "trackedChosen": 0,
+    "trackedOwners": 0,
+    "trackedOwnerPhases": 0,
+    "trackedPending": 0,
+    "nativeReceipts": 2,
+    "beatboxerPhysicalSnapshots": 0,
+    "nativeAcquireReceipts": [],
+    "perCard": [
+      {
+        "cardId": "BG35_MagicItem_741",
+        "offers": 2,
+        "affordable": 2,
+        "chosen": 0,
+        "ownerPhases": 0
+      }
+    ],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "rawSha256": "0f1f4116e103fa2b5ee7f340f565d48d5d419a6764fa324e7642ba700dfdb4c2",
+  "formalAiPromotion": false
+}

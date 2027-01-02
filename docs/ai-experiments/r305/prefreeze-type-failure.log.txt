@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 typecheck
+> tsc --noEmit
+
+scripts/smoke-s15-v254-beatboxer-price.ts(27,35): error TS2304: Cannot find name 'S15_REWINDER_PORTRAIT_ID'.
+scripts/smoke-s15-v254-beatboxer-price.ts(41,984): error TS2304: Cannot find name 'S15_REWINDER_PORTRAIT_ID'.

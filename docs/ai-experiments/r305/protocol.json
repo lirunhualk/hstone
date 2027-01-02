@@ -1,0 +1,27 @@
+{
+  "parent": "e5434b582cd8a11fd6160333d1817d5a5cd8d4ac",
+  "block": [
+    104590001,
+    104592000
+  ],
+  "manifestSha256": "129826900a5984e5176b4b039f9b60623d2713a81e31c0d0711167e691808a50",
+  "files": {
+    "lib/game/content.ts": "7463948d4fcafed5be99cf22dabe3b449cf149f7ea2b46c75c14891f27a632e3",
+    "lib/game/engine.ts": "21d7ab59232ce1960144260fa12717dc0741a86d30c312bf75bd702b3771f1d6",
+    "lib/game/lobby-systems.ts": "ebd8d184ed822df1f75fc2faa1a4e2aa0bc029afe009c26ee8f1dd0102fd6208",
+    "lib/game/s15-rotation-v253.ts": "c336f2d093b36c98c624d95bc9c56eb22f3c78b19a13b283d73cfd25e2722edd",
+    "lib/game/s15-rotation-v254.ts": "611fed0791212f989e57311ffefb1a0dfa851bbef0c7f10544d31fa1d364b25c",
+    "scripts/beatboxer-price-fixtures.ts": "a64c46d13b2a8fcb75f75df6a974c986aa2bf5ee7f5226d23ffd242003e14c88",
+    "tests/beatboxer-price-v254.test.ts": "2757a5c3824ff280ef9a2ce673282fccf7c4ca65c467aab21b8187447a162b98",
+    "scripts/smoke-s15-v254-beatboxer-price.ts": "e6bb714f513298fd317ba941c479d840cd3f28a725bfd9a39c314b21e8aa6ef5",
+    "scripts/verify-v254-beatboxer-price-browser.mjs": "a3629823065aa152ff7bf2feae048cb86640cde83dc7c27548ecce9f2329ab47"
+  },
+  "controlLogSha256": "fdf736373518a641d482a83fe97e50f0fae2956743b04adc3040d1c90a4fb183",
+  "fixedSourceEn": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+  "fixedSourceZh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+  "officialPatch": [
+    "https://hearthstone.blizzard.com/en-us/news/24293284",
+    "https://hearthstone.blizzard.com/en-us/news/24307311"
+  ],
+  "scope": "Only Beatboxer Portrait fee 5 to 7 in v254; old v253 and existing local magnetic copying unchanged; AI v6 unchanged. Exact 20+4 single natural phase save and observer parity, independent historical exact parent, legal observed receipt provenance and physical zero-stock Beatboxer snapshots. No replay, no strength claim."
+}
