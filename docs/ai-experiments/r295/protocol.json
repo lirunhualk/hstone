@@ -1,0 +1,32 @@
+{
+  "parent": "fd8c627ccb7a623689b998e3964ac1d984f53282",
+  "block": [
+    104500001,
+    104502000
+  ],
+  "manifestSha256": "e78e2d9f1b968e1ecd7bfa7abd7343fae234814538600d9f34e06018f5cc89f3",
+  "files": {
+    "lib/game/content.ts": "1e527f4c515c3b7668d4afacfd5da4886e45bde817322e93beb9aa3809967c2c",
+    "lib/game/engine.ts": "0d14519a631c0bfe46b0b2323ca4382e490d821e6c4c566f1361778ef8d8b65c",
+    "lib/game/save.ts": "fe688638ca8b8a8a31ccc9b9466d258f3300f1a6ac5a0e2f6b88ad1588f22d60",
+    "lib/game/timewarp.ts": "ab0e3030f8f22337668a7254cc37f5e43f834caa034a14710e6a4b8548758ae1",
+    "lib/game/s15-rotation-v244.ts": "e01d35c01b56080519a0aae54e3d53c11f27d1041f09811419d898221ede9c19",
+    "lib/game/s15-rotation-v245.ts": "d84a7c445a11d3c8c537a3a3fab804c315ce60b208dc02298a2109ee3948baf2",
+    "scripts/timewarp-painter-v245-fixtures.ts": "9a8f8c044e4e329bc202ff71c8461957decb59557aa3f00dedf96bb50d17314c",
+    "tests/timewarp-painter-v245.test.ts": "81b3a636a07e06aea2009052749ed2cecc1bbcf90dcc1fefad54a9ea9c49362a",
+    "scripts/smoke-s15-v245-painter.ts": "c39a6a5cedecf35bb43e7343f9a2751c5883a82d1dc3d39138f55dff7eff0773"
+  },
+  "controlLogSha256": "3b027aaec6346fd2ca36385b83996833ff64d209693110ccbfa1737a1c1256ba",
+  "fixedSourceEn": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+  "fixedSourceZh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+  "officialPatch": "https://hearthstone.blizzard.com/en-us/news/24316976/",
+  "controlledSlots": {
+    "ordinary": 23,
+    "tripLesser": 13,
+    "tripAdvance": 1,
+    "tripCandle": 23,
+    "wisdomOrdinary": 17,
+    "wisdomTriple": 48
+  },
+  "growth": "retain local previous per Tier\u22643 actual card counter increment and multiplier; new canonical base +1/+1 all including self, golden\u00d72. No independently confirmed official increment beyond text improve this; not asserted."
+}

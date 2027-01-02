@@ -1,0 +1,13 @@
+✔ v245 only replaces one generated zero-stock identity and exact normal/golden print; old registries/other pool unchanged (107.317107ms)
+✔ same actual R9 ordinary Greater offer and same genuine Candlestick options/order/random state; only Painter print differs (683.725838ms)
+✔ actual old normal/Reno golden and new normal/golden end turn applies proper targets/base/low-tier growth and persisted dynamic text (1383.616992ms)
+✔ actual ordinary refresh does not offer Painter, strict new zero-stock/cross-version/claim and marker rejection; legitimate generated source held (313.34558ms)
+✔ native R6 Trip→R8 Greater Candle alias→R9 Greater Wisdomball→real two zero-stock purchases/triple/play/sale on both versions (1045.586951ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4778.887948

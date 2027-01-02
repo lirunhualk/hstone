@@ -1,0 +1,20 @@
+ℹ tests 409
+ℹ suites 0
+ℹ pass 409
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12963.195111
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 assets:check
+> node scripts/check-no-card-binaries.mjs
+
+Card-art guard passed: no cached image binaries are tracked.
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 lint
+> eslint . --ignore-pattern dist --ignore-pattern .next
+
+Killed

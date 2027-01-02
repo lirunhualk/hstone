@@ -1,0 +1,12 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> battlegrounds-solo-local@0.1.0 typecheck
+> tsc --noEmit
+
+tests/timewarp-painter-v245.test.ts(16,336): error TS7024: Function implicitly has return type 'any' because it does not have a return type annotation and is referenced directly or indirectly in one of its return expressions.
+tests/timewarp-painter-v245.test.ts(22,181): error TS7022: 'o' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer.
+tests/timewarp-painter-v245.test.ts(22,196): error TS7022: 'n' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer.
+tests/timewarp-painter-v245.test.ts(28,70): error TS2532: Object is possibly 'undefined'.
+tests/timewarp-painter-v245.test.ts(29,271): error TS2532: Object is possibly 'undefined'.
+tests/timewarp-painter-v245.test.ts(42,107): error TS2353: Object literal may only specify known properties, and 'minionInstanceId' does not exist in type '{ type: "SELL_MINION"; boardIndex: number; }'.
+tests/timewarp-painter-v245.test.ts(45,427): error TS2353: Object literal may only specify known properties, and 'minionInstanceId' does not exist in type '{ type: "SELL_MINION"; boardIndex: number; }'.

@@ -1,3 +1,4 @@
+import {S15_TIMEWARP_PAINTER_ID,S15_TIMEWARP_PAINTER_OLD_ID,painterId} from "./s15-rotation-v245.ts";
 import {hasV242Rules,isV242RetiredMinion} from "./s15-rotation-v242.ts";
 import {hasV241Rules,isV241RetiredMinion} from "./s15-rotation-v241.ts";
 import {S15_GREATER_COPPER_COIL_ID,greaterCopperCoilStats} from "./s15-rotation-v239.ts";
@@ -13861,7 +13862,8 @@ function applyTimewarpEndOfTurn(state: GameState, player: PlayerState, source: B
   if (mechanic === "growingPainter") {
     const amount = effectCounter(source, "timewarpGrowth", 0);
     for (let count = 0; count < triggerCount; count += 1) {
-      applyRecruitEffects(state, player, source, [{ kind: "buff", target: "adjacentFriendly", attack: 3 * (1 + amount), health: 2 * (1 + amount) }], component.golden ? 2 : 1);
+      const current=component.definitionId===S15_TIMEWARP_PAINTER_ID;
+      applyRecruitEffects(state, player, source, [{ kind: "buff", target: current?"allFriendly":"adjacentFriendly", attack: (current?1:3) * (1 + amount), health: (current?1:2) * (1 + amount) }], component.golden ? 2 : 1);
     }
   }
 }
@@ -24533,7 +24535,7 @@ function beginTimewarpCandlestickDiscover(
   shuffleInPlace(state, candidates);
   const options = candidates
     .slice(0, 3)
-    .map((candidate) => createMinionInstance(state, candidate.id, 0));
+    .map((candidate) => createMinionInstance(state, candidate.id===S15_TIMEWARP_PAINTER_OLD_ID?painterId(state.contentVersion):candidate.id, 0));
   for (const option of options) {
     reconcileWhereverMinion(
       option,
@@ -29629,7 +29631,7 @@ function renoGoldenSnapshot(minion:BoardMinionInstance):RenoGoldenSnapshot{
     attack:minion.attack,health:minion.health,poolCopies:minion.poolCopies,
     poolCopiesByDefinitionId:Object.freeze({...minion.poolCopiesByDefinitionId}),
     attachmentIds:Object.freeze(minion.attachments.map(a=>a.sourceInstanceId)),grantsTripleReward:minion.grantsTripleReward,
-    timewarp:TIMEWARP_MINION_DEFINITIONS.some(d=>d.id===minion.definitionId)});
+    timewarp:minion.definitionId===S15_TIMEWARP_PAINTER_ID||TIMEWARP_MINION_DEFINITIONS.some(d=>d.id===minion.definitionId)});
 }
 const renoGoldenObservers=new WeakMap<GameState,(row:AiRenoGoldenReceipt)=>void>();
 export interface AiRenoDecisionOption {
