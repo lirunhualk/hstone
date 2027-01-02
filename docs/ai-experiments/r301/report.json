@@ -1,0 +1,163 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 728,
+    "saveChecks": 728,
+    "parityChecks": 728,
+    "nativeOffers": 317,
+    "lesserOffers": 160,
+    "trackedOffers": 4,
+    "trackedAffordable": 4,
+    "trackedChosen": 1,
+    "trackedOwners": 1,
+    "trackedOwnerPhases": 19,
+    "trackedPending": 0,
+    "nativeKibbleReceipts": 5,
+    "nativeAcquireReceipts": [
+      {
+        "kind": "acquire",
+        "seat": "player-4",
+        "profile": "triple",
+        "round": 9,
+        "id": "greater-trinket-bg32-magicitem-200",
+        "cardId": "BG32_MagicItem_200",
+        "source": "paid",
+        "cost": 4,
+        "goldBefore": 10,
+        "goldAfter": 6,
+        "goldSpentDelta": 4
+      }
+    ],
+    "nativeBattleRows": [
+      {
+        "round": 9,
+        "seat": "player-4",
+        "id": "greater-trinket-bg32-magicitem-200",
+        "attackDeltas": [
+          4,
+          6,
+          8,
+          10
+        ],
+        "growthBefore": 0,
+        "growthAfter": 8,
+        "ghost": false
+      },
+      {
+        "round": 10,
+        "seat": "player-4",
+        "id": "greater-trinket-bg32-magicitem-200",
+        "attackDeltas": [
+          12,
+          14,
+          16,
+          18,
+          20
+        ],
+        "growthBefore": 8,
+        "growthAfter": 18,
+        "ghost": false
+      },
+      {
+        "round": 11,
+        "seat": "player-4",
+        "id": "greater-trinket-bg32-magicitem-200",
+        "attackDeltas": [
+          22,
+          24,
+          26,
+          28
+        ],
+        "growthBefore": 18,
+        "growthAfter": 26,
+        "ghost": false
+      },
+      {
+        "round": 12,
+        "seat": "player-4",
+        "id": "greater-trinket-bg32-magicitem-200",
+        "attackDeltas": [
+          30,
+          32,
+          34,
+          36
+        ],
+        "growthBefore": 26,
+        "growthAfter": 34,
+        "ghost": false
+      },
+      {
+        "round": 13,
+        "seat": "player-4",
+        "id": "greater-trinket-bg32-magicitem-200",
+        "attackDeltas": [
+          38,
+          40,
+          42
+        ],
+        "growthBefore": 34,
+        "growthAfter": 40,
+        "ghost": false
+      }
+    ],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 140,
+    "saveChecks": 140,
+    "parityChecks": 140,
+    "nativeOffers": 64,
+    "lesserOffers": 32,
+    "trackedOffers": 2,
+    "trackedAffordable": 2,
+    "trackedChosen": 1,
+    "trackedOwners": 1,
+    "trackedOwnerPhases": 19,
+    "trackedPending": 0,
+    "nativeKibbleReceipts": 3,
+    "nativeAcquireReceipts": [
+      {
+        "kind": "acquire",
+        "seat": "player-3",
+        "profile": "tempo",
+        "round": 9,
+        "id": "greater-trinket-bg32-magicitem-200",
+        "cardId": "BG32_MagicItem_200",
+        "source": "paid",
+        "cost": 0,
+        "goldBefore": 10,
+        "goldAfter": 10,
+        "goldSpentDelta": 0
+      }
+    ],
+    "nativeBattleRows": [],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "rawSha256": "81022d5e81042430b18763257ca0fb2a910788df7cc2ef28feb46c5726ab334c",
+  "formalAiPromotion": false
+}

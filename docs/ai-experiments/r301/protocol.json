@@ -1,0 +1,34 @@
+{
+  "parent": "2e3e06e7da39263110c51322e7860b8da13191e9",
+  "block": [
+    104550001,
+    104552000
+  ],
+  "manifestSha256": "9b2dc5737b5395b35bc412fd3833fe271afb71134503a939285841adc5da25f7",
+  "files": {
+    "lib/game/content.ts": "5620bf6442bc3928d8a88757bca5a8c38d513d2f9beaaab0dae42ae2c2dbcc62",
+    "lib/game/engine.ts": "68a01dd04c7c3bbd250552b65a3294a732ff9558475462e94268c5dd8b037439",
+    "lib/game/lobby-systems.ts": "844fe8d8166bf2da6d27f375208974d1f67ea47cc39ca8f5cbbad5e3152116de",
+    "lib/game/s15-rotation-v249.ts": "21461178225e2a1eb492fd682d3d13c8be9c14e3353aca715edf71212edd478f",
+    "lib/game/s15-rotation-v250.ts": "b211abf769ae94bafc957a04e17b30bd83eda9b883b1417d7a2265b87f34b301",
+    "scripts/kibble-price-fixtures.ts": "3abe53983f3f7f252e40fd2cb226f7f15ecf003397afd43f2553ca86476a6534",
+    "tests/kibble-prices-v250.test.ts": "7ed12bdf104021f0050892b2c26e07112e6f440b77d54394a05023b947903ec5",
+    "scripts/smoke-s15-v250-kibble-prices.ts": "0236a7ee169454d47a10cf5f415e6e021a672e0a36fe72ff29317ee02dfdc9c7",
+    "scripts/verify-v250-kibble-prices-browser.mjs": "5cf02404323a43505c847835b509c1abac9e398d4f43e405fab938821a0aff8d"
+  },
+  "controlLogSha256": "e8912ca44352a8e7ebe2ff5f1999895e092c0bcfc7c7fe789bccc0e671f9bb52",
+  "parentControlSha256": "d3df96de4185e9548ce1fdb68a867a8c9d620122be3aaea79d5c5a86722fc509",
+  "fixedSourceEn": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+  "fixedSourceZh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+  "officialPatch": [
+    "https://hearthstone.blizzard.com/en-us/news/24296231",
+    "https://hearthstone.blizzard.com/en-us/news/24307311",
+    "https://hs.blizzard.cn/news/24307311/"
+  ],
+  "controlledSlots": {
+    "normal": 4,
+    "mixed": 4,
+    "mixedSouvenir": 4
+  },
+  "scope": "Only new v250 All-Purpose Kibble official fee0\u21924 and printed base attack2\u21924. Existing local growth step+2 and prior version unchanged. Exact receipt metadata and detached post-battle observations only; not AI inputs. Twenty new+four old unconditional fixed once, no replay."
+}

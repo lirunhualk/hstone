@@ -1,0 +1,36 @@
+✔ v250 exact one canonical price/description, original old and every other definition/eligibility/physical pool unchanged (116.224302ms)
+✔ real native ordinary offer, old paid0 versus current paid4 with exact insufficient refusal and whole save (457.310604ms)
+✖ real own Beast and dual-type attacks only, base changes while +2 persisted growth and combat-local attributes survive two actual battles (463.838764ms)
+✔ actual legal Souvenir transforms to Kibble copy, both independent counters and same real qualifying attack targets (546.193627ms)
+✔ actual eliminated ghost Kibble attack gets local versioned base+stored growth, never writes permanent counter back (74.806263ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2812.815768
+
+✖ failing tests:
+
+test at tests/kibble-prices-v250.test.ts:25:1
+✖ real own Beast and dual-type attacks only, base changes while +2 persisted growth and combat-local attributes survive two actual battles (463.838764ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(b.lastBattle .events.some(e=>e.type==="attack"&&e.actorInstanceId===neutral.instanceId))
+  
+      at TestContext.<anonymous> (file:///tmp/hstone-r301/tests/kibble-prices-v250.test.ts:27:205)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

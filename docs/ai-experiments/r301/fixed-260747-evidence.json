@@ -1,0 +1,48 @@
+{
+  "en": {
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "artist": "Ira Fidler",
+        "battlegroundsAssociatedRaces": [
+          "BEAST"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 4,
+        "dbfId": 120932,
+        "id": "BG32_MagicItem_200",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "All-Purpose Kibble",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "[x]Whenever a friendly Beast\nattacks, give it +4 Attack\nand permanently improve\nthis.",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  },
+  "zh": {
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "artist": "Ira Fidler",
+        "battlegroundsAssociatedRaces": [
+          "BEAST"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 4,
+        "dbfId": 120932,
+        "id": "BG32_MagicItem_200",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "全能辅食",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "每当一只友方野兽攻击时，使其获得+4攻击力并永久提升此效果。",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  }
+}

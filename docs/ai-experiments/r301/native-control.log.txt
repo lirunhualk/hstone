@@ -1,0 +1,13 @@
+✔ v250 exact one canonical price/description, original old and every other definition/eligibility/physical pool unchanged (151.032399ms)
+✔ real native ordinary offer, old paid0 versus current paid4 with exact insufficient refusal and whole save (648.911151ms)
+✔ real own Beast and dual-type attacks only, base changes while +2 persisted growth and combat-local attributes survive two actual battles (1081.712467ms)
+✔ actual legal Souvenir transforms to Kibble copy, both independent counters and same real qualifying attack targets (520.76199ms)
+✔ actual eliminated ghost Kibble attack gets local versioned base+stored growth, never writes permanent counter back (55.116445ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3722.582819

@@ -1,3 +1,4 @@
+import {hasV250Rules,S15_KIBBLE_ID,S15_KIBBLE_TEXT} from "./s15-rotation-v250.ts";
 import {hasV249Rules,isBaitAnkletPrice,baitAnkletPrice} from "./s15-rotation-v249.ts";
 import {hasV247Rules,isCorePortraitPrice} from "./s15-rotation-v247.ts";
 import {hasV239Rules,S15_GREATER_COPPER_COIL_ID,S15_GREATER_COPPER_COIL_TEXT} from "./s15-rotation-v239.ts";
@@ -746,6 +747,7 @@ export function getTrinketDefinition(id: string,rosterVersion?:unknown): Trinket
   if (!definition) {
     throw new Error(`Unknown Trinket definition: ${id}`);
   }
+  if(hasV250Rules(rosterVersion)&&definition.cardId===S15_KIBBLE_ID)return {...definition,cost:4,description:S15_KIBBLE_TEXT};
   if(hasV249Rules(rosterVersion)&&isBaitAnkletPrice(definition.cardId))return {...definition,cost:baitAnkletPrice(definition.cardId)};
   if(hasV247Rules(rosterVersion)&&isCorePortraitPrice(definition.cardId))return {...definition,cost:3};
   if(hasV239Rules(rosterVersion)&&definition.cardId===S15_GREATER_COPPER_COIL_ID)return {...definition,description:S15_GREATER_COPPER_COIL_TEXT};
