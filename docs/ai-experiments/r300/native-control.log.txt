@@ -1,0 +1,12 @@
+✔ v249 exact two prices; all other definitions, old print, eligibility and physical roster unchanged (226.06015ms)
+✔ actual normal offer, paid-zero vs spells or free metadata, exact insufficient funds and save (1553.690377ms)
+✔ Bait actual repeated paid refresh adds two legal tribe matching physical minions, no pool duplication; empty board cannot add (382.768167ms)
+✔ Anklet actual recruit summon +1, combat opening fixed +2/+2, three death summons advance persistent counter without applying new strength midfight (713.4502ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4433.88361

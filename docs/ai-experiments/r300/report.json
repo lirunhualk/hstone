@@ -1,0 +1,77 @@
+{
+  "new": {
+    "games": 20,
+    "phases": 722,
+    "saveChecks": 722,
+    "parityChecks": 722,
+    "nativeOffers": 319,
+    "lesserOffers": 160,
+    "trackedOffers": 8,
+    "trackedAffordable": 8,
+    "trackedChosen": 1,
+    "trackedOwners": 1,
+    "trackedOwnerPhases": 25,
+    "trackedPending": 0,
+    "nativeBaitAnkletReceipts": 9,
+    "nativeAcquireReceipts": [
+      {
+        "kind": "acquire",
+        "seat": "player-5",
+        "profile": "powerLevel",
+        "round": 6,
+        "id": "lesser-trinket-bg30-magicitem-973",
+        "cardId": "BG30_MagicItem_973",
+        "source": "paid",
+        "cost": 0,
+        "goldBefore": 8,
+        "goldAfter": 8,
+        "goldSpentDelta": 0
+      }
+    ],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer"
+    ]
+  },
+  "old": {
+    "games": 4,
+    "phases": 134,
+    "saveChecks": 134,
+    "parityChecks": 134,
+    "nativeOffers": 64,
+    "lesserOffers": 32,
+    "trackedOffers": 4,
+    "trackedAffordable": 4,
+    "trackedChosen": 0,
+    "trackedOwners": 0,
+    "trackedOwnerPhases": 0,
+    "trackedPending": 0,
+    "nativeBaitAnkletReceipts": 4,
+    "nativeAcquireReceipts": [],
+    "profiles": [
+      "balanced",
+      "magnetic",
+      "tempo",
+      "triple",
+      "powerLevel",
+      "economy",
+      "deathrattle"
+    ],
+    "sources": [
+      "lesser-trinket-offer",
+      "greater-trinket-offer",
+      "ornate-clock-greater-trinket-offer"
+    ]
+  },
+  "rawSha256": "e9183541ca36358aa5b126e095f641e002ff7ab670e2dbf16c927a8d7c6f8a0b",
+  "formalAiPromotion": false
+}

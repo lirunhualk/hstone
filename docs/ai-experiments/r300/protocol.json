@@ -1,0 +1,32 @@
+{
+  "parent": "6b433df25cce32c2a8a671b3a54a45bba12ab54e",
+  "block": [
+    104540001,
+    104542000
+  ],
+  "manifestSha256": "1daa349a8a3f4758675050b55153395655728bcbebbe9d9f9150971bf5adcad3",
+  "files": {
+    "lib/game/content.ts": "2d4a3b9a0528e465c8adec43de989acd11730083321d129503204eae9bc5e603",
+    "lib/game/engine.ts": "5029fd929663b68d1247a097421d3f422a6479aa36cd66b6bfbff79dd3559524",
+    "lib/game/lobby-systems.ts": "4c9eddd7c8962d9291ba233f9304d80b6b81ebbbfc22863bf1cc09cab7d973ba",
+    "lib/game/s15-rotation-v248.ts": "0f429dbcd6a4ed87d416be1bc25ca4084d240024a6fa7fdc5b71374e075c3836",
+    "lib/game/s15-rotation-v249.ts": "6b1e16fda7c8236e0c366dc39b724cd25a8f5798c89bdb48ef1c14569a5633ef",
+    "scripts/bait-anklet-price-fixtures.ts": "c46fd8d477fc0e0352b401c83a3757c7020fc7498cc3091e1da4418db6bfd826",
+    "tests/bait-anklet-prices-v249.test.ts": "0d87ec84bcd1e1621bf63cc3f036bb088d68948fad4a9faf8611bf8cd770889b",
+    "scripts/smoke-s15-v249-bait-anklet-prices.ts": "32e9b60d0af718d575e13304812b18e7cf12ee45b9b137e778806f2316a533b0",
+    "scripts/verify-v249-bait-anklet-prices-browser.mjs": "31303f8f759bd2fe6a282667b3bd175bc68ff8a2261a589e2a680aea08fcdba7"
+  },
+  "controlLogSha256": "ddc9a7a53d6882f900cf1ae16e797345ad209737ebf2fcb46fe230b60ca9468b",
+  "parentControlSha256": "e55077435c072be3b9c4c32ca9aedb4143d08620903deff6729bc7b9ed8c5029",
+  "fixedSourceEn": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+  "fixedSourceZh": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+  "officialPatch": [
+    "https://hearthstone.blizzard.com/en-gb/news/24296231",
+    "https://hearthstone.blizzard.com/en-gb/news/24293284"
+  ],
+  "controlledSlots": {
+    "bait": 4,
+    "anklet": 2
+  },
+  "scope": "Only v249 two canonical trinket costs and observation-only exact receipt fields, no mechanic, AI, eligibility, or previous save changes. Genuine human/native labeled controls; natural 20+4 unconditional, no replay."
+}

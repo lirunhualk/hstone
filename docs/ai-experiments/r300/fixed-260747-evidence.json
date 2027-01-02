@@ -1,0 +1,86 @@
+{
+  "en": {
+    "sha256": "25e1ab24e5f1fb0da3a7a6259401700b6d585b5d6f2522a099d1f8e9ec116eba",
+    "cards": [
+      {
+        "artist": "Gabriel Lopes",
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 111962,
+        "id": "BG30_MagicItem_973",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Minion Bait",
+        "referencedTags": [
+          "BACON_REFRESH_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "LESSER_TRINKET",
+        "text": "The Tavern offers 2 extra 92 whenever it is <b>Refreshed</b>.",
+        "type": "BATTLEGROUND_TRINKET"
+      },
+      {
+        "artist": "Joseph Weston",
+        "battlegroundsAssociatedRaces": [
+          "BEAST"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 130896,
+        "id": "BG35_MagicItem_701",
+        "mechanics": [
+          "START_OF_COMBAT",
+          "TRIGGER_VISUAL"
+        ],
+        "name": "Fang Anklet",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "[x]<b>Start of Combat:</b> Your Beasts\nhave +1/+1 this combat.\nAfter you summon a Beast,\nimprove this permanently.",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  },
+  "zh": {
+    "sha256": "71623ae5469a21917bec06dbbc5acdfbaf09f6f52a33bfd1bc790deb06909e9c",
+    "cards": [
+      {
+        "artist": "Gabriel Lopes",
+        "cardClass": "NEUTRAL",
+        "cost": 0,
+        "dbfId": 111962,
+        "id": "BG30_MagicItem_973",
+        "mechanics": [
+          "TRIGGER_VISUAL"
+        ],
+        "name": "随从诱饵",
+        "referencedTags": [
+          "BACON_REFRESH_TOOLTIP"
+        ],
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "LESSER_TRINKET",
+        "text": "每当酒馆<b>刷新</b>时，总会额外提供2个\n92。",
+        "type": "BATTLEGROUND_TRINKET"
+      },
+      {
+        "artist": "Joseph Weston",
+        "battlegroundsAssociatedRaces": [
+          "BEAST"
+        ],
+        "cardClass": "NEUTRAL",
+        "cost": 3,
+        "dbfId": 130896,
+        "id": "BG35_MagicItem_701",
+        "mechanics": [
+          "START_OF_COMBAT",
+          "TRIGGER_VISUAL"
+        ],
+        "name": "獠牙脚链",
+        "set": "BATTLEGROUNDS",
+        "spellSchool": "GREATER_TRINKET",
+        "text": "<b>战斗开始时：</b>在本场战斗中，你的野兽拥有+1/+1。在你召唤一只野兽后，永久提升此效果。",
+        "type": "BATTLEGROUND_TRINKET"
+      }
+    ]
+  }
+}
